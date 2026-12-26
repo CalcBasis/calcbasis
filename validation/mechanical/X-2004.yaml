@@ -1,0 +1,215 @@
+calculation: mechanical/X-2004
+cases:
+- id: X-2004-V1
+  title: Two feeds, both boiling
+  kind: cross_check
+  source: Balances of all stages solved at once with scipy for a column of whole stages; its products are the input here,
+    so the count must come out whole.
+  inputs:
+    relative_volatility: 2.5
+    streams:
+    - flow: 60 kmol/h
+      fraction: 0.6
+      quality: 1
+    - flow: 40 kmol/h
+      fraction: 0.3
+      quality: 1
+    top_fraction: 0.9829732366144003
+    bottom_fraction: 0.06847644277003696
+    reflux_ratio: 2.0
+  expect:
+    no_warnings: true
+    results:
+      stages:
+        value: 12.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      distillate:
+        value: 45.0
+        unit: kmol/h
+        rel_tol: 1.0e-08
+      bottoms:
+        value: 55.0
+        unit: kmol/h
+        rel_tol: 1.0e-08
+      top_vapor:
+        value: 135.0
+        unit: kmol/h
+        rel_tol: 1.0e-08
+      boilup:
+        value: 135.0
+        unit: kmol/h
+        rel_tol: 1.0e-08
+      stage_1:
+        value: 7.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      stage_2:
+        value: 10.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: X-2004-V2
+  title: Feed and a side draw below it
+  kind: cross_check
+  source: Balances of all stages solved at once with scipy for a column of whole stages; its products are the input here,
+    so the count must come out whole.
+  inputs:
+    relative_volatility: 3.0
+    streams:
+    - flow: -15 kmol/h
+      fraction: 0.6315210857497344
+      quality: 1
+    - flow: 100 kmol/h
+      fraction: 0.5
+      quality: 1
+    top_fraction: 0.9981407209911561
+    bottom_fraction: 0.11184516958127011
+    reflux_ratio: 2.5
+  expect:
+    no_warnings: true
+    results:
+      stages:
+        value: 11.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      distillate:
+        value: 35.0
+        unit: kmol/h
+        rel_tol: 1.0e-08
+      bottoms:
+        value: 50.0
+        unit: kmol/h
+        rel_tol: 1.0e-08
+      top_vapor:
+        value: 122.5
+        unit: kmol/h
+        rel_tol: 1.0e-08
+      boilup:
+        value: 122.5
+        unit: kmol/h
+        rel_tol: 1.0e-08
+      stage_2:
+        value: 8.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: X-2004-V3
+  title: Cold and vapour feed
+  kind: cross_check
+  source: Balances of all stages solved at once with scipy for a column of whole stages; its products are the input here,
+    so the count must come out whole.
+  inputs:
+    relative_volatility: 2.2
+    streams:
+    - flow: 70 kmol/h
+      fraction: 0.65
+      quality: 1.2
+    - flow: 50 kmol/h
+      fraction: 0.35
+      quality: 0.0
+    top_fraction: 0.996116058883336
+    bottom_fraction: 0.18848852936904611
+    reflux_ratio: 2.6
+  expect:
+    no_warnings: true
+    results:
+      stages:
+        value: 14.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      distillate:
+        value: 50.0
+        unit: kmol/h
+        rel_tol: 1.0e-08
+      bottoms:
+        value: 70.0
+        unit: kmol/h
+        rel_tol: 1.0e-08
+      top_vapor:
+        value: 180.0
+        unit: kmol/h
+        rel_tol: 1.0e-08
+      boilup:
+        value: 144.0
+        unit: kmol/h
+        rel_tol: 1.0e-08
+      stage_1:
+        value: 10.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      stage_2:
+        value: 13.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: X-2004-B1
+  title: 'One feed: least reflux of the known formula'
+  kind: boundary
+  source: R_m = [x_D/z − α·(1 − x_D)/(1 − z)]/(α − 1) = 1.1 for a boiling feed.
+  inputs:
+    relative_volatility: 2.5
+    streams:
+    - flow: 100 kmol/h
+      fraction: 0.5
+      quality: 1
+    top_fraction: 0.95
+    bottom_fraction: 0.05
+    reflux_ratio: 1.15
+  expect:
+    warnings:
+    - near_minimum
+    results:
+      minimum_reflux:
+        value: 1.1
+        unit: '1'
+        rel_tol: 1.0e-09
+      distillate:
+        value: 50.0
+        unit: kmol/h
+        rel_tol: 1.0e-06
+- id: X-2004-R1
+  title: Reflux below the least one
+  kind: reject
+  source: No number of stages is enough.
+  inputs:
+    relative_volatility: 2.5
+    streams:
+    - flow: 100 kmol/h
+      fraction: 0.5
+      quality: 1
+    top_fraction: 0.95
+    bottom_fraction: 0.05
+    reflux_ratio: 1.0
+  expect_error: out_of_scope
+- id: X-2004-R2
+  title: Streams in the wrong order
+  kind: reject
+  source: The richer feed enters higher up.
+  inputs:
+    relative_volatility: 2.5
+    streams:
+    - flow: 40 kmol/h
+      fraction: 0.3
+      quality: 1
+    - flow: 60 kmol/h
+      fraction: 0.6
+      quality: 1
+    top_fraction: 0.95
+    bottom_fraction: 0.05
+    reflux_ratio: 3
+  expect_error: out_of_scope
+- id: X-2004-R3
+  title: Side draw that is half vapour
+  kind: reject
+  source: A draw is liquid or vapour.
+  inputs:
+    relative_volatility: 2.5
+    streams:
+    - flow: 100 kmol/h
+      fraction: 0.5
+      quality: 1
+    - flow: -10 kmol/h
+      fraction: 0.3
+      quality: 0.5
+    top_fraction: 0.95
+    bottom_fraction: 0.05
+    reflux_ratio: 3
+  expect_error: invalid_value

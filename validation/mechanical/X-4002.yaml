@@ -1,0 +1,187 @@
+calculation: mechanical/X-4002
+cases:
+- id: X-4002-V1
+  title: Ethanol absorber with ceramic rings of 25 mm
+  kind: cross_check
+  source: Equations of the source written a second time; the velocity found with scipy's brentq on its logarithm.
+  inputs:
+    gas_flow: 7940 kg/h
+    liquid_flow: 2772 kg/h
+    gas_density: 1.92 kg/m**3
+    gas_viscosity: 0.0145 mPa*s
+    liquid_density: 986 kg/m**3
+    liquid_viscosity: 0.631 mPa*s
+    packing_area: 190 1/m
+    void_share: 0.68
+    loading_constant: 2.454
+    flooding_share: 0.7
+    column_diameter: 1300 mm
+  expect:
+    no_warnings: true
+    results:
+      flow_parameter:
+        value: 0.0154058222
+        unit: '1'
+        rel_tol: 1.0e-06
+      loading_velocity:
+        value: 1.03295295
+        unit: m/s
+        rel_tol: 1.0e-07
+      loading_liquid:
+        value: 0.00070222709
+        unit: m/s
+        rel_tol: 1.0e-07
+      flooding_velocity:
+        value: 1.47564708
+        unit: m/s
+        rel_tol: 1.0e-07
+      design_diameter:
+        value: 1189.93482
+        unit: mm
+        rel_tol: 1.0e-07
+      gas_velocity:
+        value: 0.865446422
+        unit: m/s
+        rel_tol: 1.0e-06
+      actual_share:
+        value: 0.586486048
+        unit: '1'
+        rel_tol: 1.0e-07
+- id: X-4002-V2
+  title: 'Much liquid: the liquid is the continuous phase'
+  kind: cross_check
+  source: Equations of the source written a second time; the velocity found with scipy's brentq on its logarithm.
+  inputs:
+    gas_flow: 2000 kg/h
+    liquid_flow: 60000 kg/h
+    gas_density: 1.2 kg/m**3
+    gas_viscosity: 0.018 mPa*s
+    liquid_density: 998 kg/m**3
+    liquid_viscosity: 1.0 mPa*s
+    packing_area: 190 1/m
+    void_share: 0.68
+    loading_constant: 2.454
+  expect:
+    no_warnings: true
+    results:
+      flow_parameter:
+        value: 1.04027128
+        unit: '1'
+        rel_tol: 1.0e-06
+      loading_velocity:
+        value: 0.352569148
+        unit: m/s
+        rel_tol: 1.0e-07
+      loading_liquid:
+        value: 0.0127179252
+        unit: m/s
+        rel_tol: 1.0e-07
+      flooding_velocity:
+        value: 0.503670212
+        unit: m/s
+        rel_tol: 1.0e-07
+      design_diameter:
+        value: 1293.02235
+        unit: mm
+        rel_tol: 1.0e-07
+- id: X-4002-B1
+  title: Close to the change of the constants
+  kind: boundary
+  source: Equations of the source written a second time; the velocity found with scipy's brentq on its logarithm.
+  inputs:
+    gas_flow: 3000 kg/h
+    liquid_flow: 30000 kg/h
+    gas_density: 1.2 kg/m**3
+    gas_viscosity: 0.018 mPa*s
+    liquid_density: 998 kg/m**3
+    liquid_viscosity: 1.0 mPa*s
+    packing_area: 190 1/m
+    void_share: 0.68
+    loading_constant: 2.454
+    flooding_share: 0.6
+  expect:
+    warnings:
+    - change_of_regime
+    results:
+      flow_parameter:
+        value: 0.346757092
+        unit: '1'
+        rel_tol: 1.0e-06
+      loading_velocity:
+        value: 0.700517709
+        unit: m/s
+        rel_tol: 1.0e-07
+      loading_liquid:
+        value: 0.00842305863
+        unit: m/s
+        rel_tol: 1.0e-07
+      flooding_velocity:
+        value: 1.00073958
+        unit: m/s
+        rel_tol: 1.0e-07
+      design_diameter:
+        value: 1213.49404
+        unit: mm
+        rel_tol: 1.0e-07
+- id: X-4002-B2
+  title: Given column that floods
+  kind: boundary
+  source: Equations of the source written a second time; the velocity found with scipy's brentq on its logarithm.
+  inputs:
+    gas_flow: 7940 kg/h
+    liquid_flow: 2772 kg/h
+    gas_density: 1.92 kg/m**3
+    gas_viscosity: 0.0145 mPa*s
+    liquid_density: 986 kg/m**3
+    liquid_viscosity: 0.631 mPa*s
+    packing_area: 190 1/m
+    void_share: 0.68
+    loading_constant: 2.454
+    column_diameter: 600 mm
+  expect:
+    warnings:
+    - flooding
+    results:
+      flow_parameter:
+        value: 0.0154058222
+        unit: '1'
+        rel_tol: 1.0e-06
+      loading_velocity:
+        value: 1.03295295
+        unit: m/s
+        rel_tol: 1.0e-07
+      loading_liquid:
+        value: 0.00070222709
+        unit: m/s
+        rel_tol: 1.0e-07
+      flooding_velocity:
+        value: 1.47564708
+        unit: m/s
+        rel_tol: 1.0e-07
+      design_diameter:
+        value: 1189.93482
+        unit: mm
+        rel_tol: 1.0e-07
+      gas_velocity:
+        value: 4.06279015
+        unit: m/s
+        rel_tol: 1.0e-06
+      actual_share:
+        value: 2.75322617
+        unit: '1'
+        rel_tol: 1.0e-07
+- id: X-4002-R1
+  title: Gas denser than the liquid
+  kind: reject
+  source: The densities are exchanged.
+  inputs:
+    gas_flow: 1000 kg/h
+    liquid_flow: 1000 kg/h
+    gas_density: 998 kg/m**3
+    gas_viscosity: 0.018 mPa*s
+    liquid_density: 1.2 kg/m**3
+    liquid_viscosity: 1 mPa*s
+    packing_area: 190 1/m
+    void_share: 0.68
+    loading_constant: 2.454
+  expect_error: invalid_value

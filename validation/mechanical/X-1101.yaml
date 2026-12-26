@@ -1,0 +1,192 @@
+calculation: mechanical/X-1101
+cases:
+- id: X-1101-V1
+  title: Three aromatics
+  kind: hand_calculation
+  source: 'One mole of mixture: masses and volumes added; viscosities as products of powers.'
+  inputs:
+    basis: mole
+    components:
+    - fraction: 0.5
+      molar_mass: 78.11 g/mol
+      density: 879 kg/m**3
+      viscosity: 0.65 mPa*s
+    - fraction: 0.3
+      molar_mass: 92.14 g/mol
+      density: 867 kg/m**3
+      viscosity: 0.59 mPa*s
+    - fraction: 0.2
+      molar_mass: 106.17 g/mol
+      density: 861 kg/m**3
+      viscosity: 0.61 mPa*s
+  expect:
+    no_warnings: true
+    results:
+      density:
+        value: 870.814804
+        unit: kg/m**3
+        rel_tol: 1.0e-06
+      molar_mass:
+        value: 87.931
+        unit: g/mol
+        rel_tol: 1.0e-06
+      molar_volume:
+        value: 100.975546
+        unit: cm**3/mol
+        rel_tol: 1.0e-06
+      viscosity:
+        value: 0.623416437
+        unit: mPa*s
+        rel_tol: 1.0e-06
+      viscosity_mass:
+        value: 0.620911846
+        unit: mPa*s
+        rel_tol: 1.0e-06
+      viscosity_cubic:
+        value: 0.62361131
+        unit: mPa*s
+        rel_tol: 1.0e-06
+      kinematic_viscosity:
+        value: 0.715900136
+        unit: mm**2/s
+        rel_tol: 1.0e-06
+      mole_fraction_1:
+        value: 0.5
+        unit: '1'
+        rel_tol: 1.0e-06
+      mole_fraction_2:
+        value: 0.3
+        unit: '1'
+        rel_tol: 1.0e-06
+      mole_fraction_3:
+        value: 0.2
+        unit: '1'
+        rel_tol: 1.0e-06
+      mass_fraction_1:
+        value: 0.444155076
+        unit: '1'
+        rel_tol: 1.0e-06
+      mass_fraction_2:
+        value: 0.314360123
+        unit: '1'
+        rel_tol: 1.0e-06
+      mass_fraction_3:
+        value: 0.241484801
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: X-1101-V2
+  title: Solvent and plasticizer in shares of the mass
+  kind: hand_calculation
+  source: 0.4 kg and 0.6 kg turned into moles first; the rules are far apart.
+  inputs:
+    basis: mass
+    components:
+    - fraction: 0.4
+      molar_mass: 86.18 g/mol
+      density: 659 kg/m**3
+      viscosity: 0.31 mPa*s
+    - fraction: 0.6
+      molar_mass: 390.6 g/mol
+      density: 985 kg/m**3
+      viscosity: 80 mPa*s
+  expect:
+    warnings:
+    - rules_differ
+    results:
+      density:
+        value: 822.28908
+        unit: kg/m**3
+        rel_tol: 1.0e-06
+      molar_mass:
+        value: 161.876565
+        unit: g/mol
+        rel_tol: 1.0e-06
+      molar_volume:
+        value: 196.860896
+        unit: cm**3/mol
+        rel_tol: 1.0e-06
+      viscosity:
+        value: 1.23326951
+        unit: mPa*s
+        rel_tol: 1.0e-06
+      viscosity_mass:
+        value: 8.67758087
+        unit: mPa*s
+        rel_tol: 1.0e-06
+      viscosity_cubic:
+        value: 3.94383803
+        unit: mPa*s
+        rel_tol: 1.0e-06
+      kinematic_viscosity:
+        value: 1.49980043
+        unit: mm**2/s
+        rel_tol: 1.0e-06
+      mole_fraction_1:
+        value: 0.751341682
+        unit: '1'
+        rel_tol: 1.0e-06
+      mole_fraction_2:
+        value: 0.248658318
+        unit: '1'
+        rel_tol: 1.0e-06
+      mass_fraction_1:
+        value: 0.4
+        unit: '1'
+        rel_tol: 1.0e-06
+      mass_fraction_2:
+        value: 0.6
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: X-1101-B1
+  title: Only one of the liquids
+  kind: boundary
+  source: Every rule gives the pure liquid.
+  inputs:
+    basis: mole
+    components:
+    - fraction: 1
+      molar_mass: 78.11 g/mol
+      density: 879 kg/m**3
+      viscosity: 0.65 mPa*s
+    - fraction: 0
+      molar_mass: 92.14 g/mol
+      density: 867 kg/m**3
+      viscosity: 0.59 mPa*s
+  expect:
+    results:
+      density:
+        value: 879.0
+        unit: kg/m**3
+        rel_tol: 1.0e-06
+      viscosity:
+        value: 0.65
+        unit: mPa*s
+        rel_tol: 1.0e-06
+      viscosity_mass:
+        value: 0.65
+        unit: mPa*s
+        rel_tol: 1.0e-06
+      viscosity_cubic:
+        value: 0.65
+        unit: mPa*s
+        rel_tol: 1.0e-06
+      mass_fraction_2:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+- id: X-1101-R1
+  title: Shares that do not add up
+  kind: reject
+  source: A tenth is missing.
+  inputs:
+    basis: mole
+    components:
+    - fraction: 0.5
+      molar_mass: 78.11 g/mol
+      density: 879 kg/m**3
+      viscosity: 0.65 mPa*s
+    - fraction: 0.4
+      molar_mass: 92.14 g/mol
+      density: 867 kg/m**3
+      viscosity: 0.59 mPa*s
+  expect_error: invalid_value

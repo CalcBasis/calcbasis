@@ -1,0 +1,138 @@
+calculation: mechanical/X-1008
+cases:
+- id: X-1008-V1
+  title: Propane at −1.1 °C
+  kind: cross_check
+  source: Calculated with the open-source library chemicals. It quotes this example from the API handbook with 531.3 and
+    530.3 kg/m³.
+  inputs:
+    temperature: -1.11111 degC
+    molar_mass: 44.09562 g/mol
+    critical_temperature: 369.83 K
+    critical_pressure: 4248 kPa
+    rackett_constant: 0.2763
+    critical_volume: 200.08161 cm**3/mol
+    acentric_factor: 0.1532
+  expect:
+    no_warnings: true
+    results:
+      density:
+        value: 531.322141
+        unit: kg/m**3
+        rel_tol: 1.0e-06
+      molar_volume:
+        value: 82.9922501
+        unit: cm**3/mol
+        rel_tol: 1.0e-06
+      used_rackett_constant:
+        value: 0.2763
+        unit: '1'
+        rel_tol: 1.0e-06
+      expansion:
+        value: 0.00256984026
+        unit: 1/K
+        rel_tol: 1.0e-06
+      density_costald:
+        value: 530.281092
+        unit: kg/m**3
+        rel_tol: 1.0e-06
+- id: X-1008-V2
+  title: From the density at 20 °C to 100 °C
+  kind: cross_check
+  source: The constant was searched until the library gave 867 kg/m³ at 20 °C.
+  inputs:
+    temperature: 100 degC
+    molar_mass: 92.14 g/mol
+    critical_temperature: 591.8 K
+    critical_pressure: 4110 kPa
+    known_density: 867 kg/m**3
+    known_temperature: 20 degC
+  expect:
+    no_warnings: true
+    results:
+      density:
+        value: 789.88327
+        unit: kg/m**3
+        rel_tol: 1.0e-06
+      molar_volume:
+        value: 116.650148
+        unit: cm**3/mol
+        rel_tol: 1.0e-06
+      used_rackett_constant:
+        value: 0.264799156
+        unit: '1'
+        rel_tol: 1.0e-06
+      expansion:
+        value: 0.0013064314
+        unit: 1/K
+        rel_tol: 1.0e-06
+- id: X-1008-B1
+  title: At the known temperature
+  kind: boundary
+  source: The known density comes back.
+  inputs:
+    temperature: 20 degC
+    molar_mass: 92.14 g/mol
+    critical_temperature: 591.8 K
+    critical_pressure: 4110 kPa
+    known_density: 867 kg/m**3
+    known_temperature: 20 degC
+  expect:
+    results:
+      density:
+        value: 867.0
+        unit: kg/m**3
+        rel_tol: 1.0e-06
+- id: X-1008-B2
+  title: Close to the critical point
+  kind: boundary
+  source: The expansion becomes very large.
+  inputs:
+    temperature: 310 degC
+    molar_mass: 92.14 g/mol
+    critical_temperature: 591.8 K
+    critical_pressure: 4110 kPa
+    rackett_constant: 0.264
+  expect:
+    warnings:
+    - near_critical
+    results:
+      density:
+        value: 434.126674
+        unit: kg/m**3
+        rel_tol: 1.0e-06
+      molar_volume:
+        value: 212.242199
+        unit: cm**3/mol
+        rel_tol: 1.0e-06
+      used_rackett_constant:
+        value: 0.264
+        unit: '1'
+        rel_tol: 1.0e-06
+      expansion:
+        value: 0.0131530289
+        unit: 1/K
+        rel_tol: 1.0e-06
+- id: X-1008-R1
+  title: Above the critical temperature
+  kind: reject
+  source: There is no liquid.
+  inputs:
+    temperature: 330 degC
+    molar_mass: 92.14 g/mol
+    critical_temperature: 591.8 K
+    critical_pressure: 4110 kPa
+    rackett_constant: 0.264
+  expect_error: out_of_scope
+- id: X-1008-R2
+  title: Density that does not fit
+  kind: reject
+  source: 8670 kg/m³ is a slip of the decimal point.
+  inputs:
+    temperature: 100 degC
+    molar_mass: 92.14 g/mol
+    critical_temperature: 591.8 K
+    critical_pressure: 4110 kPa
+    known_density: 8670 kg/m**3
+    known_temperature: 20 degC
+  expect_error: out_of_scope

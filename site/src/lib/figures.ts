@@ -72,6 +72,8 @@ export type FigureName = 'bolted-joint' | 'thread-profile' | 'fillet-section' | 
   | 'flash-chain' | 'submerged-heater' | 'growth-film' | 'cake-wash' | 'reheat-stages' | 'heat-pump-dryer' | 'grain-bin' | 'extractor-vessels'
   | 'barometric-leg' | 'forced-circulation' | 'recirculating-dryer' | 'belt-dryer' | 'tray-stack' | 'thickener-train' | 'shrinking-core' | 'extraction-column'
   | 'layered-wall' | 'layered-ring' | 'parallel-paths' | 'tapered-strut' | 'insulation-pins' | 'heated-slab' | 'heated-round' | 'straight-fin' | 'finned-wall' | 'vapor-profile' | 'thermal-bridges' | 'sunlit-roof' | 'ground-floor' | 'bent-profile'
+  | 'murphree-steps' | 'tangent-pinch' | 'packing-loads' | 'scrubber-loop'
+  | 'column-streams' | 'condenser-reflux' | 'column-orders' | 'batch-cycle' | 'pressure-profile' | 'absorber-lines' | 'bubble-shift' | 'loss-over-load' | 'stefan-tube' | 'cubic-isotherm' | 'equilibrium-curve' | 'towards-critical'
   | 'bubble-bed' | 'runaway-grades' | 'hazard-ladders' | 'shrinking-sphere' | 'mixed-sizes' | 'coke-burning-bed' | 'batch-tangent' | 'unequal-tanks' | 'start-up-curve' | 'laminar-tube' | 'tube-with-recycle' | 'bypass-tank' | 'swinging-reactor' | 'outer-cooler' | 'cold-shot-beds' | 'best-temperature' | 'bent-arrhenius' | 'dump-tank' | 'branched-net' | 'cell-with-tank' | 'voltage-stack'
   | 'core-in-ash' | 'gas-to-catalyst' | 'hydrogen-autoclave' | 'dosing-peak' | 'adiabatic-bomb' | 'heat-balance-tangent' | 'hot-centre' | 'step-growth' | 'radical-chain' | 'copolymer-curve' | 'polymer-kettle' | 'electrolysis-cell' | 'plate-channel' | 'cell-stack'
   | 'gas-heat-curve' | 'enthalpy-levels' | 'kirchhoff-square' | 'insulated-reactor' | 'rise-bar' | 'vant-hoff-line' | 'gibbs-valley' | 'adiabatic-equilibrium' | 'shift-bed' | 'rate-units' | 'rate-order-line' | 'integral-line' | 'surface-sites' | 'activity-decay' | 'competing-paths' | 'jacketed-tank' | 'insulated-tank' | 'heat-curves' | 'hot-batch' | 'dosed-cooling' | 'reflux-condenser' | 'scale-up-vessels' | 'hot-tube' | 'bed-staircase'
@@ -14158,6 +14160,166 @@ export const FIGURES: Record<string, FigureSpec> = {
     figure: 'heat-pump-column', title: 'Overhead vapour heats the reboiler',
     labels: { n: 'n', t1: 't_1', p1: 'p_1', Pm: 'P_m', tK: 't_K', p2: 'p_2', t2: 't_2', tR: 't_R', QH: 'Q_H', psi: 'ψ' },
     caption: 'Behind the reboiler the condensate is let down to the pressure of the column and serves as reflux and product.',
+  },
+  'mechanical/X-1003': {
+    figure: 'vapor-curve', title: 'Vapour pressure curve',
+    labels: { p: 'p_A', t: 't' },
+    caption: 'The curve ends at the critical point. Critical point and acentric factor fix its level and its bend.',
+  },
+  'mechanical/X-1005': {
+    figure: 'towards-critical', title: 'Heat of vaporization over temperature',
+    labels: { v0: 'H_0', t0: 't_0', v: 'H_v', t: 't', Tc: 'T_c' },
+    caption: 'At the critical point liquid and vapour become one, and no heat is needed any more.',
+  },
+  'mechanical/X-1008': {
+    figure: 'towards-critical', title: 'Density over temperature',
+    labels: { v0: 'ρ_1', t0: 't_1', v: 'ρ_L', t: 't', Tc: 'T_c' },
+    caption: 'A liquid expands slowly at first and ever faster towards the critical point. Drawn without the density that remains there.',
+  },
+  'mechanical/X-1201': {
+    figure: 'equilibrium-curve', title: 'Equilibrium of an ideal mixture',
+    labels: { x: 'x', y: 'y', al: 'α', a1: 'α_1', a2: 'α_2' },
+    caption: 'The larger the relative volatility, the further the curve lies above the diagonal.',
+  },
+  'mechanical/X-1301': {
+    figure: 'cubic-isotherm', title: 'Two volumes at one pressure',
+    labels: { P: 'P', ZL: 'Z_L', ZV: 'Z_V', t: 't' },
+    caption: 'The smallest root belongs to the liquid, the largest to the vapour. The one between them has no meaning.',
+  },
+  'mechanical/X-5101': {
+    figure: 'two-films', title: 'Resistance on both sides',
+    labels: { yb: 'y', yi: 'y_i', ci: 'x_i', kg: 'k_y', kl: 'k_x', N: 'N_A' },
+    caption: 'The steeper the fall in a film, the larger its share of the resistance. At the interface both sides are in equilibrium.',
+  },
+  'mechanical/X-5106': {
+    figure: 'stefan-tube', title: 'Evaporation from a tube',
+    labels: { N: 'N_A', z: 'z', p1: 'p_1', p2: 'p_2', v: 'v_L', dz: 'Δ z' },
+    caption: 'The vapour has to find its way through gas at rest. As the level falls, the way gets longer.',
+  },
+  'mechanical/X-5201': {
+    figure: 'two-films', title: 'Reaction in film and bulk',
+    labels: { re: 'E', ci: 'c_i', kl: 'k_L', N: 'N_A' },
+    caption: 'A fast reaction uses the gas up inside the film. A slow one lets most of it through to the bulk.',
+  },
+  'mechanical/X-2004': {
+    figure: 'column-streams', title: 'Column with several streams',
+    labels: { n1: 'n_1', n2: 'n_2', n3: 'n_3', V1: 'V_1', R: 'R', Vb: 'V_b', W: 'W' },
+    caption: 'Every stream changes the flows below it. Number the streams from the top to the bottom.',
+  },
+  'mechanical/X-2007': {
+    figure: 'condenser-reflux', title: 'Top of the column',
+    labels: { V1: 'V_1', V2: 'V_2', Ri: 'R_i', tR: 't_R', R: 'R', D: 'D', Qc: 'Q_c' },
+    caption: 'The cold reflux condenses vapour on the top stage, so more liquid runs down than was pumped back.',
+  },
+  'mechanical/X-2110': {
+    figure: 'column-orders', title: 'Two orders for three substances',
+    labels: { Vd: 'V_d', Vh: 'V_h' },
+    caption: 'With each substance more, the number of orders grows: 2, 5, 14.',
+  },
+  'mechanical/X-2202': {
+    figure: 'batch-still', title: 'Still and its distillate',
+    labels: { W0: 'W_0', x0: 'x_0', xW: 'x_e', D: 'D', xD: 'x_D' },
+    caption: 'The light component boils off first, so the still gets poorer all the time.',
+  },
+  'mechanical/X-2206': {
+    figure: 'batch-cycle', title: 'Temperature over one batch',
+    labels: { t1: 'τ_1', t2: 'τ_2', ti: 'τ_i', tc: 'τ_c', T0: 't_0', Tb: 't_b', Q1: 'Q_1', Q2: 'Q_2' },
+    caption: 'Only the middle part makes distillate. A larger charge spreads the other times over more product.',
+  },
+  'mechanical/X-2309': {
+    figure: 'vapor-curve', title: 'Boiling point at three pressures',
+    labels: { p1: 'P_T', t1: 't_T', p2: 'P_B', t2: 't_B', p3: 'P_m', t3: 't_m' },
+    caption: 'Low on the curve a small pressure loss already means many degrees.',
+  },
+  'mechanical/X-3110': {
+    figure: 'pressure-profile', title: 'Pressure along the column',
+    labels: { P1: 'P_1', P2: 'P_2', dp: 'Δ p', p1: 'p_1', p2: 'p_2', p3: 'p_3' },
+    caption: 'Every section adds its loss. Drawn for a demister, trays and a packing.',
+  },
+  'mechanical/X-5001': {
+    figure: 'absorber-lines', title: 'Operating line and equilibrium',
+    labels: { y1: 'y_1', y2: 'y_2', x1: 'x_1', x2: 'x_2', lu: 'l_u', lm: 'l_m' },
+    caption: 'Drawn in mole ratios, in which the operating line is straight. The dashed line just touches the equilibrium.',
+  },
+  'mechanical/X-5003': {
+    figure: 'absorber-lines', title: 'Driving force in the tower',
+    labels: { y1: 'y_1', y2: 'y_2', x1: 'x_1', x2: 'x_2', lu: 'l_u', lm: 'l_m' },
+    caption: 'The closer the lines, the more transfer units a piece of the tower needs.',
+  },
+  'mechanical/X-5301': {
+    figure: 'absorber-lines', title: 'Equilibrium of a liquid that warms up',
+    labels: { y1: 'y_1', y2: 'y_2', x1: 'x_1', x2: 'x_2', lu: 'l_u', lm: 'l_m' },
+    caption: 'The liquid gets warmer to the right, and its equilibrium bends upwards. That asks for more solvent.',
+  },
+  'mechanical/X-7006': {
+    figure: 'column-flows', title: 'What enters and leaves',
+    labels: { F: 'F', D: 'D', B: 'W', QC: 'Q_C', QR: 'Q_R' },
+    caption: 'Heat enters with the feed and in the reboiler and leaves with the products and in the condenser.',
+  },
+  'mechanical/X-7205': {
+    figure: 'bubble-shift', title: 'Boiling curves at two pressures',
+    labels: { t: 't', tc: 't_c', x: 'x', P: 'P', P0: 'P_0', xa: 'x_a' },
+    caption: 'Drawn for a pressure above the reference. Read on the wrong curve, the tray seems poorer than it is.',
+  },
+  'mechanical/X-7303': {
+    figure: 'loss-over-load', title: 'Pressure loss over load',
+    labels: { F0: 'F_0', dp0: 'Δ p_0', F1: 'F_1', dp1: 'Δ p_1', dpe: 'Δ p_e' },
+    caption: 'A blocked column lies above the clean curve at every load. Near flooding the loss shoots up.',
+  },
+  'mechanical/X-2008': {
+    figure: 'murphree-steps', title: 'Real trays in the x-y diagram',
+    labels: { xD: 'x_D', xF: 'x_F', xW: 'x_W' },
+    caption: 'A tray only reaches the dashed curve, so there are more steps than with ideal trays. The last step is the reboiler.',
+  },
+  'mechanical/X-2010': {
+    figure: 'tangent-pinch', title: 'Line that touches the curve',
+    labels: { xD: 'x_D', xF: 'x_F', xp: 'x_p', yp: 'y_p' },
+    caption: 'The upper line touches the inflected curve before it meets it at the feed. There the stages crowd together.',
+  },
+  'mechanical/X-4001': {
+    figure: 'packed-tower', title: 'Packing with its liquid',
+    labels: { D: 'D', H: 'Z', B: 'u_L' },
+    caption: 'The liquid on the packing takes free volume from the gas.',
+  },
+  'mechanical/X-4002': {
+    figure: 'packing-loads', title: 'Pressure loss over gas velocity',
+    labels: { uS: 'u_S', uF: 'u_F' },
+    caption: 'From the loading point on the gas holds the liquid back. At flooding it no longer runs down.',
+  },
+  'mechanical/X-4003': {
+    figure: 'packed-tower', title: 'Packed column',
+    labels: { D: 'D', H: 'Z', ug: 'u_V', dp: 'p_b' },
+    caption: 'The liquid narrows the way of the gas, and near the wall the packing is looser.',
+  },
+  'mechanical/X-4011': {
+    figure: 'packing-loads', title: 'Room up to flooding',
+    labels: { uF: 'u_F' },
+    caption: 'The load can rise until the gas comes too close to flooding and fall until the packing is no longer wet.',
+  },
+  'mechanical/X-4102': {
+    figure: 'packed-tower', title: 'Transfer in a packing',
+    labels: { D: 'D', H: 'Z', ug: 'm_V', B: 'm_L' },
+    caption: 'The height of the packing is the height of one transfer unit times their number.',
+  },
+  'mechanical/X-6101': {
+    figure: 'scrubber-loop', title: 'Scrubber with its loop',
+    labels: { G: 'G', A: 'm_L', F: 'm_F', W: 'm_W' },
+    caption: 'Fresh water replaces what evaporates and what carries the salt out.',
+  },
+  'mechanical/X-6103': {
+    figure: 'scrubber-loop', title: 'Limestone scrubber',
+    labels: { G: 'm_1', A: 'm_K', F: 'm_F', W: 'm_P' },
+    caption: 'The gypsum grows in the tank and is filtered from the stream that leaves.',
+  },
+  'mechanical/X-6106': {
+    figure: 'scrubber-loop', title: 'Spray tower and tank',
+    labels: { G: 'V_G', L: 'V_L', D: 'D', V: 'V_T' },
+    caption: 'The tank must hold the slurry long enough for the crystals to grow.',
+  },
+  'mechanical/X-6310': {
+    figure: 'packed-tower', title: 'Water stripped with air',
+    labels: { ug: 'Q_G', B: 'Q_W', Z2: 'c_1' },
+    caption: 'What the water loses leaves with the air at the top.',
   },
   'mechanical/S-4001': {
     figure: 'tray-column', title: 'Column with trays',

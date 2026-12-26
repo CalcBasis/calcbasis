@@ -1,0 +1,219 @@
+calculation: mechanical/X-7003
+cases:
+- id: X-7003-V1
+  title: Toluene with nitrogen at 40 °C, chilled to 5 °C
+  kind: hand_calculation
+  source: Vapour pressure from the Antoine equation, then Dalton.
+  inputs:
+    antoine_a: 6.95464
+    antoine_b: 1344.8
+    antoine_c: 219.482
+    pressure_basis: mmHg
+    logarithm: log10
+    temperature_basis: degC
+    inert_flow: 2 kmol/h
+    molar_mass: 92.14 g/mol
+    pressure: 105 kPa
+    temperature: 40 degC
+    colder_temperature: 5 degC
+  expect:
+    no_warnings: true
+    results:
+      partial_pressure:
+        value: 7.88696639
+        unit: kPa
+        rel_tol: 1.0e-06
+      product_fraction:
+        value: 0.0751139656
+        unit: '1'
+        rel_tol: 1.0e-06
+      lost_moles:
+        value: 0.162428586
+        unit: kmol/h
+        rel_tol: 1.0e-06
+      lost_mass:
+        value: 14.96617
+        unit: kg/h
+        rel_tol: 1.0e-06
+      yearly_loss:
+        value: 119.72936
+        unit: t
+        rel_tol: 1.0e-06
+      vent_flow:
+        value: 2.16242859
+        unit: kmol/h
+        rel_tol: 1.0e-06
+      colder_loss:
+        value: 2.17899561
+        unit: kg/h
+        rel_tol: 1.0e-06
+      yearly_saving:
+        value: 102.297395
+        unit: t
+        rel_tol: 1.0e-06
+      saved_share:
+        value: 0.854405261
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: X-7003-V2
+  title: Vacuum column
+  kind: hand_calculation
+  source: At 12 kPa the same gas carries much more.
+  inputs:
+    antoine_a: 6.95464
+    antoine_b: 1344.8
+    antoine_c: 219.482
+    pressure_basis: mmHg
+    logarithm: log10
+    temperature_basis: degC
+    inert_flow: 2 kmol/h
+    molar_mass: 92.14 g/mol
+    pressure: 12 kPa
+    temperature: 30 degC
+    operating_hours: 6000 h
+    liquid_fraction: 0.9
+  expect:
+    no_warnings: true
+    results:
+      partial_pressure:
+        value: 4.399636
+        unit: kPa
+        rel_tol: 1.0e-06
+      product_fraction:
+        value: 0.366636333
+        unit: '1'
+        rel_tol: 1.0e-06
+      lost_moles:
+        value: 1.1577435
+        unit: kmol/h
+        rel_tol: 1.0e-06
+      lost_mass:
+        value: 106.674486
+        unit: kg/h
+        rel_tol: 1.0e-06
+      yearly_loss:
+        value: 640.046916
+        unit: t
+        rel_tol: 1.0e-06
+      vent_flow:
+        value: 3.1577435
+        unit: kmol/h
+        rel_tol: 1.0e-06
+- id: X-7003-B1
+  title: No operation
+  kind: boundary
+  source: No loss per year without operating hours.
+  inputs:
+    antoine_a: 6.95464
+    antoine_b: 1344.8
+    antoine_c: 219.482
+    pressure_basis: mmHg
+    logarithm: log10
+    temperature_basis: degC
+    inert_flow: 2 kmol/h
+    molar_mass: 92.14 g/mol
+    pressure: 105 kPa
+    temperature: 40 degC
+    operating_hours: 0 h
+  expect:
+    results:
+      partial_pressure:
+        value: 7.88696639
+        unit: kPa
+        rel_tol: 1.0e-06
+      product_fraction:
+        value: 0.0751139656
+        unit: '1'
+        rel_tol: 1.0e-06
+      lost_moles:
+        value: 0.162428586
+        unit: kmol/h
+        rel_tol: 1.0e-06
+      lost_mass:
+        value: 14.96617
+        unit: kg/h
+        rel_tol: 1.0e-06
+      yearly_loss:
+        value: 0.0
+        unit: t
+        abs_tol: 1.0e-09
+      vent_flow:
+        value: 2.16242859
+        unit: kmol/h
+        rel_tol: 1.0e-06
+- id: X-7003-B2
+  title: Warm vent under vacuum
+  kind: boundary
+  source: 'More than half of the vent gas is product: warned.'
+  inputs:
+    antoine_a: 6.95464
+    antoine_b: 1344.8
+    antoine_c: 219.482
+    pressure_basis: mmHg
+    logarithm: log10
+    temperature_basis: degC
+    inert_flow: 2 kmol/h
+    molar_mass: 92.14 g/mol
+    pressure: 12 kPa
+    temperature: 45 degC
+  expect:
+    warnings:
+    - rich_vent
+    results:
+      partial_pressure:
+        value: 9.88295999
+        unit: kPa
+        rel_tol: 1.0e-06
+      product_fraction:
+        value: 0.82358
+        unit: '1'
+        rel_tol: 1.0e-06
+      lost_moles:
+        value: 9.33658312
+        unit: kmol/h
+        rel_tol: 1.0e-06
+      lost_mass:
+        value: 860.272769
+        unit: kg/h
+        rel_tol: 1.0e-06
+      yearly_loss:
+        value: 6882.18215
+        unit: t
+        rel_tol: 1.0e-06
+      vent_flow:
+        value: 11.3365831
+        unit: kmol/h
+        rel_tol: 1.0e-06
+- id: X-7003-R1
+  title: Product boils at the vent
+  kind: reject
+  source: At 12 kPa toluene boils at about 52 °C.
+  inputs:
+    antoine_a: 6.95464
+    antoine_b: 1344.8
+    antoine_c: 219.482
+    pressure_basis: mmHg
+    logarithm: log10
+    temperature_basis: degC
+    inert_flow: 2 kmol/h
+    molar_mass: 92.14 g/mol
+    pressure: 12 kPa
+    temperature: 60 degC
+  expect_error: out_of_scope
+- id: X-7003-R2
+  title: Further condenser is warmer
+  kind: reject
+  source: It could not condense anything.
+  inputs:
+    antoine_a: 6.95464
+    antoine_b: 1344.8
+    antoine_c: 219.482
+    pressure_basis: mmHg
+    logarithm: log10
+    temperature_basis: degC
+    inert_flow: 2 kmol/h
+    molar_mass: 92.14 g/mol
+    pressure: 105 kPa
+    temperature: 20 degC
+    colder_temperature: 30 degC
+  expect_error: invalid_value
