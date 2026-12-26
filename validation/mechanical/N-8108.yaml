@@ -1,0 +1,210 @@
+calculation: mechanical/N-8108
+cases:
+- id: N-8108-V1
+  title: Valve with 500 mm² of bellows set to 6 K
+  kind: hand_calculation
+  source: At 10 kPa/K the spring has to hold 60 kPa, which is 30 N on 500 mm².
+  inputs:
+    bellows_area: 500 mm**2
+    superheat: 6.0 delta_degC
+    saturation_slope: 10 kPa/K
+    evaporator_pressure: 350.0 kPa
+  expect:
+    no_warnings: true
+    results:
+      superheat:
+        value: 6.0
+        unit: delta_degC
+        rel_tol: 1.0e-06
+      spring_force:
+        value: 30.0
+        unit: N
+        rel_tol: 1.0e-06
+      pressure_difference:
+        value: 60.0
+        unit: kPa
+        rel_tol: 1.0e-06
+      equalizer_superheat:
+        value: 0.0
+        unit: delta_degC
+        abs_tol: 1.0e-09
+      power_pressure:
+        value: 410.0
+        unit: kPa
+        rel_tol: 1.0e-06
+      bulb_force:
+        value: 205.0
+        unit: N
+        rel_tol: 1.0e-06
+      evaporator_force:
+        value: 175.0
+        unit: N
+        rel_tol: 1.0e-06
+- id: N-8108-V2
+  title: Superheat from a measured spring force
+  kind: hand_calculation
+  source: 40 N on 500 mm² are 80 kPa, which at 10 kPa/K is 8 K.
+  inputs:
+    bellows_area: 500 mm**2
+    spring_force: 40 N
+    saturation_slope: 10 kPa/K
+  expect:
+    no_warnings: true
+    results:
+      superheat:
+        value: 8.0
+        unit: delta_degC
+        rel_tol: 1.0e-06
+      spring_force:
+        value: 40.0
+        unit: N
+        rel_tol: 1.0e-06
+      pressure_difference:
+        value: 80.0
+        unit: kPa
+        rel_tol: 1.0e-06
+      equalizer_superheat:
+        value: 0.0
+        unit: delta_degC
+        abs_tol: 1.0e-09
+- id: N-8108-V3
+  title: Internal equalizer with 20 kPa of loss
+  kind: hand_calculation
+  source: The loss of the evaporator adds 2 K of superheat at 10 kPa/K.
+  inputs:
+    bellows_area: 500 mm**2
+    superheat: 5.0 delta_degC
+    saturation_slope: 10 kPa/K
+    equalizer_loss: 20.0 kPa
+    evaporator_pressure: 300.0 kPa
+  expect:
+    no_warnings: true
+    results:
+      superheat:
+        value: 5.0
+        unit: delta_degC
+        rel_tol: 1.0e-06
+      spring_force:
+        value: 25.0
+        unit: N
+        rel_tol: 1.0e-06
+      pressure_difference:
+        value: 50.0
+        unit: kPa
+        rel_tol: 1.0e-06
+      equalizer_superheat:
+        value: 2.0
+        unit: delta_degC
+        rel_tol: 1.0e-06
+      power_pressure:
+        value: 350.0
+        unit: kPa
+        rel_tol: 1.0e-06
+      bulb_force:
+        value: 175.0
+        unit: N
+        rel_tol: 1.0e-06
+      evaporator_force:
+        value: 150.0
+        unit: N
+        rel_tol: 1.0e-06
+- id: N-8108-B1
+  title: Superheat of exactly 2 K
+  kind: boundary
+  source: At 2 K the calculation does not warn yet.
+  inputs:
+    bellows_area: 400 mm**2
+    superheat: 2.0 delta_degC
+    saturation_slope: 12 kPa/K
+  expect:
+    results:
+      superheat:
+        value: 2.0
+        unit: delta_degC
+        rel_tol: 1.0e-06
+      spring_force:
+        value: 9.6
+        unit: N
+        rel_tol: 1.0e-06
+      pressure_difference:
+        value: 24.0
+        unit: kPa
+        rel_tol: 1.0e-06
+      equalizer_superheat:
+        value: 0.0
+        unit: delta_degC
+        abs_tol: 1.0e-09
+- id: N-8108-P1
+  title: Superheat of 1 K
+  kind: hand_calculation
+  source: Below 2 K the valve hunts.
+  inputs:
+    bellows_area: 400 mm**2
+    superheat: 1.0 delta_degC
+    saturation_slope: 12 kPa/K
+  expect:
+    warnings:
+    - small_superheat
+    results:
+      superheat:
+        value: 1.0
+        unit: delta_degC
+        rel_tol: 1.0e-06
+      spring_force:
+        value: 4.8
+        unit: N
+        rel_tol: 1.0e-06
+      pressure_difference:
+        value: 12.0
+        unit: kPa
+        rel_tol: 1.0e-06
+      equalizer_superheat:
+        value: 0.0
+        unit: delta_degC
+        abs_tol: 1.0e-09
+- id: N-8108-P2
+  title: Superheat of 15 K
+  kind: hand_calculation
+  source: Above 12 K much evaporator surface is wasted.
+  inputs:
+    bellows_area: 400 mm**2
+    superheat: 15.0 delta_degC
+    saturation_slope: 12 kPa/K
+  expect:
+    warnings:
+    - large_superheat
+    results:
+      superheat:
+        value: 15.0
+        unit: delta_degC
+        rel_tol: 1.0e-06
+      spring_force:
+        value: 72.0
+        unit: N
+        rel_tol: 1.0e-06
+      pressure_difference:
+        value: 180.0
+        unit: kPa
+        rel_tol: 1.0e-06
+      equalizer_superheat:
+        value: 0.0
+        unit: delta_degC
+        abs_tol: 1.0e-09
+- id: N-8108-R1
+  title: Force and superheat both given
+  kind: reject
+  source: Only one of the two is allowed.
+  inputs:
+    bellows_area: 500 mm**2
+    spring_force: 40 N
+    superheat: 6.0 delta_degC
+    saturation_slope: 10 kPa/K
+  expect_error: missing_input
+- id: N-8108-R2
+  title: Neither force nor superheat
+  kind: reject
+  source: The spring is not described.
+  inputs:
+    bellows_area: 500 mm**2
+    saturation_slope: 10 kPa/K
+  expect_error: missing_input

@@ -1,0 +1,238 @@
+calculation: mechanical/N-8105
+cases:
+- id: N-8105-V1
+  title: Water chiller from 12 to 7 °C at 2 °C
+  kind: hand_calculation
+  source: A mean difference of 7.21 K over 1500 W/(m²·K) gives 32.4 m² and 60.2 m³/h of water.
+  inputs:
+    cooling_load: 350.0 kW
+    fluid_inlet: 12.0 degC
+    fluid_outlet: 7.0 degC
+    evaporating_temperature: 2.0 degC
+    overall_coefficient: 1500 W/(m**2*K)
+  expect:
+    no_warnings: true
+    results:
+      area:
+        value: 32.3468684
+        unit: m**2
+        rel_tol: 1.0e-06
+      mean_difference:
+        value: 7.2134752
+        unit: delta_degC
+        rel_tol: 1.0e-06
+      mass_flow:
+        value: 16.7184141
+        unit: kg/s
+        rel_tol: 1.0e-06
+      volume_flow:
+        value: 60.1862909
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      fluid_outlet:
+        value: 7.0
+        unit: degC
+        rel_tol: 1.0e-06
+      approach:
+        value: 5.0
+        unit: delta_degC
+        rel_tol: 1.0e-06
+      inlet_difference:
+        value: 10.0
+        unit: delta_degC
+        rel_tol: 1.0e-06
+      heat_flux:
+        value: 10820.2128
+        unit: W/m**2
+        rel_tol: 1.0e-06
+- id: N-8105-V2
+  title: Brine at −10 °C
+  kind: hand_calculation
+  source: Glycol with 3.4 kJ/(kg·K) and 1050 kg/m³, cooled by 4 K.
+  inputs:
+    cooling_load: 120.0 kW
+    fluid: brine
+    fluid_inlet: -6.0 degC
+    fluid_drop: 4.0 delta_degC
+    evaporating_temperature: -15.0 degC
+    overall_coefficient: 600 W/(m**2*K)
+    specific_heat: 3.4 kJ/(kg*K)
+    density: 1050 kg/m**3
+  expect:
+    no_warnings: true
+    results:
+      area:
+        value: 29.3893332
+        unit: m**2
+        rel_tol: 1.0e-06
+      mean_difference:
+        value: 6.80519011
+        unit: delta_degC
+        rel_tol: 1.0e-06
+      mass_flow:
+        value: 8.82352941
+        unit: kg/s
+        rel_tol: 1.0e-06
+      volume_flow:
+        value: 30.2521008
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      fluid_outlet:
+        value: -10.0
+        unit: degC
+        rel_tol: 1.0e-06
+      approach:
+        value: 5.0
+        unit: delta_degC
+        rel_tol: 1.0e-06
+      inlet_difference:
+        value: 9.0
+        unit: delta_degC
+        rel_tol: 1.0e-06
+      heat_flux:
+        value: 4083.11407
+        unit: W/m**2
+        rel_tol: 1.0e-06
+- id: N-8105-V3
+  title: Air cooler of a cold store
+  kind: hand_calculation
+  source: Air of 1.2 kg/m³ cooled from 0 to −4 °C at an evaporating temperature of −8 °C.
+  inputs:
+    cooling_load: 25.0 kW
+    fluid: air
+    fluid_inlet: 0.0 degC
+    fluid_outlet: -4.0 degC
+    evaporating_temperature: -8.0 degC
+    overall_coefficient: 30 W/(m**2*K)
+  expect:
+    no_warnings: true
+    results:
+      area:
+        value: 144.405663
+        unit: m**2
+        rel_tol: 1.0e-06
+      mean_difference:
+        value: 5.77078016
+        unit: delta_degC
+        rel_tol: 1.0e-06
+      mass_flow:
+        value: 6.21272366
+        unit: kg/s
+        rel_tol: 1.0e-06
+      volume_flow:
+        value: 18638.171
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      fluid_outlet:
+        value: -4.0
+        unit: degC
+        rel_tol: 1.0e-06
+      approach:
+        value: 4.0
+        unit: delta_degC
+        rel_tol: 1.0e-06
+      inlet_difference:
+        value: 8.0
+        unit: delta_degC
+        rel_tol: 1.0e-06
+      heat_flux:
+        value: 173.123405
+        unit: W/m**2
+        rel_tol: 1.0e-06
+- id: N-8105-B1
+  title: Approach of exactly 2 K
+  kind: boundary
+  source: At 2 K the calculation still does not warn.
+  inputs:
+    cooling_load: 350.0 kW
+    fluid_inlet: 12.0 degC
+    fluid_outlet: 7.0 degC
+    evaporating_temperature: 5.0 degC
+    overall_coefficient: 1500 W/(m**2*K)
+  expect:
+    results:
+      area:
+        value: 58.4622719
+        unit: m**2
+        rel_tol: 1.0e-06
+      mean_difference:
+        value: 3.991178
+        unit: delta_degC
+        rel_tol: 1.0e-06
+      mass_flow:
+        value: 16.7184141
+        unit: kg/s
+        rel_tol: 1.0e-06
+      volume_flow:
+        value: 60.1862909
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      fluid_outlet:
+        value: 7.0
+        unit: degC
+        rel_tol: 1.0e-06
+      approach:
+        value: 2.0
+        unit: delta_degC
+        rel_tol: 1.0e-06
+      inlet_difference:
+        value: 7.0
+        unit: delta_degC
+        rel_tol: 1.0e-06
+      heat_flux:
+        value: 5986.767
+        unit: W/m**2
+        rel_tol: 1.0e-06
+- id: N-8105-P1
+  title: Water below zero
+  kind: hand_calculation
+  source: An evaporating temperature of −1 °C with water.
+  inputs:
+    cooling_load: 350.0 kW
+    fluid_inlet: 12.0 degC
+    fluid_outlet: 4.0 degC
+    evaporating_temperature: -1.0 degC
+    overall_coefficient: 1500 W/(m**2*K)
+  expect:
+    warnings:
+    - freezing
+    results:
+      approach:
+        value: 5.0
+        unit: delta_degC
+        rel_tol: 1.0e-06
+- id: N-8105-R1
+  title: Evaporating temperature above the water that leaves
+  kind: reject
+  source: 8 °C against 7 °C.
+  inputs:
+    cooling_load: 350.0 kW
+    fluid_inlet: 12.0 degC
+    fluid_outlet: 7.0 degC
+    evaporating_temperature: 8.0 degC
+    overall_coefficient: 1500 W/(m**2*K)
+  expect_error: out_of_scope
+- id: N-8105-R2
+  title: Outlet and drop both given
+  kind: reject
+  source: Only one of the two is allowed.
+  inputs:
+    cooling_load: 350.0 kW
+    fluid_inlet: 12.0 degC
+    fluid_outlet: 7.0 degC
+    evaporating_temperature: 2.0 degC
+    overall_coefficient: 1500 W/(m**2*K)
+    fluid_drop: 5.0 delta_degC
+  expect_error: missing_input
+- id: N-8105-R3
+  title: Brine without its properties
+  kind: reject
+  source: The specific heat and the density are missing.
+  inputs:
+    cooling_load: 100.0 kW
+    fluid: brine
+    fluid_inlet: -5.0 degC
+    fluid_outlet: -10.0 degC
+    evaporating_temperature: -15.0 degC
+    overall_coefficient: 600 W/(m**2*K)
+  expect_error: missing_input

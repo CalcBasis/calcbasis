@@ -239,6 +239,8 @@ HVAC_SYMBOLS = {
     "Δt_j": r"\Delta t_j",
     "ΔP_ri": r"\Delta P_{ri}",
     "Δρ": r"\Delta \rho",
+    "Δt_sh": r"\Delta t_{sh}",
+    "Δt_sc": r"\Delta t_{sc}",
 }
 
 HVAC = {
@@ -1655,6 +1657,30 @@ HVAC = {
             r"w = \frac{G}{3600 \, f_w}",
         ],
     },
+    "mechanical/N-5103": {
+        "group": "air-conditioning-processes",
+        "slug": "n-5103-fin-coil-air-side",
+        "featured_case": "N-5103-V1",
+        "guidance": (
+            "Use this for the air side of a coil or of a condenser. For the capacity of the whole coil "
+            "use mechanical/N-5101."
+        ),
+        "formulas_latex": [
+            r"A_b = \frac{\pi d_o (D - t)}{D B}, \quad A_f = \frac{2}{D} \left( C - \frac{\pi d_o^2}{4 B} \right), \quad A_o = A_b + A_f",
+            r"A_c = \frac{D - t}{D} \left( 1 - \frac{d_o}{B} \right), \quad D_h = \frac{4 C A_c}{A_o}",
+            r"A_i = \frac{\pi d_i}{B}",
+            r"V_c = \frac{V_f}{A_c}, \quad Re = \frac{\rho V_c D_h}{\mu}",
+            r"Nu = 0.117 \, Re^{0.65} Pr^{1/3}, \quad h_o = \frac{Nu \lambda}{D_h}",
+            r"h_s = 38 \, V_f^{0.5}",
+            r"\Delta p = N \, a(n_f) \, V_f^{1.56}, \quad n_f = \frac{1000}{D}",
+            r"V_{max} = \frac{V_f B}{B - d_o}",
+            r"Re = \frac{\rho V_{max} d_o}{\mu}, \quad Nu = C_g Re^n Pr^{1/3}, \quad h_o = \frac{Nu \lambda}{d_o}",
+            r"f = Re^{-0.15} \left[ 0.176 + \frac{0.32 \, b}{(a - 1)^{0.43} + 1.13/b} \right]",
+            r"f = Re^{-0.16} \left[ 1.0 + \frac{0.47}{(a - 1)^{1.08}} \right], \quad a = \frac{B}{d_o}, \ b = \frac{C}{d_o}",
+            r"\Delta p = \frac{f N \rho V_{max}^2}{2}",
+            r"A_t = A_o N A_{fr}, \quad V = 3600 \, V_f A_{fr}",
+        ],
+    },
     "mechanical/N-5108": {
         "group": "air-conditioning-processes",
         "slug": "n-5108-indirect-evaporative-cooling",
@@ -2630,6 +2656,40 @@ HVAC = {
             r"COP_2 = \eta_{II} \, COP_{C2}",
         ],
     },
+    "mechanical/N-8003": {
+        "group": "refrigeration-heat-pumps",
+        "slug": "n-8003-two-stage-intercooling",
+        "featured_case": "N-8003-V1",
+        "guidance": (
+            "Use this for a cycle that compresses in two stages with a flash vessel. For one stage use "
+            "mechanical/N-8001."
+        ),
+        "formulas_latex": [
+            r"p_i = \sqrt{p_e p_c}",
+            r"r_L = \frac{p_i}{p_e}, \quad r_H = \frac{p_c}{p_i}, \quad r = \frac{p_c}{p_e}",
+            r"m_L = \frac{Q_e}{h_1 - h_7}",
+            r"f_m = \frac{m_H}{m_L} = \frac{h_2 - h_7}{h_3 - h_5}",
+            r"W = m_L (h_2 - h_1) + m_H (h_4 - h_3)",
+            r"Q_c = m_H (h_4 - h_5)",
+            r"COP = \frac{Q_e}{W}",
+            r"x_f = \frac{m_H - m_L}{m_H}",
+        ],
+    },
+    "mechanical/N-8005": {
+        "group": "refrigeration-heat-pumps",
+        "slug": "n-8005-liquid-suction-exchanger",
+        "featured_case": "N-8005-V1",
+        "guidance": ("Use this for a suction line heat exchanger. For the cycle around it use mechanical/N-8001."),
+        "formulas_latex": [
+            r"C_v = m_r c_v, \quad C_l = m_r c_l, \quad C_{min} = \min (C_v, C_l)",
+            r"Q_{max} = C_{min} (t_3 - t_1), \quad Q_x = \varepsilon Q_{max}",
+            r"q_x = \frac{Q_x}{m_r}",
+            r"\Delta t_{sh} = \frac{Q_x}{C_v}, \quad t_{1x} = t_1 + \Delta t_{sh}",
+            r"\Delta t_{sc} = \frac{Q_x}{C_l}, \quad t_{3x} = t_3 - \Delta t_{sc}",
+            r"q_{ex} = q_e + q_x",
+            r"COP_x = \frac{q_{ex}}{w + q_x}, \quad g_q = \frac{q_x}{q_e}",
+        ],
+    },
     "mechanical/N-8006": {
         "group": "refrigeration-heat-pumps",
         "slug": "n-8006-volumetric-efficiency",
@@ -2647,6 +2707,56 @@ HVAC = {
             r"V_e = \eta_v V_{sw}",
             r"V_{sn} = \frac{V_w}{\eta_v}",
             r"D_n = \left( \frac{4 \cdot 60 \, V_{sn}}{\pi \theta n N} \right)^{1/3}, \quad \theta = \frac{L}{D} \ \text{or} \ 1",
+        ],
+    },
+    "mechanical/N-8007": {
+        "group": "refrigeration-heat-pumps",
+        "slug": "n-8007-compressor-discharge-temperature",
+        "featured_case": "N-8007-V1",
+        "guidance": (
+            "Use this to see how hot the discharge gets. For the work of the compressor use mechanical/N-8001."
+        ),
+        "formulas_latex": [
+            r"r_p = \frac{p_c}{p_e}",
+            r"n_e = \frac{\gamma - 1}{\gamma}",
+            r"T_{ds} = T_e \, r_p^{n_e}",
+            r"T_d = T_e + \frac{T_{ds} - T_e}{\eta_s}",
+            r"\Delta t_d = t_d - t_e",
+            r"\Delta t_m = t_{lim} - t_d",
+        ],
+    },
+    "mechanical/N-8008": {
+        "group": "refrigeration-heat-pumps",
+        "slug": "n-8008-compressor-map-polynomial",
+        "featured_case": "N-8008-V1",
+        "guidance": (
+            "Use this with the coefficients that the maker publishes. For the whole system use mechanical/N-8009."
+        ),
+        "formulas_latex": [
+            r"X = C_1 + C_2 S + C_3 D + C_4 S^2 + C_5 S D + C_6 D^2",
+            r"\qquad + \, C_7 S^3 + C_8 D S^2 + C_9 S D^2 + C_{10} D^3",
+            r"S, D \ \text{in} \ ^\circ \text{F (ahri) or} \ ^\circ \text{C (si)}",
+            r"COP = \frac{Q_e}{P}, \quad EER = 3.412 \, COP",
+            r"q_e = \frac{3600 \, Q_e}{m_r}",
+            r"\Delta t = D - S",
+        ],
+    },
+    "mechanical/N-8009": {
+        "group": "refrigeration-heat-pumps",
+        "slug": "n-8009-system-balance-point",
+        "featured_case": "N-8009-V1",
+        "guidance": (
+            "Use this to find where the three characteristics meet. For one working point of the "
+            "compressor use mechanical/N-8008."
+        ),
+        "formulas_latex": [
+            r"Q_{cp} = a_1 + a_2 t_e + a_3 t_e^2 + a_4 t_c + a_5 t_c^2",
+            r"\qquad + \, a_6 t_e t_c + a_7 t_e^2 t_c + a_8 t_e t_c^2 + a_9 t_e^2 t_c^2",
+            r"Q_{cd} = G (t_c - t_{wi})",
+            r"Q_{ev} = c_0 (t_{bi} - t_e) + c_1 (t_{bi} - t_e)^2",
+            r"Q_{cp} = Q_{cd} = Q_{ev}",
+            r"COP = \frac{Q_e}{W}",
+            r"Q_c = Q_e + W",
         ],
     },
     "mechanical/N-8101": {
@@ -2668,6 +2778,107 @@ HVAC = {
             r"\Delta t_m = \frac{Q_c}{UA}",
         ],
     },
+    "mechanical/N-8102": {
+        "group": "refrigeration-heat-pumps",
+        "slug": "n-8102-air-cooled-condenser",
+        "featured_case": "N-8102-V1",
+        "guidance": ("Use this for a condenser cooled by air. For one cooled by water use mechanical/N-8103."),
+        "formulas_latex": [
+            r"Q_c = Q_e + W = HRR \cdot Q_e, \quad HRR = 1 + \frac{1}{COP}",
+            r"m_a = \frac{Q_c}{c_{pa} \Delta t_a}, \quad V_a = \frac{3600 \, m_a}{\rho_a}",
+            r"t_o = t_i + \Delta t_a",
+            r"\Delta t_m = \frac{t_o - t_i}{\ln \frac{t_c - t_i}{t_c - t_o}}",
+            r"A_o = \frac{Q_c}{U_o \Delta t_m}",
+            r"A_{fr} = \frac{V_a}{3600 \, V_f}",
+        ],
+    },
+    "mechanical/N-8103": {
+        "group": "refrigeration-heat-pumps",
+        "slug": "n-8103-water-cooled-condenser",
+        "featured_case": "N-8103-V1",
+        "guidance": (
+            "Use this for a shell and tube or another water cooled condenser. For an air cooled one use "
+            "mechanical/N-8102."
+        ),
+        "formulas_latex": [
+            r"Q_c = Q_e + W = HRR \cdot Q_e",
+            r"m_w = \frac{Q_c}{c_{pw} \Delta t_w}, \quad V_w = 3.6 \, m_w",
+            r"t_{wo} = t_{wi} + \Delta t_w",
+            r"\Delta t_m = \frac{t_{wo} - t_{wi}}{\ln \frac{t_c - t_{wi}}{t_c - t_{wo}}}",
+            r"A_o = \frac{Q_c}{U_o \Delta t_m}",
+            r"n_t = \frac{4 \, m_w}{1000 \, \pi d_i^2 v_w}",
+            r"\Delta t_2 = t_c - t_{wo}",
+        ],
+    },
+    "mechanical/N-8105": {
+        "group": "refrigeration-heat-pumps",
+        "slug": "n-8105-evaporator-area",
+        "featured_case": "N-8105-V1",
+        "guidance": (
+            "Use this for a chiller or brine evaporator. For a coil that also dries the air use mechanical/N-5101."
+        ),
+        "formulas_latex": [
+            r"Q_e = m_b c_p (t_{bi} - t_{bo})",
+            r"\Delta t_m = \frac{t_{bi} - t_{bo}}{\ln \frac{t_{bi} - t_e}{t_{bo} - t_e}}",
+            r"A_o = \frac{Q_e}{U_o \Delta t_m}",
+            r"V_b = \frac{3600 \, m_b}{\rho}",
+            r"q_o = \frac{Q_e}{A_o}",
+            r"\Delta t_1 = t_{bi} - t_e, \quad \Delta t_2 = t_{bo} - t_e",
+        ],
+    },
+    "mechanical/N-8106": {
+        "group": "refrigeration-heat-pumps",
+        "slug": "n-8106-capillary-tube-length",
+        "featured_case": "N-8106-V1",
+        "guidance": (
+            "Use this to size a capillary tube from a property table. For a valve instead use mechanical/N-8108."
+        ),
+        "formulas_latex": [
+            r"G = \frac{4 \, m_r}{\pi D^2}",
+            r"x_i = \frac{h_0 - h_{f,i}}{h_{g,i} - h_{f,i}}, \quad v_i = x_i v_{g,i} + (1 - x_i) v_{f,i}",
+            r"\mu_i = x_i \mu_{g,i} + (1 - x_i) \mu_{f,i}, \quad Re_i = \frac{G D}{\mu_i}",
+            r"f_i = 0.32 \, Re_i^{-0.25}, \quad V_i = G v_i",
+            r"\Delta L_i = \frac{(p_i - p_{i+1}) - G (V_{i+1} - V_i)}{\frac{G}{2D} \cdot \frac{f_i V_i + f_{i+1} V_{i+1}}{2}}",
+            r"L = \sum \Delta L_i",
+            r"\text{choked:} \ (p_i - p_{i+1}) \le G (V_{i+1} - V_i)",
+            r"L_{sc} = \frac{\Delta p_{sc}}{\frac{G}{2D} f_0 V_0}",
+        ],
+    },
+    "mechanical/N-8107": {
+        "group": "refrigeration-heat-pumps",
+        "slug": "n-8107-orifice-flow",
+        "featured_case": "N-8107-V1",
+        "guidance": (
+            "Use this for a fixed orifice or for a valve at a known opening. For the superheat that opens "
+            "a valve use mechanical/N-8108."
+        ),
+        "formulas_latex": [
+            r"A_2 = \frac{\pi d_2^2}{4}, \quad \beta = \frac{d_2}{d_1}",
+            r"M = \frac{1}{\sqrt{1 - \beta^4}}",
+            r"K = C_D M",
+            r"\Delta P = P_1 - P_2",
+            r"m_r = K \rho_1 Y A_2 \sqrt{\frac{2 \Delta P}{\rho_1}}",
+            r"V_2 = \frac{m_r}{\rho_1 A_2}",
+            r"m_n = \frac{Q_e}{q_e}",
+        ],
+    },
+    "mechanical/N-8108": {
+        "group": "refrigeration-heat-pumps",
+        "slug": "n-8108-thermostatic-expansion-valve",
+        "featured_case": "N-8108-V1",
+        "guidance": (
+            "Use this to set the superheat of a thermostatic expansion valve. For the flow through its "
+            "orifice use mechanical/N-8107."
+        ),
+        "formulas_latex": [
+            r"F_p = A_b P_p, \quad F_e = A_b P_e",
+            r"F_s = F_p - F_e = A_b (P_p - P_e)",
+            r"\Delta P = \frac{F_s}{A_b}",
+            r"\Delta t_s = \frac{\Delta P}{s_p}",
+            r"P_p = P_e + \Delta P",
+            r"\Delta t_v = \frac{\Delta p_v}{s_p}",
+        ],
+    },
     "mechanical/N-8109": {
         "group": "refrigeration-heat-pumps",
         "slug": "n-8109-refrigerant-line",
@@ -2685,6 +2896,43 @@ HVAC = {
             r"\beta = \beta_s \ \text{or} \ \frac{r_e}{(t_e + 273.15) \, \Delta v_e}",
             r"\Delta t_s = \frac{\Delta p}{\beta}",
             r"u = \frac{\Delta t_s}{\Delta t_a}",
+        ],
+    },
+    "mechanical/N-8112": {
+        "group": "refrigeration-heat-pumps",
+        "slug": "n-8112-static-head-evaporation",
+        "featured_case": "N-8112-V1",
+        "guidance": (
+            "Use this for a flooded evaporator or a riser of liquid refrigerant. For the pipe loss itself "
+            "use the piping calculations."
+        ),
+        "formulas_latex": [
+            r"\Delta p_s = \frac{\rho_l (1 - \alpha_v) g H}{1000}",
+            r"\Delta p_n = \Delta p_s - \Delta p_f",
+            r"\Delta t_s = \frac{\Delta p_n}{s_p}",
+            r"t_b = t_e + \Delta t_s",
+            r"t_m = t_e + \frac{\Delta t_s}{2}",
+            r"\Delta Q = \frac{U_o A_o \Delta t_s}{2000}",
+        ],
+    },
+    "mechanical/N-8201": {
+        "group": "refrigeration-heat-pumps",
+        "slug": "n-8201-absorption-cycle-balance",
+        "featured_case": "N-8201-V1",
+        "guidance": (
+            "Use this for a single-effect lithium bromide chiller with enthalpies from a chart. For a "
+            "compression cycle use mechanical/N-8001."
+        ),
+        "formulas_latex": [
+            r"m_r = \frac{Q_e}{h_{10} - h_8}",
+            r"f = \frac{m_d}{m_r} = \frac{x_s}{x_s - x_w}",
+            r"m_d = f m_r, \quad m_c = m_d - m_r",
+            r"h_2 = h_1 + \frac{Q_x}{m_d}, \quad h_4 = h_3 - \frac{Q_x}{m_c}",
+            r"Q_g = m_r h_7 + m_c h_3 - m_d h_2",
+            r"Q_a = m_r h_{10} + m_c h_4 - m_d h_1",
+            r"Q_c = m_r (h_7 - h_8)",
+            r"COP = \frac{Q_e}{Q_g}",
+            r"e_b = \frac{Q_g + Q_e + W_p - Q_a - Q_c}{Q_g}",
         ],
     },
     "mechanical/N-8204": {
@@ -2723,6 +2971,43 @@ HVAC = {
             r"s_h = \min \left( \frac{Q_{hp}}{Q_d}, \ 1 \right)",
         ],
     },
+    "mechanical/N-8206": {
+        "group": "refrigeration-heat-pumps",
+        "slug": "n-8206-seasonal-cop-bins",
+        "featured_case": "N-8206-V1",
+        "guidance": (
+            "Use this for a season split into bins of outdoor temperature. For one working point use mechanical/N-8205."
+        ),
+        "formulas_latex": [
+            r"Q_j \tau_j \ \text{per bin, covered} \ \min (Q_j, C_j) \tau_j",
+            r"X_j = \min \left( 1, \frac{Q_j}{C_j} \right), \quad PLF_j = 1 - C_d (1 - X_j)",
+            r"E_{hp,j} = \frac{\min (Q_j, C_j) \tau_j}{COP_j \, PLF_j}",
+            r"Q_{aux,j} = \max (0, Q_j - C_j) \tau_j, \quad E_{aux,j} = \frac{Q_{aux,j}}{\eta_b}",
+            r"SCOP = \frac{\sum Q_j \tau_j}{\sum E_{hp,j} + \sum E_{aux,j}}",
+            r"COP_s = \frac{\sum \min (Q_j, C_j) \tau_j}{\sum E_{hp,j}}",
+            r"t_{bal}: \ Q_j - C_j = 0",
+            r"h_f = \frac{Q_t}{\max C_j}",
+        ],
+    },
+    "mechanical/N-8207": {
+        "group": "refrigeration-heat-pumps",
+        "slug": "n-8207-water-loop-heat-pump",
+        "featured_case": "N-8207-V1",
+        "guidance": (
+            "Use this for a water loop heat pump system by clause 5.13.6 of the technical measures. For "
+            "the tower use mechanical/N-9001."
+        ),
+        "formulas_latex": [
+            r"N_r = \frac{Q_r}{COP} \ \text{or} \ 0.25 \, Q_r",
+            r"N_L = \frac{Q_L}{EER} \ \text{or} \ 0.3 \, Q_L",
+            r"Q_{ex} = Q_r - N_r, \quad Q_{in} = Q_L + N_L",
+            r"Q = Q_r - N_r \ \text{or} \ Q = 0.75 \, Q_r",
+            r"Q = Q_r - (Q_L + N_L + N_r) \ \text{or} \ Q = 0.75 \, Q_r - 1.3 \, Q_L",
+            r"Q_{rej} = Q_s \left( 1 + \frac{1}{EER_s} \right)",
+            r"\Delta t = \frac{Q}{1.163 \, V_w}",
+            r"\Delta t_a = t_{wh} - t_{wl}",
+        ],
+    },
     "mechanical/N-8208": {
         "group": "refrigeration-heat-pumps",
         "slug": "n-8208-source-water",
@@ -2738,6 +3023,53 @@ HVAC = {
             r"t_2 = t_1 - \Delta t \ \text{(heating)}, \ t_1 + \Delta t \ \text{(cooling)}",
             r"u = \frac{G}{G_a}",
             r"Q_{max} = \frac{Q}{u}",
+        ],
+    },
+    "mechanical/N-8209": {
+        "group": "refrigeration-heat-pumps",
+        "slug": "n-8209-ground-heat-balance",
+        "featured_case": "N-8209-V1",
+        "guidance": (
+            "Use this to check the yearly balance of the ground. For the length of the boreholes use mechanical/H-6202."
+        ),
+        "formulas_latex": [
+            r"E_{in} = Q_c \left( 1 + \frac{1}{EER} \right) - Q_o",
+            r"E_{out} = Q_h \left( 1 - \frac{1}{COP} \right) + Q_w \left( 1 - \frac{1}{COP_w} \right)",
+            r"E_{im} = E_{in} - E_{out}",
+            r"r_{im} = \frac{E_{im}}{\max (E_{in}, E_{out})}",
+            r"e_m = \frac{E_{im}}{L_b}, \quad q_m = \frac{1000 \, E_{im}}{8760 \, L_b}",
+            r"Q_x = \frac{E_{im}}{1 + 1/EER}, \quad Q_y = \frac{- E_{im}}{1 - 1/COP}",
+        ],
+    },
+    "mechanical/N-8210": {
+        "group": "refrigeration-heat-pumps",
+        "slug": "n-8210-heat-recovery-chiller",
+        "featured_case": "N-8210-V1",
+        "guidance": ("Use this for a chiller that also makes hot water. To compare the plants use mechanical/N-8211."),
+        "formulas_latex": [
+            r"W = \frac{Q_e}{EER}",
+            r"Q_c = Q_e + W",
+            r"Q_r = Q_c \ \text{or} \ s_d Q_c",
+            r"Q_u = \min (Q_r, Q_d)",
+            r"Q_t = Q_c - Q_u",
+            r"V_w = \frac{3.6 \, Q_u}{4.187 (t_{wo} - t_{wi})}",
+            r"COP_t = \frac{Q_e + Q_u}{W}, \quad COP_h = \frac{Q_u}{W}",
+            r"Q_f = \frac{Q_u}{\eta_b}, \quad s_r = \frac{Q_u}{Q_c}",
+        ],
+    },
+    "mechanical/N-8211": {
+        "group": "refrigeration-heat-pumps",
+        "slug": "n-8211-primary-energy-ratio",
+        "featured_case": "N-8211-V1",
+        "guidance": (
+            "Use this to compare plants on the primary energy they use. For the season of a heat pump use "
+            "mechanical/N-8206."
+        ),
+        "formulas_latex": [
+            r"E_s = \sum E_i, \quad E_p = \sum f_i E_i",
+            r"PER = \frac{Q_u}{E_p}, \quad \eta_s = \frac{Q_u}{E_s}",
+            r"m_c = \sum e_i E_i, \quad e_u = \frac{m_c}{Q_u}",
+            r"E_{sv} = E_{ref} - E_p, \quad s_{sv} = \frac{E_{sv}}{E_{ref}}",
         ],
     },
     "mechanical/N-8301": {

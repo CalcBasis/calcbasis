@@ -1,0 +1,227 @@
+calculation: mechanical/N-8008
+cases:
+- id: N-8008-V1
+  title: R-404A compressor of the AREP report at 20 °F and 120 °F
+  kind: published
+  source: 'Table B1 of the ORNL report with the measured point of its table 4: 23 192 Btu/h, 3 278 W and 484.5 lb/h.'
+  inputs:
+    capacity_coefficients: &id001
+    - coefficient: 30880.0
+    - coefficient: 622.1
+    - coefficient: -131.6
+    - coefficient: 7.741
+    - coefficient: -1.477
+    - coefficient: 0.2145
+    - coefficient: 0.0166
+    - coefficient: -0.0432
+    - coefficient: -0.007036
+    - coefficient: -0.001725
+    power_coefficients: &id002
+    - coefficient: 62.63
+    - coefficient: -16.5
+    - coefficient: 38.93
+    - coefficient: -0.2541
+    - coefficient: 0.3893
+    - coefficient: -0.2707
+    - coefficient: -0.001536
+    - coefficient: 0.002238
+    - coefficient: -0.001395
+    - coefficient: 0.001302
+    flow_coefficients: &id003
+    - coefficient: 309.9
+    - coefficient: 7.418
+    - coefficient: 0.5118
+    - coefficient: 0.08551
+    - coefficient: -0.001984
+    - coefficient: -0.005002
+    - coefficient: 0.0005737
+    - coefficient: -0.0001864
+    - coefficient: 8.731e-06
+    - coefficient: 6.149e-06
+    suction_dew_point: -6.666667 degC
+    discharge_dew_point: 48.888889 degC
+  expect:
+    no_warnings: true
+    results:
+      capacity:
+        value: 6.79690426
+        unit: kW
+        rel_tol: 0.005
+      power:
+        value: 3.278
+        unit: kW
+        rel_tol: 0.005
+      mass_flow:
+        value: 219.765503
+        unit: kg/h
+        rel_tol: 0.005
+- id: N-8008-V2
+  title: The same compressor at 0 °F and 110 °F
+  kind: published
+  source: Measured 16 737 Btu/h at that point; the polynomial gives 16 703 Btu/h.
+  inputs:
+    capacity_coefficients: *id001
+    power_coefficients: *id002
+    flow_coefficients: *id003
+    suction_dew_point: -17.777778 degC
+    discharge_dew_point: 43.333333 degC
+  expect:
+    no_warnings: true
+    results:
+      capacity:
+        value: 4.9051305
+        unit: kW
+        rel_tol: 0.005
+      lift:
+        value: 61.111111
+        unit: delta_degC
+        rel_tol: 1.0e-06
+      power:
+        value: 2.80242198
+        unit: kW
+        rel_tol: 1.0e-06
+      mass_flow:
+        value: 142.363647
+        unit: kg/h
+        rel_tol: 1.0e-06
+      cop:
+        value: 1.74681233
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: N-8008-V3
+  title: Coefficients in the SI scale
+  kind: hand_calculation
+  source: With the scale si the temperatures go in as °C and the capacity comes out in W.
+  inputs:
+    scale: si
+    suction_dew_point: -10.0 degC
+    discharge_dew_point: 45.0 degC
+    capacity_coefficients:
+    - coefficient: 20000.0
+    - coefficient: 500.0
+    - coefficient: -120.0
+    - coefficient: 6.0
+    - coefficient: -1.2
+    - coefficient: 0.2
+    - coefficient: 0.0
+    - coefficient: 0.0
+    - coefficient: 0.0
+    - coefficient: 0.0
+    power_coefficients:
+    - coefficient: 4000.0
+    - coefficient: -50.0
+    - coefficient: 180.0
+    - coefficient: 0.0
+    - coefficient: 0.0
+    - coefficient: 0.0
+    - coefficient: 0.0
+    - coefficient: 0.0
+    - coefficient: 0.0
+    - coefficient: 0.0
+  expect:
+    no_warnings: true
+    results:
+      lift:
+        value: 55.0
+        unit: delta_degC
+        rel_tol: 1.0e-06
+      capacity:
+        value: 11.145
+        unit: kW
+        rel_tol: 1.0e-06
+      power:
+        value: 12.6
+        unit: kW
+        rel_tol: 1.0e-06
+      cop:
+        value: 0.88452381
+        unit: '1'
+        rel_tol: 1.0e-06
+      eer:
+        value: 3.01812052
+        unit: Btu/(W*h)
+        rel_tol: 1.0e-06
+- id: N-8008-V4
+  title: Capacity alone
+  kind: hand_calculation
+  source: Only the ten coefficients of the capacity are given, so there is no coefficient of performance.
+  inputs:
+    capacity_coefficients:
+    - coefficient: 30880.0
+    - coefficient: 622.1
+    - coefficient: -131.6
+    - coefficient: 7.741
+    - coefficient: -1.477
+    - coefficient: 0.2145
+    - coefficient: 0.0166
+    - coefficient: -0.0432
+    - coefficient: -0.007036
+    - coefficient: -0.001725
+    suction_dew_point: -12.222222 degC
+    discharge_dew_point: 54.444444 degC
+  expect:
+    no_warnings: true
+    results:
+      lift:
+        value: 66.666666
+        unit: delta_degC
+        rel_tol: 1.0e-06
+      capacity:
+        value: 4.96700991
+        unit: kW
+        rel_tol: 1.0e-06
+- id: N-8008-B1
+  title: Suction and discharge one kelvin apart
+  kind: boundary
+  source: The smallest lift that the calculation allows.
+  inputs:
+    capacity_coefficients: *id001
+    power_coefficients: *id002
+    flow_coefficients: *id003
+    suction_dew_point: 20.0 degC
+    discharge_dew_point: 21.0 degC
+  expect:
+    results:
+      lift:
+        value: 1.0
+        unit: delta_degC
+        rel_tol: 1.0e-06
+- id: N-8008-R1
+  title: Discharge below the suction
+  kind: reject
+  source: The compressor would not raise the pressure.
+  inputs:
+    capacity_coefficients: *id001
+    power_coefficients: *id002
+    flow_coefficients: *id003
+    suction_dew_point: 20.0 degC
+    discharge_dew_point: 10.0 degC
+  expect_error: out_of_scope
+- id: N-8008-R2
+  title: No coefficients at all
+  kind: reject
+  source: Neither capacity, power nor flow.
+  inputs:
+    suction_dew_point: -5.0 degC
+    discharge_dew_point: 40.0 degC
+  expect_error: missing_input
+- id: N-8008-R3
+  title: Point far outside the map
+  kind: reject
+  source: The polynomial turns over and gives a negative capacity.
+  inputs:
+    scale: si
+    suction_dew_point: -60.0 degC
+    discharge_dew_point: 80.0 degC
+    capacity_coefficients:
+    - coefficient: 100.0
+    - coefficient: 10.0
+    - coefficient: -5.0
+    - coefficient: 0.0
+    - coefficient: 0.0
+    - coefficient: 0.0
+    - coefficient: 0.0
+    - coefficient: 0.0
+    - coefficient: 0.0
+    - coefficient: 0.0
+  expect_error: out_of_scope

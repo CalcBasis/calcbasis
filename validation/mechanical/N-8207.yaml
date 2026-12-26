@@ -1,0 +1,264 @@
+calculation: mechanical/N-8207
+cases:
+- id: N-8207-V1
+  title: Building without interior zones, formula 5.13.6-1
+  kind: published
+  source: 'Q = Q_r − N_r with N_r = Q_r/COP: 400 − 100 = 300 kW at a COP of 4.'
+  inputs:
+    heating_load: 400.0 kW
+    heat_pump_cop: 4.0
+    loop_flow: 60 m**3/h
+  expect:
+    no_warnings: true
+    results:
+      loop_heat:
+        value: 300.0
+        unit: kW
+        rel_tol: 1.0e-06
+      extracted:
+        value: 300.0
+        unit: kW
+        rel_tol: 1.0e-06
+      rejected_in_winter:
+        value: 0.0
+        unit: kW
+        abs_tol: 1.0e-09
+      heating_power:
+        value: 100.0
+        unit: kW
+        rel_tol: 1.0e-06
+      cooling_power:
+        value: 0.0
+        unit: kW
+        abs_tol: 1.0e-09
+      loop_range:
+        value: 20.0
+        unit: delta_degC
+        rel_tol: 1.0e-06
+      share_of_load:
+        value: 0.75
+        unit: '1'
+        rel_tol: 1.0e-06
+      winter_change:
+        value: 4.29922614
+        unit: delta_degC
+        rel_tol: 1.0e-06
+- id: N-8207-V2
+  title: Interior zones that cool in winter, formula 5.13.6-3
+  kind: published
+  source: Q = Q_r − (Q_L + N_L + N_r) = 400 − (120 + 40 + 100) = 140 kW.
+  inputs:
+    heating_load: 400.0 kW
+    interior_load: 120.0 kW
+    heat_pump_cop: 4.0
+    heat_pump_eer: 3.0
+    loop_flow: 60 m**3/h
+  expect:
+    no_warnings: true
+    results:
+      loop_heat:
+        value: 140.0
+        unit: kW
+        rel_tol: 1.0e-06
+      extracted:
+        value: 300.0
+        unit: kW
+        rel_tol: 1.0e-06
+      rejected_in_winter:
+        value: 160.0
+        unit: kW
+        rel_tol: 1.0e-06
+      heating_power:
+        value: 100.0
+        unit: kW
+        rel_tol: 1.0e-06
+      cooling_power:
+        value: 40.0
+        unit: kW
+        rel_tol: 1.0e-06
+      loop_range:
+        value: 20.0
+        unit: delta_degC
+        rel_tol: 1.0e-06
+      share_of_load:
+        value: 0.35
+        unit: '1'
+        rel_tol: 1.0e-06
+      winter_change:
+        value: 2.00630553
+        unit: delta_degC
+        rel_tol: 1.0e-06
+- id: N-8207-V3
+  title: The estimate of formulas 5.13.6-2 and 5.13.6-4
+  kind: published
+  source: 0.75·400 − 1.3·120 = 144 kW, with the shares 0.25 and 0.3 for the power.
+  inputs:
+    method: estimate
+    heating_load: 400.0 kW
+    interior_load: 120.0 kW
+  expect:
+    no_warnings: true
+    results:
+      loop_heat:
+        value: 144.0
+        unit: kW
+        rel_tol: 1.0e-06
+      extracted:
+        value: 300.0
+        unit: kW
+        rel_tol: 1.0e-06
+      rejected_in_winter:
+        value: 156.0
+        unit: kW
+        rel_tol: 1.0e-06
+      heating_power:
+        value: 100.0
+        unit: kW
+        rel_tol: 1.0e-06
+      cooling_power:
+        value: 36.0
+        unit: kW
+        rel_tol: 1.0e-06
+      loop_range:
+        value: 20.0
+        unit: delta_degC
+        rel_tol: 1.0e-06
+      share_of_load:
+        value: 0.36
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: N-8207-V4
+  title: With the summer heat rejection
+  kind: hand_calculation
+  source: Q_rej = 500·(1 + 1/5) = 600 kW, which the tower has to give off.
+  inputs:
+    heating_load: 400.0 kW
+    heat_pump_cop: 4.0
+    summer_load: 500.0 kW
+    summer_eer: 5.0
+    loop_flow: 90 m**3/h
+  expect:
+    no_warnings: true
+    results:
+      loop_heat:
+        value: 300.0
+        unit: kW
+        rel_tol: 1.0e-06
+      extracted:
+        value: 300.0
+        unit: kW
+        rel_tol: 1.0e-06
+      rejected_in_winter:
+        value: 0.0
+        unit: kW
+        abs_tol: 1.0e-09
+      heating_power:
+        value: 100.0
+        unit: kW
+        rel_tol: 1.0e-06
+      cooling_power:
+        value: 0.0
+        unit: kW
+        abs_tol: 1.0e-09
+      loop_range:
+        value: 20.0
+        unit: delta_degC
+        rel_tol: 1.0e-06
+      share_of_load:
+        value: 0.75
+        unit: '1'
+        rel_tol: 1.0e-06
+      summer_rejection:
+        value: 600.0
+        unit: kW
+        rel_tol: 1.0e-06
+      winter_change:
+        value: 2.86615076
+        unit: delta_degC
+        rel_tol: 1.0e-06
+      summer_change:
+        value: 5.73230152
+        unit: delta_degC
+        rel_tol: 1.0e-06
+- id: N-8207-B1
+  title: Interior zones that carry the whole loop
+  kind: boundary
+  source: 0.75·400 − 1.3·230.77 = 0, so no heating of the loop is needed.
+  inputs:
+    method: estimate
+    heating_load: 400.0 kW
+    interior_load: 230.76923076923077 kW
+  expect:
+    warnings:
+    - no_boiler
+    results:
+      loop_heat:
+        value: 0.0
+        unit: kW
+        abs_tol: 1.0e-09
+- id: N-8207-P1
+  title: Interior zones that heat the loop
+  kind: hand_calculation
+  source: With 250 kW of interior load the loop gets more heat than it gives up.
+  inputs:
+    heating_load: 400.0 kW
+    interior_load: 250.0 kW
+    heat_pump_cop: 4.0
+    heat_pump_eer: 3.0
+  expect:
+    warnings:
+    - no_boiler
+    results:
+      loop_heat:
+        value: -33.3333333
+        unit: kW
+        rel_tol: 1.0e-06
+      extracted:
+        value: 300.0
+        unit: kW
+        rel_tol: 1.0e-06
+      rejected_in_winter:
+        value: 333.333333
+        unit: kW
+        rel_tol: 1.0e-06
+      heating_power:
+        value: 100.0
+        unit: kW
+        rel_tol: 1.0e-06
+      cooling_power:
+        value: 83.3333333
+        unit: kW
+        rel_tol: 1.0e-06
+      loop_range:
+        value: 20.0
+        unit: delta_degC
+        rel_tol: 1.0e-06
+      share_of_load:
+        value: -0.0833333333
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: N-8207-R1
+  title: Formula without the coefficient of performance
+  kind: reject
+  source: The full formula needs it.
+  inputs:
+    heating_load: 400.0 kW
+  expect_error: missing_input
+- id: N-8207-R2
+  title: Interior zones without their ratio
+  kind: reject
+  source: The interior units are not described.
+  inputs:
+    heating_load: 400.0 kW
+    interior_load: 120.0 kW
+    heat_pump_cop: 4.0
+  expect_error: missing_input
+- id: N-8207-R3
+  title: Summer half given
+  kind: reject
+  source: The load without the ratio.
+  inputs:
+    heating_load: 400.0 kW
+    heat_pump_cop: 4.0
+    summer_load: 500.0 kW
+  expect_error: missing_input

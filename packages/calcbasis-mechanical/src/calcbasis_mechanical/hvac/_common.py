@@ -246,6 +246,53 @@ PNL_COIL = Source(
     note="Read for the enthalpy potential of a wet surface and for the transformation of the resistance on the water "
     "side with the slope of the saturation line, which is the saturation specific heat used here.",
 )
+NPTEL_EVAPORATOR = Source(
+    title="NPTEL course 112105129, Refrigeration and Air Conditioning, lecture 23: evaporators",
+    publisher="NPTEL (Indian Institutes of Technology)",
+    license_status="method_cited",
+    section="Equations 23.7 to 23.13",
+    url="https://archive.nptel.ac.in/content/storage2/courses/112105129/pdf/R&AC%20Lecture%2023.pdf",
+    note="Read for the heat transfer of a flooded and a dry evaporator, the correlations of flow boiling and the "
+    "balance of the evaporator with the fluid that is cooled.",
+)
+NPTEL_EXPANSION = Source(
+    title="NPTEL course 112105129, Refrigeration and Air Conditioning, lecture 24: expansion devices",
+    publisher="NPTEL (Indian Institutes of Technology)",
+    license_status="method_cited",
+    section="Equations 24.7 to 24.14 and 24.19 to 24.30",
+    url="https://archive.nptel.ac.in/content/storage2/courses/112105129/pdf/R&AC%20Lecture%2024.pdf",
+    note="Read for the stepwise length of a capillary tube with its choked flow, for the flow through an orifice "
+    "with its coefficients and for the force balance of a thermostatic expansion valve.",
+)
+NPTEL_BALANCE = Source(
+    title="NPTEL course 112105129, Refrigeration and Air Conditioning, lecture 25: analysis of complete "
+    "vapour compression refrigeration systems",
+    publisher="NPTEL (Indian Institutes of Technology)",
+    license_status="method_cited",
+    section="Equations 25.1 to 25.13, figures 25.1 to 25.7",
+    url="https://archive.nptel.ac.in/content/storage2/courses/112105129/pdf/R&AC%20Lecture%2025.pdf",
+    note="Read for the characteristics of compressor, condenser and evaporator as polynomials of the saturation "
+    "temperatures and for the balance point of the three.",
+)
+AHRI_MAP = Source(
+    title="AHRI Low-GWP Alternative Refrigerants Evaluation Program, test report 21: compressor calorimeter test of "
+    "R-404A alternatives ARM-31a, D2Y-65, L-40 and R-32/R-134a (50/50)",
+    publisher="Oak Ridge National Laboratory for the Air-Conditioning, Heating, and Refrigeration Institute",
+    year=2013,
+    license_status="method_cited",
+    section="Appendix A tables A1 to A5, appendix B with the ten coefficients",
+    url="https://info.ornl.gov/sites/publications/files/Pub42278.pdf",
+    note="Read for the standard form of the ten-coefficient polynomial of ANSI/AHRI 540 and for measured compressor "
+    "data with the coefficients fitted to them, which are used as verification cases. ANSI/AHRI 540 itself was not "
+    "read.",
+)
+MEASURES_LOOP = _chinese(
+    "National technical measures for design of civil construction 2009: heating, ventilation, air conditioning (全国民用建筑工程设计技术措施 暖通空调·动力)",
+    2009,
+    "Clauses 5.13.1 and 5.13.6 with formulas 5.13.6-1 to 5.13.6-4",
+    "nuantong/ae16f016.html",
+    "Read for the heating of the loop of a water loop heat pump system in winter, with and without interior zones, and for the shares that the clause gives for an estimate.",
+)
 NPTEL_VENTILATION = Source(
     title="NPTEL course 112105129, Refrigeration and Air Conditioning, lecture 40: ventilation for cooling",
     publisher="NPTEL (IIT Kharagpur)",
@@ -481,6 +528,14 @@ NPTEL_COMPRESSOR_ACTUAL = Source(
     url="https://archive.nptel.ac.in/content/storage2/courses/112105129/pdf/R&AC%20Lecture%2019.pdf",
     note="Read for the isentropic efficiency, the actual volumetric efficiency with superheat and leakage, and the example.",
 )
+NPTEL_COMPRESSOR_L19 = Source(
+    title="NPTEL course 112105129, Refrigeration and Air Conditioning, lecture 19: performance of reciprocating compressors",
+    publisher="NPTEL (Indian Institutes of Technology)",
+    license_status="method_cited",
+    section="Equations 19.1 to 19.10, question 3",
+    url="https://archive.nptel.ac.in/content/storage2/courses/112105129/pdf/R&AC%20Lecture%2019.pdf",
+    note="Read for the compression index, the pressure ratio and the discharge temperature of equation 19.8.",
+)
 NPTEL_CONDENSER = Source(
     title="NPTEL course 112105129, Refrigeration and Air Conditioning, lecture 22: condensers",
     publisher="NPTEL (Indian Institutes of Technology)",
@@ -488,6 +543,14 @@ NPTEL_CONDENSER = Source(
     section="Equations 22.1 to 22.10, question 8",
     url="https://archive.nptel.ac.in/content/storage2/courses/112105129/pdf/R&AC%20Lecture%2022.pdf",
     note="Read for the heat rejection ratio, the mean temperature difference and the example, which is used as a verification case.",
+)
+NPTEL_CONDENSER_COIL = Source(
+    title="NPTEL course 112105129, Refrigeration and Air Conditioning, lecture 22: condensers",
+    publisher="NPTEL (Indian Institutes of Technology)",
+    license_status="method_cited",
+    section="Equations 22.11 to 22.24 and 22.30, tables 22.2 and 22.3",
+    url="https://archive.nptel.ac.in/content/storage2/courses/112105129/pdf/R&AC%20Lecture%2022.pdf",
+    note="Read for the areas and the heat transfer coefficient of a finned coil and of a tube bank, the pressure drop of each, and the Nusselt number of film condensation.",
 )
 GB_50736_COLD = _chinese(
     "GB 50736-2012 Design code for heating, ventilation and air conditioning of civil buildings (民用建筑供暖通风与空气调节设计规范)",
