@@ -1,0 +1,106 @@
+calculation: mechanical/U-3104
+cases:
+- id: U-3104-V1
+  title: Equal flows into tanks of 2 and 6 m³
+  kind: hand_calculation
+  source: 'k·τ = 1 and 3: X = 0.5 and 0.75, mean 0.625; equal space times: k·τ = 2, X = 2/3.'
+  inputs:
+    tanks: &id001
+    - volume: 2 m**3
+      flow: 6 m**3/h
+    - volume: 6 m**3
+      flow: 6 m**3/h
+    order: 1
+    rate_constant: 0.05 1/min
+    concentration: 1 mol/L
+  expect:
+    no_warnings: true
+    results:
+      conversion:
+        value: 0.625
+        unit: '1'
+        rel_tol: 1.0e-06
+      conversion_best:
+        value: 0.666666667
+        unit: '1'
+        rel_tol: 1.0e-06
+      space_time:
+        value: 40.0
+        unit: min
+        rel_tol: 1.0e-06
+      first_flow_best:
+        value: 3.0
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      lowest_conversion:
+        value: 0.5
+        unit: '1'
+        rel_tol: 1.0e-06
+      highest_conversion:
+        value: 0.75
+        unit: '1'
+        rel_tol: 1.0e-06
+      flow:
+        value: 12.0
+        unit: m**3/h
+        rel_tol: 1.0e-06
+- id: U-3104-V2
+  title: 'Second order: best split by search'
+  kind: cross_check
+  source: The best split found by scipy.
+  inputs:
+    tanks:
+    - volume: 1 m**3
+      flow: 5 m**3/h
+    - volume: 3 m**3
+      flow: 5 m**3/h
+    order: 2
+    rate_constant_second: 0.05 L/(mol*min)
+    concentration: 2 mol/L
+  expect:
+    no_warnings: true
+    results:
+      conversion:
+        value: 0.503524992
+        unit: '1'
+        rel_tol: 1.0e-06
+      conversion_best:
+        value: 0.530049142
+        unit: '1'
+        rel_tol: 1.0e-06
+      first_flow_best:
+        value: 2.5
+        unit: m**3/h
+        rel_tol: 1.0e-06
+- id: U-3104-B1
+  title: Tanks of the same size
+  kind: boundary
+  source: The even split is the best.
+  inputs:
+    tanks:
+    - volume: 2 m**3
+      flow: 6 m**3/h
+    - volume: 2 m**3
+      flow: 6 m**3/h
+    order: 1
+    rate_constant: 0.05 1/min
+    concentration: 1 mol/L
+  expect:
+    results:
+      conversion:
+        value: 0.5
+        unit: '1'
+        rel_tol: 1.0e-06
+      conversion_best:
+        value: 0.5
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: U-3104-R1
+  title: No order
+  kind: reject
+  source: The power law needs it.
+  inputs:
+    tanks: *id001
+    rate_constant: 0.05 1/min
+    concentration: 1 mol/L
+  expect_error: missing_input

@@ -1,0 +1,99 @@
+calculation: mechanical/U-7004
+cases:
+- id: U-7004-V1
+  title: Oxygen in water
+  kind: hand_calculation
+  source: The correlations put to numbers.
+  inputs:
+    gas_velocity: 0.05 m/s
+    column_diameter: 0.4 m
+    diffusivity: 2.1e-5 cm**2/s
+    saturation: 0.27 mol/m**3
+    bulk: 0.07 mol/m**3
+    water: 'yes'
+    liquid_density: 998 kg/m**3
+    liquid_viscosity: 1.0 mPa*s
+    surface_tension: 72 mN/m
+  expect:
+    no_warnings: true
+    results:
+      coefficient:
+        value: 0.0327829166
+        unit: 1/s
+        rel_tol: 1.0e-06
+      coefficient_kawase:
+        value: 0.0369251025
+        unit: 1/s
+        rel_tol: 1.0e-06
+      coefficient_shah:
+        value: 0.0400379916
+        unit: 1/s
+        rel_tol: 1.0e-06
+      holdup_result:
+        value: 0.107401597
+        unit: '1'
+        rel_tol: 1.0e-06
+      transfer_rate:
+        value: 23.6037
+        unit: mol/(m**3*h)
+        rel_tol: 1.0e-06
+      transfer_time:
+        value: 27.227547
+        unit: s
+        rel_tol: 1.0e-06
+- id: U-7004-V2
+  title: Measured holdup
+  kind: hand_calculation
+  source: The coefficient goes with the holdup to the power 1.1.
+  inputs:
+    gas_velocity: 0.05 m/s
+    column_diameter: 0.4 m
+    diffusivity: 2.1e-5 cm**2/s
+    holdup: 0.2
+    liquid_density: 998 kg/m**3
+    liquid_viscosity: 1.0 mPa*s
+    surface_tension: 72 mN/m
+  expect:
+    no_warnings: true
+    results:
+      coefficient:
+        value: 0.0649634039
+        unit: 1/s
+        rel_tol: 1.0e-06
+      holdup_result:
+        value: 0.2
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: U-7004-B1
+  title: Column of 3 m
+  kind: boundary
+  source: Far beyond the tests.
+  inputs:
+    gas_velocity: 0.05 m/s
+    column_diameter: 3 m
+    diffusivity: 2.1e-5 cm**2/s
+    liquid_density: 998 kg/m**3
+    liquid_viscosity: 1.0 mPa*s
+    surface_tension: 72 mN/m
+  expect:
+    warnings:
+    - wide_column
+    results:
+      holdup_result:
+        value: 0.107401597
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: U-7004-R1
+  title: Bulk above saturation
+  kind: reject
+  source: The gas would leave the liquid.
+  inputs:
+    gas_velocity: 0.05 m/s
+    column_diameter: 0.4 m
+    diffusivity: 2.1e-5 cm**2/s
+    saturation: 0.27 mol/m**3
+    bulk: 0.3 mol/m**3
+    liquid_density: 998 kg/m**3
+    liquid_viscosity: 1.0 mPa*s
+    surface_tension: 72 mN/m
+  expect_error: out_of_scope

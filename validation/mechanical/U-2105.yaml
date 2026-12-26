@@ -1,0 +1,136 @@
+calculation: mechanical/U-2105
+cases:
+- id: U-2105-V1
+  title: Kaolinite A, small holders
+  kind: published
+  source: 'Printed: 40.91 kcal/mol. The paper used the measured heating rates and prints the nominal ones, so 3 % are allowed.'
+  inputs:
+    runs:
+    - heating_rate: 12.5 K/min
+      peak_temperature: 557 degC
+    - heating_rate: 10 K/min
+      peak_temperature: 549 degC
+    - heating_rate: 6 K/min
+      peak_temperature: 537 degC
+    - heating_rate: 4.5 K/min
+      peak_temperature: 525 degC
+    - heating_rate: 3 K/min
+      peak_temperature: 514 degC
+  expect:
+    no_warnings: true
+    results:
+      activation_energy:
+        value: 171.16744
+        unit: kJ/mol
+        rel_tol: 0.03
+- id: U-2105-V2
+  title: Kaolinite A, large holders
+  kind: published
+  source: 'Printed: 38.83 kcal/mol; allowed 3 % as above.'
+  inputs:
+    runs:
+    - heating_rate: 20 K/min
+      peak_temperature: 660 degC
+    - heating_rate: 12.5 K/min
+      peak_temperature: 640 degC
+    - heating_rate: 10 K/min
+      peak_temperature: 625 degC
+    - heating_rate: 6 K/min
+      peak_temperature: 611 degC
+    - heating_rate: 4.5 K/min
+      peak_temperature: 598 degC
+    - heating_rate: 3 K/min
+      peak_temperature: 588 degC
+  expect:
+    no_warnings: true
+    results:
+      activation_energy:
+        value: 162.46472
+        unit: kJ/mol
+        rel_tol: 0.03
+- id: U-2105-V3
+  title: Peaks of a simulated reaction with 120 kJ/mol
+  kind: cross_check
+  source: Peaks found by scipy from the rate of a first order reaction during heating.
+  inputs:
+    runs:
+    - heating_rate: 2 K/min
+      peak_temperature: 212.296136 degC
+    - heating_rate: 5 K/min
+      peak_temperature: 226.717464 degC
+    - heating_rate: 10 K/min
+      peak_temperature: 238.189363 degC
+    - heating_rate: 20 K/min
+      peak_temperature: 250.181544 degC
+    other_heating_rate: 1 K/min
+    storage_temperature: 50 degC
+  expect:
+    warnings:
+    - extrapolated
+    results:
+      activation_energy:
+        value: 120.0
+        unit: kJ/mol
+        rel_tol: 1.0e-05
+      frequency_factor:
+        value: 12.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      fit:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      peak_result:
+        value: 201.911534
+        unit: degC
+        rel_tol: 1.0e-06
+      rate_constant:
+        value: 2.40701996e-06
+        unit: 1/h
+        rel_tol: 0.0001
+      half_life:
+        value: 287969.021
+        unit: h
+        rel_tol: 0.0001
+- id: U-2105-B1
+  title: Two runs
+  kind: boundary
+  source: The line passes through both points.
+  inputs:
+    runs:
+    - heating_rate: 5 K/min
+      peak_temperature: 226.71746387 degC
+    - heating_rate: 20 K/min
+      peak_temperature: 250.18154425 degC
+  expect:
+    results:
+      activation_energy:
+        value: 120.0
+        unit: kJ/mol
+        rel_tol: 1.0e-06
+      fit:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: U-2105-R1
+  title: Peak falls with the heating rate
+  kind: reject
+  source: Not possible for this method.
+  inputs:
+    runs:
+    - heating_rate: 5 K/min
+      peak_temperature: 300 degC
+    - heating_rate: 20 K/min
+      peak_temperature: 280 degC
+  expect_error: out_of_scope
+- id: U-2105-R2
+  title: One heating rate
+  kind: reject
+  source: No line can be drawn.
+  inputs:
+    runs:
+    - heating_rate: 5 K/min
+      peak_temperature: 300 degC
+    - heating_rate: 5 K/min
+      peak_temperature: 302 degC
+  expect_error: invalid_value

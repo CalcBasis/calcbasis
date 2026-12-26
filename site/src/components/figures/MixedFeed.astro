@@ -1,0 +1,13 @@
+---
+/** Liquid streams that meet and form the feed of a reactor. Slots: q, CA, CB, t. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 460 220" role="img" aria-label="The streams dilute each other before the reaction starts.">
+  <Defs />
+
+  <rect x="180" y="76" width="70" height="70" rx="10" fill="#cfe3ee" stroke="#14232b" stroke-width="2" /><path d="M196 92 L234 130 M234 92 L196 130" stroke="#14232b" stroke-width="2" /><g stroke="#2f6f8f" stroke-width="2.5" fill="none"><path d="M30 60 H140 V94 H172" marker-end="url(#ah)" /><path d="M30 164 H140 V128 H172" marker-end="url(#ah)" /><line x1="250" y1="111" x2="440" y2="111" marker-end="url(#ah)" /></g>
+  <g class="sym"><Sym s={l.q} x={345} y={100} anchor="middle" /><Sym s={l.CA} x={300} y={140} anchor="middle" /><Sym s={l.CB} x={350} y={140} anchor="middle" /><Sym s={l.t} x={400} y={140} anchor="middle" /></g><g class="note"><text x="30" y="50" text-anchor="start">solution of A</text><text x="30" y="184" text-anchor="start">solution of B</text></g>
+</svg>

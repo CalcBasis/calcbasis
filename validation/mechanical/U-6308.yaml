@@ -1,0 +1,86 @@
+calculation: mechanical/U-6308
+cases:
+- id: U-6308-V1
+  title: Stone at 900 °C in pure CO2 of 1 bar
+  kind: cross_check
+  source: Enthalpy and entropy integrated numerically from the heat capacity, starting from the values at 298.15 K; equilibrium
+    by scipy.
+  inputs:
+    temperature: 900 degC
+    carbon_dioxide: 1 bar
+  expect:
+    no_warnings: true
+    results:
+      equilibrium_pressure:
+        value: 1.22876051
+        unit: bar
+        rel_tol: 0.0001
+      decomposition_temperature:
+        value: 885.93822
+        unit: degC
+        rel_tol: 1.0e-05
+      reaction_enthalpy:
+        value: 165.477521
+        unit: kJ/mol
+        rel_tol: 1.0e-05
+      heat_calcination:
+        value: 459.260682
+        unit: kW
+        rel_tol: 1.0e-05
+      heat_flow:
+        value: 734.569251
+        unit: kW
+        rel_tol: 1.0e-05
+      lime_flow:
+        value: 560.287
+        unit: kg/h
+        rel_tol: 1.0e-05
+      carbon_dioxide_flow:
+        value: 439.713
+        unit: kg/h
+        rel_tol: 0.0001
+- id: U-6308-V2
+  title: Heat of calcination at 25 °C
+  kind: hand_calculation
+  source: −634.92 − 393.51 + 1206.60 = 178.17 kJ/mol, 3177 kJ per kg CaO; 90 % purity, 50 % calcined.
+  inputs:
+    temperature: 25 degC
+    purity: 0.9
+    conversion: 0.5
+  expect:
+    no_warnings: true
+    results:
+      reaction_enthalpy:
+        value: 178.17
+        unit: kJ/mol
+        rel_tol: 1.0e-05
+      heat_per_lime:
+        value: 3177.21578
+        unit: kJ/kg
+        rel_tol: 1.0e-05
+      lime_flow:
+        value: 252.1292
+        unit: kg/h
+        rel_tol: 1.0e-06
+- id: U-6308-B1
+  title: Below the equilibrium temperature
+  kind: boundary
+  source: At 850 °C in 1 bar of CO2 lime takes up CO2.
+  inputs:
+    temperature: 850 degC
+    carbon_dioxide: 1 bar
+  expect:
+    warnings:
+    - no_calcination
+    results:
+      equilibrium_pressure:
+        value: 0.575942315
+        unit: bar
+        rel_tol: 0.0001
+- id: U-6308-R1
+  title: Beyond the data
+  kind: reject
+  source: The data of calcite end at 1330 °C.
+  inputs:
+    temperature: 1400 degC
+  expect_error: out_of_scope

@@ -60,6 +60,7 @@ export type FigureName = 'bolted-joint' | 'thread-profile' | 'fillet-section' | 
   | 'flash-chain' | 'submerged-heater' | 'growth-film' | 'cake-wash' | 'reheat-stages' | 'heat-pump-dryer' | 'grain-bin' | 'extractor-vessels'
   | 'barometric-leg' | 'forced-circulation' | 'recirculating-dryer' | 'belt-dryer' | 'tray-stack' | 'thickener-train' | 'shrinking-core' | 'extraction-column'
   | 'layered-wall' | 'layered-ring' | 'parallel-paths' | 'tapered-strut' | 'insulation-pins' | 'heated-slab' | 'heated-round' | 'straight-fin' | 'finned-wall' | 'vapor-profile' | 'thermal-bridges' | 'sunlit-roof' | 'ground-floor' | 'bent-profile'
+  | 'element-grid' | 'mixed-feed' | 'hess-triangle' | 'heater-reactor-cooler' | 'falling-equilibrium' | 'carbon-deposit' | 'saturation-curve' | 'rate-hump' | 'peak-shift' | 'rising-temperature' | 'run-length' | 'temperature-history' | 'parallel-tanks' | 'slurry-overflow' | 'tracer-dose-peak' | 'segregated-portions' | 'feed-plume' | 'diluted-bed' | 'reversible-pellet' | 'honeycomb-channels' | 'moving-bed' | 'riser-pipe' | 'bubble-phases' | 'three-limits' | 'lime-pressure' | 'aerated-column' | 'two-regimes' | 'bubble-swarm' | 'bubble-film-profile' | 'three-phase-bed' | 'reacting-drop' | 'layer-renewal' | 'disinfection-steps' | 'credited-dose' | 'lamp-pipe' | 'light-through-layer'
   | 'bubble-bed' | 'runaway-grades' | 'hazard-ladders' | 'shrinking-sphere' | 'mixed-sizes' | 'coke-burning-bed' | 'batch-tangent' | 'unequal-tanks' | 'start-up-curve' | 'laminar-tube' | 'tube-with-recycle' | 'bypass-tank' | 'swinging-reactor' | 'outer-cooler' | 'cold-shot-beds' | 'best-temperature' | 'bent-arrhenius' | 'dump-tank' | 'branched-net' | 'cell-with-tank' | 'voltage-stack'
   | 'core-in-ash' | 'gas-to-catalyst' | 'hydrogen-autoclave' | 'dosing-peak' | 'adiabatic-bomb' | 'heat-balance-tangent' | 'hot-centre' | 'step-growth' | 'radical-chain' | 'copolymer-curve' | 'polymer-kettle' | 'electrolysis-cell' | 'plate-channel' | 'cell-stack'
   | 'gas-heat-curve' | 'enthalpy-levels' | 'kirchhoff-square' | 'insulated-reactor' | 'rise-bar' | 'vant-hoff-line' | 'gibbs-valley' | 'adiabatic-equilibrium' | 'shift-bed' | 'rate-units' | 'rate-order-line' | 'integral-line' | 'surface-sites' | 'activity-decay' | 'competing-paths' | 'jacketed-tank' | 'insulated-tank' | 'heat-curves' | 'hot-batch' | 'dosed-cooling' | 'reflux-condenser' | 'scale-up-vessels' | 'hot-tube' | 'bed-staircase'
@@ -7881,6 +7882,186 @@ export const FIGURES: Record<string, FigureSpec> = {
     figure: 'voltage-stack', title: 'Parts of the cell voltage',
     labels: { Ur: 'U_r', ea: 'η_a', ec: 'η_c', Uo: 'U_o', Uk: 'U_k', U: 'U_c', Uh: 'U_h' },
     caption: 'Drawn for a cell that must be cooled.',
+  },
+  'mechanical/U-1005': {
+    figure: 'element-grid', title: 'Species and their atoms',
+    labels: { N: 'N_s', r: 'r_a' },
+    caption: 'Three of the four rows are independent, so one reaction remains.',
+  },
+  'mechanical/U-1008': {
+    figure: 'mixed-feed', title: 'Two solutions form one feed',
+    labels: { q: 'q', CA: 'C_A0', CB: 'C_B0', t: 't_0' },
+    caption: 'Drawn for two streams; more can be entered.',
+  },
+  'mechanical/U-1104': {
+    figure: 'hess-triangle', title: 'Heat of reaction by way of burning',
+    labels: { H: 'Δ H' },
+    caption: 'Drawn for a reaction that takes up heat or gives it off alike.',
+  },
+  'mechanical/U-1107': {
+    figure: 'heater-reactor-cooler', title: 'Heat around a reactor',
+    labels: { Qh: 'Q_h', Qr: 'Q_r', Qc: 'Q_c' },
+    caption: 'The products can warm the feed instead of a heater.',
+  },
+  'mechanical/U-1210': {
+    figure: 'falling-equilibrium', title: 'Equilibrium of the oxidation of sulfur dioxide',
+    labels: { X: 'X_e', t: 't', Xt: 'X_t', th: 't_h' },
+    caption: 'Below the highest temperature the wanted conversion can be reached.',
+  },
+  'mechanical/U-1212': {
+    figure: 'carbon-deposit', title: 'Carbon on a catalyst',
+    labels: { y1: 'y_1', y2: 'y_2', t: 't', p: 'p', a: 'a_h' },
+    caption: 'Black: solid carbon.',
+  },
+  'mechanical/U-2006': {
+    figure: 'saturation-curve', title: 'Rate of an enzyme reaction',
+    labels: { Vm: 'V_m', KM: 'K_M', Va: 'V_a', Ka: 'K_a' },
+    caption: 'Red: without an inhibitor. Blue: with one.',
+  },
+  'mechanical/U-2007': {
+    figure: 'rate-hump', title: 'Rate over the conversion',
+    labels: { r0: 'r_0', rm: 'r_m', Xm: 'X_m' },
+    caption: 'A stirred tank at the top of the curve followed by a tube is best.',
+  },
+  'mechanical/U-2105': {
+    figure: 'peak-shift', title: 'Peaks at several heating rates',
+    labels: { ph: 'φ_2', tm: 't_m' },
+    caption: 'Dashed: the peak at the other heating rate.',
+  },
+  'mechanical/U-2203': {
+    figure: 'rising-temperature', title: 'Temperature over the run',
+    labels: { t0: 't_0', tn: 't_n', tr: 't_r' },
+    caption: 'The conversion stays the same all the time.',
+  },
+  'mechanical/U-2204': {
+    figure: 'run-length', title: 'Conversion over the run',
+    labels: { Xs: 'X_s', X: 'X', tr: 't_r', W: 'W' },
+    caption: 'Red: the charge that lasts until the end of the run.',
+  },
+  'mechanical/U-3003': {
+    figure: 'temperature-history', title: 'Temperature of a batch',
+    labels: { tR: 't_R', tg: 't_g', te: 't_e' },
+    caption: 'Shaded: the time at the reference temperature that does the same.',
+  },
+  'mechanical/U-3104': {
+    figure: 'parallel-tanks', title: 'Two tanks side by side',
+    labels: { q: 'q', Xh: 'X_h', Xl: 'X_l', X: 'X' },
+    caption: 'The best split gives both tanks the same space time.',
+  },
+  'mechanical/U-3106': {
+    figure: 'slurry-overflow', title: 'Slurry tank with a thin outlet',
+    labels: { q: 'q', Cf: 'C_f', V: 'V', Ct: 'C_t', Co: 'C_o' },
+    caption: 'Drawn for an outlet with fewer solids than the content.',
+  },
+  'mechanical/U-4005': {
+    figure: 'tracer-dose-peak', title: 'Tracer and detection limit',
+    labels: { Cp: 'C_p', Cd: 'C_d', tp: 't_p', tg: 't_g', dt: 'Δ t_s' },
+    caption: 'Dots: the samples.',
+  },
+  'mechanical/U-4106': {
+    figure: 'segregated-portions', title: 'Portions that do not mix',
+    labels: { tm: 't_m', Xs: 'X_s' },
+    caption: 'The outlet is the mean of all portions.',
+  },
+  'mechanical/U-4110': {
+    figure: 'feed-plume', title: 'Feed entering a stirred tank',
+    labels: { C: 'C_A0', th: 'θ_m', X: 'X_m' },
+    caption: 'Red: feed that is not mixed yet.',
+  },
+  'mechanical/U-5112': {
+    figure: 'diluted-bed', title: 'Inert packing in the hot part',
+    labels: { x: 'x_i', d: 'd_t', q: 'q_w', dt: 'Δ t_a' },
+    caption: 'White: inert pieces of the same size.',
+  },
+  'mechanical/U-6005': {
+    figure: 'reversible-pellet', title: 'Concentrations inside a particle',
+    labels: { Cs: 'C_s', Ce: 'C_e', R: 'R', Cp: 'C_p' },
+    caption: 'Red: reactant. Blue: product.',
+  },
+  'mechanical/U-6105': {
+    figure: 'honeycomb-channels', title: 'Honeycomb with square channels',
+    labels: { d: 'd_h', w: 'δ_w', u: 'u_c', L: 'L' },
+    caption: 'The gas must reach the wall to react.',
+  },
+  'mechanical/U-6107': {
+    figure: 'moving-bed', title: 'Catalyst moving through the reactor',
+    labels: { U: 'U_s', F: 'F_A0', W: 'W', a: 'a_e', X: 'X' },
+    caption: 'Gas and catalyst flow in the same direction.',
+  },
+  'mechanical/U-6108': {
+    figure: 'riser-pipe', title: 'Riser with a coking catalyst',
+    labels: { ug: 'u_g', up: 'u_p', L: 'L', X: 'X', a: 'a_e' },
+    caption: 'Dark: catalyst with coke.',
+  },
+  'mechanical/U-6205': {
+    figure: 'bubble-phases', title: 'Bubble, cloud and solids',
+    labels: { ub: 'u_b', Kbc: 'K_bc', Kce: 'K_ce', h: 'h' },
+    caption: 'Gas that stays in the bubble passes the bed unused.',
+  },
+  'mechanical/U-6303': {
+    figure: 'three-limits', title: 'Three limits of the shrinking core',
+    labels: { X: 'X_2', tau: 't_2' },
+    caption: 'Dots: a test in which the reaction controls.',
+  },
+  'mechanical/U-6308': {
+    figure: 'lime-pressure', title: 'Limestone and lime',
+    labels: { pe: 'p_e', t: 't', pC: 'p_C', td: 't_d' },
+    caption: 'Below the curve the stone breaks down.',
+  },
+  'mechanical/U-7001': {
+    figure: 'aerated-column', title: 'Bubble column',
+    labels: { u: 'u_G', d: 'd_c', H0: 'H_0', Hg: 'H_g' },
+    caption: 'Dashed: the level without gas.',
+  },
+  'mechanical/U-7002': {
+    figure: 'two-regimes', title: 'Even and churning flow',
+    labels: { ut: 'u_t', H: 'H_0' },
+    caption: 'The transition is gradual in a real column.',
+  },
+  'mechanical/U-7003': {
+    figure: 'bubble-swarm', title: 'Bubble size and area',
+    labels: { db: 'd_b', e: 'ε_G', a: 'a_G' },
+    caption: 'Both boxes hold about the same share of gas.',
+  },
+  'mechanical/U-7004': {
+    figure: 'bubble-film-profile', title: 'From the bubble into the liquid',
+    labels: { Cs: 'C_s', Cb: 'C_b', b: 'β_A' },
+    caption: 'The coefficient counts per volume of the column.',
+  },
+  'mechanical/U-7203': {
+    figure: 'three-phase-bed', title: 'Bed lifted by liquid and gas',
+    labels: { uL: 'u_L', uG: 'u_G', H: 'H_b', D: 'D_t', eS: 'ε_S' },
+    caption: 'The solids end at the top of the bed.',
+  },
+  'mechanical/U-7204': {
+    figure: 'reacting-drop', title: 'A drop in the reacting liquid',
+    labels: { d: 'd_s', Ci: 'C_i', kL: 'k_L', k: 'k_1' },
+    caption: 'The reaction runs only outside the drop.',
+  },
+  'mechanical/U-9203': {
+    figure: 'layer-renewal', title: 'Activity over the hours',
+    labels: { K0: 'K_o', K: 'K', th: 'θ_h', tl: 'θ_l' },
+    caption: 'Drawn for one layer renewed out of several.',
+  },
+  'mechanical/U-9302': {
+    figure: 'disinfection-steps', title: 'Steps in a row',
+    labels: { CT: 'CT', LG: 'L_G', LV: 'L_V' },
+    caption: 'Each step has its own disinfectant, temperature and pH.',
+  },
+  'mechanical/U-9304': {
+    figure: 'credited-dose', title: 'Dose of the test and dose credited',
+    labels: { DR: 'D_R', DV: 'D_V', Dq: 'D_q', f: 'f_V' },
+    caption: 'Dashed: what bias and uncertainty take away.',
+  },
+  'mechanical/U-9305': {
+    figure: 'lamp-pipe', title: 'Ultraviolet lamp in a pipe',
+    labels: { P: 'P', q: 'q', g1: 'γ_1', g2: 'γ_2' },
+    caption: 'A batch tank with a lamp is counted by its time.',
+  },
+  'mechanical/U-9306': {
+    figure: 'light-through-layer', title: 'Light in a layer of solution',
+    labels: { P: 'P_e', l: 'l_p', C: 'C_0', f: 'f_a' },
+    caption: 'Yellow: light still on its way.',
   },
   'mechanical/V-1002': {
     figure: 'vessel-level', title: 'Liquid column above a component',

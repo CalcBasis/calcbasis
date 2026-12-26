@@ -150,3 +150,21 @@ class Burner:
         """Temperature before the catalyst, where only the fuel has burnt."""
         sensible = self.cp * (self.preheat - self.reference) + fuel * self.fuel_heat
         return self.reference + sensible / (self.loss * self.cp * (1.0 + fuel))
+
+
+UV_MANUAL = _epa(
+    "Ultraviolet Disinfection Guidance Manual for the Final LT2ESWTR (EPA 815-R-06-007)",
+    "5.9 and examples of chapter 5",
+    "https://www.epa.gov/system/files/documents/2022-10/ultraviolet-disinfection-guidance-manual-2006.pdf",
+    "Read for the validation factor and its parts and for the table of the t values. The numbers of the examples are "
+    "used as verification cases.",
+)
+IUPAC_FIGURES = Source(
+    title="Figures-of-merit for the technical development and application of advanced oxidation technologies for both "
+    "electric- and solar-driven systems, Pure and Applied Chemistry 73 (2001) no. 4, pages 627 to 637",
+    publisher="J. R. Bolton, K. G. Bircher, W. Tumas and C. A. Tolman, IUPAC",
+    license_status="method_cited",
+    url="https://stats.iupac.org/publications/pac/2001/pdf/7304x0627.pdf",
+    note="Read as extracted text for the electric energy per mass and per order. The numbers of the examples are used as "
+    "verification cases.",
+)

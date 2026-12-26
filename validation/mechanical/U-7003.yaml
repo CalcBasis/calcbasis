@@ -1,0 +1,76 @@
+calculation: mechanical/U-7003
+cases:
+- id: U-7003-V1
+  title: Holdup 0.15, bubbles of 5 mm
+  kind: hand_calculation
+  source: 6·0.15/0.005 = 180 m²/m³.
+  inputs:
+    holdup: 0.15
+    bubble_diameter: 5 mm
+    aerated_volume: 10 m**3
+  expect:
+    no_warnings: true
+    results:
+      area:
+        value: 180.0
+        unit: m**2/m**3
+        rel_tol: 1.0e-06
+      area_liquid:
+        value: 211.764706
+        unit: m**2/m**3
+        rel_tol: 1.0e-06
+      total_area:
+        value: 1800.0
+        unit: m**2
+        rel_tol: 1.0e-06
+      bubble_number:
+        value: 2291.83118
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: U-7003-V2
+  title: Correlation for water in 0.3 m
+  kind: hand_calculation
+  source: The correlation put to numbers.
+  inputs:
+    holdup: 0.12
+    column_diameter: 0.3 m
+    liquid_density: 998 kg/m**3
+    liquid_viscosity: 1.0 mPa*s
+    surface_tension: 72 mN/m
+  expect:
+    no_warnings: true
+    results:
+      area:
+        value: 155.28427
+        unit: m**2/m**3
+        rel_tol: 1.0e-06
+      bubble_diameter_result:
+        value: 4.63665765
+        unit: mm
+        rel_tol: 1.0e-06
+- id: U-7003-B1
+  title: Above the tested holdup
+  kind: boundary
+  source: The correlation ends at 0.14.
+  inputs:
+    holdup: 0.2
+    column_diameter: 0.3 m
+    liquid_density: 998 kg/m**3
+    liquid_viscosity: 1.0 mPa*s
+    surface_tension: 72 mN/m
+  expect:
+    warnings:
+    - outside_tests
+    results:
+      area:
+        value: 276.577313
+        unit: m**2/m**3
+        rel_tol: 1.0e-06
+- id: U-7003-R1
+  title: Neither bubble size nor liquid
+  kind: reject
+  source: The correlation needs its data.
+  inputs:
+    holdup: 0.1
+    column_diameter: 0.3 m
+  expect_error: missing_input

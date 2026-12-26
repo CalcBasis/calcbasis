@@ -1,0 +1,13 @@
+---
+/** Species of a mixture and the atoms in one molecule of each. Slots: N, r. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 460 256" role="img" aria-label="Each row is a species, each column an element.">
+  <Defs />
+
+  <rect x="150" y="43" width="196" height="152" fill="none" stroke="#14232b" stroke-width="2" /><line x1="150" y1="81" x2="346" y2="81" stroke="#9fb0b8" stroke-width="1" /><circle cx="196.0" cy="62.0" r="7" fill="#14232b" /><circle cx="256.0" cy="62.0" r="7" fill="#b93a0a" /><line x1="150" y1="119" x2="346" y2="119" stroke="#9fb0b8" stroke-width="1" /><circle cx="256.0" cy="100.0" r="7" fill="#b93a0a" /><circle cx="307.0" cy="100.0" r="7" fill="#2f6f8f" /><circle cx="325.0" cy="100.0" r="7" fill="#2f6f8f" /><line x1="150" y1="157" x2="346" y2="157" stroke="#9fb0b8" stroke-width="1" /><circle cx="196.0" cy="138.0" r="7" fill="#14232b" /><circle cx="247.0" cy="138.0" r="7" fill="#b93a0a" /><circle cx="265.0" cy="138.0" r="7" fill="#b93a0a" /><line x1="150" y1="195" x2="346" y2="195" stroke="#9fb0b8" stroke-width="1" /><circle cx="307.0" cy="176.0" r="7" fill="#2f6f8f" /><circle cx="325.0" cy="176.0" r="7" fill="#2f6f8f" /><g stroke="#3a4a52" stroke-width="1" fill="none"><line x1="88" y1="44" x2="88" y2="194" marker-start="url(#ah)" marker-end="url(#ah)" /><line x1="152" y1="208" x2="344" y2="208" marker-start="url(#ah)" marker-end="url(#ah)" /></g>
+  <g class="sym"><Sym s={l.N} x={78} y={124} anchor="end" /><Sym s={l.r} x={248} y={232} anchor="middle" /></g><g class="note"><text x="196" y="34" text-anchor="middle">C</text><text x="256" y="34" text-anchor="middle">O</text><text x="316" y="34" text-anchor="middle">H</text><text x="140" y="67" text-anchor="end">CO</text><text x="140" y="105" text-anchor="end">H2O</text><text x="140" y="143" text-anchor="end">CO2</text><text x="140" y="181" text-anchor="end">H2</text></g>
+</svg>
