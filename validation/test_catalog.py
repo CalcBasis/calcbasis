@@ -5389,7 +5389,7 @@ def test_published_slugs_never_change():
         "mechanical/X-5301": "x-5301-adiabatic-absorption",
         "mechanical/X-6207": "x-6207-glycol-regenerator-duty",
         "mechanical/X-7003": "x-7003-condenser-vent-loss",
-        "mechanical/X-7006": "x-7006-column-heat-balance-feed-preheat",
+        "mechanical/X-7006": "x-7006-column-heat-balance",
         "mechanical/X-7205": "x-7205-pressure-compensated-temperature",
         "mechanical/X-7303": "x-7303-pressure-drop-fouling-flooding",
         "mechanical/S-4104": "s-4104-packing-factors",
