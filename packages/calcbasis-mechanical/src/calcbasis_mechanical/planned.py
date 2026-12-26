@@ -9279,6 +9279,42 @@ _PLANNED = (
         keywords=("joist span", "maximum span timber joist", "floor joist span table", "allowable span", "joist spacing", "木搁栅跨度", "搁栅最大跨度", "楼盖搁栅", "搁栅间距", "允许跨度", "timber", "木结构", "GB 50005",),
         related=("mechanical/J-6106", "mechanical/J-9201", "mechanical/J-6104", "mechanical/J-5002",),
     ),
+    PlannedCalculation(
+        id="mechanical/Y-2504",
+        name="Hobbing force, torque and power from the generated chips",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Cutting force, torque and power when a spur gear is hobbed in one cut: every chip of the generating motion is worked out from the profile of the hob, with the peak and the mean over one turn of the hob."
+        ),
+        methods=("Generating chips of a rack hob in a spur gear gap (own derivation)",),
+        keywords=("hobbing force", "hobbing power", "hob torque", "gear hobbing", "generating motion", "chip thickness hobbing", "滚齿切削力", "滚齿功率", "滚刀扭矩", "展成法", "滚齿切屑",),
+        related=("mechanical/Y-2501", "mechanical/Y-2503", "mechanical/Y-1201", "mechanical/Y-1203",),
+    ),
+    PlannedCalculation(
+        id="mechanical/Y-3404",
+        name="Plasma cutting parameters from a cut chart (45 to 105 A)",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Cutting speed, arc voltage, kerf width, pierce height and pierce delay for air plasma cutting of mild steel, stainless steel and aluminium at 45 to 105 A, from the cut charts of a maker, with the cutting time of a contour."
+        ),
+        methods=("Hypertherm cut charts guide 810500MU rev. 4 (2024)",),
+        keywords=("plasma cut chart", "plasma cutting speed", "kerf width", "pierce delay", "arc voltage", "Powermax", "等离子切割参数表", "等离子切割速度", "割缝宽度", "穿孔时间", "弧压",),
+        related=("mechanical/Y-3401", "mechanical/Y-3402",),
+    ),
+    PlannedCalculation(
+        id="mechanical/Y-9306",
+        name="Single sampling plan for a lot by AQL (MIL-STD-105E)",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Sample size, acceptance and rejection number for a lot from the inspection level, the AQL and normal, tightened or reduced inspection after MIL-STD-105E, whose tables GB/T 2828.1 and ISO 2859-1 grew out of, with the chance of acceptance and the limiting quality of the plan."
+        ),
+        methods=("MIL-STD-105E",),
+        keywords=("AQL", "sampling plan", "acceptance sampling", "MIL-STD-105E", "ISO 2859-1", "GB/T 2828.1", "sample size code letter", "抽样方案", "抽样检验", "接收质量限", "样本量字码", "验收抽样",),
+        related=("mechanical/Y-9301", "mechanical/Y-9305",),
+    ),
 )  # fmt: skip
 
 for _entry in _PLANNED:

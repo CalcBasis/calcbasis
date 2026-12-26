@@ -1,0 +1,104 @@
+calculation: mechanical/Y-2203
+cases:
+- id: Y-2203-V1
+  title: 12 mm drill, middle of the ranges
+  kind: hand_calculation
+  source: Logarithms of equations 4, 6 and 7 summed; the plain drill takes 1/0.8268 of the coated torque; 20 m/min
+    gives the power.
+  inputs:
+    diameter: 12 mm
+    feed: 0.2 mm/rev
+    web_ratio: 0.16
+    point_angle: 120 deg
+    chisel_angle: 120 deg
+    helix_angle: 25 deg
+    cutting_speed: 20 m/min
+  expect:
+    no_warnings: true
+    results:
+      thrust:
+        value: 2150.09617
+        unit: N
+        rel_tol: 1.0e-06
+      torque:
+        value: 11.3772884
+        unit: N*m
+        rel_tol: 1.0e-06
+      coated_thrust:
+        value: 1785.37016
+        unit: N
+        rel_tol: 1.0e-06
+      coated_torque:
+        value: 9.40674201
+        unit: N*m
+        rel_tol: 1.0e-06
+      thrust_change:
+        value: -16.9632418
+        unit: percent
+        rel_tol: 1.0e-06
+      power:
+        value: 0.632071575
+        unit: kW
+        rel_tol: 1.0e-06
+- id: Y-2203-B1
+  title: Corner of the ranges
+  kind: boundary
+  source: 6 mm, 0.3 mm per turn, thin web, steep helix.
+  inputs:
+    diameter: 6 mm
+    feed: 0.3 mm/rev
+    web_ratio: 0.12
+    point_angle: 100 deg
+    chisel_angle: 140 deg
+    helix_angle: 40 deg
+  expect:
+    no_warnings: true
+    results:
+      thrust:
+        value: 1123.92474
+        unit: N
+        rel_tol: 1.0e-06
+      torque:
+        value: 3.09449769
+        unit: N*m
+        rel_tol: 1.0e-06
+      coated_thrust:
+        value: 895.073009
+        unit: N
+        rel_tol: 1.0e-06
+      coated_torque:
+        value: 2.55853069
+        unit: N*m
+        rel_tol: 1.0e-06
+- id: Y-2203-B2
+  title: Outside the ranges
+  kind: boundary
+  source: 20 mm and 0.4 mm per turn with the default angles.
+  inputs:
+    diameter: 20 mm
+    feed: 0.4 mm/rev
+  expect:
+    warnings:
+    - outside_diameter
+    - outside_feed
+    results:
+      thrust:
+        value: 5337.38702
+        unit: N
+        rel_tol: 1.0e-06
+      torque:
+        value: 48.159851
+        unit: N*m
+        rel_tol: 1.0e-06
+- id: Y-2203-R1
+  title: Web as thick as the drill
+  kind: reject
+  source: No flutes are left.
+  inputs:
+    diameter: 12 mm
+    feed: 0.2 mm/rev
+    web_ratio: 1.2
+    point_angle: 120 deg
+    chisel_angle: 120 deg
+    helix_angle: 25 deg
+  expect_error: out_of_scope
