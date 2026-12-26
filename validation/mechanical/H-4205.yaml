@@ -1,0 +1,274 @@
+calculation: mechanical/H-4205
+cases:
+- id: H-4205-V1
+  title: Flame of a burner with 1 ppm of soot
+  kind: cross_check
+  source: Numerical integration of 1 − exp(−κ_λ·L) and of κ_λ over the black body spectrum.
+  inputs:
+    flame_temperature: 1200 degC
+    beam_length: 1.5 m
+    soot_fraction: 1.0e-06
+    refractive_index: 1.9
+    absorption_index: 0.55
+  expect:
+    no_warnings: true
+    results:
+      soot_emissivity:
+        value: 0.811308427
+        unit: '1'
+        rel_tol: 1.0e-06
+      mean_absorption:
+        value: 1.42523809
+        unit: 1/m
+        rel_tol: 1.0e-06
+      emissivity:
+        value: 0.811308427
+        unit: '1'
+        rel_tol: 1.0e-06
+      emissive_flux:
+        value: 216663.425
+        unit: W/m**2
+        rel_tol: 1.0e-06
+      used_fraction:
+        value: 1.0e-06
+        unit: '1'
+        rel_tol: 1.0e-06
+      dust_part:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+- id: H-4205-V2
+  title: Thick flame of a pool fire
+  kind: cross_check
+  source: Numerical integration of 1 − exp(−κ_λ·L) and of κ_λ over the black body spectrum.
+  inputs:
+    flame_temperature: 1000 degC
+    beam_length: 4 m
+    soot_fraction: 2.0e-06
+    refractive_index: 2.3
+    absorption_index: 1.1
+  expect:
+    no_warnings: true
+    results:
+      soot_emissivity:
+        value: 0.994299236
+        unit: '1'
+        rel_tol: 1.0e-06
+      mean_absorption:
+        value: 3.1015184
+        unit: 1/m
+        rel_tol: 1.0e-06
+      emissivity:
+        value: 0.994299236
+        unit: '1'
+        rel_tol: 1.0e-06
+      emissive_flux:
+        value: 148131.404
+        unit: W/m**2
+        rel_tol: 1.0e-06
+      used_fraction:
+        value: 2.0e-06
+        unit: '1'
+        rel_tol: 1.0e-06
+      dust_part:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+- id: H-4205-V3
+  title: Coal flame with soot, ash and gas
+  kind: cross_check
+  source: Soot by numerical integration; ash of 20 g/m³, 20 μm, 2200 kg/m³ and emissivity 0.8 by hand; gas 0.3.
+  inputs:
+    flame_temperature: 1300 degC
+    beam_length: 3 m
+    soot_fraction: 2.0e-07
+    refractive_index: 1.9
+    absorption_index: 0.55
+    dust_concentration: 20 g/m**3
+    dust_density: 2200 kg/m**3
+    dust_size: 20 um
+    dust_emissivity: 0.8
+    gas_emissivity: 0.3
+  expect:
+    no_warnings: true
+    results:
+      soot_emissivity:
+        value: 0.556129344
+        unit: '1'
+        rel_tol: 1.0e-06
+      mean_absorption:
+        value: 0.304397149
+        unit: 1/m
+        rel_tol: 1.0e-06
+      emissivity:
+        value: 0.939508998
+        unit: '1'
+        rel_tol: 1.0e-06
+      emissive_flux:
+        value: 326282.078
+        unit: W/m**2
+        rel_tol: 1.0e-06
+      used_fraction:
+        value: 2.0e-07
+        unit: '1'
+        rel_tol: 1.0e-06
+      dust_part:
+        value: 0.805313292
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: H-4205-V4
+  title: Soot given by mass
+  kind: cross_check
+  source: 1.8 g/m³ of soot of 1800 kg/m³ is 1 ppm, as in V1.
+  inputs:
+    flame_temperature: 1200 degC
+    beam_length: 1.5 m
+    refractive_index: 1.9
+    absorption_index: 0.55
+    soot_concentration: 1.8 g/m**3
+    soot_density: 1800 kg/m**3
+  expect:
+    no_warnings: true
+    results:
+      soot_emissivity:
+        value: 0.811308427
+        unit: '1'
+        rel_tol: 1.0e-06
+      mean_absorption:
+        value: 1.42523809
+        unit: 1/m
+        rel_tol: 1.0e-06
+      emissivity:
+        value: 0.811308427
+        unit: '1'
+        rel_tol: 1.0e-06
+      emissive_flux:
+        value: 216663.425
+        unit: W/m**2
+        rel_tol: 1.0e-06
+      used_fraction:
+        value: 1.0e-06
+        unit: '1'
+        rel_tol: 1.0e-06
+      dust_part:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+- id: H-4205-V5
+  title: Dust of a kiln without soot
+  kind: hand_calculation
+  source: 1 − exp(−1.5·0.05·2/(2600·50·10⁻⁶)).
+  inputs:
+    flame_temperature: 900 degC
+    beam_length: 2 m
+    refractive_index: 1.9
+    absorption_index: 0.55
+    dust_concentration: 50 g/m**3
+    dust_density: 2600 kg/m**3
+    dust_size: 50 um
+  expect:
+    no_warnings: true
+    results:
+      emissivity:
+        value: 0.684578725
+        unit: '1'
+        rel_tol: 1.0e-06
+      dust_part:
+        value: 0.684578725
+        unit: '1'
+        rel_tol: 1.0e-06
+      soot_emissivity:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      emissive_flux:
+        value: 73527.4179
+        unit: W/m**2
+        rel_tol: 1.0e-06
+- id: H-4205-B1
+  title: Hardly any soot
+  kind: boundary
+  source: A thin layer has the emissivity κ_P·L.
+  inputs:
+    flame_temperature: 1200 degC
+    beam_length: 0.1 m
+    soot_fraction: 1.0e-09
+    refractive_index: 1.9
+    absorption_index: 0.55
+  expect:
+    results:
+      soot_emissivity:
+        value: 0.000142523809
+        unit: '1'
+        rel_tol: 0.0001
+- id: H-4205-B2
+  title: So much soot that the flame is black
+  kind: boundary
+  source: The emissivity is 1.
+  inputs:
+    flame_temperature: 1400 degC
+    beam_length: 20 m
+    soot_fraction: 0.0001
+    refractive_index: 1.9
+    absorption_index: 0.55
+  expect:
+    results:
+      emissivity:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: H-4205-P1
+  title: Fine dust
+  kind: hand_calculation
+  source: Grains of 2 μm are not large against the wavelength.
+  inputs:
+    flame_temperature: 1200 degC
+    beam_length: 1 m
+    soot_fraction: 1.0e-06
+    refractive_index: 1.9
+    absorption_index: 0.55
+    dust_concentration: 1 g/m**3
+    dust_density: 2200 kg/m**3
+    dust_size: 2 um
+  expect:
+    warnings:
+    - fine_dust
+    results:
+      dust_part:
+        value: 0.288876447
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: H-4205-R1
+  title: Neither soot nor dust
+  kind: reject
+  source: One of them is needed.
+  inputs:
+    flame_temperature: 1200 degC
+    beam_length: 1.5 m
+    refractive_index: 1.9
+    absorption_index: 0.55
+  expect_error: missing_input
+- id: H-4205-R2
+  title: Soot given twice
+  kind: reject
+  source: Fraction and concentration together.
+  inputs:
+    flame_temperature: 1200 degC
+    beam_length: 1 m
+    soot_fraction: 1.0e-06
+    refractive_index: 1.9
+    absorption_index: 0.55
+    soot_concentration: 1 g/m**3
+    soot_density: 1800 kg/m**3
+  expect_error: invalid_value
+- id: H-4205-R3
+  title: Cold gas
+  kind: reject
+  source: The range begins at 300 K.
+  inputs:
+    flame_temperature: 10 degC
+    beam_length: 1 m
+    soot_fraction: 1.0e-06
+    refractive_index: 1.9
+    absorption_index: 0.55
+  expect_error: out_of_scope

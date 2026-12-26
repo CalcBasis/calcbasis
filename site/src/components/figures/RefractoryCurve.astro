@@ -1,0 +1,15 @@
+---
+/** Conductivity of a refractory against the temperature, with the two faces of a layer. Slots: k1, k2, km, t1, t2, q, s. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 460 280" role="img" aria-label="The mean over the layer decides the heat flow, not the value at the hot face.">
+  <Defs />
+
+  <path d="M50 24 V230 H300" stroke="#14232b" stroke-width="1.5" fill="none" /><path d="M118 230 V176 L170 168 L222 138 L254 104 V230 Z" fill="#f6c79a" fill-opacity="0.55" /><path d="M72 180 L118 176 L170 168 L222 138 L282 74" stroke="#b93a0a" stroke-width="2.5" fill="none" /><g fill="#14232b"><circle cx="72" cy="180" r="4" /><circle cx="170" cy="168" r="4" /><circle cx="222" cy="138" r="4" /><circle cx="282" cy="74" r="4" /></g>
+  <g stroke="#3a4a52" stroke-width="1" fill="none" stroke-dasharray="5 4"><line x1="118" y1="152" x2="254" y2="152"  /><line x1="50" y1="104" x2="254" y2="104"  /><line x1="50" y1="176" x2="118" y2="176"  /></g>
+  <rect x="350" y="70" width="56" height="140" fill="#f0dfa8" stroke="#14232b" stroke-width="2" /><g stroke="#b93a0a" stroke-width="1.5" fill="none"><line x1="322" y1="140" x2="346" y2="140" marker-end="url(#af)" /><line x1="410" y1="140" x2="434" y2="140" marker-end="url(#af)" /></g><g stroke="#3a4a52" stroke-width="1" fill="none"><line x1="350" y1="214" x2="350" y2="246"  /><line x1="406" y1="214" x2="406" y2="246"  /><line x1="352" y1="238" x2="404" y2="238" marker-start="url(#ah)" marker-end="url(#ah)" /></g>
+  <g class="sym"><Sym s={l.k1} x={44} y={108} anchor="end" /><Sym s={l.k2} x={44} y={180} anchor="end" /><Sym s={l.km} x={186} y={146} anchor="middle" /><Sym s={l.t1} x={254} y={250} anchor="middle" /><Sym s={l.t2} x={118} y={250} anchor="middle" /><Sym s={l.s} x={378} y={262} anchor="middle" /><Sym s={l.q} x={422} y={128} anchor="middle" /></g><g class="note"><text x="340" y="62" text-anchor="middle">hot</text><text x="416" y="62" text-anchor="middle">cold</text><text x="56" y="34" text-anchor="start">k</text><text x="304" y="250" text-anchor="start">t</text></g>
+</svg>
