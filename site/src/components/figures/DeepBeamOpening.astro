@@ -1,0 +1,27 @@
+---
+/** Deep beam with a web opening. Slots: F, l, h, x1, lw, y1, hw, lb, lp, d. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 480 300" role="img" aria-label="A deep beam on two supports with a load in the middle. An opening lies in the way of one strut, so the force flows above and below it.">
+  <Defs />
+  <rect x="50" y="60" width="360" height="170" fill="#e3e7e8" stroke="#14232b" stroke-width="2" />
+  <rect x="190" y="48" width="80" height="12" fill="#8fa0a8" stroke="#14232b" stroke-width="1.6" />
+  <rect x="70" y="232" width="50" height="12" fill="#8fa0a8" stroke="#14232b" stroke-width="1.6" />
+  <rect x="340" y="232" width="50" height="12" fill="#8fa0a8" stroke="#14232b" stroke-width="1.6" />
+  <rect x="132" y="124" width="58" height="50" fill="#ffffff" stroke="#14232b" stroke-width="2" />
+  <path d="M365 226 L240 66" fill="none" stroke="#a9c3d0" stroke-width="9" />
+  <path d="M95 226 L112 150 L128 104 L220 66 M95 226 L200 196 L240 70" fill="none" stroke="#a9c3d0" stroke-width="7" />
+  <path d="M95 216 H365" fill="none" stroke="#b93a0a" stroke-width="3" />
+  {l.F && <><line x1="230" y1="8" x2="230" y2="46" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /></>}
+  {l.l && <><path d="M95 248 V290 M365 248 V290" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="96" y1="282" x2="364" y2="282" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.h && <><path d="M414 60 H450 M414 230 H450" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="442" y1="61" x2="442" y2="229" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.x1 && <><path d="M95 228 V252 M132 178 V268" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="96" y1="262" x2="131" y2="262" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.lw && <><line x1="133" y1="166" x2="189" y2="166" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.hw && <><line x1="198" y1="125" x2="198" y2="173" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.y1 && <><line x1="176" y1="175" x2="176" y2="229" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  <g class="sym halo"><Sym s={l.l} x={230} y={276} anchor="middle" /><Sym s={l.h} x={450} y={150} /><Sym s={l.x1} x={138} y={268} /><Sym s={l.lw} x={161} y={160} anchor="middle" /><Sym s={l.hw} x={204} y={154} /><Sym s={l.y1} x={182} y={212} /></g>
+  <g class="sym load halo"><Sym s={l.F} x={238} y={26} /></g>
+</svg>

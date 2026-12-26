@@ -1,0 +1,31 @@
+---
+/** Section of a one-storey factory with two bays and cranes. Slots: H, Hc, l, Ge, Gc, Fi, Fc, L. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 490 290" role="img" aria-label="A hall with two bays. Weights at the top of the columns and at the crane girders are pushed sideways.">
+  <Defs />
+  <path d="M30 240 H430" fill="none" stroke="#14232b" stroke-width="2.2" />
+  <rect x="63" y="70" width="14" height="170" fill="#e3e7e8" stroke="#14232b" stroke-width="2" />
+  <rect x="223" y="70" width="14" height="170" fill="#e3e7e8" stroke="#14232b" stroke-width="2" />
+  <rect x="383" y="70" width="14" height="170" fill="#e3e7e8" stroke="#14232b" stroke-width="2" />
+  <path d="M56 66 L150 40 L236 66 M224 66 L310 40 L404 66" fill="none" stroke="#14232b" stroke-width="2.4" />
+  <path d="M56 68 H404" fill="none" stroke="#14232b" stroke-width="3" />
+  <path d="M77 122 H94 V130 L77 146 Z" fill="#e3e7e8" stroke="#14232b" stroke-width="1.8" />
+  <path d="M223 122 H206 V130 L223 146 Z" fill="#e3e7e8" stroke="#14232b" stroke-width="1.8" />
+  <path d="M237 122 H254 V130 L237 146 Z" fill="#e3e7e8" stroke="#14232b" stroke-width="1.8" />
+  <path d="M383 122 H366 V130 L383 146 Z" fill="#e3e7e8" stroke="#14232b" stroke-width="1.8" />
+  <rect x="90" y="108" width="120" height="10" fill="#8fa0a8" stroke="#14232b" stroke-width="1.6" />
+  <rect x="250" y="108" width="120" height="10" fill="#8fa0a8" stroke="#14232b" stroke-width="1.6" />
+  {l.Ge && <><circle cx="230" cy="68" r="11" fill="#c6d0d4" stroke="#14232b" stroke-width="1.8" /></>}
+  {l.Gc && <><circle cx="230" cy="112" r="9" fill="#c6d0d4" stroke="#14232b" stroke-width="1.8" /></>}
+  {l.Fi && <><line x1="12" y1="68" x2="54" y2="68" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /></>}
+  {l.Fc && <><line x1="12" y1="112" x2="58" y2="112" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /></>}
+  {l.l && <><path d="M70 244 V274 M230 244 V274" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="71" y1="266" x2="229" y2="266" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.H && <><path d="M400 70 H470" fill="none" stroke="#3a4a52" stroke-width="1" /><path d="M430 240 H470" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="462" y1="71" x2="462" y2="239" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.Hc && <><path d="M370 122 H426" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="418" y1="123" x2="418" y2="239" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  <g class="sym halo"><Sym s={l.Ge} x={230} y={30} anchor="middle" /><Sym s={l.Gc} x={214} y={166} anchor="end" /><Sym s={l.l} x={150} y={260} anchor="middle" /><Sym s={l.H} x={468} y={160} /><Sym s={l.Hc} x={423} y={190} /></g>
+  <g class="sym load halo"><Sym s={l.Fi} x={28} y={58} anchor="middle" /><Sym s={l.Fc} x={28} y={102} anchor="middle" /></g>
+</svg>

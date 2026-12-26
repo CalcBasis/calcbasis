@@ -1,0 +1,20 @@
+---
+/** Slab from above with an opening and a net of elements. Slots: a, b, lx, ly, x, y, q. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 450 290" role="img" aria-label="A rectangular slab divided into small squares with a rectangular opening.">
+  <Defs />
+  <rect x="80" y="30" width="300" height="200" fill="#e3e7e8" stroke="#14232b" stroke-width="2" />
+  <path d="M100 30 V230 M120 30 V230 M140 30 V230 M160 30 V230 M180 30 V230 M200 30 V230 M220 30 V230 M240 30 V230 M260 30 V230 M280 30 V230 M300 30 V230 M320 30 V230 M340 30 V230 M360 30 V230 M80 50 H380 M80 70 H380 M80 90 H380 M80 110 H380 M80 130 H380 M80 150 H380 M80 170 H380 M80 190 H380 M80 210 H380" fill="none" stroke="#9fb0b6" stroke-width="0.6" />
+  <rect x="240" y="90" width="80" height="60" fill="#ffffff" stroke="#14232b" stroke-width="2" />
+  {l.a && <><path d="M80 234 V268 M380 234 V268" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="81" y1="260" x2="379" y2="260" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.b && <><path d="M384 30 H424 M384 230 H424" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="416" y1="31" x2="416" y2="229" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.lx && <><line x1="241" y1="106" x2="319" y2="106" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.ly && <><line x1="256" y1="91" x2="256" y2="149" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.x && <><line x1="81" y1="140" x2="239" y2="140" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.y && <><line x1="300" y1="151" x2="300" y2="229" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  <g class="sym halo"><Sym s={l.a} x={230} y={254} anchor="middle" /><Sym s={l.b} x={422} y={136} /><Sym s={l.lx} x={286} y={124} anchor="middle" /><Sym s={l.ly} x={262} y={144} /><Sym s={l.x} x={160} y={134} anchor="middle" /><Sym s={l.y} x={306} y={196} /></g>
+</svg>

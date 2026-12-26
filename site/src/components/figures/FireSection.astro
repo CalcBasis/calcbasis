@@ -1,0 +1,31 @@
+---
+/** Beam section with fire on three sides and lines of equal temperature. Slots: b, h, a, as, c, x, y, ax, ay, bw. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 470 310" role="img" aria-label="A concrete section with fire at both sides and below. The outer zone is hot, and four bars lie near the bottom.">
+  <Defs />
+  <rect x="140" y="30" width="170" height="220" fill="#e9a58f" stroke="none" stroke-width="0" />
+  <path d="M162 30 H288 V206 Q288 226 268 226 H182 Q162 226 162 206 Z" fill="#f3d3c6" stroke="none" stroke-width="0" />
+  <path d="M186 30 H264 V182 Q264 200 246 200 H204 Q186 200 186 182 Z" fill="#e3e7e8" stroke="none" stroke-width="0" />
+  <rect x="140" y="30" width="170" height="220" fill="none" stroke="#14232b" stroke-width="2" />
+  <path d="M136 80 q-12 -9 -26 0 q8 2 10 7 q8 6 16 -7" fill="#e9a58f" stroke="#b93a0a" stroke-width="1.4" /><path d="M136 140 q-12 -9 -26 0 q8 2 10 7 q8 6 16 -7" fill="#e9a58f" stroke="#b93a0a" stroke-width="1.4" /><path d="M136 200 q-12 -9 -26 0 q8 2 10 7 q8 6 16 -7" fill="#e9a58f" stroke="#b93a0a" stroke-width="1.4" />
+  <path d="M314 80 q12 -9 26 0 q-8 2 -10 7 q-8 6 -16 -7" fill="#e9a58f" stroke="#b93a0a" stroke-width="1.4" /><path d="M314 140 q12 -9 26 0 q-8 2 -10 7 q-8 6 -16 -7" fill="#e9a58f" stroke="#b93a0a" stroke-width="1.4" /><path d="M314 200 q12 -9 26 0 q-8 2 -10 7 q-8 6 -16 -7" fill="#e9a58f" stroke="#b93a0a" stroke-width="1.4" />
+  <path d="M170 290 q-9 -12 0 -26 q2 8 7 10 q6 8 -7 16" fill="#e9a58f" stroke="#b93a0a" stroke-width="1.4" /><path d="M225 290 q-9 -12 0 -26 q2 8 7 10 q6 8 -7 16" fill="#e9a58f" stroke="#b93a0a" stroke-width="1.4" /><path d="M280 290 q-9 -12 0 -26 q2 8 7 10 q6 8 -7 16" fill="#e9a58f" stroke="#b93a0a" stroke-width="1.4" />
+  <circle cx="176" cy="212" r="7" fill="#14232b" stroke="#14232b" stroke-width="1" />
+  <circle cx="209" cy="212" r="7" fill="#14232b" stroke="#14232b" stroke-width="1" />
+  <circle cx="241" cy="212" r="7" fill="#14232b" stroke="#14232b" stroke-width="1" />
+  <circle cx="274" cy="212" r="7" fill="#14232b" stroke="#14232b" stroke-width="1" />
+  {l.b && <><line x1="141" y1="58" x2="309" y2="58" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.h && <><path d="M136 30 H80 M136 250 H80" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="88" y1="31" x2="88" y2="249" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.a && <><path d="M274 212 H400 M314 250 H400" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="390" y1="213" x2="390" y2="249" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.c && <><path d="M274 219 H400 M314 250 H400" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="390" y1="200" x2="390" y2="219" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /><line x1="390" y1="270" x2="390" y2="250" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /></>}
+  {l.as && <><path d="M274 208 V172" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="275" y1="180" x2="309" y2="180" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.x && <><circle cx="209" cy="150" r="4" fill="#b93a0a" stroke="#b93a0a" stroke-width="1" /><line x1="141" y1="150" x2="204" y2="150" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.y && <><line x1="209" y1="155" x2="209" y2="249" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.ax && <><line x1="141" y1="104" x2="185" y2="104" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.ay && <><path d="M246 200 V200" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="246" y1="201" x2="246" y2="249" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  <g class="sym halo"><Sym s={l.b} x={225} y={52} anchor="middle" /><Sym s={l.h} x={80} y={146} anchor="end" /><Sym s={l.a} x={398} y={236} /><Sym s={l.c} x={398} y={240} /><Sym s={l.as} x={292} y={174} anchor="middle" /><Sym s={l.x} x={172} y={144} anchor="middle" /><Sym s={l.y} x={216} y={190} /><Sym s={l.ax} x={163} y={98} anchor="middle" /><Sym s={l.ay} x={252} y={240} /></g>
+</svg>
