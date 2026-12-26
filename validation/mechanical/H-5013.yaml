@@ -1,0 +1,186 @@
+calculation: mechanical/H-5013
+cases:
+- id: H-5013-V1
+  title: Indoors, aluminium jacket
+  kind: hand_calculation
+  source: Sum of radiation and still air by hand.
+  inputs:
+    purpose: hot
+    outer_diameter: 400 mm
+    surface_temperature: 45 degC
+    ambient_temperature: 20 degC
+    emissivity: 0.25
+  expect:
+    no_warnings: true
+    results:
+      radiation_coefficient:
+        value: 1.61907353
+        unit: W/(m**2*K)
+        rel_tol: 1.0e-06
+      convection_coefficient:
+        value: 4.0892741
+        unit: W/(m**2*K)
+        rel_tol: 1.0e-06
+      surface_coefficient:
+        value: 5.70834763
+        unit: W/(m**2*K)
+        rel_tol: 1.0e-06
+      surface_flux:
+        value: 142.708691
+        unit: W/m**2
+        rel_tol: 1.0e-06
+      wind_size:
+        value: 0.0
+        unit: m**2/s
+        abs_tol: 1.0e-09
+- id: H-5013-V2
+  title: Light wind
+  kind: hand_calculation
+  source: W·D = 0.6 m²/s.
+  inputs:
+    purpose: hot
+    outer_diameter: 400 mm
+    surface_temperature: 45 degC
+    ambient_temperature: 20 degC
+    emissivity: 0.25
+    wind_speed: 1.5 m/s
+  expect:
+    no_warnings: true
+    results:
+      convection_coefficient:
+        value: 7.85749588
+        unit: W/(m**2*K)
+        rel_tol: 1.0e-06
+      surface_coefficient:
+        value: 9.47656941
+        unit: W/(m**2*K)
+        rel_tol: 1.0e-06
+      wind_size:
+        value: 0.6
+        unit: m**2/s
+        rel_tol: 1.0e-06
+- id: H-5013-V3
+  title: Stronger wind
+  kind: hand_calculation
+  source: W·D = 1.6 m²/s.
+  inputs:
+    purpose: hot
+    outer_diameter: 400 mm
+    surface_temperature: 45 degC
+    ambient_temperature: 20 degC
+    emissivity: 0.25
+    wind_speed: 4 m/s
+  expect:
+    no_warnings: true
+    results:
+      convection_coefficient:
+        value: 16.5331192
+        unit: W/(m**2*K)
+        rel_tol: 1.0e-06
+      surface_coefficient:
+        value: 18.1521927
+        unit: W/(m**2*K)
+        rel_tol: 1.0e-06
+- id: H-5013-V4
+  title: Single cold pipe in wind
+  kind: hand_calculation
+  source: 11.63 + 7·√3.
+  inputs:
+    purpose: cold_single
+    wind_speed: 3 m/s
+  expect:
+    no_warnings: true
+    results:
+      surface_coefficient:
+        value: 23.7543557
+        unit: W/(m**2*K)
+        rel_tol: 1.0e-06
+- id: H-5013-V5
+  title: Cold pipes on a rack
+  kind: hand_calculation
+  source: 7 + 3.5·√3.
+  inputs:
+    purpose: cold_row
+    wind_speed: 3 m/s
+  expect:
+    no_warnings: true
+    results:
+      surface_coefficient:
+        value: 13.0621778
+        unit: W/(m**2*K)
+        rel_tol: 1.0e-06
+- id: H-5013-B1
+  title: At the change of equations
+  kind: boundary
+  source: W·D = 0.8 m²/s still takes the first equation.
+  inputs:
+    purpose: hot
+    outer_diameter: 400 mm
+    surface_temperature: 45 degC
+    ambient_temperature: 20 degC
+    emissivity: 0.25
+    wind_speed: 2 m/s
+  expect:
+    results:
+      convection_coefficient:
+        value: 9.34742613
+        unit: W/(m**2*K)
+        rel_tol: 1.0e-06
+- id: H-5013-B2
+  title: Burn protection
+  kind: boundary
+  source: The fixed value.
+  inputs:
+    purpose: burns
+    surface_temperature: 60 degC
+    ambient_temperature: 30 degC
+  expect:
+    results:
+      surface_coefficient:
+        value: 8.141
+        unit: W/(m**2*K)
+        rel_tol: 1.0e-06
+      surface_flux:
+        value: 244.23
+        unit: W/m**2
+        rel_tol: 1.0e-06
+- id: H-5013-P1
+  title: Hardly any wind
+  kind: hand_calculation
+  source: Natural convection would be stronger.
+  inputs:
+    purpose: hot
+    outer_diameter: 400 mm
+    surface_temperature: 45 degC
+    ambient_temperature: 20 degC
+    emissivity: 0.25
+    wind_speed: 0.2 m/s
+  expect:
+    warnings:
+    - light_wind
+    results:
+      convection_coefficient:
+        value: 2.40444319
+        unit: W/(m**2*K)
+        rel_tol: 1.0e-06
+- id: H-5013-R1
+  title: Emissivity left out
+  kind: reject
+  source: Hot insulation needs it.
+  inputs:
+    purpose: hot
+    outer_diameter: 400 mm
+    surface_temperature: 45 degC
+    ambient_temperature: 20 degC
+  expect_error: missing_input
+- id: H-5013-R2
+  title: Surface colder than the air
+  kind: reject
+  source: The equations are for a warm surface.
+  inputs:
+    purpose: hot
+    outer_diameter: 400 mm
+    surface_temperature: 15 degC
+    ambient_temperature: 20 degC
+    emissivity: 0.25
+  expect_error: out_of_scope

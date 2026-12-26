@@ -1,0 +1,214 @@
+calculation: mechanical/L-9206
+cases:
+- id: L-9206-V1
+  title: Shelter at 4 m elevation, runup 10 m, hit by a log
+  kind: published
+  source: 'FEMA P-646 (2012) C.1 to C.4: R = 13 m, depth 9 m, hu² = 105 m³/s², F_d = 1155 kN, F_s = 1730 kN, u = 13.3 m/s,
+    F_i = 568 kN. The report rounds hu² and u.'
+  inputs:
+    runup_elevation: 10 m
+    ground_elevation: 4 m
+    width: 10 m
+    debris_mass: 450 kg
+    debris_stiffness: 2.4e6 N/m
+  expect:
+    warnings:
+    - estimated_flow
+    - one_impact
+    results:
+      design_runup:
+        value: 13.0
+        unit: m
+        rel_tol: 0.005
+      water_depth:
+        value: 9.0
+        unit: m
+        rel_tol: 0.005
+      momentum_flux:
+        value: 105.0
+        unit: m^3/s^2
+        rel_tol: 0.005
+      drag_force:
+        value: 1155.0
+        unit: kN
+        rel_tol: 0.005
+      impulsive_force:
+        value: 1730.0
+        unit: kN
+        rel_tol: 0.005
+      flow_velocity:
+        value: 13.3
+        unit: m/s
+        rel_tol: 0.005
+      debris_impact_force:
+        value: 568.0
+        unit: kN
+        rel_tol: 0.005
+- id: L-9206-V2
+  title: Wall panel under water
+  kind: published
+  source: 'FEMA P-646 (2012) C.2: panel 4 m wide and 3 m high, toe 0.5 m above the ground: 906 kN.'
+  inputs:
+    runup_elevation: 10 m
+    ground_elevation: 4 m
+    width: 4 m
+    wall_height: 3 m
+    wall_base_elevation: 4.5 m
+  expect:
+    warnings:
+    - estimated_flow
+    results:
+      hydrostatic_force:
+        value: 906.0
+        unit: kN
+        rel_tol: 0.001
+- id: L-9206-V3
+  title: Uplift on a floor and a container that strikes lengthwise
+  kind: published
+  source: 'FEMA P-646 (2012) C.2, C.4: floor 5 m by 5 m, 2 m under water: 540 kN; container at 5 m/s with c = 0.2: 3400 kN.'
+  inputs:
+    runup_elevation: 10 m
+    ground_elevation: 4 m
+    velocity: 5 m/s
+    debris_mass: 3800 kg
+    debris_stiffness: 60e6 N/m
+    added_mass_coefficient: 0.2
+    displaced_volume: 50 m^3
+  expect:
+    warnings:
+    - estimated_flow
+    - one_impact
+    results:
+      buoyant_force:
+        value: 540.0
+        unit: kN
+        rel_tol: 0.002
+      debris_impact_force:
+        value: 3400.0
+        unit: kN
+        rel_tol: 0.002
+- id: L-9206-V4
+  title: Debris dam, wall above the water and retained water
+  kind: hand_calculation
+  source: 'FEMA P-646 (2012) (6-2), (6-11), (6-14): R = 6.5 m, h = 4.5 m; a bay of 8 m counts as 12 m; water above the floor
+    4.5 - 3 = 1.5 m, wall 1 m.'
+  inputs:
+    runup_elevation: 5 m
+    ground_elevation: 2 m
+    width: 6 m
+    wall_height: 6 m
+    bay_width: 8 m
+    floor_height: 3 m
+    retaining_wall_height: 1 m
+  expect:
+    warnings:
+    - estimated_flow
+    results:
+      momentum_flux:
+        value: 26.1559125
+        unit: m^3/s^2
+        rel_tol: 2.0e-06
+      hydrostatic_force:
+        value: 655.55325
+        unit: kN
+        rel_tol: 2.0e-06
+      damming_force:
+        value: 345.258045
+        unit: kN
+        rel_tol: 2.0e-06
+      retained_water_load:
+        value: 10.791
+        unit: kPa
+        rel_tol: 2.0e-06
+- id: L-9206-V5
+  title: Flow from a simulation, member of finite stiffness
+  kind: hand_calculation
+  source: 'FEMA P-646 (2012) (6-5), (6-8): F_d = 0.55·1.5·60·3; 1/k = 1/2.4 + 1/4.8, k = 1.6 MN/m.'
+  inputs:
+    runup_elevation: 10 m
+    ground_elevation: 4 m
+    width: 3 m
+    drag_coefficient: 1.5
+    momentum_flux: 60 m^3/s^2
+    velocity: 6 m/s
+    debris_mass: 450 kg
+    debris_stiffness: 2.4e6 N/m
+    structure_stiffness: 4.8e6 N/m
+  expect:
+    warnings:
+    - one_impact
+    results:
+      drag_force:
+        value: 148.5
+        unit: kN
+        rel_tol: 2.0e-06
+      debris_impact_force:
+        value: 209.295963
+        unit: kN
+        rel_tol: 2.0e-06
+- id: L-9206-B1
+  title: Structure on the shore line
+  kind: boundary
+  source: 'FEMA P-646 (2012) (6-6), (6-9) with z = 0: hu² = 0.125·g·R².'
+  inputs:
+    runup_elevation: 10 m
+    ground_elevation: 0 m
+  expect:
+    warnings:
+    - estimated_flow
+    results:
+      momentum_flux:
+        value: 207.23625
+        unit: m^3/s^2
+        rel_tol: 2.0e-06
+      flow_velocity:
+        value: 15.970598
+        unit: m/s
+        rel_tol: 2.0e-06
+      water_depth:
+        value: 13.0
+        unit: m
+        rel_tol: 2.0e-06
+- id: L-9206-B2
+  title: Floor above the water
+  kind: boundary
+  source: 'FEMA P-646 (2012) (6-15): the water does not reach the floor.'
+  inputs:
+    runup_elevation: 10 m
+    ground_elevation: 4 m
+    floor_height: 9.5 m
+  expect:
+    warnings:
+    - estimated_flow
+    results:
+      retained_water_load:
+        value: 0.0
+        unit: kPa
+        abs_tol: 1.0e-09
+- id: L-9206-R1
+  title: Site above the runup
+  kind: reject
+  source: FEMA P-646 (2012) 6.5.1.
+  inputs:
+    runup_elevation: 10 m
+    ground_elevation: 13.5 m
+  expect_error: out_of_scope
+- id: L-9206-R2
+  title: Debris without a stiffness
+  kind: reject
+  source: FEMA P-646 (2012) (6-8).
+  inputs:
+    runup_elevation: 10 m
+    ground_elevation: 4 m
+    debris_mass: 450 kg
+  expect_error: missing_input
+- id: L-9206-R3
+  title: Wall base above the water
+  kind: reject
+  source: FEMA P-646 (2012) 6.5.2.
+  inputs:
+    runup_elevation: 10 m
+    ground_elevation: 4 m
+    width: 4 m
+    wall_base_elevation: 14 m
+  expect_error: invalid_value

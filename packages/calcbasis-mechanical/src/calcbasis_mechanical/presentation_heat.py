@@ -166,9 +166,20 @@ HEAT_GROUPS = {
             "temperature."
         ),
     },
+    "insulation-gb50264": {
+        "name": "Industrial insulation (GB 50264)",
+        "name_zh": "工业设备及管道绝热（GB 50264）",
+        "description": (
+            "Thickness of hot and cold insulation on pipes, flat walls and spheres after GB 50264-2013: "
+            "economic, for a permitted loss, against condensation and burns, against freezing and for a "
+            "drop of temperature, with losses, surface coefficients, prices and design values."
+        ),
+    },
 }
 
 HEAT_SYMBOLS = {
+    "η_SE": r"\eta_{\mathrm{SE}}",
+    "ΔL_o": r"\Delta L_o",
     "t_b4": r"t_{b4}",
     "t_b5": r"t_{b5}",
     "t_b6": r"t_{b6}",
@@ -3700,6 +3711,303 @@ HEAT = {
             r"\tau_i = \frac{x_i M \cdot 333.3\ \mathrm{kJ/kg}}{U_l (0\ ^\circ\text{C} - t_a)}",
             r"t_e = t_a + (t_1 - t_a) \exp \left( -\frac{U_l L}{m c} \right), \quad Q_e = m c (t_1 - t_e)",
             r"L_0 = \frac{m c}{U_l} \ln \frac{t_1 - t_a}{0\ ^\circ\text{C} - t_a}",
+        ],
+    },
+    "mechanical/H-3007": {
+        "group": "convection",
+        "slug": "h-3007-wind-on-insulated-pipe",
+        "featured_case": "H-3007-V1",
+        "guidance": (
+            "Use this to see how far the usual equations for wind on a pipe or its insulation differ "
+            "before you rely on one of them. For work to the Chinese code take mechanical/H-5013, for the "
+            "full Indian method mechanical/H-5105."
+        ),
+        "formulas_latex": [
+            r"h_{\mathrm{GB}} = \frac{0.08}{D} + 4.2 \frac{W^{0.618}}{D^{0.382}} \quad (W D \le 0.8\ \mathrm{m^2/s})",
+            r"h_{\mathrm{GB}} = 4.53 \frac{W^{0.805}}{D^{0.195}} \quad (W D > 0.8\ \mathrm{m^2/s})",
+            r"\begin{gathered} h_{\mathrm{IS}} = 1.163 \cdot 2.71 \cdot 1.15 \left( \frac{1}{39.37 D} \right)^{0.2} \left( \frac{0.55}{T_m} \right)^{0.181} \\ \cdot |t_s - t_a|^{0.266} \cdot 1.8^{1.266} \sqrt{\frac{196.85 W}{68.9} + 1} \end{gathered}",
+            r"Nu = 0.3 + \frac{0.62 Re^{1/2} Pr^{1/3}}{[1 + (0.4 / Pr)^{2/3}]^{1/4}} \left[ 1 + \left( \frac{Re}{282000} \right)^{5/8} \right]^{4/5}",
+            r"h_{\mathrm{CB}} = \frac{Nu\, k}{D}, \quad Re = \frac{W D}{\nu}",
+            r"h_n = \frac{26.4}{\sqrt{297 + 0.5 (t_s + t_a)}} \left( \frac{t_s - t_a}{D} \right)^{0.25}",
+            r"x_h = \frac{h_2}{h_1}",
+        ],
+    },
+    "mechanical/H-5001": {
+        "group": "insulation-gb50264",
+        "slug": "h-5001-economic-thickness-pipe-gb50264",
+        "featured_case": "H-5001-V1",
+        "guidance": (
+            "Use this for hot and cold pipes and round equipment in projects to the Chinese code. Find "
+            "the prices with mechanical/H-5014 and the surface coefficient with mechanical/H-5013. For a "
+            "search of the least cost without the approximation of the code use mechanical/P-806."
+        ),
+        "formulas_latex": [
+            r"S = \frac{i (1 + i)^n}{(1 + i)^n - 1}, \quad S = \frac{1}{n} \quad (i = 0)",
+            r"\begin{gathered} D_1 \ln \frac{D_1}{D_0} = 3.795 \cdot 10^{-3} \sqrt{\frac{P_E \lambda t |T_0 - T_a|}{P_T S}} - \frac{2 \lambda}{\alpha_s} \\ \delta_e = \frac{D_1 - D_0}{2} \end{gathered}",
+            r"D_1 \ln \frac{D_1}{D_0} = 2 \lambda \left( \frac{|T_0 - T_a|}{x_Q Q_m} - \frac{1}{\alpha_s} \right) \quad \text{if } Q(\delta_e) > Q_m",
+            r"\delta_r = 10\ \mathrm{mm} \left\lceil \frac{\delta}{10\ \mathrm{mm}} \right\rceil",
+            r"\begin{gathered} Q = \frac{T_0 - T_a}{\dfrac{D_1}{2 \lambda} \ln \dfrac{D_1}{D_0} + \dfrac{1}{\alpha_s}} \\ T_s = T_a + \frac{Q}{\alpha_s}, \quad q = \pi D_1 Q \end{gathered}",
+            r"C_E = 3.6 \cdot 10^{-6} |q| t P_E, \quad C_T = \frac{\pi}{4} (D_1^2 - D_0^2) P_T S",
+        ],
+    },
+    "mechanical/H-5002": {
+        "group": "insulation-gb50264",
+        "slug": "h-5002-economic-thickness-flat-gb50264",
+        "featured_case": "H-5002-V1",
+        "guidance": (
+            "Use this for ducts, boiler walls and other flat faces in projects to the Chinese code. "
+            "Everything round goes to mechanical/H-5001, as the code has no diameter from which a vessel "
+            "counts as flat."
+        ),
+        "formulas_latex": [
+            r"S = \frac{i (1 + i)^n}{(1 + i)^n - 1}, \quad S = \frac{1}{n} \quad (i = 0)",
+            r"\delta_e = 1.8975 \cdot 10^{-3} \sqrt{\frac{P_E \lambda t |T_0 - T_a|}{P_T S}} - \frac{\lambda}{\alpha_s}",
+            r"\delta_Q = \lambda \left( \frac{|T_0 - T_a|}{x_Q Q_m} - \frac{1}{\alpha_s} \right) \quad \text{if } Q(\delta_e) > Q_m",
+            r"\delta_r = 10\ \mathrm{mm} \left\lceil \frac{\delta}{10\ \mathrm{mm}} \right\rceil",
+            r"Q = \frac{T_0 - T_a}{\delta_r / \lambda + 1 / \alpha_s}, \quad T_s = T_a + \frac{Q}{\alpha_s}",
+            r"C_E = 3.6 \cdot 10^{-6} |Q| t P_E, \quad C_T = \delta_r P_T S",
+        ],
+    },
+    "mechanical/H-5003": {
+        "group": "insulation-gb50264",
+        "slug": "h-5003-permitted-loss-thickness-gb50264",
+        "featured_case": "H-5003-V1",
+        "guidance": (
+            "Use this when the loss is limited: hot insulation by annex B of the code, cold insulation by "
+            "mechanical/H-5011, or by a value per metre from the process. Enter K only for cold "
+            "insulation."
+        ),
+        "formulas_latex": [
+            r"D_1 \ln \frac{D_1}{D_0} = 2 \lambda \left( \frac{|T_0 - T_a|}{Q_m} - \frac{1}{\alpha_s} \right) \quad \text{(pipe)}",
+            r"\ln \frac{D_1}{D_0} = \frac{2 \pi \lambda |T_0 - T_a|}{q_m} - \frac{2 \lambda}{D_1 \alpha_s} \quad \text{(pipe)}",
+            r"\delta = K \frac{D_1 - D_0}{2} \quad \text{(pipe)}",
+            r"\delta = K \lambda \left( \frac{|T_0 - T_a|}{Q_m} - \frac{1}{\alpha_s} \right) \quad \text{(flat)}",
+            r"\delta_r = 10\ \mathrm{mm} \left\lceil \frac{\delta}{10\ \mathrm{mm}} \right\rceil",
+            r"\begin{gathered} Q = \frac{T_0 - T_a}{\dfrac{D_1}{2 \lambda} \ln \dfrac{D_1}{D_0} + \dfrac{1}{\alpha_s}} \quad \text{(pipe)} \\ Q = \frac{T_0 - T_a}{\delta_r / \lambda + 1 / \alpha_s} \quad \text{(flat)} \\ T_s = T_a + \frac{Q}{\alpha_s}, \quad q = \pi D_1 Q \end{gathered}",
+        ],
+    },
+    "mechanical/H-5004": {
+        "group": "insulation-gb50264",
+        "slug": "h-5004-two-layers-gb50264",
+        "featured_case": "H-5004-V1",
+        "guidance": (
+            "Use this when one material does not stand the temperature of the pipe or costs too much. "
+            "Choose the interface below 0.9 of the limit of the outer material, and repeat with "
+            "conductivities at the mean temperatures of the layers."
+        ),
+        "formulas_latex": [
+            r"\begin{gathered} D_2 \ln \frac{D_2}{D_0} = 2 \left[ \frac{\lambda_1 |T_0 - T_1| + \lambda_2 |T_1 - T_a|}{Q_m} - \frac{\lambda_2}{\alpha_s} \right] \\ \ln \frac{D_1}{D_0} = \frac{2 \lambda_1}{D_2} \cdot \frac{|T_0 - T_1|}{Q_m} \end{gathered}",
+            r"\begin{gathered} \ln \frac{D_2}{D_0} = \frac{2 \pi [\lambda_1 |T_0 - T_1| + \lambda_2 |T_1 - T_a|]}{q_m} - \frac{2 \lambda_2}{D_2 \alpha_s} \\ \ln \frac{D_1}{D_0} = \frac{2 \pi \lambda_1 |T_0 - T_1|}{q_m} \end{gathered}",
+            r"\delta_1 = K \frac{D_1 - D_0}{2}, \quad \delta_2 = K \frac{D_2 - D_1}{2}, \quad \delta = \delta_1 + \delta_2",
+            r"\delta_1 = \frac{K \lambda_1 |T_0 - T_1|}{Q_m}, \quad \delta_2 = K \lambda_2 \left( \frac{|T_1 - T_a|}{Q_m} - \frac{1}{\alpha_s} \right) \quad \text{(flat)}",
+            r"\begin{gathered} Q = \frac{T_0 - T_a}{\dfrac{D_2}{2 \lambda_1} \ln \dfrac{D_1}{D_0} + \dfrac{D_2}{2 \lambda_2} \ln \dfrac{D_2}{D_1} + \dfrac{1}{\alpha_s}} \\ T_s = T_a + \frac{Q}{\alpha_s} \end{gathered}",
+            r"T_{\mathrm{1r}} = \frac{\lambda_1 T_0 \ln (D_2 / D_1) + \lambda_2 T_s \ln (D_1 / D_0)}{\lambda_1 \ln (D_2 / D_1) + \lambda_2 \ln (D_1 / D_0)}",
+            r"T_{\mathrm{1r}} \le 0.9 T_2 \ \text{(hot)}, \quad T_{\mathrm{1r}} \ge 0.9 T_2 \ \text{(cold)}",
+        ],
+    },
+    "mechanical/H-5005": {
+        "group": "insulation-gb50264",
+        "slug": "h-5005-condensation-thickness-gb50264",
+        "featured_case": "H-5005-V1",
+        "guidance": (
+            "Use this for chilled water, brine and refrigerant lines and cold vessels. Check with "
+            "mechanical/H-5011 and H-5003 whether the permitted cold loss asks for more. For a surface "
+            "coefficient worked out from emissivity and wind use mechanical/P-804."
+        ),
+        "formulas_latex": [
+            r"T_{\mathrm{sd}} = T_d + \Delta T_d",
+            r"D_1 \ln \frac{D_1}{D_0} = \frac{2 \lambda}{\alpha_s} \cdot \frac{T_{\mathrm{sd}} - T_0}{T_a - T_{\mathrm{sd}}}, \quad \delta_0 = \frac{D_1 - D_0}{2} \quad \text{(pipe)}",
+            r"\delta_0 = \frac{\lambda}{\alpha_s} \cdot \frac{T_{\mathrm{sd}} - T_0}{T_a - T_{\mathrm{sd}}} \quad \text{(flat)}",
+            r"\delta = K \delta_0, \quad \delta_r = 10\ \mathrm{mm} \left\lceil \frac{\delta}{10\ \mathrm{mm}} \right\rceil",
+            r"\begin{gathered} Q = \frac{T_0 - T_a}{\dfrac{D_1}{2 \lambda} \ln \dfrac{D_1}{D_0} + \dfrac{1}{\alpha_s}} \quad \text{(pipe)} \\ Q = \frac{T_0 - T_a}{\delta_r / \lambda + 1 / \alpha_s} \quad \text{(flat)} \\ T_s = T_a + \frac{Q}{\alpha_s}, \quad q = \pi D_1 Q \end{gathered}",
+        ],
+    },
+    "mechanical/H-5006": {
+        "group": "insulation-gb50264",
+        "slug": "h-5006-condensation-two-layers-gb50264",
+        "featured_case": "H-5006-V1",
+        "guidance": (
+            "Use this for deep cold, where a material for low temperatures lies under a cheaper or "
+            "tighter one. Choose the interface above 0.9 of the lower limit of the outer material."
+        ),
+        "formulas_latex": [
+            r"T_{\mathrm{sd}} = T_d + \Delta T_d",
+            r"D_2 \ln \frac{D_2}{D_0} = \frac{2}{\alpha_s} \cdot \frac{\lambda_1 (T_1 - T_0) + \lambda_2 (T_{\mathrm{sd}} - T_1)}{T_a - T_{\mathrm{sd}}}",
+            r"\ln \frac{D_1}{D_0} = \frac{2 \lambda_1}{D_2 \alpha_s} \cdot \frac{T_1 - T_0}{T_a - T_{\mathrm{sd}}}",
+            r"\delta_1 = K \frac{D_1 - D_0}{2}, \quad \delta_2 = K \frac{D_2 - D_1}{2}, \quad \delta = \delta_1 + \delta_2",
+            r"\delta_1 = \frac{K \lambda_1}{\alpha_s} \cdot \frac{T_1 - T_0}{T_a - T_{\mathrm{sd}}}, \quad \delta_2 = \frac{K \lambda_2}{\alpha_s} \cdot \frac{T_{\mathrm{sd}} - T_1}{T_a - T_{\mathrm{sd}}} \quad \text{(flat)}",
+            r"\begin{gathered} Q = \frac{T_0 - T_a}{\dfrac{D_2}{2 \lambda_1} \ln \dfrac{D_1}{D_0} + \dfrac{D_2}{2 \lambda_2} \ln \dfrac{D_2}{D_1} + \dfrac{1}{\alpha_s}} \\ T_s = T_a + \frac{Q}{\alpha_s}, \quad q = \pi D_2 Q \\ T_{\mathrm{1r}} = \frac{\lambda_1 T_0 \ln (D_2 / D_1) + \lambda_2 T_s \ln (D_1 / D_0)}{\lambda_1 \ln (D_2 / D_1) + \lambda_2 \ln (D_1 / D_0)} \end{gathered}",
+            r"T_{\mathrm{1r}} \ge 0.9 T_2",
+        ],
+    },
+    "mechanical/H-5007": {
+        "group": "insulation-gb50264",
+        "slug": "h-5007-surface-temperature-thickness-gb50264",
+        "featured_case": "H-5007-V1",
+        "guidance": (
+            "Use this for hot parts that people can reach, or where the client limits the temperature of "
+            "the jacket. If heat has to be saved as well, take the larger of this and mechanical/H-5001."
+        ),
+        "formulas_latex": [
+            r"D_1 \ln \frac{D_1}{D_0} = \frac{2 \lambda}{\alpha_s} \cdot \frac{T_0 - T_{\mathrm{sd}}}{T_{\mathrm{sd}} - T_a}, \quad \delta = \frac{D_1 - D_0}{2} \quad \text{(pipe)}",
+            r"\delta = \frac{\lambda}{\alpha_s} \cdot \frac{T_0 - T_{\mathrm{sd}}}{T_{\mathrm{sd}} - T_a} \quad \text{(flat)}",
+            r"\delta_r = 10\ \mathrm{mm} \left\lceil \frac{\delta}{10\ \mathrm{mm}} \right\rceil",
+            r"\begin{gathered} Q = \frac{T_0 - T_a}{\dfrac{D_1}{2 \lambda} \ln \dfrac{D_1}{D_0} + \dfrac{1}{\alpha_s}} \quad \text{(pipe)} \\ Q = \frac{T_0 - T_a}{\delta_r / \lambda + 1 / \alpha_s} \quad \text{(flat)} \\ T_s = T_a + \frac{Q}{\alpha_s}, \quad q = \pi D_1 Q \end{gathered}",
+        ],
+    },
+    "mechanical/H-5008": {
+        "group": "insulation-gb50264",
+        "slug": "h-5008-freeze-delay-thickness-gb50264",
+        "featured_case": "H-5008-V1",
+        "guidance": (
+            "Use this for lines that stand still for some hours: water, oil that sets, solutions that "
+            "crystallise. For the time to 0 °C and the ice after it with ISO relations see "
+            "mechanical/P-809. If the thickness is too large, trace or circulate."
+        ),
+        "formulas_latex": [
+            r"V = \frac{\pi D^2}{4}, \quad V_p = \frac{\pi (D_0^2 - D^2)}{4}, \quad C_l = V \rho C + V_p \rho_p C_p",
+            r"\ln \frac{D_1}{D_0} = \frac{7200 K_r \pi \lambda t_{\mathrm{fr}}}{C_l \ln \dfrac{T_0 - T_a}{T_{\mathrm{fr}} - T_a}} - \frac{2 \lambda}{D_1 \alpha_s}",
+            r"\delta = \frac{D_1 - D_0}{2}, \quad \delta_r = 10\ \mathrm{mm} \left\lceil \frac{\delta}{10\ \mathrm{mm}} \right\rceil",
+            r"t(D_1) = \frac{C_l}{7200 \pi \lambda K_r} \ln \frac{T_0 - T_a}{T_{\mathrm{fr}} - T_a} \left[ \ln \frac{D_1}{D_0} + \frac{2 \lambda}{D_1 \alpha_s} \right]",
+            r"t_b = t(D_0), \quad t_r = t(D_0 + 2 \delta_r), \quad t_c = t(D_0 + 2 \delta_c)",
+        ],
+    },
+    "mechanical/H-5009": {
+        "group": "insulation-gb50264",
+        "slug": "h-5009-temperature-drop-thickness-gb50264",
+        "featured_case": "H-5009-V1",
+        "guidance": (
+            "Use this for hot water, oil and chemicals over a distance, also for a main with branches. "
+            "The other way round, the drop with a given insulation, is in mechanical/P-808."
+        ),
+        "formulas_latex": [
+            r"q_{\mathrm{mi}} = 2827.4 D^2 W_i \rho",
+            r"X = \sum \frac{L_i}{D^2 W_i}",
+            r"\ln \frac{D_1}{D_0} = \frac{8 \lambda K_r X}{\rho C \ln \dfrac{T_A - T_a}{T_B - T_a}} - \frac{2 \lambda}{D_1 \alpha_s}",
+            r"\delta = \frac{D_1 - D_0}{2}, \quad \delta_r = 10\ \mathrm{mm} \left\lceil \frac{\delta}{10\ \mathrm{mm}} \right\rceil",
+            r"T_{Ci} = T_{C(i-1)} - (T_A - T_B) \frac{L_i / q_{\mathrm{mi}}}{\sum L_i / q_{\mathrm{mi}}}",
+            r"T_{\mathrm{Br}} = T_a + (T_A - T_a) \exp \left\{ -\frac{8 \lambda K_r X}{\rho C [\ln (D_1 / D_0) + 2 \lambda / (D_1 \alpha_s)]} \right\}",
+        ],
+    },
+    "mechanical/H-5010": {
+        "group": "insulation-gb50264",
+        "slug": "h-5010-sphere-cold-insulation-gb50264",
+        "featured_case": "H-5010-V1",
+        "guidance": (
+            "Use this for spheres of liquefied gas. Add the legs and nozzles, and check the whole loss "
+            "against the boil-off that the process allows."
+        ),
+        "formulas_latex": [
+            r"T_{\mathrm{sd}} = T_d + \Delta T_d",
+            r"\frac{D_1}{D_0} \delta_0 = \frac{\lambda}{\alpha_s} \cdot \frac{T_0 - T_{\mathrm{sd}}}{T_{\mathrm{sd}} - T_a}, \quad \delta_0 = \frac{D_1 - D_0}{2}",
+            r"\delta = K \delta_0, \quad \delta_r = 10\ \mathrm{mm} \left\lceil \frac{\delta}{10\ \mathrm{mm}} \right\rceil",
+            r"Q = \frac{T_0 - T_a}{\dfrac{D_1 \delta_r}{D_0 \lambda} + \dfrac{1}{\alpha_s}}, \quad D_1 = D_0 + 2 \delta_r",
+            r"T_s = T_a + \frac{Q}{\alpha_s}, \quad Q_1 = \pi D_1^2 \alpha_s (T_s - T_a)",
+        ],
+    },
+    "mechanical/H-5011": {
+        "group": "insulation-gb50264",
+        "slug": "h-5011-permitted-cold-loss-gb50264",
+        "featured_case": "H-5011-V1",
+        "guidance": (
+            "Use this first for cold insulation: the result goes into mechanical/H-5003 or H-5004. In "
+            "damp air check condensation with mechanical/H-5005 as well."
+        ),
+        "formulas_latex": [
+            r"\Delta T_a = T_a - T_d",
+            r"Q_m = -\Delta T_a \alpha_s \quad (\Delta T_a \le 4.5\ \mathrm{K})",
+            r"Q_m = -4.5\ \mathrm{K} \cdot \alpha_s \quad (\Delta T_a > 4.5\ \mathrm{K})",
+            r"T_s = T_a + \frac{Q_m}{\alpha_s}, \quad \Delta T_s = T_s - T_d",
+        ],
+    },
+    "mechanical/H-5012": {
+        "group": "insulation-gb50264",
+        "slug": "h-5012-loss-surface-temperature-gb50264",
+        "featured_case": "H-5012-V1",
+        "guidance": (
+            "Use this to check a chosen thickness of one or two layers. Repeat with conductivities at the "
+            "mean temperatures given and with the surface coefficient of mechanical/H-5013."
+        ),
+        "formulas_latex": [
+            r"Q = \frac{T_0 - T_a}{\dfrac{D_2}{2 \lambda_1} \ln \dfrac{D_1}{D_0} + \dfrac{D_2}{2 \lambda_2} \ln \dfrac{D_2}{D_1} + \dfrac{1}{\alpha_s}} \quad \text{(pipe)}",
+            r"Q = \frac{T_0 - T_a}{\delta_1 / \lambda_1 + \delta_2 / \lambda_2 + 1 / \alpha_s} \quad \text{(flat)}",
+            r"Q = \frac{T_0 - T_a}{\dfrac{D_2^2}{2 \lambda_1} \left( \dfrac{1}{D_0} - \dfrac{1}{D_1} \right) + \dfrac{D_2^2}{2 \lambda_2} \left( \dfrac{1}{D_1} - \dfrac{1}{D_2} \right) + \dfrac{1}{\alpha_s}} \quad \text{(sphere)}",
+            r"T_s = T_a + \frac{Q}{\alpha_s}, \quad q = \pi D_2 Q",
+            r"T_1 = T_0 - Q R_1",
+            r"Q_1 = q L, \quad Q_1 = Q A, \quad Q_1 = \pi D_2^2 \alpha_s (T_s - T_a)",
+            r"T_{\mathrm{m1}} = \frac{T_0 + T_1}{2}, \quad T_{\mathrm{m2}} = \frac{T_1 + T_s}{2}",
+        ],
+    },
+    "mechanical/H-5013": {
+        "group": "insulation-gb50264",
+        "slug": "h-5013-surface-coefficient-gb50264",
+        "featured_case": "H-5013-V1",
+        "guidance": (
+            "Use this for the coefficient that the other calculations to GB 50264 ask for. Start with a "
+            "surface 10 to 20 K above the air and repeat with the surface temperature of "
+            "mechanical/H-5012."
+        ),
+        "formulas_latex": [
+            r"\alpha_s = \alpha_r + \alpha_c",
+            r"\alpha_r = \frac{5.669 \varepsilon}{T_s - T_a} \left[ \left( \frac{273 + T_s}{100} \right)^4 - \left( \frac{273 + T_a}{100} \right)^4 \right]",
+            r"\alpha_c = \frac{26.4}{\sqrt{297 + 0.5 (T_s + T_a)}} \left( \frac{T_s - T_a}{D_1} \right)^{0.25} \quad (W = 0)",
+            r"\alpha_c = \frac{0.08}{D_1} + 4.2 \frac{W^{0.618}}{D_1^{0.382}} \quad (W D_1 \le 0.8\ \mathrm{m^2/s})",
+            r"\alpha_c = 4.53 \frac{W^{0.805}}{D_1^{0.195}} \quad (W D_1 > 0.8\ \mathrm{m^2/s})",
+            r"\alpha_s = 8.141 \quad \text{(burns, condensation)}",
+            r"\alpha_s = 7 + 3.5 \sqrt{W} \ \text{(row)}, \quad \alpha_s = 11.63 + 7 \sqrt{W} \ \text{(single)}",
+            r"W_D = W D_1, \quad Q = \alpha_s (T_s - T_a)",
+        ],
+    },
+    "mechanical/H-5014": {
+        "group": "insulation-gb50264",
+        "slug": "h-5014-energy-insulation-prices-gb50264",
+        "featured_case": "H-5014-V1",
+        "guidance": (
+            "Use this when no real prices are known, to feed mechanical/H-5001 and H-5002. The factors "
+            "stand for typical plants: replace them where you know better."
+        ),
+        "formulas_latex": [
+            r"P_{\mathrm{Hc}} = \frac{1000 C_1 C_2 P_F}{q_F \eta_B}",
+            r"\beta = \frac{273 + T_0}{T_a - T_0}, \quad \beta_a = \beta \eta_m",
+            r"P_c = \frac{P_{\mathrm{Hc}}}{\eta_{\mathrm{SE}} \beta_a \eta_A} + 62 P_w \quad \text{(cold)}",
+            r"P_c = \frac{P_{\mathrm{Hc}}}{\eta_{\mathrm{SE}} \beta_a \eta_A} + 62 P_w + \frac{F}{n t Q_R} \quad \text{(deep cold)}",
+            r"\begin{gathered} P_T = F_i P_i + F_{\mathrm{ia}} + P_J \\ P_J = \frac{1.0324 \cdot 4 D_1}{D_1^2 - D_0^2} (F_9 P_9 + F_{\mathrm{91}} + F_{\mathrm{93}}) \quad \text{(pipe)} \end{gathered}",
+            r"P_J = \frac{1.0324}{\delta} (F_9 P_9 + F_{\mathrm{91}} + F_{\mathrm{93}}) \quad \text{(equipment)}",
+        ],
+    },
+    "mechanical/H-5015": {
+        "group": "insulation-gb50264",
+        "slug": "h-5015-cold-insulation-values-gb50264",
+        "featured_case": "H-5015-V1",
+        "guidance": (
+            "Use this before the thickness of cold insulation: it gives K, the surface temperature and "
+            "the surface coefficient that mechanical/H-5005, H-5006 and H-5010 ask for."
+        ),
+        "formulas_latex": [
+            r"K_a = 1.1, \ K_b = 1.2 \quad \text{(foam glass)}",
+            r"K_a = 1.2, \ K_b = 1.35 \quad \text{(polyisocyanurate)}",
+            r"K_a = 1.2, \ K_b = 1.4 \quad \text{(other foams)}",
+            r"K = K_a + x_K (K_b - K_a), \quad \alpha_s = 8.141, \quad T_{\mathrm{sd}} = T_d + 0.3\ \mathrm{K}",
+            r"K = 1, \quad \alpha_s = 7 + 3.5 \sqrt{W} \ \text{or} \ 11.63 + 7 \sqrt{W} \quad \text{(economic)}",
+            r"T_{\mathrm{1l}} = 0.9 T_{\mathrm{2l}}, \quad T_{\mathrm{1u}} = 0.9 T_{\mathrm{2u}}",
+        ],
+    },
+    "mechanical/H-5106": {
+        "group": "equipment-insulation",
+        "slug": "h-5106-insulation-layers-joints-gb50264",
+        "featured_case": "H-5106-V1",
+        "guidance": (
+            "Use this after the thickness is known, to order the layers and set the expansion joints. For "
+            "two materials take the split of mechanical/H-5004 and divide each part here."
+        ),
+        "formulas_latex": [
+            r"\delta_r = 10\ \mathrm{mm} \left\lceil \frac{\delta}{10\ \mathrm{mm}} \right\rceil \ge 20\ \text{or}\ 30\ \mathrm{mm}",
+            r"n_l = 1 \ (\delta_r \le 80\ \mathrm{mm}), \quad n_l = \left\lceil \frac{\delta_r}{80\ \mathrm{mm}} \right\rceil",
+            r"n_j = \left\lceil \frac{L_r}{L} \right\rceil - 1",
+            r"\Delta L_0 = \alpha_{\mathrm{L0}} L (T_0 - T_a)",
+            r"\Delta L_1 = \alpha_{\mathrm{L1}} L \left( \frac{T_0 + T_s}{2} - T_a \right) \quad \text{(one layer)}",
+            r"\Delta L_1 = \alpha_{\mathrm{L1}} L \left( \frac{T_0 + T_1}{2} - T_a \right), \quad \Delta L_2 = \alpha_{\mathrm{L2}} L \left( \frac{T_1 + T_s}{2} - T_a \right)",
+            r"\Delta L = \Delta L_0 - \Delta L_1, \quad \Delta L_o = \Delta L_1 - \Delta L_2",
         ],
     },
     "mechanical/H-7001": {

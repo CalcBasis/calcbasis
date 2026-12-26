@@ -144,3 +144,13 @@ def need_range(calc_id: str, name: str, value: float, low: float, high: float) -
         raise scope_error(
             calc_id, f"{name} is {value:.4g}, outside {low:g} to {high:g}.", "Check the velocity, size and fluid."
         )
+
+
+def cylinder_nusselt(re: float, pr: float) -> float:
+    """Mean Nusselt number of a cylinder in cross flow, equations 7.65 to 7.67."""
+    if re * pr <= 0.2:
+        return 1.0 / (0.8237 - math.log(math.sqrt(re * pr)))
+    base = 0.62 * math.sqrt(re) * pr ** (1.0 / 3.0) / (1.0 + (0.4 / pr) ** (2.0 / 3.0)) ** 0.25
+    if 4e4 < re < 4e5:
+        return 0.3 + base * (1.0 + math.sqrt(re / 282000.0))
+    return 0.3 + base * (1.0 + (re / 282000.0) ** 0.625) ** 0.8

@@ -1,0 +1,175 @@
+calculation: mechanical/H-5006
+cases:
+- id: H-5006-V1
+  title: Ethylene line with two materials
+  kind: hand_calculation
+  source: Before K the resistances give 28 °C at the surface and −40 °C between the layers.
+  inputs:
+    body: pipe
+    pipe_diameter: 168 mm
+    medium_temperature: -104 degC
+    interface_temperature: -40 degC
+    ambient_temperature: 32 degC
+    dew_point: 27.7 degC
+    inner_conductivity: 0.028 W/(m*K)
+    outer_conductivity: 0.036 W/(m*K)
+    correction: 1.2
+  expect:
+    no_warnings: true
+    results:
+      inner_thickness:
+        value: 36.9974894
+        unit: mm
+        rel_tol: 1.0e-06
+      outer_thickness:
+        value: 73.4188637
+        unit: mm
+        rel_tol: 1.0e-06
+      total_thickness:
+        value: 110.416353
+        unit: mm
+        rel_tol: 1.0e-06
+      rounded_inner:
+        value: 40.0
+        unit: mm
+        rel_tol: 1.0e-06
+      rounded_outer:
+        value: 80.0
+        unit: mm
+        rel_tol: 1.0e-06
+      surface_temperature:
+        value: 29.1104881
+        unit: degC
+        rel_tol: 1.0e-06
+      actual_interface:
+        value: -37.2513387
+        unit: degC
+        rel_tol: 1.0e-06
+      line_loss:
+        value: -30.1517334
+        unit: W/m
+        rel_tol: 1.0e-06
+- id: H-5006-V2
+  title: Flat wall
+  kind: hand_calculation
+  source: δ_1 = K·λ_1/α_s·64/4, δ_2 = K·λ_2/α_s·68/4.
+  inputs:
+    body: flat
+    medium_temperature: -104 degC
+    interface_temperature: -40 degC
+    ambient_temperature: 32 degC
+    dew_point: 27.7 degC
+    inner_conductivity: 0.028 W/(m*K)
+    outer_conductivity: 0.036 W/(m*K)
+    correction: 1.2
+  expect:
+    no_warnings: true
+    results:
+      inner_thickness:
+        value: 66.0361135
+        unit: mm
+        rel_tol: 1.0e-06
+      outer_thickness:
+        value: 90.2100479
+        unit: mm
+        rel_tol: 1.0e-06
+      heat_flux:
+        value: -25.1823274
+        unit: W/m**2
+        rel_tol: 1.0e-06
+      surface_temperature:
+        value: 28.906728
+        unit: degC
+        rel_tol: 1.0e-06
+      actual_interface:
+        value: -41.0441815
+        unit: degC
+        rel_tol: 1.0e-06
+- id: H-5006-V3
+  title: Outer material down to -30 °C
+  kind: hand_calculation
+  source: The interface lies below 0.9·(−30) = −27 °C.
+  inputs:
+    body: flat
+    medium_temperature: -104 degC
+    interface_temperature: -40 degC
+    ambient_temperature: 32 degC
+    dew_point: 27.7 degC
+    inner_conductivity: 0.028 W/(m*K)
+    outer_conductivity: 0.036 W/(m*K)
+    correction: 1.2
+    outer_material_limit: -30 degC
+  expect:
+    warnings:
+    - interface
+    results:
+      actual_interface:
+        value: -41.0441815
+        unit: degC
+        rel_tol: 1.0e-06
+- id: H-5006-B1
+  title: Same material twice
+  kind: boundary
+  source: The sum is the thickness of one layer.
+  inputs:
+    body: pipe
+    pipe_diameter: 168 mm
+    medium_temperature: -104 degC
+    interface_temperature: -40 degC
+    ambient_temperature: 32 degC
+    dew_point: 27.7 degC
+    inner_conductivity: 0.03 W/(m*K)
+    outer_conductivity: 0.03 W/(m*K)
+    correction: 1
+  expect:
+    results:
+      total_thickness:
+        value: 87.0303265
+        unit: mm
+        rel_tol: 1.0e-06
+- id: H-5006-R1
+  title: Interface above the dew point
+  kind: reject
+  source: One layer would do.
+  inputs:
+    body: pipe
+    pipe_diameter: 168 mm
+    medium_temperature: -104 degC
+    interface_temperature: 29 degC
+    ambient_temperature: 32 degC
+    dew_point: 27.7 degC
+    inner_conductivity: 0.028 W/(m*K)
+    outer_conductivity: 0.036 W/(m*K)
+    correction: 1.2
+  expect_error: out_of_scope
+- id: H-5006-R2
+  title: Saturated air
+  kind: reject
+  source: No thickness helps.
+  inputs:
+    body: pipe
+    pipe_diameter: 168 mm
+    medium_temperature: -104 degC
+    interface_temperature: -40 degC
+    ambient_temperature: 32 degC
+    dew_point: 31.8 degC
+    inner_conductivity: 0.028 W/(m*K)
+    outer_conductivity: 0.036 W/(m*K)
+    correction: 1.2
+  expect_error: out_of_scope
+- id: H-5006-R3
+  title: Upper limit for the outer material
+  kind: reject
+  source: A cold body needs the lower limit.
+  inputs:
+    body: pipe
+    pipe_diameter: 168 mm
+    medium_temperature: -104 degC
+    interface_temperature: -40 degC
+    ambient_temperature: 32 degC
+    dew_point: 27.7 degC
+    inner_conductivity: 0.028 W/(m*K)
+    outer_conductivity: 0.036 W/(m*K)
+    correction: 1.2
+    outer_material_limit: 80 degC
+  expect_error: out_of_scope

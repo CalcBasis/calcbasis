@@ -1,0 +1,261 @@
+calculation: mechanical/H-5106
+cases:
+- id: H-5106-V1
+  title: Calcium silicate on a hot pipe
+  kind: hand_calculation
+  source: 140 mm in two layers of 70 mm; joints at 4, 8, 12 and 16 m.
+  inputs:
+    thickness: 133 mm
+    material: rigid
+    run: 18 m
+    joint_spacing: 4 m
+    medium_temperature: 400 degC
+    ambient_temperature: 20 degC
+    surface_temperature: 45 degC
+    insulation_expansion: 6e-6 1/K
+  expect:
+    no_warnings: true
+    results:
+      rounded_thickness:
+        value: 140.0
+        unit: mm
+        rel_tol: 1.0e-06
+      layers:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      thickest_layer:
+        value: 70.0
+        unit: mm
+        rel_tol: 1.0e-06
+      thinnest_layer:
+        value: 70.0
+        unit: mm
+        rel_tol: 1.0e-06
+      joints:
+        value: 4.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      joint_width:
+        value: 25.0
+        unit: mm
+        rel_tol: 1.0e-06
+      pipe_movement:
+        value: 18.24
+        unit: mm
+        rel_tol: 1.0e-06
+      insulation_movement:
+        value: 4.86
+        unit: mm
+        rel_tol: 1.0e-06
+      joint_movement:
+        value: 13.38
+        unit: mm
+        rel_tol: 1.0e-06
+- id: H-5106-V2
+  title: Two materials
+  kind: hand_calculation
+  source: Mean temperatures 350 and 122.5 °C.
+  inputs:
+    thickness: 210 mm
+    material: rigid
+    run: 18 m
+    medium_temperature: 500 degC
+    ambient_temperature: 20 degC
+    surface_temperature: 45 degC
+    insulation_expansion: 6e-6 1/K
+    interface_temperature: 200 degC
+    outer_expansion: 9e-6 1/K
+  expect:
+    no_warnings: true
+    results:
+      rounded_thickness:
+        value: 210.0
+        unit: mm
+        rel_tol: 1.0e-06
+      layers:
+        value: 3.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      thickest_layer:
+        value: 70.0
+        unit: mm
+        rel_tol: 1.0e-06
+      thinnest_layer:
+        value: 70.0
+        unit: mm
+        rel_tol: 1.0e-06
+      joints:
+        value: 5.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      insulation_movement:
+        value: 6.93
+        unit: mm
+        rel_tol: 1.0e-06
+      joint_movement:
+        value: 13.23
+        unit: mm
+        rel_tol: 1.0e-06
+      outer_joint_movement:
+        value: 3.70125
+        unit: mm
+        rel_tol: 1.0e-06
+- id: H-5106-V3
+  title: Foam on a cold pipe
+  kind: hand_calculation
+  source: 'Foam shrinks more than steel: the joint opens.'
+  inputs:
+    thickness: 170 mm
+    material: rigid_foam
+    medium_temperature: -162 degC
+    ambient_temperature: 28 degC
+    surface_temperature: 26 degC
+    pipe_expansion: 1.7e-5 1/K
+    insulation_expansion: 5e-5 1/K
+  expect:
+    no_warnings: true
+    results:
+      layers:
+        value: 3.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      thickest_layer:
+        value: 60.0
+        unit: mm
+        rel_tol: 1.0e-06
+      thinnest_layer:
+        value: 50.0
+        unit: mm
+        rel_tol: 1.0e-06
+      joint_width:
+        value: 20.0
+        unit: mm
+        rel_tol: 1.0e-06
+      pipe_movement:
+        value: -11.305
+        unit: mm
+        rel_tol: 1.0e-06
+      insulation_movement:
+        value: -16.8
+        unit: mm
+        rel_tol: 1.0e-06
+      joint_movement:
+        value: 5.495
+        unit: mm
+        rel_tol: 1.0e-06
+- id: H-5106-B1
+  title: Exactly 80 mm
+  kind: boundary
+  source: One layer.
+  inputs:
+    thickness: 80 mm
+    material: soft
+  expect:
+    results:
+      layers:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      rounded_thickness:
+        value: 80.0
+        unit: mm
+        rel_tol: 1.0e-06
+      thickest_layer:
+        value: 80.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: H-5106-B2
+  title: Least thickness of rigid products
+  kind: boundary
+  source: 12 mm become 30 mm.
+  inputs:
+    thickness: 12 mm
+    material: rigid
+    run: 4 m
+    joint_spacing: 4 m
+  expect:
+    results:
+      rounded_thickness:
+        value: 30.0
+        unit: mm
+        rel_tol: 1.0e-06
+      layers:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      joints:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+- id: H-5106-P1
+  title: Mats need no joints
+  kind: hand_calculation
+  source: Only the layers are returned.
+  inputs:
+    thickness: 90 mm
+    material: soft
+    run: 20 m
+  expect:
+    warnings:
+    - no_joints
+    results:
+      layers:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      thickest_layer:
+        value: 50.0
+        unit: mm
+        rel_tol: 1.0e-06
+      thinnest_layer:
+        value: 40.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: H-5106-P2
+  title: Movement larger than the joint
+  kind: hand_calculation
+  source: A pipe of an alloy that shrinks a lot under foam glass that hardly moves.
+  inputs:
+    thickness: 100 mm
+    material: rigid
+    medium_temperature: -160 degC
+    ambient_temperature: 20 degC
+    surface_temperature: 15 degC
+    pipe_expansion: 4e-5 1/K
+    insulation_expansion: 5e-7 1/K
+  expect:
+    warnings:
+    - joint_closes
+    results:
+      joint_movement:
+        value: -25.038125
+        unit: mm
+        rel_tol: 1.0e-06
+- id: H-5106-R1
+  title: Surface temperature left out
+  kind: reject
+  source: The movement of the insulation needs it.
+  inputs:
+    thickness: 133 mm
+    material: rigid
+    run: 18 m
+    joint_spacing: 4 m
+    medium_temperature: 400 degC
+    ambient_temperature: 20 degC
+    insulation_expansion: 6e-6 1/K
+  expect_error: missing_input
+- id: H-5106-R2
+  title: Joints 10 m apart
+  kind: reject
+  source: The code allows 3.5 to 5 m.
+  inputs:
+    thickness: 133 mm
+    material: rigid
+    run: 18 m
+    joint_spacing: 10 m
+    medium_temperature: 400 degC
+    ambient_temperature: 20 degC
+    surface_temperature: 45 degC
+    insulation_expansion: 6e-6 1/K
+  expect_error: out_of_scope
