@@ -1,0 +1,377 @@
+calculation: mechanical/X-2403
+cases:
+- id: X-2403-V1
+  title: Two reactants, one heavy product
+  kind: cross_check
+  source: Amounts of the components in the still followed with scipy LSODA; the end from mole fractions followed over a
+    very long time.
+  inputs:
+    components:
+    - fraction: 0.4
+      coefficient: -1
+      volatility: 5
+    - fraction: 0.4
+      coefficient: -1
+      volatility: 3
+    - fraction: 0.2
+      coefficient: 1
+      volatility: 1
+    damkohler: 1
+    equilibrium_constant: 2
+  expect:
+    warnings:
+    - reactive_azeotrope
+    results:
+      liquid_1:
+        value: 0.223431872
+        unit: '1'
+        rel_tol: 1.0e-06
+      liquid_2:
+        value: 0.414242418
+        unit: '1'
+        rel_tol: 1.0e-06
+      liquid_3:
+        value: 0.36232571
+        unit: '1'
+        rel_tol: 1.0e-06
+      liquid_left:
+        value: 37.6076638
+        unit: '%'
+        rel_tol: 1.0e-06
+      extent:
+        value: -0.0062381005
+        unit: '1'
+        rel_tol: 1.0e-06
+      end_1:
+        value: 0.137755782
+        unit: '1'
+        rel_tol: 1.0e-06
+      end_2:
+        value: 0.388457419
+        unit: '1'
+        rel_tol: 1.0e-06
+      end_3:
+        value: 0.473786799
+        unit: '1'
+        rel_tol: 1.0e-06
+      end_rate:
+        value: -0.183381144
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: X-2403-V2
+  title: Esterification with an unlike pair of products
+  kind: cross_check
+  source: Amounts of the components in the still followed with scipy LSODA; the end from mole fractions followed over a
+    very long time.
+  inputs:
+    components:
+    - fraction: 0.3
+      coefficient: -1
+      volatility: 2
+    - fraction: 0.3
+      coefficient: -1
+      volatility: 4
+    - fraction: 0.2
+      coefficient: 1
+      volatility: 1
+    - fraction: 0.2
+      coefficient: 1
+      volatility: 6
+    damkohler: 5
+    equilibrium_constant: 4
+    progress: 0.8
+  expect:
+    no_warnings: true
+    results:
+      liquid_1:
+        value: 0.234129371
+        unit: '1'
+        rel_tol: 1.0e-06
+      liquid_2:
+        value: 0.11609876
+        unit: '1'
+        rel_tol: 1.0e-06
+      liquid_3:
+        value: 0.506517879
+        unit: '1'
+        rel_tol: 1.0e-06
+      liquid_4:
+        value: 0.14325399
+        unit: '1'
+        rel_tol: 1.0e-06
+      liquid_left:
+        value: 44.9328964
+        unit: '%'
+        rel_tol: 1.0e-06
+      extent:
+        value: 0.0962030014
+        unit: '1'
+        rel_tol: 1.0e-06
+      end_3:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: X-2403-V3
+  title: Decomposition with a light product
+  kind: cross_check
+  source: Amounts of the components in the still followed with scipy LSODA; the end from mole fractions followed over a
+    very long time.
+  inputs:
+    components:
+    - fraction: 0.8
+      coefficient: -1
+      volatility: 1
+    - fraction: 0.1
+      coefficient: 1
+      volatility: 4
+    - fraction: 0.1
+      coefficient: 1
+      volatility: 8
+    damkohler: 0.5
+  expect:
+    warnings:
+    - reactive_azeotrope
+    results:
+      liquid_1:
+        value: 0.613933908
+        unit: '1'
+        rel_tol: 1.0e-06
+      liquid_2:
+        value: 0.257366912
+        unit: '1'
+        rel_tol: 1.0e-06
+      liquid_3:
+        value: 0.12869918
+        unit: '1'
+        rel_tol: 1.0e-06
+      liquid_left:
+        value: 51.9649814
+        unit: '%'
+        rel_tol: 1.0e-06
+      extent:
+        value: 0.259025048
+        unit: '1'
+        rel_tol: 1.0e-06
+      end_1:
+        value: 0.394614687
+        unit: '1'
+        rel_tol: 1.0e-06
+      end_2:
+        value: 0.483504031
+        unit: '1'
+        rel_tol: 1.0e-06
+      end_3:
+        value: 0.121881283
+        unit: '1'
+        rel_tol: 1.0e-06
+      end_rate:
+        value: 0.394614687
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: X-2403-V4
+  title: Five components with an inert
+  kind: cross_check
+  source: Amounts of the components in the still followed with scipy LSODA; the end from mole fractions followed over a
+    very long time.
+  inputs:
+    components:
+    - fraction: 0.3
+      coefficient: -1
+      volatility: 3
+    - fraction: 0.3
+      coefficient: -1
+      volatility: 2
+    - fraction: 0.1
+      coefficient: 1
+      volatility: 1
+    - fraction: 0.1
+      coefficient: 1
+      volatility: 8
+    - fraction: 0.2
+      coefficient: 0
+      volatility: 1.5
+    damkohler: 2
+    equilibrium_constant: 10
+    progress: 1.5
+  expect:
+    no_warnings: true
+    results:
+      liquid_1:
+        value: 0.0741928122
+        unit: '1'
+        rel_tol: 1.0e-06
+      liquid_2:
+        value: 0.188013607
+        unit: '1'
+        rel_tol: 1.0e-06
+      liquid_3:
+        value: 0.424447262
+        unit: '1'
+        rel_tol: 1.0e-06
+      liquid_4:
+        value: 0.0138731194
+        unit: '1'
+        rel_tol: 1.0e-06
+      liquid_5:
+        value: 0.299473199
+        unit: '1'
+        rel_tol: 1.0e-06
+      liquid_left:
+        value: 22.313016
+        unit: '%'
+        rel_tol: 1.0e-06
+      extent:
+        value: 0.0808410907
+        unit: '1'
+        rel_tol: 1.0e-06
+      end_3:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: X-2403-B1
+  title: Fast reaction
+  kind: boundary
+  source: Amounts of the components in the still followed with scipy LSODA; the end from mole fractions followed over a
+    very long time.
+  inputs:
+    components:
+    - fraction: 0.4
+      coefficient: -1
+      volatility: 5
+    - fraction: 0.4
+      coefficient: -1
+      volatility: 3
+    - fraction: 0.2
+      coefficient: 1
+      volatility: 1
+    damkohler: 100
+    equilibrium_constant: 20
+  expect:
+    warnings:
+    - reactive_azeotrope
+    results:
+      liquid_1:
+        value: 0.128429609
+        unit: '1'
+        rel_tol: 1.0e-06
+      liquid_2:
+        value: 0.232987047
+        unit: '1'
+        rel_tol: 1.0e-06
+      liquid_3:
+        value: 0.638583344
+        unit: '1'
+        rel_tol: 1.0e-06
+      liquid_left:
+        value: 32.7614517
+        unit: '%'
+        rel_tol: 1.0e-06
+      extent:
+        value: 0.165663734
+        unit: '1'
+        rel_tol: 1.0e-06
+      end_1:
+        value: 0.109830795
+        unit: '1'
+        rel_tol: 1.0e-06
+      end_2:
+        value: 0.26662473
+        unit: '1'
+        rel_tol: 1.0e-06
+      end_3:
+        value: 0.623544475
+        unit: '1'
+        rel_tol: 1.0e-06
+      end_rate:
+        value: -0.00189361763
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: X-2403-B2
+  title: 'No reaction: the plain residue curve'
+  kind: boundary
+  source: Amounts of the components in the still followed with scipy LSODA; the end from mole fractions followed over a
+    very long time.
+  inputs:
+    components:
+    - fraction: 0.4
+      coefficient: -1
+      volatility: 5
+    - fraction: 0.4
+      coefficient: -1
+      volatility: 3
+    - fraction: 0.2
+      coefficient: 1
+      volatility: 1
+    damkohler: 0
+  expect:
+    results:
+      liquid_1:
+        value: 0.207365982
+        unit: '1'
+        rel_tol: 1.0e-06
+      liquid_2:
+        value: 0.402331741
+        unit: '1'
+        rel_tol: 1.0e-06
+      liquid_3:
+        value: 0.390302277
+        unit: '1'
+        rel_tol: 1.0e-06
+      liquid_left:
+        value: 36.7879441
+        unit: '%'
+        rel_tol: 1.0e-06
+      extent:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      end_3:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: X-2403-R1
+  title: No product
+  kind: reject
+  source: A reaction needs both sides.
+  inputs:
+    components:
+    - fraction: 0.5
+      coefficient: -1
+      volatility: 2
+    - fraction: 0.5
+      coefficient: -1
+      volatility: 1
+    damkohler: 1
+  expect_error: invalid_value
+- id: X-2403-R2
+  title: Fractions do not add up
+  kind: reject
+  source: Sum of 0.8.
+  inputs:
+    components:
+    - fraction: 0.4
+      coefficient: -1
+      volatility: 2
+    - fraction: 0.4
+      coefficient: 1
+      volatility: 1
+    damkohler: 1
+  expect_error: invalid_value
+- id: X-2403-R3
+  title: Backwards too fast
+  kind: reject
+  source: K_x of 0.001 at Da = 50.
+  inputs:
+    components:
+    - fraction: 0.4
+      coefficient: -1
+      volatility: 5
+    - fraction: 0.4
+      coefficient: -1
+      volatility: 3
+    - fraction: 0.2
+      coefficient: 1
+      volatility: 1
+    damkohler: 50
+    equilibrium_constant: 0.001
+  expect_error: out_of_scope

@@ -1,0 +1,280 @@
+calculation: mechanical/X-2409
+cases:
+- id: X-2409-V1
+  title: Area for 90 % yield
+  kind: cross_check
+  source: Balance of the three parts of the film integrated along the wall with scipy solve_ivp.
+  inputs:
+    feed: 100 kg/h
+    light_fraction: 0.5
+    heavy_fraction: 0.3
+    film_temperature: 200 degC
+    light_pressure: 5 Pa
+    heavy_pressure: 0.2 Pa
+    light_mass: 300 g/mol
+    heavy_mass: 600 g/mol
+    residue_mass: 900 g/mol
+    wanted_yield: 0.9
+  expect:
+    no_warnings: true
+    results:
+      film_area:
+        value: 1.49562829
+        unit: m**2
+        rel_tol: 1.0e-06
+      distillate:
+        value: 46.8915445
+        unit: kg/h
+        rel_tol: 1.0e-06
+      residue:
+        value: 53.1084555
+        unit: kg/h
+        rel_tol: 1.0e-06
+      light_yield:
+        value: 90.0
+        unit: '%'
+        rel_tol: 1.0e-06
+      heavy_yield:
+        value: 6.30514817
+        unit: '%'
+        rel_tol: 1.0e-06
+      distillate_purity:
+        value: 0.959661289
+        unit: '1'
+        rel_tol: 1.0e-06
+      residue_content:
+        value: 0.0941469668
+        unit: '1'
+        rel_tol: 1.0e-05
+      separation_factor:
+        value: 35.3553391
+        unit: '1'
+        rel_tol: 1.0e-07
+      first_flux:
+        value: 44.4926081
+        unit: kg/(m**2*h)
+        rel_tol: 1.0e-06
+      mean_flux:
+        value: 31.3524054
+        unit: kg/(m**2*h)
+        rel_tol: 1.0e-06
+- id: X-2409-V2
+  title: Yield of a given still, both substances evaporate
+  kind: cross_check
+  source: Balance of the three parts of the film integrated along the wall with scipy solve_ivp.
+  inputs:
+    feed: 20 kg/h
+    light_fraction: 0.6
+    heavy_fraction: 0.4
+    film_temperature: 160 degC
+    light_pressure: 3 Pa
+    heavy_pressure: 0.5 Pa
+    light_mass: 350 g/mol
+    heavy_mass: 450 g/mol
+    evaporation_share: 0.7
+    area: 1.0 m**2
+  expect:
+    no_warnings: true
+    results:
+      film_area:
+        value: 1.0
+        unit: m**2
+        rel_tol: 1.0e-06
+      distillate:
+        value: 15.1267322
+        unit: kg/h
+        rel_tol: 1.0e-06
+      residue:
+        value: 4.87326784
+        unit: kg/h
+        rel_tol: 1.0e-06
+      light_yield:
+        value: 97.6945417
+        unit: '%'
+        rel_tol: 1.0e-06
+      heavy_yield:
+        value: 42.5423394
+        unit: '%'
+        rel_tol: 1.0e-06
+      distillate_purity:
+        value: 0.775008434
+        unit: '1'
+        rel_tol: 1.0e-06
+      residue_content:
+        value: 0.0567699143
+        unit: '1'
+        rel_tol: 1.0e-05
+      separation_factor:
+        value: 6.80336051
+        unit: '1'
+        rel_tol: 1.0e-07
+      first_flux:
+        value: 21.4985038
+        unit: kg/(m**2*h)
+        rel_tol: 1.0e-06
+      mean_flux:
+        value: 15.1267322
+        unit: kg/(m**2*h)
+        rel_tol: 1.0e-06
+- id: X-2409-V3
+  title: Little of the light substance
+  kind: cross_check
+  source: Balance of the three parts of the film integrated along the wall with scipy solve_ivp.
+  inputs:
+    feed: 50 kg/h
+    light_fraction: 0.05
+    heavy_fraction: 0.25
+    film_temperature: 180 degC
+    light_pressure: 2 Pa
+    heavy_pressure: 0.1 Pa
+    light_mass: 280 g/mol
+    heavy_mass: 620 g/mol
+    residue_mass: 800 g/mol
+    evaporation_share: 0.8
+    area: 0.5 m**2
+  expect:
+    no_warnings: true
+    results:
+      film_area:
+        value: 0.5
+        unit: m**2
+        rel_tol: 1.0e-06
+      distillate:
+        value: 1.19163349
+        unit: kg/h
+        rel_tol: 1.0e-06
+      residue:
+        value: 48.8083665
+        unit: kg/h
+        rel_tol: 1.0e-06
+      light_yield:
+        value: 39.3377446
+        unit: '%'
+        rel_tol: 1.0e-06
+      heavy_yield:
+        value: 1.665519
+        unit: '%'
+        rel_tol: 1.0e-06
+      distillate_purity:
+        value: 0.825290346
+        unit: '1'
+        rel_tol: 1.0e-06
+      residue_content:
+        value: 0.031071648
+        unit: '1'
+        rel_tol: 1.0e-05
+      separation_factor:
+        value: 29.7609524
+        unit: '1'
+        rel_tol: 1.0e-07
+      first_flux:
+        value: 2.836163
+        unit: kg/(m**2*h)
+        rel_tol: 1.0e-06
+      mean_flux:
+        value: 2.38326698
+        unit: kg/(m**2*h)
+        rel_tol: 1.0e-06
+- id: X-2409-B1
+  title: Hardly any film is left
+  kind: boundary
+  source: Balance of the three parts of the film integrated along the wall with scipy solve_ivp.
+  inputs:
+    feed: 20 kg/h
+    light_fraction: 0.9
+    heavy_fraction: 0.1
+    film_temperature: 160 degC
+    light_pressure: 3 Pa
+    heavy_pressure: 0.5 Pa
+    light_mass: 350 g/mol
+    heavy_mass: 450 g/mol
+    wanted_yield: 0.999
+  expect:
+    warnings:
+    - dry_wall
+    results:
+      film_area:
+        value: 0.582251255
+        unit: m**2
+        rel_tol: 1.0e-06
+      distillate:
+        value: 19.2574449
+        unit: kg/h
+        rel_tol: 1.0e-06
+      residue:
+        value: 0.742555144
+        unit: kg/h
+        rel_tol: 1.0e-06
+      light_yield:
+        value: 99.9
+        unit: '%'
+        rel_tol: 1.0e-06
+      heavy_yield:
+        value: 63.7722428
+        unit: '%'
+        rel_tol: 1.0e-06
+      distillate_purity:
+        value: 0.933768739
+        unit: '1'
+        rel_tol: 1.0e-06
+      residue_content:
+        value: 0.024240624
+        unit: '1'
+        rel_tol: 1.0e-05
+      separation_factor:
+        value: 6.80336051
+        unit: '1'
+        rel_tol: 1.0e-07
+      first_flux:
+        value: 39.7346555
+        unit: kg/(m**2*h)
+        rel_tol: 1.0e-06
+      mean_flux:
+        value: 33.0741148
+        unit: kg/(m**2*h)
+        rel_tol: 1.0e-06
+- id: X-2409-R1
+  title: Film dries up
+  kind: reject
+  source: The area is larger than all of the feed needs.
+  inputs:
+    feed: 20 kg/h
+    light_fraction: 0.6
+    heavy_fraction: 0.4
+    film_temperature: 160 degC
+    light_pressure: 3 Pa
+    heavy_pressure: 0.5 Pa
+    light_mass: 350 g/mol
+    heavy_mass: 450 g/mol
+    area: 50 m**2
+  expect_error: out_of_scope
+- id: X-2409-R2
+  title: Substances exchanged
+  kind: reject
+  source: The second one leaves faster.
+  inputs:
+    feed: 20 kg/h
+    light_fraction: 0.6
+    heavy_fraction: 0.4
+    film_temperature: 160 degC
+    light_pressure: 0.5 Pa
+    heavy_pressure: 3 Pa
+    light_mass: 350 g/mol
+    heavy_mass: 450 g/mol
+    area: 1 m**2
+  expect_error: invalid_value
+- id: X-2409-R3
+  title: Molar mass of the rest missing
+  kind: reject
+  source: A fifth of the feed does not evaporate.
+  inputs:
+    feed: 20 kg/h
+    light_fraction: 0.5
+    heavy_fraction: 0.3
+    film_temperature: 160 degC
+    light_pressure: 3 Pa
+    heavy_pressure: 0.5 Pa
+    light_mass: 350 g/mol
+    heavy_mass: 450 g/mol
+    area: 1 m**2
+  expect_error: invalid_value

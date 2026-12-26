@@ -1,0 +1,426 @@
+calculation: mechanical/X-6102
+cases:
+- id: X-6102-V1
+  title: 'Example of the manual: hydrogen chloride, 22,288 acfm'
+  kind: published
+  source: 'EPA cost manual, section 5.2, chapter 1.6: 836 ft² of surface, $96,140 for the tower, $317,550 investment, 36.4
+    kW, $352,940 direct, $70,200 indirect and $423,000 in all per year, in dollars of 1991.'
+  inputs:
+    diameter: 2.663952 m
+    packed_height: 3.1394400000000005 m
+    price_index: 1
+    packing_cost: 12360
+    auxiliary_cost: 13820
+    operator_wage: 15.64
+    maintenance_wage: 17.21
+    gas_flow: 37867.55261054976 m**3/h
+    pressure_loss: 2129.71095 Pa
+    liquid_flow: 61.777918400000004 m**3/h
+    pump_pressure: 179.33880000000002 kPa
+    power_price: 0.0461
+    blowdown: 1.626212852 m**3/h
+    water_price: 0.052834407456836936
+    wastewater_price: 1.0038537416799016
+    alkali_flow: 113.23097952157894 kg/h
+    alkali_price: 0.33069339327731634
+    interest: 10 %
+  expect:
+    no_warnings: true
+    results:
+      tower_surface_used:
+        value: 77.6669414
+        unit: m**2
+        rel_tol: 0.003
+      tower_cost:
+        value: 96140.0
+        unit: '1'
+        rel_tol: 0.003
+      equipment_cost:
+        value: 122320.0
+        unit: '1'
+        rel_tol: 0.003
+      purchased_cost:
+        value: 144340.0
+        unit: '1'
+        rel_tol: 0.003
+      investment:
+        value: 317550.0
+        unit: '1'
+        rel_tol: 0.003
+      power:
+        value: 36.4
+        unit: kW
+        rel_tol: 0.003
+      labor_cost:
+        value: 26210.0
+        unit: '1'
+        rel_tol: 0.001
+      power_cost:
+        value: 13420.0
+        unit: '1'
+        rel_tol: 0.001
+      alkali_cost:
+        value: 299560.0
+        unit: '1'
+        rel_tol: 0.001
+      water_cost:
+        value: 13750.0
+        unit: '1'
+        rel_tol: 0.001
+      direct_cost:
+        value: 352940.0
+        unit: '1'
+        rel_tol: 0.001
+      indirect_cost:
+        value: 70200.0
+        unit: '1'
+        rel_tol: 0.003
+      annual_cost:
+        value: 423000.0
+        unit: '1'
+        rel_tol: 0.001
+      recovery_factor:
+        value: 0.1315
+        unit: '1'
+        rel_tol: 0.001
+- id: X-6102-V2
+  title: Polypropylene tower at today's prices
+  kind: cross_check
+  source: Items added one by one; the recovery factor from the sum of the discounted years.
+  inputs:
+    tower_surface: 60 m**2
+    price_index: 2.2
+    packing_cost: 30000
+    auxiliary_cost: 45000
+    operator_wage: 35
+    maintenance_wage: 40
+    material_factor: 0.8
+    hours: 6000 h
+    drive_efficiency: 0.65
+    power_price: 0.12
+    blowdown: 1.0 m**3/h
+    water_price: 1.5
+    wastewater_price: 4.0
+    alkali_flow: 80 kg/h
+    alkali_price: 0.4
+    interest: 8.0 %
+    life: 20
+    gas_flow: 30000 m**3/h
+    pressure_loss: 2500 Pa
+    liquid_flow: 50 m**3/h
+    pump_pressure: 200 kPa
+  expect:
+    no_warnings: true
+    results:
+      tower_surface_used:
+        value: 60.0
+        unit: m**2
+        rel_tol: 1.0e-07
+      tower_cost:
+        value: 130716.928
+        unit: '1'
+        rel_tol: 1.0e-07
+      equipment_cost:
+        value: 205716.928
+        unit: '1'
+        rel_tol: 1.0e-07
+      purchased_cost:
+        value: 242745.975
+        unit: '1'
+        rel_tol: 1.0e-07
+      investment:
+        value: 534041.145
+        unit: '1'
+        rel_tol: 1.0e-07
+      labor_cost:
+        value: 45093.75
+        unit: '1'
+        rel_tol: 1.0e-07
+      direct_cost:
+        value: 296247.596
+        unit: '1'
+        rel_tol: 1.0e-07
+      indirect_cost:
+        value: 102811.166
+        unit: '1'
+        rel_tol: 1.0e-07
+      annual_cost:
+        value: 399058.762
+        unit: '1'
+        rel_tol: 1.0e-07
+      recovery_factor:
+        value: 0.101852209
+        unit: '1'
+        rel_tol: 1.0e-07
+      power:
+        value: 36.3247863
+        unit: kW
+        rel_tol: 1.0e-07
+- id: X-6102-V3
+  title: Tower only
+  kind: cross_check
+  source: Items added one by one; the recovery factor from the sum of the discounted years.
+  inputs:
+    tower_surface: 40 m**2
+    price_index: 2.2
+    packing_cost: 0
+    auxiliary_cost: 0
+    operator_wage: 0
+    maintenance_wage: 0
+    material_factor: 1.0
+    hours: 8000 h
+    drive_efficiency: 0.7
+    power_price: 0
+    blowdown: 0 m**3/h
+    water_price: 0
+    wastewater_price: 0
+    alkali_flow: 0 kg/h
+    alkali_price: 0
+    interest: 7.0 %
+    life: 15
+  expect:
+    no_warnings: true
+    results:
+      tower_surface_used:
+        value: 40.0
+        unit: m**2
+        rel_tol: 1.0e-07
+      tower_cost:
+        value: 108930.773
+        unit: '1'
+        rel_tol: 1.0e-07
+      equipment_cost:
+        value: 108930.773
+        unit: '1'
+        rel_tol: 1.0e-07
+      purchased_cost:
+        value: 128538.313
+        unit: '1'
+        rel_tol: 1.0e-07
+      investment:
+        value: 282784.288
+        unit: '1'
+        rel_tol: 1.0e-07
+      labor_cost:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      direct_cost:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      indirect_cost:
+        value: 42359.5663
+        unit: '1'
+        rel_tol: 1.0e-07
+      annual_cost:
+        value: 42359.5663
+        unit: '1'
+        rel_tol: 1.0e-07
+      recovery_factor:
+        value: 0.109794625
+        unit: '1'
+        rel_tol: 1.0e-07
+- id: X-6102-B1
+  title: Larger than all towers of the manual
+  kind: boundary
+  source: Items added one by one; the recovery factor from the sum of the discounted years.
+  inputs:
+    tower_surface: 200 m**2
+    price_index: 2.2
+    packing_cost: 100000
+    auxiliary_cost: 150000
+    operator_wage: 35
+    maintenance_wage: 40
+    material_factor: 1.4
+    hours: 8000 h
+    drive_efficiency: 0.7
+    power_price: 0
+    blowdown: 0 m**3/h
+    water_price: 0
+    wastewater_price: 0
+    alkali_flow: 0 kg/h
+    alkali_price: 0
+    interest: 7.0 %
+    life: 15
+  expect:
+    warnings:
+    - tower_size
+    results:
+      tower_surface_used:
+        value: 200.0
+        unit: m**2
+        rel_tol: 1.0e-07
+      tower_cost:
+        value: 762515.414
+        unit: '1'
+        rel_tol: 1.0e-07
+      equipment_cost:
+        value: 1012515.41
+        unit: '1'
+        rel_tol: 1.0e-07
+      purchased_cost:
+        value: 1194768.19
+        unit: '1'
+        rel_tol: 1.0e-07
+      investment:
+        value: 2628490.01
+        unit: '1'
+        rel_tol: 1.0e-07
+      labor_cost:
+        value: 60125.0
+        unit: '1'
+        rel_tol: 1.0e-07
+      direct_cost:
+        value: 60125.0
+        unit: '1'
+        rel_tol: 1.0e-07
+      indirect_cost:
+        value: 429808.675
+        unit: '1'
+        rel_tol: 1.0e-07
+      annual_cost:
+        value: 489933.675
+        unit: '1'
+        rel_tol: 1.0e-07
+      recovery_factor:
+        value: 0.109794625
+        unit: '1'
+        rel_tol: 1.0e-07
+- id: X-6102-B2
+  title: Smaller than all towers of the manual
+  kind: boundary
+  source: Items added one by one; the recovery factor from the sum of the discounted years.
+  inputs:
+    tower_surface: 6.0 m**2
+    price_index: 2.2
+    packing_cost: 1000
+    auxiliary_cost: 5000
+    operator_wage: 35
+    maintenance_wage: 40
+    material_factor: 1.0
+    hours: 8000 h
+    drive_efficiency: 0.7
+    power_price: 0
+    blowdown: 0 m**3/h
+    water_price: 0
+    wastewater_price: 0
+    alkali_flow: 0 kg/h
+    alkali_price: 0
+    interest: 7.0 %
+    life: 15
+  expect:
+    warnings:
+    - tower_size
+    results:
+      tower_surface_used:
+        value: 6.0
+        unit: m**2
+        rel_tol: 1.0e-07
+      tower_cost:
+        value: 16339.616
+        unit: '1'
+        rel_tol: 1.0e-07
+      equipment_cost:
+        value: 22339.616
+        unit: '1'
+        rel_tol: 1.0e-07
+      purchased_cost:
+        value: 26360.7469
+        unit: '1'
+        rel_tol: 1.0e-07
+      investment:
+        value: 57993.6432
+        unit: '1'
+        rel_tol: 1.0e-07
+      labor_cost:
+        value: 60125.0
+        unit: '1'
+        rel_tol: 1.0e-07
+      direct_cost:
+        value: 60125.0
+        unit: '1'
+        rel_tol: 1.0e-07
+      indirect_cost:
+        value: 44762.136
+        unit: '1'
+        rel_tol: 1.0e-07
+      annual_cost:
+        value: 104887.136
+        unit: '1'
+        rel_tol: 1.0e-07
+      recovery_factor:
+        value: 0.109794625
+        unit: '1'
+        rel_tol: 1.0e-07
+- id: X-6102-R1
+  title: Size missing
+  kind: reject
+  source: No surface and no diameter.
+  inputs:
+    price_index: 2.2
+    packing_cost: 0
+    auxiliary_cost: 0
+    operator_wage: 0
+    maintenance_wage: 0
+    material_factor: 1.0
+    hours: 8000 h
+    drive_efficiency: 0.7
+    power_price: 0
+    blowdown: 0 m**3/h
+    water_price: 0
+    wastewater_price: 0
+    alkali_flow: 0 kg/h
+    alkali_price: 0
+    interest: 7.0 %
+    life: 15
+  expect_error: invalid_value
+- id: X-6102-R2
+  title: Surface and size both given
+  kind: reject
+  source: They could contradict each other.
+  inputs:
+    tower_surface: 40 m**2
+    price_index: 2.2
+    packing_cost: 0
+    auxiliary_cost: 0
+    operator_wage: 0
+    maintenance_wage: 0
+    material_factor: 1.0
+    hours: 8000 h
+    drive_efficiency: 0.7
+    power_price: 0
+    blowdown: 0 m**3/h
+    water_price: 0
+    wastewater_price: 0
+    alkali_flow: 0 kg/h
+    alkali_price: 0
+    interest: 7.0 %
+    life: 15
+    diameter: 2 m
+    packed_height: 3 m
+  expect_error: invalid_value
+- id: X-6102-R3
+  title: Pressure loss of the fan missing
+  kind: reject
+  source: No power without it.
+  inputs:
+    tower_surface: 40 m**2
+    price_index: 2.2
+    packing_cost: 0
+    auxiliary_cost: 0
+    operator_wage: 0
+    maintenance_wage: 0
+    material_factor: 1.0
+    hours: 8000 h
+    drive_efficiency: 0.7
+    power_price: 0
+    blowdown: 0 m**3/h
+    water_price: 0
+    wastewater_price: 0
+    alkali_flow: 0 kg/h
+    alkali_price: 0
+    interest: 7.0 %
+    life: 15
+    gas_flow: 1000 m**3/h
+  expect_error: invalid_value
