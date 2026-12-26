@@ -170,7 +170,7 @@
     "load-accidental": {
       "name": "Accidental actions and construction loads",
       "name_zh": "偶然作用与施工荷载",
-      "description": "Vehicle, forklift, lift and helicopter impact, gas explosions, tie forces against progressive collapse, loads while concrete is cast, flowing water, floods and waves."
+      "description": "Vehicle, forklift, lift and helicopter impact, gas explosions, tie forces against progressive collapse, loads while concrete is cast, flowing water, ice, floods and waves."
     },
     "snow-gb": {
       "name": "Snow and ice loads to GB 50009 and GB 50135",
@@ -190,7 +190,7 @@
     "load-india": {
       "name": "Loads to other codes (Canada, India, Japan, Australia, UBC, towers and lines)",
       "name_zh": "其它规范的荷载（加拿大、印度、日本、澳新、UBC、铁塔与线路）",
-      "description": "Wind, snow and earthquake loads and load combinations to the National Building Code of Canada, the Indian standards IS 875 and IS 1893, the Building Standard Law of Japan, AS 1170.4, AS/NZS 1170.2 and the 1997 Uniform Building Code, wind on antenna towers and ice with wind on conductors. Check the edition that is in force for the project."
+      "description": "Wind, snow and earthquake loads and load combinations to the National Building Code of Canada, the Indian standards IS 875 and IS 1893, the Building Standard Law of Japan, AS 1170.4, AS/NZS 1170.2 and the 1997 Uniform Building Code, wind on antenna towers and highway signs, icing to ISO 12494 and ice with wind on conductors. Check the edition that is in force for the project."
     },
     "wind-gb": {
       "name": "Wind loads to GB 50009",
@@ -1504,7 +1504,7 @@
     }
   },
   "counts": {
-    "available": 5789,
+    "available": 5796,
     "hosted": 777,
     "planned": 0
   },
@@ -500031,7 +500031,7 @@
           "description": "Shear stiffness of the diaphragm.",
           "unit": "kN/mm",
           "symbol": "G'",
-          "symbol_latex": "\\mathrm{G'}"
+          "symbol_latex": "G'"
         },
         {
           "name": "flexibility",
@@ -502848,7 +502848,7 @@
           "description": "Shear stiffness of deck and fill.",
           "unit": "kN/mm",
           "symbol": "G'",
-          "symbol_latex": "\\mathrm{G'}"
+          "symbol_latex": "G'"
         },
         {
           "name": "reduced_fill_stiffness",
@@ -510744,7 +510744,7 @@
           "description": "Shear stiffness of the diaphragm.",
           "unit": "kN/mm",
           "symbol": "G'",
-          "symbol_latex": "\\mathrm{G'}"
+          "symbol_latex": "G'"
         },
         {
           "name": "solid_stiffness",
@@ -511217,7 +511217,7 @@
           "description": "Shear stiffness of the diaphragm.",
           "unit": "kN/mm",
           "symbol": "G'",
-          "symbol_latex": "\\mathrm{G'}"
+          "symbol_latex": "G'"
         },
         {
           "name": "flexibility",
@@ -912827,6 +912827,417 @@
       "featured_case": "L-2012-V1"
     },
     {
+      "id": "mechanical/L-2013",
+      "name": "Wind speed for another averaging period",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Converts a wind speed between averaging times of 3 seconds, 1, 2, 3 and 10 minutes and 1 hour with the gust factors of the World Meteorological Organization for tropical cyclones, for four surfaces from inland to open sea.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "wind_speed",
+          "description": "Known wind speed at 10 m height.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "V",
+          "unit": "m/s",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m/s"
+          },
+          "symbol_latex": "V"
+        },
+        {
+          "name": "averaging_time",
+          "description": "Averaging time of the known speed: the length of the gust, or of the mean.",
+          "kind": "choice",
+          "required": true,
+          "symbol": "τ",
+          "choices": [
+            "3_s",
+            "1_min",
+            "2_min",
+            "3_min",
+            "10_min",
+            "1_h"
+          ],
+          "symbol_latex": "\\tau"
+        },
+        {
+          "name": "reference_period",
+          "description": "Period in which the known speed is the highest of its kind. The same as the averaging time for a plain mean.",
+          "kind": "choice",
+          "required": true,
+          "symbol": "T_0",
+          "choices": [
+            "3_s",
+            "1_min",
+            "2_min",
+            "3_min",
+            "10_min",
+            "1_h"
+          ],
+          "symbol_latex": "T_{0}"
+        },
+        {
+          "name": "wanted_averaging_time",
+          "description": "Averaging time of the wanted speed.",
+          "kind": "choice",
+          "required": true,
+          "symbol": "τ'",
+          "choices": [
+            "3_s",
+            "1_min",
+            "2_min",
+            "3_min",
+            "10_min",
+            "1_h"
+          ],
+          "symbol_latex": "\\tau'"
+        },
+        {
+          "name": "wanted_reference_period",
+          "description": "Period in which the wanted speed is the highest of its kind. The same as the averaging time for a plain mean.",
+          "kind": "choice",
+          "required": true,
+          "symbol": "T_0'",
+          "choices": [
+            "3_s",
+            "1_min",
+            "2_min",
+            "3_min",
+            "10_min",
+            "1_h"
+          ],
+          "symbol_latex": "T_0'"
+        },
+        {
+          "name": "exposure",
+          "description": "Surface: in_land roughly open terrain, off_land offshore wind at a coastline, off_sea onshore wind at a coastline, at_sea more than 20 km offshore.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "in_land",
+            "off_land",
+            "off_sea",
+            "at_sea"
+          ],
+          "default": {
+            "value": "in_land",
+            "reason": "Open terrain, the usual surface of a wind speed for buildings."
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "name": "converted_speed",
+          "description": "Wind speed with the wanted averaging time.",
+          "unit": "m/s",
+          "symbol": "V'",
+          "symbol_latex": "V'"
+        },
+        {
+          "name": "conversion_factor",
+          "description": "Wanted speed divided by the known speed.",
+          "unit": "1",
+          "symbol": "k",
+          "symbol_latex": "k"
+        },
+        {
+          "name": "mean_speed",
+          "description": "Mean wind speed behind both values.",
+          "unit": "m/s",
+          "symbol": "V_m",
+          "symbol_latex": "V_m"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "gust_factor_known",
+          "description": "Gust factor of the known speed.",
+          "unit": "1",
+          "symbol": "G",
+          "symbol_latex": "G"
+        },
+        {
+          "name": "gust_factor_wanted",
+          "description": "Gust factor of the wanted speed.",
+          "unit": "1",
+          "symbol": "G'",
+          "symbol_latex": "G'"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "V_(τ,T0) = G_(τ,T0) V_m",
+          "latex": "V_{\\tau,T_0} = G_{\\tau,T_0} V_m"
+        },
+        {
+          "text": "V' = V G'/G, with G = 1 where τ = T_0",
+          "latex": "V' = V \\dfrac{G'}{G}, \\quad G = 1 \\text{ where } \\tau = T_0"
+        }
+      ],
+      "assumptions": [
+        "The wind is steady over the period, so that the mean does not depend on its length.",
+        "The height is 10 m above the surface named."
+      ],
+      "limitations": [
+        "The factors are for tropical cyclones. The Durst curve of ASCE 7 for other storms gives different values.",
+        "Fastest-mile speeds and heights other than 10 m are not covered."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Guidelines for converting between various wind averaging periods in tropical cyclone conditions, WMO/TD-No. 1555",
+          "license_status": "method_cited",
+          "publisher": "World Meteorological Organization (B. A. Harper, J. D. Kepert, J. D. Ginger)",
+          "year": 2010,
+          "section": "Table 1.1",
+          "note": "Gust factors by surface, reference period and gust duration. Read from the edition of 27 August 2010 on the site of the first author; the values for 3 s and 60 s were compared with the conference paper of the same authors (American Meteorological Society, 2008)."
+        }
+      ],
+      "related": [
+        "mechanical/L-2015",
+        "mechanical/L-2007",
+        "mechanical/L-4310"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 6,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 3,
+          "published": 1,
+          "reject": 1
+        },
+        "file": "validation/mechanical/L-2013.yaml"
+      },
+      "name_zh": "风速时距换算（3 秒阵风、1 分钟、10 分钟、1 小时）",
+      "keywords": [
+        "wind averaging time conversion",
+        "gust factor averaging period",
+        "3 second gust to 10 minute mean",
+        "1 minute sustained wind to hourly mean",
+        "tropical cyclone wind speed conversion",
+        "WMO wind averaging",
+        "风速时距换算",
+        "3 秒阵风 换算 10 分钟平均",
+        "1 分钟 平均风速",
+        "台风 风速 换算",
+        "阵风系数"
+      ],
+      "group": "wind-asce",
+      "slug": "l-2013-wind-averaging-period",
+      "guidance": "Use this when a wind speed has another averaging time than the code or the supplier uses, such as a 1-minute typhoon speed against a 10-minute mean. The factors are for tropical cyclones. Give the period in which the speed is the highest of its kind.",
+      "updated": "2026-12-26T19:24:37+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-26",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 677,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/677"
+            }
+          ]
+        }
+      ],
+      "featured_case": "L-2013-V2"
+    },
+    {
+      "id": "mechanical/L-2015",
+      "name": "ASCE 7 wind speeds of old and new editions",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Converts between the ultimate wind speed of ASCE 7-10 and later (load factor 1.0) and the nominal speed of ASCE 7-05 and earlier (load factor 1.6), with the code formula V_asd = V_ult √0.6 and with equal factored loads.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "wind_speed",
+          "description": "Basic wind speed, 3-second gust at 33 ft in open country.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "V",
+          "unit": "mph",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mph"
+          },
+          "symbol_latex": "V"
+        },
+        {
+          "name": "basis",
+          "description": "ultimate: from the maps of ASCE 7-10 and later. nominal: from the map of ASCE 7-05 and earlier, or an allowable stress speed.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "ultimate",
+            "nominal"
+          ]
+        },
+        {
+          "name": "importance",
+          "description": "Importance factor for wind of the old edition, for a nominal speed only. Taken as 1.0 when left out.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "I",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.5,
+            "hard_min_exclusive": false,
+            "hard_max": 1.5,
+            "unit": "1"
+          },
+          "symbol_latex": "I"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "ultimate_speed",
+          "description": "Ultimate wind speed by the code formula.",
+          "unit": "mph",
+          "symbol": "V_ult",
+          "symbol_latex": "V_{ult}"
+        },
+        {
+          "name": "nominal_speed",
+          "description": "Nominal (allowable stress) wind speed by the code formula.",
+          "unit": "mph",
+          "symbol": "V_asd",
+          "symbol_latex": "V_{asd}"
+        },
+        {
+          "name": "equal_strength_speed",
+          "description": "Speed of the other kind that gives the same factored load as the speed entered.",
+          "unit": "mph",
+          "symbol": "V_eq",
+          "symbol_latex": "V_{eq}"
+        },
+        {
+          "name": "nominal_pressure_ratio",
+          "description": "Pressure at the nominal speed divided by that at the ultimate speed.",
+          "unit": "1",
+          "symbol": "r_p",
+          "symbol_latex": "r_{p}"
+        },
+        {
+          "name": "strength_load_ratio",
+          "description": "Factored load of the new edition at V_ult divided by that of the old edition at V_asd.",
+          "unit": "1",
+          "symbol": "r_w",
+          "symbol_latex": "r_w"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "V_asd = V_ult √0.6",
+          "latex": "V_{asd} = V_{ult} \\sqrt{0.6}"
+        },
+        {
+          "text": "V_eq = V_ult/√1.6, or V_asd √(1.6 I)",
+          "latex": "V_{eq} = \\dfrac{V_{ult}}{\\sqrt{1.6}} \\quad \\text{or} \\quad V_{asd} \\sqrt{1.6 I}"
+        },
+        {
+          "text": "r_p = (V_asd/V_ult)² = 0.6",
+          "latex": "r_p = \\left(\\dfrac{V_{asd}}{V_{ult}}\\right)^2 = 0.6"
+        },
+        {
+          "text": "r_w = 1.0 V_ult² / (1.6 I V_asd²)",
+          "latex": "r_w = \\dfrac{1.0 V_{ult}^2}{1.6 I V_{asd}^2}"
+        }
+      ],
+      "assumptions": [
+        "Pressure grows with the square of the wind speed, with all other factors the same."
+      ],
+      "limitations": [
+        "The maps differ between editions. For a design, read the speed from the map of the edition in force; use this to compare or to choose products rated by the other speed.",
+        "Changes of the pressure coefficients between editions are not covered."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Florida Building Code 2010, wind load provisions (information sheet, January 2012)",
+          "license_status": "method_cited",
+          "publisher": "Florida Building Commission",
+          "year": 2012,
+          "section": "Equation 16-32 and the load combinations",
+          "note": "V_asd = V_ult √0.6; wind enters with 1.0W for strength design and 0.6W for allowable stress design. Read from the sheet on floridabuilding.org."
+        },
+        {
+          "title": "SEI/ASCE 7-02, Minimum Design Loads for Buildings and Other Structures (2002 edition)",
+          "license_status": "method_cited",
+          "publisher": "American Society of Civil Engineers",
+          "section": "2.3.2",
+          "note": "Load factor of 1.6 on wind in strength design with the nominal speed. Read from a copy of the 2002 edition; later editions were not read."
+        },
+        {
+          "title": "Equal factored loads",
+          "license_status": "public_domain",
+          "publisher": "CalcBasis",
+          "note": "V_eq follows from 1.0 V_ult² = 1.6 I V²: own derivation."
+        }
+      ],
+      "related": [
+        "mechanical/L-2007",
+        "mechanical/L-2013",
+        "mechanical/L-1001"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 6,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 4,
+          "reject": 1
+        },
+        "file": "validation/mechanical/L-2015.yaml"
+      },
+      "name_zh": "美标新旧版风速换算（V_ult 与 V_asd）",
+      "keywords": [
+        "ultimate wind speed to nominal wind speed",
+        "Vult to Vasd",
+        "ASCE 7-10 ASCE 7-05 wind speed conversion",
+        "allowable stress design wind speed",
+        "strength level wind speed",
+        "wind load factor 1.0W 0.6W 1.6W",
+        "美标 新旧风速换算",
+        "极限风速 名义风速",
+        "ASCE 7 版本 风速"
+      ],
+      "group": "wind-asce",
+      "slug": "l-2015-asce-wind-speed-editions",
+      "guidance": "Use this when a product or an old report is rated by the other kind of wind speed. For the design itself take the speed from the map of the edition in force.",
+      "updated": "2026-12-26T19:24:37+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-26",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 677,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/677"
+            }
+          ]
+        }
+      ],
+      "featured_case": "L-2015-V1"
+    },
+    {
       "id": "mechanical/L-2101",
       "name": "Wind pressure on walls and flat roofs, main frame (ASCE 7-02)",
       "version": "1.0.0",
@@ -930393,6 +930804,370 @@
       "featured_case": "L-4308-V1"
     },
     {
+      "id": "mechanical/L-4309",
+      "name": "Wind on highway signs, light poles and traffic signals (AASHTO)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Wind pressure, drag coefficient and force on sign panels, message signs, luminaire poles, mast arms and traffic signals to the American highway specification LRFDLTS-1.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "wind_speed",
+          "description": "Basic wind speed (3-second gust) for the recurrence interval of the support and the limit state.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "V",
+          "unit": "mph",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 250.0,
+            "unit": "mph"
+          },
+          "symbol_latex": "V"
+        },
+        {
+          "name": "height",
+          "description": "Height of the part above the ground.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "z",
+          "unit": "ft",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "ft"
+          },
+          "symbol_latex": "z"
+        },
+        {
+          "name": "shape",
+          "description": "Part: round or polygonal tube (8, 12 or 16 sides), flat member, sign panel, variable message sign, traffic signal, or luminaire with flat sides.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "cylinder",
+            "octagon",
+            "dodecagon",
+            "hexadecagon",
+            "flat_member",
+            "sign_panel",
+            "message_sign",
+            "traffic_signal",
+            "square_luminaire"
+          ]
+        },
+        {
+          "name": "width",
+          "description": "Diameter or depth of a tube, or the shorter side of a panel.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "d",
+          "unit": "ft",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "ft"
+          },
+          "symbol_latex": "d"
+        },
+        {
+          "name": "length",
+          "description": "Length of the member, or the longer side of a panel.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "L",
+          "unit": "ft",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "ft"
+          },
+          "symbol_latex": "L"
+        },
+        {
+          "name": "area",
+          "description": "Area against the wind, when it is not width times length.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "A",
+          "unit": "ft^2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "ft^2"
+          },
+          "symbol_latex": "A"
+        },
+        {
+          "name": "speed_factor",
+          "description": "Factor on the speed for the drag of tubes: 0.8 for the extreme limit state, 1.0 for all others.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "C_v",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.5,
+            "hard_min_exclusive": false,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 0.8,
+            "reason": "Extreme limit state, which governs the strength for wind.",
+            "unit": "1"
+          },
+          "symbol_latex": "C_v"
+        },
+        {
+          "name": "corner_ratio",
+          "description": "Corner radius of a 16-sided tube divided by the radius of its inscribed circle.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "r_c",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "Sharp corners, which give the highest drag.",
+            "unit": "1"
+          },
+          "symbol_latex": "r_c"
+        },
+        {
+          "name": "directionality",
+          "description": "Directionality factor: 0.85 for signs, arms and trusses, 0.95 for posts.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "K_d",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.8,
+            "hard_min_exclusive": false,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 0.95,
+            "reason": "The higher of the two values.",
+            "unit": "1"
+          },
+          "symbol_latex": "K_d"
+        },
+        {
+          "name": "gust_factor",
+          "description": "Gust effect factor.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "G",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "hard_max": 2.5,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.14,
+            "reason": "Value of the specification for these supports.",
+            "unit": "1"
+          },
+          "symbol_latex": "G"
+        },
+        {
+          "name": "drag_coefficient",
+          "description": "Drag coefficient, in place of the table.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "C_d",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 3.0,
+            "unit": "1"
+          },
+          "symbol_latex": "C_{d}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "wind_pressure",
+          "description": "Wind pressure on the part.",
+          "unit": "psf",
+          "symbol": "P_z",
+          "symbol_latex": "P_{z}"
+        },
+        {
+          "name": "wind_force",
+          "description": "Wind force on the part.",
+          "unit": "lbf",
+          "symbol": "F_w",
+          "symbol_latex": "F_w"
+        },
+        {
+          "name": "base_moment",
+          "description": "Moment of that force about the ground.",
+          "unit": "lbf*ft",
+          "symbol": "M",
+          "symbol_latex": "M"
+        },
+        {
+          "name": "drag_coefficient",
+          "description": "Drag coefficient used.",
+          "unit": "1",
+          "symbol": "C_d",
+          "symbol_latex": "C_{d}"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "exposure_factor",
+          "description": "Height and exposure factor.",
+          "unit": "1",
+          "symbol": "K_z",
+          "symbol_latex": "K_z"
+        },
+        {
+          "name": "speed_diameter",
+          "description": "Speed times diameter for the drag of a tube, in mph·ft.",
+          "unit": "1",
+          "symbol": "C_v V d",
+          "symbol_latex": "C_v V d"
+        },
+        {
+          "name": "side_ratio",
+          "description": "Longer side of the panel divided by the shorter one.",
+          "unit": "1",
+          "symbol": "L/d",
+          "symbol_latex": "L/d"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "P_z = 0.00256 K_z K_d G V² C_d, in lb/ft² with V in mph",
+          "latex": "P_z = 0.00256 K_z K_d G V^2 C_d \\ (\\text{lb/ft}^2,\\ V \\text{ in mph})"
+        },
+        {
+          "text": "K_z = 2.0 (z/900 ft)^(2/9.5), z ≥ 15 ft",
+          "latex": "K_z = 2.0 \\left(\\dfrac{z}{900 \\text{ ft}}\\right)^{2/9.5}, \\quad z \\ge 15 \\text{ ft}"
+        },
+        {
+          "text": "round: C_d = 1.10 up to C_v V d = 39 mph·ft, 129/(C_v V d)^1.3, 0.45 from 78",
+          "latex": "\\text{round:} \\ C_d = 1.10 \\ (C_v V d \\le 39), \\quad \\dfrac{129}{(C_v V d)^{1.3}}, \\quad 0.45 \\ (\\ge 78)"
+        },
+        {
+          "text": "12 sides: C_d = 1.20, 10.8/(C_v V d)^0.6, 0.79; 8 sides: 1.2",
+          "latex": "\\text{12 sides:} \\ C_d = 1.20,\\ \\dfrac{10.8}{(C_v V d)^{0.6}},\\ 0.79, \\quad \\text{8 sides:} \\ 1.2"
+        },
+        {
+          "text": "16 sides, r_c < 0.26: C_d = 1.10, 1.37 + 1.08 r_c − C_v V d/145 − C_v V d r_c/36, 0.83 − 1.08 r_c",
+          "latex": "\\text{16 sides, } r_c < 0.26: \\ C_d = 1.10,\\ 1.37 + 1.08 r_c - \\dfrac{C_v V d}{145} - \\dfrac{C_v V d\\, r_c}{36},\\ 0.83 - 1.08 r_c"
+        },
+        {
+          "text": "16 sides, r_c ≥ 0.26: C_d = 1.10, 0.55 + (78.2 − C_v V d)/71, 0.55",
+          "latex": "\\text{16 sides, } r_c \\ge 0.26: \\ C_d = 1.10,\\ 0.55 + \\dfrac{78.2 - C_v V d}{71},\\ 0.55"
+        },
+        {
+          "text": "panel: C_d = 1.12, 1.19, 1.20, 1.23, 1.30 for L/W = 1, 2, 5, 10, 15; F_w = P_z A",
+          "latex": "\\text{panel:} \\ C_d = 1.12,\\ 1.19,\\ 1.20,\\ 1.23,\\ 1.30 \\ (L/W = 1,\\ 2,\\ 5,\\ 10,\\ 15), \\quad F_w = P_z A"
+        }
+      ],
+      "assumptions": [
+        "The ground is open country (exposure C)."
+      ],
+      "limitations": [
+        "Fatigue loads from galloping, gusts and trucks, and vortex shedding need their own checks.",
+        "Ice on signs is not included.",
+        "The basic wind speed comes from the maps for the recurrence interval of the support."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "User's Manual for LRFD Sign Structure Analysis (SNLRFD), version 1.0.0.0",
+          "license_status": "method_cited",
+          "publisher": "Pennsylvania Department of Transportation",
+          "year": 2025,
+          "section": "Wind pressure and Table 3.4-1",
+          "note": "Equations 3.8.1-1 and 3.8.4-1, directionality, C_v and the drag coefficients of AASHTO LRFDLTS-1 (2015, with the 2017 interim revisions). The specification itself was not read. The formulas of each tube shape meet at 39 and 78 mph·ft."
+        },
+        {
+          "title": "Wind Drag Coefficients for Highway Signs and Support Structures, appendix B",
+          "license_status": "method_cited",
+          "publisher": "National Academies Press",
+          "year": 2023,
+          "section": "Design examples",
+          "note": "Gust effect factor of 1.14 and drag coefficients in worked examples, used as a check."
+        },
+        {
+          "title": "Structures Research Report BDV31-977-59",
+          "license_status": "method_cited",
+          "publisher": "University of Florida for the Florida Department of Transportation",
+          "year": 2018,
+          "note": "Drag coefficient of 1.2 for traffic signals and K_z of 0.94 at 24.4 ft."
+        }
+      ],
+      "related": [
+        "mechanical/G-9407",
+        "mechanical/L-4308",
+        "mechanical/L-2004"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 13,
+        "by_kind": {
+          "boundary": 2,
+          "hand_calculation": 5,
+          "published": 3,
+          "reject": 3
+        },
+        "file": "validation/mechanical/L-4309.yaml"
+      },
+      "name_zh": "公路标志牌、灯杆与信号灯风荷载（美国 AASHTO）",
+      "keywords": [
+        "highway sign wind load",
+        "AASHTO LTS wind pressure",
+        "light pole wind load",
+        "luminaire pole drag coefficient",
+        "traffic signal wind load",
+        "mast arm wind force",
+        "sign panel drag coefficient",
+        "公路标志牌 风荷载",
+        "灯杆 风荷载",
+        "信号灯 悬臂杆 风荷载",
+        "AASHTO 标志 灯杆",
+        "多边形杆 阻力系数"
+      ],
+      "group": "load-india",
+      "slug": "l-4309-highway-sign-wind",
+      "guidance": "Use this for each part of a sign bridge, light pole or signal mast arm, then add the forces. Take the wind speed from the map for the recurrence interval of the support: 1700 years for a high risk, 700 years as a rule, 10 years for service.",
+      "updated": "2026-12-26T19:24:37+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-26",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 677,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/677"
+            }
+          ]
+        }
+      ],
+      "featured_case": "L-4309-V1"
+    },
+    {
       "id": "mechanical/L-4310",
       "name": "Wind pressure compared: ASCE 7-02, EN 1991-1-4 and GB 50009",
       "version": "1.0.0",
@@ -942996,6 +943771,328 @@
         }
       ],
       "featured_case": "L-5303-V1"
+    },
+    {
+      "id": "mechanical/L-5304",
+      "name": "Atmospheric icing of a member by ice class (ISO 12494)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Mass, weight and size of glaze or rime on a bar, cable or tower member for the ice classes G1 to G5 and R1 to R9 of ISO 12494, with the wind load on the iced member.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "diameter",
+          "description": "Diameter of the member, or its width across the wind.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "d",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "d"
+        },
+        {
+          "name": "ice_class",
+          "description": "Ice class of the site: G1 to G5 for glaze, R1 to R9 for rime.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "G1",
+            "G2",
+            "G3",
+            "G4",
+            "G5",
+            "R1",
+            "R2",
+            "R3",
+            "R4",
+            "R5",
+            "R6",
+            "R7",
+            "R8",
+            "R9"
+          ]
+        },
+        {
+          "name": "rime_density",
+          "description": "Density of the rime; the tables use 300, 500, 700 and 900 kg/m³. For classes R only.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "γ",
+          "unit": "kg/m^3",
+          "range": {
+            "hard_min": 100.0,
+            "hard_min_exclusive": false,
+            "hard_max": 917.0,
+            "unit": "kg/m^3"
+          },
+          "symbol_latex": "\\gamma"
+        },
+        {
+          "name": "height",
+          "description": "Height of the member above the terrain, to raise the ice mass with height.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "H",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 500.0,
+            "unit": "m"
+          },
+          "symbol_latex": "H"
+        },
+        {
+          "name": "length",
+          "description": "Length of the member.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "L",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "m"
+          },
+          "symbol_latex": "L"
+        },
+        {
+          "name": "ice_factor",
+          "description": "Factor on the ice when wind leads. ISO 12494 recommends 0.3, which turns 50 years into about 3 years.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "φ_ice",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 0.3,
+            "reason": "Recommended value of ISO 12494.",
+            "unit": "1"
+          },
+          "symbol_latex": "\\varphi_{ice}"
+        },
+        {
+          "name": "wind_pressure",
+          "description": "Wind pressure with gusts at the member.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "q",
+          "unit": "Pa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "Pa"
+          },
+          "symbol_latex": "q"
+        },
+        {
+          "name": "drag_coefficient",
+          "description": "Drag coefficient of the iced member from the tables of ISO 12494.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "C",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 3.0,
+            "unit": "1"
+          },
+          "symbol_latex": "C"
+        },
+        {
+          "name": "wind_reduction",
+          "description": "Factor on the wind pressure with ice, by ice class, from ISO 12494.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "k",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "No reduction, on the safe side.",
+            "unit": "1"
+          },
+          "symbol_latex": "k"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "ice_mass",
+          "description": "Mass of the ice per length.",
+          "unit": "kg/m",
+          "symbol": "m",
+          "symbol_latex": "m"
+        },
+        {
+          "name": "ice_load",
+          "description": "Weight of the ice per length.",
+          "unit": "N/m",
+          "symbol": "g_i",
+          "symbol_latex": "g_{i}"
+        },
+        {
+          "name": "iced_diameter",
+          "description": "Diameter of the member with its ice.",
+          "unit": "mm",
+          "symbol": "D",
+          "symbol_latex": "D"
+        },
+        {
+          "name": "ice_thickness",
+          "description": "Thickness of an even ice cover.",
+          "unit": "mm",
+          "symbol": "t",
+          "symbol_latex": "t"
+        },
+        {
+          "name": "reduced_ice_load",
+          "description": "Weight of the ice to combine with the full wind.",
+          "unit": "N/m",
+          "symbol": "φ g_i",
+          "symbol_latex": "\\varphi g_i"
+        },
+        {
+          "name": "total_ice_load",
+          "description": "Weight of the ice on the whole length.",
+          "unit": "N",
+          "symbol": "G_i",
+          "symbol_latex": "G_i"
+        },
+        {
+          "name": "wind_load",
+          "description": "Wind load on the iced member per length.",
+          "unit": "N/m",
+          "symbol": "w",
+          "symbol_latex": "w"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "height_factor",
+          "description": "Factor on the ice mass for height.",
+          "unit": "1",
+          "symbol": "K_h",
+          "symbol_latex": "K_{h}"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "m = ρ π/4 [(d + 2t)² − d²] for glaze, ρ = 900 kg/m³; m by class for rime",
+          "latex": "m = \\rho \\dfrac{\\pi}{4} \\left[(d + 2 t)^2 - d^2\\right] \\ \\text{(glaze, } \\rho = 900 \\text{ kg/m}^3\\text{)}, \\quad m \\text{ by class (rime)}"
+        },
+        {
+          "text": "K_h = e^(0.01 H), multiplies m",
+          "latex": "K_h = e^{0.01 H}"
+        },
+        {
+          "text": "D = √(d² + 4 m/(π γ))",
+          "latex": "D = \\sqrt{d^2 + \\dfrac{4 m}{\\pi \\gamma}}"
+        },
+        {
+          "text": "w = k q C D",
+          "latex": "w = k q C D"
+        }
+      ],
+      "assumptions": [
+        "The ice is spread evenly around the member. Real rime grows as a vane against the wind.",
+        "The member does not turn or shake off the ice."
+      ],
+      "limitations": [
+        "The ice class of a place comes from measurements or an icing map, not from this calculation.",
+        "The drag coefficients and the factor k of the standard are not included.",
+        "Wet snow, ice bridging between lattice members and falling ice are not covered."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Modelling of Atmospheric Icing, Tables 3 and 4 after ISO 12494 (2001)",
+          "license_status": "method_cited",
+          "publisher": "Uppsala University (P. Thorsson)",
+          "section": "Tables 3 and 4",
+          "note": "Glaze classes G1 to G5 by thickness and rime classes R1 to R9 by mass. ISO 12494 itself was not read."
+        },
+        {
+          "title": "Icing Effect on Steel Bar Structures",
+          "license_status": "method_cited",
+          "publisher": "Rocznik Ochrona Środowiska 20",
+          "year": 2018,
+          "note": "Ice density of 900 kg/m³ and the height factor of ISO 12494."
+        },
+        {
+          "title": "Evaluation of icing design criteria for lattice towers",
+          "license_status": "method_cited",
+          "publisher": "University of Manitoba (O. Korotkov)",
+          "note": "Factor of 0.3 on the ice in the combination with wind, and the meaning of the factor k."
+        }
+      ],
+      "related": [
+        "mechanical/L-5301",
+        "mechanical/L-5303",
+        "mechanical/L-5305",
+        "mechanical/L-4308"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 9,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 2,
+          "published": 3,
+          "reject": 3
+        },
+        "file": "validation/mechanical/L-5304.yaml"
+      },
+      "name_zh": "大气覆冰荷载与覆冰直径（ISO 12494 冰级）",
+      "keywords": [
+        "ISO 12494 atmospheric icing",
+        "ice class glaze rime",
+        "ice load on mast and tower member",
+        "iced diameter of a cable",
+        "ice class G3 R5",
+        "wind on iced member",
+        "大气覆冰 ISO 12494",
+        "覆冰等级 雨凇 雾凇",
+        "塔架 覆冰荷载",
+        "拉索 覆冰 直径"
+      ],
+      "group": "load-india",
+      "slug": "l-5304-iso-atmospheric-icing",
+      "guidance": "Use this for towers, masts, cables and wind turbines when the ice class of the site is known. Combine the reduced ice load with the full wind, and the full ice load with a reduced wind.",
+      "updated": "2026-12-26T19:24:37+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-26",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 677,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/677"
+            }
+          ]
+        }
+      ],
+      "featured_case": "L-5304-V2"
     },
     {
       "id": "mechanical/L-5305",
@@ -958611,6 +959708,304 @@
       "featured_case": "L-8006-V1"
     },
     {
+      "id": "mechanical/L-8007",
+      "name": "Ground motion of the zonation map on a site (GB 18306)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Peak ground acceleration and characteristic period on site classes I0 to IV from the values of the Chinese seismic zonation map for class II, for frequent, basic, rare and very rare earthquakes, with the matching intensity.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "basic_acceleration",
+          "description": "Basic peak acceleration on site class II from the map or the town list, in g: 0.05, 0.10, 0.15, 0.20, 0.30 or 0.40.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "a_maxII",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 2.0,
+            "unit": "1"
+          },
+          "symbol_latex": "a_{maxII}"
+        },
+        {
+          "name": "period_zone",
+          "description": "Zone of the characteristic period from the map or the town list.",
+          "kind": "choice",
+          "required": true,
+          "symbol": "T_gII",
+          "choices": [
+            "0.35_s",
+            "0.40_s",
+            "0.45_s"
+          ],
+          "symbol_latex": "T_{gII}"
+        },
+        {
+          "name": "site_class",
+          "description": "Site class.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "I0",
+            "I1",
+            "II",
+            "III",
+            "IV"
+          ]
+        },
+        {
+          "name": "frequent_ratio",
+          "description": "Frequent acceleration divided by the basic one. The standard asks for at least 1/3.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "n_1",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.3333333333333333,
+            "hard_min_exclusive": false,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 0.3333333333333333,
+            "reason": "Least value of 6.2.1.",
+            "unit": "1"
+          },
+          "symbol_latex": "n_1"
+        },
+        {
+          "name": "rare_ratio",
+          "description": "Rare acceleration divided by the basic one: 1.6 to 2.3.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "n_2",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.6,
+            "hard_min_exclusive": false,
+            "hard_max": 2.3,
+            "unit": "1"
+          },
+          "default": {
+            "value": 2.3,
+            "reason": "Upper end of the range of 6.2.2, on the safe side.",
+            "unit": "1"
+          },
+          "symbol_latex": "n_{2}"
+        },
+        {
+          "name": "very_rare_ratio",
+          "description": "Very rare acceleration divided by the basic one: 2.7 to 3.2.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "n_3",
+          "unit": "1",
+          "range": {
+            "hard_min": 2.7,
+            "hard_min_exclusive": false,
+            "hard_max": 3.2,
+            "unit": "1"
+          },
+          "default": {
+            "value": 3.2,
+            "reason": "Upper end of the range of 6.2.3, on the safe side.",
+            "unit": "1"
+          },
+          "symbol_latex": "n_{3}"
+        },
+        {
+          "name": "rare_period_increase",
+          "description": "Increase of the characteristic period in a rare earthquake: at least 0.05 s.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "ΔT_g",
+          "unit": "s",
+          "range": {
+            "hard_min": 0.05,
+            "hard_min_exclusive": false,
+            "hard_max": 0.5,
+            "unit": "s"
+          },
+          "default": {
+            "value": 0.05,
+            "reason": "Least value of 7.2.2.",
+            "unit": "s"
+          },
+          "symbol_latex": "\\Delta T_g"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "site_basic_acceleration",
+          "description": "Peak acceleration on the site in g, 10 % in 50 years.",
+          "unit": "1",
+          "symbol": "a_max",
+          "symbol_latex": "a_{max}"
+        },
+        {
+          "name": "site_frequent_acceleration",
+          "description": "Peak acceleration on the site in g, 63 % in 50 years.",
+          "unit": "1",
+          "symbol": "a_max1",
+          "symbol_latex": "a_{max1}"
+        },
+        {
+          "name": "site_rare_acceleration",
+          "description": "Peak acceleration on the site in g, 2 % in 50 years.",
+          "unit": "1",
+          "symbol": "a_max2",
+          "symbol_latex": "a_{max2}"
+        },
+        {
+          "name": "site_very_rare_acceleration",
+          "description": "Peak acceleration on the site in g, 0.01 % in a year.",
+          "unit": "1",
+          "symbol": "a_max3",
+          "symbol_latex": "a_{max3}"
+        },
+        {
+          "name": "characteristic_period",
+          "description": "Characteristic period, basic and frequent.",
+          "unit": "s",
+          "symbol": "T_g",
+          "symbol_latex": "T_g"
+        },
+        {
+          "name": "rare_characteristic_period",
+          "description": "Characteristic period in a rare earthquake.",
+          "unit": "s",
+          "symbol": "T_g2",
+          "symbol_latex": "T_{g2}"
+        },
+        {
+          "name": "basic_intensity",
+          "description": "Seismic intensity that matches the basic acceleration on class II; 5 means below VI, 10 means X or more.",
+          "unit": "1",
+          "symbol": "I",
+          "symbol_latex": "I"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "site_factor_basic",
+          "description": "Site factor at the basic level.",
+          "unit": "1",
+          "symbol": "F_a",
+          "symbol_latex": "F_a"
+        },
+        {
+          "name": "site_factor_frequent",
+          "description": "Site factor at the frequent level.",
+          "unit": "1",
+          "symbol": "F_a1",
+          "symbol_latex": "F_{a1}"
+        },
+        {
+          "name": "site_factor_rare",
+          "description": "Site factor at the rare level.",
+          "unit": "1",
+          "symbol": "F_a2",
+          "symbol_latex": "F_{a2}"
+        },
+        {
+          "name": "site_factor_very_rare",
+          "description": "Site factor at the very rare level.",
+          "unit": "1",
+          "symbol": "F_a3",
+          "symbol_latex": "F_{\\mathrm{a3}}"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "a_max = F_a a_maxII, F_a from Table E.1, linear in between",
+          "latex": "a_{max} = F_a a_{maxII}"
+        },
+        {
+          "text": "a_maxII of the other levels = n a_maxII: n_1 ≥ 1/3, n_2 = 1.6 to 2.3, n_3 = 2.7 to 3.2",
+          "latex": "a_{maxII,i} = n_i a_{maxII}, \\quad n_1 \\ge \\tfrac{1}{3}, \\quad 1.6 \\le n_2 \\le 2.3, \\quad 2.7 \\le n_3 \\le 3.2"
+        },
+        {
+          "text": "T_g from Table 1 by zone and site class; rare: T_g + ΔT_g, ΔT_g ≥ 0.05 s",
+          "latex": "T_g = f(\\text{zone},\\ \\text{site class}), \\quad T_{g2} = T_g + \\Delta T_g, \\quad \\Delta T_g \\ge 0.05 \\text{ s}"
+        }
+      ],
+      "assumptions": [
+        "The site factor of each level is read at the class II acceleration of that level."
+      ],
+      "limitations": [
+        "The map and the list of towns are not included: read the two values there. Near a zone line take the higher one.",
+        "Buildings follow the design values of GB/T 50011 and GB 55002, not these.",
+        "Amendment 1, in force since 27 February 2026, was not read."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "GB 18306-2015, Seismic ground motion parameters zonation map of China",
+          "license_status": "method_cited",
+          "publisher": "Standardization Administration of China",
+          "year": 2015,
+          "section": "6.2, 7.2, 8.1, 8.2, Table 1, Table E.1, Table G.1",
+          "note": "Site factors, ratios of the levels, periods and intensity. Read from the scan on the site of the earthquake bureau of Suzhou, Anhui."
+        }
+      ],
+      "related": [
+        "mechanical/L-8002",
+        "mechanical/L-8003",
+        "mechanical/L-8004",
+        "mechanical/L-8308"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 8,
+        "by_kind": {
+          "boundary": 2,
+          "hand_calculation": 5,
+          "reject": 1
+        },
+        "file": "validation/mechanical/L-8007.yaml"
+      },
+      "name_zh": "地震动参数区划图的场地调整（GB 18306-2015）",
+      "keywords": [
+        "GB 18306 site adjustment",
+        "seismic ground motion parameter zonation map",
+        "peak ground acceleration site class China",
+        "very rare earthquake acceleration",
+        "characteristic period adjustment",
+        "地震动参数区划图 场地调整",
+        "场地地震动峰值加速度调整系数",
+        "GB 18306 附录 E",
+        "极罕遇地震动 峰值加速度",
+        "特征周期 场地 调整",
+        "加速度 对应 烈度"
+      ],
+      "group": "seismic-gb",
+      "slug": "l-8007-gb-18306-site-adjustment",
+      "guidance": "Use this to turn the acceleration and period of the zonation map into values for the site class, and for frequent, rare and very rare earthquakes. For the design spectrum of a building use mechanical/L-8003 to L-8005.",
+      "updated": "2026-12-26T19:24:37+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-26",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 677,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/677"
+            }
+          ]
+        }
+      ],
+      "featured_case": "L-8007-V1"
+    },
+    {
       "id": "mechanical/L-8008",
       "name": "SPT liquefaction check and liquefaction index (GB 50011)",
       "version": "1.0.0",
@@ -965409,6 +966804,174 @@
       "featured_case": "L-8307-V1"
     },
     {
+      "id": "mechanical/L-8308",
+      "name": "Seismic intensity from peak ground acceleration and velocity",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Instrumental intensity of the Chinese intensity scale from the peak ground acceleration and velocity of a record, with the degree and the typical ground motion of that degree.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "pga",
+          "description": "Peak ground acceleration: largest vector sum of the three components after a 0.1 to 10 Hz filter.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "PGA",
+          "unit": "m/s^2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m/s^2"
+          },
+          "symbol_latex": "\\mathrm{PGA}"
+        },
+        {
+          "name": "pgv",
+          "description": "Peak ground velocity, found in the same way.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "PGV",
+          "unit": "m/s",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m/s"
+          },
+          "symbol_latex": "\\mathrm{PGV}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "instrumental_intensity",
+          "description": "Instrumental intensity, from 1.0 to 12.0.",
+          "unit": "1",
+          "symbol": "I_I",
+          "symbol_latex": "I_{I}"
+        },
+        {
+          "name": "intensity_degree",
+          "description": "Nearest whole degree.",
+          "unit": "1",
+          "symbol": "I",
+          "symbol_latex": "I"
+        },
+        {
+          "name": "intensity_pga",
+          "description": "Intensity by acceleration.",
+          "unit": "1",
+          "symbol": "I_A",
+          "symbol_latex": "I_{A}"
+        },
+        {
+          "name": "intensity_pgv",
+          "description": "Intensity by velocity.",
+          "unit": "1",
+          "symbol": "I_V",
+          "symbol_latex": "I_{V}"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "pga_at_degree",
+          "description": "Peak acceleration in the middle of that degree.",
+          "unit": "m/s^2",
+          "symbol": "PGA_I",
+          "symbol_latex": "\\mathrm{PGA}_{I}"
+        },
+        {
+          "name": "pgv_at_degree",
+          "description": "Peak velocity in the middle of that degree.",
+          "unit": "m/s",
+          "symbol": "PGV_I",
+          "symbol_latex": "\\mathrm{PGV}_{I}"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "I_A = 3.17 lg PGA + 6.59, PGA in m/s²",
+          "latex": "I_A = 3.17 \\lg PGA + 6.59"
+        },
+        {
+          "text": "I_V = 3.00 lg PGV + 9.77, PGV in m/s",
+          "latex": "I_V = 3.00 \\lg PGV + 9.77"
+        },
+        {
+          "text": "I_I = I_V if I_A ≥ 6.0 and I_V ≥ 6.0, else (I_A + I_V)/2; 1.0 ≤ I_I ≤ 12.0",
+          "latex": "I_I = I_V \\ (I_A \\ge 6.0 \\text{ and } I_V \\ge 6.0), \\quad \\dfrac{I_A + I_V}{2} \\text{ otherwise}, \\quad 1.0 \\le I_I \\le 12.0"
+        }
+      ],
+      "assumptions": [
+        "The record is corrected for its baseline and filtered as the method asks."
+      ],
+      "limitations": [
+        "Intensity seen from damage can differ from the instrumental value.",
+        "The magnitude of the earthquake does not follow from the intensity at one place.",
+        "The design intensity of a place comes from the zonation map: see mechanical/L-8007."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "JJG (Earthquake) 003-2024, Verification regulation of seismic intensity instruments",
+          "license_status": "method_cited",
+          "publisher": "China Earthquake Administration",
+          "year": 2024,
+          "section": "Appendix B.3.4 to B.3.6, equations (B.1) to (B.7)",
+          "note": "Both formulas, the rule for combining them and the limits. Read from the copy of the earthquake bureau of Baoji. GB/T 17742-2020, the intensity scale itself, was not read."
+        }
+      ],
+      "related": [
+        "mechanical/L-8007",
+        "mechanical/L-8003"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 7,
+        "by_kind": {
+          "boundary": 2,
+          "hand_calculation": 4,
+          "reject": 1
+        },
+        "file": "validation/mechanical/L-8308.yaml"
+      },
+      "name_zh": "仪器地震烈度（由 PGA、PGV 计算）",
+      "keywords": [
+        "instrumental seismic intensity",
+        "PGA to intensity",
+        "PGV to intensity",
+        "GB/T 17742 intensity scale",
+        "Chinese seismic intensity scale",
+        "earthquake intensity from acceleration",
+        "仪器地震烈度",
+        "地震烈度 PGA PGV",
+        "GB/T 17742 烈度表",
+        "加速度 换算 烈度",
+        "地震烈度仪"
+      ],
+      "group": "seismic-gb",
+      "slug": "l-8308-gb-instrumental-intensity",
+      "guidance": "Use this to turn a strong motion record into an intensity of the Chinese scale. Filter the record from 0.1 to 10 Hz and take the largest vector sum of the three components first.",
+      "updated": "2026-12-26T19:24:37+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-26",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 677,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/677"
+            }
+          ]
+        }
+      ],
+      "featured_case": "L-8308-V1"
+    },
+    {
       "id": "mechanical/L-8309",
       "name": "Earthquake force on non-structural components (NBC Canada 2025)",
       "tier": "cloud",
@@ -971697,6 +973260,454 @@
         }
       ],
       "featured_case": "L-9206-V1"
+    },
+    {
+      "id": "mechanical/L-9207",
+      "name": "Ice forces on piers and structures",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Force of moving ice on a bridge pier, a wall or a sloping face: crushing, bending and splitting of the ice, the pressure for the contact area, and the depth in which a floe comes to rest.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "ice_thickness",
+          "description": "Thickness of the ice.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "h",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 5.0,
+            "unit": "m"
+          },
+          "symbol_latex": "h"
+        },
+        {
+          "name": "width",
+          "description": "Width of the pier or structure against the ice.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "D",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "D"
+        },
+        {
+          "name": "ice_condition",
+          "description": "Ice when it moves: melting and partly disintegrated (0.7 MPa), melting in large sound floes (1.1 MPa) or well below its melting point (1.5 MPa).",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "melting_disintegrated",
+            "melting_sound_floes",
+            "cold"
+          ],
+          "default": {
+            "value": "cold",
+            "reason": "The highest pressure of the three."
+          }
+        },
+        {
+          "name": "crushing_pressure",
+          "description": "Effective crushing pressure, in place of the value for the ice condition.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "p",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 20.0,
+            "unit": "MPa"
+          },
+          "symbol_latex": "p"
+        },
+        {
+          "name": "slope_angle",
+          "description": "Slope of the face from the horizontal. Leave out for a vertical face.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "α",
+          "unit": "deg",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 89.0,
+            "unit": "deg"
+          },
+          "symbol_latex": "\\alpha"
+        },
+        {
+          "name": "small_stream",
+          "description": "yes for a pier in a small stream where large floes are unlikely: half the pier force.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "no",
+            "yes"
+          ],
+          "default": {
+            "value": "no",
+            "reason": "Large floes can reach the pier."
+          }
+        },
+        {
+          "name": "pressure_level",
+          "description": "Trend line of the measured pressures against contact area: mean plus two or three standard deviations.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "mean_plus_2_sd",
+            "mean_plus_3_sd"
+          ],
+          "default": {
+            "value": "mean_plus_2_sd",
+            "reason": "Used for the structure of the Molikpaq platform without visible damage."
+          }
+        },
+        {
+          "name": "flexural_strength",
+          "description": "Bending strength of the ice. Give it to calculate the force on a wide sloping face.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "σ",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 5.0,
+            "unit": "MPa"
+          },
+          "symbol_latex": "\\sigma"
+        },
+        {
+          "name": "ride_up_height",
+          "description": "Height the broken ice climbs up the slope.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "z",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "m"
+          },
+          "symbol_latex": "z"
+        },
+        {
+          "name": "friction",
+          "description": "Friction between ice and face: 0.1 for a new coating to 0.5 for rusty, rough steel.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "μ",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 0.5,
+            "reason": "Rough surface, the highest value of the manual.",
+            "unit": "1"
+          },
+          "symbol_latex": "\\mu"
+        },
+        {
+          "name": "elastic_modulus",
+          "description": "Effective modulus of the ice in bending: 1 to 3 GPa.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "E",
+          "unit": "GPa",
+          "range": {
+            "hard_min": 0.1,
+            "hard_min_exclusive": false,
+            "hard_max": 10.0,
+            "unit": "GPa"
+          },
+          "default": {
+            "value": 3.0,
+            "reason": "Upper end of the range for fresh water ice.",
+            "unit": "GPa"
+          },
+          "symbol_latex": "E"
+        },
+        {
+          "name": "floe_length",
+          "description": "Side of a square floe, for splitting and impact.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "l",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "l"
+        },
+        {
+          "name": "fracture_toughness",
+          "description": "Fracture toughness of the ice in kPa·√m: 50 to 250.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "K_1c",
+          "unit": "1",
+          "range": {
+            "hard_min": 10.0,
+            "hard_min_exclusive": false,
+            "hard_max": 1000.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 250.0,
+            "reason": "Upper end of the measured range.",
+            "unit": "1"
+          },
+          "symbol_latex": "K_{1c}"
+        },
+        {
+          "name": "ice_speed",
+          "description": "Speed of the floe.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "v",
+          "unit": "m/s",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "m/s"
+          },
+          "symbol_latex": "v"
+        },
+        {
+          "name": "added_mass",
+          "description": "Mass of water that moves with the floe, as a share of its own mass.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "c",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 2.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "No added mass; the manual asks to include it but gives no value.",
+            "unit": "1"
+          },
+          "symbol_latex": "c"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "pier_force",
+          "description": "Force on a pier by the bridge codes.",
+          "unit": "kN",
+          "symbol": "F",
+          "symbol_latex": "F"
+        },
+        {
+          "name": "crushing_force",
+          "description": "Force when the ice crushes over the full width.",
+          "unit": "kN",
+          "symbol": "F_c",
+          "symbol_latex": "F_c"
+        },
+        {
+          "name": "pier_bending_force",
+          "description": "Force when the ice bends on a sloping pier.",
+          "unit": "kN",
+          "symbol": "F_b",
+          "symbol_latex": "F_b"
+        },
+        {
+          "name": "area_pressure",
+          "description": "Pressure for the contact area.",
+          "unit": "MPa",
+          "symbol": "p_A",
+          "symbol_latex": "p_{A}"
+        },
+        {
+          "name": "area_force",
+          "description": "Force from that pressure on the contact area.",
+          "unit": "kN",
+          "symbol": "F_A",
+          "symbol_latex": "F_{A}"
+        },
+        {
+          "name": "sloping_force",
+          "description": "Horizontal force on a wide sloping face, over its width.",
+          "unit": "kN",
+          "symbol": "H",
+          "symbol_latex": "H"
+        },
+        {
+          "name": "sloping_vertical_force",
+          "description": "Vertical force that breaks the ice on the slope, over its width.",
+          "unit": "kN",
+          "symbol": "C_V",
+          "symbol_latex": "C_{V}"
+        },
+        {
+          "name": "splitting_force",
+          "description": "Force that splits the floe.",
+          "unit": "kN",
+          "symbol": "F_sp",
+          "symbol_latex": "F_{sp}"
+        },
+        {
+          "name": "kinetic_energy",
+          "description": "Energy of the floe with its added mass.",
+          "unit": "kJ",
+          "symbol": "E_k",
+          "symbol_latex": "E_{k}"
+        },
+        {
+          "name": "crushing_depth",
+          "description": "Depth of ice crushed before the floe stops.",
+          "unit": "m",
+          "symbol": "δ",
+          "symbol_latex": "\\delta"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "aspect_factor",
+          "description": "Factor for the ratio of thickness to width.",
+          "unit": "1",
+          "symbol": "C_a",
+          "symbol_latex": "C_a"
+        },
+        {
+          "name": "characteristic_length",
+          "description": "Characteristic length of the floating ice.",
+          "unit": "m",
+          "symbol": "A",
+          "symbol_latex": "A"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "F_c = C_a p D h, C_a = √(5h/D + 1)",
+          "latex": "F_c = C_a p D h, \\quad C_a = \\sqrt{\\dfrac{5 h}{D} + 1}"
+        },
+        {
+          "text": "F_b = 0.5 tan(α + 15°) p h², α < 75°",
+          "latex": "F_b = 0.5 \\tan(\\alpha + 15^\\circ) p h^2, \\quad \\alpha < 75^\\circ"
+        },
+        {
+          "text": "F = min(F_c, F_b) for D/h ≤ 6, F_c above; half in small streams",
+          "latex": "F = \\min(F_c,\\ F_b) \\ (D/h \\le 6), \\quad F_c \\ (D/h > 6)"
+        },
+        {
+          "text": "p_A = 8.1/√A ≥ 1.5 MPa, or 13/√A ≥ 2 MPa, A = D h in m²",
+          "latex": "p_A = \\dfrac{8.1}{\\sqrt{A}} \\ge 1.5 \\text{ MPa} \\quad \\text{or} \\quad \\dfrac{13}{\\sqrt{A}} \\ge 2 \\text{ MPa}, \\quad A = D h"
+        },
+        {
+          "text": "W = ρ_i g h z/sin α, T = W (sin α + μ cos α), A = [E h³/(12(1 − ν²) ρ_w g)]^(1/4)",
+          "latex": "W = \\dfrac{\\rho_i g h z}{\\sin \\alpha}, \\quad T = W (\\sin \\alpha + \\mu \\cos \\alpha), \\quad A = \\left[\\dfrac{E h^3}{12 (1 - \\nu^2) \\rho_w g}\\right]^{1/4}"
+        },
+        {
+          "text": "C_V = [σh² + 6A e^(−π/4) T sin α + T h cos α] / [6A e^(−π/4) − h tan(α + arctan μ)]",
+          "latex": "C_V = \\dfrac{\\sigma h^2 + 6 A e^{-\\pi/4} T \\sin \\alpha + T h \\cos \\alpha}{6 A e^{-\\pi/4} - h \\tan(\\alpha + \\arctan \\mu)}"
+        },
+        {
+          "text": "H = D [C_V tan(α + arctan μ) + T cos α]",
+          "latex": "H = D \\left[C_V \\tan(\\alpha + \\arctan \\mu) + T \\cos \\alpha\\right]"
+        },
+        {
+          "text": "F_sp = 3.3 h K_1c √l",
+          "latex": "F_{sp} = 3.3 h K_{1c} \\sqrt{l}"
+        },
+        {
+          "text": "E_k = ½ ρ_i h l² (1 + c) v², δ = E_k/F_c",
+          "latex": "E_k = \\tfrac{1}{2} \\rho_i h l^2 (1 + c) v^2, \\quad \\delta = \\dfrac{E_k}{F_c}"
+        }
+      ],
+      "assumptions": [
+        "Ice weighs 917 kg/m³ and water 1000 kg/m³; Poisson's ratio of ice is 1/3.",
+        "The impact is head on against a flat face, and the pressure stays the same while the ice crushes."
+      ],
+      "limitations": [
+        "Thermal thrust is not calculated: the manual reports calculated values of 200 to 400 kN/m and measured ones of 52 to 374 kN/m on dams.",
+        "Buckling of thin ice against wide walls, uplift of frozen-in piles, ice jams and vibration are not covered.",
+        "The bridge code values are those of the 1994 AASHTO and 2000 Canadian codes as the manual quotes them."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "EM 1110-2-1612, Ice Engineering, chapter 6 (30 October 2002)",
+          "license_status": "public_domain",
+          "publisher": "U.S. Army Corps of Engineers",
+          "year": 2002,
+          "section": "6-4 to 6-6, equations (6-10), (6-12) to (6-15), (6-20), (6-22)",
+          "note": "All formulas and pressures. The bending formula was checked by deriving it for a beam on an elastic foundation."
+        }
+      ],
+      "related": [
+        "mechanical/L-9205",
+        "mechanical/L-9206",
+        "mechanical/L-9203"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 11,
+        "by_kind": {
+          "boundary": 3,
+          "hand_calculation": 5,
+          "reject": 3
+        },
+        "file": "validation/mechanical/L-9207.yaml"
+      },
+      "name_zh": "冰荷载：流冰撞击、挤压与斜面冰力",
+      "keywords": [
+        "ice force on bridge pier",
+        "ice load on structure",
+        "dynamic ice force",
+        "ice crushing pressure",
+        "ice sheet against sloping structure",
+        "ice floe impact",
+        "EM 1110-2-1612 ice engineering",
+        "冰荷载 桥墩",
+        "冰压力",
+        "流冰 撞击力",
+        "冰排 挤压力",
+        "斜面 冰力"
+      ],
+      "group": "load-accidental",
+      "slug": "l-9207-ice-forces",
+      "guidance": "Use this for bridge piers, intake towers, docks and dam gates in rivers and lakes that freeze. Take the ice thickness from records. For a wide sloping face give the bending strength of the ice and the ride-up height too.",
+      "updated": "2026-12-26T19:24:37+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-26",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 677,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/677"
+            }
+          ]
+        }
+      ],
+      "featured_case": "L-9207-V1"
     },
     {
       "id": "mechanical/M-1001",
@@ -978496,7 +980507,7 @@
           "description": "Gradient over peak stress.",
           "unit": "1/mm",
           "symbol": "G'",
-          "symbol_latex": "\\mathrm{G'}"
+          "symbol_latex": "G'"
         },
         {
           "name": "fatigue_factor",
@@ -1831177,14 +1833188,14 @@
           "description": "Greatest acceleration, the smaller of both; 0 if it cannot rest here.",
           "unit": "m/s**2",
           "symbol": "a_max1",
-          "symbol_latex": "a_{\\mathrm{max1}}"
+          "symbol_latex": "a_{max1}"
         },
         {
           "name": "stop_limit",
           "description": "Greatest deceleration; 0 if it cannot rest here.",
           "unit": "m/s**2",
           "symbol": "a_max2",
-          "symbol_latex": "a_{\\mathrm{max2}}"
+          "symbol_latex": "a_{max2}"
         }
       ],
       "intermediates": [],
