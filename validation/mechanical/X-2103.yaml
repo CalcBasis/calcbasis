@@ -1,0 +1,166 @@
+calculation: mechanical/X-2103
+cases:
+- id: X-2103-V1
+  title: Usual reflux
+  kind: cross_check
+  source: The definition of the ordinate solved for the stages with scipy brentq.
+  inputs:
+    minimum_stages: 8
+    minimum_reflux: 1.2
+    reflux_ratio: 1.6
+  expect:
+    no_warnings: true
+    results:
+      abscissa:
+        value: 0.153846154
+        unit: '1'
+        rel_tol: 1.0e-06
+      stages_molokanov:
+        value: 17.0555379
+        unit: '1'
+        rel_tol: 1.0e-06
+      stages_eduljee:
+        value: 16.6609668
+        unit: '1'
+        rel_tol: 1.0e-06
+      spread:
+        value: 0.988474772
+        unit: '1'
+        rel_tol: 1.0e-05
+      reflux_factor:
+        value: 1.33333333
+        unit: '1'
+        rel_tol: 1.0e-06
+      stages_liddle:
+        value: 16.0670631
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: X-2103-V2
+  title: Many stages, little more than the least reflux
+  kind: cross_check
+  source: The definition of the ordinate solved for the stages with scipy brentq.
+  inputs:
+    minimum_stages: 20
+    minimum_reflux: 3.5
+    reflux_ratio: 3.9
+  expect:
+    no_warnings: true
+    results:
+      abscissa:
+        value: 0.0816326531
+        unit: '1'
+        rel_tol: 1.0e-06
+      stages_molokanov:
+        value: 48.1471421
+        unit: '1'
+        rel_tol: 1.0e-06
+      stages_eduljee:
+        value: 47.6943462
+        unit: '1'
+        rel_tol: 1.0e-06
+      spread:
+        value: 4.35675442
+        unit: '1'
+        rel_tol: 1.0e-05
+      reflux_factor:
+        value: 1.11428571
+        unit: '1'
+        rel_tol: 1.0e-06
+      stages_liddle:
+        value: 43.7903877
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: X-2103-V3
+  title: High reflux
+  kind: cross_check
+  source: The definition of the ordinate solved for the stages with scipy brentq.
+  inputs:
+    minimum_stages: 5
+    minimum_reflux: 0.8
+    reflux_ratio: 4
+  expect:
+    no_warnings: true
+    results:
+      abscissa:
+        value: 0.64
+        unit: '1'
+        rel_tol: 1.0e-06
+      stages_molokanov:
+        value: 6.23659896
+        unit: '1'
+        rel_tol: 1.0e-06
+      stages_eduljee:
+        value: 6.20827387
+        unit: '1'
+        rel_tol: 1.0e-06
+      spread:
+        value: 0.0346289553
+        unit: '1'
+        rel_tol: 1.0e-05
+      reflux_factor:
+        value: 5.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      stages_liddle:
+        value: 6.24290282
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: X-2103-B1
+  title: Close to the least reflux
+  kind: boundary
+  source: Below a group of 0.02 the fit of Liddle does not apply.
+  inputs:
+    minimum_stages: 10
+    minimum_reflux: 2
+    reflux_ratio: 2.03
+  expect:
+    warnings:
+    - near_minimum
+    results:
+      abscissa:
+        value: 0.0099009901
+        unit: '1'
+        rel_tol: 1.0e-06
+      stages_molokanov:
+        value: 37.7403712
+        unit: '1'
+        rel_tol: 1.0e-06
+      stages_eduljee:
+        value: 35.0857818
+        unit: '1'
+        rel_tol: 1.0e-06
+      spread:
+        value: 2.65458941
+        unit: '1'
+        rel_tol: 1.0e-05
+      reflux_factor:
+        value: 1.015
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: X-2103-B2
+  title: Nearly total reflux
+  kind: boundary
+  source: The fits of Molokanov and Eduljee end at the least stages.
+  inputs:
+    minimum_stages: 10
+    minimum_reflux: 1
+    reflux_ratio: 10000
+  expect:
+    results:
+      stages_molokanov:
+        value: 10.0
+        unit: '1'
+        rel_tol: 0.002
+      stages_eduljee:
+        value: 10.0
+        unit: '1'
+        rel_tol: 0.002
+- id: X-2103-R1
+  title: Reflux at the least one
+  kind: reject
+  source: No column works there.
+  inputs:
+    minimum_stages: 8
+    minimum_reflux: 1.2
+    reflux_ratio: 1.2
+  expect_error: out_of_scope

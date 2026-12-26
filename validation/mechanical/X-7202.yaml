@@ -1,0 +1,248 @@
+calculation: mechanical/X-7202
+cases:
+- id: X-7202-V1
+  title: Column A of Skogestad
+  kind: published
+  source: 'S. Skogestad, Trans IChemE 75 A (1997) 539, sections 4 and 5: 41 stages with 0.5 kmol each and a feed of 1 kmol/min.
+    τ_1 = 193.5 min, shortcut 215 min, τ_2 = 15.7 min, reflux 2.706 and boilup 3.206 kmol/min.'
+  inputs:
+    relative_volatility: 1.5
+    stages: 40
+    feed_stage: 21
+    feed_fraction: 0.5
+    distillate_fraction: 0.99
+    bottoms_fraction: 0.01
+    feed: 60 kmol/h
+    tray_holdup: 0.5 kmol
+    reboiler_holdup: 0.5 kmol
+    drum_holdup: 0.5 kmol
+  expect:
+    no_warnings: true
+    results:
+      time_constant:
+        value: 193.5
+        unit: min
+        rel_tol: 0.001
+      shortcut:
+        value: 215.0
+        unit: min
+        rel_tol: 0.003
+      inner_constant:
+        value: 15.7
+        unit: min
+        rel_tol: 0.002
+      reflux:
+        value: 162.36
+        unit: kmol/h
+        rel_tol: 0.0003
+      boilup:
+        value: 192.36
+        unit: kmol/h
+        rel_tol: 0.0003
+- id: X-7202-V2
+  title: Partly vaporized feed, large sump
+  kind: cross_check
+  source: All stage balances solved together by Newton's method, the change of the profile from their Jacobian.
+  inputs:
+    relative_volatility: 2.4
+    stages: 16
+    feed_stage: 8
+    feed_fraction: 0.4
+    distillate_fraction: 0.97
+    bottoms_fraction: 0.03
+    feed_liquid: 0.7
+    feed: 100 kmol/h
+    tray_holdup: 2 kmol
+    reboiler_holdup: 20 kmol
+    drum_holdup: 15 kmol
+  expect:
+    no_warnings: true
+    results:
+      time_constant:
+        value: 103.161416
+        unit: min
+        rel_tol: 1.0e-05
+      shortcut:
+        value: 109.972834
+        unit: min
+        rel_tol: 1.0e-07
+      inner_constant:
+        value: 21.1094057
+        unit: min
+        rel_tol: 1.0e-07
+      settling_time:
+        value: 309.043983
+        unit: min
+        rel_tol: 1.0e-05
+      impurity_sum:
+        value: 0.0291
+        unit: '1'
+        rel_tol: 1.0e-07
+      separation_factor:
+        value: 1045.44444
+        unit: '1'
+        rel_tol: 1.0e-07
+      reflux:
+        value: 98.1215482
+        unit: kmol/h
+        rel_tol: 1.0e-06
+      boilup:
+        value: 107.48325
+        unit: kmol/h
+        rel_tol: 1.0e-06
+- id: X-7202-V3
+  title: Easy separation
+  kind: cross_check
+  source: All stage balances solved together by Newton's method, the change of the profile from their Jacobian.
+  inputs:
+    relative_volatility: 4
+    stages: 8
+    feed_stage: 4
+    feed_fraction: 0.3
+    distillate_fraction: 0.95
+    bottoms_fraction: 0.01
+    feed: 40 kmol/h
+    tray_holdup: 0.8 kmol
+    reboiler_holdup: 5 kmol
+    drum_holdup: 3 kmol
+  expect:
+    no_warnings: true
+    results:
+      time_constant:
+        value: 65.1132877
+        unit: min
+        rel_tol: 1.0e-05
+      shortcut:
+        value: 65.2150485
+        unit: min
+        rel_tol: 1.0e-07
+      inner_constant:
+        value: 5.20499063
+        unit: min
+        rel_tol: 1.0e-07
+      settling_time:
+        value: 195.061978
+        unit: min
+        rel_tol: 1.0e-05
+      impurity_sum:
+        value: 0.0215
+        unit: '1'
+        rel_tol: 1.0e-07
+      separation_factor:
+        value: 1881.0
+        unit: '1'
+        rel_tol: 1.0e-07
+      reflux:
+        value: 34.2478555
+        unit: kmol/h
+        rel_tol: 1.0e-06
+      boilup:
+        value: 46.588281
+        unit: kmol/h
+        rel_tol: 1.0e-06
+- id: X-7202-V4
+  title: Slowest eigenvalue
+  kind: cross_check
+  source: The slowest eigenvalue of the linear dynamic model gives 193.97 min; the time from the change of the profile agrees
+    within 1 %.
+  inputs:
+    relative_volatility: 1.5
+    stages: 40
+    feed_stage: 21
+    feed_fraction: 0.5
+    distillate_fraction: 0.99
+    bottoms_fraction: 0.01
+    feed: 60 kmol/h
+    tray_holdup: 0.5 kmol
+    reboiler_holdup: 0.5 kmol
+    drum_holdup: 0.5 kmol
+  expect:
+    no_warnings: true
+    results:
+      time_constant:
+        value: 193.96963
+        unit: min
+        rel_tol: 0.01
+- id: X-7202-B1
+  title: Small feed, empty ends
+  kind: boundary
+  source: All stage balances solved together by Newton's method, the change of the profile from their Jacobian.
+  inputs:
+    relative_volatility: 1.5
+    stages: 40
+    feed_stage: 21
+    feed_fraction: 0.5
+    distillate_fraction: 0.99
+    bottoms_fraction: 0.01
+    feed: 1 kmol/h
+    tray_holdup: 0.5 kmol
+    reboiler_holdup: 0 kmol
+    drum_holdup: 0 kmol
+  expect:
+    warnings:
+    - very_slow
+    results:
+      time_constant:
+        value: 11546.0845
+        unit: min
+        rel_tol: 1.0e-05
+      shortcut:
+        value: 12859.4925
+        unit: min
+        rel_tol: 1.0e-07
+      inner_constant:
+        value: 940.836615
+        unit: min
+        rel_tol: 1.0e-07
+      settling_time:
+        value: 34588.9779
+        unit: min
+        rel_tol: 1.0e-05
+      impurity_sum:
+        value: 0.0099
+        unit: '1'
+        rel_tol: 1.0e-07
+      separation_factor:
+        value: 9801.0
+        unit: '1'
+        rel_tol: 1.0e-07
+      reflux:
+        value: 2.70629296
+        unit: kmol/h
+        rel_tol: 1.0e-06
+      boilup:
+        value: 3.20629296
+        unit: kmol/h
+        rel_tol: 1.0e-06
+- id: X-7202-R1
+  title: Too few stages
+  kind: reject
+  source: Eight stages at α = 1.5 cannot make 99 %, even at total reflux.
+  inputs:
+    relative_volatility: 1.5
+    stages: 8
+    feed_stage: 4
+    feed_fraction: 0.5
+    distillate_fraction: 0.99
+    bottoms_fraction: 0.01
+    feed: 60 kmol/h
+    tray_holdup: 0.5 kmol
+    reboiler_holdup: 0.5 kmol
+    drum_holdup: 0.5 kmol
+  expect_error: out_of_scope
+- id: X-7202-R2
+  title: Feed above the column
+  kind: reject
+  source: Feed stage 45 of 40.
+  inputs:
+    relative_volatility: 1.5
+    stages: 40
+    feed_stage: 45
+    feed_fraction: 0.5
+    distillate_fraction: 0.99
+    bottoms_fraction: 0.01
+    feed: 60 kmol/h
+    tray_holdup: 0.5 kmol
+    reboiler_holdup: 0.5 kmol
+    drum_holdup: 0.5 kmol
+  expect_error: invalid_value

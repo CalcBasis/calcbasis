@@ -92,6 +92,7 @@ export type FigureName = 'bolted-joint' | 'thread-profile' | 'fillet-section' | 
   | 'flash-chain' | 'submerged-heater' | 'growth-film' | 'cake-wash' | 'reheat-stages' | 'heat-pump-dryer' | 'grain-bin' | 'extractor-vessels'
   | 'barometric-leg' | 'forced-circulation' | 'recirculating-dryer' | 'belt-dryer' | 'tray-stack' | 'thickener-train' | 'shrinking-core' | 'extraction-column'
   | 'layered-wall' | 'layered-ring' | 'parallel-paths' | 'tapered-strut' | 'insulation-pins' | 'heated-slab' | 'heated-round' | 'straight-fin' | 'finned-wall' | 'vapor-profile' | 'thermal-bridges' | 'sunlit-roof' | 'ground-floor' | 'bent-profile'
+  | 'froth-tray' | 'surface-shapes' | 'controlled-column'
   | 'enthalpy-diagram' | 'residue-triangle' | 'falling-film-tubes' | 'cooled-absorber'
   | 'runaway-vent' | 'gassy-vent' | 'heated-vessel-vent' | 'package-cooling' | 'trickle-bed' | 'wetted-particles' | 'three-phase-steps' | 'axial-mixing' | 'airlift-loop' | 'foaming-column' | 'solids-over-height' | 'hot-spot-limit' | 'regenerative-oxidizer'
   | 'oxidation-tank' | 'exergy-stairs'
@@ -15490,6 +15491,36 @@ export const FIGURES: Record<string, FigureSpec> = {
     figure: 'cooled-absorber', title: 'Cooler between two stages',
     labels: { y1: 'y_1', y2: 'y_2', t2: 't_2', tv: 't_v', tK: 't_K', t1: 't_1', Q: 'Q_K', k: 'k_u' },
     caption: 'Cold liquid takes up more. Too high in the tower there is little heat to remove, too low the cooling comes too late.',
+  },
+  'mechanical/X-3103': {
+    figure: 'froth-tray', title: 'Froth on a sieve tray',
+    labels: { V: 'Q_v', L: 'Q_l', hF: 'h_F', hw: 'h_w', Ht: 'H_t' },
+    caption: 'The froth holds much vapour: the clear liquid in it is only a part of its height.',
+  },
+  'mechanical/X-3204': {
+    figure: 'froth-tray', title: 'Where the transfer takes place',
+    labels: { V: 'u_a', L: 'Q_l' },
+    caption: 'Vapour and liquid exchange the components in the froth between the tray and the crest over the weir.',
+  },
+  'mechanical/X-5104': {
+    figure: 'surface-shapes', title: 'The three surfaces',
+    labels: { u: 'u', l1: 'l', l2: 'l', l3: 'l' },
+    caption: 'The size l is the length of the plate along the flow and the diameter of the cylinder or tube.',
+  },
+  'mechanical/X-7201': {
+    figure: 'controlled-column', title: 'Way of the liquid',
+    labels: { L: 'Q_l', Mi: 'V_L' },
+    caption: 'A change of the reflux passes from tray to tray and reaches the sump only after the sum of all lags.',
+  },
+  'mechanical/X-7202': {
+    figure: 'controlled-column', title: 'Hold-ups of the column',
+    labels: { F: 'F', D: 'x_D', B: 'x_B', L: 'L_R', V: 'V_B', MD: 'M_D', MB: 'M_B', Mi: 'M_i' },
+    caption: 'The impurities leave only with the products. The purer these are, the longer it takes to fill or empty the hold-ups.',
+  },
+  'mechanical/X-7203': {
+    figure: 'controlled-column', title: 'Inputs and products',
+    labels: { F: 'z_F', D: 'x_D', B: 'x_B', L: 'l_F', V: 'v_F' },
+    caption: 'Reflux and boilup act on both products at once.',
   },
   'mechanical/S-4001': {
     figure: 'tray-column', title: 'Column with trays',
