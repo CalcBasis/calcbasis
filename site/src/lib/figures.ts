@@ -92,6 +92,7 @@ export type FigureName = 'bolted-joint' | 'thread-profile' | 'fillet-section' | 
   | 'flash-chain' | 'submerged-heater' | 'growth-film' | 'cake-wash' | 'reheat-stages' | 'heat-pump-dryer' | 'grain-bin' | 'extractor-vessels'
   | 'barometric-leg' | 'forced-circulation' | 'recirculating-dryer' | 'belt-dryer' | 'tray-stack' | 'thickener-train' | 'shrinking-core' | 'extraction-column'
   | 'layered-wall' | 'layered-ring' | 'parallel-paths' | 'tapered-strut' | 'insulation-pins' | 'heated-slab' | 'heated-round' | 'straight-fin' | 'finned-wall' | 'vapor-profile' | 'thermal-bridges' | 'sunlit-roof' | 'ground-floor' | 'bent-profile'
+  | 'runaway-vent' | 'gassy-vent' | 'heated-vessel-vent' | 'package-cooling' | 'trickle-bed' | 'wetted-particles' | 'three-phase-steps' | 'axial-mixing' | 'airlift-loop' | 'foaming-column' | 'solids-over-height' | 'hot-spot-limit' | 'regenerative-oxidizer'
   | 'oxidation-tank' | 'exergy-stairs'
   | 'two-pass-tray' | 'draining-tray' | 'extractive-column' | 'consistency-areas' | 'profile-shift'
   | 'valve-rows' | 'holed-inlet-pipe' | 'vacuum-tower' | 'gravity-reflux' | 'paired-columns' | 'side-reboiler'
@@ -9233,6 +9234,81 @@ export const FIGURES: Record<string, FigureSpec> = {
     figure: 'light-through-layer', title: 'Light in a layer of solution',
     labels: { P: 'P_e', l: 'l_p', C: 'C_0', f: 'f_a' },
     caption: 'Yellow: light still on its way.',
+  },
+  'mechanical/U-8201': {
+    figure: 'runaway-vent', title: 'Reactor that boils up into its vent',
+    labels: { m: 'm_0', p: 'p_m', q: 'q_m', A: 'A' },
+    caption: 'The pressure may rise above the set pressure for a short time.',
+  },
+  'mechanical/U-8202': {
+    figure: 'runaway-vent', title: 'Reactor that boils up into its vent',
+    labels: { m: 'm_0', p: 'p_s', q: 'q_s', A: 'A' },
+    caption: 'The heat release at the set pressure decides the area.',
+  },
+  'mechanical/U-8203': {
+    figure: 'gassy-vent', title: 'Reaction that makes gas',
+    labels: { m: 'm_0', p: 'p_m', Vg: 'V_g', A: 'A', a0: 'α_0' },
+    caption: 'The gas takes liquid with it through the vent.',
+  },
+  'mechanical/U-8205': {
+    figure: 'heated-vessel-vent', title: 'Vessel heated from outside',
+    labels: { m: 'm_0', Q: 'Q', A: 'A', aD: 'α_D', w: 'w_v' },
+    caption: 'Drawn after the separation, when only vapour leaves.',
+  },
+  'mechanical/U-8106': {
+    figure: 'package-cooling', title: 'Test vessel and package',
+    labels: { t1: 't_1', w1: 'ω_1', t2: 't_2', w2: 'ω_2', b1: 'b_1', b2: 'b_2' },
+    caption: 'Drawn for a drum; box and sphere are possible too.',
+  },
+  'mechanical/U-7102': {
+    figure: 'trickle-bed', title: 'Trickle bed',
+    labels: { L: 'L', G: 'G', H: 'H', dp: 'd_p', dpz: 'Δ p_L' },
+    caption: 'Gas and liquid flow down together.',
+  },
+  'mechanical/U-7103': {
+    figure: 'wetted-particles', title: 'Liquid between the particles',
+    labels: { L: 'L', G: 'G', d: 'd_p', e: 'ε_1' },
+    caption: 'The liquid fills only a part of the gaps.',
+  },
+  'mechanical/U-7104': {
+    figure: 'wetted-particles', title: 'Liquid on the particles',
+    labels: { L: 'L', d: 'd_p', e: 'η_W' },
+    caption: 'The dry side gets no liquid and reacts differently.',
+  },
+  'mechanical/U-7101': {
+    figure: 'three-phase-steps', title: 'Way of the gas to the catalyst',
+    labels: { CG: 'C_G', kG: 'k_G·a', kL: 'k_L·a', kc: 'k_c·a', Cs: 'C_s', k: 'k' },
+    caption: 'The step with the largest drop limits the rate.',
+  },
+  'mechanical/U-6103': {
+    figure: 'axial-mixing', title: 'Mixing along a packed bed',
+    labels: { H: 'H_m', dp: 'd_p', X: 'X', Pe: 'Pe_p' },
+    caption: 'The longer the bed, the less the mixing matters.',
+  },
+  'mechanical/U-7010': {
+    figure: 'airlift-loop', title: 'Airlift with riser and downcomer',
+    labels: { uG: 'u_G', H: 'H', eR: 'ε_R', eD: 'ε_d', uR: 'u_Lr', uD: 'u_Ld' },
+    caption: 'Only the riser is aerated.',
+  },
+  'mechanical/U-7005': {
+    figure: 'foaming-column', title: 'Bubble column with molten wax',
+    labels: { u: 'u_G', d: 'd_c', H0: 'H_0', HG: 'H_G', e: 'ε_G' },
+    caption: 'Drawn with foam; at high velocity it can break down.',
+  },
+  'mechanical/U-7006': {
+    figure: 'solids-over-height', title: 'Solids in a slurry bubble column',
+    labels: { u: 'u_G', HG: 'H_G', CB: 'C_B', CT: 'C_T', Cx: 'C_x' },
+    caption: 'The heavier the grains, the steeper the curve.',
+  },
+  'mechanical/U-5109': {
+    figure: 'hot-spot-limit', title: 'Hot spot in a wide and a narrow tube',
+    labels: { tK: 't_K', th: 't_h', d2: 'd_2' },
+    caption: 'The largest tube just keeps the hot spot below the limit.',
+  },
+  'mechanical/U-9211': {
+    figure: 'regenerative-oxidizer', title: 'Regenerative thermal oxidizer',
+    labels: { q: 'q_N', t1: 't_1', tP: 't_P', tK: 't_K', QF: 'Q_F', t2: 't_2', V: 'V_C' },
+    caption: 'Drawn with two beds; three avoid the puff at the change.',
   },
   'mechanical/V-1002': {
     figure: 'vessel-level', title: 'Liquid column above a component',

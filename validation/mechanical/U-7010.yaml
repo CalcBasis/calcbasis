@@ -1,0 +1,104 @@
+calculation: mechanical/U-7010
+cases:
+- id: U-7010-V1
+  title: Holdup given
+  kind: hand_calculation
+  source: h = 5·0.1 = 0.5 m; 2·9.80665·0.5 = 4·(2·u)².
+  inputs:
+    riser_area: 0.5 m**2
+    downcomer_area: 0.25 m**2
+    height: 5 m
+    loss_downcomer: 4
+    riser_holdup: 0.1
+  expect:
+    no_warnings: true
+    results:
+      driving_height:
+        value: 0.5
+        unit: m
+        rel_tol: 1.0e-06
+      riser_velocity:
+        value: 0.78288928
+        unit: m/s
+        rel_tol: 1.0e-06
+      downcomer_velocity:
+        value: 1.56577856
+        unit: m/s
+        rel_tol: 1.0e-06
+      circulation:
+        value: 1409.2007
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      circulation_time:
+        value: 8.94123879
+        unit: s
+        rel_tol: 1.0e-06
+- id: U-7010-V2
+  title: Holdup by drift flux
+  kind: cross_check
+  source: Both relations solved together by scipy.
+  inputs:
+    riser_area: 0.5 m**2
+    downcomer_area: 0.25 m**2
+    height: 5 m
+    loss_downcomer: 4
+    loss_riser: 1
+    downcomer_holdup: 0.01
+    gas_velocity: 0.05 m/s
+    drift_factor: 1.2
+    drift_velocity: 0.25 m/s
+  expect:
+    no_warnings: true
+    results:
+      riser_velocity:
+        value: 0.501895152
+        unit: m/s
+        rel_tol: 1.0e-06
+      holdup_riser:
+        value: 0.054808084
+        unit: '1'
+        rel_tol: 1.0e-06
+      driving_height:
+        value: 0.22404042
+        unit: m
+        rel_tol: 1.0e-06
+- id: U-7010-B1
+  title: Hardly any difference
+  kind: boundary
+  source: The velocity goes with the root of the difference.
+  inputs:
+    riser_area: 0.5 m**2
+    downcomer_area: 0.25 m**2
+    height: 5 m
+    loss_downcomer: 4
+    riser_holdup: 0.100001
+    downcomer_holdup: 0.1
+  expect:
+    results:
+      riser_velocity:
+        value: 0.00222814195
+        unit: m/s
+        rel_tol: 1.0e-05
+- id: U-7010-R1
+  title: As much gas in the downcomer
+  kind: reject
+  source: Nothing drives the flow.
+  inputs:
+    riser_area: 0.5 m**2
+    downcomer_area: 0.25 m**2
+    height: 5 m
+    loss_downcomer: 4
+    riser_holdup: 0.1
+    downcomer_holdup: 0.1
+  expect_error: out_of_scope
+- id: U-7010-R2
+  title: No holdup
+  kind: reject
+  source: It is needed in one way or the other.
+  inputs:
+    riser_area: 0.5 m**2
+    downcomer_area: 0.25 m**2
+    height: 5 m
+    loss_downcomer: 4
+    gas_velocity: 0.05 m/s
+  expect_error: missing_input

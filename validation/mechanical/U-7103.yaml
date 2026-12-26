@@ -1,0 +1,131 @@
+calculation: mechanical/U-7103
+cases:
+- id: U-7103-V1
+  title: Air and water
+  kind: cross_check
+  source: Equations of the sources written a second time, in SI units.
+  inputs:
+    particle_diameter: 3 mm
+    void_fraction: 0.4
+    liquid_flux: 5 kg/(m**2*s)
+    liquid_density: 1000 kg/m**3
+    liquid_viscosity: 1 mPa*s
+    surface_tension: 72 mN/m
+    gas_flux: 0.1 kg/(m**2*s)
+    gas_density: 1.2 kg/m**3
+    height: 2 m
+  expect:
+    no_warnings: true
+    results:
+      saturation_larachi:
+        value: 0.469310863
+        unit: '1'
+        rel_tol: 1.0e-06
+      saturation_ellman:
+        value: 0.340408008
+        unit: '1'
+        rel_tol: 1.0e-06
+      saturation_specchia:
+        value: 0.371709112
+        unit: '1'
+        rel_tol: 1.0e-06
+      saturation_holub:
+        value: 0.415435834
+        unit: '1'
+        rel_tol: 1.0e-06
+      lowest_holdup:
+        value: 0.136163203
+        unit: '1'
+        rel_tol: 1.0e-06
+      highest_holdup:
+        value: 0.187724345
+        unit: '1'
+        rel_tol: 1.0e-06
+      longest_time:
+        value: 1.25149563
+        unit: min
+        rel_tol: 1.0e-06
+      bed_galilei:
+        value: 78453.2
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: U-7103-V2
+  title: Hydrotreater with 5 kPa/m
+  kind: cross_check
+  source: Same, with the pressure loss.
+  inputs:
+    particle_diameter: 1.6 mm
+    void_fraction: 0.38
+    liquid_flux: 4 kg/(m**2*s)
+    liquid_density: 620 kg/m**3
+    liquid_viscosity: 0.18 mPa*s
+    surface_tension: 9 mN/m
+    gas_flux: 1.2 kg/(m**2*s)
+    gas_density: 18 kg/m**3
+    pressure_gradient: 5 kPa/m
+  expect:
+    no_warnings: true
+    results:
+      saturation_larachi:
+        value: 0.430704582
+        unit: '1'
+        rel_tol: 1.0e-06
+      saturation_ellman:
+        value: 0.199362067
+        unit: '1'
+        rel_tol: 1.0e-06
+      saturation_specchia:
+        value: 0.381548667
+        unit: '1'
+        rel_tol: 1.0e-06
+      saturation_holub:
+        value: 0.433085746
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: U-7103-B1
+  title: Fine particles that flood
+  kind: boundary
+  source: 'More than the void volume: cut off at 1.'
+  inputs:
+    particle_diameter: 0.5 mm
+    void_fraction: 0.4
+    liquid_flux: 20 kg/(m**2*s)
+    liquid_density: 1000 kg/m**3
+    liquid_viscosity: 5 mPa*s
+    surface_tension: 72 mN/m
+    gas_flux: 0.1 kg/(m**2*s)
+    gas_density: 1.2 kg/m**3
+  expect:
+    warnings:
+    - bed_floods
+    results:
+      saturation_larachi:
+        value: 0.741310358
+        unit: '1'
+        rel_tol: 1.0e-06
+      saturation_ellman:
+        value: 0.561595521
+        unit: '1'
+        rel_tol: 1.0e-06
+      saturation_specchia:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      saturation_holub:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: U-7103-R1
+  title: Bed without voids
+  kind: reject
+  source: The void share must be real.
+  inputs:
+    particle_diameter: 3 mm
+    void_fraction: 0
+    liquid_flux: 5 kg/(m**2*s)
+    liquid_density: 1000 kg/m**3
+    liquid_viscosity: 1 mPa*s
+    surface_tension: 72 mN/m
+    gas_flux: 0.1 kg/(m**2*s)
+    gas_density: 1.2 kg/m**3
+  expect_error: out_of_scope

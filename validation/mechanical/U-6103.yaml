@@ -1,0 +1,104 @@
+calculation: mechanical/U-6103
+cases:
+- id: U-6103-V1
+  title: First order, 90 %, factor 20
+  kind: hand_calculation
+  source: 20·ln(10)/0.5 = 92.1 particle diameters.
+  inputs:
+    particle_diameter: 2 mm
+    particle_peclet: 0.5
+    conversion: 0.9
+  expect:
+    no_warnings: true
+    results:
+      length_ratio:
+        value: 92.1034037
+        unit: '1'
+        rel_tol: 1.0e-06
+      shortest_length:
+        value: 0.184206807
+        unit: m
+        rel_tol: 1.0e-06
+      peclet_needed:
+        value: 46.0517019
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: U-6103-V2
+  title: Excess from the full mole balance, first order
+  kind: cross_check
+  source: Balance with dispersion solved by scipy for a Péclet number of 400.
+  inputs:
+    particle_diameter: 2 mm
+    particle_peclet: 0.5
+    conversion: 0.9
+    length: 1.6 m
+  expect:
+    no_warnings: true
+    results:
+      excess:
+        value: 0.00570955487
+        unit: '1'
+        rel_tol: 0.02
+      bed_peclet:
+        value: 400.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: U-6103-V3
+  title: Second order
+  kind: cross_check
+  source: Same.
+  inputs:
+    particle_diameter: 2 mm
+    particle_peclet: 0.5
+    conversion: 0.8
+    order: 2
+    length: 1.6 m
+  expect:
+    no_warnings: true
+    results:
+      excess:
+        value: 0.00794071427
+        unit: '1'
+        rel_tol: 0.03
+- id: U-6103-B1
+  title: Zero order
+  kind: boundary
+  source: Mixing costs nothing as long as reactant is left.
+  inputs:
+    particle_diameter: 2 mm
+    particle_peclet: 0.5
+    conversion: 0.8
+    order: 0
+  expect:
+    results:
+      shortest_length:
+        value: 0.0
+        unit: m
+        abs_tol: 1.0e-12
+- id: U-6103-B2
+  title: Bed a little too short
+  kind: boundary
+  source: ln(10)/40 = 5.76 %.
+  inputs:
+    particle_diameter: 2 mm
+    particle_peclet: 0.5
+    conversion: 0.9
+    length: 160 mm
+  expect:
+    warnings:
+    - too_short
+    results:
+      excess:
+        value: 0.0575646273
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: U-6103-R1
+  title: Far too short
+  kind: reject
+  source: The first term of the series is not enough.
+  inputs:
+    particle_diameter: 2 mm
+    particle_peclet: 0.5
+    conversion: 0.9
+    length: 20 mm
+  expect_error: out_of_scope

@@ -86,8 +86,8 @@ Numbers from the catalog on 2026-12-26. New groups are added as they pass their 
 
 | | |
 | --- | --- |
-| **Calculations** | **6,152** in total: 5,457 open source, 695 closed source in the hosted service |
-| **Verification cases** | **37,336**: 2,570 from published literature, 13,986 hand calculations, 3,072 cross-checks, 7,912 boundary and 9,796 reject cases |
+| **Calculations** | **6,167** in total: 5,472 open source, 695 closed source in the hosted service |
+| **Verification cases** | **37,416**: 2,576 from published literature, 13,995 hand calculations, 3,096 cross-checks, 7,930 boundary and 9,819 reject cases |
 | **Codes and methods** | AISC 360, EN 1993 (parts 1-1 to 1-11), EN 1994, GB 50017, GB 50018, GB 50429, GB/T 50010, IS 8147, JGJ 99, JGJ 102, JGJ 386, ASME B31.1 / B31.3, ASME VIII, GB/T 150, GB/T 151, API 520, API 650, ISO 4301 / 4302 / 4304 / 4305, TEMA, VDI 2230, ISO 898, IIW, BS 7608, DNV-RP-C203, NASA-STD-5020, ASCE 7, EN 1991-1-4, GB 50009, GB 50007, and the classic fluid, heat transfer and mechanics literature |
 | **Languages** | Search works in English and Chinese; every calculation has an English and a Chinese name |
 | **Errata** | 22 confirmed errors, all fixed and [logged in public](ERRATA.md) |
@@ -697,7 +697,7 @@ range. More hydraulics are listed under process vessel sizing.
 </details>
 
 <details>
-<summary><b>⚗️ Chemical reactors</b> · 152 open, more being added</summary>
+<summary><b>⚗️ Chemical reactors</b> · 167 open, more being added</summary>
 
 <br>
 
@@ -707,12 +707,12 @@ range. More hydraulics are listed under process vessel sizing.
 | [Reaction rates and space velocity](https://calcbasis.com/calculations/mechanical/reaction-kinetics/) | 17 |
 | [Reaction heat and equilibrium](https://calcbasis.com/calculations/mechanical/reaction-heat/) | 14 |
 | [Ideal reactors](https://calcbasis.com/calculations/mechanical/ideal-reactors/) | 20 |
-| [Heat and temperature of reactors](https://calcbasis.com/calculations/mechanical/reactor-heat/) | 15 |
+| [Heat and temperature of reactors](https://calcbasis.com/calculations/mechanical/reactor-heat/) | 16 |
 | [Residence time and real reactors](https://calcbasis.com/calculations/mechanical/residence-time/) | 11 |
-| [Catalyst particles and beds](https://calcbasis.com/calculations/mechanical/catalyst-particles/) | 17 |
-| [Reaction safety](https://calcbasis.com/calculations/mechanical/reaction-safety/) | 11 |
-| [Reactors for waste gas and water](https://calcbasis.com/calculations/mechanical/treatment-reactors/) | 13 |
-| [Gas-liquid, gas-solid and slurry reactors](https://calcbasis.com/calculations/mechanical/multiphase-reactors/) | 12 |
+| [Catalyst particles and beds](https://calcbasis.com/calculations/mechanical/catalyst-particles/) | 18 |
+| [Reaction safety](https://calcbasis.com/calculations/mechanical/reaction-safety/) | 16 |
+| [Reactors for waste gas and water](https://calcbasis.com/calculations/mechanical/treatment-reactors/) | 14 |
+| [Gas-liquid, gas-solid and slurry reactors](https://calcbasis.com/calculations/mechanical/multiphase-reactors/) | 19 |
 | [Polymerization](https://calcbasis.com/calculations/mechanical/polymer-reactors/) | 7 |
 | [Electrochemical reactors](https://calcbasis.com/calculations/mechanical/electrochemical-reactors/) | 5 |
 
@@ -1199,7 +1199,7 @@ access, no account, no metering. Locally, `report_issue` only returns a link to 
 }
 ```
 
-The local server runs the 5,457 open calculations. The closed-source ones are only in the hosted service.
+The local server runs the 5,472 open calculations. The closed-source ones are only in the hosted service.
 
 The packages are not on PyPI in a usable version yet (the names are reserved). Once they are,
 `pip install "calcbasis[mcp]" calcbasis-mechanical` will provide the `calcbasis-mcp` command without a
