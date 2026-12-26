@@ -213,3 +213,124 @@ def test_fitted_hardening_curve_gives_back_its_exponent():
     out = run("Y-5404", data_kind="true", points=points)
     assert out["hardening_exponent"] == pytest.approx(0.21, rel=1e-9)
     assert out["strength_coefficient"] == pytest.approx(530, rel=1e-9)
+
+
+def test_choke_is_the_smallest_area_of_the_gating_system():
+    data = {"poured_mass": "30 kg", "pouring_time": "12 s", "metal_density": "7000 kg/m**3", "sprue_head": "250 mm"}
+    out = run(
+        "Y-7007",
+        casting_height="120 mm",
+        height_above_gate="60 mm",
+        discharge_factor=0.8,
+        sprue_ratio=3,
+        runner_ratio=2,
+        gate_ratio=1,
+        **data,
+    )
+    assert out["choke_area"] == pytest.approx(min(out["sprue_area"], out["runner_area"], out["gate_area"]), rel=1e-12)
+
+
+def test_wanted_wall_of_a_blown_bottle_comes_back():
+    data = {"die_diameter": "20 mm", "diameter_swell": 1.3, "thickness_swell": 1.6, "mold_diameter": "70 mm"}
+    gap = run("Y-7304", die_gap="1 mm", wanted_wall="1.2 mm", **data)["needed_gap"]
+    assert run("Y-7304", die_gap=f"{gap!r} mm", **data)["wall"] == pytest.approx(1.2, rel=1e-9)
+
+
+def test_resin_that_gels_at_the_fill_time_just_fills_the_part():
+    data = {
+        "gate": "point",
+        "gate_radius": "5 mm",
+        "flow_length": "500 mm",
+        "pressure_difference": "90 kPa",
+        "viscosity": "200 mPa*s",
+        "permeability": "100 um**2",
+        "fibre_volume": "50 percent",
+    }
+    time = run("Y-7308", **data)["fill_time"]
+    assert run("Y-7308", gel_time=f"{time!r} min", **data)["reach_at_gel"] == pytest.approx(500, rel=1e-9)
+
+
+def test_constant_force_ends_at_the_speed_that_needs_this_force():
+    data = {"charge_volume": "100 cm**3", "start_height": "20 mm", "final_height": "3 mm", "viscosity": "1e4 Pa*s"}
+    speed = run("Y-7305", force="50 kN", **data)["end_speed"]
+    assert run("Y-7305", closing_speed=f"{speed!r} mm/s", **data)["end_force"] == pytest.approx(50, rel=1e-9)
+
+
+def test_bar_at_its_critical_diameter_needs_the_ideal_diameter_it_came_from():
+    out = run("Y-8005", ideal_diameter="60 mm", severity="0.7 1/inch")
+    back = run("Y-8005", bar_diameter=f"{out['critical_diameter']!r} mm", severity="0.7 1/inch")
+    assert back["needed_ideal_diameter"] == pytest.approx(60, rel=1e-6)
+
+
+def test_diffuse_step_at_the_boost_potential_is_one_long_carburising_step():
+    data = {"core_carbon": "0.2 percent", "limit_carbon": "0.35 percent"}
+    two = run(
+        "Y-8103",
+        boost_carbon="1 percent",
+        diffuse_carbon="1 percent",
+        boost_time="5 hour",
+        diffuse_time="3 hour",
+        boost_temperature="930 degC",
+        **data,
+    )
+    one = run("Y-8102", carburizing_time="8 hour", surface_carbon="1 percent", temperature="930 degC", **data)
+    assert two["effective_depth"] == pytest.approx(one["depth"], rel=1e-6)
+
+
+def test_waiting_jobs_follow_littles_law():
+    out = run("Y-9202", arrival_rate="7 1/hour", process_time="7 min")
+    assert out["jobs"] == pytest.approx(7 / 60 * out["lead_time"], rel=1e-9)
+    assert out["jobs_waiting"] == pytest.approx(7 / 60 * out["waiting_time"], rel=1e-9)
+
+
+@pytest.mark.parametrize("shape", ["inner_dovetail", "outer_dovetail"])
+def test_dovetail_reading_gives_back_its_width(shape):
+    data = {"shape": shape, "pin_diameter": "8 mm", "dovetail_angle": "55 deg"}
+    reading = run("Y-9405", corner_width="70 mm", **data)["reading"]
+    assert run("Y-9405", pin_reading=f"{reading!r} mm", **data)["width"] == pytest.approx(70, rel=1e-9)
+
+
+def test_wheel_use_of_a_trial_gives_back_the_same_ratio():
+    data = {
+        "part_volume": "800 mm**3",
+        "wheel_diameter": "350 mm",
+        "worn_diameter": "250 mm",
+        "wheel_width": "30 mm",
+        "wear_limit": "15 um",
+        "dressing_depth": "20 um",
+    }
+    trial = run("Y-3009", trial_parts=25, trial_wear="4 um", **data)
+    again = run("Y-3009", grinding_ratio=trial["ratio"], **data)
+    assert again["parts_per_wheel"] == trial["parts_per_wheel"]
+
+
+def test_one_tool_alone_has_the_economic_speed_of_the_single_tool():
+    tool = {
+        "diameter": "80 mm",
+        "taylor_exponent": 0.22,
+        "taylor_constant": "320 m/min",
+        "change_time": "1.5 min",
+        "edge_cost": 2,
+    }
+    many = run("Y-1405", tools=[tool], machine_rate=0.9)
+    one = run(
+        "Y-1403",
+        taylor_exponent=0.22,
+        taylor_constant="320 m/min",
+        change_time="1.5 min",
+        edge_cost=2,
+        machine_rate=0.9,
+    )
+    assert many["limiting_cut_speed"] == pytest.approx(one["speed_lowest_cost"], rel=1e-9)
+
+
+def test_feed_for_a_depth_of_marks_gives_back_that_depth():
+    data = {"hob_diameter": "90 mm", "module": "4 mm", "gear_teeth": 30, "helix_angle": "20 deg", "gashes": 12}
+    feed = run("Y-2505", allowed_depth="8 um", **data)["feed_result"]
+    assert run("Y-2505", feed=f"{feed!r} mm", **data)["flank_marks"] == pytest.approx(8, rel=1e-9)
+
+
+def test_change_gears_never_use_one_gear_twice():
+    gears = [{"teeth": z} for z in (20, 40, 80)]
+    out = run("Y-2311", wanted_pitch="1 mm", screw_pitch="4 mm", gears=gears)
+    assert (out["driver_1"], out["driven_1"]) == (20, 80)

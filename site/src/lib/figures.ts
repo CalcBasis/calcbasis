@@ -30,6 +30,9 @@ export type FigureName = 'bolted-joint' | 'thread-profile' | 'fillet-section' | 
   | 'taper-work' | 'end-mill-beam' | 'drill-point' | 'countersink-cut' | 'tap-hole-thread' | 'thread-infeed' | 'three-wires' | 'broach-teeth' | 'hob-travel' | 'wheel-contact' | 'spark-pulses' | 'ecm-gap' | 'abrasive-jet'
   | 'tool-in-holder' | 'shaft-v-block' | 'two-pins-plate' | 'bore-on-mandrel' | 'chuck-jaws' | 'fixture-forces' | 'strap-clamp' | 'ring-in-jaws' | 'punch-and-die' | 'inclined-blade' | 'strip-of-parts' | 'staggered-discs' | 'air-bend-v-die' | 'bend-neutral-line' | 'springback-bend'
   | 'drawn-cup-section' | 'deep-draw-tool' | 'cup-redraws' | 'cup-ears' | 'hole-flange' | 'grid-circles' | 'three-roll-bender' | 'tube-bend-section' | 'tube-corner-lengths' | 'upset-cylinder' | 'friction-hill' | 'headed-bar' | 'closed-die-forging' | 'forging-hammer' | 'roll-bite' | 'extrusion-container' | 'wire-draw-die' | 'powder-press' | 'compact-wall-friction' | 'sintered-part-shrinkage'
+  | 'riser-on-plate' | 'sprue-gating' | 'cope-lift' | 'core-in-mould' | 'pattern-allowance' | 'centrifugal-mould' | 'mold-clamp' | 'shot-sleeve' | 'mould-cooling' | 'injection-unit' | 'melt-channel' | 'runner-branches' | 'sleeve-on-core' | 'support-plate' | 'sheet-heater' | 'thermoformed-part' | 'extruder-screw' | 'parison-blow' | 'squeeze-disc' | 'laminate-section' | 'resin-front' | 'laser-hatch' | 'printed-bead' | 'powder-bed'
+  | 'jominy-bar' | 'quenched-bar' | 'quench-tank' | 'transformation-curve' | 'carbon-profile' | 'boost-diffuse' | 'furnace-cycle' | 'scan-hardening' | 'electrolyte-bath' | 'oxide-layer' | 'coated-sheet' | 'wet-dry-film' | 'spray-tracks' | 'piece-time-bar' | 'line-balance' | 'equipment-time-bars' | 'learning-curve' | 'break-even-lines' | 'stock-sawtooth' | 'stations-in-line' | 'machine-queue' | 'control-chart' | 'ewma-chart' | 'sampling-curve' | 'gauge-spread' | 'warm-part-length' | 'sine-bar' | 'taper-over-pins' | 'arc-chord-height'
+  | 'arc-tool-path' | 'move-speed-profile' | 'nose-in-cut' | 'eccentric-work' | 'ramp-moves' | 'plunge-steps' | 'thread-mill-orbit' | 'peck-cycle' | 'centre-hole' | 'rolled-profile' | 'saw-teeth' | 'long-drill' | 'wheel-life' | 'centreless-wheels' | 'dresser-lead' | 'honing-cross' | 'lap-plate' | 'wire-offset' | 'electrode-wear' | 'common-cut-grid' | 'runout-teeth' | 'stability-pockets' | 'bushing-tilt' | 'allowance-layers' | 'vise-jaws' | 'vacuum-plate' | 'pressed-sleeve' | 'lever-clamp' | 'coolant-jet'
   | 'speed-curves' | 'velocity-triangle' | 'wet-well' | 'fan-duct' | 'aeration-tank' | 'indicator-diagram' | 'compressor-rod' | 'lobe-blower'
   | 'grade-line' | 'fan-system' | 'screw-volume-ratio' | 'tank-transfer' | 'wet-well-levels'
   | 'unequal-pumps' | 'tunnel-jet-fans' | 'surge-map' | 'heating-loop' | 'coupling-loss' | 'triplex-flow'
@@ -15432,5 +15435,470 @@ export const FIGURES: Record<string, FigureSpec> = {
     figure: 'conveyor-loop', title: 'Closed belt with take-up',
     labels: { C: 'C', D1: 'D_1', D2: 'D_2', h: 'h', Db: 'D_b', Dt: 'D_t' },
     caption: 'The take-up loop adds two drops and the arcs on three pulleys.',
+  },
+  'mechanical/Y-7002': {
+    figure: 'riser-on-plate', title: 'Riser and section to feed',
+    labels: { D: 'D_R', T: 'T', FD: 'FD' },
+    caption: 'Beyond the feeding distance the middle of the plate freezes before metal can reach it.',
+  },
+  'mechanical/Y-7003': {
+    figure: 'riser-on-plate', title: 'Riser on its section',
+    labels: { D: 'D_R', H: 'H_R', T: 'T' },
+    caption: 'The thinner the section for its length and width, the smaller the share of metal in the riser.',
+  },
+  'mechanical/Y-7005': {
+    figure: 'riser-on-plate', title: 'Top riser on a casting',
+    labels: { D: 'D_R', H: 'H_R' },
+    caption: 'The riser must freeze later than the casting and still hold enough liquid metal.',
+  },
+  'mechanical/Y-7006': {
+    figure: 'sprue-gating', title: 'Basin and tapered sprue',
+    labels: { hb: 'h_b', hs: 'h_s', At: 'A_t', Af: 'A_f' },
+    caption: 'The falling metal gets faster and thinner, so a sprue that stays full is narrower at its foot.',
+  },
+  'mechanical/Y-7007': {
+    figure: 'sprue-gating', title: 'Head and casting height',
+    labels: { H: 'H', ch: 'c_h', p: 'p' },
+    caption: 'The metal over the gate pushes back, so the head falls while the mould fills.',
+  },
+  'mechanical/Y-7009': {
+    figure: 'cope-lift', title: 'Forces on the cope',
+    labels: { F: 'F', m: 'm_w', h: 'h', A: 'A' },
+    caption: 'The metal lifts the cope with its pressure times the area seen from above.',
+  },
+  'mechanical/Y-7010': {
+    figure: 'core-in-mould', title: 'Core between its prints',
+    labels: { F: 'F_k', Fr: 'F_r', p: 'p' },
+    caption: 'The core is much lighter than the metal it displaces, so it is pushed up.',
+  },
+  'mechanical/Y-7011': {
+    figure: 'pattern-allowance', title: 'Part, casting and pattern',
+    labels: { L: 'L', Lc: 'L_c', Lp: 'L_p', z: 'z', ph: 'φ', h: 'h' },
+    caption: 'The dashed line is the pattern: contraction and draft are added to the raw casting.',
+  },
+  'mechanical/Y-7013': {
+    figure: 'centrifugal-mould', title: 'Rotating mould with level axis',
+    labels: { Do: 'D_o', Di: 'D_i', L: 'L', N: 'N' },
+    caption: 'The faster the mould turns, the more firmly the metal lies against its wall.',
+  },
+  'mechanical/Y-7103': {
+    figure: 'mold-clamp', title: 'Closed mould under pressure',
+    labels: { Fc: 'F_c', p: 'p', A: 'A_c' },
+    caption: 'The pressure on the projected area opens the mould; the machine must hold against it.',
+  },
+  'mechanical/Y-7104': {
+    figure: 'shot-sleeve', title: 'Cold chamber sleeve',
+    labels: { D: 'D', L: 'L', h0: 'h_0', v: 'v_c' },
+    caption: 'At the critical speed the wave just reaches the top of the sleeve and pushes the air out ahead.',
+  },
+  'mechanical/Y-7105': {
+    figure: 'shot-sleeve', title: 'Plunger and sleeve',
+    labels: { Dp: 'D_p', v: 'v_p' },
+    caption: 'A smaller plunger gives more pressure, a larger one more flow.',
+  },
+  'mechanical/Y-7106': {
+    figure: 'mould-cooling', title: 'Cooled die',
+    labels: { d: 'd', Tm: 'T_m', Tw: 'T_w' },
+    caption: 'In the steady state the channels, the spray and the air take away what each shot brings.',
+  },
+  'mechanical/Y-7202': {
+    figure: 'mould-cooling', title: 'Wall between mould halves',
+    labels: { s: 's', Tm: 'T_m', Tw: 'T_w' },
+    caption: 'The heat has to flow from the middle of the wall to the faces, so the time grows with the square of the thickness.',
+  },
+  'mechanical/Y-7203': {
+    figure: 'injection-unit', title: 'Screw drawn back for a shot',
+    labels: { D: 'D', s: 's', sc: 's_c', V: 'V_s' },
+    caption: 'The stroke of the screw pushes the melt into the mould; the cushion keeps the pressure up.',
+  },
+  'mechanical/Y-7204': {
+    figure: 'melt-channel', title: 'Speed across the channel',
+    labels: { s: 's', L: 'L', Q: 'Q', dp: 'Δ p', tw: 'τ_w' },
+    caption: 'Shear makes the melt thin near the wall, so its speed is nearly even in the middle.',
+  },
+  'mechanical/Y-7205': {
+    figure: 'runner-branches', title: 'Two branches from one sprue',
+    labels: { L1: 'L_1', L2: 'L_2', d1: 'd_1', d2: 'd_2' },
+    caption: 'The longer branch needs the larger diameter to fill in the same time.',
+  },
+  'mechanical/Y-7207': {
+    figure: 'mould-cooling', title: 'Cooling channels',
+    labels: { d: 'd', Q: 'Q' },
+    caption: 'Turbulent water takes the heat away much better than a slow, smooth flow.',
+  },
+  'mechanical/Y-7209': {
+    figure: 'sleeve-on-core', title: 'Part on its core',
+    labels: { d: 'd', L: 'L', t: 't', ph: 'φ', F: 'F' },
+    caption: 'The part has shrunk onto the core; draft lets it come free after a short way.',
+  },
+  'mechanical/Y-7210': {
+    figure: 'support-plate', title: 'Plate over the spacer blocks',
+    labels: { L: 'L', h: 'h', lc: 'l_c', F: 'F', f: 'f' },
+    caption: 'The deflection grows with the third power of the gap.',
+  },
+  'mechanical/Y-7301': {
+    figure: 'sheet-heater', title: 'Sheet under a heater',
+    labels: { t: 't', Th: 'T_h', q: 'q_0', Tf: 'T_f' },
+    caption: 'The heat enters at the face, so the middle of a thick sheet lags behind.',
+  },
+  'mechanical/Y-7302': {
+    figure: 'thermoformed-part', title: 'Sheet drawn into a mould',
+    labels: { t0: 't_0', t: 't_m', H: 'H', L: 'L' },
+    caption: 'The clamped sheet gets thinner as its surface grows.',
+  },
+  'mechanical/Y-7303': {
+    figure: 'extruder-screw', title: 'Metering zone and die',
+    labels: { D: 'D', h: 'h', L: 'L', p: 'p_w', d: 'd' },
+    caption: 'The turning screw drags the melt forward; the pressure at the die pushes a part of it back.',
+  },
+  'mechanical/Y-7304': {
+    figure: 'parison-blow', title: 'Parison and blown part',
+    labels: { Dp: 'D_p', tp: 't_p', Dm: 'D_m', t: 't' },
+    caption: 'The section of the ring stays the same, so the wall gets thin as the diameter grows.',
+  },
+  'mechanical/Y-7305': {
+    figure: 'squeeze-disc', title: 'Charge between the platens',
+    labels: { F: 'F_e', pm: 'p_max', D: 'D', h: 'h_1' },
+    caption: 'The curve shows the pressure: it is highest in the middle and zero at the edge.',
+  },
+  'mechanical/Y-7307': {
+    figure: 'laminate-section', title: 'Layers of a laminate',
+    labels: { t: 't_l', t1: 't_1', f: 'φ_f' },
+    caption: 'More pressure squeezes resin out: the laminate gets thinner and the fibre share rises.',
+  },
+  'mechanical/Y-7308': {
+    figure: 'resin-front', title: 'Resin front in the fibres',
+    labels: { L: 'L', dp: 'Δ p', v: 'v' },
+    caption: 'The longer the wet part, the slower the front moves.',
+  },
+  'mechanical/Y-7401': {
+    figure: 'laser-hatch', title: 'Scan lines in a layer',
+    labels: { P: 'P', v: 'v', h: 'h', t: 't' },
+    caption: 'The energy density counts the volume that the scan lines cover, not the size of the melt pool.',
+  },
+  'mechanical/Y-7402': {
+    figure: 'powder-bed', title: 'Build with its layers',
+    labels: { H: 'H', t: 't' },
+    caption: 'Every layer costs the same time for new powder, whether it holds one part or many.',
+  },
+  'mechanical/Y-7404': {
+    figure: 'printed-bead', title: 'Section of the bead',
+    labels: { w: 'w', h: 'h', df: 'd_f', v: 'v' },
+    caption: 'The volume of filament that goes in comes out as the bead.',
+  },
+  'mechanical/Y-7405': {
+    figure: 'powder-bed', title: 'Parts, supports and loose powder',
+    labels: { H: 'H', A: 'A', mp: 'm_p' },
+    caption: 'Most of the powder is not melted; what sieving loses must be replaced.',
+  },
+  'mechanical/Y-8004': {
+    figure: 'jominy-bar', title: 'End quench bar and its curve',
+    labels: { J0: 'J_0', Jx: 'J_x', x: 'x' },
+    caption: 'The end cools fastest and is hardest; alloyed steel stays hard further along the bar.',
+  },
+  'mechanical/Y-8005': {
+    figure: 'quenched-bar', title: 'Bar that just hardens through',
+    labels: { D: 'D_c', H: 'H' },
+    caption: 'At the critical diameter the centre is half martensite; a milder quench makes this diameter smaller.',
+  },
+  'mechanical/Y-8008': {
+    figure: 'transformation-curve', title: 'Share transformed over time',
+    labels: { t1: 't_1', t2: 't_2', f1: 'f_1', f2: 'f_2', t50: 't_50' },
+    caption: 'Two measured points fix the exponent and the time of the curve.',
+  },
+  'mechanical/Y-8010': {
+    figure: 'quench-tank', title: 'Load in the quench tank',
+    labels: { m: 'm', T1: 'T_1', Tb: 'T_b', V: 'V_b', Pc: 'P_c' },
+    caption: 'The bath takes up the heat of the load at once; the cooler has until the next load to remove it.',
+  },
+  'mechanical/Y-8101': {
+    figure: 'carbon-profile', title: 'Carbon over the depth',
+    labels: { Cs: 'C_s', C0: 'C_0', x: 'x', Cx: 'C_x' },
+    caption: 'The profile stretches with the square root of time.',
+  },
+  'mechanical/Y-8102': {
+    figure: 'carbon-profile', title: 'Effective case depth',
+    labels: { Cs: 'C_s', C0: 'C_0', Cl: 'C_l', x: 'x' },
+    caption: 'The effective depth is where the carbon falls to the limit; twice the depth needs four times the time.',
+  },
+  'mechanical/Y-8103': {
+    figure: 'boost-diffuse', title: 'Profile after boost and diffuse',
+    labels: { C1: 'C_1', C2: 'C_2', C0: 'C_0', Cl: 'C_l', xe: 'x_e' },
+    caption: 'The diffuse step lowers the carbon at the surface while the case still gets deeper.',
+  },
+  'mechanical/Y-8106': {
+    figure: 'furnace-cycle', title: 'Cycle and its equivalent',
+    labels: { Tr: 'T_r', tq: 't_q' },
+    caption: 'Heating and cooling count for less than the same time at the reference temperature.',
+  },
+  'mechanical/Y-8201': {
+    figure: 'scan-hardening', title: 'Coil or beam over a surface',
+    labels: { P: 'P', v: 'v', s: 's', lh: 'l_h' },
+    caption: 'The power needed grows with the depth and the speed.',
+  },
+  'mechanical/Y-8202': {
+    figure: 'electrolyte-bath', title: 'Part in a plating bath',
+    labels: { I: 'I_t', A: 'A', s: 's_m', j: 'j' },
+    caption: 'Every ampere hour deposits the same mass of metal, apart from the losses.',
+  },
+  'mechanical/Y-8203': {
+    figure: 'oxide-layer', title: 'Oxide layer on aluminium',
+    labels: { so: 's_o', sg: 's_g', sl: 's_l' },
+    caption: 'The layer is thicker than the metal it uses up, so the part grows.',
+  },
+  'mechanical/Y-8204': {
+    figure: 'coated-sheet', title: 'Sheet coated on both sides',
+    labels: { s1: 's_1', s2: 's_2', h: 'h', ht: 'h_t' },
+    caption: 'Designations such as Z275 give the mass of both sides together.',
+  },
+  'mechanical/Y-8205': {
+    figure: 'wet-dry-film', title: 'Wet and dry film',
+    labels: { sw: 's_w', sd: 's_d' },
+    caption: 'Only the solids stay; the wet film must be thicker by the solvent and the thinner.',
+  },
+  'mechanical/Y-8207': {
+    figure: 'spray-tracks', title: 'Tracks and passes of the gun',
+    labels: { mf: 'm_f', v: 'v', a: 'a', s: 's_n' },
+    caption: 'Speed and step set the thickness of a pass; whole passes build up the coating.',
+  },
+  'mechanical/Y-9001': {
+    figure: 'piece-time-bar', title: 'Time of one piece',
+    labels: { TC: 'T_C', Ti: 'T_i', Tw: 'T_w', Tu: 'T_u' },
+    caption: 'In small batches the share of the setup can be larger than the cutting time.',
+  },
+  'mechanical/Y-9003': {
+    figure: 'line-balance', title: 'Stations against the takt',
+    labels: { Tt: 'T_t', Tc: 'T_c' },
+    caption: 'The slowest station sets the cycle; the gaps above the other bars are lost time.',
+  },
+  'mechanical/Y-9004': {
+    figure: 'equipment-time-bars', title: 'From planned to good time',
+    labels: { Tp: 'T_p', L1: 'L_1', L2: 'L_2', L3: 'L_3', Tg: 'T_g' },
+    caption: 'The effectiveness is the good time over the planned time.',
+  },
+  'mechanical/Y-9006': {
+    figure: 'learning-curve', title: 'Value over the number of the unit',
+    labels: { Yb: 'Y_b', Xa: 'X_a', Xb: 'X_b', Yt: 'Y_t' },
+    caption: 'The total of a lot is the sum of its units, shown as the shaded area.',
+  },
+  'mechanical/Y-9102': {
+    figure: 'break-even-lines', title: 'Total cost of two processes',
+    labels: { F1: 'F_1', F2: 'F_2', Ne: 'N_e' },
+    caption: 'Below the break-even number the process with the lower fixed cost is cheaper.',
+  },
+  'mechanical/Y-9105': {
+    figure: 'stock-sawtooth', title: 'Stock over time',
+    labels: { Q: 'Q_o', Br: 'B_r', Ss: 'S_s', tL: 't_L' },
+    caption: 'The order goes out at the reorder point and arrives before the safety stock is needed.',
+  },
+  'mechanical/Y-9201': {
+    figure: 'stations-in-line', title: 'Stations with work between them',
+    labels: { ti: 't_i', L: 'L', la: 'λ', W: 'W' },
+    caption: 'More work in progress than the critical number only makes the lead time longer.',
+  },
+  'mechanical/Y-9202': {
+    figure: 'machine-queue', title: 'Jobs in front of a machine',
+    labels: { la: 'λ', tm: 't_m', Lq: 'L_q', W: 'W' },
+    caption: 'With random arrivals the queue grows without limit as the use comes near 100 %.',
+  },
+  'mechanical/Y-9203': {
+    figure: 'stations-in-line', title: 'Machines without and with buffers',
+    labels: { ti: 'τ', la: 'P_0' },
+    caption: 'Without buffers any failure stops the whole line; with large buffers only the worst machine counts.',
+  },
+  'mechanical/Y-9301': {
+    figure: 'control-chart', title: 'Means of subgroups',
+    labels: { U: 'U_x', M: 'x_m', L: 'L_x' },
+    caption: 'A point outside the limits is a sign that the process has changed.',
+  },
+  'mechanical/Y-9302': {
+    figure: 'control-chart', title: 'Shares of defectives',
+    labels: { U: 'U_p', M: 'p_m', L: 'L_p' },
+    caption: 'With small samples the lower limit is zero and only the upper one gives a signal.',
+  },
+  'mechanical/Y-9303': {
+    figure: 'control-chart', title: 'Counts of defects',
+    labels: { U: 'U_c', M: 'c_m', L: 'L_c' },
+    caption: 'The limits lie three times the root of the mean away from it.',
+  },
+  'mechanical/Y-9304': {
+    figure: 'ewma-chart', title: 'Weighted mean between its limits',
+    labels: { U: 'U_z', M: 'μ_0', L: 'L_z', z: 'z_n' },
+    caption: 'The weighted mean collects small shifts that single values do not show.',
+  },
+  'mechanical/Y-9305': {
+    figure: 'sampling-curve', title: 'Operating characteristic',
+    labels: { Pa: 'P_a', p: 'p', p95: 'p_95', p10: 'p_10' },
+    caption: 'A steeper curve separates good from bad lots better and needs a larger sample.',
+  },
+  'mechanical/Y-9401': {
+    figure: 'gauge-spread', title: 'Spread of parts and gauge',
+    labels: { sP: 'σ_P', sg: 'σ_g', T: 'T' },
+    caption: 'The gauge should spread much less than the parts and the tolerance.',
+  },
+  'mechanical/Y-9403': {
+    figure: 'warm-part-length', title: 'Warm part on a scale',
+    labels: { Lm: 'L_m', L20: 'L_20', dLp: 'Δ L_p', tp: 't_p', ts: 't_s' },
+    caption: 'With equal coefficients and temperatures the growth of part and scale cancels.',
+  },
+  'mechanical/Y-9404': {
+    figure: 'sine-bar', title: 'Sine bar on gauge blocks',
+    labels: { L: 'L', h: 'h_b', al: 'α_b' },
+    caption: 'The same error in height turns a steep bar more than a flat one.',
+  },
+  'mechanical/Y-9405': {
+    figure: 'taper-over-pins', title: 'Taper and dovetail over pins',
+    labels: { M1: 'M_1', M2: 'M_2', H: 'H', D: 'D', d: 'd', M: 'M_p', W: 'W_c', th: 'θ' },
+    caption: 'Two readings at known heights give the angle; the pins stand in for a corner that no gauge can reach.',
+  },
+  'mechanical/Y-9406': {
+    figure: 'arc-chord-height', title: 'Arc, chord and height',
+    labels: { c: 'c', h: 'h_a', R: 'R_a' },
+    caption: 'A flat arc needs a very exact height, because its radius grows with one over the height.',
+  },
+  'mechanical/Y-1006': {
+    figure: 'arc-tool-path', title: 'Tool inside an arc',
+    labels: { R: 'R', Rc: 'R_c', D: 'D', vf: 'v_f', vc: 'v_c' },
+    caption: 'Inside an arc the centre has the shorter way, so its feed must be lower than that at the wall.',
+  },
+  'mechanical/Y-1007': {
+    figure: 'move-speed-profile', title: 'Feed rate during one move',
+    labels: { vf: 'v_f', v1: 'v_1', v2: 'v_2', vm: 'v_m', L: 'L', t: 't' },
+    caption: 'The area under the line is the length of the move; a short move never reaches the programmed feed.',
+  },
+  'mechanical/Y-1109': {
+    figure: 'nose-in-cut', title: 'Round nose in the cut',
+    labels: { r: 'r', ap: 'a_p', f: 'f' },
+    caption: 'Along the rounded nose the chip gets thinner and thinner, down to nothing at the tip.',
+  },
+  'mechanical/Y-2010': {
+    figure: 'eccentric-work', title: 'Mass beside the axis',
+    labels: { m: 'm', e: 'e', F: 'F', mw: 'm_w', rw: 'r_w', n: 'n' },
+    caption: 'The force turns with the spindle and grows with the square of the speed.',
+  },
+  'mechanical/Y-2109': {
+    figure: 'ramp-moves', title: 'Ramping into a slot',
+    labels: { D: 'D', l: 'l', a: 'a', a1: 'a_1', be: 'β' },
+    caption: 'Each pass goes down by the same depth; the last one cleans the bottom.',
+  },
+  'mechanical/Y-2111': {
+    figure: 'plunge-steps', title: 'Plunging along a wall',
+    labels: { D: 'D', s: 's', ae: 'a_e', hr: 'h_r' },
+    caption: 'A wide step saves plunges but leaves high ridges on the wall.',
+  },
+  'mechanical/Y-2206': {
+    figure: 'peck-cycle', title: 'Peck cycle with full retract',
+    labels: { q: 'q', l: 'l', R: 'R' },
+    caption: 'Each return trip gets longer, so the time lost grows with the square of the number of pecks.',
+  },
+  'mechanical/Y-2207': {
+    figure: 'long-drill', title: 'Long drill under thrust',
+    labels: { L: 'L', D: 'D', F: 'F', M: 'M' },
+    caption: 'The free length counts twice: half the length carries four times the thrust.',
+  },
+  'mechanical/Y-2211': {
+    figure: 'centre-hole', title: 'Centre hole',
+    labels: { D: 'D_r', d: 'd', l: 'l', t: 't_r', th: 'θ', Fa: 'F_a' },
+    caption: 'Only the cone carries the shaft; the pilot keeps the tip of the centre free.',
+  },
+  'mechanical/Y-2307': {
+    figure: 'thread-mill-orbit', title: 'Thread mill in a hole',
+    labels: { D: 'D', Dc: 'D_c', Dp: 'D_p', vm: 'v_m', vf: 'v_f' },
+    caption: 'The centre moves on a small circle while the edge covers the whole thread.',
+  },
+  'mechanical/Y-2308': {
+    figure: 'rolled-profile', title: 'Rolled thread and its blank',
+    labels: { P: 'P', d: 'd', d1: 'd_1', d0: 'd_0' },
+    caption: 'The metal pressed out of the roots fills the crests; the volume stays the same.',
+  },
+  'mechanical/Y-2406': {
+    figure: 'saw-teeth', title: 'Band saw in the stock',
+    labels: { vc: 'v_c', vf: 'v_f', p: 'p', b: 'b' },
+    caption: 'The chip of a tooth has to fit into the gap before it over the whole width.',
+  },
+  'mechanical/Y-3009': {
+    figure: 'wheel-life', title: 'Wheel, new and worn',
+    labels: { ds: 'd_s', de: 'd_e', bs: 'b_s' },
+    caption: 'Grinding wear and dressing together use up the ring between both diameters.',
+  },
+  'mechanical/Y-3011': {
+    figure: 'centreless-wheels', title: 'Tilted regulating wheel',
+    labels: { th: 'θ_r', vf: 'v_f', dw: 'd_w', bs: 'b_s', nr: 'n_r' },
+    caption: 'The tilt splits the speed of the regulating wheel into turning and feeding.',
+  },
+  'mechanical/Y-3013': {
+    figure: 'dresser-lead', title: 'Diamond on the wheel',
+    labels: { rd: 'r_d', ad: 'a_d', fd: 'f_d', vd: 'v_r' },
+    caption: 'A small lead closes the wheel, a large one leaves it rough and sharp.',
+  },
+  'mechanical/Y-3101': {
+    figure: 'honing-cross', title: 'Honing marks in a bore',
+    labels: { L: 'L', ls: 'l_s', lu: 'l_u', al: 'α_r' },
+    caption: 'A faster stroke makes the marks cross at a wider angle.',
+  },
+  'mechanical/Y-3102': {
+    figure: 'lap-plate', title: 'Part on a lapping plate',
+    labels: { F: 'F', A: 'A', v: 'v', h: 'h' },
+    caption: 'Twice the pressure or twice the speed removes twice as much, within limits.',
+  },
+  'mechanical/Y-3203': {
+    figure: 'wire-offset', title: 'Wire in its kerf',
+    labels: { b: 'b', d: 'd', g: 'g', lo: 'l_o', vf: 'v_f' },
+    caption: 'The offset covers half of the wire, the spark gap and the stock for the trim cuts.',
+  },
+  'mechanical/Y-3204': {
+    figure: 'electrode-wear', title: 'Metal left by a worn electrode',
+    labels: { h: 'h', de1: 'δ_1', A: 'A' },
+    caption: 'The next electrode only has to remove what the wear of this one left.',
+  },
+  'mechanical/Y-3407': {
+    figure: 'common-cut-grid', title: 'Cut apart and with common cuts',
+    labels: { a: 'a', b: 'b', s: 's', k: 'k' },
+    caption: 'With common cuts neighbours share an edge and only the kerf lies between them.',
+  },
+  'mechanical/Y-4002': {
+    figure: 'runout-teeth', title: 'Paths of the teeth',
+    labels: { hn: 'h_n', hx: 'h_x', fz: 'f_z' },
+    caption: 'The high tooth takes metal that the next one should have cut.',
+  },
+  'mechanical/Y-4005': {
+    figure: 'stability-pockets', title: 'Stable speeds',
+    labels: { nb: 'n_b', n2: 'n_2', n: 'n' },
+    caption: 'The deep pockets lie where whole numbers of waves fit between two teeth.',
+  },
+  'mechanical/Y-4105': {
+    figure: 'bushing-tilt', title: 'Drill leaning in a bushing',
+    labels: { H: 'H', h: 'h', B: 'B', de2: 'δ_2' },
+    caption: 'A long bushing close to the part keeps the drill in place.',
+  },
+  'mechanical/Y-4107': {
+    figure: 'allowance-layers', title: 'Stock from blank to part',
+    labels: { L0: 'L_0', L1: 'L_1', Lb: 'L_b' },
+    caption: 'Every layer must stay thick enough even when the size before it is at its worst limit.',
+  },
+  'mechanical/Y-4205': {
+    figure: 'vise-jaws', title: 'Part in a vise',
+    labels: { Fs: 'F_s', Fx: 'F_x', Fz: 'F_z', M: 'M' },
+    caption: 'Friction acts at both jaws, so the part is held by twice the clamping force times the coefficient.',
+  },
+  'mechanical/Y-4206': {
+    figure: 'vacuum-plate', title: 'Plate on a vacuum table',
+    labels: { dp: 'Δ p', Fx: 'F_x', Fz: 'F_z', h: 'h', a: 'a', A: 'A' },
+    caption: 'The air presses on the sealed area only; the seal should be as wide as the part allows.',
+  },
+  'mechanical/Y-4209': {
+    figure: 'pressed-sleeve', title: 'Sleeve pressed out by oil',
+    labels: { p: 'p', l: 'l', d: 'd', X: 'X' },
+    caption: 'Part of the pressure is used up to close the clearance; the rest clamps.',
+  },
+  'mechanical/Y-4210': {
+    figure: 'lever-clamp', title: 'Cylinder with a lever',
+    labels: { l1: 'l_1', l2: 'l_2', Fc: 'F_c', Fs: 'F_s', D: 'D' },
+    caption: 'A longer arm on the side of the cylinder saves force but costs stroke.',
+  },
+  'mechanical/Y-4302': {
+    figure: 'coolant-jet', title: 'Coolant jet',
+    labels: { p: 'p', d: 'd', v: 'v' },
+    caption: 'The jet should be about as fast as the wheel, or the air around the wheel throws it off.',
   },
 };

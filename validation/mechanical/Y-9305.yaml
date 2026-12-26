@@ -1,0 +1,154 @@
+calculation: mechanical/Y-9305
+cases:
+- id: Y-9305-V1
+  title: n = 52, c = 3 at 5 %
+  kind: published
+  source: The handbook gives 0.739, 0.0369 outgoing and 2655 inspected.
+  inputs:
+    sample_size: 52
+    acceptance_number: 3
+    lot_size: 10000
+    defective_share: 5 percent
+  expect:
+    no_warnings: true
+    results:
+      acceptance_chance:
+        value: 73.9
+        unit: percent
+        rel_tol: 0.001
+      outgoing_quality:
+        value: 3.69
+        unit: percent
+        rel_tol: 0.006
+      total_inspection:
+        value: 2655.0
+        unit: '1'
+        rel_tol: 0.002
+- id: Y-9305-V2
+  title: The same at 10 %
+  kind: published
+  source: 0.223, 0.0223 and 7779.
+  inputs:
+    sample_size: 52
+    acceptance_number: 3
+    lot_size: 10000
+    defective_share: 10 percent
+  expect:
+    no_warnings: true
+    results:
+      acceptance_chance:
+        value: 22.3
+        unit: percent
+        rel_tol: 0.0025
+      total_inspection:
+        value: 7779.0
+        unit: '1'
+        rel_tol: 0.001
+- id: Y-9305-V3
+  title: Large sample
+  kind: cross_check
+  source: n = 500, c = 10, 1.5 %, with scipy.
+  inputs:
+    sample_size: 500
+    acceptance_number: 10
+    defective_share: 1.5 percent
+    lot_size: 20000
+  expect:
+    no_warnings: true
+    results:
+      acceptance_chance:
+        value: 86.3863345
+        unit: percent
+        rel_tol: 1.0e-07
+      good_level:
+        value: 1.23856842
+        unit: percent
+        rel_tol: 1.0e-06
+      poor_level:
+        value: 3.06465521
+        unit: percent
+        rel_tol: 1.0e-06
+      outgoing_quality:
+        value: 1.26340014
+        unit: percent
+        rel_tol: 1.0e-07
+      total_inspection:
+        value: 3154.66478
+        unit: '1'
+        rel_tol: 1.0e-07
+- id: Y-9305-V4
+  title: Small lot
+  kind: cross_check
+  source: The binomial chance is only near.
+  inputs:
+    sample_size: 32
+    acceptance_number: 1
+    defective_share: 2 percent
+    lot_size: 200
+  expect:
+    warnings:
+    - small_lot
+    results:
+      acceptance_chance:
+        value: 86.6010905
+        unit: percent
+        rel_tol: 1.0e-07
+      good_level:
+        value: 1.12194944
+        unit: percent
+        rel_tol: 1.0e-06
+      poor_level:
+        value: 11.6195076
+        unit: percent
+        rel_tol: 1.0e-06
+      outgoing_quality:
+        value: 1.45489832
+        unit: percent
+        rel_tol: 1.0e-07
+      total_inspection:
+        value: 54.5101679
+        unit: '1'
+        rel_tol: 1.0e-07
+- id: Y-9305-B1
+  title: Lots without defectives
+  kind: boundary
+  source: Always accepted.
+  inputs:
+    sample_size: 52
+    acceptance_number: 3
+    lot_size: 10000
+    defective_share: 0 percent
+  expect:
+    no_warnings: true
+    results:
+      acceptance_chance:
+        value: 100.0
+        unit: percent
+        rel_tol: 1.0e-06
+      outgoing_quality:
+        value: 0.0
+        unit: percent
+        abs_tol: 1.0e-06
+      total_inspection:
+        value: 52.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Y-9305-R1
+  title: Accepts everything
+  kind: reject
+  source: c = n.
+  inputs:
+    sample_size: 5
+    acceptance_number: 5
+    defective_share: 1 percent
+  expect_error: out_of_scope
+- id: Y-9305-R2
+  title: Sample larger than the lot
+  kind: reject
+  source: 50 of 20.
+  inputs:
+    sample_size: 50
+    acceptance_number: 1
+    defective_share: 1 percent
+    lot_size: 20
+  expect_error: out_of_scope

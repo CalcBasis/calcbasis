@@ -1,0 +1,82 @@
+calculation: mechanical/Y-9202
+cases:
+- id: Y-9202-V1
+  title: One job a minute, 54 s each
+  kind: published
+  source: The lecture gives 9 jobs on average.
+  inputs:
+    arrival_rate: 60 1/hour
+    process_time: 0.9 min
+  expect:
+    no_warnings: true
+    results:
+      utilisation:
+        value: 90.0
+        unit: percent
+        rel_tol: 1.0e-06
+      jobs:
+        value: 9.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      lead_time:
+        value: 9.0
+        unit: min
+        rel_tol: 1.0e-06
+      waiting_time:
+        value: 8.1
+        unit: min
+        rel_tol: 1.0e-06
+- id: Y-9202-V2
+  title: Use of 80 %
+  kind: cross_check
+  source: Sums over the chances of 0 to 3999 jobs.
+  inputs:
+    arrival_rate: 8 1/hour
+    process_time: 6 min
+    queue_limit: 5
+  expect:
+    no_warnings: true
+    results:
+      jobs:
+        value: 4.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      jobs_waiting:
+        value: 3.2
+        unit: '1'
+        rel_tol: 1.0e-06
+      chance_of_more:
+        value: 26.2144
+        unit: percent
+        rel_tol: 1.0e-06
+      lead_time:
+        value: 30.0
+        unit: min
+        rel_tol: 1.0e-06
+- id: Y-9202-B1
+  title: Chance of any job
+  kind: boundary
+  source: 'More than 0 jobs: the use itself.'
+  inputs:
+    arrival_rate: 3 1/hour
+    process_time: 10 min
+    queue_limit: 0
+  expect:
+    no_warnings: true
+    results:
+      chance_of_more:
+        value: 50.0
+        unit: percent
+        rel_tol: 1.0e-06
+      jobs:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Y-9202-R1
+  title: Overload
+  kind: reject
+  source: Use of exactly 100 %.
+  inputs:
+    arrival_rate: 10 1/hour
+    process_time: 6 min
+  expect_error: out_of_scope

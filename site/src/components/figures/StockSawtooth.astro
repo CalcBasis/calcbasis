@@ -1,0 +1,14 @@
+---
+/** Stock over time with reorders. Slots: Q (order), Br (reorder point), Ss (safety stock), tL (lead time). */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 460 246" role="img" aria-label="The stock falls evenly and jumps up when an order arrives. The safety stock covers the variation.">
+  <Defs />
+  <path d="M50 24 V220 H435" fill="none" stroke="#14232b" stroke-width="2" /><path d="M50 60 L170 180 V60 L290 180 V60 L410 180 V60" fill="none" stroke="#2f6f8f" stroke-width="2.5" /><path d="M50 180 H430 M50 130 H430" fill="none" stroke="#9aa7ac" stroke-dasharray="5 4" /><rect x="51" y="180" width="379" height="39" fill="#f3c9b5" opacity="0.6" /><circle cx="120" cy="130" r="4" fill="#2f6f8f" /><circle cx="240" cy="130" r="4" fill="#2f6f8f" />
+  <g stroke="#3a4a52" stroke-width="1" fill="none"><path d="M240 126 V34 M290 56 V34" stroke-dasharray="4 4" /><line x1="242" y1="40" x2="288" y2="40" marker-start="url(#ah)" marker-end="url(#ah)" />{l.Q && <g><line x1="182" y1="62" x2="182" y2="178" marker-start="url(#ah)" marker-end="url(#ah)" /></g>}</g>
+  <g class="sym"><Sym s={l.Q} x={190} y={112} /><Sym s={l.Br} x={42} y={134} anchor="end" /><Sym s={l.Ss} x={240} y={205} anchor="middle" /><Sym s={l.tL} x={265} y={32} anchor="middle" /></g>
+  <g class="note"><text x="430" y="238" text-anchor="end">time</text><text x="58" y="34">stock</text></g>
+</svg>

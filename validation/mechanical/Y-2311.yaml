@@ -1,0 +1,137 @@
+calculation: mechanical/Y-2311
+cases:
+- id: Y-2311-V1
+  title: 1.5 mm on a 6 mm screw
+  kind: hand_calculation
+  source: 1:4 with 30 and 120 teeth.
+  inputs:
+    wanted_pitch: 1.5 mm
+    screw_pitch: 6 mm
+    gears:
+    - teeth: 30
+    - teeth: 40
+    - teeth: 60
+    - teeth: 120
+    - teeth: 100
+  expect:
+    no_warnings: true
+    results:
+      ratio:
+        value: 0.25
+        unit: '1'
+        rel_tol: 1.0e-06
+      driver_1:
+        value: 30.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      driven_1:
+        value: 120.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      real_pitch:
+        value: 1.5
+        unit: mm
+        rel_tol: 1.0e-06
+      pitch_error:
+        value: 0.0
+        unit: um
+        abs_tol: 1.0e-06
+- id: Y-2311-V2
+  title: 2 mm on a screw with 4 threads per inch
+  kind: hand_calculation
+  source: 2/6.35 = 40/127, exact with the 127 gear.
+  inputs:
+    wanted_pitch: 2 mm
+    screw_pitch: 6.35 mm
+    gears:
+    - teeth: 20
+    - teeth: 40
+    - teeth: 50
+    - teeth: 60
+    - teeth: 127
+  expect:
+    no_warnings: true
+    results:
+      ratio:
+        value: 0.31496063
+        unit: '1'
+        rel_tol: 1.0e-06
+      driver_1:
+        value: 40.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      driven_1:
+        value: 127.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      real_pitch:
+        value: 2.0
+        unit: mm
+        rel_tol: 1.0e-06
+      pitch_error:
+        value: 0.0
+        unit: um
+        abs_tol: 1.0e-06
+- id: Y-2311-V3
+  title: No 127 gear
+  kind: cross_check
+  source: 'All permutations of the ten gears tried: smallest error found the same.'
+  inputs:
+    wanted_pitch: 1.75 mm
+    screw_pitch: 6.35 mm
+    gears:
+    - teeth: 20
+    - teeth: 25
+    - teeth: 30
+    - teeth: 35
+    - teeth: 45
+    - teeth: 50
+    - teeth: 60
+    - teeth: 65
+    - teeth: 70
+    - teeth: 80
+  expect:
+    warnings:
+    - not_exact
+    results:
+      ratio:
+        value: 0.275590551
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Y-2311-B1
+  title: Only two gears
+  kind: boundary
+  source: '1:1 is not there: 50/51 is 1.96 % short, 51/50 is 2 % long.'
+  inputs:
+    wanted_pitch: 5 mm
+    screw_pitch: 5 mm
+    gears:
+    - teeth: 50
+    - teeth: 51
+  expect:
+    warnings:
+    - not_exact
+    results:
+      driver_1:
+        value: 50.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      driven_1:
+        value: 51.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      pitch_error:
+        value: -1960.78431
+        unit: um
+        rel_tol: 1.0e-06
+- id: Y-2311-R1
+  title: Gears that do not fit
+  kind: reject
+  source: 2:1 from 40 and 50 teeth.
+  inputs:
+    wanted_pitch: 10 mm
+    screw_pitch: 5 mm
+    gears:
+    - teeth: 40
+    - teeth: 50
+  expect_error: out_of_scope

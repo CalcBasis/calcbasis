@@ -1,0 +1,160 @@
+calculation: mechanical/Y-7002
+cases:
+- id: Y-7002-V1
+  title: Square bar
+  kind: published
+  source: The rules state 3.7 T for the feeding distance, 2.05 T for the end zone and 1.65 T for the riser zone.
+  inputs:
+    thickness: 100 mm
+    sand: furan
+    steel: '1025'
+    superheat: 60 delta_degC
+    width: 100 mm
+  expect:
+    no_warnings: true
+    results:
+      feeding_distance:
+        value: 370.0
+        unit: mm
+        rel_tol: 0.005
+      end_zone:
+        value: 205.0
+        unit: mm
+        rel_tol: 0.005
+      riser_zone:
+        value: 165.0
+        unit: mm
+        rel_tol: 0.015
+- id: Y-7002-V2
+  title: Wide plate
+  kind: published
+  source: The rules state the limits 9.0 T, 4.2 T and 3.05 T.
+  inputs:
+    thickness: 100 mm
+    sand: furan
+    steel: '1025'
+    superheat: 60 delta_degC
+    width: 2 m
+  expect:
+    no_warnings: true
+    results:
+      feeding_distance:
+        value: 900.0
+        unit: mm
+        rel_tol: 1.0e-06
+      end_zone:
+        value: 420.0
+        unit: mm
+        rel_tol: 1.0e-06
+      riser_zone:
+        value: 305.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: Y-7002-V3
+  title: Plate five times as wide, green sand, 8630, 120 K, end chill
+  kind: hand_calculation
+  source: Factors 1.09, 0.95 and 1.12 from the table, chill 1.19 and 1.38 on the end zone.
+  inputs:
+    thickness: 50 mm
+    width: 250 mm
+    sand: green
+    steel: '8630'
+    superheat: 120 delta_degC
+    chill: end
+    riser_diameter: 200 mm
+  expect:
+    no_warnings: true
+    results:
+      condition_factor:
+        value: 1.15976
+        unit: '1'
+        rel_tol: 1.0e-06
+      feeding_distance:
+        value: 495.504198
+        unit: mm
+        rel_tol: 1.0e-06
+      end_zone:
+        value: 272.989875
+        unit: mm
+        rel_tol: 1.0e-06
+      section_length:
+        value: 482.23728
+        unit: mm
+        rel_tol: 1.0e-06
+- id: Y-7002-B1
+  title: Width of exactly 15 thicknesses
+  kind: boundary
+  source: The curve ends at the limit of 9.0 T.
+  inputs:
+    thickness: 25.4 mm
+    width: 381 mm
+    sand: furan
+    steel: '1025'
+    superheat: 60 delta_degC
+  expect:
+    no_warnings: true
+    results:
+      feeding_distance:
+        value: 228.6
+        unit: mm
+        rel_tol: 0.002
+- id: Y-7002-V4
+  title: Plate too wide for the riser
+  kind: hand_calculation
+  source: '2 m wide and 100 mm thick: 900 + 100 mm do not reach a corner 1000 mm aside.'
+  inputs:
+    thickness: 100 mm
+    sand: furan
+    steel: '1025'
+    superheat: 60 delta_degC
+    width: 2 m
+    riser_diameter: 180 mm
+  expect:
+    warnings:
+    - corner_not_reached
+    results:
+      section_length:
+        value: 0.0
+        unit: mm
+        abs_tol: 1.0e-06
+- id: Y-7002-V5
+  title: Drag chill between two risers
+  kind: hand_calculation
+  source: 0.95 of the end effect; 20 mm lies below the tested thickness.
+  inputs:
+    thickness: 20 mm
+    sand: furan
+    steel: '1025'
+    superheat: 60 delta_degC
+    width: 400 mm
+    chill: drag
+  expect:
+    warnings:
+    - outside_tested_thickness
+    results:
+      feeding_distance:
+        value: 171.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: Y-7002-R1
+  title: Sizes exchanged
+  kind: reject
+  source: Width below thickness.
+  inputs:
+    thickness: 100 mm
+    sand: furan
+    steel: '1025'
+    superheat: 60 delta_degC
+    width: 50 mm
+  expect_error: out_of_scope
+- id: Y-7002-R2
+  title: Superheat outside the table
+  kind: reject
+  source: 150 K.
+  inputs:
+    thickness: 100 mm
+    sand: furan
+    steel: '1025'
+    superheat: 150 delta_degC
+    width: 500 mm
+  expect_error: out_of_scope

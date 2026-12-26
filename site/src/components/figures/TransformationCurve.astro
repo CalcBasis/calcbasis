@@ -1,0 +1,14 @@
+---
+/** Transformed share over time. Slots: t1, t2, f1, f2 (two measured points), t50 (half time). */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 460 250" role="img" aria-label="The transformed share follows an S curve: a slow start, a fast middle and a slow end.">
+  <Defs />
+  <path d="M50 24 V220 H435" fill="none" stroke="#14232b" stroke-width="2" /><path d="M50 40 H430" fill="none" stroke="#9aa7ac" stroke-dasharray="5 4" /><path d="M50.0 220.0 L56.3 220.0 L62.7 219.7 L69.0 219.3 L75.3 218.5 L81.7 217.2 L88.0 215.6 L94.3 213.5 L100.7 210.8 L107.0 207.6 L113.3 203.9 L119.7 199.7 L126.0 194.9 L132.3 189.6 L138.7 183.8 L145.0 177.6 L151.3 171.0 L157.7 164.1 L164.0 156.9 L170.3 149.5 L176.7 142.0 L183.0 134.5 L189.3 127.0 L195.7 119.6 L202.0 112.3 L208.3 105.3 L214.7 98.6 L221.0 92.2 L227.3 86.1 L233.7 80.5 L240.0 75.3 L246.3 70.5 L252.7 66.2 L259.0 62.3 L265.3 58.9 L271.7 55.8 L278.0 53.2 L284.3 50.8 L290.7 48.9 L297.0 47.2 L303.3 45.8 L309.7 44.6 L316.0 43.6 L322.3 42.8 L328.7 42.2 L335.0 41.7 L341.3 41.3 L347.7 41.0 L354.0 40.7 L360.3 40.5 L366.7 40.4 L373.0 40.3 L379.3 40.2 L385.7 40.1 L392.0 40.1 L398.3 40.1 L404.7 40.0 L411.0 40.0 L417.3 40.0 L423.7 40.0 L430.0 40.0" fill="none" stroke="#2f6f8f" stroke-width="2.5" />
+  {l.t1 && <g><path d="M50 183 H139 V220" fill="none" stroke="#9aa7ac" stroke-dasharray="5 4" /><circle cx="139" cy="183" r="4" fill="#2f6f8f" /></g>}{l.t2 && <g><path d="M50 56 H270 V220" fill="none" stroke="#9aa7ac" stroke-dasharray="5 4" /><circle cx="270" cy="56" r="4" fill="#2f6f8f" /></g>}{l.t50 && <g><path d="M50 130 H187 V220" fill="none" stroke="#9aa7ac" stroke-dasharray="5 4" /></g>}
+  <g class="sym"><Sym s={l.t1} x={139.25} y={240} anchor="middle" /><Sym s={l.t2} x={270.5} y={240} anchor="middle" /><Sym s={l.f1} x={42} y={187} anchor="end" /><Sym s={l.f2} x={42} y={60} anchor="end" /><Sym s={l.t50} x={187} y={240} anchor="middle" /></g>
+  <g class="note"><text x="430" y="212" text-anchor="end">time</text><text x="58" y="32">transformed</text></g>
+</svg>

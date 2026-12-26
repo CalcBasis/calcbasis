@@ -1,0 +1,103 @@
+calculation: mechanical/Y-3207
+cases:
+- id: Y-3207-V1
+  title: 5000 A at 15 V
+  kind: hand_calculation
+  source: 75 kW; 1100 · 3700 · 20 K.
+  inputs:
+    current: 5000 A
+    voltage: 15 V
+    density: 1100 kg/m**3
+    heat_capacity: 3700 J/(kg*K)
+    inlet_temperature: 25 degC
+    allowed_rise: 20 delta_degC
+    gap: 0.5 mm
+    flow_width: 80 mm
+  expect:
+    no_warnings: true
+    results:
+      heat:
+        value: 75.0
+        unit: kW
+        rel_tol: 1.0e-06
+      flow_result:
+        value: 55.2825553
+        unit: L/min
+        rel_tol: 1.0e-06
+      outlet_temperature:
+        value: 45.0
+        unit: degC
+        rel_tol: 1.0e-06
+      boiling_flow:
+        value: 14.7420147
+        unit: L/min
+        rel_tol: 1.0e-06
+      gap_speed:
+        value: 23.034398
+        unit: m/s
+        rel_tol: 1.0e-06
+- id: Y-3207-V2
+  title: Rise with 60 L/min
+  kind: hand_calculation
+  source: '1000 A, 12 V less 2 V: 10 kW.'
+  inputs:
+    current: 1000 A
+    voltage: 12 V
+    overvoltage: 2 V
+    density: 1100 kg/m**3
+    heat_capacity: 3700 J/(kg*K)
+    inlet_temperature: 30 degC
+    flow: 60 L/min
+  expect:
+    no_warnings: true
+    results:
+      heat:
+        value: 10.0
+        unit: kW
+        rel_tol: 1.0e-06
+      rise:
+        value: 2.45700246
+        unit: delta_degC
+        rel_tol: 1.0e-06
+      outlet_temperature:
+        value: 32.4570025
+        unit: degC
+        rel_tol: 1.0e-06
+- id: Y-3207-B1
+  title: Just below boiling
+  kind: boundary
+  source: Rise of 69.9 of 70 K.
+  inputs:
+    current: 1000 A
+    voltage: 10 V
+    density: 1000 kg/m**3
+    heat_capacity: 4000 J/(kg*K)
+    inlet_temperature: 30 degC
+    allowed_rise: 69.9 delta_degC
+  expect:
+    no_warnings: true
+    results:
+      outlet_temperature:
+        value: 99.9
+        unit: degC
+        rel_tol: 1.0e-06
+      flow_result:
+        value: 2.14592275
+        unit: L/min
+        rel_tol: 1.0e-06
+      boiling_flow:
+        value: 2.14285714
+        unit: L/min
+        rel_tol: 1.0e-06
+- id: Y-3207-R1
+  title: Boils in the gap
+  kind: reject
+  source: 1 L/min for 10 kW.
+  inputs:
+    current: 1000 A
+    voltage: 10 V
+    density: 1000 kg/m**3
+    heat_capacity: 4000 J/(kg*K)
+    inlet_temperature: 30 degC
+    flow: 1 L/min
+  expect_error: out_of_scope

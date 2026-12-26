@@ -1,0 +1,14 @@
+---
+/** A warm part next to a scale. Slots: Lm (reading), L20 (length at 20 °C), dLp (growth of the part), tp, ts (temperatures). */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 460 195" role="img" aria-label="A warm part is longer than at 20 °C. The scale grows as well, by its own coefficient.">
+  <Defs />
+  <rect x="40" y="70" width="330" height="50" fill="#cfe3ee" stroke="#2f6f8f" stroke-width="1.5" /><path d="M340 70 V120" fill="none" stroke="#9aa7ac" stroke-dasharray="5 4" /><rect x="40" y="130" width="390" height="34" fill="#dde3e6" stroke="#14232b" stroke-width="2" /><path d="M55 130 V144 M70 130 V144 M85 130 V144 M100 130 V152 M115 130 V144 M130 130 V144 M145 130 V144 M160 130 V152 M175 130 V144 M190 130 V144 M205 130 V144 M220 130 V152 M235 130 V144 M250 130 V144 M265 130 V144 M280 130 V152 M295 130 V144 M310 130 V144 M325 130 V144 M340 130 V152 M355 130 V144 M370 130 V144 M385 130 V144 M400 130 V152 M415 130 V144" stroke="#14232b" stroke-width="2" />
+  <g stroke="#3a4a52" stroke-width="1" fill="none"><path d="M40 66 V24 M340 66 V48 M370 66 V24" /><line x1="42" y1="56" x2="338" y2="56" marker-start="url(#ah)" marker-end="url(#ah)" /><line x1="42" y1="28" x2="368" y2="28" marker-start="url(#ah)" marker-end="url(#ah)" /></g>
+  <g class="sym"><Sym s={l.L20} x={190} y={49} anchor="middle" /><Sym s={l.Lm} x={190} y={20} anchor="middle" /><Sym s={l.dLp} x={384} y={60} /><Sym s={l.tp} x={190} y={100} anchor="middle" /><Sym s={l.ts} x={240} y={182} anchor="middle" /></g>
+  <g class="note"><text x="80" y="100" text-anchor="middle">part</text><text x="80" y="182" text-anchor="middle">scale</text></g>
+</svg>

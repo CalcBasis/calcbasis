@@ -1,0 +1,118 @@
+calculation: mechanical/Y-1109
+cases:
+- id: Y-1109-V1
+  title: 2 mm depth, 0.8 mm radius, 75°
+  kind: hand_calculation
+  source: Arc of 75° and a straight edge.
+  inputs:
+    depth_of_cut: 2 mm
+    feed: 0.2 mm
+    nose_radius: 0.8 mm
+    edge_angle: 75 deg
+  expect:
+    no_warnings: true
+    results:
+      contact_length:
+        value: 2.50388832
+        unit: mm
+        rel_tol: 1.0e-06
+      mean_thickness:
+        value: 0.159751534
+        unit: mm
+        rel_tol: 1.0e-06
+      largest_thickness:
+        value: 0.193185165
+        unit: mm
+        rel_tol: 1.0e-06
+      effective_angle:
+        value: 53.0116317
+        unit: deg
+        rel_tol: 1.0e-06
+      round_depth:
+        value: 0.592944764
+        unit: mm
+        rel_tol: 1.0e-06
+- id: Y-1109-V2
+  title: Finishing on the nose only
+  kind: hand_calculation
+  source: '0.3 mm with 1.2 mm radius: arc of acos 0.75.'
+  inputs:
+    depth_of_cut: 0.3 mm
+    feed: 0.1 mm
+    nose_radius: 1.2 mm
+    edge_angle: 90 deg
+    wanted_thickness: 0.05 mm
+  expect:
+    no_warnings: true
+    results:
+      contact_length:
+        value: 0.867281097
+        unit: mm
+        rel_tol: 1.0e-06
+      mean_thickness:
+        value: 0.0345908611
+        unit: mm
+        rel_tol: 1.0e-06
+      largest_thickness:
+        value: 0.0661437828
+        unit: mm
+        rel_tol: 1.0e-06
+      feed_for_thickness:
+        value: 0.14454685
+        unit: mm
+        rel_tol: 1.0e-06
+      round_depth:
+        value: 1.2
+        unit: mm
+        rel_tol: 1.0e-06
+- id: Y-1109-B1
+  title: Depth equal to the radius at 90°
+  kind: boundary
+  source: 'Quarter of a circle: mean 2/π of the feed.'
+  inputs:
+    depth_of_cut: 1 mm
+    feed: 0.1 mm
+    nose_radius: 1 mm
+    edge_angle: 90 deg
+  expect:
+    no_warnings: true
+    results:
+      contact_length:
+        value: 1.57079633
+        unit: mm
+        rel_tol: 1.0e-06
+      mean_thickness:
+        value: 0.0636619772
+        unit: mm
+        rel_tol: 1.0e-06
+      largest_thickness:
+        value: 0.1
+        unit: mm
+        rel_tol: 1.0e-06
+- id: Y-1109-V3
+  title: Coarse feed
+  kind: hand_calculation
+  source: 0.5 mm with 0.8 mm radius.
+  inputs:
+    depth_of_cut: 4 mm
+    feed: 0.5 mm
+    nose_radius: 0.8 mm
+    edge_angle: 45 deg
+  expect:
+    warnings:
+    - coarse_feed
+    results:
+      contact_length:
+        value: 5.95380193
+        unit: mm
+        rel_tol: 1.0e-06
+- id: Y-1109-R1
+  title: Edge angle above 90°
+  kind: reject
+  source: 95°.
+  inputs:
+    depth_of_cut: 1 mm
+    feed: 0.1 mm
+    nose_radius: 0.8 mm
+    edge_angle: 95 deg
+  expect_error: out_of_scope

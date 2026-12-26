@@ -1,0 +1,14 @@
+---
+/** Parts cut apart and parts with common cuts. Slots: a, b (part), s (spacing), k (kerf). */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 460 232" role="img" aria-label="On the left every part has its own cut. On the right neighbours share one cut.">
+  <Defs />
+  <rect x="40" y="50" width="76" height="56" fill="#cfe3ee" stroke="#2f6f8f" stroke-width="1.5" /><rect x="40" y="122" width="76" height="56" fill="#cfe3ee" stroke="#2f6f8f" stroke-width="1.5" /><rect x="132" y="50" width="76" height="56" fill="#cfe3ee" stroke="#2f6f8f" stroke-width="1.5" /><rect x="132" y="122" width="76" height="56" fill="#cfe3ee" stroke="#2f6f8f" stroke-width="1.5" /><rect x="270" y="50" width="156" height="118" fill="#cfe3ee" stroke="#2f6f8f" stroke-width="1.5" /><path d="M348 50 V168 M270 109 H426" stroke="#b93a0a" stroke-width="4" /><rect x="270" y="50" width="156" height="118" fill="none" stroke="#b93a0a" stroke-width="4" />
+  <g stroke="#3a4a52" stroke-width="1" fill="none"><path d="M40 46 V22 M116 46 V22 M132 46 V22" /><line x1="42" y1="30" x2="114" y2="30" marker-start="url(#ah)" marker-end="url(#ah)" /><path d="M36 50 H16 M36 106 H16" /><line x1="22" y1="52" x2="22" y2="104" marker-start="url(#ah)" marker-end="url(#ah)" /><path d="M116 182 V204 M132 182 V204" />{l.s && <g><path d="M98 196 H114" marker-end="url(#ah)" /><path d="M150 196 H134" marker-end="url(#ah)" /></g>}{l.k && <g><path d="M348 172 V204" /><path d="M326 196 H344" marker-end="url(#ah)" /><path d="M370 196 H352" marker-end="url(#ah)" /></g>}</g>
+  <g class="sym"><Sym s={l.a} x={78} y={22} anchor="middle" /><Sym s={l.b} x={16} y={84} anchor="end" /><Sym s={l.s} x={158} y={201} /><Sym s={l.k} x={378} y={201} /></g>
+  <g class="note"><text x="124" y="222" text-anchor="middle">cut apart</text><text x="348" y="222" text-anchor="middle">common cuts</text></g>
+</svg>

@@ -1,0 +1,13 @@
+---
+/** Values of samples between control limits. Slots: U (upper), M (centre), L (lower). */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 460 246" role="img" aria-label="Points scatter around a centre line. One point lies outside the upper control limit.">
+  <Defs />
+  <path d="M50 24 V220 H435" fill="none" stroke="#14232b" stroke-width="2" /><path d="M50 130 H430" fill="none" stroke="#9aa7ac" stroke-dasharray="5 4" /><path d="M50 58 H430 M50 202 H430" stroke="#b93a0a" stroke-width="1.5" /><path d="M80.0 130.0 L114.0 110.8 L148.0 144.4 L182.0 122.8 L216.0 101.2 L250.0 156.4 L284.0 134.8 L318.0 113.2 L352.0 142.0 L386.0 43.6 L420.0 120.4" fill="none" stroke="#2f6f8f" stroke-width="1.5" /><circle cx="80" cy="130" r="4" fill="#2f6f8f" /><circle cx="114" cy="111" r="4" fill="#2f6f8f" /><circle cx="148" cy="144" r="4" fill="#2f6f8f" /><circle cx="182" cy="123" r="4" fill="#2f6f8f" /><circle cx="216" cy="101" r="4" fill="#2f6f8f" /><circle cx="250" cy="156" r="4" fill="#2f6f8f" /><circle cx="284" cy="135" r="4" fill="#2f6f8f" /><circle cx="318" cy="113" r="4" fill="#2f6f8f" /><circle cx="352" cy="142" r="4" fill="#2f6f8f" /><circle cx="386" cy="44" r="4" fill="#b93a0a" /><circle cx="420" cy="120" r="4" fill="#2f6f8f" />
+  <g class="sym"><Sym s={l.U} x={42} y={62} anchor="end" /><Sym s={l.M} x={42} y={134} anchor="end" /><Sym s={l.L} x={42} y={206} anchor="end" /></g>
+  <g class="note"><text x="430" y="238" text-anchor="end">samples</text><text x="376" y="42" text-anchor="end">signal</text></g>
+</svg>

@@ -1,0 +1,128 @@
+calculation: mechanical/Y-4010
+cases:
+- id: Y-4010-V1
+  title: Spindle, column and part
+  kind: hand_calculation
+  source: 300·12·10 = 36, −500·11·4 = −22, 100·23·2 = −4.6 µm.
+  inputs:
+    members:
+    - length: 300 mm
+      expansion: 12e-6 1/K
+      temperature_rise: 10 delta_degC
+      sense: 1
+    - length: 500 mm
+      expansion: 11e-6 1/K
+      temperature_rise: 4 delta_degC
+      sense: -1
+    - length: 100 mm
+      expansion: 23e-6 1/K
+      temperature_rise: 2 delta_degC
+      sense: -1
+    allowed_error: 5 um
+  expect:
+    warnings:
+    - error_too_large
+    results:
+      error:
+        value: 9.4
+        unit: um
+        rel_tol: 1.0e-06
+      largest_growth:
+        value: 36.0
+        unit: um
+        rel_tol: 1.0e-06
+      largest_member:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      opposing:
+        value: 62.6
+        unit: um
+        rel_tol: 1.0e-06
+      warming_share:
+        value: 53.1914894
+        unit: percent
+        rel_tol: 1.0e-06
+- id: Y-4010-V2
+  title: Ball screw on a diameter
+  kind: hand_calculation
+  source: '600 mm, 5 K: 34.5 µm, twice on the diameter.'
+  inputs:
+    members:
+    - length: 600 mm
+      expansion: 11.5e-6 1/K
+      temperature_rise: 5 delta_degC
+    size_factor: '2'
+  expect:
+    no_warnings: true
+    results:
+      error:
+        value: 69.0
+        unit: um
+        rel_tol: 1.0e-06
+- id: Y-4010-V3
+  title: A member that cools
+  kind: hand_calculation
+  source: −3 K.
+  inputs:
+    members:
+    - length: 200 mm
+      expansion: 10e-6 1/K
+      temperature_rise: -3 delta_degC
+      sense: 1
+    - length: 100 mm
+      expansion: 10e-6 1/K
+      temperature_rise: 2 delta_degC
+      sense: 1
+  expect:
+    no_warnings: true
+    results:
+      error:
+        value: -4.0
+        unit: um
+        rel_tol: 1.0e-06
+      largest_growth:
+        value: -6.0
+        unit: um
+        rel_tol: 1.0e-06
+      opposing:
+        value: 8.0
+        unit: um
+        rel_tol: 1.0e-06
+- id: Y-4010-B1
+  title: Members that cancel
+  kind: boundary
+  source: Same growth against each other.
+  inputs:
+    members:
+    - length: 200 mm
+      expansion: 10e-6 1/K
+      temperature_rise: 5 delta_degC
+      sense: 1
+    - length: 200 mm
+      expansion: 10e-6 1/K
+      temperature_rise: 5 delta_degC
+      sense: -1
+    allowed_error: 1 um
+  expect:
+    no_warnings: true
+    results:
+      error:
+        value: 0.0
+        unit: um
+        abs_tol: 1.0e-06
+      opposing:
+        value: 20.0
+        unit: um
+        rel_tol: 1.0e-06
+- id: Y-4010-R1
+  title: Sense of two
+  kind: reject
+  source: Only −1 to 1.
+  inputs:
+    members:
+    - length: 200 mm
+      expansion: 10e-6 1/K
+      temperature_rise: 5 delta_degC
+      sense: 2
+  expect_error: out_of_scope

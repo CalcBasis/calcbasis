@@ -1,0 +1,100 @@
+calculation: mechanical/Y-8006
+cases:
+- id: Y-8006-V1
+  title: 2 h at 550 °C, wanted at 600 °C
+  kind: hand_calculation
+  source: P = 823.15·(14.3 + log 2).
+  inputs:
+    temperature: 550 degC
+    time: 2 hour
+    new_temperature: 600 degC
+    new_time: 4 hour
+  expect:
+    no_warnings: true
+    results:
+      parameter:
+        value: 12018.8378
+        unit: '1'
+        rel_tol: 1.0e-06
+      total_time:
+        value: 2.0
+        unit: hour
+        rel_tol: 1.0e-06
+      equivalent_time:
+        value: 0.291687383
+        unit: hour
+        rel_tol: 1.0e-06
+      equivalent_temperature:
+        value: 533.371907
+        unit: degC
+        rel_tol: 1.0e-06
+- id: Y-8006-V2
+  title: Two equal temperings
+  kind: hand_calculation
+  source: The times add at the same temperature.
+  inputs:
+    temperature: 600 degC
+    time: 1 hour
+    constant: 20
+    second_temperature: 600 degC
+    second_time: 3 hour
+  expect:
+    no_warnings: true
+    results:
+      total_time:
+        value: 4.0
+        unit: hour
+        rel_tol: 1.0e-06
+      parameter:
+        value: 17988.6887
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Y-8006-V3
+  title: Stress relief below the tempering temperature
+  kind: hand_calculation
+  source: 1 h at 500 °C adds little to 2 h at 600 °C.
+  inputs:
+    temperature: 600 degC
+    time: 2 hour
+    second_temperature: 500 degC
+    second_time: 1 hour
+  expect:
+    no_warnings: true
+    results:
+      total_time:
+        value: 2.02302776
+        unit: hour
+        rel_tol: 1.0e-06
+- id: Y-8006-B1
+  title: One hour
+  kind: boundary
+  source: The logarithm is zero.
+  inputs:
+    temperature: 726.85 degC
+    time: 1 hour
+  expect:
+    warnings:
+    - near_transformation
+    results:
+      parameter:
+        value: 14300.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Y-8006-R1
+  title: Equivalent far too cold
+  kind: reject
+  source: 2 h at 600 °C at 20 °C.
+  inputs:
+    temperature: 600 degC
+    time: 2 hour
+    new_temperature: 20 degC
+  expect_error: out_of_scope
+- id: Y-8006-R2
+  title: Second step without time
+  kind: reject
+  source: Only its temperature.
+  inputs:
+    temperature: 600 degC
+    time: 2 hour
+    second_temperature: 500 degC
+  expect_error: missing_input

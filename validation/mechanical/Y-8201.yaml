@@ -1,0 +1,112 @@
+calculation: mechanical/Y-8201
+cases:
+- id: Y-8201-V1
+  title: Laser track 20 x 1 mm
+  kind: hand_calculation
+  source: 20 mm³ per mm take 109.9 J; 4 kW at 50 % give 18.2 mm/s.
+  inputs:
+    density: 7850 kg/m**3
+    heat_capacity: 700 J/(kg*K)
+    mean_temperature: 1020 degC
+    shape: flat
+    width: 20 mm
+    depth: 1 mm
+    useful_share: 50 percent
+    power: 4 kW
+    heated_length: 10 mm
+  expect:
+    no_warnings: true
+    results:
+      speed_result:
+        value: 18.1983621
+        unit: mm/s
+        rel_tol: 1.0e-06
+      useful_power:
+        value: 2.0
+        unit: kW
+        rel_tol: 1.0e-06
+      track_energy:
+        value: 219.8
+        unit: kJ/m
+        rel_tol: 1.0e-06
+      heating_time:
+        value: 0.5495
+        unit: s
+        rel_tol: 1.0e-06
+      power_density:
+        value: 20.0
+        unit: W/mm**2
+        rel_tol: 1.0e-06
+- id: Y-8201-V2
+  title: Shaft of 40 mm, 3 mm deep
+  kind: hand_calculation
+  source: Ring area π/4·(40² − 34²) = 348.7 mm².
+  inputs:
+    density: 7850 kg/m**3
+    heat_capacity: 700 J/(kg*K)
+    mean_temperature: 1020 degC
+    shape: shaft
+    diameter: 40 mm
+    depth: 3 mm
+    useful_share: 60 percent
+    speed: 8 mm/s
+  expect:
+    no_warnings: true
+    results:
+      power_result:
+        value: 25.5493164
+        unit: kW
+        rel_tol: 1.0e-06
+      speed_result:
+        value: 8.0
+        unit: mm/s
+        rel_tol: 1.0e-06
+- id: Y-8201-B1
+  title: Heated to the centre
+  kind: boundary
+  source: 'Depth equal to the radius: full section.'
+  inputs:
+    density: 7850 kg/m**3
+    heat_capacity: 700 J/(kg*K)
+    mean_temperature: 1020 degC
+    shape: shaft
+    diameter: 20 mm
+    depth: 10 mm
+    useful_share: 100 percent
+    speed: 1 mm/s
+  expect:
+    no_warnings: true
+    results:
+      power_result:
+        value: 1.72630516
+        unit: kW
+        rel_tol: 1.0e-06
+- id: Y-8201-R1
+  title: Deeper than the radius
+  kind: reject
+  source: 12 mm in a 20 mm shaft.
+  inputs:
+    density: 7850 kg/m**3
+    heat_capacity: 700 J/(kg*K)
+    mean_temperature: 1020 degC
+    shape: shaft
+    diameter: 20 mm
+    depth: 12 mm
+    useful_share: 60 percent
+    speed: 8 mm/s
+  expect_error: out_of_scope
+- id: Y-8201-R2
+  title: Width of a shaft
+  kind: reject
+  source: A shaft has a diameter.
+  inputs:
+    density: 7850 kg/m**3
+    heat_capacity: 700 J/(kg*K)
+    mean_temperature: 1020 degC
+    shape: shaft
+    diameter: 20 mm
+    width: 5 mm
+    depth: 1 mm
+    useful_share: 60 percent
+    speed: 8 mm/s
+  expect_error: invalid_value

@@ -1,0 +1,125 @@
+calculation: mechanical/Y-3407
+cases:
+- id: Y-3407-V1
+  title: 4 × 3 parts of 200 × 100 mm
+  kind: hand_calculation
+  source: 'Kerf 0.3, spacing 5 mm: 7.2072 against 4.8078 m.'
+  inputs:
+    part_length: 200 mm
+    part_width: 100 mm
+    columns: '4'
+    rows: '3'
+    kerf: 0.3 mm
+    spacing: 5 mm
+    cutting_speed: 6 m/min
+    pierce_time: 0.5 s
+  expect:
+    no_warnings: true
+    results:
+      offset:
+        value: 0.15
+        unit: mm
+        rel_tol: 1.0e-06
+      separate_length:
+        value: 7.2144
+        unit: m
+        rel_tol: 1.0e-06
+      common_length:
+        value: 4.7093
+        unit: m
+        rel_tol: 1.0e-06
+      length_saving:
+        value: 34.7236083
+        unit: percent
+        rel_tol: 1.0e-06
+      common_starts:
+        value: 5.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      separate_time:
+        value: 1.3024
+        unit: min
+        rel_tol: 1.0e-06
+      common_time:
+        value: 0.82655
+        unit: min
+        rel_tol: 1.0e-06
+      sheet_saving:
+        value: 4.70985949
+        unit: percent
+        rel_tol: 1.0e-06
+- id: Y-3407-V2
+  title: A row of two
+  kind: hand_calculation
+  source: 7 lines of cut in place of 8.
+  inputs:
+    part_length: 100 mm
+    part_width: 100 mm
+    columns: '2'
+    rows: '1'
+    kerf: 1 mm
+    spacing: 10 mm
+    cutting_speed: 1 m/min
+  expect:
+    no_warnings: true
+    results:
+      separate_length:
+        value: 0.808
+        unit: m
+        rel_tol: 1.0e-06
+      common_length:
+        value: 0.707
+        unit: m
+        rel_tol: 1.0e-06
+      length_saving:
+        value: 12.5
+        unit: percent
+        rel_tol: 1.0e-06
+      common_starts:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      sheet_saving:
+        value: 4.28571429
+        unit: percent
+        rel_tol: 1.0e-06
+- id: Y-3407-B1
+  title: One part
+  kind: boundary
+  source: Nothing to share.
+  inputs:
+    part_length: 100 mm
+    part_width: 50 mm
+    columns: '1'
+    rows: '1'
+    kerf: 1 mm
+    spacing: 10 mm
+    cutting_speed: 1 m/min
+  expect:
+    no_warnings: true
+    results:
+      length_saving:
+        value: 0.0
+        unit: percent
+        abs_tol: 1.0e-06
+      sheet_saving:
+        value: 0.0
+        unit: percent
+        abs_tol: 1.0e-06
+      common_starts:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Y-3407-R1
+  title: Spacing below the kerf
+  kind: reject
+  source: 0.5 mm with a 1 mm kerf.
+  inputs:
+    part_length: 100 mm
+    part_width: 50 mm
+    columns: '2'
+    rows: '1'
+    kerf: 1 mm
+    spacing: 0.5 mm
+    cutting_speed: 1 m/min
+  expect_error: out_of_scope

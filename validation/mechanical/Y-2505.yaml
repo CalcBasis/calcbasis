@@ -1,0 +1,107 @@
+calculation: mechanical/Y-2505
+cases:
+- id: Y-2505-V1
+  title: 3 mm feed with an 80 mm hob
+  kind: hand_calculation
+  source: 40 − √(1600 − 2.25) = 28.1 µm, times sin 20°.
+  inputs:
+    hob_diameter: 80 mm
+    feed: 3 mm
+    module: 3 mm
+    gear_teeth: '40'
+    gashes: '12'
+  expect:
+    no_warnings: true
+    results:
+      flank_marks:
+        value: 9.6227007
+        unit: um
+        rel_tol: 1.0e-08
+      root_marks:
+        value: 28.1348947
+        unit: um
+        rel_tol: 1.0e-08
+      mark_spacing:
+        value: 3.0
+        unit: mm
+        rel_tol: 1.0e-06
+      profile_facets:
+        value: 0.439531707
+        unit: um
+        rel_tol: 1.0e-06
+- id: Y-2505-V2
+  title: Feed for 5 µm on a 30° helical gear
+  kind: hand_calculation
+  source: '70 mm hob: the marks may be 2.02 mm apart.'
+  inputs:
+    hob_diameter: 70 mm
+    allowed_depth: 5 um
+    module: 2 mm
+    gear_teeth: '25'
+    helix_angle: 30 deg
+    hob_starts: '2'
+    gashes: '10'
+  expect:
+    no_warnings: true
+    results:
+      feed_result:
+        value: 1.75195704
+        unit: mm
+        rel_tol: 1.0e-06
+      flank_marks:
+        value: 5.0
+        unit: um
+        rel_tol: 1.0e-06
+      mark_spacing:
+        value: 2.02298574
+        unit: mm
+        rel_tol: 1.0e-06
+      profile_facets:
+        value: 2.70048281
+        unit: um
+        rel_tol: 1.0e-06
+- id: Y-2505-V3
+  title: Facets from two tangents of the involute
+  kind: cross_check
+  source: 'Module 5, 20 teeth, 9 gashes: corner between neighbouring tangents, exact geometry.'
+  inputs:
+    hob_diameter: 100 mm
+    feed: 2 mm
+    module: 5 mm
+    gear_teeth: '20'
+    gashes: '9'
+  expect:
+    no_warnings: true
+    results:
+      profile_facets:
+        value: 2.6051293
+        unit: um
+        rel_tol: 0.003
+- id: Y-2505-B1
+  title: Feed as large as the hob
+  kind: boundary
+  source: The arc of a whole half circle.
+  inputs:
+    hob_diameter: 20 mm
+    feed: 20 mm
+    module: 1 mm
+    gear_teeth: '20'
+    gashes: '8'
+  expect:
+    no_warnings: true
+    results:
+      root_marks:
+        value: 10000.0
+        unit: um
+        rel_tol: 1.0e-06
+- id: Y-2505-R1
+  title: Depth in the wrong unit
+  kind: reject
+  source: 30 mm with a 40 mm hob.
+  inputs:
+    hob_diameter: 40 mm
+    allowed_depth: 30 mm
+    module: 2 mm
+    gear_teeth: '25'
+    gashes: '10'
+  expect_error: out_of_scope

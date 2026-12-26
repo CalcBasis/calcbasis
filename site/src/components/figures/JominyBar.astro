@@ -1,0 +1,14 @@
+---
+/** End quench bar over its hardness curve. Slots: J0 (at the end), Jx (at the distance), x (distance). */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 460 284" role="img" aria-label="A bar is quenched at one end by water. Its hardness falls with the distance from that end.">
+  <Defs />
+  <rect x="70" y="196" width="340" height="44" fill="#dde3e6" stroke="#14232b" stroke-width="2" /><g stroke="#2f6f8f" stroke-width="1.5" fill="none"><line x1="20" y1="206" x2="66" y2="206" marker-end="url(#ah)" /><line x1="20" y1="218" x2="66" y2="218" marker-end="url(#ah)" /><line x1="20" y1="230" x2="66" y2="230" marker-end="url(#ah)" /></g><path d="M70 24 V176 H425" fill="none" stroke="#14232b" stroke-width="2" /><path d="M71.0 60.0 L79.5 60.4 L88.0 61.6 L96.4 63.4 L104.9 65.8 L113.4 68.8 L121.8 72.4 L130.3 76.4 L138.8 80.9 L147.3 85.6 L155.8 90.7 L164.2 95.9 L172.7 101.2 L181.2 106.5 L189.7 111.8 L198.1 117.0 L206.6 122.0 L215.1 126.8 L223.6 131.4 L232.0 135.7 L240.5 139.8 L249.0 143.5 L257.4 146.9 L265.9 150.0 L274.4 152.8 L282.9 155.3 L291.4 157.5 L299.8 159.5 L308.3 161.2 L316.8 162.7 L325.2 163.9 L333.7 165.0 L342.2 165.9 L350.7 166.7 L359.1 167.3 L367.6 167.9 L376.1 168.3 L384.6 168.6 L393.1 168.9 L401.5 169.2 L410.0 169.4" fill="none" stroke="#2f6f8f" stroke-width="2.5" />
+  {l.Jx && <g><path d="M210 124 V196 M70 124 H210" fill="none" stroke="#9aa7ac" stroke-dasharray="5 4" /><circle cx="210" cy="124" r="4" fill="#2f6f8f" /></g>}{l.x && <g><g stroke="#3a4a52" stroke-width="1" fill="none"><path d="M70 242 V278 M210 242 V278" /><line x1="72" y1="271" x2="208" y2="271" marker-start="url(#ah)" marker-end="url(#ah)" /></g></g>}
+  <g class="sym"><Sym s={l.J0} x={62} y={64} anchor="end" /><Sym s={l.Jx} x={62} y={128} anchor="end" /><Sym s={l.x} x={140} y={263} anchor="middle" /></g>
+  <g class="note"><text x="240" y="223" text-anchor="middle">bar</text><text x="420" y="192" text-anchor="end">distance</text><text x="78" y="34">hardness</text><text x="20" y="196">water</text></g>
+</svg>

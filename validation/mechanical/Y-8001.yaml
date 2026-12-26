@@ -1,0 +1,236 @@
+calculation: mechanical/Y-8001
+cases:
+- id: Y-8001-V1
+  title: 0.40 % carbon, 0.85 % manganese, 1 % chromium, 0.2 % molybdenum
+  kind: hand_calculation
+  source: All eight formulae by hand from the list of the source.
+  inputs:
+    carbon: 0.4 percent
+    manganese: 0.85 percent
+    silicon: 0.25 percent
+    chromium: 1 percent
+    molybdenum: 0.2 percent
+  expect:
+    no_warnings: true
+    results:
+      payson_savage:
+        value: 311.111111
+        unit: degC
+        rel_tol: 1.0e-06
+      carapella:
+        value: 308.872242
+        unit: degC
+        rel_tol: 1.0e-06
+      rowland_lyle:
+        value: 304.444444
+        unit: degC
+        rel_tol: 1.0e-06
+      grange_stewart:
+        value: 315.833333
+        unit: degC
+        rel_tol: 1.0e-06
+      nehrenberg:
+        value: 323.333333
+        unit: degC
+        rel_tol: 1.0e-06
+      steven_haynes:
+        value: 322.15
+        unit: degC
+        rel_tol: 1.0e-06
+      andrews_linear:
+        value: 330.36
+        unit: degC
+        rel_tol: 1.0e-06
+      andrews_product:
+        value: 327.27
+        unit: degC
+        rel_tol: 1.0e-06
+      mean_temperature:
+        value: 317.921808
+        unit: degC
+        rel_tol: 1.0e-06
+      lowest:
+        value: 304.444444
+        unit: degC
+        rel_tol: 1.0e-06
+      highest:
+        value: 330.36
+        unit: degC
+        rel_tol: 1.0e-06
+- id: Y-8001-V2
+  title: Nickel chromium molybdenum steel
+  kind: hand_calculation
+  source: 0.4 C, 0.7 Mn, 0.25 Si, 1.8 Ni, 0.8 Cr, 0.25 Mo.
+  inputs:
+    carbon: 0.4 percent
+    manganese: 0.7 percent
+    silicon: 0.25 percent
+    nickel: 1.8 percent
+    chromium: 0.8 percent
+    molybdenum: 0.25 percent
+  expect:
+    no_warnings: true
+    results:
+      payson_savage:
+        value: 291.111111
+        unit: degC
+        rel_tol: 1.0e-06
+      carapella:
+        value: 291.04327
+        unit: degC
+        rel_tol: 1.0e-06
+      rowland_lyle:
+        value: 284.444444
+        unit: degC
+        rel_tol: 1.0e-06
+      grange_stewart:
+        value: 293.055556
+        unit: degC
+        rel_tol: 1.0e-06
+      nehrenberg:
+        value: 302.222222
+        unit: degC
+        rel_tol: 1.0e-06
+      steven_haynes:
+        value: 298.85
+        unit: degC
+        rel_tol: 1.0e-06
+      andrews_linear:
+        value: 305.105
+        unit: degC
+        rel_tol: 1.0e-06
+      andrews_product:
+        value: 303.073
+        unit: degC
+        rel_tol: 1.0e-06
+      mean_temperature:
+        value: 296.113075
+        unit: degC
+        rel_tol: 1.0e-06
+      lowest:
+        value: 284.444444
+        unit: degC
+        rel_tol: 1.0e-06
+      highest:
+        value: 305.105
+        unit: degC
+        rel_tol: 1.0e-06
+- id: Y-8001-V3
+  title: Tungsten and cobalt
+  kind: hand_calculation
+  source: Only the formulae with these elements move.
+  inputs:
+    carbon: 0.3 percent
+    manganese: 0.5 percent
+    tungsten: 1 percent
+    cobalt: 1 percent
+  expect:
+    no_warnings: true
+    results:
+      payson_savage:
+        value: 376.111111
+        unit: degC
+        rel_tol: 1.0e-06
+      carapella:
+        value: 421.128222
+        unit: degC
+        rel_tol: 1.0e-06
+      rowland_lyle:
+        value: 371.111111
+        unit: degC
+        rel_tol: 1.0e-06
+      grange_stewart:
+        value: 410.0
+        unit: degC
+        rel_tol: 1.0e-06
+      nehrenberg:
+        value: 392.222222
+        unit: degC
+        rel_tol: 1.0e-06
+      steven_haynes:
+        value: 402.3
+        unit: degC
+        rel_tol: 1.0e-06
+      andrews_linear:
+        value: 396.9
+        unit: degC
+        rel_tol: 1.0e-06
+      andrews_product:
+        value: 384.905
+        unit: degC
+        rel_tol: 1.0e-06
+      mean_temperature:
+        value: 394.334708
+        unit: degC
+        rel_tol: 1.0e-06
+      lowest:
+        value: 371.111111
+        unit: degC
+        rel_tol: 1.0e-06
+      highest:
+        value: 421.128222
+        unit: degC
+        rel_tol: 1.0e-06
+- id: Y-8001-B1
+  title: Carbon steel of 1.2 %
+  kind: boundary
+  source: End of the range; the formulae differ widely.
+  inputs:
+    carbon: 1.2 percent
+    manganese: 0.3 percent
+  expect:
+    warnings:
+    - formulae_disagree
+    results:
+      payson_savage:
+        value: 108.888889
+        unit: degC
+        rel_tol: 1.0e-06
+      carapella:
+        value: 110.146844
+        unit: degC
+        rel_tol: 1.0e-06
+      rowland_lyle:
+        value: 88.8888889
+        unit: degC
+        rel_tol: 1.0e-06
+      grange_stewart:
+        value: 92.7777778
+        unit: degC
+        rel_tol: 1.0e-06
+      nehrenberg:
+        value: 128.888889
+        unit: degC
+        rel_tol: 1.0e-06
+      steven_haynes:
+        value: -17.7
+        unit: degC
+        rel_tol: 1.0e-06
+      andrews_linear:
+        value: 22.28
+        unit: degC
+        rel_tol: 1.0e-06
+      andrews_product:
+        value: 255.14
+        unit: degC
+        rel_tol: 1.0e-06
+      mean_temperature:
+        value: 98.6639111
+        unit: degC
+        rel_tol: 1.0e-06
+      lowest:
+        value: -17.7
+        unit: degC
+        rel_tol: 1.0e-06
+      highest:
+        value: 255.14
+        unit: degC
+        rel_tol: 1.0e-06
+- id: Y-8001-R1
+  title: Too much carbon
+  kind: reject
+  source: 2 %.
+  inputs:
+    carbon: 2 percent
+    manganese: 0.5 percent
+  expect_error: out_of_scope
