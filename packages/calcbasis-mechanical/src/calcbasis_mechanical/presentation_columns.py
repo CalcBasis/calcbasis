@@ -21,10 +21,11 @@ COLUMN_GROUPS = {
         "name_zh": "精馏过程计算",
         "description": (
             "Columns and stills beyond the standard design: balances and feed condition, several feeds "
-            "and side draws, partial condensers and cold reflux, the order of columns for a mixture, live "
+            "and side draws, actual trays with the Murphree efficiency, the least reflux of an inflected "
+            "equilibrium, partial condensers and cold reflux, the order of columns for a mixture, live "
             "steam, the products of an existing column, the split of a feed with many components, solvent "
-            "swap, pressure swing, steam, vacuum and molecular distillation, and batch stills and columns "
-            "with their heat and time."
+            "swap, pressure swing, steam and vacuum distillation, and batch stills and columns with their "
+            "heat and time."
         ),
     },
     "absorption-stripping": {
@@ -44,8 +45,10 @@ COLUMN_GROUPS = {
         "name_zh": "气体净化与水的吹脱",
         "description": (
             "Circulation of amine solutions for carbon dioxide and hydrogen sulfide, the exchanger "
-            "between lean and rich solution, the heat for the regeneration of amine and glycol, hot gas "
-            "in a wet scrubber, and air stripping of volatile substances from water."
+            "between lean and rich solution, the heat for the regeneration of amine and glycol, alkali "
+            "and waste water of acid gas scrubbers, limestone scrubbers for flue gas with their gypsum, "
+            "tower and slurry tank, hot gas in a wet scrubber, and air stripping of volatile substances "
+            "from water with its off-gas."
         ),
     },
     "column-energy": {
@@ -1364,6 +1367,254 @@ COLUMNS = {
             r"r_d = \frac{\Delta p_1 - \Delta p_l}{\Delta p_e - \Delta p_l}",
             r"\varphi_f = \frac{1}{\sqrt{r_d}}, \quad \varphi_b = 1 - \varphi_f",
             r"n_F = \frac{\ln [(\Delta p_2 - \Delta p_l) / (\Delta p_1 - \Delta p_l)]}{\ln (F_2 / F_1)}",
+        ],
+    },
+    "mechanical/X-2008": {
+        "group": "distillation-methods",
+        "slug": "x-2008-actual-trays-murphree",
+        "featured_case": "X-2008-V1",
+        "guidance": (
+            "Use this once a tray efficiency is known, to find the actual trays and the tray for the "
+            "feed. mechanical/S-4012 gives the ideal stages, mechanical/X-3208 the efficiency from "
+            "samples of a running column."
+        ),
+        "formulas_latex": [
+            r"y^* = \frac{\alpha x}{1 + (\alpha - 1) x}",
+            r"\text{above the feed: } y_o = \frac{R x + x_D}{R + 1}",
+            r"\text{below the feed: } y_o = x_W + \frac{y_j - x_W}{x_j - x_W} (x - x_W)",
+            r"y_n = y_o(x_n) + E \, [y^*(x_n) - y_o(x_n)]",
+            r"y_{n+1} = y_o(x_n)",
+            r"E_O = \frac{N_I}{N_A}",
+        ],
+    },
+    "mechanical/X-2010": {
+        "group": "distillation-methods",
+        "slug": "x-2010-minimum-reflux-tangent-pinch",
+        "featured_case": "X-2010-V1",
+        "guidance": (
+            "Use this for ethanol and water and other mixtures with an inflected curve, where the formula "
+            "for the feed gives a reflux that does not work. Make the table with mechanical/X-1201 or "
+            "from measured data."
+        ),
+        "formulas_latex": [
+            r"(1 - q) y = x_F - q x",
+            r"R_F = \frac{x_D - y_F}{y_F - x_F^*}",
+            r"s = \max_{x} \frac{x_D - y(x)}{x_D - x}",
+            r"R_m = \frac{s}{1 - s}",
+            r"y_{\text{lower}}(x) \le y(x), \quad x_W \le x \le x_F^*",
+            r"R = f_R R_m",
+        ],
+    },
+    "mechanical/X-3202": {
+        "group": "tray-columns",
+        "slug": "x-3202-absorber-tray-efficiency",
+        "featured_case": "X-3202-V1",
+        "guidance": (
+            "Use this for a first estimate of the trays in an absorber or stripper after "
+            "mechanical/S-4108 or mechanical/X-5001 has given the ideal stages. For distillation take "
+            "mechanical/S-4010."
+        ),
+        "formulas_latex": [
+            r"\Phi = \frac{K M_L \mu_L}{0.062428\, \rho_L}",
+            r"\log_{10} E = 1.597 - 0.199 \log_{10} \Phi - 0.0896 \, (\log_{10} \Phi)^2",
+            r"E_O = \frac{E}{100}",
+            r"N_a = \frac{N_i}{E_O}",
+        ],
+    },
+    "mechanical/X-3203": {
+        "group": "tray-columns",
+        "slug": "x-3203-point-tray-efficiency",
+        "featured_case": "X-3203-V1",
+        "guidance": (
+            "Use this to carry an efficiency from a small test column, where the liquid is mixed, to a "
+            "wide tray, where it is not. The transfer units come from a correlation or from tests."
+        ),
+        "formulas_latex": [
+            r"\frac{1}{N_{\mathrm{OG}}} = \frac{1}{N_G} + \frac{\lambda}{N_L}",
+            r"E_P = 1 - e^{-N_{\mathrm{OG}}}",
+            r"\text{mixed: } E_M = E_P",
+            r"\text{plug: } E_M = \frac{e^{\lambda E_P} - 1}{\lambda}",
+            r"\eta = \frac{\mathrm{Pe}}{2} \left( \sqrt{1 + \frac{4 \lambda E_P}{\mathrm{Pe}}} - 1 \right)",
+            r"\frac{E_M}{E_P} = \frac{1 - e^{-(\eta + \mathrm{Pe})}}{(\eta + \mathrm{Pe}) \left( 1 + \frac{\eta + \mathrm{Pe}}{\eta} \right)} + \frac{e^{\eta} - 1}{\eta \left( 1 + \frac{\eta}{\eta + \mathrm{Pe}} \right)}",
+            r"E_O = \frac{\ln [1 + E_M (\lambda - 1)]}{\ln \lambda}",
+        ],
+    },
+    "mechanical/X-4001": {
+        "group": "packed-columns",
+        "slug": "x-4001-packing-liquid-holdup",
+        "featured_case": "X-4001-V1",
+        "guidance": (
+            "Use this for the weight of the liquid on the supports, for the time that a reaction or a "
+            "stripping has, and for the free volume left to the gas. For structured packing with known "
+            "channels see also mechanical/S-4110."
+        ),
+        "formulas_latex": [
+            r"u_L = \frac{4 m_L}{\pi D^2 \rho_L}",
+            r"\mathrm{Re}_L = \frac{u_L \rho_L}{a \mu_L}, \quad \mathrm{Fr}_L = \frac{u_L^2 a}{g}",
+            r"r_h = C_h \mathrm{Re}_L^{0.15} \mathrm{Fr}_L^{0.1} \quad (\mathrm{Re}_L < 5)",
+            r"r_h = 0.85\, C_h \mathrm{Re}_L^{0.25} \mathrm{Fr}_L^{0.1} \quad (\mathrm{Re}_L \ge 5)",
+            r"h_L = \left( \frac{12\, \mathrm{Fr}_L}{\mathrm{Re}_L} \right)^{1/3} r_h^{2/3}, \quad \varepsilon_G = \varepsilon - h_L",
+            r"m_B = h_L \rho_L Z \frac{\pi D^2}{4}, \quad \tau = \frac{h_L Z}{u_L}",
+        ],
+    },
+    "mechanical/X-4002": {
+        "group": "packed-columns",
+        "slug": "x-4002-loading-flooding-velocity",
+        "featured_case": "X-4002-V1",
+        "guidance": (
+            "Use this for the diameter of a packed column when the maker gives the constant of the "
+            "packing. Compare it with mechanical/S-4101 and mechanical/S-4102, which use other data of "
+            "the packing."
+        ),
+        "formulas_latex": [
+            r"F_{\mathrm{LV}} = \frac{m_L}{m_V} \sqrt{\frac{\rho_V}{\rho_L}}",
+            r"\psi_S = \frac{g}{C^2} \left[ F_{\mathrm{LV}} \left( \frac{\mu_L}{\mu_V} \right)^{0.4} \right]^{-2n}",
+            r"F_{\mathrm{LV}} \le 0.4: \ C = C_S, \ n = -0.326",
+            r"F_{\mathrm{LV}} > 0.4: \ C = 0.695 \left( \frac{\mu_L}{\mu_V} \right)^{0.1588} C_S, \ n = -0.723",
+            r"\xi = \frac{12 \mu_L u_{\mathrm{SL}}}{g \rho_L}, \quad u_{\mathrm{SL}} = u_S \frac{m_L \rho_V}{m_V \rho_L}",
+            r"u_S = \sqrt{\frac{g}{\psi_S}} \left( \frac{\varepsilon}{a^{1/6}} - a^{1/2} \xi^{1/3} \right) \xi^{1/6} \sqrt{\frac{\rho_L}{\rho_V}}",
+            r"u_F = \frac{u_S}{0.7}",
+            r"D_f = \sqrt{\frac{4 m_V}{\pi f u_F \rho_V}}",
+        ],
+    },
+    "mechanical/X-4003": {
+        "group": "packed-columns",
+        "slug": "x-4003-packing-pressure-drop-wall",
+        "featured_case": "X-4003-V1",
+        "guidance": (
+            "Use this when the maker gives C_h and C_P for the packing, and for narrow test columns, "
+            "where the wall matters. Without these constants take mechanical/S-4102 or mechanical/S-4103."
+        ),
+        "formulas_latex": [
+            r"d_P = \frac{6 (1 - \varepsilon)}{a}",
+            r"\frac{1}{K_W} = 1 + \frac{2}{3} \frac{d_P}{(1 - \varepsilon) D}",
+            r"\mathrm{Re}_V = \frac{u_V d_P \rho_V K_W}{(1 - \varepsilon) \mu_V}",
+            r"\psi_0 = C_P \left( \frac{64}{\mathrm{Re}_V} + \frac{1.8}{\mathrm{Re}_V^{0.08}} \right)",
+            r"p_d = \psi_0 \frac{a}{\varepsilon^3} \frac{\rho_V u_V^2}{2} \frac{1}{K_W}",
+            r"r_w = \left( \frac{\varepsilon}{\varepsilon - h_L} \right)^{3/2} \exp \left( \frac{13300\, \mathrm{Fr}_L^{1/2}}{a^{3/2}} \right)",
+            r"p_w = r_w p_d, \quad p_b = p_w Z",
+        ],
+    },
+    "mechanical/X-4011": {
+        "group": "packed-columns",
+        "slug": "x-4011-packed-column-operating-range",
+        "featured_case": "X-4011-V1",
+        "guidance": (
+            "Use this to tell the operators how far the column can go down before the packing runs dry, "
+            "and what the distributor costs in range. Below the lowest load, raise the reflux."
+        ),
+        "formulas_latex": [
+            r"f = \frac{u_V}{u_F}",
+            r"l_1 = \min \left( \frac{f_m}{f}, h_d \right)",
+            r"l_2 = \max \left( \frac{B_m}{B}, l_d \right)",
+            r"r_T = \frac{l_1}{l_2}",
+            r"r_L = \max \left( 1, \frac{B_m}{B\, l_d} \right)",
+        ],
+    },
+    "mechanical/X-4102": {
+        "group": "packed-columns",
+        "slug": "x-4102-packing-transfer-unit-height",
+        "featured_case": "X-4102-V1",
+        "guidance": (
+            "Use this for the height of a packing when neither a test nor the maker gives the height of a "
+            "transfer unit. The number of units comes from mechanical/S-4107 or mechanical/X-5003, the "
+            "diffusion coefficients from mechanical/X-1105 and mechanical/X-1107."
+        ),
+        "formulas_latex": [
+            r"d_h = \frac{4 \varepsilon}{a}",
+            r"r_a = 1.5\, (a d_h)^{-0.5}\, \mathrm{Re}_h^{-0.2}\, \mathrm{We}_h^{0.75}\, \mathrm{Fr}_h^{-0.45}",
+            r"\mathrm{Re}_h = \frac{u_L d_h \rho_L}{\mu_L}, \quad \mathrm{We}_h = \frac{u_L^2 \rho_L d_h}{\sigma}, \quad \mathrm{Fr}_h = \frac{u_L^2}{g d_h}",
+            r"H_G = \frac{1}{C_V} (\varepsilon - h_L)^{1/2} \left( \frac{4 \varepsilon}{a^4} \right)^{1/2} \mathrm{Re}_V^{-3/4}\, \mathrm{Sc}_V^{-1/3} \frac{u_V a}{D_V a_P}",
+            r"\mathrm{Re}_V = \frac{u_V \rho_V}{a \mu_V}, \quad \mathrm{Sc}_V = \frac{\mu_V}{\rho_V D_V}",
+            r"H_L = \frac{1}{C_L} \left( \frac{1}{12} \right)^{1/6} \left( \frac{4 h_L \varepsilon}{D_L a u_L} \right)^{1/2} \frac{u_L}{a} \frac{a}{a_P}",
+            r"H_{\mathrm{OG}} = H_G + \lambda H_L, \quad Z = H_{\mathrm{OG}} N_{\mathrm{OG}}",
+            r"k_{\mathrm{Ga}} = \frac{u_V}{H_G}, \quad k_{\mathrm{La}} = \frac{u_L}{H_L}",
+        ],
+    },
+    "mechanical/X-6101": {
+        "group": "gas-treating",
+        "slug": "x-6101-acid-gas-scrubber-alkali",
+        "featured_case": "X-6101-V1",
+        "guidance": (
+            "Use this for the running cost of a wet scrubber and for the size of its dosing and waste "
+            "water lines. For sulfur dioxide with limestone take mechanical/X-6103."
+        ),
+        "formulas_latex": [
+            r"n_A = G y_1 \eta, \quad m_A = n_A M_A",
+            r"m_B = f_A n_A z \frac{M_B}{z_B}",
+            r"m_S = n_A \frac{M_S}{n_S}",
+            r"m_W = \frac{m_S}{w_S}",
+            r"m_F = m_E + m_W - m_S - (m_L - m_B), \quad m_L = \frac{m_B}{w_A}",
+            r"m_a = m_B \tau_a",
+        ],
+    },
+    "mechanical/X-6103": {
+        "group": "gas-treating",
+        "slug": "x-6103-limestone-scrubber-balance",
+        "featured_case": "X-6103-V1",
+        "guidance": (
+            "Use this for the storage of limestone, the gypsum filter and the water supply. The "
+            "evaporation, the largest part of the water, comes from mechanical/X-6107."
+        ),
+        "formulas_latex": [
+            r"\mathrm{SO_2 + CaCO_3 + \tfrac{1}{2} O_2 + 2\, H_2O \to CaSO_4 \cdot 2 H_2O + CO_2}",
+            r"m_2 = \eta m_1, \quad n = \frac{m_2}{64.06}",
+            r"m_K = \frac{r_C \, n \cdot 100.09}{w_C}",
+            r"m_G = 172.17\, n, \quad m_R = m_K - 100.09\, n",
+            r"m_P = \frac{m_G + m_R}{1 - w_W}, \quad w_G = \frac{m_G}{m_G + m_R}",
+            r"m_{\mathrm{CO2}} = 44.01\, n, \quad m_L = f_L n \frac{16.00}{0.2314}",
+            r"m_A = \frac{m_{\mathrm{Cl}}}{w_{\mathrm{Cl}}} - w_W m_P",
+            r"m_F = m_E + 36.03\, n + w_W m_P + m_A",
+        ],
+    },
+    "mechanical/X-6105": {
+        "group": "gas-treating",
+        "slug": "x-6105-scrubber-transfer-units",
+        "featured_case": "X-6105-V1",
+        "guidance": (
+            "Use this to judge how many pumps can be switched off at part load, or what more liquid would "
+            "bring. The exponent comes from two tests of the same tower."
+        ),
+        "formulas_latex": [
+            r"N_0 = -\ln (1 - \eta_0)",
+            r"a_{\mathrm{l1}} = \frac{\ln (N_2 / N_0)}{\ln (l_1 / l_0)}, \quad N_2 = -\ln (1 - \eta_1)",
+            r"N_1 = N_0 \left( \frac{l}{l_0} \right)^{a_{\mathrm{l1}}} r_u^{a_u}",
+            r"\eta = 1 - e^{-N_1}",
+            r"N_w = -\ln (1 - \eta_w)",
+            r"l_w = l_0 \left( \frac{N_w}{N_0 r_u^{a_u}} \right)^{1 / a_{\mathrm{l1}}}",
+        ],
+    },
+    "mechanical/X-6106": {
+        "group": "gas-treating",
+        "slug": "x-6106-spray-scrubber-tower-size",
+        "featured_case": "X-6106-V1",
+        "guidance": (
+            "Use this for a first layout of the tower, its pumps and the tank below it. Take the gas flow "
+            "at the saturated state from mechanical/X-6107, not that at the inlet."
+        ),
+        "formulas_latex": [
+            r"A = \frac{V_G}{u}, \quad D = \sqrt{\frac{4 A}{\pi}}",
+            r"V_L = l V_G, \quad V_P = \frac{V_L}{n_P}, \quad B = \frac{V_L}{A}",
+            r"\tau_G = \frac{h_S}{u}",
+            r"V_1 = V_L \tau_L",
+            r"V_2 = \frac{m_P \tau_S}{w_S \rho_S}",
+            r"V_T = \max (V_1, V_2), \quad h_T = \frac{4 V_T}{\pi D_T^2}",
+        ],
+    },
+    "mechanical/X-6310": {
+        "group": "gas-treating",
+        "slug": "x-6310-stripper-off-gas",
+        "featured_case": "X-6310-V1",
+        "guidance": (
+            "Use this after mechanical/X-6303 or mechanical/S-4107 to see if the air of a stripper needs "
+            "treatment, for example with activated carbon, and how good it must be."
+        ),
+        "formulas_latex": [
+            r"m_A = Q_W C_1 \eta, \quad r_V = \frac{Q_G}{Q_W}",
+            r"c_1 = \frac{m_A}{Q_G}",
+            r"y_1 = \frac{c_1 R T}{M P}",
+            r"c_2 = c_1 (1 - \eta_T), \quad m_2 = m_A (1 - \eta_T), \quad m_a = m_2 \tau_a",
+            r"\eta_n = \max \left( 0,\ 1 - \frac{c_G}{c_1},\ 1 - \frac{m_G}{m_A} \right)",
         ],
     },
 }
