@@ -1,0 +1,171 @@
+calculation: mechanical/Z-1105
+cases:
+- id: Z-1105-V1
+  title: Three belts with 720 t/h
+  kind: hand_calculation
+  source: 200 kg/s; the first belt coasts 6 s longer than the second and gives off 600 kg more.
+  inputs:
+    conveyors: &id001
+    - length: 200 m
+      speed: 2 m/s
+      start_time: 8 s
+      stop_time: 12 s
+    - length: 500 m
+      speed: 2.5 m/s
+      start_time: 20 s
+      stop_time: 6 s
+    - length: 100 m
+      speed: 2 m/s
+      start_time: 5 s
+      stop_time: 10 s
+    mass_flow: 720 t/h
+    start_delay: 3 s
+    room: 800 kg
+  expect:
+    no_warnings: true
+    results:
+      start_time:
+        value: 39.0
+        unit: s
+        rel_tol: 1.0e-06
+      clear_time:
+        value: 350.0
+        unit: s
+        rel_tol: 1.0e-06
+      running_mass:
+        value: 70.0
+        unit: t
+        rel_tol: 1.0e-06
+      worst_transfer:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      surplus:
+        value: 600.0
+        unit: kg
+        rel_tol: 1.0e-06
+      total_surplus:
+        value: 600.0
+        unit: kg
+        rel_tol: 1.0e-06
+      longest_stop_ahead:
+        value: 14.0
+        unit: s
+        rel_tol: 1.0e-06
+- id: Z-1105-V2
+  title: Four belts, two transfers pile up
+  kind: cross_check
+  source: Arriving and leaving flow are summed over small steps of time.
+  inputs:
+    conveyors:
+    - length: 100 m
+      speed: 1.6 m/s
+      start_time: 5 s
+      stop_time: 15 s
+    - length: 100 m
+      speed: 1.6 m/s
+      start_time: 5 s
+      stop_time: 9 s
+    - length: 100 m
+      speed: 1.6 m/s
+      start_time: 5 s
+      stop_time: 4 s
+    - length: 100 m
+      speed: 1.6 m/s
+      start_time: 5 s
+      stop_time: 7 s
+    mass_flow: 360 t/h
+  expect:
+    no_warnings: true
+    results:
+      start_time:
+        value: 20.0
+        unit: s
+        rel_tol: 1.0e-06
+      surplus:
+        value: 300.0
+        unit: kg
+        rel_tol: 1.0e-06
+      total_surplus:
+        value: 550.0
+        unit: kg
+        rel_tol: 1.0e-06
+      worst_transfer:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Z-1105-B1
+  title: Stopping times rise along the line
+  kind: boundary
+  source: Nothing piles up.
+  inputs:
+    conveyors:
+    - length: 200 m
+      speed: 2 m/s
+      start_time: 8 s
+      stop_time: 5 s
+    - length: 500 m
+      speed: 2.5 m/s
+      start_time: 20 s
+      stop_time: 6 s
+    - length: 100 m
+      speed: 2 m/s
+      start_time: 5 s
+      stop_time: 10 s
+    mass_flow: 720 t/h
+    start_delay: 3 s
+    room: 800 kg
+  expect:
+    no_warnings: true
+    results:
+      surplus:
+        value: 0.0
+        unit: kg
+        abs_tol: 1.0e-06
+      worst_transfer:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-06
+      total_surplus:
+        value: 0.0
+        unit: kg
+        abs_tol: 1.0e-06
+- id: Z-1105-B2
+  title: Chute too small
+  kind: boundary
+  source: '600 kg do not fit into 400 kg: 10 s would do.'
+  inputs:
+    conveyors: *id001
+    mass_flow: 720 t/h
+    start_delay: 3 s
+    room: 400 kg
+  expect:
+    warnings:
+    - transfer_blocks
+    results:
+      surplus:
+        value: 600.0
+        unit: kg
+        rel_tol: 1.0e-06
+      longest_stop_ahead:
+        value: 10.0
+        unit: s
+        rel_tol: 1.0e-06
+- id: Z-1105-R1
+  title: Belt without speed
+  kind: reject
+  source: Its time to run empty has no value.
+  inputs:
+    conveyors:
+    - length: 200 m
+      speed: 0 m/s
+      start_time: 8 s
+      stop_time: 12 s
+    - length: 500 m
+      speed: 2.5 m/s
+      start_time: 20 s
+      stop_time: 6 s
+    mass_flow: 720 t/h
+    start_delay: 3 s
+    room: 800 kg
+  expect_error: invalid_value

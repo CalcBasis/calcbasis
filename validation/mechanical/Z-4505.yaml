@@ -1,0 +1,122 @@
+calculation: mechanical/Z-4505
+cases:
+- id: Z-4505-V1
+  title: Belt that stops in 5 s
+  kind: hand_calculation
+  source: 1 m while waiting and 5 m while stopping.
+  inputs:
+    action: stop_belt
+    speed: 2 m/s
+    detector_delay: 0.2 s
+    switch_delay: 0.3 s
+    action_time: 5 s
+    distance: 8 m
+    position_error: 0.5 m
+  expect:
+    no_warnings: true
+    results:
+      least_distance:
+        value: 6.5
+        unit: m
+        rel_tol: 1.0e-06
+      stop_position:
+        value: 6.0
+        unit: m
+        rel_tol: 1.0e-06
+- id: Z-4505-V2
+  title: Gate at 500 t/h
+  kind: cross_check
+  source: The lost flow is summed while the gate opens, stands open and closes.
+  inputs:
+    action: open_gate
+    speed: 2.5 m/s
+    detector_delay: 0.1 s
+    switch_delay: 0.1 s
+    action_time: 0.4 s
+    distance: 3 m
+    position_error: 0.5 m
+    mass_flow: 500 t/h
+    rejects: 20
+  expect:
+    no_warnings: true
+    results:
+      least_distance:
+        value: 2.0
+        unit: m
+        rel_tol: 1.0e-06
+      arrival_time:
+        value: 1.2
+        unit: s
+        rel_tol: 1.0e-06
+      time_margin:
+        value: 0.4
+        unit: s
+        rel_tol: 1.0e-06
+      open_time:
+        value: 0.4
+        unit: s
+        rel_tol: 1.0e-06
+      reject_mass:
+        value: 111.111111
+        unit: kg
+        rel_tol: 1.0e-06
+      daily_loss:
+        value: 2.22222222
+        unit: t
+        rel_tol: 1.0e-06
+- id: Z-4505-B1
+  title: Distance just enough
+  kind: boundary
+  source: 6.5 m are there.
+  inputs:
+    action: stop_belt
+    speed: 2 m/s
+    detector_delay: 0.2 s
+    switch_delay: 0.3 s
+    action_time: 5 s
+    distance: 6.5 m
+    position_error: 0.5 m
+  expect:
+    no_warnings: true
+    results:
+      least_distance:
+        value: 6.5
+        unit: m
+        rel_tol: 1.0e-06
+- id: Z-4505-B2
+  title: Gate too close
+  kind: boundary
+  source: The object is there 0.2 s too early.
+  inputs:
+    action: open_gate
+    speed: 2.5 m/s
+    detector_delay: 0.1 s
+    switch_delay: 0.1 s
+    action_time: 0.4 s
+    distance: 1.5 m
+    position_error: 0.5 m
+  expect:
+    warnings:
+    - too_close
+    results:
+      time_margin:
+        value: -0.2
+        unit: s
+        rel_tol: 1.0e-06
+      least_distance:
+        value: 2.0
+        unit: m
+        rel_tol: 1.0e-06
+- id: Z-4505-R1
+  title: Belt at rest
+  kind: reject
+  source: Nothing arrives.
+  inputs:
+    action: stop_belt
+    speed: 0 m/s
+    detector_delay: 0.2 s
+    switch_delay: 0.3 s
+    action_time: 5 s
+    distance: 8 m
+    position_error: 0.5 m
+  expect_error: out_of_scope

@@ -822,3 +822,53 @@ YARD_LOADS = Source(
 )
 
 LENGTH_FACTORS = ((25.0, 2.0), (50.0, 1.9), (75.0, 1.8), (100.0, 1.7), (150.0, 1.5), (200.0, 1.3))
+
+
+# --- sequence, flywheel, pulley shaft, take-up drives, detectors, scale, run back and spraying ----------------
+
+
+SEQUENCE = _own(
+    "Belts that start and stop one after another",
+    "Each belt starts when the next one runs at full speed; what a belt gives off while it stops is flow times half its "
+    "stopping time.",
+)
+BELT_START = (
+    Param("length", "Length of the conveyor.", unit="m", symbol="L_i", hard_min=0.0),
+    Param("speed", "Belt speed.", unit="m/s", symbol="v_i", hard_min=0.0),
+    Param("start_time", "Time from standstill to full speed.", unit="s", symbol="t_ai", hard_min=0.0),
+    Param("stop_time", "Time from full speed to standstill.", unit="s", symbol="t_si", hard_min=0.0),
+)
+SPEED_CONTROL = _own(
+    "Belt speed that follows the flow",
+    "Resistance equation of ISO 5048 as given in IS 11592:2000, clause 8.5.1, with the load per length at both speeds.",
+)
+FLOW_STEP = (
+    Param("flow", "Flow of material.", unit="t/h", symbol="Q_j", hard_min=0.0),
+    Param("hours", "Hours per year with this flow.", unit="h", symbol="h_j", hard_min=0.0),
+)
+FLYWHEEL_COAST = _own(
+    "Flywheel on a belt drive", "The inertia times the square of the speed ratio acts like more mass on the belt."
+)
+PULLEY_SHAFT = _own(
+    "Shaft through two hubs",
+    "Beam on two bearings with two equal loads at the hubs; stress after von Mises; the hubs are taken as free to tilt.",
+)
+COVER_WEAR = _own(
+    "Wear of a belt cover", "The depth lost is in proportion to the tonnes carried, or to the passes of the belt."
+)
+THREAD = _own(
+    "Screw under load",
+    "Force along a thread as an inclined plane with friction, stress in the core, and buckling after Euler and Johnson.",
+)
+WINCH = _own("Rope in several parts", "Each sheave passes on the share of the rope pull given by its efficiency.")
+DETECTOR = _own("Way of an object on a belt", "Belt speed times the time to react, and the way while the belt stops.")
+WEIGH_SPAN = _own(
+    "Load on a weigh span and pull of a belt out of line",
+    "The belt between the last fixed and the first weighed idler pulls like a stretched string.",
+)
+BAND = _own("Thin wide strip bent over a drum", "Bending without strain across the width: plate stiffness.")
+RUN_BACK = _own(
+    "Belt that runs back and empties itself",
+    "Work of slope and friction while the load runs off at the tail, with the mass that is left.",
+)
+WETTING = _own("Balance of dry solids and water", "The dry mass stays the same; moisture is water over wet mass.")

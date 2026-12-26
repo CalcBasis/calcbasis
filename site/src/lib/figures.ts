@@ -52,6 +52,7 @@ export type FigureName = 'bolted-joint' | 'thread-profile' | 'fillet-section' | 
   | 'roller-pitch' | 'bend-guard' | 'taper-roller' | 'load-incline' | 'gap-pull' | 'roller-section'
   | 'pile-section' | 'windrow' | 'chute-flow' | 'shaker-trough' | 'rotary-feeder' | 'belt-feeder'
   | 'conveying-line' | 'stepped-pipe' | 'blow-tank' | 'hopper-feeder'
+  | 'pulley-shaft-hubs' | 'winch-take-up' | 'tramp-metal-detector' | 'weigh-span-alignment' | 'belt-run-back' | 'stopping-pair' | 'coasting-with-flywheel'
   | 'slider-bed-belt' | 'fitted-belt-loop' | 'drum-shaft-load' | 'belt-sag-rollers' | 'belt-layers' | 'vertical-screw' | 'chevron-pile' | 'bucket-wheel' | 'yard-machine-tipping'
   | 'stringer-beam' | 'pulley-foot-frame' | 'tandem-drive' | 'tube-belt' | 'cleat-pockets' | 'pull-cord' | 'ramp-shapes' | 'belt-wind'
   | 'sprocket-shaft' | 'belt-sag' | 'curved-belt' | 'belt-flap' | 'lump-impact' | 'pulley-face' | 'wrap-pressure' | 'belt-splice' | 'belt-roll' | 'conveyor-loop'
@@ -13779,5 +13780,40 @@ export const FIGURES: Record<string, FigureSpec> = {
     figure: 'yard-machine-tipping', title: 'Loads about the tipping axis',
     labels: { Gm: 'G_m', f: 'f', PV: 'P_V', a: 'a', PH: 'P_H', h: 'h' },
     caption: 'The red triangle marks the tipping axis at the outer rail.',
+  },
+  'mechanical/Z-4105': {
+    figure: 'pulley-shaft-hubs', title: 'Pulley shaft and its bent line',
+    labels: { F: 'F', T: 'T', c: 'c', L: 'L', d: 'd', dL: 'd_L', th: 'θ' },
+    caption: 'Between the hubs the bending moment stays the same.',
+  },
+  'mechanical/Z-4304': {
+    figure: 'winch-take-up', title: 'Winch and rope in four parts',
+    labels: { FT: 'F_T', Sz: 'S_z', X: 'X', D: 'D' },
+    caption: 'Each sheave adds friction, so the rope pull is highest at the winch while the belt is tensioned.',
+  },
+  'mechanical/Z-4505': {
+    figure: 'tramp-metal-detector', title: 'From the detector to the stop point',
+    labels: { v: 'v', L: 'L_min', xs: 'x_s', e: 'e' },
+    caption: 'The object runs on while the detector, the switch and the belt react.',
+  },
+  'mechanical/Z-4506': {
+    figure: 'weigh-span-alignment', title: 'Weighed idlers out of line',
+    labels: { a: 'a', dh: 'd_h', T: 'T', Fm: 'F_m', Lw: 'L_w' },
+    caption: 'The belt tension presses on idlers that stand too high; the height is drawn much too large.',
+  },
+  'mechanical/Z-9203': {
+    figure: 'belt-run-back', title: 'Belt running back',
+    labels: { L: 'L', H: 'H', qG: 'q_G', F0: 'F_0', x: 'x_m' },
+    caption: 'The load leaves at the tail, so the pull falls until friction balances it.',
+  },
+  'mechanical/Z-1105': {
+    figure: 'stopping-pair', title: 'Two belts stop at the same moment',
+    labels: { ms: 'm_s' },
+    caption: 'The shaded area is what the first belt brings and the next one no longer takes away.',
+  },
+  'mechanical/Z-3110': {
+    figure: 'coasting-with-flywheel', title: 'Speed while coasting',
+    labels: { v: 'v', t0: 't_0', tc: 't_c', sc: 's_c' },
+    caption: 'The area below the line is the distance.',
   },
 };

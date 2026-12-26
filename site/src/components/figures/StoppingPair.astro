@@ -1,0 +1,13 @@
+---
+/** Speed over time of two belts that stop at once. Slots: ta (stop time of the first), tb (stop time of the next), m (surplus). */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 460 258" role="img" aria-label="Two straight lines fall to zero; the area between them is the material that piles up.">
+  <Defs />
+  <path d="M60 50 L380 190 H220 Z" fill="#e3d3b4" stroke="#14232b" stroke-width="2" /><path d="M60 24 V190 H420" fill="none" stroke="#3a4a52" stroke-width="1.5" /><path d="M60 50 L380 190" stroke="#b93a0a" stroke-width="2.5" /><path d="M60 50 L220 190" stroke="#2f6f8f" stroke-width="2.5" /><g stroke="#3a4a52" stroke-width="1" fill="none"><line x1="60" y1="232" x2="380" y2="232" marker-start="url(#ah)" marker-end="url(#ah)" /><line x1="60" y1="206" x2="220" y2="206" marker-start="url(#ah)" marker-end="url(#ah)" /><path d="M380 194 V238 M220 194 V212" /></g>
+  <g class="sym"><Sym s={l.ms} x={226} y={152} anchor="middle" /></g>
+  <g class="note"><text x="248" y="104">belt before the transfer</text><text x="70" y="152">next belt</text><text x="420" y="182" text-anchor="end">time</text><text x="220" y="250" text-anchor="middle">stopping time of the belt before</text><text x="140" y="222" text-anchor="middle">of the next belt</text><text x="52" y="40" text-anchor="end">flow</text></g>
+</svg>

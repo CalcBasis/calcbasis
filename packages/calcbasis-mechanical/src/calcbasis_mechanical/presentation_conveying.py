@@ -176,6 +176,21 @@ CONVEYING = {
             r"\eta = \frac{P_t}{P_m}",
         ],
     },
+    "mechanical/Z-1105": {
+        "group": "bulk-handling-basics",
+        "slug": "z-1105-conveyor-start-stop-sequence",
+        "featured_case": "Z-1105-V1",
+        "guidance": (
+            "Start from the discharge end and stop from the feed end. For an emergency stop the stopping "
+            "times should fall in the direction against the flow: a long uphill belt that feeds a slowly "
+            "stopping belt is safe, the reverse blocks the chute."
+        ),
+        "formulas_latex": [
+            r"t_{start} = \sum_i t_{a,i} + (n - 1)\, t_d, \quad t_{clear} = \sum_i \frac{L_i}{v_i}",
+            r"m_s = \max_i \frac{Q\, (t_{s,i} - t_{s,i+1})}{7.2}",
+            r"t_{max} = t_{s,k+1} + \frac{7.2\, m_r}{Q}",
+        ],
+    },
     "mechanical/Z-1106": {
         "group": "bulk-handling-basics",
         "slug": "z-1106-conveying-line-availability",
@@ -343,6 +358,21 @@ CONVEYING = {
             r"P_N = k\, |P_M|, \quad E_a = \frac{P_M\, t_a}{\eta_m}, \quad e = \frac{P_M}{\eta_m\, Q\, L}",
         ],
     },
+    "mechanical/Z-2208": {
+        "group": "belt-conveyor-power",
+        "slug": "z-2208-variable-belt-speed-energy",
+        "featured_case": "Z-2208-V1",
+        "guidance": (
+            "Only the friction of belt and idlers is saved, never the lift: long level belts that often "
+            "run half empty gain most. If empty running makes up many hours, stopping the belt saves more "
+            "than slowing it."
+        ),
+        "formulas_latex": [
+            r"v_j = \max\left( v_{min},\ v_N \frac{Q_j}{Q_N} \right)",
+            r"P_j(v) = \left[ C f L g \left( m_0 + \frac{Q_j}{3.6\, v} \right) + 1000\, F_S \right] v + \frac{Q_j\, g H}{3.6}",
+            r"E_1 = \sum_j \frac{h_j P_j(v_N)}{\eta_1}, \quad E_2 = \sum_j \frac{h_j P_j(v_j)}{\eta_2}",
+        ],
+    },
     "mechanical/Z-2209": {
         "group": "belt-conveyor-power",
         "slug": "z-2209-belt-friction-from-power",
@@ -492,6 +522,21 @@ CONVEYING = {
             r"r_r = \frac{R_{SL}}{k_f R_f}",
         ],
     },
+    "mechanical/Z-3110": {
+        "group": "belt-conveyor-motion",
+        "slug": "z-3110-flywheel-coasting-time",
+        "featured_case": "Z-3110-V1",
+        "guidance": (
+            "A flywheel on the fast shaft helps when a belt stops sooner than the one before it, or when "
+            "a sudden stop makes the belt go slack. Put it on the motor shaft: the inertia needed falls "
+            "with the square of the speed."
+        ),
+        "formulas_latex": [
+            r"t_0 = \frac{m\, v}{F_r}, \quad t_c = \frac{(m + m_f)\, v}{F_r}, \quad s_c = \frac{v\, t_c}{2}",
+            r"m_f = \frac{J_f}{1000} \left( \frac{\pi n}{30\, v} \right)^2",
+            r"M_f = \frac{8\, J_f}{D_f^2}, \quad t_A = \frac{(m + m_f)\, v}{F_A - F_r}",
+        ],
+    },
     "mechanical/Z-3111": {
         "group": "belt-conveyor-motion",
         "slug": "z-3111-soft-start-ramp",
@@ -629,6 +674,23 @@ CONVEYING = {
             r"D_e = D - 2\, C, \quad \varepsilon = \frac{2\, C}{D_e}",
         ],
     },
+    "mechanical/Z-4105": {
+        "group": "belt-conveyor-parts",
+        "slug": "z-4105-conveyor-pulley-shaft",
+        "featured_case": "Z-4105-V1",
+        "guidance": (
+            "On wide pulleys the slope at the hubs, not the stress, often sets the shaft diameter, "
+            "because it bends the end discs once per turn. Bringing the bearings closer to the hubs "
+            "lowers stress and slope at once."
+        ),
+        "formulas_latex": [
+            r"a = \frac{L - c}{2}, \quad M = \frac{F a}{2000}, \quad \sigma_b = \frac{32\, M}{\pi d^3}, \quad \tau = \frac{16\, T}{\pi d^3}",
+            r"\sigma_v = \sqrt{\sigma_b^2 + 3\, \tau^2}",
+            r"\theta = \frac{M c}{2\, E I}, \quad I = \frac{\pi d^4}{64}",
+            r"\theta_L = \theta + \frac{F a^2}{4\, E I_L}",
+            r"y_h = \theta\, a + \frac{F a^3}{6\, E I_L}, \quad y_m = y_h + \frac{\theta\, c}{4}",
+        ],
+    },
     "mechanical/Z-4111": {
         "group": "belt-conveyor-parts",
         "slug": "z-4111-pulley-pressure-lagging-shear",
@@ -701,6 +763,21 @@ CONVEYING = {
             r"L_o = L + n_s\, L_v + L_e",
         ],
     },
+    "mechanical/Z-4211": {
+        "group": "belt-conveyor-parts",
+        "slug": "z-4211-belt-cover-wear-life",
+        "featured_case": "Z-4211-V1",
+        "guidance": (
+            "Measure across the width with an ultrasonic gauge and use the lowest reading. Order the new "
+            "belt when the years left come near the delivery time."
+        ),
+        "formulas_latex": [
+            r"w = 10^6\, \frac{t_0 - t_1}{M_1}",
+            r"M_r = 10^6\, \frac{t_1 - t_{min}}{w}, \quad a_r = \frac{M_r}{M_a}, \quad M_g = 10^6\, \frac{t_0 - t_{min}}{w}",
+            r"n_B = \frac{3600\, M_1 v}{Q\, L_B}, \quad w_n = 1000\, \frac{t_0 - t_1}{n_B}",
+            r"M_2 = M_g\, k_q\, \frac{L_2}{L_B}",
+        ],
+    },
     "mechanical/Z-4301": {
         "group": "belt-conveyor-parts",
         "slug": "z-4301-belt-take-up-weight",
@@ -715,6 +792,38 @@ CONVEYING = {
             r"S_r = \frac{F_u - m_w g + F_f}{i_r}, \quad m_{cw} = \frac{S_r}{g}",
             r"\Delta L = \varepsilon_B L_B, \quad L_r = 0.3\,\mathrm{m} + 0.005\, L_B",
             r"s_u = \frac{\Delta L + L_r + L_s}{2}",
+        ],
+    },
+    "mechanical/Z-4303": {
+        "group": "belt-conveyor-parts",
+        "slug": "z-4303-screw-take-up-force",
+        "featured_case": "Z-4303-V1",
+        "guidance": (
+            "Arrange the screws so that they are pulled, not pushed. Set the belt pull for the most "
+            "tensioned state, which is a start with a cold, freshly tensioned belt."
+        ),
+        "formulas_latex": [
+            r"F_1 = \frac{F_T + F_g}{z}",
+            r"T_a = T_g + F_1 \frac{\mu_c d_c}{2}, \quad T_g = F_1 \frac{d_2}{2} \tan(\varphi + \rho)",
+            r" \tan\varphi = \frac{P}{\pi d_2}, \quad \tan\rho = \frac{\mu}{\cos\beta}",
+            r"\sigma_v = \sqrt{\sigma^2 + 3\, \tau^2}, \quad \sigma = \frac{4\, F_1}{\pi d_3^2}, \quad \tau = \frac{16\, T_g}{\pi d_3^3}",
+            r"F_k = \frac{\pi^3 E d_3^4}{64\, l_k^2}\ \text{or}\ A R_e \left( 1 - \frac{\lambda^2}{2\, \lambda_g^2} \right)",
+        ],
+    },
+    "mechanical/Z-4304": {
+        "group": "belt-conveyor-parts",
+        "slug": "z-4304-winch-take-up-rope",
+        "featured_case": "Z-4304-V1",
+        "guidance": (
+            "Friction makes the belt tension differ between tensioning and paying out, so a load cell in "
+            "the rope near the winch reads too high or too low. Put it at the fixed end or between "
+            "carriage and rope."
+        ),
+        "formulas_latex": [
+            r"S_0 = \frac{F_T}{i}, \quad S_z = \frac{F_T + F_g}{i\, \eta_f}",
+            r"\eta_f = \eta_s^{n_s} \frac{1 - \eta_s^i}{i\, (1 - \eta_s)}",
+            r"S_n = (F_T - F_g)\, \eta_s^{n_s + i - 1}\, \frac{1 - \eta_s}{1 - \eta_s^i}",
+            r"T_D = \frac{S_z D}{2000}, \quad P = \frac{S_z\, i\, v_c}{60\, \eta_w}",
         ],
     },
     "mechanical/Z-4401": {
@@ -777,6 +886,35 @@ CONVEYING = {
             r"Q_b = \frac{Q}{\varphi}, \quad b_{min} = k\, a",
         ],
     },
+    "mechanical/Z-4505": {
+        "group": "belt-conveyor-parts",
+        "slug": "z-4505-tramp-metal-detector-distance",
+        "featured_case": "Z-4505-V1",
+        "guidance": (
+            "Belts that must be stopped need long distances. A gate at the head pulley needs far less, "
+            "but loses material. Test the chain with a marked piece of metal at full flow."
+        ),
+        "formulas_latex": [
+            r"L_{min} = v \left( t_1 + t_2 + \frac{t_3}{2} \right) + e",
+            r"L_{min} = v\, (t_1 + t_2 + t_3) + e",
+            r"t_o = \frac{2\, e}{v}, \quad m_1 = \frac{Q\, (t_o + t_3)}{3.6}",
+        ],
+    },
+    "mechanical/Z-4506": {
+        "group": "belt-conveyor-parts",
+        "slug": "z-4506-belt-scale-weigh-span",
+        "featured_case": "Z-4506-V1",
+        "guidance": (
+            "Place the scale where the tension is low and even, near the tail and away from the loading "
+            "point. More weighed idlers help twice: more load, and the same force from the tension."
+        ),
+        "formulas_latex": [
+            r"q_G = \frac{Q}{3.6\, v}, \quad L_w = \frac{n\, a}{1000}, \quad F_m = q_G\, L_w\, g \cos\delta",
+            r"F_e = \frac{2000\, T\, d_h}{a}, \quad e_h = 100\, \frac{F_e}{F_m}",
+            r"e_s = 100 \left( \frac{\cos(\delta - e_\delta)}{\cos\delta} - 1 \right), \quad e_g = \sqrt{e_h^2 + e_v^2 + e_s^2}",
+            r"M_t = \frac{d_t}{e_{zul}}, \quad t_t = \max\left( \frac{60\, M_t}{Q},\ \frac{L_B}{60\, v} \right)",
+        ],
+    },
     "mechanical/Z-5002": {
         "group": "belt-conveyor-parts",
         "slug": "z-5002-pipe-conveyor-capacity",
@@ -806,6 +944,21 @@ CONVEYING = {
             r"V_p = \frac{b_u\, h_c^2}{2 \tan\varepsilon} \quad (h_c / \tan\varepsilon \le a_c)",
             r"V_p = b_u\, a_c \left( h_c - \frac{a_c \tan\varepsilon}{2} \right)",
             r"Q = 3.6\, \varphi\, V_p\, \rho\, \frac{v}{a_c}",
+        ],
+    },
+    "mechanical/Z-5012": {
+        "group": "light-belt-conveyors",
+        "slug": "z-5012-steel-band-conveyor-drum",
+        "featured_case": "Z-5012-V1",
+        "guidance": (
+            "Bending stress usually rules, and it falls with thinner belts, not with stronger pulls. A "
+            "common rule of thumb of a drum 1000 times as thick as the belt gives about 220 MPa with "
+            "steel."
+        ),
+        "formulas_latex": [
+            r"\sigma_b = \frac{E\, t}{(1 - \nu^2)(D + t)}, \quad \sigma_z = \frac{1000\, F}{b\, t}",
+            r"D_{min} = \frac{E\, t}{(1 - \nu^2)(\sigma_{zul} - \sigma_z)} - t",
+            r"X = 1000\, \alpha_T\, \vartheta_r\, L_c, \quad F_W = 2\, F",
         ],
     },
     "mechanical/Z-5101": {
@@ -1771,6 +1924,35 @@ CONVEYING = {
             r"F_h = \frac{4\, T_c\, y}{s_e + x_s}",
             r"L_{max} = \frac{x_s}{a\, dT}",
             r"s_b = v\, t_r + \frac{v^2}{2\, a_b}",
+        ],
+    },
+    "mechanical/Z-9203": {
+        "group": "conveyor-structures",
+        "slug": "z-9203-belt-run-back-speed",
+        "featured_case": "Z-9203-V1",
+        "guidance": (
+            "The result shows why a holdback must never fail: even modest lifts give many times the "
+            "normal speed. The time to the trip speed tells how fast a second brake must act."
+        ),
+        "formulas_latex": [
+            r"F_0 = \frac{g\, [q_G H - f L (q_B + q_G)]}{1000}, \quad a_0 = \frac{F_0}{m_0 + q_G L / 1000}",
+            r"\frac{v^2(x)}{2} = \int_0^x \frac{N(s)}{m(s)}\, ds",
+            r"N(x) = g\, q_G (L - x) \left( \frac{H}{L} - f \right) - g f q_B L, \quad m(x) = 1000\, m_0 + q_G (L - x)",
+            r"x_m = L - \frac{f\, q_B L}{q_G (H/L - f)}",
+        ],
+    },
+    "mechanical/Z-9205": {
+        "group": "conveyor-structures",
+        "slug": "z-9205-transfer-point-water-spray",
+        "featured_case": "Z-9205-V1",
+        "guidance": (
+            "Spray where the material turns over, at the feed or at the head pulley, so that the water "
+            "mixes in. Remember that every tonne sold or burned carries this water with it."
+        ),
+        "formulas_latex": [
+            r"q = \frac{1000\, Q\, (w_2 - w_1)}{60\, (1 - w_2)}",
+            r"w = \frac{Q\, w_1 + 0.06\, q}{Q + 0.06\, q}, \quad Q_w = Q + 0.06\, q",
+            r"q_n = q_r \sqrt{\frac{p}{p_r}}, \quad n = \left\lceil \frac{q}{q_n} \right\rceil",
         ],
     },
 }
