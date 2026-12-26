@@ -1,0 +1,101 @@
+calculation: mechanical/Y-1003
+cases:
+- id: Y-1003-V1
+  title: Face milling
+  kind: published
+  source: 'ISCAR, Cutting forces and power in machining: 5 mm by 180 mm at 459 mm/min give 413.1 cm³/min. 1 L then
+    takes 2.42 min.'
+  inputs:
+    process: milling
+    depth_of_cut: 5 mm
+    width_of_cut: 180 mm
+    feed_rate: 459 mm/min
+    volume: 1000 cm**3
+    density: 7850 kg/m**3
+  expect:
+    no_warnings: true
+    results:
+      removal_rate:
+        value: 413.1
+        unit: cm**3/min
+        rel_tol: 1.0e-06
+      time:
+        value: 2.42072137
+        unit: min
+        rel_tol: 1.0e-06
+      chip_mass_rate:
+        value: 194.5701
+        unit: kg/hour
+        rel_tol: 1.0e-06
+- id: Y-1003-V2
+  title: Turning, from the volume of the ring
+  kind: cross_check
+  source: 'Volume of the ring cut in one minute at 1000 rpm: π/4·(D² − (D − 2a)²)·f·n. The product of ISCAR''s example,
+    3.77 in³/min, is larger by 1/(1 − a/D).'
+  inputs:
+    process: turning
+    depth_of_cut: 0.08 in
+    feed_per_turn: 0.006 in/rev
+    cutting_speed: 199.491133503 m/min
+    diameter: 2.5 in
+  expect:
+    no_warnings: true
+    results:
+      removal_rate:
+        value: 59.800887
+        unit: cm**3/min
+        rel_tol: 1.0e-06
+- id: Y-1003-V3
+  title: Drilling out a pilot hole
+  kind: cross_check
+  source: Ring of 20 and 8 mm, fed 0.25 mm per turn at 400 rpm.
+  inputs:
+    process: drilling
+    feed_per_turn: 0.25 mm
+    cutting_speed: 25.1327412287 m/min
+    diameter: 20 mm
+    pilot_diameter: 8 mm
+  expect:
+    no_warnings: true
+    results:
+      removal_rate:
+        value: 26.3893783
+        unit: cm**3/min
+        rel_tol: 1.0e-06
+- id: Y-1003-B1
+  title: Turning a bar to nothing
+  kind: boundary
+  source: 'Depth equal to the radius removes the whole section: π/4·2²·0.01·500.'
+  inputs:
+    process: turning
+    depth_of_cut: 10 mm
+    feed_per_turn: 0.1 mm
+    cutting_speed: 31.4159265359 m/min
+    diameter: 20 mm
+  expect:
+    no_warnings: true
+    results:
+      removal_rate:
+        value: 15.7079633
+        unit: cm**3/min
+        rel_tol: 1.0e-06
+- id: Y-1003-R1
+  title: Deeper than the radius
+  kind: reject
+  source: The depth is measured on the radius.
+  inputs:
+    process: turning
+    depth_of_cut: 11 mm
+    feed_per_turn: 0.1 mm
+    cutting_speed: 30 m/min
+    diameter: 20 mm
+  expect_error: out_of_scope
+- id: Y-1003-R2
+  title: Milling without a feed rate
+  kind: reject
+  source: The feed rate is missing.
+  inputs:
+    process: milling
+    depth_of_cut: 5 mm
+    width_of_cut: 180 mm
+  expect_error: missing_input

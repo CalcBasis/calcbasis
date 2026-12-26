@@ -1,0 +1,102 @@
+calculation: mechanical/Y-1201
+cases:
+- id: Y-1201-V1
+  title: Steel H13
+  kind: published
+  source: 'ISCAR, Cutting forces and power in machining: k_c1 = 2450, m_c = 0.23, rake 10°, thickness 0.1 mm give
+    3745 N/mm².'
+  inputs:
+    unit_cutting_force: 2450 N/mm**2
+    thickness_exponent: 0.23
+    chip_thickness: 0.1 mm
+    chip_width: 5 mm
+    rake_angle: 10 deg
+  expect:
+    no_warnings: true
+    results:
+      specific_force:
+        value: 3745.0
+        unit: MPa
+        rel_tol: 0.001
+      cutting_force:
+        value: 1872.5
+        unit: N
+        rel_tol: 0.001
+- id: Y-1201-V2
+  title: Exponent 0.25 and a thickness of 1/16 mm
+  kind: hand_calculation
+  source: '(1/16)^(−0.25) = 2, so 2000 MPa become 4000 MPa, 4400 MPa with a factor of 1.1; 4 mm wide: 1100 N.'
+  inputs:
+    unit_cutting_force: 2000 MPa
+    thickness_exponent: 0.25
+    chip_thickness: 0.0625 mm
+    chip_width: 4 mm
+    force_factor: 1.1
+    cutting_speed: 120 m/min
+    diameter: 50 mm
+  expect:
+    no_warnings: true
+    results:
+      specific_force:
+        value: 4400.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      cutting_force:
+        value: 1100.0
+        unit: N
+        rel_tol: 1.0e-06
+      power:
+        value: 2.2
+        unit: kW
+        rel_tol: 1.0e-06
+      torque:
+        value: 27.5
+        unit: N*m
+        rel_tol: 1.0e-06
+- id: Y-1201-B1
+  title: Thickness of 1 mm
+  kind: boundary
+  source: The table value itself.
+  inputs:
+    unit_cutting_force: 1700 MPa
+    thickness_exponent: 0.3
+    chip_thickness: 1 mm
+    chip_width: 1 mm
+  expect:
+    no_warnings: true
+    results:
+      specific_force:
+        value: 1700.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      cutting_force:
+        value: 1700.0
+        unit: N
+        rel_tol: 1.0e-06
+- id: Y-1201-B2
+  title: Very thin chip
+  kind: boundary
+  source: At 0.01 mm the law gives 100^m_c times the table value and a warning.
+  inputs:
+    unit_cutting_force: 1700 MPa
+    thickness_exponent: 0.25
+    chip_thickness: 0.01 mm
+    chip_width: 1 mm
+  expect:
+    warnings:
+    - outside_usual_thickness
+    results:
+      specific_force:
+        value: 5375.87202
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: Y-1201-R1
+  title: No thickness
+  kind: reject
+  source: The thickness must be positive.
+  inputs:
+    unit_cutting_force: 1700 MPa
+    thickness_exponent: 0.25
+    chip_thickness: 0 mm
+    chip_width: 1 mm
+  expect_error: out_of_scope

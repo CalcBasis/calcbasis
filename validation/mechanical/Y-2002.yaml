@@ -1,0 +1,158 @@
+calculation: mechanical/Y-2002
+cases:
+- id: Y-2002-V1
+  title: One pass
+  kind: published
+  source: 'NPTEL lesson 25: 100 mm, 200 mm long, 5 mm approach and overrun, 120 m/min, 0.2 mm: 2.75 min.'
+  inputs:
+    start_diameter: 100 mm
+    length: 200 mm
+    approach: 5 mm
+    overrun: 5 mm
+    feed_per_turn: 0.2 mm/rev
+    cutting_speed: 120 m/min
+  expect:
+    no_warnings: true
+    results:
+      cutting_time:
+        value: 2.75
+        unit: min
+        rel_tol: 0.001
+      passes:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      first_spindle_speed:
+        value: 381.971863
+        unit: rpm
+        rel_tol: 1.0e-06
+- id: Y-2002-V2
+  title: Four passes at constant cutting speed
+  kind: cross_check
+  source: 80 to 56 mm in passes of 3 mm; each pass has the speed of the diameter before it.
+  inputs:
+    start_diameter: 80 mm
+    end_diameter: 56 mm
+    depth_of_cut: 3.5 mm
+    length: 150 mm
+    approach: 2 mm
+    feed_per_turn: 0.3 mm
+    cutting_speed: 150 m/min
+    control: constant_surface_speed
+    return_time: 0.1 min
+  expect:
+    no_warnings: true
+    results:
+      passes:
+        value: 4.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      depth_per_pass:
+        value: 3.0
+        unit: mm
+        rel_tol: 1.0e-06
+      cutting_time:
+        value: 3.01369493
+        unit: min
+        rel_tol: 1.0e-06
+      total_time:
+        value: 3.41369493
+        unit: min
+        rel_tol: 1.0e-06
+      last_spindle_speed:
+        value: 770.104563
+        unit: rpm
+        rel_tol: 1.0e-06
+- id: Y-2002-V3
+  title: Boring at constant spindle speed
+  kind: hand_calculation
+  source: 44 to 50 mm in three passes; the speed is set for 50 mm.
+  inputs:
+    start_diameter: 44 mm
+    end_diameter: 50 mm
+    depth_of_cut: 1 mm
+    length: 100 mm
+    feed_per_turn: 0.1 mm
+    cutting_speed: 80 m/min
+  expect:
+    no_warnings: true
+    results:
+      passes:
+        value: 3.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      cutting_time:
+        value: 5.89048623
+        unit: min
+        rel_tol: 1.0e-06
+      first_spindle_speed:
+        value: 509.295818
+        unit: rpm
+        rel_tol: 1.0e-06
+- id: Y-2002-B1
+  title: Depth that divides evenly
+  kind: boundary
+  source: 10 mm of radius in passes of 2 mm are exactly 5.
+  inputs:
+    start_diameter: 60 mm
+    end_diameter: 40 mm
+    depth_of_cut: 2 mm
+    length: 100 mm
+    feed_per_turn: 0.2 mm
+    cutting_speed: 94.2477796077 m/min
+  expect:
+    no_warnings: true
+    results:
+      passes:
+        value: 5.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      cutting_time:
+        value: 5.0
+        unit: min
+        rel_tol: 1.0e-06
+- id: Y-2002-B2
+  title: At the highest spindle speed
+  kind: boundary
+  source: 10 mm at 100 m/min want 3183 rpm of 2500 rpm.
+  inputs:
+    start_diameter: 10 mm
+    length: 50 mm
+    feed_per_turn: 0.1 mm
+    cutting_speed: 100 m/min
+    highest_speed: 2500 rpm
+  expect:
+    warnings:
+    - speed_limited
+    results:
+      cutting_time:
+        value: 0.2
+        unit: min
+        rel_tol: 1.0e-06
+      first_spindle_speed:
+        value: 2500.0
+        unit: rpm
+        rel_tol: 1.0e-06
+- id: Y-2002-R1
+  title: Two diameters without a depth
+  kind: reject
+  source: The number of passes is not known.
+  inputs:
+    start_diameter: 60 mm
+    end_diameter: 40 mm
+    length: 100 mm
+    feed_per_turn: 0.2 mm
+    cutting_speed: 100 m/min
+  expect_error: missing_input
+- id: Y-2002-R2
+  title: Equal diameters
+  kind: reject
+  source: Nothing is cut.
+  inputs:
+    start_diameter: 60 mm
+    end_diameter: 60 mm
+    depth_of_cut: 2 mm
+    length: 100 mm
+    feed_per_turn: 0.2 mm
+    cutting_speed: 100 m/min
+  expect_error: out_of_scope

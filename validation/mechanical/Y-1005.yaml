@@ -1,0 +1,117 @@
+calculation: mechanical/Y-1005
+cases:
+- id: Y-1005-V1
+  title: Above the base speed
+  kind: hand_calculation
+  source: 477.5 rpm; at 50 rad/s the drive gives 13500 W / 50 = 270 N·m; the cut needs 200 N·m.
+  inputs:
+    cutting_force: 4000 N
+    diameter: 100 mm
+    cutting_speed: 150 m/min
+    rated_power: 15 kW
+    rated_torque: 300 N*m
+    highest_speed: 6000 rpm
+    efficiency: 0.9
+  expect:
+    no_warnings: true
+    results:
+      spindle_speed:
+        value: 477.464829
+        unit: rpm
+        rel_tol: 1.0e-06
+      base_speed:
+        value: 429.718346
+        unit: rpm
+        rel_tol: 1.0e-06
+      torque:
+        value: 200.0
+        unit: N*m
+        rel_tol: 1.0e-06
+      power:
+        value: 10.0
+        unit: kW
+        rel_tol: 1.0e-06
+      available_torque:
+        value: 270.0
+        unit: N*m
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.740740741
+        unit: '1'
+        rel_tol: 1.0e-06
+      largest_force:
+        value: 5400.0
+        unit: N
+        rel_tol: 1.0e-06
+- id: Y-1005-V2
+  title: Large cutter at low speed
+  kind: hand_calculation
+  source: '250 mm at 120 m/min: 152.8 rpm, below the base speed; 4000 N need 500 N·m of 400 N·m.'
+  inputs:
+    cutting_force: 4000 N
+    diameter: 250 mm
+    cutting_speed: 120 m/min
+    rated_power: 22 kW
+    rated_torque: 400 N*m
+    highest_speed: 8000 rpm
+    efficiency: 0.8
+  expect:
+    warnings:
+    - spindle_overloaded
+    results:
+      available_torque:
+        value: 400.0
+        unit: N*m
+        rel_tol: 1.0e-06
+      torque:
+        value: 500.0
+        unit: N*m
+        rel_tol: 1.0e-06
+      utilization:
+        value: 1.25
+        unit: '1'
+        rel_tol: 1.0e-06
+      largest_force:
+        value: 3200.0
+        unit: N
+        rel_tol: 1.0e-06
+      power:
+        value: 8.0
+        unit: kW
+        rel_tol: 1.0e-06
+- id: Y-1005-B1
+  title: Exactly at the base speed
+  kind: boundary
+  source: 15 kW and 1000 rpm make 143.24 N·m; there both limits meet.
+  inputs:
+    cutting_force: 1000 N
+    diameter: 100 mm
+    cutting_speed: 314.159265359 m/min
+    rated_power: 15 kW
+    rated_torque: 143.239448783 N*m
+    highest_speed: 1000 rpm
+    efficiency: 1
+  expect:
+    no_warnings: true
+    results:
+      base_speed:
+        value: 1000.0
+        unit: rpm
+        rel_tol: 1.0e-06
+      available_torque:
+        value: 143.239449
+        unit: N*m
+        rel_tol: 1.0e-06
+- id: Y-1005-R1
+  title: Too fast for the spindle
+  kind: reject
+  source: 3 mm at 200 m/min need 21221 rpm.
+  inputs:
+    cutting_force: 50 N
+    diameter: 3 mm
+    cutting_speed: 200 m/min
+    rated_power: 15 kW
+    rated_torque: 100 N*m
+    highest_speed: 12000 rpm
+    efficiency: 0.9
+  expect_error: out_of_scope

@@ -1,0 +1,16 @@
+---
+/** Plan view of a turning cut. Slots: ap (depth), f (feed per turn), k (edge angle), h (chip thickness), Ff, Fp (feed and passive force). */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 460 280" role="img" aria-label="A tool moves along a rotating bar. The layer cut in one turn is a slanted band whose thickness depends on the angle of the edge.">
+  <Defs />
+  <path d="M20 60 H440 V130 H290 L251.9 196 H20 Z" fill="#eef4f7" stroke="#14232b" stroke-width="2" /><path d="M20 78 H440" stroke="#9aa7ac" stroke-dasharray="14 4 3 4" />
+  <path d="M290 130 L209.2 270 H400 V158 Z" fill="#dde3e6" stroke="#14232b" stroke-width="2" /><path d="M290.0 130.0 L251.9 196.0 L307.9 196.0 L346.0 130.0 Z" fill="#cfe3ee" stroke="#2f6f8f" stroke-width="1.5" />
+  <g stroke="#3a4a52" stroke-width="1" fill="none"><path d="M150 130 H286 M290 126 V94 M346 126 V94" /><line x1="164" y1="132" x2="164" y2="194" marker-start="url(#ah)" marker-end="url(#ah)" /><line x1="292" y1="102" x2="344" y2="102" marker-start="url(#ah)" marker-end="url(#ah)" /><line x1="269.04218522841654" y1="166.3" x2="311.04218522841654" y2="190.5487113059643" marker-start="url(#ah)" marker-end="url(#ah)" /><path d="M244.0 130.0 L244.0 131.6 L244.1 133.2 L244.3 134.8 L244.4 136.4 L244.7 138.0 L245.0 139.6 L245.4 141.1 L245.8 142.7 L246.3 144.2 L246.8 145.7 L247.3 147.2 L248.0 148.7 L248.7 150.2 L249.4 151.6 L250.2 153.0 L251.0 154.4 L251.9 155.7 L252.8 157.0 L253.8 158.3 L254.8 159.6 L255.8 160.8 L256.9 162.0 L258.0 163.1 L259.2 164.2 L260.4 165.2 L261.7 166.2 L263.0 167.2 L264.3 168.1 L265.6 169.0 L267.0 169.8" /></g>
+  <g stroke="#2f6f8f" stroke-width="1.5" fill="none"><line x1="216" y1="238" x2="150" y2="238" marker-end="url(#ah)" /></g><g stroke="#b93a0a" stroke-width="1.5" fill="none"><line x1="330" y1="214" x2="392" y2="214" marker-end="url(#af)" /><line x1="330" y1="214" x2="330" y2="264" marker-end="url(#af)" /></g>
+  <g class="sym"><Sym s={l.ap} x={154} y={168} anchor="end" /><Sym s={l.f} x={318.0} y={94} anchor="middle" /><Sym s={l.k} x={240} y={152} anchor="end" /><Sym s={l.h} x={315.04218522841654} y={200.5487113059643} /><Sym s={l.Ff} x={366} y={206} anchor="middle" /><Sym s={l.Fp} x={338} y={256} /></g>
+  <g class="note"><text x="96" y="242" text-anchor="middle">feed</text><text x="60" y="120" text-anchor="middle">work</text></g>
+</svg>
