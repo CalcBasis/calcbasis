@@ -86,7 +86,7 @@ Numbers from the catalog on 2026-12-26. New groups are added as they pass their 
 
 | | |
 | --- | --- |
-| **Calculations** | **6,474** in total: 5,733 open source, 741 closed source in the hosted service |
+| **Calculations** | **6,477** in total: 5,733 open source, 744 closed source in the hosted service |
 | **Verification cases** | **39,245**: 2,625 from published literature, 14,780 hand calculations, 3,267 cross-checks, 8,301 boundary and 10,272 reject cases |
 | **Codes and methods** | AISC 360, EN 1993 (parts 1-1 to 1-11), EN 1994, GB 50017, GB 50018, GB 50429, GB/T 50010, IS 8147, JGJ 99, JGJ 102, JGJ 386, ASME B31.1 / B31.3, ASME VIII, GB/T 150, GB/T 151, API 520, API 650, ISO 4301 / 4302 / 4304 / 4305, TEMA, VDI 2230, ISO 898, IIW, BS 7608, DNV-RP-C203, NASA-STD-5020, ASCE 7, EN 1991-1-4, GB 50009, GB 50007, and the classic fluid, heat transfer and mechanics literature |
 | **Languages** | Search works in English and Chinese; every calculation has an English and a Chinese name |
@@ -973,7 +973,7 @@ and old and historic timber to GB/T 50165 and GB 50292.
 </details>
 
 <details>
-<summary><b>🛠️ Machining and manufacturing</b> · 313 open, 13 hosted, more being added</summary>
+<summary><b>🛠️ Machining and manufacturing</b> · 313 open, 16 hosted, more being added</summary>
 
 <br>
 
@@ -984,9 +984,9 @@ and old and historic timber to GB/T 50165 and GB 50292.
 | [Turning and boring](https://calcbasis.com/calculations/mechanical/turning-boring/) | 9 | – |
 | [Milling](https://calcbasis.com/calculations/mechanical/milling/) | 9 | 1 |
 | [Drilling, tapping and threading](https://calcbasis.com/calculations/mechanical/drilling-threading/) | 20 | – |
-| [Gear cutting, broaching and sawing](https://calcbasis.com/calculations/mechanical/gear-cutting-sawing/) | 12 | – |
+| [Gear cutting, broaching and sawing](https://calcbasis.com/calculations/mechanical/gear-cutting-sawing/) | 12 | 1 |
 | [Grinding](https://calcbasis.com/calculations/mechanical/grinding/) | 16 | – |
-| [Spark, electrochemical, jet and laser cutting](https://calcbasis.com/calculations/mechanical/nontraditional-machining/) | 18 | – |
+| [Spark, electrochemical, jet and laser cutting](https://calcbasis.com/calculations/mechanical/nontraditional-machining/) | 18 | 1 |
 | [Machine tools, locating and clamping](https://calcbasis.com/calculations/mechanical/machine-tools-fixtures/) | 27 | 2 |
 | [Blanking, punching and shearing](https://calcbasis.com/calculations/mechanical/blanking-punching/) | 12 | 1 |
 | [Sheet metal bending](https://calcbasis.com/calculations/mechanical/sheet-bending/) | 11 | 1 |
@@ -1006,7 +1006,7 @@ and old and historic timber to GB/T 50165 and GB 50292.
 | [Production time and capacity](https://calcbasis.com/calculations/mechanical/production-time-capacity/) | 8 | – |
 | [Manufacturing cost and lot size](https://calcbasis.com/calculations/mechanical/manufacturing-cost/) | 5 | – |
 | [Production line flow](https://calcbasis.com/calculations/mechanical/production-line-flow/) | 3 | 1 |
-| [Process control and sampling](https://calcbasis.com/calculations/mechanical/process-control-sampling/) | 5 | – |
+| [Process control and sampling](https://calcbasis.com/calculations/mechanical/process-control-sampling/) | 5 | 1 |
 | [Measurement and inspection](https://calcbasis.com/calculations/mechanical/measurement-inspection/) | 7 | – |
 
 Spindle speed, feed and removal rate, torque and power against the limits of a spindle. Chip ratio and shear angle,
