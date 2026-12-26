@@ -1,0 +1,140 @@
+calculation: mechanical/U-5109
+cases:
+- id: U-5109-V1
+  title: Oxidation with 15 % by-product at most
+  kind: cross_check
+  source: Tangent and curve of the maxima set equal by scipy. The profile along the tube, integrated on its own, stays below
+    the limit with both diameters.
+  inputs:
+    concentration: 0.4 mol/m**3
+    wanted_constant: 2 1/s
+    wanted_energy: 80 kJ/mol
+    wanted_heat: 500 kJ/mol
+    unwanted_constant: 0.2 1/s
+    unwanted_energy: 120 kJ/mol
+    unwanted_heat: 1500 kJ/mol
+    reference_temperature: 360 degC
+    coolant_temperature: 350 degC
+    allowed_ratio: 0.15
+    heat_transfer: 120 W/(m**2*K)
+    gas_capacity: 0.65 kJ/(m**3*K)
+  expect:
+    no_warnings: true
+    results:
+      hot_temperature:
+        value: 395.690867
+        unit: degC
+        rel_tol: 1.0e-06
+      safe_diameter:
+        value: 16.805836
+        unit: mm
+        rel_tol: 1.0e-06
+      largest_diameter:
+        value: 19.2666074
+        unit: mm
+        rel_tol: 1.0e-06
+      adiabatic_rise:
+        value: 307.692308
+        unit: delta_degC
+        rel_tol: 1.0e-06
+      hot_heat:
+        value: 1.305
+        unit: MW/m**3
+        rel_tol: 1.0e-06
+      length_ratio:
+        value: 3.03357441
+        unit: '1'
+        rel_tol: 1.0e-06
+      coolant_ratio:
+        value: 0.0885206349
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: U-5109-V2
+  title: Limit given as a temperature
+  kind: cross_check
+  source: Same with 380 °C.
+  inputs:
+    concentration: 0.4 mol/m**3
+    wanted_constant: 2 1/s
+    wanted_energy: 80 kJ/mol
+    wanted_heat: 500 kJ/mol
+    unwanted_constant: 0.2 1/s
+    unwanted_energy: 120 kJ/mol
+    unwanted_heat: 1500 kJ/mol
+    reference_temperature: 360 degC
+    coolant_temperature: 350 degC
+    heat_transfer: 120 W/(m**2*K)
+    gas_capacity: 0.65 kJ/(m**3*K)
+    allowed_temperature: 380 degC
+  expect:
+    no_warnings: true
+    results:
+      hot_ratio:
+        value: 0.126196217
+        unit: '1'
+        rel_tol: 1.0e-06
+      safe_diameter:
+        value: 16.3974052
+        unit: mm
+        rel_tol: 1.0e-06
+- id: U-5109-B1
+  title: Thin gas
+  kind: boundary
+  source: The whole heat of the wanted reaction warms the gas by less than the allowed rise.
+  inputs:
+    concentration: 0.01 mol/m**3
+    wanted_constant: 2 1/s
+    wanted_energy: 80 kJ/mol
+    wanted_heat: 500 kJ/mol
+    unwanted_constant: 0.2 1/s
+    unwanted_energy: 120 kJ/mol
+    unwanted_heat: 1500 kJ/mol
+    reference_temperature: 360 degC
+    coolant_temperature: 350 degC
+    allowed_ratio: 0.15
+    heat_transfer: 120 W/(m**2*K)
+    gas_capacity: 0.65 kJ/(m**3*K)
+  expect:
+    warnings:
+    - no_limit
+    results:
+      adiabatic_rise:
+        value: 7.69230769
+        unit: delta_degC
+        rel_tol: 1.0e-06
+- id: U-5109-R1
+  title: Coolant too hot
+  kind: reject
+  source: The coolant alone exceeds the limit.
+  inputs:
+    concentration: 0.4 mol/m**3
+    wanted_constant: 2 1/s
+    wanted_energy: 80 kJ/mol
+    wanted_heat: 500 kJ/mol
+    unwanted_constant: 0.2 1/s
+    unwanted_energy: 120 kJ/mol
+    unwanted_heat: 1500 kJ/mol
+    reference_temperature: 360 degC
+    coolant_temperature: 400 degC
+    allowed_ratio: 0.15
+    heat_transfer: 120 W/(m**2*K)
+    gas_capacity: 0.65 kJ/(m**3*K)
+  expect_error: out_of_scope
+- id: U-5109-R2
+  title: Unwanted reaction with the lower activation energy
+  kind: reject
+  source: The method does not apply.
+  inputs:
+    concentration: 0.4 mol/m**3
+    wanted_constant: 2 1/s
+    wanted_energy: 80 kJ/mol
+    wanted_heat: 500 kJ/mol
+    unwanted_constant: 0.2 1/s
+    unwanted_energy: 60 kJ/mol
+    unwanted_heat: 1500 kJ/mol
+    reference_temperature: 360 degC
+    coolant_temperature: 350 degC
+    allowed_ratio: 0.15
+    heat_transfer: 120 W/(m**2*K)
+    gas_capacity: 0.65 kJ/(m**3*K)
+  expect_error: out_of_scope

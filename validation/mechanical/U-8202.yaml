@@ -1,0 +1,109 @@
+calculation: mechanical/U-8202
+cases:
+- id: U-8202-V1
+  title: Example 1 of the source
+  kind: published
+  source: 'Printed: 0.01596 m² for 0.587 K/s and a line of 200 diameters.'
+  inputs:
+    mass: 1500 kg
+    temperature_rate: 35.22 delta_degC/min
+    set_temperature: 110 degC
+    specific_heat: 1.96 kJ/(kg*K)
+    set_pressure: 3.2 bar
+    peak_pressure: 4.16 bar
+    flow_factor: 0.65
+  expect:
+    no_warnings: true
+    results:
+      area:
+        value: 159.6
+        unit: cm**2
+        rel_tol: 0.001
+      heat_rate:
+        value: 1150.52
+        unit: W/kg
+        rel_tol: 1.0e-06
+      overpressure:
+        value: 30.0
+        unit: '%'
+        rel_tol: 1.0e-06
+- id: U-8202-V2
+  title: Separation at 60 % vapour
+  kind: hand_calculation
+  source: Area times (α_D − α_0)/(1 − α_0); limit of the heat release from the balance of the vessel at the separation.
+  inputs:
+    mass: 1500 kg
+    temperature_rate: 35.22 delta_degC/min
+    set_temperature: 110 degC
+    specific_heat: 1.96 kJ/(kg*K)
+    set_pressure: 3.2 bar
+    peak_pressure: 4.16 bar
+    flow_factor: 0.65
+    separation_void: 0.6
+    volume: 2.1 m**3
+    liquid_density: 847 kg/m**3
+    evaporation_heat: 674.9 kJ/kg
+    volume_change: 0.2655 m**3/kg
+  expect:
+    warnings:
+    - still_rising
+    results:
+      area:
+        value: 83.8841387
+        unit: cm**2
+        rel_tol: 1.0e-06
+      start_void:
+        value: 0.156687468
+        unit: '1'
+        rel_tol: 1.0e-06
+      largest_heat_rate:
+        value: 168.664803
+        unit: W/kg
+        rel_tol: 1.0e-06
+- id: U-8202-B1
+  title: Overpressure of 5 %
+  kind: boundary
+  source: Result with a warning.
+  inputs:
+    mass: 1500 kg
+    temperature_rate: 35.22 delta_degC/min
+    set_temperature: 110 degC
+    specific_heat: 1.96 kJ/(kg*K)
+    set_pressure: 3.2 bar
+    peak_pressure: 3.36 bar
+    flow_factor: 0.65
+  expect:
+    warnings:
+    - overpressure_range
+    results:
+      area:
+        value: 957.435764
+        unit: cm**2
+        rel_tol: 1.0e-06
+- id: U-8202-R1
+  title: No overpressure
+  kind: reject
+  source: The method needs one.
+  inputs:
+    mass: 1500 kg
+    temperature_rate: 35.22 delta_degC/min
+    set_temperature: 110 degC
+    specific_heat: 1.96 kJ/(kg*K)
+    set_pressure: 3.2 bar
+    peak_pressure: 3.2 bar
+    flow_factor: 0.65
+  expect_error: out_of_scope
+- id: U-8202-R2
+  title: Separation without the volume
+  kind: reject
+  source: The start void is unknown.
+  inputs:
+    mass: 1500 kg
+    temperature_rate: 35.22 delta_degC/min
+    set_temperature: 110 degC
+    specific_heat: 1.96 kJ/(kg*K)
+    set_pressure: 3.2 bar
+    peak_pressure: 4.16 bar
+    flow_factor: 0.65
+    separation_void: 0.6
+  expect_error: missing_input

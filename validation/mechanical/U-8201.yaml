@@ -1,0 +1,159 @@
+calculation: mechanical/U-8201
+cases:
+- id: U-8201-V1
+  title: Example 1 of the source, with the data of evaporation
+  kind: published
+  source: 'Printed: 0.040 m² and 0.226 m for a flow of 1238 kg/(m²·s).'
+  inputs:
+    volume: 2.1 m**3
+    mass: 1500 kg
+    heat_rate: 1150 W/kg
+    peak_heat_rate: 1660 W/kg
+    set_temperature: 110 degC
+    peak_temperature: 120.5 degC
+    set_pressure: 3.2 bar
+    peak_pressure: 4.16 bar
+    specific_heat: 1.96 kJ/(kg*K)
+    evaporation_heat: 668.95 kJ/kg
+    volume_change: 0.2404 m**3/kg
+    mass_flux: 1238 kg/(m**2*s)
+  expect:
+    no_warnings: true
+    results:
+      area:
+        value: 400.0
+        unit: cm**2
+        rel_tol: 0.006
+      diameter:
+        value: 226.0
+        unit: mm
+        rel_tol: 0.003
+      overpressure:
+        value: 30.0
+        unit: '%'
+        rel_tol: 1.0e-06
+- id: U-8201-V2
+  title: Example 1, with the slope of the vapour pressure
+  kind: published
+  source: 'Printed: 0.0372 m² and 0.218 m for a slope of 9143 Pa/K.'
+  inputs:
+    volume: 2.1 m**3
+    mass: 1500 kg
+    heat_rate: 1150 W/kg
+    peak_heat_rate: 1660 W/kg
+    set_temperature: 110 degC
+    peak_temperature: 120.5 degC
+    set_pressure: 3.2 bar
+    peak_pressure: 4.16 bar
+    specific_heat: 1.96 kJ/(kg*K)
+    pressure_slope: 9.143 kPa/K
+    mass_flux: 1238 kg/(m**2*s)
+  expect:
+    no_warnings: true
+    results:
+      area:
+        value: 372.0
+        unit: cm**2
+        rel_tol: 0.003
+      diameter:
+        value: 218.0
+        unit: mm
+        rel_tol: 0.003
+- id: U-8201-V3
+  title: Flow found from the balances
+  kind: cross_check
+  source: Temperature of the vessel integrated by scipy; the flow was varied until the peak was 10.5 K. Mass flow per area
+    by hand.
+  inputs:
+    volume: 2.1 m**3
+    mass: 1500 kg
+    heat_rate: 1150 W/kg
+    peak_heat_rate: 1660 W/kg
+    set_temperature: 110 degC
+    peak_temperature: 120.5 degC
+    set_pressure: 3.2 bar
+    peak_pressure: 4.16 bar
+    specific_heat: 1.96 kJ/(kg*K)
+    evaporation_heat: 668.95 kJ/kg
+    volume_change: 0.2404 m**3/kg
+    flow_factor: 0.65
+  expect:
+    no_warnings: true
+    results:
+      flow:
+        value: 49.7243244
+        unit: kg/s
+        rel_tol: 1.0e-06
+      peak_time:
+        value: 21.020629
+        unit: s
+        rel_tol: 0.0001
+      mass_at_peak:
+        value: 454.763425
+        unit: kg
+        rel_tol: 0.0001
+      mass_flux_used:
+        value: 2087.18094
+        unit: kg/(m**2*s)
+        rel_tol: 1.0e-06
+      area:
+        value: 238.236769
+        unit: cm**2
+        rel_tol: 1.0e-06
+- id: U-8201-B1
+  title: No pressure rise
+  kind: boundary
+  source: 'The vapour carries the heat from the first moment: w = m0²·q·Δv/(V·h).'
+  inputs:
+    volume: 2.1 m**3
+    mass: 1500 kg
+    heat_rate: 1150 W/kg
+    peak_heat_rate: 1660 W/kg
+    set_temperature: 110 degC
+    peak_temperature: 110 degC
+    specific_heat: 1.96 kJ/(kg*K)
+    evaporation_heat: 668.95 kJ/kg
+    volume_change: 0.2404 m**3/kg
+    mass_flux: 1000 kg/(m**2*s)
+  expect:
+    results:
+      flow:
+        value: 540.978933
+        unit: kg/s
+        rel_tol: 1.0e-06
+      peak_time:
+        value: 0.0
+        unit: s
+        abs_tol: 1.0e-06
+- id: U-8201-R1
+  title: Overpressure above 50 %
+  kind: reject
+  source: Outside the range of the method.
+  inputs:
+    volume: 2.1 m**3
+    mass: 1500 kg
+    heat_rate: 1150 W/kg
+    peak_heat_rate: 1660 W/kg
+    set_temperature: 110 degC
+    peak_temperature: 120.5 degC
+    set_pressure: 3.2 bar
+    peak_pressure: 5 bar
+    specific_heat: 1.96 kJ/(kg*K)
+    evaporation_heat: 668.95 kJ/kg
+    volume_change: 0.2404 m**3/kg
+  expect_error: out_of_scope
+- id: U-8201-R2
+  title: No data of evaporation
+  kind: reject
+  source: Heat and volume, or the slope, are needed.
+  inputs:
+    volume: 2.1 m**3
+    mass: 1500 kg
+    heat_rate: 1150 W/kg
+    peak_heat_rate: 1660 W/kg
+    set_temperature: 110 degC
+    peak_temperature: 120.5 degC
+    set_pressure: 3.2 bar
+    peak_pressure: 4.16 bar
+    specific_heat: 1.96 kJ/(kg*K)
+  expect_error: missing_input
