@@ -86,8 +86,8 @@ Numbers from the catalog on 2026-12-26. New groups are added as they pass their 
 
 | | |
 | --- | --- |
-| **Calculations** | **5,306** in total: 4,631 open source, 675 closed source in the hosted service |
-| **Verification cases** | **32,024**: 2,233 from published literature, 12,230 hand calculations, 2,447 cross-checks, 6,723 boundary and 8,391 reject cases |
+| **Calculations** | **5,320** in total: 4,645 open source, 675 closed source in the hosted service |
+| **Verification cases** | **32,097**: 2,235 from published literature, 12,243 hand calculations, 2,464 cross-checks, 6,745 boundary and 8,410 reject cases |
 | **Codes and methods** | AISC 360, EN 1993 (parts 1-1 to 1-11), EN 1994, GB 50017, GB 50018, GB 50429, GB/T 50010, IS 8147, JGJ 99, JGJ 102, JGJ 386, ASME B31.1 / B31.3, ASME VIII, GB/T 150, GB/T 151, API 520, API 650, ISO 4301 / 4302 / 4304 / 4305, TEMA, VDI 2230, ISO 898, IIW, BS 7608, DNV-RP-C203, NASA-STD-5020, ASCE 7, EN 1991-1-4, GB 50009, GB 50007, and the classic fluid, heat transfer and mechanics literature |
 | **Languages** | Search works in English and Chinese; every calculation has an English and a Chinese name |
 | **Errata** | 22 confirmed errors, all fixed and [logged in public](ERRATA.md) |
@@ -582,7 +582,7 @@ complete circuits follow.
 </details>
 
 <details>
-<summary><b>🧪 Process vessel sizing</b> · 103 open, 9 hosted, more being added</summary>
+<summary><b>🧪 Process vessel sizing</b> · 110 open, 9 hosted, more being added</summary>
 
 <br>
 
@@ -595,8 +595,8 @@ complete circuits follow.
 | [Cyclones](https://calcbasis.com/calculations/mechanical/cyclones/) | 4 | – |
 | [Fixed and fluidized beds](https://calcbasis.com/calculations/mechanical/particle-beds/) | 6 | – |
 | [Surge and expansion vessels](https://calcbasis.com/calculations/mechanical/surge-expansion-vessels/) | 8 | – |
-| [Tray columns](https://calcbasis.com/calculations/mechanical/tray-columns/) | 13 | 1 |
-| [Packed columns](https://calcbasis.com/calculations/mechanical/packed-columns/) | 9 | 1 |
+| [Tray columns](https://calcbasis.com/calculations/mechanical/tray-columns/) | 15 | 1 |
+| [Packed columns](https://calcbasis.com/calculations/mechanical/packed-columns/) | 14 | 1 |
 | [Distillation and absorption stages](https://calcbasis.com/calculations/mechanical/distillation-absorption/) | 4 | – |
 | [Settling, centrifuges and filters](https://calcbasis.com/calculations/mechanical/settling-filtration/) | 6 | – |
 
@@ -650,16 +650,16 @@ diffusion out of particles, percolation, supercritical extraction and solubility
 </details>
 
 <details>
-<summary><b>🗼 Distillation and absorption</b> · 65 open, more being added</summary>
+<summary><b>🗼 Distillation and absorption</b> · 72 open, more being added</summary>
 
 <br>
 
 | Group | Open |
 | --- | ---: |
 | [Vapour-liquid equilibrium](https://calcbasis.com/calculations/mechanical/vapor-liquid-equilibrium/) | 17 |
-| [Distillation methods](https://calcbasis.com/calculations/mechanical/distillation-methods/) | 18 |
+| [Distillation methods](https://calcbasis.com/calculations/mechanical/distillation-methods/) | 20 |
 | [Absorption and stripping](https://calcbasis.com/calculations/mechanical/absorption-stripping/) | 15 |
-| [Gas treating and water stripping](https://calcbasis.com/calculations/mechanical/gas-treating/) | 6 |
+| [Gas treating and water stripping](https://calcbasis.com/calculations/mechanical/gas-treating/) | 11 |
 | [Column tests and energy](https://calcbasis.com/calculations/mechanical/column-energy/) | 9 |
 
 Properties: vapour pressure and heat of vaporization from the critical point, liquid density at another temperature,
@@ -1084,7 +1084,7 @@ access, no account, no metering. Locally, `report_issue` only returns a link to 
 }
 ```
 
-The local server runs the 4,631 open calculations. The closed-source ones are only in the hosted service.
+The local server runs the 4,645 open calculations. The closed-source ones are only in the hosted service.
 
 The packages are not on PyPI in a usable version yet (the names are reserved). Once they are,
 `pip install "calcbasis[mcp]" calcbasis-mechanical` will provide the `calcbasis-mcp` command without a
