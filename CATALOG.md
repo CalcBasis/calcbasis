@@ -345781,7 +345781,7 @@ Related: `mechanical/S-4011`, `mechanical/X-2003`, `mechanical/X-2010`, `mechani
 
 **History**
 
-- 2026-12-26 · 1.0.0 · added · First release.
+- 2026-12-26 · 1.0.0 · added · First release. ([#649](https://github.com/CalcBasis/calcbasis/pull/649))
 
 ## mechanical/X-2101
 
@@ -346418,7 +346418,7 @@ Related: `mechanical/X-2204`, `mechanical/X-2205`, `mechanical/X-2206`
 
 **History**
 
-- 2026-12-26 · 1.0.0 · added · First release.
+- 2026-12-26 · 1.0.0 · added · First release. ([#649](https://github.com/CalcBasis/calcbasis/pull/649))
 
 ## mechanical/X-2211
 
@@ -347604,7 +347604,7 @@ Related: `mechanical/S-4008`, `mechanical/X-3301`, `mechanical/X-3302`
 
 **History**
 
-- 2026-12-26 · 1.0.0 · added · First release.
+- 2026-12-26 · 1.0.0 · added · First release. ([#649](https://github.com/CalcBasis/calcbasis/pull/649))
 
 ## mechanical/X-4001
 
@@ -348381,7 +348381,7 @@ Related: `mechanical/S-4109`, `mechanical/X-4010`, `mechanical/X-4109`
 
 **History**
 
-- 2026-12-26 · 1.0.0 · added · First release.
+- 2026-12-26 · 1.0.0 · added · First release. ([#649](https://github.com/CalcBasis/calcbasis/pull/649))
 
 ## mechanical/X-4205
 
@@ -350038,7 +350038,7 @@ Related: `mechanical/X-1501`, `mechanical/X-1502`, `mechanical/X-5007`, `mechani
 
 **History**
 
-- 2026-12-26 · 1.0.0 · added · First release.
+- 2026-12-26 · 1.0.0 · added · First release. ([#649](https://github.com/CalcBasis/calcbasis/pull/649))
 
 ## mechanical/X-6101
 
@@ -350460,7 +350460,7 @@ Related: `mechanical/X-6101`, `mechanical/X-6103`, `mechanical/X-6105`, `mechani
 
 **History**
 
-- 2026-12-26 · 1.0.0 · added · First release.
+- 2026-12-26 · 1.0.0 · added · First release. ([#649](https://github.com/CalcBasis/calcbasis/pull/649))
 
 ## mechanical/X-6111
 
@@ -351218,7 +351218,7 @@ Related: `mechanical/S-4108`, `mechanical/X-1409`, `mechanical/X-6302`, `mechani
 
 **History**
 
-- 2026-12-26 · 1.0.0 · added · First release.
+- 2026-12-26 · 1.0.0 · added · First release. ([#649](https://github.com/CalcBasis/calcbasis/pull/649))
 
 ## mechanical/X-6306
 
@@ -351290,7 +351290,7 @@ Related: `mechanical/S-7006`, `mechanical/X-1502`, `mechanical/X-6307`, `mechani
 
 **History**
 
-- 2026-12-26 · 1.0.0 · added · First release.
+- 2026-12-26 · 1.0.0 · added · First release. ([#649](https://github.com/CalcBasis/calcbasis/pull/649))
 
 ## mechanical/X-6307
 
@@ -351357,7 +351357,7 @@ Related: `mechanical/X-1502`, `mechanical/X-6306`, `mechanical/X-7003`
 
 **History**
 
-- 2026-12-26 · 1.0.0 · added · First release.
+- 2026-12-26 · 1.0.0 · added · First release. ([#649](https://github.com/CalcBasis/calcbasis/pull/649))
 
 ## mechanical/X-6310
 
@@ -351706,7 +351706,7 @@ Related: `mechanical/X-2309`, `mechanical/X-6306`, `mechanical/X-7003`
 
 **History**
 
-- 2026-12-26 · 1.0.0 · added · First release.
+- 2026-12-26 · 1.0.0 · added · First release. ([#649](https://github.com/CalcBasis/calcbasis/pull/649))
 
 ## mechanical/X-7005
 
@@ -351773,7 +351773,7 @@ Related: `mechanical/P-101`, `mechanical/S-2303`, `mechanical/X-7001`
 
 **History**
 
-- 2026-12-26 · 1.0.0 · added · First release.
+- 2026-12-26 · 1.0.0 · added · First release. ([#649](https://github.com/CalcBasis/calcbasis/pull/649))
 
 ## mechanical/X-7006
 
@@ -352060,7 +352060,7 @@ Related: `mechanical/X-7001`, `mechanical/X-7103`, `mechanical/X-7106`
 
 **History**
 
-- 2026-12-26 · 1.0.0 · added · First release.
+- 2026-12-26 · 1.0.0 · added · First release. ([#649](https://github.com/CalcBasis/calcbasis/pull/649))
 
 ## mechanical/X-7106
 
@@ -352131,7 +352131,7 @@ Related: `mechanical/X-2010`, `mechanical/X-7001`, `mechanical/X-7101`, `mechani
 
 **History**
 
-- 2026-12-26 · 1.0.0 · added · First release.
+- 2026-12-26 · 1.0.0 · added · First release. ([#649](https://github.com/CalcBasis/calcbasis/pull/649))
 
 ## mechanical/X-7107
 
@@ -352333,7 +352333,7 @@ Related: `mechanical/X-2001`, `mechanical/X-2012`, `mechanical/X-3208`, `mechani
 
 **History**
 
-- 2026-12-26 · 1.0.0 · added · First release.
+- 2026-12-26 · 1.0.0 · added · First release. ([#649](https://github.com/CalcBasis/calcbasis/pull/649))
 
 ## mechanical/X-7301
 
@@ -352470,7 +352470,7 @@ Related: `mechanical/X-2001`, `mechanical/X-3208`, `mechanical/X-7206`, `mechani
 
 **History**
 
-- 2026-12-26 · 1.0.0 · added · First release.
+- 2026-12-26 · 1.0.0 · added · First release. ([#649](https://github.com/CalcBasis/calcbasis/pull/649))
 
 ## mechanical/X-7303
 
@@ -352604,7 +352604,7 @@ Related: `mechanical/X-2206`, `mechanical/X-7001`
 
 **History**
 
-- 2026-12-26 · 1.0.0 · added · First release.
+- 2026-12-26 · 1.0.0 · added · First release. ([#649](https://github.com/CalcBasis/calcbasis/pull/649))
 
 ## mechanical/Y-1001
 
