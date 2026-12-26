@@ -1,0 +1,311 @@
+calculation: mechanical/J-4013
+cases:
+- id: J-4013-V1
+  title: Class 2 in the bottom zone
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of GB 50003-2011, Tables 10.5.9-1,
+    10.5.9-2 and 10.5.10
+  inputs:
+    wall_class: '2'
+    zone: strengthened
+    intensity: '7'
+    wall_thickness: 190 mm
+    horizontal_diameter: 10 mm
+    horizontal_count: 2
+    horizontal_spacing: 400 mm
+    vertical_diameter: 14 mm
+    vertical_spacing: 400 mm
+    edge: end
+  expect:
+    no_warnings: true
+    results:
+      horizontal_ratio:
+        value: 0.00206683727
+        unit: '1'
+        rel_tol: 1.0e-06
+      vertical_ratio:
+        value: 0.00202550053
+        unit: '1'
+        rel_tol: 1.0e-06
+      least_horizontal_ratio:
+        value: 0.0013
+        unit: '1'
+        rel_tol: 1.0e-06
+      least_vertical_ratio:
+        value: 0.0013
+        unit: '1'
+        rel_tol: 1.0e-06
+      utilization:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      largest_horizontal_spacing:
+        value: 400.0
+        unit: mm
+        rel_tol: 1.0e-06
+      largest_vertical_spacing:
+        value: 600.0
+        unit: mm
+        rel_tol: 1.0e-06
+      edge_cavities:
+        value: 3.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      edge_diameter:
+        value: 18.0
+        unit: mm
+        rel_tol: 1.0e-06
+      tie_diameter:
+        value: 6.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: J-4013-upper
+  title: Class 3 above the bottom zone, T junction
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of GB 50003-2011, Tables 10.5.9-1,
+    10.5.9-2 and 10.5.10
+  inputs:
+    wall_class: '3'
+    zone: general
+    intensity: '7'
+    wall_thickness: 190 mm
+    horizontal_diameter: 10 mm
+    horizontal_count: 2
+    horizontal_spacing: 600 mm
+    vertical_diameter: 14 mm
+    vertical_spacing: 600 mm
+    edge: junction
+  expect:
+    no_warnings: true
+    results:
+      horizontal_ratio:
+        value: 0.00137789151
+        unit: '1'
+        rel_tol: 1.0e-06
+      vertical_ratio:
+        value: 0.00135033368
+        unit: '1'
+        rel_tol: 1.0e-06
+      least_horizontal_ratio:
+        value: 0.0011
+        unit: '1'
+        rel_tol: 1.0e-06
+      least_vertical_ratio:
+        value: 0.0011
+        unit: '1'
+        rel_tol: 1.0e-06
+      utilization:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      largest_horizontal_spacing:
+        value: 600.0
+        unit: mm
+        rel_tol: 1.0e-06
+      largest_vertical_spacing:
+        value: 600.0
+        unit: mm
+        rel_tol: 1.0e-06
+      edge_cavities:
+        value: 4.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      edge_diameter:
+        value: 14.0
+        unit: mm
+        rel_tol: 1.0e-06
+      tie_diameter:
+        value: 6.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: J-4013-nine
+  title: 'Class 1 at intensity 9: 0.2 % of vertical bars'
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of GB 50003-2011, Tables 10.5.9-1,
+    10.5.9-2 and 10.5.10
+  inputs:
+    wall_class: '1'
+    zone: strengthened
+    intensity: '9'
+    wall_thickness: 190 mm
+    horizontal_diameter: 10 mm
+    horizontal_count: 2
+    horizontal_spacing: 400 mm
+    vertical_diameter: 18 mm
+    vertical_spacing: 400 mm
+    edge: corner
+  expect:
+    no_warnings: true
+    results:
+      horizontal_ratio:
+        value: 0.00206683727
+        unit: '1'
+        rel_tol: 1.0e-06
+      vertical_ratio:
+        value: 0.00334827638
+        unit: '1'
+        rel_tol: 1.0e-06
+      least_horizontal_ratio:
+        value: 0.0015
+        unit: '1'
+        rel_tol: 1.0e-06
+      least_vertical_ratio:
+        value: 0.002
+        unit: '1'
+        rel_tol: 1.0e-06
+      utilization:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      largest_horizontal_spacing:
+        value: 400.0
+        unit: mm
+        rel_tol: 1.0e-06
+      largest_vertical_spacing:
+        value: 400.0
+        unit: mm
+        rel_tol: 1.0e-06
+      edge_cavities:
+        value: 3.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      edge_diameter:
+        value: 20.0
+        unit: mm
+        rel_tol: 1.0e-06
+      tie_diameter:
+        value: 8.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: J-4013-thin
+  title: Too little steel and too far apart
+  kind: boundary
+  source: Worked out in Python apart from the engine, from the printed equations of GB 50003-2011, Tables 10.5.9-1,
+    10.5.9-2 and 10.5.10
+  inputs:
+    wall_class: '2'
+    zone: strengthened
+    intensity: '8'
+    wall_thickness: 190 mm
+    horizontal_diameter: 8 mm
+    horizontal_count: 1
+    horizontal_spacing: 600 mm
+    vertical_diameter: 12 mm
+    vertical_spacing: 600 mm
+    edge: end
+  expect:
+    warnings:
+    - not_enough
+    - closer_bars
+    results:
+      horizontal_ratio:
+        value: 0.000440925285
+        unit: '1'
+        rel_tol: 1.0e-06
+      vertical_ratio:
+        value: 0.000992081891
+        unit: '1'
+        rel_tol: 1.0e-06
+      least_horizontal_ratio:
+        value: 0.0013
+        unit: '1'
+        rel_tol: 1.0e-06
+      least_vertical_ratio:
+        value: 0.0013
+        unit: '1'
+        rel_tol: 1.0e-06
+      utilization:
+        value: 2.94834532
+        unit: '1'
+        rel_tol: 1.0e-06
+      largest_horizontal_spacing:
+        value: 400.0
+        unit: mm
+        rel_tol: 1.0e-06
+      largest_vertical_spacing:
+        value: 600.0
+        unit: mm
+        rel_tol: 1.0e-06
+      edge_cavities:
+        value: 3.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      edge_diameter:
+        value: 18.0
+        unit: mm
+        rel_tol: 1.0e-06
+      tie_diameter:
+        value: 6.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: J-4013-four
+  title: Class 4 at the least diameter
+  kind: boundary
+  source: Worked out in Python apart from the engine, from the printed equations of GB 50003-2011, Tables 10.5.9-1,
+    10.5.9-2 and 10.5.10
+  inputs:
+    wall_class: '4'
+    zone: general
+    intensity: '6'
+    wall_thickness: 190 mm
+    horizontal_diameter: 6 mm
+    horizontal_count: 2
+    horizontal_spacing: 200 mm
+    vertical_diameter: 12 mm
+    vertical_spacing: 400 mm
+    edge: end
+  expect:
+    no_warnings: true
+    results:
+      horizontal_ratio:
+        value: 0.00148812284
+        unit: '1'
+        rel_tol: 1.0e-06
+      vertical_ratio:
+        value: 0.00148812284
+        unit: '1'
+        rel_tol: 1.0e-06
+      least_horizontal_ratio:
+        value: 0.001
+        unit: '1'
+        rel_tol: 1.0e-06
+      least_vertical_ratio:
+        value: 0.001
+        unit: '1'
+        rel_tol: 1.0e-06
+      utilization:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      largest_horizontal_spacing:
+        value: 600.0
+        unit: mm
+        rel_tol: 1.0e-06
+      largest_vertical_spacing:
+        value: 600.0
+        unit: mm
+        rel_tol: 1.0e-06
+      edge_cavities:
+        value: 3.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      edge_diameter:
+        value: 12.0
+        unit: mm
+        rel_tol: 1.0e-06
+      tie_diameter:
+        value: 6.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: J-4013-zero
+  title: No bars
+  kind: reject
+  source: ''
+  inputs:
+    wall_class: '2'
+    zone: general
+    horizontal_diameter: 0 mm
+    horizontal_spacing: 400 mm
+    vertical_diameter: 14 mm
+    vertical_spacing: 400 mm
+  expect_error: out_of_scope

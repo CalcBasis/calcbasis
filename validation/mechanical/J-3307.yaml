@@ -1,0 +1,238 @@
+calculation: mechanical/J-3307
+cases:
+- id: J-3307-V1
+  title: Vertical bar of 16 mm every 600 mm
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of GB 50003-2011, 9.4.3 to 9.4.5,
+    and GB 55007-2021, 4.4.3
+  inputs:
+    diameter: 16 mm
+    place: cavity
+    grade: HRB400
+    close: 'no'
+    bar_spacing: 600 mm
+    bars_per_layer: 1
+    wall_thickness: 190 mm
+  expect:
+    no_warnings: true
+    results:
+      anchorage:
+        value: 560.0
+        unit: mm
+        rel_tol: 1.0e-06
+      tension_lap:
+        value: 616.0
+        unit: mm
+        rel_tol: 1.0e-06
+      compression_lap:
+        value: 392.0
+        unit: mm
+        rel_tol: 1.0e-06
+      cut_off:
+        value: 320.0
+        unit: mm
+        rel_tol: 1.0e-06
+      least_spacing_steel:
+        value: 1058.22068
+        unit: mm
+        rel_tol: 1.0e-06
+      steel_ratio:
+        value: 0.00176370114
+        unit: '1'
+        rel_tol: 1.0e-06
+      steel_utilization:
+        value: 0.566989485
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-3307-close
+  title: Close splices of HRB335 bars
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of GB 50003-2011, 9.4.3 to 9.4.5,
+    and GB 55007-2021, 4.4.3
+  inputs:
+    diameter: 20 mm
+    place: cavity
+    grade: HRB335
+    close: 'yes'
+    bars_per_layer: 1
+    wall_thickness: 190 mm
+  expect:
+    no_warnings: true
+    results:
+      anchorage:
+        value: 600.0
+        unit: mm
+        rel_tol: 1.0e-06
+      tension_lap:
+        value: 720.0
+        unit: mm
+        rel_tol: 1.0e-06
+      compression_lap:
+        value: 420.0
+        unit: mm
+        rel_tol: 1.0e-06
+      cut_off:
+        value: 400.0
+        unit: mm
+        rel_tol: 1.0e-06
+      least_spacing_steel:
+        value: 1653.46982
+        unit: mm
+        rel_tol: 1.0e-06
+- id: J-3307-channel
+  title: Two bars in a grouted channel every 600 mm
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of GB 50003-2011, 9.4.3 to 9.4.5,
+    and GB 55007-2021, 4.4.3
+  inputs:
+    diameter: 12 mm
+    place: bond_beam
+    grade: HRB400
+    close: 'no'
+    bar_spacing: 600 mm
+    bars_per_layer: 2
+    wall_thickness: 190 mm
+  expect:
+    no_warnings: true
+    results:
+      anchorage:
+        value: 360.0
+        unit: mm
+        rel_tol: 1.0e-06
+      tension_lap:
+        value: 420.0
+        unit: mm
+        rel_tol: 1.0e-06
+      hook_length:
+        value: 200.0
+        unit: mm
+        rel_tol: 1.0e-06
+      least_spacing_steel:
+        value: 1190.49827
+        unit: mm
+        rel_tol: 1.0e-06
+      steel_ratio:
+        value: 0.00198416378
+        unit: '1'
+        rel_tol: 1.0e-06
+      steel_utilization:
+        value: 0.503990653
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-3307-joint
+  title: 'Bar of 6 mm in a joint: the least lengths of the hook govern'
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of GB 50003-2011, 9.4.3 to 9.4.5,
+    and GB 55007-2021, 4.4.3
+  inputs:
+    diameter: 6 mm
+    place: bed_joint
+    grade: HRB400
+    close: 'no'
+    bars_per_layer: 1
+    wall_thickness: 190 mm
+  expect:
+    no_warnings: true
+    results:
+      anchorage:
+        value: 300.0
+        unit: mm
+        rel_tol: 1.0e-06
+      tension_lap:
+        value: 330.0
+        unit: mm
+        rel_tol: 1.0e-06
+      hook_length:
+        value: 250.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: J-3307-least
+  title: 'Thin bars far apart: least length and too little steel'
+  kind: boundary
+  source: Worked out in Python apart from the engine, from the printed equations of GB 50003-2011, 9.4.3 to 9.4.5,
+    and GB 55007-2021, 4.4.3
+  inputs:
+    diameter: 8 mm
+    place: cavity
+    grade: HRB400
+    close: 'no'
+    bar_spacing: 1000 mm
+    bars_per_layer: 1
+    wall_thickness: 190 mm
+  expect:
+    warnings:
+    - little_steel
+    - wide_spacing
+    results:
+      anchorage:
+        value: 300.0
+        unit: mm
+        rel_tol: 1.0e-06
+      tension_lap:
+        value: 330.0
+        unit: mm
+        rel_tol: 1.0e-06
+      compression_lap:
+        value: 300.0
+        unit: mm
+        rel_tol: 1.0e-06
+      cut_off:
+        value: 160.0
+        unit: mm
+        rel_tol: 1.0e-06
+      least_spacing_steel:
+        value: 264.555171
+        unit: mm
+        rel_tol: 1.0e-06
+      steel_ratio:
+        value: 0.000264555171
+        unit: '1'
+        rel_tol: 1.0e-06
+      steel_utilization:
+        value: 3.7799299
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-3307-thick
+  title: Thick bar that needs a coupler
+  kind: boundary
+  source: Worked out in Python apart from the engine, from the printed equations of GB 50003-2011, 9.4.3 to 9.4.5,
+    and GB 55007-2021, 4.4.3
+  inputs:
+    diameter: 25 mm
+    place: cavity
+    grade: HRB400
+    close: 'no'
+    bars_per_layer: 1
+    wall_thickness: 190 mm
+  expect:
+    warnings:
+    - use_coupler
+    results:
+      anchorage:
+        value: 875.0
+        unit: mm
+        rel_tol: 1.0e-06
+      tension_lap:
+        value: 962.5
+        unit: mm
+        rel_tol: 1.0e-06
+      compression_lap:
+        value: 612.5
+        unit: mm
+        rel_tol: 1.0e-06
+      cut_off:
+        value: 500.0
+        unit: mm
+        rel_tol: 1.0e-06
+      least_spacing_steel:
+        value: 2583.54659
+        unit: mm
+        rel_tol: 1.0e-06
+- id: J-3307-huge
+  title: Bar over 25 mm
+  kind: reject
+  source: ''
+  inputs:
+    diameter: 28 mm
+    place: cavity
+  expect_error: out_of_scope

@@ -839,3 +839,63 @@ def overloaded(v, ctx, resistance: float) -> float:
     if v["force"] > resistance * (1.0 + 1e-9):
         ctx.warn("overloaded", "The force is larger than the resistance.")
     return v["force"] / resistance
+
+
+# ---- autoclaved aerated concrete, confined walls, seismic walls of reinforced blocks, frame-supported buildings ----
+jgj13 = _read(
+    "JGJ 13-2014, Technical specification for confined masonry and reinforced masonry structures",
+    _MOHURD,
+    2014,
+    _LIBRARY + "af25630a5c.html",
+)
+jgj17 = _read(
+    "JGJ/T 17-2020, Technical standard for application of autoclaved aerated concrete products",
+    _MOHURD,
+    2020,
+    _LIBRARY + "9644b003a7.html",
+)
+jgj248 = _read(
+    "JGJ 248-2012, Technical specification for earthquake-resistance of masonry buildings with frame and seismic-wall "
+    "in the lower stories",
+    _MOHURD,
+    2012,
+    _LIBRARY + "c1d7e96362.html",
+)
+gb55001 = _read("GB 55001-2021, General code for engineering structures", _MOHURD, 2021, _LIBRARY + "0b5f131e2e.html")
+CORE_CONCRETE = {name: CONCRETE[name][1] for name in ("C20", "C25", "C30", "C35", "C40")}  # f_t in MPa
+CORE_GRADE = Param(
+    "concrete",
+    "Concrete of the columns, C20 to C40 (Cb20 to Cb40 for grout).",
+    kind="choice",
+    choices=tuple(CORE_CONCRETE),
+    default="C20",
+    default_reason="lowest grade in common use",
+)
+SEISMIC_REDUCTION = Param(
+    "seismic_factor",
+    "Factor of the earthquake for the resistance, GB 50003, Table 10.1.5.",
+    symbol="γ_RE",
+    default=0.85,
+    default_reason="walls of reinforced blocks",
+    hard_min=0.0,
+    hard_min_exclusive=True,
+    hard_max=1.0,
+)
+
+
+def on_line(points, x: float) -> float:
+    """Straight lines between points (x, y) in rising order, constant beyond the ends."""
+    if x <= points[0][0]:
+        return points[0][1]
+    for (x0, y0), (x1, y1) in zip(points, points[1:], strict=False):
+        if x <= x1:
+            return y0 + (y1 - y0) * (x - x0) / (x1 - x0)
+    return points[-1][1]
+
+
+def shear_wall(calc_id: str, v) -> tuple[float, float, float]:
+    """Width and effective depth of a wall in mm, and its shear span ratio M/(V·h_0)."""
+    deep = v["wall_length"] - v["bar_distance"]
+    if deep <= 0.0:
+        raise wrong(calc_id, "bar_distance is longer than the wall.", "Check wall_length and bar_distance.")
+    return v["wall_thickness"], deep, 1000.0 * v["moment"] / (v["shear_force"] * deep)

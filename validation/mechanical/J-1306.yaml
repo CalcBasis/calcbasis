@@ -1,0 +1,259 @@
+calculation: mechanical/J-1306
+cases:
+- id: J-1306-V1
+  title: Axial force of a wall from dead load, floors and snow
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of GB 50003-2011, 4.1.5 and 4.1.6,
+    with the load factors of GB 55001-2021, 3.1.13
+  inputs:
+    check: strength
+    dead_adverse: 180
+    dead_helpful: 0
+    live:
+    - effect: 60
+      combination_factor: 0.7
+      load_factor: 1.5
+    - effect: 12
+      combination_factor: 0.7
+      load_factor: 1.5
+    importance: 1.0
+    life_factor: 1.0
+    resistance: 400
+  expect:
+    no_warnings: true
+    results:
+      design_effect:
+        value: 336.6
+        unit: '1'
+        rel_tol: 1.0e-06
+      helpful_effect:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-06
+      leading_load:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      dead_part:
+        value: 234.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      live_part:
+        value: 102.6
+        unit: '1'
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.8415
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-1306-garden
+  title: Free-standing wall under wind, moments about its foot in kN·m
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of GB 50003-2011, 4.1.5 and 4.1.6,
+    with the load factors of GB 55001-2021, 3.1.13
+  inputs:
+    check: stability
+    dead_adverse: 0
+    dead_helpful: 2.4
+    live:
+    - effect: 1.1
+      combination_factor: 0.6
+      load_factor: 1.5
+    importance: 1.0
+    life_factor: 1.0
+  expect:
+    no_warnings: true
+    results:
+      design_effect:
+        value: 1.65
+        unit: '1'
+        rel_tol: 1.0e-06
+      helpful_effect:
+        value: 1.92
+        unit: '1'
+        rel_tol: 1.0e-06
+      leading_load:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      dead_part:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-06
+      live_part:
+        value: 1.65
+        unit: '1'
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.859375
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-1306-three
+  title: Three loads, the second one leads, 100 years
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of GB 50003-2011, 4.1.5 and 4.1.6,
+    with the load factors of GB 55001-2021, 3.1.13
+  inputs:
+    check: strength
+    dead_adverse: 100
+    dead_helpful: 20
+    live:
+    - effect: 30
+      combination_factor: 0.9
+      load_factor: 1.4
+    - effect: 40
+      combination_factor: 0.7
+      load_factor: 1.5
+    - effect: 25
+      combination_factor: 0.6
+      load_factor: 1.5
+    importance: 1.1
+    life_factor: 1.1
+  expect:
+    no_warnings: true
+    results:
+      design_effect:
+        value: 266.563
+        unit: '1'
+        rel_tol: 1.0e-06
+      helpful_effect:
+        value: 20.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      leading_load:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      dead_part:
+        value: 143.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      live_part:
+        value: 145.563
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-1306-tips
+  title: Wall that tips over
+  kind: boundary
+  source: Worked out in Python apart from the engine, from the printed equations of GB 50003-2011, 4.1.5 and 4.1.6,
+    with the load factors of GB 55001-2021, 3.1.13
+  inputs:
+    check: stability
+    dead_adverse: 0.2
+    dead_helpful: 1.5
+    live:
+    - effect: 0.9
+      combination_factor: 0.6
+      load_factor: 1.5
+    importance: 1.0
+    life_factor: 1.0
+  expect:
+    warnings:
+    - overloaded
+    results:
+      design_effect:
+        value: 1.61
+        unit: '1'
+        rel_tol: 1.0e-06
+      helpful_effect:
+        value: 1.2
+        unit: '1'
+        rel_tol: 1.0e-06
+      leading_load:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      dead_part:
+        value: 0.26
+        unit: '1'
+        rel_tol: 1.0e-06
+      live_part:
+        value: 1.35
+        unit: '1'
+        rel_tol: 1.0e-06
+      utilization:
+        value: 1.34166667
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-1306-dead
+  title: Dead load alone, and it is reversed by the load that helps
+  kind: boundary
+  source: Worked out in Python apart from the engine, from the printed equations of GB 50003-2011, 4.1.5 and 4.1.6,
+    with the load factors of GB 55001-2021, 3.1.13
+  inputs:
+    check: strength
+    dead_adverse: 10
+    dead_helpful: 20
+    importance: 1.0
+    life_factor: 1.0
+  expect:
+    warnings:
+    - reversed
+    results:
+      design_effect:
+        value: -7.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      helpful_effect:
+        value: 20.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      leading_load:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-06
+      dead_part:
+        value: 13.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      live_part:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-06
+- id: J-1306-low
+  title: Old load factor
+  kind: boundary
+  source: Worked out in Python apart from the engine, from the printed equations of GB 50003-2011, 4.1.5 and 4.1.6,
+    with the load factors of GB 55001-2021, 3.1.13
+  inputs:
+    check: strength
+    dead_adverse: 10
+    dead_helpful: 0
+    live:
+    - effect: 10
+      combination_factor: 0.7
+      load_factor: 1.2
+    importance: 1.0
+    life_factor: 1.0
+  expect:
+    warnings:
+    - low_factor
+    results:
+      design_effect:
+        value: 25.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      helpful_effect:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-06
+      leading_load:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      dead_part:
+        value: 13.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      live_part:
+        value: 12.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-1306-nothing
+  title: Stability without a load that holds
+  kind: reject
+  source: ''
+  inputs:
+    check: stability
+    dead_adverse: 1.0
+  expect_error: missing_input

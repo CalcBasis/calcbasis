@@ -1,0 +1,309 @@
+calculation: mechanical/J-3206
+cases:
+- id: J-3206-V1
+  title: Wall with bars in the joints and no middle columns
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of JGJ 13-2014, 4.2.2 and 4.2.3
+  inputs:
+    force: 150 kN
+    shear_strength: 0.17 MPa
+    length: 4.5 m
+    thickness: 240 mm
+    height: 3.0 m
+    bar_area: 680 mm**2
+    bar_strength: 270 MPa
+    columns: 0
+    concrete: C20
+    column_bar_strength: 360 MPa
+    outer_long_wall: 'no'
+  expect:
+    no_warnings: true
+    results:
+      capacity:
+        value: 206.856
+        unit: kN
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.725142128
+        unit: '1'
+        rel_tol: 1.0e-06
+      masonry_part:
+        value: 183.6
+        unit: kN
+        rel_tol: 1.0e-06
+      bar_part:
+        value: 23.256
+        unit: kN
+        rel_tol: 1.0e-06
+      column_part:
+        value: 0.0
+        unit: kN
+        abs_tol: 1.0e-06
+      bar_factor:
+        value: 0.126666667
+        unit: '1'
+        rel_tol: 1.0e-06
+      bar_ratio:
+        value: 0.000944444444
+        unit: '1'
+        rel_tol: 1.0e-06
+      column_area:
+        value: 0.0
+        unit: mm**2
+        abs_tol: 1.0e-06
+- id: J-3206-columns
+  title: Two middle columns 2 m apart and bars
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of JGJ 13-2014, 4.2.2 and 4.2.3
+  inputs:
+    force: 250 kN
+    shear_strength: 0.17 MPa
+    length: 6.0 m
+    thickness: 240 mm
+    height: 3.0 m
+    bar_area: 680 mm**2
+    bar_strength: 270 MPa
+    columns: 2
+    column_width: 240 mm
+    column_spacing: 2.0 m
+    concrete: C25
+    column_bars: 452 mm**2
+    column_bar_strength: 360 MPa
+    outer_long_wall: 'no'
+  expect:
+    no_warnings: true
+    results:
+      capacity:
+        value: 352.4904
+        unit: kN
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.709239174
+        unit: '1'
+        rel_tol: 1.0e-06
+      masonry_part:
+        value: 247.7376
+        unit: kN
+        rel_tol: 1.0e-06
+      bar_part:
+        value: 20.196
+        unit: kN
+        rel_tol: 1.0e-06
+      column_part:
+        value: 84.5568
+        unit: kN
+        rel_tol: 1.0e-06
+      bar_factor:
+        value: 0.11
+        unit: '1'
+        rel_tol: 1.0e-06
+      bar_ratio:
+        value: 0.000944444444
+        unit: '1'
+        rel_tol: 1.0e-06
+      column_area:
+        value: 115200.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+- id: J-3206-one
+  title: One middle column, no bars
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of JGJ 13-2014, 4.2.2 and 4.2.3
+  inputs:
+    force: 200 kN
+    shear_strength: 0.14 MPa
+    length: 6.6 m
+    thickness: 240 mm
+    height: 3.0 m
+    bar_area: 0 mm**2
+    bar_strength: 270 MPa
+    columns: 1
+    column_width: 240 mm
+    column_spacing: 3.3 m
+    concrete: C20
+    column_bars: 616 mm**2
+    column_bar_strength: 360 MPa
+    outer_long_wall: 'no'
+  expect:
+    no_warnings: true
+    results:
+      capacity:
+        value: 263.1168
+        unit: kN
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.7601187
+        unit: '1'
+        rel_tol: 1.0e-06
+      masonry_part:
+        value: 213.696
+        unit: kN
+        rel_tol: 1.0e-06
+      bar_part:
+        value: 0.0
+        unit: kN
+        abs_tol: 1.0e-06
+      column_part:
+        value: 49.4208
+        unit: kN
+        rel_tol: 1.0e-06
+      bar_factor:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-06
+      bar_ratio:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-06
+      column_area:
+        value: 57600.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+- id: J-3206-limit
+  title: Outer wall with many wide columns and too many bars, overloaded
+  kind: boundary
+  source: Worked out in Python apart from the engine, from the printed equations of JGJ 13-2014, 4.2.2 and 4.2.3
+  inputs:
+    force: 900 kN
+    shear_strength: 0.17 MPa
+    length: 4.0 m
+    thickness: 240 mm
+    height: 3.0 m
+    bar_area: 1500 mm**2
+    bar_strength: 270 MPa
+    columns: 4
+    column_width: 300 mm
+    column_spacing: 1.0 m
+    concrete: C20
+    column_bars: 1200 mm**2
+    column_bar_strength: 360 MPa
+    outer_long_wall: 'yes'
+  expect:
+    warnings:
+    - many_bars
+    - much_concrete
+    - overloaded
+    results:
+      capacity:
+        value: 400.9764
+        unit: kN
+        rel_tol: 1.0e-06
+      utilization:
+        value: 2.24452112
+        unit: '1'
+        rel_tol: 1.0e-06
+      masonry_part:
+        value: 134.64
+        unit: kN
+        rel_tol: 1.0e-06
+      bar_part:
+        value: 44.6148
+        unit: kN
+        rel_tol: 1.0e-06
+      column_part:
+        value: 221.7216
+        unit: kN
+        rel_tol: 1.0e-06
+      bar_factor:
+        value: 0.135
+        unit: '1'
+        rel_tol: 1.0e-06
+      bar_ratio:
+        value: 0.00208333333
+        unit: '1'
+        rel_tol: 1.0e-06
+      column_area:
+        value: 240000.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+- id: J-3206-few
+  title: Bars below the least share do not count
+  kind: boundary
+  source: Worked out in Python apart from the engine, from the printed equations of JGJ 13-2014, 4.2.2 and 4.2.3
+  inputs:
+    force: 100 kN
+    shear_strength: 0.17 MPa
+    length: 4.5 m
+    thickness: 240 mm
+    height: 3.0 m
+    bar_area: 300 mm**2
+    bar_strength: 270 MPa
+    columns: 0
+    concrete: C20
+    column_bar_strength: 360 MPa
+    outer_long_wall: 'no'
+  expect:
+    warnings:
+    - few_bars
+    results:
+      capacity:
+        value: 183.6
+        unit: kN
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.544662309
+        unit: '1'
+        rel_tol: 1.0e-06
+      masonry_part:
+        value: 183.6
+        unit: kN
+        rel_tol: 1.0e-06
+      bar_part:
+        value: 0.0
+        unit: kN
+        abs_tol: 1.0e-06
+      column_part:
+        value: 0.0
+        unit: kN
+        abs_tol: 1.0e-06
+      bar_factor:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-06
+      bar_ratio:
+        value: 0.000416666667
+        unit: '1'
+        rel_tol: 1.0e-06
+      column_area:
+        value: 0.0
+        unit: mm**2
+        abs_tol: 1.0e-06
+- id: J-3206-nodata
+  title: Columns without data
+  kind: reject
+  source: ''
+  inputs:
+    force: 100 kN
+    shear_strength: 0.17 MPa
+    length: 6 m
+    thickness: 240 mm
+    height: 3 m
+    columns: 1
+  expect_error: missing_input
+- id: J-3206-apart
+  title: Columns too far apart
+  kind: reject
+  source: ''
+  inputs:
+    force: 100 kN
+    shear_strength: 0.17 MPa
+    length: 6 m
+    thickness: 240 mm
+    height: 3 m
+    columns: 1
+    column_width: 240 mm
+    column_spacing: 4.5 m
+    column_bars: 452 mm**2
+  expect_error: out_of_scope
+- id: J-3206-slim
+  title: Bars in a wall far longer than high
+  kind: reject
+  source: ''
+  inputs:
+    force: 100 kN
+    shear_strength: 0.17 MPa
+    length: 9 m
+    thickness: 240 mm
+    height: 3 m
+    bar_area: 700 mm**2
+  expect_error: out_of_scope

@@ -477,3 +477,55 @@ def test_wall_with_wind_and_load_agrees_with_the_wall_under_vertical_load():
         **shared,
     )
     assert wind["capacity"] == pytest.approx(plain["middle_capacity"], rel=1e-12)
+
+
+def test_flanged_wall_with_a_flange_as_wide_as_the_web_is_the_rectangular_wall():
+    shared = dict(
+        wall_length="3000 mm",
+        wall_thickness="190 mm",
+        strength="6 MPa",
+        height="3 m",
+        tension_bars="603 mm**2",
+        compression_bars="603 mm**2",
+        distributed_ratio=0.0015,
+    )
+    for force, moment in ((400, 700), (1200, 900), (2200, 900)):
+        loads = dict(force=f"{force} kN", moment=f"{moment} kN*m")
+        flanged = _run("J-3303", shape="T", flange_width="190 mm", flange_thickness="190 mm", **loads, **shared)
+        plain = _run("J-3302", **loads, **shared)
+        assert flanged["mode"] == plain["mode"]
+        assert flanged["utilization"] == pytest.approx(plain["utilization"], rel=1e-6)
+
+
+def test_aerated_concrete_factor_follows_the_printed_table():
+    table = {4: (0.98, 0.90, 0.80, 0.58), 10: (0.87, 0.76, 0.65, 0.46), 20: (0.62, 0.53, 0.44, 0.32)}
+    for slender, row in table.items():
+        for relative, factor in zip((0.0, 0.05, 0.10, 0.20), row, strict=True):
+            out = _run(
+                "J-2007",
+                force="1 kN",
+                depth="250 mm",
+                width="1000 mm",
+                eccentricity=f"{250 * relative} mm",
+                effective_height=f"{0.25 * slender} m",
+                strength="1 MPa",
+                joints="thin",
+            )
+            assert out["factor"] == pytest.approx(factor, abs=0.006), (slender, relative)
+
+
+def test_stiffness_of_a_frame_supported_storey_feeds_the_shear():
+    pier = dict(length="8 m", height="2.8 m", thickness="240 mm", modulus="2700 MPa", count=4)
+    wall = dict(length="3 m", height="4 m", thickness="200 mm", modulus="30000 MPa", count=2)
+    storey = _run("J-4101", intensity="6_7", frame_stiffness="150 kN/mm", base_walls=[wall], upper_piers=[pier])
+    shear = _run(
+        "J-4102",
+        storey_shear="1000 kN",
+        stiffness_ratio=storey["ratio"],
+        intensity="6_7",
+        frame_stiffness="150 kN/mm",
+        concrete_stiffness=f"{storey['wall_stiffness']} kN/mm",
+        one_wall=f"{storey['wall_stiffness'] / 2} kN/mm",
+    )
+    assert 1.2 <= shear["increase"] <= 1.5
+    assert shear["one_wall_shear"] == pytest.approx(shear["design_shear"] / 2)

@@ -426,6 +426,86 @@ MASONRY_SYMBOLS = {
     "V_Rd2": r"V_{Rd2}",
     "a_s": r"a_s",
     "f_yd": r"f_{yd}",
+    "S_G1": r"S_{G1}",
+    "S_G2": r"S_{G2}",
+    "S_Q": r"S_{Q}",
+    "ψ_c": r"\psi_{c}",
+    "γ_L": r"\gamma_{L}",
+    "R_d": r"R_{d}",
+    "S_d": r"S_{d}",
+    "S_h": r"S_{h}",
+    "S_Gd": r"S_{Gd}",
+    "S_Qd": r"S_{Qd}",
+    "g_k": r"g_{k}",
+    "β_gz": r"\beta_{gz}",
+    "μ_s": r"\mu_{s}",
+    "μ_z": r"\mu_{z}",
+    "w_0": r"w_{0}",
+    "g_Eh": r"g_{Eh}",
+    "u_w": r"u_{w}",
+    "u_E": r"u_{E}",
+    "M_E": r"M_{E}",
+    "α_x": r"\alpha_{x}",
+    "α_y": r"\alpha_{y}",
+    "M_A": r"M_{A}",
+    "M_B": r"M_{B}",
+    "M_Ae": r"M_{Ae}",
+    "R_s": r"R_{s}",
+    "R_w": r"R_{w}",
+    "r_I": r"r_{I}",
+    "q_1": r"q_{1}",
+    "q_2": r"q_{2}",
+    "ρ_v": r"\rho_{v}",
+    "ρ_c": r"\rho_{c}",
+    "ρ_hm": r"\rho_{hm}",
+    "ρ_vm": r"\rho_{vm}",
+    "n_o": r"n_{o}",
+    "L_w": r"L_{w}",
+    "y_c": r"y_{c}",
+    "φ_g": r"\varphi_{g}",
+    "l_l": r"l_{l}",
+    "l_lc": r"l_{lc}",
+    "l_h": r"l_{h}",
+    "l_e": r"l_{e}",
+    "u_ρ": r"u_{\rho}",
+    "η_v": r"\eta_{v}",
+    "d_h": r"d_{h}",
+    "n_h": r"n_{h}",
+    "d_v": r"d_{v}",
+    "s_hm": r"s_{hm}",
+    "s_vm": r"s_{vm}",
+    "n_e": r"n_{e}",
+    "d_e": r"d_{e}",
+    "d_t": r"d_{t}",
+    "λ_K": r"\lambda_{K}",
+    "K_1": r"K_{1}",
+    "K_2": r"K_{2}",
+    "λ_max": r"\lambda_{max}",
+    "K_cf": r"K_{cf}",
+    "K_cw": r"K_{cw}",
+    "K_b": r"K_{b}",
+    "E_i": r"E_{i}",
+    "I_i": r"I_{i}",
+    "η_u": r"\eta_{u}",
+    "K_w1": r"K_{w1}",
+    "K_f1": r"K_{f1}",
+    "V_f": r"V_{f}",
+    "r_f": r"r_{f}",
+    "V_w1": r"V_{w1}",
+    "V_f1": r"V_{f1}",
+    "A_sv": r"A_{sv}",
+    "f_yv": r"f_{yv}",
+    "V_u": r"V_{u}",
+    "M_u": r"M_{u}",
+    "k_e": r"k_{e}",
+    "e_N": r"e_{N}",
+    "x_b": r"x_{b}",
+    "N_c": r"N_{c}",
+    "h_f'": r"h_f'",
+    "b_f'": r"b_f'",
+    "z/H_b": r"z/H_b",
+    "e/b": r"e/b",
+    "e/h": r"e/h",
 }
 
 MASONRY = {
@@ -1964,6 +2044,248 @@ MASONRY = {
             r"V_{Rd} = \frac{f_{vk}}{\gamma_M} t l_c + V_c",
             r"f_{vk} = f_{vk0} + 0.4 \frac{N_{Ed}}{t L} \le 0.065 f_b",
             r"\text{unfilled upright joints: } 0.5 f_{vk0} \text{ and } 0.045 f_b",
+        ],
+    },
+    "mechanical/J-1302": {
+        "group": "masonry-buildings",
+        "slug": "j-1302-rigid-elastic-scheme-frame",
+        "featured_case": "J-1302-V1",
+        "guidance": (
+            "The roof acts as a flat beam between the cross walls and takes part of the wind. The closer "
+            "the walls and the stiffer the roof, the smaller η. Moving one cross wall can halve the "
+            "moment at the foot of the long walls."
+        ),
+        "formulas_latex": [
+            r"R = W + \frac{3}{8} (q_1 + q_2) H",
+            r"M_A = \frac{q_1 H^2}{8} + \frac{\eta R H}{1 + r_I}",
+            r"M_B = \frac{q_2 H^2}{8} + \frac{\eta R H r_I}{1 + r_I}",
+            r"\eta \text{ from Table 4.2.4: class of the roof and } s",
+            r"R_s = \eta R, \quad R_w = (1 - \eta) R",
+        ],
+    },
+    "mechanical/J-1306": {
+        "group": "masonry-buildings",
+        "slug": "j-1306-masonry-load-combination-stability",
+        "featured_case": "J-1306-V1",
+        "guidance": (
+            "For overturning take moments about the edge that the body would turn on. A free-standing "
+            "wall under wind is the typical case: its own weight helps, the wind acts against it. The "
+            "factor 0.8 keeps a reserve in the weight."
+        ),
+        "formulas_latex": [
+            r"S = 1.3 S_{G2} + \gamma_L \left(\gamma_{Q1} S_{Q1} + \sum_{i \ge 2} \gamma_{Qi} \psi_{ci} S_{Qi}\right)",
+            r"\text{strength: } S_d = \gamma_0 (S - 1.0\, S_{G1}) \le R_d",
+            r"\text{stability: } S_d = \gamma_0 S \le S_h = 0.8\, S_{G1}",
+            r"Q_1 \text{: the load that gives the largest } S",
+        ],
+    },
+    "mechanical/J-2007": {
+        "group": "masonry-strength-checks",
+        "slug": "j-2007-aerated-concrete-block-compression",
+        "featured_case": "J-2007-V1",
+        "guidance": (
+            "Thin walls lose strength fast when a floor rests on one side only: the eccentricity then "
+            "lowers both φ and η. A floor that bears over the full thickness is the cheapest cure."
+        ),
+        "formulas_latex": [
+            r"N \le N_u = 0.75\, \varphi\, \eta f b h",
+            r"\beta = \gamma_\beta \frac{H_0}{h}, \quad \gamma_\beta = 1.1 \text{ (thick joints)}, \; 1.0 \text{ (thin)}",
+            r"\varphi = \frac{1}{1 + 12 \left[\frac{e}{h} + \sqrt{\frac{1}{12} \left(\frac{1}{\varphi_0} - 1\right)}\right]^2}, \quad \varphi_0 = \frac{1}{1 + 0.0015 \beta^2}",
+            r"h < 200 \text{ mm: } \eta = 1 - 0.9 \left(\frac{2 e}{h} - 0.4\right) \le 1",
+            r"e \le 0.25 h",
+        ],
+    },
+    "mechanical/J-2303": {
+        "group": "masonry-strength-checks",
+        "slug": "j-2303-aerated-concrete-infill-wall",
+        "featured_case": "J-2303-V1",
+        "guidance": (
+            "High walls in halls and parapets fail first. A concrete band or a column in the wall "
+            "shortens the span: half the span is a quarter of the moment. Tie the wall at the sides and "
+            "the top, otherwise it stands as a cantilever."
+        ),
+        "formulas_latex": [
+            r"w = 0.9 \cdot 1.5\, \beta_{gz} \mu_s \mu_z w_0",
+            r"g_{Eh} = 1.3\, \zeta_1 \zeta_2 \alpha_{max} g_k, \quad \zeta_2 = 1 + \frac{z}{H_b}",
+            r"\text{panel: } M = \alpha_y q H^2, \; \text{strip: } \frac{q H^2}{8}, \; \text{cantilever: } \frac{q H^2}{2}",
+            r"\frac{M}{W} - \frac{N}{A} \le f_{tm}, \quad W = \frac{h^2}{6}, \; A = h",
+            r"M_u = \left(f_{tm} + \frac{N}{A}\right) W, \quad N = \frac{g_k H}{2} \text{ (mid-height)}, \; g_k H \text{ (foot)}",
+        ],
+    },
+    "mechanical/J-3206": {
+        "group": "masonry-reinforced",
+        "slug": "j-3206-confined-brick-wall-shear",
+        "featured_case": "J-3206-V1",
+        "guidance": (
+            "The brickwork itself carries most of the shear. A column in the middle adds its concrete "
+            "and, when the columns stand within 3 m, also raises the brickwork by a tenth. Bars in the "
+            "joints matter mainly for ductility."
+        ),
+        "formulas_latex": [
+            r"V \le V_u = f_v A + \zeta_s f_{yh} A_{sh} \quad \text{(no columns)}",
+            r"\begin{aligned} V \le V_u = {} & \eta_c f_v (A - A_c) + \zeta_c f_t A_c \\ & + 0.08 f_{yc} A_{sc} + \zeta_s f_{yh} A_{sh} \end{aligned}",
+            r"\zeta_c = 0.5 \text{ (one column)}, \; 0.4 \text{ (more)}; \quad \eta_c = 1.1 \; (s_c \le 3 \text{ m}), \; 1.0",
+            r"\zeta_s = 0.10,\, 0.12,\, 0.14,\, 0.15,\, 0.12 \text{ for } \tfrac{H}{l} = 0.4,\, 0.6,\, 0.8,\, 1.0,\, 1.2",
+            r"A_c \le 0.15 A \; (0.25 A), \quad 0.0007 \le \rho_h \le 0.0017",
+        ],
+    },
+    "mechanical/J-3207": {
+        "group": "masonry-reinforced",
+        "slug": "j-3207-confined-block-wall-shear",
+        "featured_case": "J-3207-V1",
+        "guidance": (
+            "The factor jumps with the share of grouted cavities, so one more core can count twice. Bars "
+            "add little to the static shear; the grout does the work."
+        ),
+        "formulas_latex": [
+            r"V \le V_u = f_v A + \zeta_c (0.3 f_t A_c + 0.05 f_y A_s)",
+            r"\zeta_c = 0 \; (\rho_c < 0.15), \; 1.0 \; (< 0.25), \; 1.10 \; (< 0.5), \; 1.15 \; (\ge 0.5)",
+            r"\rho_c = \frac{n}{n_o}, \quad A_c = n A_{c1}, \quad A_s = n A_{s1}, \quad A = l h",
+        ],
+    },
+    "mechanical/J-3303": {
+        "group": "masonry-reinforced",
+        "slug": "j-3303-flanged-block-wall-bending",
+        "featured_case": "J-3303-V1",
+        "guidance": (
+            "A flange at the pressed end keeps the compressed depth small, so the bars at the other end "
+            "yield and the wall stays ductile. The gain in moment is modest when the bars govern; it is "
+            "large when the masonry would fail first."
+        ),
+        "formulas_latex": [
+            r"\text{T, I: } b_f' = \min\left(\frac{H_0}{3},\, L_w,\, b + 12 h_f',\, b_f\right)",
+            r"\text{L: } b_f' = \min\left(\frac{H_0}{6},\, \frac{L_w}{2},\, b + 6 h_f',\, b_f\right)",
+            r"N = f_g C + f_y A_s' - \sigma_s A_s - f_y \rho_w b (h_0 - 1.5 x)",
+            r"C = b_f' x \; (x \le h_f'), \quad b x + (b_f' - b) h_f' \; (x > h_f')",
+            r"N e_N \le f_g S_C + f_y A_s' (h_0 - a_s') - \tfrac{1}{2} f_y \rho_w b (h_0 - 1.5 x)^2",
+            r"x > \xi_b h_0: \; \sigma_s = f_y \frac{x/h_0 - 0.8}{\xi_b - 0.8} \text{, no distributed bars}",
+            r"e_N = \frac{M}{N} + e_a + h - y_c - a_s; \quad x < 2 a_s': \text{ moment about } A_s'",
+        ],
+    },
+    "mechanical/J-3305": {
+        "group": "masonry-reinforced",
+        "slug": "j-3305-reinforced-block-coupling-beam",
+        "featured_case": "J-3305-V1",
+        "guidance": (
+            "Shear usually governs a short coupling beam. When the section limit governs, more stirrups "
+            "do not help: make the beam deeper or use a concrete beam."
+        ),
+        "formulas_latex": [
+            r"V_b \le V_m = 0.25 f_g b h_0",
+            r"V_b \le V_u = 0.8 f_{vg} b h_0 + f_{yv} \frac{A_{sv}}{s} h_0",
+            r"f_{vg} = 0.2 f_g^{0.55}, \quad h_0 = h - a_s",
+            r"M \le M_u = f_y A_s \left(h_0 - \frac{x}{2}\right), \quad x = \frac{f_y A_s}{f_g b} \le \xi_b h_0",
+        ],
+    },
+    "mechanical/J-3306": {
+        "group": "masonry-reinforced",
+        "slug": "j-3306-block-wall-eccentric-load",
+        "featured_case": "J-3306-V1",
+        "guidance": (
+            "A floor on one side puts its load about a third of the thickness off the middle. The load "
+            "from the storeys above stands in the middle again, so take the mean eccentricity of both."
+        ),
+        "formulas_latex": [
+            r"N \le N_u = \varphi_g (f_g b h + 0.8 f_y' A_s')",
+            r"\varphi_g = \frac{1}{1 + 2.5 \left[\frac{e}{b} + \sqrt{\frac{1}{2.5} \left(\frac{1}{\varphi_{0g}} - 1\right)}\right]^2}",
+            r"\varphi_{0g} = \frac{1}{1 + 0.001 \beta^2}, \quad \beta = \frac{H_0}{b}",
+        ],
+    },
+    "mechanical/J-3307": {
+        "group": "masonry-reinforced",
+        "slug": "j-3307-block-wall-bar-anchorage",
+        "featured_case": "J-3307-V1",
+        "guidance": (
+            "The vertical bars are usually set after the wall stands, one storey high, so every storey "
+            "needs a lap at its foot. Leave clean-out openings there. Thin bars save lap length and "
+            "steel."
+        ),
+        "formulas_latex": [
+            r"\text{cavity: } l_a = 30 d \text{ (HRB335)}, \; 35 d \text{ (HRB400)} \ge 300 \text{ mm}",
+            r"l_l = 1.1 l_a \text{, close } 1.2 l_a; \quad l_{lc} = 0.7 l_a \ge 300 \text{ mm}",
+            r"\text{bond beam: } l_a = 30 d, \; l_l = 35 d, \; l_h \ge 15 d,\, 200 \text{ mm}",
+            r"\text{bed joint: } l_a = 50 d, \; l_l = 55 d, \; l_h \ge 20 d,\, 250 \text{ mm}",
+            r"\rho = \frac{n \pi d^2}{4 b s} \ge 0.1\,\%",
+        ],
+    },
+    "mechanical/J-4010": {
+        "group": "masonry-seismic",
+        "slug": "j-4010-block-wall-design-shear",
+        "featured_case": "J-4010-V1",
+        "guidance": (
+            "The increase makes the wall yield in bending before it fails in shear. When the limit "
+            "governs, use a longer or thicker wall, or a stronger block and grout; a short wall is "
+            "punished twice, by the ratio and by its area."
+        ),
+        "formulas_latex": [
+            r"V_w = \eta_v V, \quad \eta_v = 1.6,\, 1.4,\, 1.2,\, 1.0 \text{ (classes 1 to 4, bottom zone)}",
+            r"\lambda > 2: \; V_w \le V_m = \frac{0.2 f_g b h_0}{\gamma_{RE}}",
+            r"\lambda \le 2: \; V_w \le V_m = \frac{0.15 f_g b h_0}{\gamma_{RE}}",
+            r"\lambda = \frac{M}{V h_0}, \quad h_0 = h - a_s",
+        ],
+    },
+    "mechanical/J-4011": {
+        "group": "masonry-seismic",
+        "slug": "j-4011-block-wall-seismic-shear",
+        "featured_case": "J-4011-V1",
+        "guidance": (
+            "The capacity is the static one times 0.8, over γ_RE. A wall that the earthquake lifts loses "
+            "more strength than the same force adds in compression, so check both directions."
+        ),
+        "formulas_latex": [
+            r"\begin{aligned} \text{compression: } V_w \le V_u = \frac{1}{\gamma_{RE}} \Big[ & \frac{0.48 f_{vg} b h_0 + 0.10 N_c r_w}{\lambda - 0.5} \\ & + 0.72 f_{yh} \frac{A_{sh}}{s} h_0 \Big] \end{aligned}",
+            r"\text{tension: } -0.17 N r_w \text{ instead of } 0.10 N_c r_w \text{, bracket} \ge 0",
+            r"\lambda = \frac{M}{V_w h_0}, \; 1.5 \le \lambda \le 2.2; \quad N_c \le 0.2 f_g b h",
+            r"f_{vg} = 0.2 f_g^{0.55}",
+        ],
+    },
+    "mechanical/J-4013": {
+        "group": "masonry-seismic",
+        "slug": "j-4013-block-wall-seismic-steel",
+        "featured_case": "J-4013-V1",
+        "guidance": (
+            "Cavities of common blocks stand 200 mm apart, so the vertical bars go at 200, 400 or 600 mm. "
+            "Bars of 14 mm at 600 mm in a wall of 190 mm give 0.135 %, enough for classes 2 to 4 outside "
+            "intensity 9."
+        ),
+        "formulas_latex": [
+            r"\rho_h = \frac{n_h \pi d_h^2}{4 b s_h} \ge \rho_{hm}, \quad \rho_v = \frac{\pi d_v^2}{4 b s_v} \ge \rho_{vm}",
+            r"\rho_{hm},\, \rho_{vm} \text{, distances and diameters: Tables 10.5.9-1 and 10.5.9-2}",
+            r"\text{intensity 9: } \rho_{vm} = 0.2\,\%",
+            r"\text{edge member: 3 cavities (end, corner), 4 (junction), Table 10.5.10}",
+        ],
+    },
+    "mechanical/J-4101": {
+        "group": "masonry-seismic",
+        "slug": "j-4101-frame-supported-stiffness-ratio",
+        "featured_case": "J-4101-V1",
+        "guidance": (
+            "The ratio must lie between 1 and the limit in both directions. The ratio is easy to steer "
+            "with the length of the concrete walls in the ground floor: twice the length gives far more "
+            "than twice the stiffness. Cut long low walls by a slot when the ratio falls below 1."
+        ),
+        "formulas_latex": [
+            r"K_1 = K_{cf} + K_{cw} + K_b, \quad \lambda_K = \frac{K_2}{K_1}, \quad 1 \le \lambda_K \le \lambda_{max}",
+            r"\text{concrete, reinforced blocks: } K = \frac{1}{\dfrac{1.2 h}{G A} + \dfrac{h^3}{6 E I}}, \quad G = 0.4 E",
+            r"\text{masonry: } K = \frac{E A}{3 h} \; \left(\tfrac{h}{b} < 1\right), \; \frac{E A}{h (3 + h^2/b^2)} \; (1 \text{ to } 4), \; 0 \; (> 4)",
+            r"\text{openings of } 0.1,\, 0.2,\, 0.3: \; K \times 0.98,\, 0.94,\, 0.88",
+            r"\lambda_{max} = 2.5 \; (6,\, 7), \; 2.0 \; (8); \quad \text{two frame storeys: } 2.0,\, 1.5",
+        ],
+    },
+    "mechanical/J-4102": {
+        "group": "masonry-seismic",
+        "slug": "j-4102-frame-supported-storey-shear",
+        "featured_case": "J-4102-V1",
+        "guidance": (
+            "The walls and the frames together are designed for more than the storey shear, on purpose. "
+            "First the walls take everything; once they crack to a fraction of their stiffness, the frame "
+            "must hold as the second line of defence."
+        ),
+        "formulas_latex": [
+            r"V_1 = \eta V, \quad \eta = 1.2 + 0.3 \frac{\lambda_K - 1}{\lambda_{max} - 1}",
+            r"\text{walls: } V_{w1} = V_1 \frac{K_{w1}}{K_{cw} + K_b}",
+            r"\text{frames: } V_f = V_1 \frac{K_{cf}}{K_{cf} + 0.30 K_{cw} + 0.20 K_b}, \quad V_{f1} = V_f \frac{K_{f1}}{K_{cf}}",
+            r"\lambda_{max} = 2.5 \; (6,\, 7), \; 2.0 \; (8); \quad \text{two frame storeys: } 2.0,\, 1.5",
         ],
     },
 }

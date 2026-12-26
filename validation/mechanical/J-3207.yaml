@@ -1,0 +1,186 @@
+calculation: mechanical/J-3207
+cases:
+- id: J-3207-V1
+  title: Wall of 4 m with 7 of 20 cavities grouted
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of JGJ 13-2014, 4.2.4
+  inputs:
+    force: 120 kN
+    shear_strength: 0.09 MPa
+    length: 4.0 m
+    thickness: 190 mm
+    cores: 7
+    cavities: 20
+    core_area: 15600 mm**2
+    core_bars: 113 mm**2
+    concrete: C20
+    bar_strength: 360 MPa
+  expect:
+    no_warnings: true
+    results:
+      capacity:
+        value: 123.7014
+        unit: kN
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.970077946
+        unit: '1'
+        rel_tol: 1.0e-06
+      masonry_part:
+        value: 68.4
+        unit: kN
+        rel_tol: 1.0e-06
+      core_part:
+        value: 55.3014
+        unit: kN
+        rel_tol: 1.0e-06
+      core_factor:
+        value: 1.1
+        unit: '1'
+        rel_tol: 1.0e-06
+      filling:
+        value: 0.35
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-3207-half
+  title: More than half of the cavities grouted
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of JGJ 13-2014, 4.2.4
+  inputs:
+    force: 150 kN
+    shear_strength: 0.09 MPa
+    length: 4.0 m
+    thickness: 190 mm
+    cores: 12
+    cavities: 20
+    core_area: 15600 mm**2
+    core_bars: 154 mm**2
+    concrete: C25
+    bar_strength: 360 MPa
+  expect:
+    no_warnings: true
+    results:
+      capacity:
+        value: 188.67528
+        unit: kN
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.795016708
+        unit: '1'
+        rel_tol: 1.0e-06
+      masonry_part:
+        value: 68.4
+        unit: kN
+        rel_tol: 1.0e-06
+      core_part:
+        value: 120.27528
+        unit: kN
+        rel_tol: 1.0e-06
+      core_factor:
+        value: 1.15
+        unit: '1'
+        rel_tol: 1.0e-06
+      filling:
+        value: 0.6
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-3207-quarter
+  title: Exactly a quarter of the cavities
+  kind: boundary
+  source: Worked out in Python apart from the engine, from the printed equations of JGJ 13-2014, 4.2.4
+  inputs:
+    force: 100 kN
+    shear_strength: 0.09 MPa
+    length: 4.0 m
+    thickness: 190 mm
+    cores: 5
+    cavities: 20
+    core_area: 15600 mm**2
+    core_bars: 113 mm**2
+    concrete: C20
+    bar_strength: 360 MPa
+  expect:
+    no_warnings: true
+    results:
+      capacity:
+        value: 107.901
+        unit: kN
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.92677547
+        unit: '1'
+        rel_tol: 1.0e-06
+      masonry_part:
+        value: 68.4
+        unit: kN
+        rel_tol: 1.0e-06
+      core_part:
+        value: 39.501
+        unit: kN
+        rel_tol: 1.0e-06
+      core_factor:
+        value: 1.1
+        unit: '1'
+        rel_tol: 1.0e-06
+      filling:
+        value: 0.25
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-3207-few
+  title: Too few cores to count, overloaded
+  kind: boundary
+  source: Worked out in Python apart from the engine, from the printed equations of JGJ 13-2014, 4.2.4
+  inputs:
+    force: 100 kN
+    shear_strength: 0.09 MPa
+    length: 4.0 m
+    thickness: 190 mm
+    cores: 2
+    cavities: 20
+    core_area: 15600 mm**2
+    core_bars: 113 mm**2
+    concrete: C20
+    bar_strength: 360 MPa
+  expect:
+    warnings:
+    - few_cores
+    - overloaded
+    results:
+      capacity:
+        value: 68.4
+        unit: kN
+        rel_tol: 1.0e-06
+      utilization:
+        value: 1.4619883
+        unit: '1'
+        rel_tol: 1.0e-06
+      masonry_part:
+        value: 68.4
+        unit: kN
+        rel_tol: 1.0e-06
+      core_part:
+        value: 0.0
+        unit: kN
+        abs_tol: 1.0e-06
+      core_factor:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-06
+      filling:
+        value: 0.1
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-3207-more
+  title: More cores than cavities
+  kind: reject
+  source: ''
+  inputs:
+    force: 50 kN
+    shear_strength: 0.09 MPa
+    length: 4 m
+    thickness: 190 mm
+    cores: 21
+    cavities: 20
+    core_area: 15600 mm**2
+    core_bars: 113 mm**2
+  expect_error: invalid_value

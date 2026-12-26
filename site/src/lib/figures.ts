@@ -49,6 +49,7 @@ export type FigureName = 'bolted-joint' | 'thread-profile' | 'fillet-section' | 
   | 'supersonic-ejector' | 'vaned-diffuser' | 'duct-sound-path' | 'rotating-stall'
   | 'impeller-disc-stress' | 'reference-fan'
   | 'mason-grout' | 'mason-plan' | 'mason-wind' | 'mason-beam-end' | 'mason-pilaster' | 'mason-slender' | 'mason-stiffened' | 'mason-stepped' | 'mason-eccentric' | 'mason-patch' | 'mason-beam-bearing' | 'mason-pad' | 'mason-spreader' | 'mason-bending' | 'mason-shear'
+  | 'mason-portal' | 'mason-tipping' | 'mason-held-panel' | 'mason-flanged' | 'mason-link-beam' | 'mason-bar-lap' | 'mason-seismic-base' | 'mason-wall-bars' | 'mason-frame-base' | 'mason-frame-shear'
   | 'mason-unit-mortar' | 'mason-grout-wall' | 'mason-cavity-wall' | 'mason-biaxial' | 'mason-round-tank' | 'mason-wall-beam' | 'mason-wall-arch' | 'mason-wall-beam-shear' | 'mason-wall-beam-flange' | 'mason-mesh' | 'mason-composite-brick' | 'mason-tie-eccentric'
   | 'mason-shear-simple' | 'mason-wall-size' | 'mason-unit-press' | 'mason-movement' | 'mason-floor-joint' | 'mason-thrust-arch' | 'mason-load-wind' | 'mason-house-plan' | 'mason-tie-wind' | 'mason-deep-lintel' | 'mason-rc-bending' | 'mason-rc-links' | 'mason-confined'
   | 'mason-overlay-section' | 'mason-overlay-wall' | 'mason-steel-cage' | 'mason-struts' | 'mason-fibre-wall' | 'mason-rope-wall' | 'mason-added-pilaster' | 'mason-storey-layers' | 'mason-outer-columns'
@@ -8385,6 +8386,81 @@ export const FIGURES: Record<string, FigureSpec> = {
     figure: 'timber-fire-member', title: 'Section that is left after the fire',
     labels: { b: 'b_t', h: 'h_t', N: 'N', M: 'M' },
     caption: 'The char keeps the inside cool, so the wood in the middle keeps its strength.',
+  },
+  'mechanical/J-1302': {
+    figure: 'mason-portal', title: 'Hall in section under wind',
+    labels: { W: 'W', q1: 'q_1', q2: 'q_2', H: 'H', MA: 'M_A', MB: 'M_B', Rw: 'R_w' },
+    caption: 'The roof carries a part of the wind to the cross walls.',
+  },
+  'mechanical/J-1306': {
+    figure: 'mason-tipping', title: 'Wall that tips about its edge',
+    labels: { Q: 'S_Q', G: 'S_G1' },
+    caption: 'The dead load holds the wall, and only 0.8 of it counts.',
+  },
+  'mechanical/J-2007': {
+    figure: 'mason-eccentric', title: 'Load beside the middle',
+    labels: { N: 'N', e: 'e', H0: 'H_0', h: 'h', b: 'b' },
+    caption: 'A slender wall bends sideways, which adds to the eccentricity.',
+  },
+  'mechanical/J-2303': {
+    figure: 'mason-held-panel', title: 'Infill wall and its section',
+    labels: { H: 'H', l: 'l', h: 'h', w: 'w', N: 'N' },
+    caption: 'The weight above the middle helps the bed joints.',
+  },
+  'mechanical/J-3206': {
+    figure: 'mason-seismic-wall', title: 'Wall with tie columns and bars',
+    labels: { V: 'V', L: 'l', h: 'H', bc: 'b_c', As: 'A_sh' },
+    caption: 'Only the columns between the ends add to the shear.',
+  },
+  'mechanical/J-3207': {
+    figure: 'mason-grout-wall', title: 'Block wall from above',
+    labels: { t: 'h', d: 'A_c1', r: 'ρ_c' },
+    caption: 'Here one cavity in three is grouted.',
+  },
+  'mechanical/J-3303': {
+    figure: 'mason-flanged', title: 'Flanged wall from above',
+    labels: { bf: 'b_f', hf: 'h_f\'', h: 'h', b: 'b', x: 'x', As: 'A_s' },
+    caption: 'The pressed part is shaded.',
+  },
+  'mechanical/J-3305': {
+    figure: 'mason-link-beam', title: 'Beam between two walls and its section',
+    labels: { V: 'V_b', M: 'M', h: 'h', b: 'b', s: 's', As: 'A_s' },
+    caption: 'The beam couples both walls over the opening.',
+  },
+  'mechanical/J-3306': {
+    figure: 'mason-eccentric', title: 'Load off the middle plane',
+    labels: { N: 'N', e: 'e', H0: 'H_0', h: 'b', b: 'h' },
+    caption: 'The section on the right is a piece of the wall from above.',
+  },
+  'mechanical/J-3307': {
+    figure: 'mason-bar-lap', title: 'Lap above a floor, and the wall from above',
+    labels: { ll: 'l_l', d: 'd', s: 's', b: 'b' },
+    caption: 'The bar of the storey above starts on the floor.',
+  },
+  'mechanical/J-4010': {
+    figure: 'mason-seismic-base', title: 'Wall with its strengthened bottom zone',
+    labels: { V: 'V', M: 'M', h: 'h', b: 'b' },
+    caption: 'The shear is increased in the shaded zone.',
+  },
+  'mechanical/J-4011': {
+    figure: 'mason-block-shear', title: 'Wall with horizontal bars',
+    labels: { V: 'V_w', N: 'N', h: 'h', s: 's', Ash: 'A_sh' },
+    caption: 'The bars hold the crack together.',
+  },
+  'mechanical/J-4013': {
+    figure: 'mason-wall-bars', title: 'Bars of the wall and of its edge member',
+    labels: { sv: 's_v', sh: 's_h', b: 'b', de: 'd_e', dt: 'd_t' },
+    caption: 'Three cavities at a free end form the edge member.',
+  },
+  'mechanical/J-4101': {
+    figure: 'mason-frame-base', title: 'Masonry storeys on a frame with a wall',
+    labels: { up: 'K_2', wall: 'K_cw', frame: 'K_cf' },
+    caption: 'The frame storey must be neither too soft nor too stiff.',
+  },
+  'mechanical/J-4102': {
+    figure: 'mason-frame-shear', title: 'Shear of the frame storey',
+    labels: { up: 'V', wall: 'V_w1', frame: 'V_f1' },
+    caption: 'Wall and frame are designed for more than the storey shear together.',
   },
   'mechanical/K-8006': {
     figure: 'crane-center-pivot', title: 'Upper part on rollers',

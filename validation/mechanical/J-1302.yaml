@@ -1,0 +1,244 @@
+calculation: mechanical/J-1302
+cases:
+- id: J-1302-V1
+  title: Hall with cross walls 40 m apart under concrete roof slabs
+  kind: hand_calculation
+  source: 'Worked out in Python apart from the engine, from the printed equations of GB 50003-2011, Appendix C:
+    free frame solved by equal deflections, then the roof force (1 - η)·R taken back'
+  inputs:
+    roof: '1'
+    wall_spacing: 40 m
+    height: 5.0 m
+    wind_pressure: 2.0 kN/m
+    wind_suction: 1.25 kN/m
+    top_force: 3.0 kN
+    stiffness_ratio: 1.0
+  expect:
+    no_warnings: true
+    results:
+      factor:
+        value: 0.45
+        unit: '1'
+        rel_tol: 1.0e-06
+      windward_moment:
+        value: 16.4804688
+        unit: kN*m
+        rel_tol: 1.0e-06
+      leeward_moment:
+        value: 14.1367187
+        unit: kN*m
+        rel_tol: 1.0e-06
+      prop_reaction:
+        value: 9.09375
+        unit: kN
+        rel_tol: 1.0e-06
+      sway_force:
+        value: 4.0921875
+        unit: kN
+        rel_tol: 1.0e-06
+      roof_force:
+        value: 5.0015625
+        unit: kN
+        rel_tol: 1.0e-06
+      elastic_windward_moment:
+        value: 28.984375
+        unit: kN*m
+        rel_tol: 1.0e-06
+- id: J-1302-purlins
+  title: Roof with purlins, distance between two columns of the table
+  kind: hand_calculation
+  source: 'Worked out in Python apart from the engine, from the printed equations of GB 50003-2011, Appendix C:
+    free frame solved by equal deflections, then the roof force (1 - η)·R taken back'
+  inputs:
+    roof: '2'
+    wall_spacing: 34 m
+    height: 4.5 m
+    wind_pressure: 2.4 kN/m
+    wind_suction: 1.5 kN/m
+    top_force: 2.5 kN
+    stiffness_ratio: 1.0
+  expect:
+    no_warnings: true
+    results:
+      factor:
+        value: 0.645
+        unit: '1'
+        rel_tol: 1.0e-06
+      windward_moment:
+        value: 19.2541641
+        unit: kN*m
+        rel_tol: 1.0e-06
+      leeward_moment:
+        value: 16.9760391
+        unit: kN*m
+        rel_tol: 1.0e-06
+      prop_reaction:
+        value: 9.08125
+        unit: kN
+        rel_tol: 1.0e-06
+      sway_force:
+        value: 5.85740625
+        unit: kN
+        rel_tol: 1.0e-06
+      roof_force:
+        value: 3.22384375
+        unit: kN
+        rel_tol: 1.0e-06
+      elastic_windward_moment:
+        value: 26.5078125
+        unit: kN*m
+        rel_tol: 1.0e-06
+- id: J-1302-unequal
+  title: Leeward wall twice as stiff
+  kind: hand_calculation
+  source: 'Worked out in Python apart from the engine, from the printed equations of GB 50003-2011, Appendix C:
+    free frame solved by equal deflections, then the roof force (1 - η)·R taken back'
+  inputs:
+    roof: '3'
+    wall_spacing: 24 m
+    height: 6.0 m
+    wind_pressure: 1.8 kN/m
+    wind_suction: 1.1 kN/m
+    top_force: 0 kN
+    stiffness_ratio: 2.0
+  expect:
+    no_warnings: true
+    results:
+      factor:
+        value: 0.6
+        unit: '1'
+        rel_tol: 1.0e-06
+      windward_moment:
+        value: 15.93
+        unit: kN*m
+        rel_tol: 1.0e-06
+      leeward_moment:
+        value: 20.61
+        unit: kN*m
+        rel_tol: 1.0e-06
+      prop_reaction:
+        value: 6.525
+        unit: kN
+        rel_tol: 1.0e-06
+      sway_force:
+        value: 3.915
+        unit: kN
+        rel_tol: 1.0e-06
+      roof_force:
+        value: 2.61
+        unit: kN
+        rel_tol: 1.0e-06
+      elastic_windward_moment:
+        value: 21.15
+        unit: kN*m
+        rel_tol: 1.0e-06
+- id: J-1302-last
+  title: Last distance of the table
+  kind: boundary
+  source: 'Worked out in Python apart from the engine, from the printed equations of GB 50003-2011, Appendix C:
+    free frame solved by equal deflections, then the roof force (1 - η)·R taken back'
+  inputs:
+    roof: '1'
+    wall_spacing: 72 m
+    height: 5.0 m
+    wind_pressure: 2.0 kN/m
+    wind_suction: 1.25 kN/m
+    top_force: 3.0 kN
+    stiffness_ratio: 1.0
+  expect:
+    no_warnings: true
+    results:
+      factor:
+        value: 0.77
+        unit: '1'
+        rel_tol: 1.0e-06
+      windward_moment:
+        value: 23.7554687
+        unit: kN*m
+        rel_tol: 1.0e-06
+      leeward_moment:
+        value: 21.4117187
+        unit: kN*m
+        rel_tol: 1.0e-06
+      prop_reaction:
+        value: 9.09375
+        unit: kN
+        rel_tol: 1.0e-06
+      sway_force:
+        value: 7.0021875
+        unit: kN
+        rel_tol: 1.0e-06
+      roof_force:
+        value: 2.0915625
+        unit: kN
+        rel_tol: 1.0e-06
+      elastic_windward_moment:
+        value: 28.984375
+        unit: kN*m
+        rel_tol: 1.0e-06
+- id: J-1302-first
+  title: First distance of the table
+  kind: boundary
+  source: 'Worked out in Python apart from the engine, from the printed equations of GB 50003-2011, Appendix C:
+    free frame solved by equal deflections, then the roof force (1 - η)·R taken back'
+  inputs:
+    roof: '3'
+    wall_spacing: 16 m
+    height: 5.0 m
+    wind_pressure: 2.0 kN/m
+    wind_suction: 1.25 kN/m
+    top_force: 0 kN
+    stiffness_ratio: 1.0
+  expect:
+    no_warnings: true
+    results:
+      factor:
+        value: 0.37
+        unit: '1'
+        rel_tol: 1.0e-06
+      windward_moment:
+        value: 11.8867188
+        unit: kN*m
+        rel_tol: 1.0e-06
+      leeward_moment:
+        value: 9.54296875
+        unit: kN*m
+        rel_tol: 1.0e-06
+      prop_reaction:
+        value: 6.09375
+        unit: kN
+        rel_tol: 1.0e-06
+      sway_force:
+        value: 2.2546875
+        unit: kN
+        rel_tol: 1.0e-06
+      roof_force:
+        value: 3.8390625
+        unit: kN
+        rel_tol: 1.0e-06
+      elastic_windward_moment:
+        value: 21.484375
+        unit: kN*m
+        rel_tol: 1.0e-06
+- id: J-1302-rigid
+  title: 'Cross walls close together: rigid scheme'
+  kind: reject
+  source: ''
+  inputs:
+    roof: '1'
+    wall_spacing: 28 m
+    height: 5 m
+    wind_pressure: 2 kN/m
+    wind_suction: 1 kN/m
+  expect_error: out_of_scope
+- id: J-1302-elastic
+  title: No help from the cross walls
+  kind: reject
+  source: ''
+  inputs:
+    roof: '2'
+    wall_spacing: 50 m
+    height: 5 m
+    wind_pressure: 2 kN/m
+    wind_suction: 1 kN/m
+  expect_error: out_of_scope
