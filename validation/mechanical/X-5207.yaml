@@ -1,0 +1,175 @@
+calculation: mechanical/X-5207
+cases:
+- id: X-5207-V1
+  title: Diethanolamine, 0.883 mol/L, measured
+  kind: published
+  source: 'Blauwhoff and others (1983), Table 7, series B: 400.4 1/s. The equation meets the tests within about 4 %.'
+  inputs:
+    amine: dea
+    amine_concentration: 0.883 mol/L
+    hydroxide: 0.000197 mol/L
+    water: 50.4 mol/L
+  expect:
+    no_warnings: true
+    results:
+      amine_part:
+        value: 400.4
+        unit: 1/s
+        rel_tol: 0.03
+- id: X-5207-V2
+  title: Diethanolamine, 1.978 mol/L, measured
+  kind: published
+  source: 'Blauwhoff and others (1983), Table 7, series A: 1416 1/s.'
+  inputs:
+    amine: dea
+    amine_concentration: 1.978 mol/L
+    hydroxide: 0.001528 mol/L
+    water: 45.0 mol/L
+  expect:
+    no_warnings: true
+    results:
+      amine_part:
+        value: 1416.0
+        unit: 1/s
+        rel_tol: 0.03
+- id: X-5207-V3
+  title: Diisopropanolamine, 2.612 mol/L, measured
+  kind: published
+  source: 'Blauwhoff and others (1983), Table 8, series B: 1059 1/s.'
+  inputs:
+    amine: dipa
+    amine_concentration: 2.612 mol/L
+    hydroxide: 0.000644 mol/L
+    water: 36.8 mol/L
+  expect:
+    no_warnings: true
+    results:
+      amine_part:
+        value: 1059.0
+        unit: 1/s
+        rel_tol: 0.05
+- id: X-5207-V4
+  title: Methyldiethanolamine, 1.14 mol/L, measured
+  kind: published
+  source: 'Blauwhoff and others (1983), Table 12: 5.4 1/s with a mean of 4.8 L/(mol·s) for all tests.'
+  inputs:
+    amine: mdea
+    amine_concentration: 1.14 mol/L
+  expect:
+    no_warnings: true
+    results:
+      amine_part:
+        value: 5.4
+        unit: 1/s
+        rel_tol: 0.05
+- id: X-5207-V5
+  title: Triethanolamine, 1.874 mol/L, measured
+  kind: published
+  source: 'Blauwhoff and others (1983), Table 11: 5.21 1/s with a mean of 2.9 L/(mol·s) for all tests.'
+  inputs:
+    amine: tea
+    amine_concentration: 1.874 mol/L
+  expect:
+    no_warnings: true
+    results:
+      amine_part:
+        value: 5.21
+        unit: 1/s
+        rel_tol: 0.05
+- id: X-5207-V6
+  title: Monoethanolamine at 35 °C
+  kind: cross_check
+  source: Rate constant carried from 25 °C with the activation energy of 41.2 kJ/mol that the source prints.
+  inputs:
+    amine: mea
+    amine_concentration: 2.5 mol/L
+    hydroxide: 0.002 mol/L
+    temperature: 35 degC
+  expect:
+    no_warnings: true
+    results:
+      overall_constant:
+        value: 25405.2217
+        unit: 1/s
+        rel_tol: 1.0e-06
+      amine_part:
+        value: 25370.4477
+        unit: 1/s
+        rel_tol: 1.0e-06
+      second_order_constant:
+        value: 10148.1791
+        unit: L/(mol*s)
+        rel_tol: 1.0e-06
+      hydroxide_constant:
+        value: 17387.003
+        unit: L/(mol*s)
+        rel_tol: 1.0e-06
+      half_life:
+        value: 0.0272836501
+        unit: ms
+        rel_tol: 1.0e-06
+- id: X-5207-V7
+  title: Diethanolamine by the older correlation at 40 °C
+  kind: cross_check
+  source: Arrhenius with 53.1 kJ/mol, printed in the source.
+  inputs:
+    amine: dea_hikita
+    amine_concentration: 0.5 mol/L
+    temperature: 40 degC
+  expect:
+    no_warnings: true
+    results:
+      amine_part:
+        value: 883.836779
+        unit: 1/s
+        rel_tol: 1.0e-06
+- id: X-5207-B1
+  title: Monoethanolamine hotter and stronger than in the tests
+  kind: boundary
+  source: Same equation outside of its range.
+  inputs:
+    amine: mea
+    amine_concentration: 5 mol/L
+    temperature: 60 degC
+  expect:
+    warnings:
+    - temperature
+    - concentration
+    results:
+      overall_constant:
+        value: 169596.643
+        unit: 1/s
+        rel_tol: 1.0e-06
+      amine_part:
+        value: 169596.643
+        unit: 1/s
+        rel_tol: 1.0e-06
+      second_order_constant:
+        value: 33919.3285
+        unit: L/(mol*s)
+        rel_tol: 1.0e-06
+      hydroxide_constant:
+        value: 88149.6559
+        unit: L/(mol*s)
+        rel_tol: 1.0e-06
+      half_life:
+        value: 0.00408703362
+        unit: ms
+        rel_tol: 1.0e-06
+- id: X-5207-R1
+  title: Methyldiethanolamine at 40 °C
+  kind: reject
+  source: The source has values at 25 °C only.
+  inputs:
+    amine: mdea
+    amine_concentration: 1 mol/L
+    temperature: 40 degC
+  expect_error: out_of_scope
+- id: X-5207-R2
+  title: Water missing
+  kind: reject
+  source: It takes up the proton of the zwitterion.
+  inputs:
+    amine: dea
+    amine_concentration: 1 mol/L
+  expect_error: invalid_value

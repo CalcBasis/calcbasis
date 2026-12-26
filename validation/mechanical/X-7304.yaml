@@ -1,0 +1,214 @@
+calculation: mechanical/X-7304
+cases:
+- id: X-7304-V1
+  title: Froth on a tray, with the source
+  kind: cross_check
+  source: Density searched with scipy brentq so that the ray is weakened as measured; error from the change of the density
+    with both counts.
+  inputs:
+    path_length: 1.5 m
+    absorption: 0.077 cm**2/g
+    vapor_counts: 5000 1/s
+    measured_counts: 400 1/s
+    liquid_density: 700 kg/m**3
+    vapor_density: 5 kg/m**3
+    background: 20 1/s
+    froth_height: 350 mm
+    counting_time: 10 s
+    wall_thickness: 15 mm
+    wall_density: 7850 kg/m**3
+    wall_absorption: 0.06 cm**2/g
+    dose_constant: 0.3 mSv/h
+    source_distance: 2.0 m
+    wanted_dose_rate: 10 uSv/h
+  expect:
+    no_warnings: true
+    results:
+      mean_density:
+        value: 227.771768
+        unit: kg/m**3
+        rel_tol: 1.0e-06
+      liquid_share:
+        value: 32.0534918
+        unit: '%'
+        rel_tol: 1.0e-06
+      count_ratio:
+        value: 0.0763052209
+        unit: '1'
+        rel_tol: 1.0e-07
+      full_ratio:
+        value: 0.000326444699
+        unit: '1'
+        rel_tol: 1.0e-06
+      clear_liquid:
+        value: 112.187221
+        unit: mm
+        rel_tol: 1.0e-06
+      density_error:
+        value: 1.49251935
+        unit: kg/m**3
+        rel_tol: 1.0e-05
+      wall_factor:
+        value: 0.243411951
+        unit: '1'
+        rel_tol: 1.0e-06
+      activity_vapor:
+        value: 0.580333105
+        unit: GBq
+        rel_tol: 1.0e-06
+      activity:
+        value: 7.60541807
+        unit: GBq
+        rel_tol: 1.0e-06
+- id: X-7304-V2
+  title: Bed of packing with water
+  kind: cross_check
+  source: Density searched with scipy brentq so that the ray is weakened as measured; error from the change of the density
+    with both counts.
+  inputs:
+    path_length: 0.8 m
+    absorption: 0.085 cm**2/g
+    vapor_counts: 12000 1/s
+    measured_counts: 6500 1/s
+    liquid_density: 1000 kg/m**3
+    counting_time: 5 s
+  expect:
+    no_warnings: true
+    results:
+      mean_density:
+        value: 90.1624225
+        unit: kg/m**3
+        rel_tol: 1.0e-06
+      liquid_share:
+        value: 9.01624225
+        unit: '%'
+        rel_tol: 1.0e-06
+      count_ratio:
+        value: 0.541666667
+        unit: '1'
+        rel_tol: 1.0e-07
+      full_ratio:
+        value: 0.00111377515
+        unit: '1'
+        rel_tol: 1.0e-06
+      density_error:
+        value: 1.01284887
+        unit: kg/m**3
+        rel_tol: 1.0e-05
+- id: X-7304-B1
+  title: Only vapour
+  kind: boundary
+  source: Equal counts mean no liquid.
+  inputs:
+    path_length: 1.5 m
+    absorption: 0.077 cm**2/g
+    vapor_counts: 5000 1/s
+    measured_counts: 5000 1/s
+    liquid_density: 700 kg/m**3
+  expect:
+    results:
+      count_ratio:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-09
+- id: X-7304-B2
+  title: Flooded
+  kind: boundary
+  source: Density searched with scipy brentq so that the ray is weakened as measured; error from the change of the density
+    with both counts.
+  inputs:
+    path_length: 0.6 m
+    absorption: 0.08 cm**2/g
+    vapor_counts: 8000 1/s
+    measured_counts: 305.8812089887911 1/s
+    liquid_density: 700 kg/m**3
+  expect:
+    warnings:
+    - full
+    results:
+      mean_density:
+        value: 680.0
+        unit: kg/m**3
+        rel_tol: 1.0e-06
+      liquid_share:
+        value: 97.1428571
+        unit: '%'
+        rel_tol: 1.0e-06
+      count_ratio:
+        value: 0.0382351511
+        unit: '1'
+        rel_tol: 1.0e-07
+      full_ratio:
+        value: 0.0347352589
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: X-7304-B3
+  title: Too few counts
+  kind: boundary
+  source: Density searched with scipy brentq so that the ray is weakened as measured; error from the change of the density
+    with both counts.
+  inputs:
+    path_length: 0.3 m
+    absorption: 0.03 cm**2/g
+    vapor_counts: 30 1/s
+    measured_counts: 20 1/s
+    liquid_density: 700 kg/m**3
+    counting_time: 1 s
+  expect:
+    warnings:
+    - few_counts
+    results:
+      mean_density:
+        value: 450.516787
+        unit: kg/m**3
+        rel_tol: 1.0e-06
+      liquid_share:
+        value: 64.359541
+        unit: '%'
+        rel_tol: 1.0e-06
+      count_ratio:
+        value: 0.666666667
+        unit: '1'
+        rel_tol: 1.0e-07
+      full_ratio:
+        value: 0.532591801
+        unit: '1'
+        rel_tol: 1.0e-06
+      density_error:
+        value: 320.750151
+        unit: kg/m**3
+        rel_tol: 1.0e-05
+- id: X-7304-R1
+  title: More rays than through vapour
+  kind: reject
+  source: The counts are exchanged.
+  inputs:
+    path_length: 1.5 m
+    absorption: 0.077 cm**2/g
+    vapor_counts: 400 1/s
+    measured_counts: 5000 1/s
+    liquid_density: 700 kg/m**3
+  expect_error: invalid_value
+- id: X-7304-R2
+  title: Denser than liquid
+  kind: reject
+  source: Something else stands in the way.
+  inputs:
+    path_length: 0.5 m
+    absorption: 0.08 cm**2/g
+    vapor_counts: 5000 1/s
+    measured_counts: 10 1/s
+    liquid_density: 700 kg/m**3
+  expect_error: out_of_scope
+- id: X-7304-R3
+  title: Source data incomplete
+  kind: reject
+  source: The wall is missing.
+  inputs:
+    path_length: 1.5 m
+    absorption: 0.077 cm**2/g
+    vapor_counts: 5000 1/s
+    measured_counts: 400 1/s
+    liquid_density: 700 kg/m**3
+    dose_constant: 0.3 mSv/h
+  expect_error: invalid_value
