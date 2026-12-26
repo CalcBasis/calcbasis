@@ -1,0 +1,18 @@
+---
+/** Column of a frame with the girders that hold its ends. Slots: L (length), top and bot (stiffness figure of the upper and lower joint). */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 290" role="img" aria-label="A column between two storeys, joined stiffly to the girders at its top and bottom. The dashed line shows it bowing while the girders bend with it.">
+  <Defs />
+  <path d="M90 70 H350 M90 220 H350" stroke="#14232b" stroke-width="5" fill="none" /><path d="M220 20 V270" stroke="#14232b" stroke-width="4" fill="none" />
+  <path d="M220 70 C232 110 232 180 220 220" fill="none" stroke="#b93a0a" stroke-width="1.8" stroke-dasharray="6 4" />
+  <path d="M90 70 Q165 92 220 70 Q275 48 350 70 M90 220 Q165 198 220 220 Q275 242 350 220" fill="none" stroke="#b93a0a" stroke-width="1.8" stroke-dasharray="6 4" />
+  <g fill="#14232b"><rect x="212" y="62" width="16" height="16" /><rect x="212" y="212" width="16" height="16" /></g>
+  <g stroke="#9aa7ac" stroke-width="1.2" fill="none"><path d="M212 20 q4 -5 8 0 t8 0 M212 270 q4 -5 8 0 t8 0 M90 62 q-5 4 0 8 t0 8 M350 62 q-5 4 0 8 t0 8 M90 212 q-5 4 0 8 t0 8 M350 212 q-5 4 0 8 t0 8" /></g>
+  <g stroke="#3a4a52" stroke-width="1" fill="none"><path d="M84 70 H42 M84 220 H42" /><line x1="50" y1="72" x2="50" y2="218" marker-start="url(#ah)" marker-end="url(#ah)" /></g>
+  <g class="sym"><Sym s={l.L} x={42} y={150} anchor="end" /><Sym s={l.top} x={236} y={48} /><Sym s={l.bot} x={236} y={256} /></g>
+  <g class="note"><text x="300" y="100" text-anchor="middle">girder</text><text x="212" y="150" text-anchor="end">column</text></g>
+</svg>
