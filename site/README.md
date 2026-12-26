@@ -30,6 +30,8 @@ Each calculation page also answers at its short id, for example `/calculations/m
 
 `public/_headers` sets long-lived caching for hashed assets and the security headers, including the Content-Security-Policy. `scripts/check-site.mjs` fails the build when a page holds something the policy would block, and prints the new hash after an edit of the inline script in `Base.astro`. `www` only redirects, through a rule on the zone, so its headers are set in the Cloudflare dashboard.
 
+After a deploy, `scripts/indexnow.mjs` sends the added, updated and removed pages to [IndexNow](https://www.indexnow.org), which passes them to Bing, Yandex and other engines, but not Google. It compares the sitemap from before the deploy with the new one. `public/<key>.txt` proves that the site is ours; the key is public by design. To change it, rename the file, edit its content and `KEY` in the script. A failure shows a warning on the run and does not fail the deploy.
+
 ## Content rules
 
 - Say what exists today. Mark anything planned as planned, and mark example output as illustrative.
