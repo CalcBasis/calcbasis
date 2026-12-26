@@ -17884,12 +17884,21 @@ CATALOG_CHANGES = {
     "mechanical/L-4301": [
         {"version": "1.0.0", "date": "2026-12-23", "kind": "added", "summary": "First release.", "pr": 548},
     ],
+    "mechanical/L-4302": [
+        {"version": "1.0.0", "date": "2026-12-26", "kind": "added", "summary": "First release.", "pr": 673},
+    ],
     "mechanical/L-4303": [
         {"version": "1.0.0", "date": "2026-12-22", "kind": "added", "summary": "First release.", "pr": 504},
         {"version": "2.0.0", "date": "2026-12-23", "kind": "change", "summary": "Moved from IS 875 (Part 3):1987 to IS 875 (Part 3):2015 with amendments 1 and 2. New inputs for the cyclone factor k_4, the directionality factor K_d, the area averaging factor K_a (through the tributary area) and the combination factor K_c. design_pressure is now p_d = K_d K_a K_c p_z, at least 0.70 p_z; the pressure 0.6 V² is the new output wind_pressure. The risk coefficient k_1 was compared with the new Table 1 and has not changed.", "reason": "The 1987 edition has been replaced. Work in India follows the 2015 edition.", "effect_on_results": "None while the new factors stay at their default of 1.0. In the cyclone belt of the east coast and Gujarat the pressure rises by up to 69 % (k_4 = 1.30). The factors K lower it by at most 30 %. Take k_2 from the new Table 2, which has no size classes any more.", "pr": 552},
     ],
+    "mechanical/L-4306": [
+        {"version": "1.0.0", "date": "2026-12-26", "kind": "added", "summary": "First release.", "pr": 673},
+    ],
     "mechanical/L-4307": [
         {"version": "1.0.0", "date": "2026-12-22", "kind": "added", "summary": "First release.", "pr": 496},
+    ],
+    "mechanical/L-4308": [
+        {"version": "1.0.0", "date": "2026-12-26", "kind": "added", "summary": "First release.", "pr": 673},
     ],
     "mechanical/L-4310": [
         {"version": "1.0.0", "date": "2026-12-22", "kind": "added", "summary": "First release.", "pr": 504},
@@ -18023,6 +18032,9 @@ CATALOG_CHANGES = {
     "mechanical/L-5303": [
         {"version": "1.0.0", "date": "2026-12-22", "kind": "added", "summary": "First release.", "pr": 504},
     ],
+    "mechanical/L-5305": [
+        {"version": "1.0.0", "date": "2026-12-26", "kind": "added", "summary": "First release.", "pr": 673},
+    ],
     "mechanical/L-5402": [
         {"version": "1.0.0", "date": "2026-12-22", "kind": "added", "summary": "First release.", "pr": 489},
     ],
@@ -18125,6 +18137,9 @@ CATALOG_CHANGES = {
     "mechanical/L-6313": [
         {"version": "1.0.0", "date": "2026-12-22", "kind": "added", "summary": "First release.", "pr": 501},
     ],
+    "mechanical/L-6315": [
+        {"version": "1.0.0", "date": "2026-12-26", "kind": "added", "summary": "First release.", "pr": 673},
+    ],
     "mechanical/L-6402": [
         {"version": "1.0.0", "date": "2026-12-22", "kind": "added", "summary": "First release.", "pr": 501},
     ],
@@ -18151,6 +18166,9 @@ CATALOG_CHANGES = {
     ],
     "mechanical/L-7008": [
         {"version": "1.0.0", "date": "2026-12-22", "kind": "added", "summary": "First release.", "pr": 489},
+    ],
+    "mechanical/L-7009": [
+        {"version": "1.0.0", "date": "2026-12-26", "kind": "added", "summary": "First release.", "pr": 673},
     ],
     "mechanical/L-7101": [
         {"version": "1.0.0", "date": "2026-12-22", "kind": "added", "summary": "First release.", "pr": 496},
@@ -18187,6 +18205,9 @@ CATALOG_CHANGES = {
     ],
     "mechanical/L-7115": [
         {"version": "1.0.0", "date": "2026-12-22", "kind": "added", "summary": "First release.", "pr": 489},
+    ],
+    "mechanical/L-7117": [
+        {"version": "1.0.0", "date": "2026-12-26", "kind": "added", "summary": "First release.", "pr": 673},
     ],
     "mechanical/L-8002": [
         {"version": "1.0.0", "date": "2026-12-22", "kind": "added", "summary": "First release.", "pr": 468},
@@ -18251,6 +18272,9 @@ CATALOG_CHANGES = {
     "mechanical/L-8201": [
         {"version": "1.0.0", "date": "2026-12-22", "kind": "added", "summary": "First release.", "pr": 464},
     ],
+    "mechanical/L-8202": [
+        {"version": "1.0.0", "date": "2026-12-26", "kind": "added", "summary": "First release.", "pr": 673},
+    ],
     "mechanical/L-8203": [
         {"version": "1.0.0", "date": "2026-12-22", "kind": "added", "summary": "First release.", "pr": 504},
     ],
@@ -18259,6 +18283,12 @@ CATALOG_CHANGES = {
     ],
     "mechanical/L-8206": [
         {"version": "1.0.0", "date": "2026-12-22", "kind": "added", "summary": "First release.", "pr": 504},
+    ],
+    "mechanical/L-8301": [
+        {"version": "1.0.0", "date": "2026-12-26", "kind": "added", "summary": "First release.", "pr": 673},
+    ],
+    "mechanical/L-8302": [
+        {"version": "1.0.0", "date": "2026-12-26", "kind": "added", "summary": "First release.", "pr": 673},
     ],
     "mechanical/L-8305": [
         {"version": "1.0.0", "date": "2026-12-22", "kind": "added", "summary": "First release.", "pr": 504},
@@ -18293,6 +18323,9 @@ CATALOG_CHANGES = {
     ],
     "mechanical/L-9011": [
         {"version": "1.0.0", "date": "2026-12-22", "kind": "added", "summary": "First release.", "pr": 496},
+    ],
+    "mechanical/L-9012": [
+        {"version": "1.0.0", "date": "2026-12-26", "kind": "added", "summary": "First release.", "pr": 673},
     ],
     "mechanical/L-9101": [
         {"version": "1.0.0", "date": "2026-12-22", "kind": "added", "summary": "First release.", "pr": 489},
@@ -18332,6 +18365,9 @@ CATALOG_CHANGES = {
     ],
     "mechanical/L-9205": [
         {"version": "1.0.0", "date": "2026-12-22", "kind": "added", "summary": "First release.", "pr": 489},
+    ],
+    "mechanical/L-9206": [
+        {"version": "1.0.0", "date": "2026-12-26", "kind": "added", "summary": "First release.", "pr": 673},
     ],
     "mechanical/M-1003": [
         {"version": "1.0.0", "date": "2026-12-22", "kind": "added", "summary": "First release.", "pr": 451},

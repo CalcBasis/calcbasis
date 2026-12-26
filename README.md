@@ -86,8 +86,8 @@ Numbers from the catalog on 2026-12-26. New groups are added as they pass their 
 
 | | |
 | --- | --- |
-| **Calculations** | **6,572** in total: 5,795 open source, 777 closed source in the hosted service |
-| **Verification cases** | **39,672**: 2,655 from published literature, 14,889 hand calculations, 3,358 cross-checks, 8,400 boundary and 10,370 reject cases |
+| **Calculations** | **6,584** in total: 5,807 open source, 777 closed source in the hosted service |
+| **Verification cases** | **39,792**: 2,667 from published literature, 14,941 hand calculations, 3,358 cross-checks, 8,423 boundary and 10,403 reject cases |
 | **Codes and methods** | AISC 360, EN 1993 (parts 1-1 to 1-11), EN 1994, GB 50017, GB 50018, GB 50429, GB/T 50010, IS 8147, JGJ 99, JGJ 102, JGJ 386, ASME B31.1 / B31.3, ASME VIII, GB/T 150, GB/T 151, API 520, API 650, ISO 4301 / 4302 / 4304 / 4305, TEMA, VDI 2230, ISO 898, IIW, BS 7608, DNV-RP-C203, NASA-STD-5020, ASCE 7, EN 1991-1-4, GB 50009, GB 50007, and the classic fluid, heat transfer and mechanics literature |
 | **Languages** | Search works in English and Chinese; every calculation has an English and a Chinese name |
 | **Errata** | 22 confirmed errors, all fixed and [logged in public](ERRATA.md) |
@@ -451,15 +451,15 @@ Mix design and cube tests, strengthening with concrete, steel plates and carbon 
 </details>
 
 <details>
-<summary><b>🌬️ Loads</b> · 259 open, 73 hosted</summary>
+<summary><b>🌬️ Loads</b> · 271 open, 73 hosted</summary>
 
 <br>
 
 | Group | Open | Hosted |
 | --- | ---: | ---: |
 | [Design basis, dead and live loads](https://calcbasis.com/calculations/mechanical/load-basis/) | 44 | 5 |
-| [Accidental actions and construction loads](https://calcbasis.com/calculations/mechanical/load-accidental/) | 12 | 2 |
-| [Structural dynamics and impact](https://calcbasis.com/calculations/mechanical/load-dynamics/) | 9 | 3 |
+| [Accidental actions and construction loads](https://calcbasis.com/calculations/mechanical/load-accidental/) | 13 | 2 |
+| [Structural dynamics and impact](https://calcbasis.com/calculations/mechanical/load-dynamics/) | 10 | 3 |
 | [Petrochemical structure loads to GB 51006](https://calcbasis.com/calculations/mechanical/load-petro-gb/) | 10 | – |
 | [Wind loads to ASCE 7](https://calcbasis.com/calculations/mechanical/wind-asce/) | 20 | 12 |
 | [Wind actions to EN 1991-1-4](https://calcbasis.com/calculations/mechanical/wind-eurocode/) | 31 | 14 |
@@ -467,10 +467,10 @@ Mix design and cube tests, strengthening with concrete, steel plates and carbon 
 | [Snow and ice loads to ASCE 7-02](https://calcbasis.com/calculations/mechanical/snow-asce/) | 9 | 1 |
 | [Snow loads to EN 1991-1-3](https://calcbasis.com/calculations/mechanical/snow-eurocode/) | 11 | – |
 | [Snow and ice loads to GB 50009 and GB 50135](https://calcbasis.com/calculations/mechanical/snow-gb/) | 6 | – |
-| [Earthquake loads to ASCE 7-02](https://calcbasis.com/calculations/mechanical/seismic-asce/) | 32 | 11 |
-| [Seismic actions to EN 1998-1](https://calcbasis.com/calculations/mechanical/seismic-eurocode/) | 18 | 3 |
-| [Seismic action to GB 50011 and GB 55002](https://calcbasis.com/calculations/mechanical/seismic-gb/) | 25 | 5 |
-| [Loads to other national codes (Canada, India, Japan, Australia)](https://calcbasis.com/calculations/mechanical/load-india/) | 13 | 6 |
+| [Earthquake loads to ASCE 7-02](https://calcbasis.com/calculations/mechanical/seismic-asce/) | 33 | 11 |
+| [Seismic actions to EN 1998-1](https://calcbasis.com/calculations/mechanical/seismic-eurocode/) | 20 | 3 |
+| [Seismic action to GB 50011 and GB 55002](https://calcbasis.com/calculations/mechanical/seismic-gb/) | 26 | 5 |
+| [Loads to other national codes (Canada, India, Japan, Australia)](https://calcbasis.com/calculations/mechanical/load-india/) | 19 | 6 |
 
 Return periods, dead, imposed, wind, snow, ice and earthquake loads in the American, European and Chinese codes,
 with some Canadian, Indian, Japanese and Australian rules, and impact, accidental and construction loads.
@@ -1220,7 +1220,7 @@ access, no account, no metering. Locally, `report_issue` only returns a link to 
 }
 ```
 
-The local server runs the 5,795 open calculations. The closed-source ones are only in the hosted service.
+The local server runs the 5,807 open calculations. The closed-source ones are only in the hosted service.
 
 The packages are not on PyPI in a usable version yet (the names are reserved). Once they are,
 `pip install "calcbasis[mcp]" calcbasis-mechanical` will provide the `calcbasis-mcp` command without a

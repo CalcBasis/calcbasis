@@ -1,0 +1,253 @@
+calculation: mechanical/L-7009
+cases:
+- id: L-7009-V1
+  title: Site category C with default factors, plateau
+  kind: hand_calculation
+  source: EN 1998-1-1, second generation F_α = 1.6(1 - 0.2·5/9.81) = 1.4369, F_β = 2.3(1 - 0.3·1.5/9.81) = 2.1945; T_C = 0.4582
+    s; T_D = 1 + 1.5.
+  inputs:
+    s_alpha: 5 m/s^2
+    s_beta: 1.5 m/s^2
+    period: 0.3 s
+    site_category: C
+  expect:
+    warnings:
+    - default_factors
+    results:
+      site_factor_alpha:
+        value: 1.43690112
+        unit: '1'
+        rel_tol: 2.0e-06
+      site_factor_beta:
+        value: 2.19449541
+        unit: '1'
+        rel_tol: 2.0e-06
+      plateau_acceleration:
+        value: 7.18450561
+        unit: m/s^2
+        rel_tol: 2.0e-06
+      one_second_acceleration:
+        value: 3.29174312
+        unit: m/s^2
+        rel_tol: 2.0e-06
+      corner_period_c:
+        value: 0.458172531
+        unit: s
+        rel_tol: 2.0e-06
+      corner_period_b:
+        value: 0.1
+        unit: s
+        rel_tol: 2.0e-06
+      corner_period_d:
+        value: 2.5
+        unit: s
+        rel_tol: 2.0e-06
+      spectral_acceleration:
+        value: 7.18450561
+        unit: m/s^2
+        rel_tol: 2.0e-06
+      ground_acceleration:
+        value: 2.87380224
+        unit: m/s^2
+        rel_tol: 2.0e-06
+- id: L-7009-V2
+  title: 'Measured site: 300 m/s, bedrock at 60 m'
+  kind: hand_calculation
+  source: 'EN 1998-1-1, second generation Category C: r_α = 1 - 0.5097/2 = 0.7452, F_α = 0.375^(-0.40 r_α).'
+  inputs:
+    s_alpha: 5 m/s^2
+    s_beta: 1.5 m/s^2
+    period: 1.2 s
+    shear_wave_speed: 300 m/s
+    bedrock_depth: 60 m
+  expect:
+    warnings: []
+    results:
+      site_category_number:
+        value: 3.0
+        unit: '1'
+        rel_tol: 2.0e-06
+      site_factor_alpha:
+        value: 1.33957059
+        unit: '1'
+        rel_tol: 2.0e-06
+      site_factor_beta:
+        value: 1.88530501
+        unit: '1'
+        rel_tol: 2.0e-06
+      spectral_acceleration:
+        value: 2.35663126
+        unit: m/s^2
+        rel_tol: 2.0e-06
+- id: L-7009-V3
+  title: 'Shallow soft layer: category E, long period'
+  kind: hand_calculation
+  source: 'EN 1998-1-1, second generation H = 20 m: exponents times (20/30)(4 - 2) and 20/30; T_D = 2 s: S_e = 2·S_β/T².'
+  inputs:
+    s_alpha: 3 m/s^2
+    s_beta: 0.8 m/s^2
+    period: 3 s
+    shear_wave_speed: 200 m/s
+    bedrock_depth: 20 m
+  expect:
+    warnings: []
+    results:
+      site_category_number:
+        value: 5.0
+        unit: '1'
+        rel_tol: 2.0e-06
+      site_factor_alpha:
+        value: 1.76787755
+        unit: '1'
+        rel_tol: 2.0e-06
+      site_factor_beta:
+        value: 1.8355962
+        unit: '1'
+        rel_tol: 2.0e-06
+      corner_period_d:
+        value: 2.0
+        unit: s
+        rel_tol: 2.0e-06
+      spectral_acceleration:
+        value: 0.326328213
+        unit: m/s^2
+        rel_tol: 2.0e-06
+- id: L-7009-V4
+  title: 'Deep soft ground: category F'
+  kind: hand_calculation
+  source: EN 1998-1-1, second generation Factors 0.90 and 1.25 for a bedrock below 100 m.
+  inputs:
+    s_alpha: 3 m/s^2
+    s_beta: 0.8 m/s^2
+    period: 0 s
+    shear_wave_speed: 200 m/s
+    bedrock_depth: 150 m
+  expect:
+    warnings: []
+    results:
+      site_category_number:
+        value: 6.0
+        unit: '1'
+        rel_tol: 2.0e-06
+      site_factor_alpha:
+        value: 1.37984926
+        unit: '1'
+        rel_tol: 2.0e-06
+      site_factor_beta:
+        value: 3.10867799
+        unit: '1'
+        rel_tol: 2.0e-06
+      spectral_acceleration:
+        value: 1.65581911
+        unit: m/s^2
+        rel_tol: 2.0e-06
+- id: L-7009-V5
+  title: Rock slope, rising branch
+  kind: hand_calculation
+  source: 'EN 1998-1-1, second generation Category A, F_T = 1.2; T_C = 0.3 s, T_B = 0.075 s; at 0.05 s: S_α/0.055·(0.03 +
+    0.025/2.5).'
+  inputs:
+    s_alpha: 5 m/s^2
+    s_beta: 1.5 m/s^2
+    period: 0.05 s
+    site_category: A
+    topography: slope_above_15
+  expect:
+    warnings:
+    - default_factors
+    results:
+      topography_factor:
+        value: 1.2
+        unit: '1'
+        rel_tol: 2.0e-06
+      corner_period_b:
+        value: 0.075
+        unit: s
+        rel_tol: 2.0e-06
+      corner_period_c:
+        value: 0.3
+        unit: s
+        rel_tol: 2.0e-06
+      spectral_acceleration:
+        value: 4.36363636
+        unit: m/s^2
+        rel_tol: 2.0e-06
+- id: L-7009-B1
+  title: Period at the start of the spectrum, ridge on soft ground
+  kind: boundary
+  source: 'EN 1998-1-1, second generation T = T_A = 0.02 s: S_α/2.5; no topography factor for category C.'
+  inputs:
+    s_alpha: 5 m/s^2
+    s_beta: 1.5 m/s^2
+    period: 0.02 s
+    site_category: C
+    topography: ridge_above_30
+  expect:
+    warnings:
+    - default_factors
+    - no_topography_factor
+    results:
+      topography_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 2.0e-06
+      spectral_acceleration:
+        value: 2.87380224
+        unit: m/s^2
+        rel_tol: 2.0e-06
+- id: L-7009-B2
+  title: 'Stiff ground of 5 m: category A'
+  kind: boundary
+  source: EN 1998-1-1, second generation Up to 5 m of ground of 250 m/s or more is category A.
+  inputs:
+    s_alpha: 5 m/s^2
+    s_beta: 1.5 m/s^2
+    period: 0.2 s
+    shear_wave_speed: 450 m/s
+    bedrock_depth: 5 m
+  expect:
+    warnings: []
+    results:
+      site_category_number:
+        value: 1.0
+        unit: '1'
+        rel_tol: 2.0e-06
+      site_factor_alpha:
+        value: 1.0
+        unit: '1'
+        rel_tol: 2.0e-06
+      spectral_acceleration:
+        value: 5.0
+        unit: m/s^2
+        rel_tol: 2.0e-06
+- id: L-7009-R1
+  title: Neither category nor measurements
+  kind: reject
+  source: EN 1998-1-1, second generation Table of site categories.
+  inputs:
+    s_alpha: 5 m/s^2
+    s_beta: 1.5 m/s^2
+    period: 0.2 s
+  expect_error: missing_input
+- id: L-7009-R2
+  title: Category against the measurements
+  kind: reject
+  source: EN 1998-1-1, second generation 300 m/s and 60 m give category C.
+  inputs:
+    s_alpha: 5 m/s^2
+    s_beta: 1.5 m/s^2
+    period: 0.2 s
+    site_category: B
+    shear_wave_speed: 300 m/s
+    bedrock_depth: 60 m
+  expect_error: conflicting_inputs
+- id: L-7009-R3
+  title: S_β above S_α by mistake
+  kind: reject
+  source: EN 1998-1-1, second generation S_α is the plateau, S_β the value at 1 s.
+  inputs:
+    s_alpha: 1.5 m/s^2
+    s_beta: 5 m/s^2
+    period: 0.2 s
+    site_category: A
+  expect_error: invalid_value

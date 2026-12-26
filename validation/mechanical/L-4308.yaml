@@ -1,0 +1,335 @@
+calculation: mechanical/L-4308
+cases:
+- id: L-4308-V1
+  title: Square tower, 90 mph, 100 ft above ground
+  kind: hand_calculation
+  source: 'ANSI/TIA-222-G 2.6.5.2, 2.6.7, 2.6.9: K_z = 2.01·(100/900)^(2/9.5) = 1.2656; ε = 0.2, C_f = 2.98, R_r = 0.5745;
+    G_h = 0.85 below 450 ft.'
+  inputs:
+    structure: lattice_square
+    wind_speed: 40.2336 m/s
+    height: 30.48 m
+    structure_height: 60.96 m
+    flat_area: 2.4 m^2
+    round_area: 0.6 m^2
+    gross_area: 15 m^2
+  expect:
+    warnings:
+    - subcritical_flow
+    results:
+      height_coefficient:
+        value: 1.26561874
+        unit: '1'
+        rel_tol: 2.0e-06
+      velocity_pressure:
+        value: 1.06807881
+        unit: kPa
+        rel_tol: 2.0e-06
+      gust_factor:
+        value: 0.85
+        unit: '1'
+        rel_tol: 2.0e-06
+      solidity_ratio:
+        value: 0.2
+        unit: '1'
+        rel_tol: 2.0e-06
+      force_coefficient:
+        value: 2.98
+        unit: '1'
+        rel_tol: 2.0e-06
+      round_member_factor:
+        value: 0.57448
+        unit: '1'
+        rel_tol: 2.0e-06
+      effective_area:
+        value: 8.17917024
+        unit: m^2
+        rel_tol: 2.0e-06
+      wind_force:
+        value: 7.42559864
+        unit: kN
+        rel_tol: 2.0e-06
+- id: L-4308-V2
+  title: The same tower with wind on the corner
+  kind: hand_calculation
+  source: 'ANSI/TIA-222-G Table 2-6: D_f = D_r = 1 + 0.75·0.2 = 1.15.'
+  inputs:
+    structure: lattice_square
+    wind_speed: 40.2336 m/s
+    height: 30.48 m
+    structure_height: 60.96 m
+    flat_area: 2.4 m^2
+    round_area: 0.6 m^2
+    gross_area: 15 m^2
+    wind_direction: diagonal
+  expect:
+    warnings:
+    - subcritical_flow
+    results:
+      effective_area:
+        value: 9.40604578
+        unit: m^2
+        rel_tol: 2.0e-06
+      wind_force:
+        value: 8.53943844
+        unit: kN
+        rel_tol: 2.0e-06
+- id: L-4308-V3
+  title: Guyed triangular mast on a hill, supercritical pipes
+  kind: hand_calculation
+  source: 'ANSI/TIA-222-G 2.6.6.4: K_zt = (1 + 0.53/e^0.8)² = 1.5330; C = 93.8 mph·ft above 64; class III.'
+  inputs:
+    structure: lattice_triangular
+    wind_speed: 44.704 m/s
+    height: 20 m
+    structure_class: III
+    topography: hill
+    crest_height: 50 m
+    support: guyed
+    flat_area: 0 m^2
+    round_area: 1.5 m^2
+    gross_area: 10 m^2
+    member_diameter: 0.2 m
+    wind_direction: parallel_90
+  expect:
+    warnings: []
+    results:
+      topographic_factor:
+        value: 1.53300143
+        unit: '1'
+        rel_tol: 2.0e-06
+      height_coefficient:
+        value: 1.15818983
+        unit: '1'
+        rel_tol: 2.0e-06
+      velocity_pressure:
+        value: 2.12733326
+        unit: kPa
+        rel_tol: 2.0e-06
+      round_member_factor:
+        value: 0.41869875
+        unit: '1'
+        rel_tol: 2.0e-06
+      effective_area:
+        value: 1.74063538
+        unit: m^2
+        rel_tol: 2.0e-06
+      wind_force:
+        value: 3.1474748
+        unit: kN
+        rel_tol: 2.0e-06
+      flow_parameter:
+        value: 12.7757515
+        unit: m^2/s
+        rel_tol: 2.0e-06
+- id: L-4308-V4
+  title: 18-sided pole in a suburb
+  kind: hand_calculation
+  source: 'ANSI/TIA-222-G Table 2-7: C above 64: C_f = 0.65; G_h = 1.10, K_d = 0.95.'
+  inputs:
+    structure: pole_18_sides
+    wind_speed: 40.2336 m/s
+    height: 15 m
+    exposure: B
+    projected_area: 3 m^2
+    member_diameter: 0.5 m
+  expect:
+    warnings: []
+    results:
+      height_coefficient:
+        value: 0.807012678
+        unit: '1'
+        rel_tol: 2.0e-06
+      force_coefficient:
+        value: 0.65
+        unit: '1'
+        rel_tol: 2.0e-06
+      effective_area:
+        value: 1.95
+        unit: m^2
+        rel_tol: 2.0e-06
+      wind_force:
+        value: 1.63272384
+        unit: kN
+        rel_tol: 2.0e-06
+- id: L-4308-V5
+  title: 12-sided pole between the flow regimes
+  kind: hand_calculation
+  source: 'ANSI/TIA-222-G Table 2-7: C = 48.02: 2.99/C^0.263.'
+  inputs:
+    structure: pole_12_sides
+    wind_speed: 17.8816 m/s
+    height: 10 m
+    projected_area: 1 m^2
+    member_diameter: 0.36576 m
+  expect:
+    warnings: []
+    results:
+      force_coefficient:
+        value: 1.08006896
+        unit: '1'
+        rel_tol: 2.0e-06
+      effective_area:
+        value: 1.08006896
+        unit: m^2
+        rel_tol: 2.0e-06
+- id: L-4308-V6
+  title: Ice on a class III tower
+  kind: hand_calculation
+  source: 'ANSI/TIA-222-G 2.6.8, Table 2-3: I = 1.00 for wind with ice, 1.25 for the thickness; t_iz = 2.0·12.7·1.25·K_iz;
+    iced round members are subcritical.'
+  inputs:
+    structure: lattice_square
+    wind_speed: 17.8816 m/s
+    height: 30.48 m
+    structure_height: 60.96 m
+    flat_area: 2.4 m^2
+    round_area: 2.1 m^2
+    gross_area: 15 m^2
+    structure_class: III
+    ice: 'yes'
+    ice_thickness: 12.7 mm
+    member_diameter: 0.1 m
+  expect:
+    warnings: []
+    results:
+      factored_ice_thickness:
+        value: 35.472544
+        unit: mm
+        rel_tol: 2.0e-06
+      velocity_pressure:
+        value: 0.21097853
+        unit: kPa
+        rel_tol: 2.0e-06
+      round_member_factor:
+        value: 0.59892
+        unit: '1'
+        rel_tol: 2.0e-06
+      effective_area:
+        value: 9.47352588
+        unit: m^2
+        rel_tol: 2.0e-06
+- id: L-4308-V7
+  title: Round members half way between the flow regimes, tall tower
+  kind: hand_calculation
+  source: 'ANSI/TIA-222-G 2.6.9.1.1: C = 48 mph·ft: R_r is the mean of both expressions; G_h = 0.85 + 0.15·(500/150 - 3) =
+    0.90.'
+  inputs:
+    structure: lattice_square
+    wind_speed: 40.2336 m/s
+    height: 20 m
+    structure_height: 152.4 m
+    flat_area: 2.4 m^2
+    round_area: 0.6 m^2
+    gross_area: 15 m^2
+    member_diameter: 0.15105107392255798 m
+  expect:
+    warnings: []
+    results:
+      round_member_factor:
+        value: 0.51012
+        unit: '1'
+        rel_tol: 2.0e-06
+      gust_factor:
+        value: 0.9
+        unit: '1'
+        rel_tol: 2.0e-06
+      flow_parameter:
+        value: 6.54037402
+        unit: m^2/s
+        rel_tol: 2.0e-06
+- id: L-4308-B1
+  title: Low section in exposure B
+  kind: boundary
+  source: 'ANSI/TIA-222-G 2.6.5.2: K_zmin = 0.70.'
+  inputs:
+    structure: lattice_square
+    wind_speed: 40.2336 m/s
+    height: 2 m
+    structure_height: 60.96 m
+    flat_area: 2.4 m^2
+    round_area: 0.6 m^2
+    gross_area: 15 m^2
+    exposure: B
+  expect:
+    warnings:
+    - subcritical_flow
+    results:
+      height_coefficient:
+        value: 0.7
+        unit: '1'
+        rel_tol: 2.0e-06
+- id: L-4308-B2
+  title: Pole at the lower end of the transition
+  kind: boundary
+  source: 'ANSI/TIA-222-G Table 2-7: C = 32: 38.4/32 = 1.2 for a round pole.'
+  inputs:
+    structure: pole_round
+    wind_speed: 13.4112 m/s
+    height: 1 m
+    exposure: C
+    projected_area: 1 m^2
+    member_diameter: 0.35264215223036016 m
+  expect:
+    warnings: []
+    results:
+      force_coefficient:
+        value: 1.2
+        unit: '1'
+        rel_tol: 2.0e-06
+      height_coefficient:
+        value: 0.85
+        unit: '1'
+        rel_tol: 2.0e-06
+- id: L-4308-R1
+  title: Ice on a class I structure
+  kind: reject
+  source: ANSI/TIA-222-G Table 2-3.
+  inputs:
+    structure: lattice_square
+    wind_speed: 40.2336 m/s
+    height: 30.48 m
+    structure_height: 60.96 m
+    flat_area: 2.4 m^2
+    round_area: 0.6 m^2
+    gross_area: 15 m^2
+    structure_class: I
+    ice: 'yes'
+  expect_error: out_of_scope
+- id: L-4308-R2
+  title: Corner wind on a triangular tower
+  kind: reject
+  source: ANSI/TIA-222-G Table 2-6.
+  inputs:
+    structure: lattice_triangular
+    wind_speed: 40.2336 m/s
+    height: 30.48 m
+    structure_height: 60.96 m
+    flat_area: 2.4 m^2
+    round_area: 0.6 m^2
+    gross_area: 15 m^2
+    wind_direction: diagonal
+  expect_error: conflicting_inputs
+- id: L-4308-R3
+  title: Pole without a diameter
+  kind: reject
+  source: ANSI/TIA-222-G Table 2-7.
+  inputs:
+    structure: pole_round
+    wind_speed: 40 m/s
+    height: 10 m
+    projected_area: 1 m^2
+  expect_error: missing_input
+- id: L-4308-R4
+  title: Members larger than the face
+  kind: reject
+  source: ANSI/TIA-222-G 2.6.9.1.1.
+  inputs:
+    structure: lattice_square
+    wind_speed: 40.2336 m/s
+    height: 30.48 m
+    structure_height: 60.96 m
+    flat_area: 16 m^2
+    round_area: 0.6 m^2
+    gross_area: 15 m^2
+  expect_error: invalid_value
