@@ -158335,7 +158335,7 @@ Thermal conductivity at the mean temperature, density, highest and recommended s
 
 When to use: Use this to choose a product and to find the conductivity for the thickness calculations to GB 50264, mechanical/H-5001 to mechanical/H-5012. Start with a guess of the outer surface temperature and repeat once with the result. If the maker gives the conductivity at the reference temperature, enter it. It is part of the hosted service.
 
-Methods: GB 50264-2013, annex A and clause 5.9
+Methods: GB 50264-2013, annex A and clauses 5.8.3, 5.8.5 and 6.2.4
 
 Available on the hosted service only. Call describe_calculation there for its inputs, outputs, formulas, limits and sources; the implementation is closed-source.
 
@@ -158351,7 +158351,7 @@ Design values of the air for the insulation of outdoor pipe and equipment in 79 
 
 When to use: Use this for the air temperature, humidity and wind that the insulation calculations to GB 50264 ask for. The description of each result says for which design it is meant. For condensation pass the dew point on to mechanical/H-5005. It is part of the hosted service.
 
-Methods: GB 50264-2013, annex C and clause 5.8
+Methods: GB 50264-2013, annex C and clauses 5.8.2, 5.8.4 and 5.9.1
 
 Available on the hosted service only. Call describe_calculation there for its inputs, outputs, formulas, limits and sources; the implementation is closed-source.
 
@@ -158367,7 +158367,7 @@ Highest permitted heat loss per square metre of the outer face of the insulation
 
 When to use: Use this for the limit that mechanical/H-5003 needs, and to judge a heat loss from mechanical/H-5012 or from a measurement on site. The limit is per square metre of the jacket, so convert a loss per metre with the outer diameter. It is part of the hosted service.
 
-Methods: GB 50264-2013, annex B
+Methods: GB 50264-2013, annex B and clause 5.3.3
 
 Available on the hosted service only. Call describe_calculation there for its inputs, outputs, formulas, limits and sources; the implementation is closed-source.
 
