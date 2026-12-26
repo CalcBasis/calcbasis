@@ -1,0 +1,281 @@
+calculation: mechanical/J-6408
+cases:
+- id: J-6408-V1
+  title: 'Roof beam 700 to 1698 mm over 20 m: slope 5.7 degrees, factor 0.86, strength 16.5 MPa'
+  kind: published
+  source: 'Swedish Wood, Design of timber structures, volume 3 (2022), Example 3.5: k_m,α = 0.86 and f_m,α,d = 16.5
+    MPa for f_m,d = 19.2, f_v,d = 2.2 and f_c,90,d = 1.6 MPa. The load here is free; the source does not print the
+    moment'
+  inputs:
+    shape: double
+    width: 190 mm
+    end_depth: 700 mm
+    largest_depth: 1698 mm
+    span: 20 m
+    load: 14 kN/m
+    bending_strength: 19.2 MPa
+    shear_strength: 2.2 MPa
+    bearing_strength_90: 1.6 MPa
+  expect:
+    no_warnings: true
+    results:
+      taper_angle:
+        value: 5.7
+        unit: deg
+        rel_tol: 0.002
+      taper_factor:
+        value: 0.86
+        unit: '1'
+        rel_tol: 0.006
+      tapered_strength:
+        value: 16.5
+        unit: MPa
+        rel_tol: 0.004
+- id: J-6408-double
+  title: The same roof beam worked out
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of EN 1995-1-1:2004+A1:2008, 6.4.2,
+    with a search for the worst section
+  inputs:
+    shape: double
+    width: 190 mm
+    end_depth: 700 mm
+    largest_depth: 1698 mm
+    span: 20 m
+    load: 14 kN/m
+    bending_strength: 19.2 MPa
+    shear_strength: 2.2 MPa
+    bearing_strength_90: 1.6 MPa
+  expect:
+    no_warnings: true
+    results:
+      critical_position:
+        value: 4.12249559
+        unit: m
+        rel_tol: 1.0e-05
+      critical_depth:
+        value: 1111.42506
+        unit: mm
+        rel_tol: 1.0e-05
+      taper_angle:
+        value: 5.69924721
+        unit: deg
+        rel_tol: 1.0e-06
+      moment:
+        value: 458.184593
+        unit: kN*m
+        rel_tol: 1.0e-05
+      bending_stress:
+        value: 11.7132594
+        unit: MPa
+        rel_tol: 1.0e-06
+      taper_factor:
+        value: 0.86020277
+        unit: '1'
+        rel_tol: 1.0e-06
+      tapered_strength:
+        value: 16.5158932
+        unit: MPa
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.709211381
+        unit: '1'
+        rel_tol: 1.0e-06
+      apex_stress:
+        value: 7.66690916
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: J-6408-single
+  title: Single slope over 12 m
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of EN 1995-1-1:2004+A1:2008, 6.4.2,
+    with a search for the worst section
+  inputs:
+    shape: single
+    width: 140 mm
+    end_depth: 500 mm
+    largest_depth: 900 mm
+    span: 12 m
+    load: 9 kN/m
+    bending_strength: 18 MPa
+    shear_strength: 2.0 MPa
+    bearing_strength_90: 1.6 MPa
+  expect:
+    no_warnings: true
+    results:
+      critical_position:
+        value: 4.28571664
+        unit: m
+        rel_tol: 1.0e-05
+      critical_depth:
+        value: 642.857221
+        unit: mm
+        rel_tol: 1.0e-05
+      taper_angle:
+        value: 1.90915243
+        unit: deg
+        rel_tol: 1.0e-06
+      moment:
+        value: 148.775547
+        unit: kN*m
+        rel_tol: 1.0e-05
+      bending_stress:
+        value: 15.4285714
+        unit: MPa
+        rel_tol: 1.0e-06
+      taper_factor:
+        value: 0.980507023
+        unit: '1'
+        rel_tol: 1.0e-06
+      tapered_strength:
+        value: 17.6491264
+        unit: MPa
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.874183292
+        unit: '1'
+        rel_tol: 1.0e-06
+      apex_stress:
+        value: 0.0
+        unit: MPa
+        abs_tol: 1.0e-06
+- id: J-6408-tension
+  title: Slope on the stretched side
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of EN 1995-1-1:2004+A1:2008, 6.4.2,
+    with a search for the worst section
+  inputs:
+    shape: single
+    width: 140 mm
+    end_depth: 500 mm
+    largest_depth: 900 mm
+    span: 12 m
+    load: 5 kN/m
+    bending_strength: 18 MPa
+    shear_strength: 2.0 MPa
+    tapered_edge: tension
+    tension_strength_90: 0.35 MPa
+  expect:
+    no_warnings: true
+    results:
+      critical_position:
+        value: 4.28571664
+        unit: m
+        rel_tol: 1.0e-05
+      critical_depth:
+        value: 642.857221
+        unit: mm
+        rel_tol: 1.0e-05
+      taper_angle:
+        value: 1.90915243
+        unit: deg
+        rel_tol: 1.0e-06
+      moment:
+        value: 82.6530814
+        unit: kN*m
+        rel_tol: 1.0e-05
+      bending_stress:
+        value: 8.57142857
+        unit: MPa
+        rel_tol: 1.0e-06
+      taper_factor:
+        value: 0.92717265
+        unit: '1'
+        rel_tol: 1.0e-06
+      tapered_strength:
+        value: 16.6891077
+        unit: MPa
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.513594179
+        unit: '1'
+        rel_tol: 1.0e-06
+      apex_stress:
+        value: 0.0
+        unit: MPa
+        abs_tol: 1.0e-06
+- id: J-6408-over
+  title: Steep slope, overloaded
+  kind: boundary
+  source: Worked out in Python apart from the engine, from the printed equations of EN 1995-1-1:2004+A1:2008, 6.4.2,
+    with a search for the worst section
+  inputs:
+    shape: double
+    width: 140 mm
+    end_depth: 300 mm
+    largest_depth: 1500 mm
+    span: 14 m
+    load: 12 kN/m
+    bending_strength: 18 MPa
+    shear_strength: 2.0 MPa
+    bearing_strength_90: 1.6 MPa
+  expect:
+    warnings:
+    - overloaded
+    results:
+      critical_position:
+        value: 1.4000008
+        unit: m
+        rel_tol: 1.0e-05
+      critical_depth:
+        value: 540.000137
+        unit: mm
+        rel_tol: 1.0e-05
+      taper_angle:
+        value: 9.72757855
+        unit: deg
+        rel_tol: 1.0e-06
+      moment:
+        value: 105.840054
+        unit: kN*m
+        rel_tol: 1.0e-05
+      bending_stress:
+        value: 15.5555556
+        unit: MPa
+        rel_tol: 1.0e-06
+      taper_factor:
+        value: 0.679272648
+        unit: '1'
+        rel_tol: 1.0e-06
+      tapered_strength:
+        value: 12.2269077
+        unit: MPa
+        rel_tol: 1.0e-06
+      utilization:
+        value: 1.27223955
+        unit: '1'
+        rel_tol: 1.0e-06
+      apex_stress:
+        value: 5.6
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: J-6408-even
+  title: Even depth
+  kind: reject
+  source: ''
+  inputs:
+    shape: single
+    width: 140 mm
+    end_depth: 600 mm
+    largest_depth: 600 mm
+    span: 10 m
+    load: 5 kN/m
+    bending_strength: 18 MPa
+    shear_strength: 2 MPa
+    bearing_strength_90: 1.6 MPa
+  expect_error: invalid_value
+- id: J-6408-strength
+  title: Strength across the grain missing
+  kind: reject
+  source: ''
+  inputs:
+    shape: single
+    width: 140 mm
+    end_depth: 500 mm
+    largest_depth: 900 mm
+    span: 10 m
+    load: 5 kN/m
+    bending_strength: 18 MPa
+    shear_strength: 2 MPa
+    tapered_edge: tension
+  expect_error: missing_input

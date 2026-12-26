@@ -1,0 +1,148 @@
+calculation: mechanical/J-6402
+cases:
+- id: J-6402-V1
+  title: Rafter foot at 40 degrees
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of EN 1995-1-1:2004+A1:2008, 6.2.2
+  inputs:
+    force: 12 kN
+    width: 100 mm
+    length: 80 mm
+    angle: 40 deg
+    compressive_strength: 12.9 MPa
+    bearing_strength_90: 1.54 MPa
+  expect:
+    no_warnings: true
+    results:
+      stress:
+        value: 1.5
+        unit: MPa
+        rel_tol: 1.0e-06
+      strength:
+        value: 3.18688243
+        unit: MPa
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.470679428
+        unit: '1'
+        rel_tol: 1.0e-06
+      capacity:
+        value: 25.4950594
+        unit: kN
+        rel_tol: 1.0e-06
+- id: J-6402-factor
+  title: Bearing factor 1.5 at 60 degrees
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of EN 1995-1-1:2004+A1:2008, 6.2.2
+  inputs:
+    force: 25 kN
+    width: 100 mm
+    length: 120 mm
+    angle: 60 deg
+    compressive_strength: 14.5 MPa
+    bearing_strength_90: 1.7 MPa
+    bearing_factor: 1.5
+  expect:
+    no_warnings: true
+    results:
+      stress:
+        value: 2.08333333
+        unit: MPa
+        rel_tol: 1.0e-06
+      strength:
+        value: 3.21172638
+        unit: MPa
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.648664638
+        unit: '1'
+        rel_tol: 1.0e-06
+      capacity:
+        value: 38.5407166
+        unit: kN
+        rel_tol: 1.0e-06
+- id: J-6402-along
+  title: Force along the grain
+  kind: boundary
+  source: Worked out in Python apart from the engine, from the printed equations of EN 1995-1-1:2004+A1:2008, 6.2.2
+  inputs:
+    force: 60 kN
+    width: 100 mm
+    length: 50 mm
+    angle: 0 deg
+    compressive_strength: 12.9 MPa
+    bearing_strength_90: 1.54 MPa
+  expect:
+    no_warnings: true
+    results:
+      stress:
+        value: 12.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      strength:
+        value: 12.9
+        unit: MPa
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.930232558
+        unit: '1'
+        rel_tol: 1.0e-06
+      capacity:
+        value: 64.5
+        unit: kN
+        rel_tol: 1.0e-06
+- id: J-6402-across
+  title: Force across the grain, overloaded
+  kind: boundary
+  source: Worked out in Python apart from the engine, from the printed equations of EN 1995-1-1:2004+A1:2008, 6.2.2
+  inputs:
+    force: 60 kN
+    width: 100 mm
+    length: 50 mm
+    angle: 90 deg
+    compressive_strength: 12.9 MPa
+    bearing_strength_90: 1.54 MPa
+  expect:
+    warnings:
+    - overloaded
+    results:
+      stress:
+        value: 12.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      strength:
+        value: 1.54
+        unit: MPa
+        rel_tol: 1.0e-06
+      utilization:
+        value: 7.79220779
+        unit: '1'
+        rel_tol: 1.0e-06
+      capacity:
+        value: 7.7
+        unit: kN
+        rel_tol: 1.0e-06
+- id: J-6402-swap
+  title: Strengths the wrong way round
+  kind: reject
+  source: ''
+  inputs:
+    force: 1 kN
+    width: 100 mm
+    length: 50 mm
+    angle: 30 deg
+    compressive_strength: 1.5 MPa
+    bearing_strength_90: 13 MPa
+  expect_error: invalid_value
+- id: J-6402-steep
+  title: Angle above 90 degrees
+  kind: reject
+  source: ''
+  inputs:
+    force: 1 kN
+    width: 100 mm
+    length: 50 mm
+    angle: 95 deg
+    compressive_strength: 13 MPa
+    bearing_strength_90: 1.5 MPa
+  expect_error: out_of_scope

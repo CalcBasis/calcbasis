@@ -56,6 +56,7 @@ export type FigureName = 'bolted-joint' | 'thread-profile' | 'fillet-section' | 
   | 'timber-slot-plate' | 'timber-steel-side' | 'timber-nail-pull' | 'timber-staple' | 'timber-screw' | 'timber-hanger' | 'timber-block-shear'
   | 'timber-layers' | 'timber-bracing' | 'timber-diaphragm' | 'timber-wall-panels' | 'timber-wall-length' | 'timber-char' | 'timber-floor-point'
   | 'timber-nail-node' | 'timber-disc' | 'timber-plank-beam' | 'timber-roof-truss' | 'timber-floor-joists'
+  | 'timber-tapered' | 'timber-apex' | 'timber-thin-web' | 'timber-skin-panel' | 'timber-many-plates' | 'timber-moment-joint' | 'timber-truss-plate' | 'timber-connector' | 'timber-lean' | 'timber-concrete-slab' | 'timber-flitch' | 'timber-sheathing-nail'
   | 'timber-curved-beam' | 'timber-i-joist' | 'timber-ring' | 'timber-clt-wall' | 'timber-creep'
   | 'timber-shear-wall'
   | 'timber-sloped-load' | 'timber-bolt-row' | 'timber-tear-out'
@@ -7970,6 +7971,91 @@ export const FIGURES: Record<string, FigureSpec> = {
     figure: 'mason-tie-eccentric', title: 'Tie column and eccentric load',
     labels: { l: 'l', bc: 'b_c', h: 'h', e: 'e', N: 'N', As: 'A_s' },
     caption: 'On the right the wall in section.',
+  },
+  'mechanical/J-6402': {
+    figure: 'timber-grain-angle', title: 'Force at an angle to the grain',
+    labels: { s: 'F_d', a: 'α' },
+    caption: 'The grain slopes away from the force; at 90° only the low strength across the grain is left.',
+  },
+  'mechanical/J-6408': {
+    figure: 'timber-tapered', title: 'Beam with two slopes',
+    labels: { q: 'q_d', hs: 'h_s', h1: 'h_1', l: 'l' },
+    caption: 'The bending stress is largest between the support and midspan, not at the deepest section.',
+  },
+  'mechanical/J-6409': {
+    figure: 'timber-apex', title: 'Apex of a pitched cambered beam',
+    labels: { M: 'M_ap', h: 'h_ap', r: 'r_in', al: 'α_ap', ph: 'φ' },
+    caption: 'The moment opens the curve and pulls the layers apart.',
+  },
+  'mechanical/J-6501': {
+    figure: 'timber-thin-web', title: 'I beam and box beam',
+    labels: { b: 'b', hf: 'h_f', bw: 'b_w', hw: 'h_w' },
+    caption: 'In an I beam b is the sum of both flange halves.',
+  },
+  'mechanical/J-6502': {
+    figure: 'timber-skin-panel', title: 'Ribs with glued sheets',
+    labels: { bf: 'b_f', bw: 'b_w', hw: 'h_w', hc: 'h_f,c', ht: 'h_f,t' },
+    caption: 'The sheets work as flanges only near the ribs.',
+  },
+  'mechanical/J-6504': {
+    figure: 'timber-layers', title: 'Column of three parts, held by fasteners',
+    labels: { b1: 'b_1', b2: 'b_2', b3: 'b_1', h1: 'h_1', h2: 'h_2', h3: 'h_1', s1: 's' },
+    caption: 'The column buckles up or down in this drawing, so the joints slip.',
+  },
+  'mechanical/J-7209': {
+    figure: 'timber-many-plates', title: 'Dowels through two steel plates',
+    labels: { F: 'F_d', t1: 't_1', t2: 't_2', d: 'd' },
+    caption: 'Each plate gives two shear planes: four here, of which two are outer planes.',
+  },
+  'mechanical/J-7216': {
+    figure: 'timber-moment-joint', title: 'Frame corner with two rings',
+    labels: { M: 'M_d', V: 'V_d', N: 'N_d', r1: 'r_1', r2: 'r_2', h: 'h' },
+    caption: 'The moment turns the group; the outer ring carries most.',
+  },
+  'mechanical/J-7301': {
+    figure: 'timber-truss-plate', title: 'Toothed plate over a joint',
+    labels: { F: 'F_Ed', al: 'α', l: 'l' },
+    caption: 'The red line is the joint. Here the plate lies along the lower member, so the joint line is parallel to it.',
+  },
+  'mechanical/J-7302': {
+    figure: 'timber-connector', title: 'Ring between two members',
+    labels: { F: 'F_d', d: 'd_c', he: 'h_e', t1: 't_1', a: 'a_3,t' },
+    caption: 'The force pushes the ring toward the end of the upper member.',
+  },
+  'mechanical/J-8109': {
+    figure: 'timber-truss-member', title: 'Bay of the top chord',
+    labels: { a: 'N', b: 'N', l: 'l_b' },
+    caption: 'The chord runs through over the node and carries its load by bending.',
+  },
+  'mechanical/J-8110': {
+    figure: 'timber-lean', title: 'Leaning frame and bowed member',
+    labels: { h: 'h', f: 'φ', P: 'P_d', l: 'l', e: 'e', N: 'N_d' },
+    caption: 'Drawn much larger than real: the lean is at most 1 in 200, the bow 1 in 400.',
+  },
+  'mechanical/J-8401': {
+    figure: 'timber-concrete-slab', title: 'Section and side view',
+    labels: { e: 'e', b: 'b_2', h1: 'h_1', t: 't', h2: 'h_2', s: 's' },
+    caption: 'The concrete is pressed, the timber is pulled and bent, and the screws carry the shear between them.',
+  },
+  'mechanical/J-8407': {
+    figure: 'timber-flitch', title: 'Steel plate between two planks',
+    labels: { q: 'q', l: 'l', b: 'b', h: 'h', hs: 'h_s', ts: 't_s', s: 's' },
+    caption: 'b is the width of both planks without the plate.',
+  },
+  'mechanical/J-9007': {
+    figure: 'timber-column', title: 'Column without its bracing',
+    labels: { N: 'N_fi', l: 'L', b: 'b_fi', h: 'h_fi' },
+    caption: 'The section is what the fire has left.',
+  },
+  'mechanical/J-9008': {
+    figure: 'timber-slot-plate', title: 'Steel plate in a slot with dowels',
+    labels: { F: 'F_d,fi', t1: 't_1', d: 'd' },
+    caption: 'The outer timber shields the dowels and the plate from the heat.',
+  },
+  'mechanical/J-9105': {
+    figure: 'timber-sheathing-nail', title: 'Nail between sheathing and stud',
+    labels: { t: 't', d: 'd' },
+    caption: 'A slender nail bends back and forth and absorbs energy. A thick one splits the wood.',
   },
   'mechanical/K-8006': {
     figure: 'crane-center-pivot', title: 'Upper part on rollers',

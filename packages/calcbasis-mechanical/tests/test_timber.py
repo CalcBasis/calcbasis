@@ -496,3 +496,46 @@ def test_is_truss_with_level_chords_is_a_beam():
         "J-8113", shape="parallel", span="12 m", height="1.5 m", panels=8, truss_spacing="3 m", roof_load="1 kN/m**2"
     )
     assert truss["top_chord_force"] == pytest.approx(3.0 * 12.0**2 / 8.0 / 1.5, rel=1e-9)
+
+
+def test_inclined_bearing_ends_at_the_two_strengths():
+    shared = dict(force="10 kN", width="100 mm", length="100 mm", bearing_factor=1.5)
+    shared |= dict(compressive_strength="13 MPa", bearing_strength_90="1.6 MPa")
+    assert _run("J-6402", angle="0 deg", **shared)["strength"] == pytest.approx(13.0, rel=1e-12)
+    assert _run("J-6402", angle="90 deg", **shared)["strength"] == pytest.approx(1.5 * 1.6, rel=1e-12)
+
+
+def test_tapered_beam_with_half_the_depth_at_the_end_is_worst_at_a_quarter():
+    out = _run(
+        "J-6408",
+        shape="double",
+        width="190 mm",
+        end_depth="600 mm",
+        largest_depth="1200 mm",
+        span="20 m",
+        load="10 kN/m",
+        bending_strength="19.2 MPa",
+        shear_strength="2.2 MPa",
+        bearing_strength_90="1.6 MPa",
+    )
+    assert out["critical_position"] == pytest.approx(5.0, rel=1e-12)
+    assert out["critical_depth"] == pytest.approx(900.0, rel=1e-12)
+
+
+def test_jointed_column_with_stiff_joints_is_a_solid_section():
+    shared = dict(timber="solid", flange_width="100 mm", flange_depth="50 mm", web_width="100 mm", web_depth="100 mm")
+    shared |= dict(buckling_length="4 m", modulus="11000 MPa", modulus_5="7400 MPa", compressive_strength="13 MPa")
+    shared |= dict(compressive_strength_k="21 MPa", spacing="10 mm")
+    stiff = _run("J-6504", slip_modulus="1000000 N/mm", **shared)
+    soft = _run("J-6504", slip_modulus="500 N/mm", **shared)
+    solid = 100.0 * 200.0**3 / 12.0
+    assert solid * 0.99 < stiff["effective_inertia"] < solid
+    assert soft["effective_inertia"] < stiff["effective_inertia"]
+
+
+def test_thick_timber_gives_two_hinges_in_every_shear_plane():
+    shared = dict(embedment="28 MPa", diameter="12 mm", yield_moment="69000 N*mm", modification_factor=0.8)
+    out = _run("J-7209", plates=3, outer_timber="150 mm", inner_timber="150 mm", **shared)
+    assert (out["outer_mode"], out["inner_mode"]) == (8, 11)
+    assert out["dowel_capacity"] == pytest.approx(6 * out["outer_capacity"], rel=1e-12)
+    assert out["compatible_capacity"] == pytest.approx(out["dowel_capacity"], rel=1e-12)

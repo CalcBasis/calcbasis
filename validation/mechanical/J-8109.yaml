@@ -1,0 +1,311 @@
+calculation: mechanical/J-8109
+cases:
+- id: J-8109-V1
+  title: End bay of a rafter over two bays
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of EN 1995-1-1:2004+A1:2008, 5.4.3
+    and 9.2.1, with a search for the largest moment
+  inputs:
+    position: outer
+    bay_length: 2.4 m
+    lateral_load: 1.2 kN/m
+    right_moment: 0.864 kN*m
+    width: 45 mm
+    depth: 145 mm
+    axial_force: 14 kN
+    span: 9 m
+    truss_height: 2.2 m
+  expect:
+    no_warnings: true
+    results:
+      length_factor:
+        value: 0.8
+        unit: '1'
+        rel_tol: 1.0e-06
+      buckling_length:
+        value: 1.92
+        unit: m
+        rel_tol: 1.0e-06
+      support_moment:
+        value: 0.7776
+        unit: kN*m
+        rel_tol: 1.0e-06
+      span_moment:
+        value: 0.51894
+        unit: kN*m
+        rel_tol: 1.0e-06
+      design_moment:
+        value: 0.51894
+        unit: kN*m
+        rel_tol: 1.0e-06
+      bending_stress:
+        value: 3.29093936
+        unit: MPa
+        rel_tol: 1.0e-06
+      compressive_stress:
+        value: 2.14559387
+        unit: MPa
+        rel_tol: 1.0e-06
+      stress_ratio:
+        value: 1.53381281
+        unit: '1'
+        rel_tol: 1.0e-06
+      design_axial_force:
+        value: 15.4
+        unit: kN
+        rel_tol: 1.0e-06
+- id: J-8109-node
+  title: Rafter at its inner node
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of EN 1995-1-1:2004+A1:2008, 5.4.3
+    and 9.2.1, with a search for the largest moment
+  inputs:
+    position: node
+    bay_length: 2.4 m
+    lateral_load: 1.2 kN/m
+    left_moment: 0.864 kN*m
+    right_moment: 0.6 kN*m
+    width: 45 mm
+    depth: 145 mm
+    axial_force: 14 kN
+  expect:
+    no_warnings: true
+    results:
+      length_factor:
+        value: 0.6
+        unit: '1'
+        rel_tol: 1.0e-06
+      buckling_length:
+        value: 1.44
+        unit: m
+        rel_tol: 1.0e-06
+      support_moment:
+        value: 0.7776
+        unit: kN*m
+        rel_tol: 1.0e-06
+      span_moment:
+        value: 0.20928375
+        unit: kN*m
+        rel_tol: 1.0e-06
+      design_moment:
+        value: 0.7776
+        unit: kN*m
+        rel_tol: 1.0e-06
+      bending_stress:
+        value: 4.93127229
+        unit: MPa
+        rel_tol: 1.0e-06
+      compressive_stress:
+        value: 2.14559387
+        unit: MPa
+        rel_tol: 1.0e-06
+      stress_ratio:
+        value: 2.29832512
+        unit: '1'
+        rel_tol: 1.0e-06
+      design_axial_force:
+        value: 15.4
+        unit: kN
+        rel_tol: 1.0e-06
+- id: J-8109-inner
+  title: 'Inner bay with little bending: full length counts'
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of EN 1995-1-1:2004+A1:2008, 5.4.3
+    and 9.2.1, with a search for the largest moment
+  inputs:
+    position: inner
+    bay_length: 2.0 m
+    lateral_load: 0.8 kN/m
+    left_moment: 0.4 kN*m
+    right_moment: 0.35 kN*m
+    width: 45 mm
+    depth: 145 mm
+    axial_force: 40 kN
+  expect:
+    no_warnings: true
+    results:
+      length_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      buckling_length:
+        value: 2.0
+        unit: m
+        rel_tol: 1.0e-06
+      support_moment:
+        value: 0.36
+        unit: kN*m
+        rel_tol: 1.0e-06
+      span_moment:
+        value: 0.0628164062
+        unit: kN*m
+        rel_tol: 1.0e-06
+      design_moment:
+        value: 0.0628164062
+        unit: kN*m
+        rel_tol: 1.0e-06
+      bending_stress:
+        value: 0.398360087
+        unit: MPa
+        rel_tol: 1.0e-06
+      compressive_stress:
+        value: 6.1302682
+        unit: MPa
+        rel_tol: 1.0e-06
+      stress_ratio:
+        value: 0.0649824892
+        unit: '1'
+        rel_tol: 1.0e-06
+      design_axial_force:
+        value: 44.0
+        unit: kN
+        rel_tol: 1.0e-06
+- id: J-8109-heel
+  title: 'Heel with a moment: no buckling'
+  kind: boundary
+  source: Worked out in Python apart from the engine, from the printed equations of EN 1995-1-1:2004+A1:2008, 5.4.3
+    and 9.2.1, with a search for the largest moment
+  inputs:
+    position: beam_end
+    bay_length: 2.4 m
+    end_moment: 'yes'
+    lateral_load: 1.2 kN/m
+    left_moment: 1.1 kN*m
+    right_moment: 0.5 kN*m
+    width: 45 mm
+    depth: 170 mm
+    axial_force: 12 kN
+  expect:
+    no_warnings: true
+    results:
+      length_factor:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-06
+      buckling_length:
+        value: 0.0
+        unit: m
+        abs_tol: 1.0e-06
+      support_moment:
+        value: 0.99
+        unit: kN*m
+        rel_tol: 1.0e-06
+      span_moment:
+        value: 0.16509375
+        unit: kN*m
+        rel_tol: 1.0e-06
+      design_moment:
+        value: 0.99
+        unit: kN*m
+        rel_tol: 1.0e-06
+      bending_stress:
+        value: 4.56747405
+        unit: MPa
+        rel_tol: 1.0e-06
+      compressive_stress:
+        value: 1.56862745
+        unit: MPa
+        rel_tol: 1.0e-06
+      stress_ratio:
+        value: 2.91176471
+        unit: '1'
+        rel_tol: 1.0e-06
+      design_axial_force:
+        value: 13.2
+        unit: kN
+        rel_tol: 1.0e-06
+- id: J-8109-nodes
+  title: Chord loaded at the nodes only
+  kind: boundary
+  source: Worked out in Python apart from the engine, from the printed equations of EN 1995-1-1:2004+A1:2008, 5.4.3
+    and 9.2.1, with a search for the largest moment
+  inputs:
+    position: penultimate
+    bay_length: 2.4 m
+    end_moment: 'yes'
+    width: 45 mm
+    depth: 145 mm
+    axial_force: 20 kN
+  expect:
+    no_warnings: true
+    results:
+      length_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      buckling_length:
+        value: 2.4
+        unit: m
+        rel_tol: 1.0e-06
+      support_moment:
+        value: 0.0
+        unit: kN*m
+        abs_tol: 1.0e-06
+      span_moment:
+        value: 0.0
+        unit: kN*m
+        abs_tol: 1.0e-06
+      design_moment:
+        value: 0.0
+        unit: kN*m
+        abs_tol: 1.0e-06
+      bending_stress:
+        value: 0.0
+        unit: MPa
+        abs_tol: 1.0e-06
+      compressive_stress:
+        value: 3.0651341
+        unit: MPa
+        rel_tol: 1.0e-06
+      stress_ratio:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-06
+      design_axial_force:
+        value: 22.0
+        unit: kN
+        rel_tol: 1.0e-06
+- id: J-8109-shallow
+  title: Truss too shallow for the method
+  kind: reject
+  source: ''
+  inputs:
+    position: outer
+    bay_length: 2.4 m
+    lateral_load: 1.2 kN/m
+    right_moment: 0.864 kN*m
+    width: 45 mm
+    depth: 145 mm
+    axial_force: 14 kN
+    span: 9 m
+    truss_height: 1.3 m
+  expect_error: out_of_scope
+- id: J-8109-position
+  title: Beam end without an end moment
+  kind: reject
+  source: ''
+  inputs:
+    position: beam_end
+    bay_length: 2.4 m
+    lateral_load: 1.2 kN/m
+    right_moment: 0.864 kN*m
+    width: 45 mm
+    depth: 145 mm
+    axial_force: 14 kN
+    span: 9 m
+    truss_height: 2.2 m
+  expect_error: invalid_value
+- id: J-8109-height
+  title: Span without the height
+  kind: reject
+  source: ''
+  inputs:
+    position: outer
+    bay_length: 2.4 m
+    lateral_load: 1.2 kN/m
+    right_moment: 0.864 kN*m
+    width: 45 mm
+    depth: 145 mm
+    axial_force: 14 kN
+    span: 9 m
+  expect_error: missing_input

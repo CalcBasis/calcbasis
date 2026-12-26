@@ -1,0 +1,279 @@
+calculation: mechanical/J-6502
+cases:
+- id: J-6502-V1
+  title: Floor panel with plywood on both sides
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of EN 1995-1-1:2004+A1:2008, 9.1.2,
+    with the section summed up from thin strips
+  inputs:
+    sheet: plywood_parallel
+    span: 4 m
+    clear_spacing: 350 mm
+    rib_width: 45 mm
+    rib_depth: 170 mm
+    top_thickness: 18 mm
+    bottom_thickness: 12 mm
+    top_modulus: 6000 MPa
+    bottom_modulus: 5500 MPa
+    rib_modulus: 11000 MPa
+    moment: 4.5 kN*m
+    shear: 4.5 kN
+    sheet_compression_strength: 9 MPa
+    sheet_tension_strength: 8 MPa
+    rolling_shear_strength: 0.7 MPa
+    rib_bending_strength: 14.8 MPa
+  expect:
+    no_warnings: true
+    results:
+      top_width:
+        value: 395.0
+        unit: mm
+        rel_tol: 1.0e-06
+      bottom_width:
+        value: 395.0
+        unit: mm
+        rel_tol: 1.0e-06
+      stiffness:
+        value: 779.412398
+        unit: kN*m**2
+        rel_tol: 2.0e-06
+      axis_depth:
+        value: 92.2878728
+        unit: mm
+        rel_tol: 2.0e-06
+      top_stress:
+        value: 2.88521529
+        unit: MPa
+        rel_tol: 2.0e-06
+      bottom_stress:
+        value: 3.22983719
+        unit: MPa
+        rel_tol: 2.0e-06
+      rib_stress:
+        value: 6.07861808
+        unit: MPa
+        rel_tol: 2.0e-06
+      glue_stress:
+        value: 0.455864016
+        unit: MPa
+        rel_tol: 2.0e-06
+      glue_use:
+        value: 0.651234308
+        unit: '1'
+        rel_tol: 2.0e-06
+      utilization:
+        value: 0.651234308
+        unit: '1'
+        rel_tol: 2.0e-06
+- id: J-6502-tee
+  title: OSB on top only, edge rib
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of EN 1995-1-1:2004+A1:2008, 9.1.2,
+    with the section summed up from thin strips
+  inputs:
+    sheet: osb
+    rib: edge
+    span: 3.6 m
+    clear_spacing: 555 mm
+    rib_width: 45 mm
+    rib_depth: 195 mm
+    top_thickness: 22 mm
+    top_modulus: 3800 MPa
+    rib_modulus: 11000 MPa
+    moment: 2.5 kN*m
+    shear: 3 kN
+    sheet_compression_strength: 9 MPa
+    rolling_shear_strength: 0.7 MPa
+    rib_bending_strength: 14.8 MPa
+  expect:
+    no_warnings: true
+    results:
+      top_width:
+        value: 315.0
+        unit: mm
+        rel_tol: 1.0e-06
+      bottom_width:
+        value: 0.0
+        unit: mm
+        abs_tol: 1.0e-06
+      stiffness:
+        value: 550.487494
+        unit: kN*m**2
+        rel_tol: 2.0e-06
+      axis_depth:
+        value: 96.243755
+        unit: mm
+        rel_tol: 2.0e-06
+      top_stress:
+        value: 1.47108823
+        unit: MPa
+        rel_tol: 2.0e-06
+      bottom_stress:
+        value: 0.0
+        unit: MPa
+        abs_tol: 1.0e-06
+      rib_stress:
+        value: 6.03246536
+        unit: MPa
+        rel_tol: 2.0e-06
+      glue_stress:
+        value: 0.271857105
+        unit: MPa
+        rel_tol: 2.0e-06
+      glue_use:
+        value: 0.388367293
+        unit: '1'
+        rel_tol: 2.0e-06
+      utilization:
+        value: 0.407599011
+        unit: '1'
+        rel_tol: 2.0e-06
+- id: J-6502-short
+  title: 'Short span: shear lag sets the width, wide rib'
+  kind: boundary
+  source: Worked out in Python apart from the engine, from the printed equations of EN 1995-1-1:2004+A1:2008, 9.1.2,
+    with the section summed up from thin strips
+  inputs:
+    sheet: plywood_perpendicular
+    span: 2 m
+    clear_spacing: 400 mm
+    rib_width: 140 mm
+    rib_depth: 120 mm
+    top_thickness: 15 mm
+    bottom_thickness: 9 mm
+    top_modulus: 6000 MPa
+    rib_modulus: 11000 MPa
+    moment: 2 kN*m
+    shear: 5 kN
+    sheet_compression_strength: 9 MPa
+    rolling_shear_strength: 0.7 MPa
+    rib_bending_strength: 14.8 MPa
+  expect:
+    no_warnings: true
+    results:
+      top_width:
+        value: 340.0
+        unit: mm
+        rel_tol: 1.0e-06
+      bottom_width:
+        value: 340.0
+        unit: mm
+        rel_tol: 1.0e-06
+      stiffness:
+        value: 434.938662
+        unit: kN*m**2
+        rel_tol: 2.0e-06
+      axis_depth:
+        value: 71.2299795
+        unit: mm
+        rel_tol: 2.0e-06
+      top_stress:
+        value: 1.75831633
+        unit: MPa
+        rel_tol: 2.0e-06
+      bottom_stress:
+        value: 1.88357651
+        unit: MPa
+        rel_tol: 2.0e-06
+      rib_stress:
+        value: 3.22560529
+        unit: MPa
+        rel_tol: 2.0e-06
+      glue_stress:
+        value: 0.16013238
+        unit: MPa
+        rel_tol: 2.0e-06
+      glue_use:
+        value: 0.258784673
+        unit: '1'
+        rel_tol: 2.0e-06
+      utilization:
+        value: 0.258784673
+        unit: '1'
+        rel_tol: 2.0e-06
+- id: J-6502-wide
+  title: Ribs too far apart and overloaded
+  kind: boundary
+  source: Worked out in Python apart from the engine, from the printed equations of EN 1995-1-1:2004+A1:2008, 9.1.2,
+    with the section summed up from thin strips
+  inputs:
+    sheet: particleboard_fibreboard
+    span: 5 m
+    clear_spacing: 1150 mm
+    rib_width: 45 mm
+    rib_depth: 195 mm
+    top_thickness: 19 mm
+    bottom_thickness: 16 mm
+    top_modulus: 2700 MPa
+    rib_modulus: 11000 MPa
+    moment: 12 kN*m
+    shear: 9 kN
+    sheet_compression_strength: 9 MPa
+    rolling_shear_strength: 0.7 MPa
+    rib_bending_strength: 14.8 MPa
+  expect:
+    warnings:
+    - wide_panel
+    - overloaded
+    results:
+      top_width:
+        value: 615.0
+        unit: mm
+        rel_tol: 1.0e-06
+      bottom_width:
+        value: 1045.0
+        unit: mm
+        rel_tol: 1.0e-06
+      stiffness:
+        value: 1160.34564
+        unit: kN*m**2
+        rel_tol: 2.0e-06
+      axis_depth:
+        value: 124.506625
+        unit: mm
+        rel_tol: 2.0e-06
+      top_stress:
+        value: 3.21129714
+        unit: MPa
+        rel_tol: 2.0e-06
+      bottom_stress:
+        value: 2.72227968
+        unit: MPa
+        rel_tol: 2.0e-06
+      rib_stress:
+        value: 12.00235
+        unit: MPa
+        rel_tol: 2.0e-06
+      glue_stress:
+        value: 0.758608605
+        unit: MPa
+        rel_tol: 2.0e-06
+      glue_use:
+        value: 1.08372658
+        unit: '1'
+        rel_tol: 2.0e-06
+      utilization:
+        value: 1.08372658
+        unit: '1'
+        rel_tol: 2.0e-06
+- id: J-6502-modulus
+  title: Modulus of a sheet that is not there
+  kind: reject
+  source: ''
+  inputs:
+    sheet: osb
+    rib: edge
+    span: 3.6 m
+    clear_spacing: 555 mm
+    rib_width: 45 mm
+    rib_depth: 195 mm
+    top_thickness: 22 mm
+    top_modulus: 3800 MPa
+    rib_modulus: 11000 MPa
+    moment: 2.5 kN*m
+    shear: 3 kN
+    sheet_compression_strength: 9 MPa
+    rolling_shear_strength: 0.7 MPa
+    rib_bending_strength: 14.8 MPa
+    bottom_modulus: 3000 MPa
+  expect_error: invalid_value

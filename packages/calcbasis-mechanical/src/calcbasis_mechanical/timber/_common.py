@@ -10,7 +10,7 @@ import math
 from calcbasis import Param, Source
 
 from ..foundations._gb import _read, not_negative, positive  # noqa: F401
-from ..masonry._common import _CEN, between, missing, scope_error  # noqa: F401
+from ..masonry._common import _CEN, between, missing, scope_error, wrong  # noqa: F401
 
 en1995 = _read(
     "EN 1995-1-1:2004+A1:2008, Design of timber structures, Part 1-1: General, common rules and rules for buildings",
@@ -787,3 +787,24 @@ IS_DURATION = {"normal": 1.0, "two_months": 1.15, "seven_days": 1.25, "wind_eart
 def whole_up(x: float) -> int:
     """Next whole number, with room for rounding in the last digits."""
     return math.ceil(x - 1e-9)
+
+
+# ---- Eurocode: composite parts, statics ----
+en1995_bridge = _read(
+    "EN 1995-2:2004, Design of timber structures, Part 2: Bridges",
+    _CEN,
+    2004,
+    "https://www.phd.eng.br/wp-content/uploads/2015/02/en.1995.2.2004.pdf",
+)
+TIMBER_STATICS = Source(
+    title="Statics of rigid bodies and of elastic sections",
+    license_status="own_derivation",
+    note="Balance of forces and moments with plane sections, derived for this page.",
+)
+
+
+def lateral_factor(relative: float) -> float:
+    """Factor k_crit for a beam that tips sideways, equation 6.34."""
+    if relative <= 0.75:
+        return 1.0
+    return 1.56 - 0.75 * relative if relative <= 1.4 else 1.0 / relative**2
