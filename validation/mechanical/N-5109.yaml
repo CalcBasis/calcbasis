@@ -1,0 +1,347 @@
+calculation: mechanical/N-5109
+cases:
+- id: N-5109-V1
+  title: Two stages on a dry hot day
+  kind: cross_check
+  source: The indirect stage brings 40 °C down to 28.32 °C at the same humidity, and the direct stage then reaches 19.93
+    °C, which is 2.11 K below the wet bulb point of the outdoor air.
+  inputs:
+    outdoor_temperature: 40 degC
+    outdoor_relative_humidity: 0.2
+    air_flow: 5000 m**3/h
+    room_temperature: 26 degC
+  expect:
+    no_warnings: true
+    results:
+      first_temperature:
+        value: 28.3209321
+        unit: degC
+        rel_tol: 0.002
+      supply_temperature:
+        value: 19.9266209
+        unit: degC
+        rel_tol: 0.002
+      supply_humidity:
+        value: 0.012581962
+        unit: kg/kg
+        rel_tol: 0.002
+      supply_relative_humidity:
+        value: 0.862970077
+        unit: '1'
+        rel_tol: 0.002
+      outdoor_wet_bulb:
+        value: 22.0322032
+        unit: degC
+        rel_tol: 0.002
+      first_wet_bulb:
+        value: 18.4452718
+        unit: degC
+        rel_tol: 0.002
+      limit_temperature:
+        value: 22.0322032
+        unit: degC
+        rel_tol: 0.002
+      indirect_drop:
+        value: 11.6790679
+        unit: delta_degC
+        rel_tol: 0.002
+      direct_drop:
+        value: 8.39431122
+        unit: delta_degC
+        rel_tol: 0.002
+      drop:
+        value: 20.0733791
+        unit: delta_degC
+        rel_tol: 0.002
+      below_wet_bulb:
+        value: 2.10558235
+        unit: delta_degC
+        rel_tol: 0.002
+      moisture_added:
+        value: 0.00338379707
+        unit: kg/kg
+        rel_tol: 0.002
+      supply_enthalpy:
+        value: 51.9799994
+        unit: kJ/kg
+        rel_tol: 0.002
+      water:
+        value: 18.793911
+        unit: kg/h
+        rel_tol: 0.002
+      cooling:
+        value: 9.4262451
+        unit: kW
+        rel_tol: 0.002
+- id: N-5109-V2
+  title: Better stages on a drier day
+  kind: cross_check
+  source: Wet bulb points from PsychroLib at every step.
+  inputs:
+    outdoor_temperature: 42 degC
+    outdoor_relative_humidity: 0.15
+    indirect_effectiveness: 0.75
+    direct_effectiveness: 0.9
+    air_flow: 8000 m**3/h
+    room_temperature: 25 degC
+  expect:
+    no_warnings: true
+    results:
+      first_temperature:
+        value: 26.6403727
+        unit: degC
+        rel_tol: 0.002
+      supply_temperature:
+        value: 17.5986257
+        unit: degC
+        rel_tol: 0.002
+      supply_humidity:
+        value: 0.011290916
+        unit: kg/kg
+        rel_tol: 0.002
+      supply_relative_humidity:
+        value: 0.897620482
+        unit: '1'
+        rel_tol: 0.002
+      outdoor_wet_bulb:
+        value: 21.5204969
+        unit: degC
+        rel_tol: 0.002
+      first_wet_bulb:
+        value: 16.5939871
+        unit: degC
+        rel_tol: 0.002
+      limit_temperature:
+        value: 21.5204969
+        unit: degC
+        rel_tol: 0.002
+      indirect_drop:
+        value: 15.3596273
+        unit: delta_degC
+        rel_tol: 0.002
+      direct_drop:
+        value: 9.041747
+        unit: delta_degC
+        rel_tol: 0.002
+      drop:
+        value: 24.4013743
+        unit: delta_degC
+        rel_tol: 0.002
+      below_wet_bulb:
+        value: 3.92187122
+        unit: delta_degC
+        rel_tol: 0.002
+      moisture_added:
+        value: 0.00364073638
+        unit: kg/kg
+        rel_tol: 0.002
+      supply_enthalpy:
+        value: 46.3123889
+        unit: kJ/kg
+        rel_tol: 0.002
+      water:
+        value: 32.2272809
+        unit: kg/h
+        rel_tol: 0.002
+      cooling:
+        value: 18.3080581
+        unit: kW
+        rel_tol: 0.002
+- id: N-5109-V3
+  title: Return air wets the first stage
+  kind: cross_check
+  source: Room air at 25 °C and 50 % has a wet bulb point of 17.9 °C, which is the limit of the first stage.
+  inputs:
+    outdoor_temperature: 40 degC
+    outdoor_relative_humidity: 0.2
+    secondary_temperature: 25 degC
+    secondary_relative_humidity: 0.5
+  expect:
+    no_warnings: true
+    results:
+      first_temperature:
+        value: 25.6281309
+        unit: degC
+        rel_tol: 0.002
+      supply_temperature:
+        value: 18.7565811
+        unit: degC
+        rel_tol: 0.002
+      supply_humidity:
+        value: 0.0119705049
+        unit: kg/kg
+        rel_tol: 0.002
+      supply_relative_humidity:
+        value: 0.883925801
+        unit: '1'
+        rel_tol: 0.002
+      outdoor_wet_bulb:
+        value: 22.0322032
+        unit: degC
+        rel_tol: 0.002
+      first_wet_bulb:
+        value: 17.5439547
+        unit: degC
+        rel_tol: 0.002
+      limit_temperature:
+        value: 17.8894321
+        unit: degC
+        rel_tol: 0.002
+      indirect_drop:
+        value: 14.3718691
+        unit: delta_degC
+        rel_tol: 0.002
+      direct_drop:
+        value: 6.87154978
+        unit: delta_degC
+        rel_tol: 0.002
+      drop:
+        value: 21.2434189
+        unit: delta_degC
+        rel_tol: 0.002
+      below_wet_bulb:
+        value: 3.27562211
+        unit: delta_degC
+        rel_tol: 0.002
+      moisture_added:
+        value: 0.00277233998
+        unit: kg/kg
+        rel_tol: 0.002
+      supply_enthalpy:
+        value: 49.2249713
+        unit: kJ/kg
+        rel_tol: 0.002
+- id: N-5109-P1
+  title: Humid air, where one stage would do
+  kind: cross_check
+  source: The supply air does not reach below the wet bulb point of the outdoor air.
+  inputs:
+    outdoor_temperature: 34 degC
+    outdoor_relative_humidity: 0.6
+  expect:
+    no_warnings: true
+    results:
+      first_temperature:
+        value: 29.6452883
+        unit: degC
+        rel_tol: 0.002
+      supply_temperature:
+        value: 26.7672571
+        unit: degC
+        rel_tol: 0.002
+      supply_humidity:
+        value: 0.0214231014
+        unit: kg/kg
+        rel_tol: 0.002
+      supply_relative_humidity:
+        value: 0.958823352
+        unit: '1'
+        rel_tol: 0.002
+      outdoor_wet_bulb:
+        value: 27.3004435
+        unit: degC
+        rel_tol: 0.002
+      first_wet_bulb:
+        value: 26.2593693
+        unit: degC
+        rel_tol: 0.002
+      limit_temperature:
+        value: 27.3004435
+        unit: degC
+        rel_tol: 0.002
+      indirect_drop:
+        value: 4.35471173
+        unit: delta_degC
+        rel_tol: 0.002
+      direct_drop:
+        value: 2.87803115
+        unit: delta_degC
+        rel_tol: 0.002
+      drop:
+        value: 7.23274288
+        unit: delta_degC
+        rel_tol: 0.002
+      below_wet_bulb:
+        value: 0.533186372
+        unit: delta_degC
+        rel_tol: 0.002
+      moisture_added:
+        value: 0.00117754891
+        unit: kg/kg
+        rel_tol: 0.002
+      supply_enthalpy:
+        value: 81.5736313
+        unit: kJ/kg
+        rel_tol: 0.002
+- id: N-5109-B1
+  title: First stage that reaches the wet bulb point fully
+  kind: boundary
+  source: An indirect efficiency of 1 brings the air to the wet bulb point of the outdoor air.
+  inputs:
+    outdoor_temperature: 40 degC
+    outdoor_relative_humidity: 0.2
+    indirect_effectiveness: 1.0
+  expect:
+    results:
+      first_temperature:
+        value: 22.0322032
+        unit: degC
+        rel_tol: 0.002
+      supply_temperature:
+        value: 17.1524661
+        unit: degC
+        rel_tol: 0.002
+      supply_humidity:
+        value: 0.0111692234
+        unit: kg/kg
+        rel_tol: 0.002
+      supply_relative_humidity:
+        value: 0.91352293
+        unit: '1'
+        rel_tol: 0.002
+      outdoor_wet_bulb:
+        value: 22.0322032
+        unit: degC
+        rel_tol: 0.002
+      first_wet_bulb:
+        value: 16.2913361
+        unit: degC
+        rel_tol: 0.002
+      limit_temperature:
+        value: 22.0322032
+        unit: degC
+        rel_tol: 0.002
+      indirect_drop:
+        value: 17.9677968
+        unit: delta_degC
+        rel_tol: 0.002
+      direct_drop:
+        value: 4.87973709
+        unit: delta_degC
+        rel_tol: 0.002
+      drop:
+        value: 22.8475339
+        unit: delta_degC
+        rel_tol: 0.002
+      below_wet_bulb:
+        value: 4.87973709
+        unit: delta_degC
+        rel_tol: 0.002
+      moisture_added:
+        value: 0.00197105841
+        unit: kg/kg
+        rel_tol: 0.002
+      supply_enthalpy:
+        value: 45.5459468
+        unit: kJ/kg
+        rel_tol: 0.002
+- id: N-5109-R1
+  title: Wetted stream no colder than the air
+  kind: reject
+  source: The first stage cannot work.
+  inputs:
+    outdoor_temperature: 30 degC
+    outdoor_relative_humidity: 0.2
+    secondary_temperature: 45 degC
+    secondary_relative_humidity: 0.6
+  expect_error: out_of_scope

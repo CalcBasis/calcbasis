@@ -1,0 +1,239 @@
+calculation: mechanical/N-5103
+cases:
+- id: N-5103-V1
+  title: Four row coil with 476 fins per m
+  kind: hand_calculation
+  source: Areas of the lecture per m² of face and per row, Nu = 0.117·Re^0.65·Pr^(1/3) and the pressure drop of Rich interpolated
+    at 476 fins per m.
+  inputs:
+    face_velocity: 2.5 m/s
+    tube_spacing: 25.0 mm
+    row_spacing: 22.0 mm
+    outer_diameter: 10.0 mm
+    inner_diameter: 8.0 mm
+    fin_spacing: 2.1 mm
+    fin_thickness: 0.12 mm
+    rows: 4
+    air_temperature: 30.0 degC
+  expect:
+    no_warnings: true
+    results:
+      bare_area:
+        value: 1.18482923
+        unit: '1'
+        rel_tol: 1.0e-06
+      fin_area:
+        value: 17.9603879
+        unit: '1'
+        rel_tol: 1.0e-06
+      outside_area:
+        value: 19.1452172
+        unit: '1'
+        rel_tol: 1.0e-06
+      flow_area:
+        value: 0.565714286
+        unit: '1'
+        rel_tol: 1.0e-06
+      hydraulic_diameter:
+        value: 2.60027644
+        unit: mm
+        rel_tol: 1.0e-06
+      velocity:
+        value: 4.41919192
+        unit: m/s
+        rel_tol: 1.0e-06
+      reynolds:
+        value: 719.064876
+        unit: '1'
+        rel_tol: 1.0e-06
+      nusselt:
+        value: 7.49566628
+        unit: '1'
+        rel_tol: 1.0e-06
+      coefficient:
+        value: 76.324018
+        unit: W/(m**2*K)
+        rel_tol: 1.0e-06
+      pressure_drop:
+        value: 162.49459
+        unit: Pa
+        rel_tol: 1.0e-06
+      simple_coefficient:
+        value: 60.0832755
+        unit: W/(m**2*K)
+        rel_tol: 1.0e-06
+      inside_area:
+        value: 1.00530965
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: N-5103-V2
+  title: Staggered bare tube bank
+  kind: hand_calculation
+  source: Grimson constants for the Reynolds number of the smallest section and the friction factor of a staggered bank.
+  inputs:
+    arrangement: staggered
+    face_velocity: 3 m/s
+    tube_spacing: 40.0 mm
+    row_spacing: 35.0 mm
+    outer_diameter: 19.0 mm
+    rows: 6
+  expect:
+    no_warnings: true
+    results:
+      outside_area:
+        value: 1.49225651
+        unit: '1'
+        rel_tol: 1.0e-06
+      flow_area:
+        value: 0.525
+        unit: '1'
+        rel_tol: 1.0e-06
+      velocity:
+        value: 5.71428571
+        unit: m/s
+        rel_tol: 1.0e-06
+      reynolds:
+        value: 7209.57652
+        unit: '1'
+        rel_tol: 1.0e-06
+      nusselt:
+        value: 41.686449
+        unit: '1'
+        rel_tol: 1.0e-06
+      coefficient:
+        value: 56.3748021
+        unit: W/(m**2*K)
+        rel_tol: 1.0e-06
+      pressure_drop:
+        value: 40.4856959
+        unit: Pa
+        rel_tol: 1.0e-06
+      simple_coefficient:
+        value: 65.8179307
+        unit: W/(m**2*K)
+        rel_tol: 1.0e-06
+- id: N-5103-V3
+  title: Inline bank with a face area
+  kind: hand_calculation
+  source: The same with the friction factor of an inline bank; the areas of the whole coil follow from 1.8 m² of face.
+  inputs:
+    arrangement: inline
+    face_velocity: 2 m/s
+    tube_spacing: 50.0 mm
+    row_spacing: 50.0 mm
+    outer_diameter: 25.0 mm
+    rows: 3
+    face_area: 1.8 m**2
+  expect:
+    no_warnings: true
+    results:
+      outside_area:
+        value: 1.57079633
+        unit: '1'
+        rel_tol: 1.0e-06
+      flow_area:
+        value: 0.5
+        unit: '1'
+        rel_tol: 1.0e-06
+      velocity:
+        value: 4.0
+        unit: m/s
+        rel_tol: 1.0e-06
+      reynolds:
+        value: 6640.39942
+        unit: '1'
+        rel_tol: 1.0e-06
+      nusselt:
+        value: 39.6207499
+        unit: '1'
+        rel_tol: 1.0e-06
+      coefficient:
+        value: 40.7217479
+        unit: W/(m**2*K)
+        rel_tol: 1.0e-06
+      pressure_drop:
+        value: 4.51509421
+        unit: Pa
+        rel_tol: 1.0e-06
+      simple_coefficient:
+        value: 53.7401154
+        unit: W/(m**2*K)
+        rel_tol: 1.0e-06
+      total_area:
+        value: 8.48230016
+        unit: m**2
+        rel_tol: 1.0e-06
+      air_flow:
+        value: 12960.0
+        unit: m**3/h
+        rel_tol: 1.0e-06
+- id: N-5103-B1
+  title: Exactly 531 fins per m
+  kind: boundary
+  source: 'The upper end of the measurements of Rich: 11.0 Pa per row at 1 m/s.'
+  inputs:
+    face_velocity: 2.5 m/s
+    tube_spacing: 25.0 mm
+    row_spacing: 22.0 mm
+    outer_diameter: 10.0 mm
+    inner_diameter: 8.0 mm
+    fin_spacing: 1.8832391713747645 mm
+    fin_thickness: 0.12 mm
+    rows: 4
+    air_temperature: 30.0 degC
+  expect:
+    results:
+      pressure_drop:
+        value: 183.754968
+        unit: Pa
+        rel_tol: 1.0e-06
+- id: N-5103-P1
+  title: Coarse fins outside the measurements
+  kind: cross_check
+  source: At 250 fins per m the pressure drop is extrapolated below the 315 of Rich.
+  inputs:
+    face_velocity: 2.5 m/s
+    tube_spacing: 25.0 mm
+    row_spacing: 22.0 mm
+    outer_diameter: 10.0 mm
+    inner_diameter: 8.0 mm
+    fin_spacing: 4.0 mm
+    fin_thickness: 0.12 mm
+    rows: 4
+    air_temperature: 30.0 degC
+  expect:
+    warnings:
+    - fin_density
+    results:
+      pressure_drop:
+        value: 100.885495
+        unit: Pa
+        rel_tol: 1.0e-06
+- id: N-5103-R1
+  title: Tubes that touch
+  kind: reject
+  source: A 25 mm tube at a spacing of 25 mm.
+  inputs:
+    face_velocity: 2.5 m/s
+    tube_spacing: 25.0 mm
+    row_spacing: 22.0 mm
+    outer_diameter: 25.0 mm
+    inner_diameter: 8.0 mm
+    fin_spacing: 2.1 mm
+    fin_thickness: 0.12 mm
+    rows: 4
+    air_temperature: 30.0 degC
+  expect_error: out_of_scope
+- id: N-5103-R2
+  title: Finned coil without its fins
+  kind: reject
+  source: The fin spacing and thickness are left out.
+  inputs:
+    face_velocity: 2.5 m/s
+    tube_spacing: 25.0 mm
+    row_spacing: 22.0 mm
+    outer_diameter: 10.0 mm
+    inner_diameter: 8.0 mm
+    rows: 4
+    air_temperature: 30.0 degC
+  expect_error: missing_input

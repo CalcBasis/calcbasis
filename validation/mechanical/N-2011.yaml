@@ -1,0 +1,303 @@
+calculation: mechanical/N-2011
+cases:
+- id: N-2011-V1
+  title: House on a design winter day
+  kind: hand_calculation
+  source: Fabric (0.4·200 + 2·30)·31 = 4340 W; 200 m³/h of leaking air give 1.2·200/3600·1.02·31 = 2.108 kW sensible.
+  inputs:
+    parts:
+    - transmittance: 0.4 W/(m**2*K)
+      area: 200.0 m**2
+    - transmittance: 2.0 W/(m**2*K)
+      area: 30.0 m**2
+    room_temperature: 20 degC
+    outdoor_temperature: -11 degC
+    infiltration: 200 m**3/h
+    indoor_humidity: 0.008 kg/kg
+    outdoor_humidity: 0.003 kg/kg
+  expect:
+    no_warnings: true
+    results:
+      fabric:
+        value: 4340.0
+        unit: W
+        rel_tol: 1.0e-06
+      infiltration_sensible:
+        value: 2108.0
+        unit: W
+        rel_tol: 1.0e-06
+      infiltration_latent:
+        value: 816.666667
+        unit: W
+        rel_tol: 1.0e-06
+      ventilation_sensible:
+        value: 0.0
+        unit: W
+        abs_tol: 1.0e-09
+      ventilation_latent:
+        value: 0.0
+        unit: W
+        abs_tol: 1.0e-09
+      sensible:
+        value: 6448.0
+        unit: W
+        rel_tol: 1.0e-06
+      latent:
+        value: 816.666667
+        unit: W
+        rel_tol: 1.0e-06
+      load:
+        value: 7264.66667
+        unit: W
+        rel_tol: 1.0e-06
+      design_load:
+        value: 7264.66667
+        unit: W
+        rel_tol: 1.0e-06
+      conductance:
+        value: 234.344086
+        unit: W/K
+        rel_tol: 1.0e-06
+      infiltration_flow:
+        value: 200.0
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      balance_temperature:
+        value: 20.0
+        unit: degC
+        rel_tol: 1.0e-06
+- id: N-2011-V2
+  title: Air changes, ventilation, a part against the ground and a safety factor
+  kind: hand_calculation
+  source: 0.5 air changes of 600 m³ are 300 m³/h; the floor sees half of the difference.
+  inputs:
+    parts:
+    - transmittance: 0.3 W/(m**2*K)
+      area: 300.0 m**2
+    - transmittance: 1.6 W/(m**2*K)
+      area: 45.0 m**2
+    - transmittance: 0.25 W/(m**2*K)
+      area: 150.0 m**2
+      temperature_factor: 0.5
+    room_temperature: 21 degC
+    outdoor_temperature: -15 degC
+    air_changes: 0.5 1/h
+    volume: 600 m**3
+    ventilation: 400 m**3/h
+    safety: 1.1
+    floor_area: 240 m**2
+  expect:
+    no_warnings: true
+    results:
+      fabric:
+        value: 6507.0
+        unit: W
+        rel_tol: 1.0e-06
+      infiltration_sensible:
+        value: 3672.0
+        unit: W
+        rel_tol: 1.0e-06
+      infiltration_latent:
+        value: 0.0
+        unit: W
+        abs_tol: 1.0e-09
+      ventilation_sensible:
+        value: 4896.0
+        unit: W
+        rel_tol: 1.0e-06
+      ventilation_latent:
+        value: 0.0
+        unit: W
+        abs_tol: 1.0e-09
+      sensible:
+        value: 15075.0
+        unit: W
+        rel_tol: 1.0e-06
+      latent:
+        value: 0.0
+        unit: W
+        abs_tol: 1.0e-09
+      load:
+        value: 15075.0
+        unit: W
+        rel_tol: 1.0e-06
+      design_load:
+        value: 16582.5
+        unit: W
+        rel_tol: 1.0e-06
+      conductance:
+        value: 418.75
+        unit: W/K
+        rel_tol: 1.0e-06
+      infiltration_flow:
+        value: 300.0
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      balance_temperature:
+        value: 21.0
+        unit: degC
+        rel_tol: 1.0e-06
+      load_per_area:
+        value: 69.09375
+        unit: W/m**2
+        rel_tol: 1.0e-06
+- id: N-2011-P1
+  title: Outdoor air wetter than the room
+  kind: cross_check
+  source: The latent part turns negative, which the warning names.
+  inputs:
+    parts:
+    - transmittance: 0.4 W/(m**2*K)
+      area: 200.0 m**2
+    - transmittance: 2.0 W/(m**2*K)
+      area: 30.0 m**2
+    room_temperature: 20 degC
+    outdoor_temperature: -11 degC
+    infiltration: 200 m**3/h
+    indoor_humidity: 0.004 kg/kg
+    outdoor_humidity: 0.006 kg/kg
+  expect:
+    warnings:
+    - drier_inside
+    results:
+      fabric:
+        value: 4340.0
+        unit: W
+        rel_tol: 1.0e-06
+      infiltration_sensible:
+        value: 2108.0
+        unit: W
+        rel_tol: 1.0e-06
+      infiltration_latent:
+        value: -326.666667
+        unit: W
+        rel_tol: 1.0e-06
+      ventilation_sensible:
+        value: 0.0
+        unit: W
+        abs_tol: 1.0e-09
+      ventilation_latent:
+        value: -0.0
+        unit: W
+        abs_tol: 1.0e-09
+      sensible:
+        value: 6448.0
+        unit: W
+        rel_tol: 1.0e-06
+      latent:
+        value: -326.666667
+        unit: W
+        rel_tol: 1.0e-06
+      load:
+        value: 6121.33333
+        unit: W
+        rel_tol: 1.0e-06
+      design_load:
+        value: 6121.33333
+        unit: W
+        rel_tol: 1.0e-06
+      conductance:
+        value: 197.462366
+        unit: W/K
+        rel_tol: 1.0e-06
+      infiltration_flow:
+        value: 200.0
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      balance_temperature:
+        value: 20.0
+        unit: degC
+        rel_tol: 1.0e-06
+- id: N-2011-B1
+  title: No leaking air at all
+  kind: boundary
+  source: Only the fabric is left.
+  inputs:
+    parts:
+    - transmittance: 0.4 W/(m**2*K)
+      area: 200.0 m**2
+    - transmittance: 2.0 W/(m**2*K)
+      area: 30.0 m**2
+    room_temperature: 20 degC
+    outdoor_temperature: -11 degC
+    infiltration: 0 m**3/h
+  expect:
+    results:
+      fabric:
+        value: 4340.0
+        unit: W
+        rel_tol: 1.0e-06
+      infiltration_sensible:
+        value: 0.0
+        unit: W
+        abs_tol: 1.0e-09
+      infiltration_latent:
+        value: 0.0
+        unit: W
+        abs_tol: 1.0e-09
+      ventilation_sensible:
+        value: 0.0
+        unit: W
+        abs_tol: 1.0e-09
+      ventilation_latent:
+        value: 0.0
+        unit: W
+        abs_tol: 1.0e-09
+      sensible:
+        value: 4340.0
+        unit: W
+        rel_tol: 1.0e-06
+      latent:
+        value: 0.0
+        unit: W
+        abs_tol: 1.0e-09
+      load:
+        value: 4340.0
+        unit: W
+        rel_tol: 1.0e-06
+      design_load:
+        value: 4340.0
+        unit: W
+        rel_tol: 1.0e-06
+      conductance:
+        value: 140.0
+        unit: W/K
+        rel_tol: 1.0e-06
+      infiltration_flow:
+        value: 0.0
+        unit: m**3/h
+        abs_tol: 1.0e-09
+      balance_temperature:
+        value: 20.0
+        unit: degC
+        rel_tol: 1.0e-06
+- id: N-2011-R1
+  title: Warmer outside
+  kind: reject
+  source: There is no heating load.
+  inputs:
+    parts:
+    - transmittance: 0.4 W/(m**2*K)
+      area: 200.0 m**2
+    - transmittance: 2.0 W/(m**2*K)
+      area: 30.0 m**2
+    room_temperature: 20 degC
+    outdoor_temperature: 25 degC
+    infiltration: 200 m**3/h
+  expect_error: out_of_scope
+- id: N-2011-R2
+  title: Leaking air given twice
+  kind: reject
+  source: Infiltration and air changes together.
+  inputs:
+    parts:
+    - transmittance: 0.4 W/(m**2*K)
+      area: 200.0 m**2
+    - transmittance: 2.0 W/(m**2*K)
+      area: 30.0 m**2
+    room_temperature: 20 degC
+    outdoor_temperature: -11 degC
+    infiltration: 200 m**3/h
+    air_changes: 0.5 1/h
+    volume: 600 m**3
+  expect_error: out_of_scope

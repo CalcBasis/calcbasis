@@ -1,0 +1,161 @@
+calculation: mechanical/N-3402
+cases:
+- id: N-3402-V1
+  title: Two storey house measured at 50 Pa
+  kind: hand_calculation
+  source: κ = (1800/3600)/50^0.65, the flow at 4 Pa is κ·4^0.65 and the leakage area that flow times √(1.2/8) with C_d =
+    1.
+  inputs:
+    test_flow: 1800 m**3/h
+    floor_area: 150 m**2
+    height: 5 m
+    volume: 375 m**3
+    other_pressure: 10 Pa
+  expect:
+    no_warnings: true
+    results:
+      leakage_area:
+        value: 374.993833
+        unit: cm**2
+        rel_tol: 1.0e-06
+      reference_flow:
+        value: 348.562769
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      equivalent_diameter:
+        value: 218.507889
+        unit: mm
+        rel_tol: 1.0e-06
+      velocity:
+        value: 2.5819889
+        unit: m/s
+        rel_tol: 1.0e-06
+      specific_leakage:
+        value: 2.49995889
+        unit: cm**2/m**2
+        rel_tol: 1.0e-06
+      normalised_leakage:
+        value: 0.307781042
+        unit: '1'
+        rel_tol: 1.0e-06
+      air_changes:
+        value: 4.8
+        unit: 1/h
+        rel_tol: 1.0e-06
+      other_flow:
+        value: 632.327402
+        unit: m**3/h
+        rel_tol: 1.0e-06
+- id: N-3402-V2
+  title: Tight flat read with the pair 0.6 and 10 Pa
+  kind: hand_calculation
+  source: The same power law at 10 Pa, with the discharge coefficient 0.6 that belongs to that reference.
+  inputs:
+    test_flow: 400 m**3/h
+    exponent: 0.7
+    reference_pressure: 10 Pa
+    discharge: 0.6
+    floor_area: 90 m**2
+    height: 2.8 m
+  expect:
+    no_warnings: true
+    results:
+      leakage_area:
+        value: 147.028952
+        unit: cm**2
+        rel_tol: 1.0e-06
+      reference_flow:
+        value: 129.652528
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      equivalent_diameter:
+        value: 136.822175
+        unit: mm
+        rel_tol: 1.0e-06
+      velocity:
+        value: 2.44948974
+        unit: m/s
+        rel_tol: 1.0e-06
+      specific_leakage:
+        value: 1.63365502
+        unit: cm**2/m**2
+        rel_tol: 1.0e-06
+      normalised_leakage:
+        value: 0.169015198
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: N-3402-V3
+  title: Very leaky house
+  kind: hand_calculation
+  source: The normalised leakage passes 3, which the database calls leakier than its houses.
+  inputs:
+    test_flow: 6000 m**3/h
+    floor_area: 120 m**2
+  expect:
+    no_warnings: true
+    results:
+      leakage_area:
+        value: 1249.97944
+        unit: cm**2
+        rel_tol: 1.0e-06
+      reference_flow:
+        value: 1161.8759
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      equivalent_diameter:
+        value: 398.939
+        unit: mm
+        rel_tol: 1.0e-06
+      velocity:
+        value: 2.5819889
+        unit: m/s
+        rel_tol: 1.0e-06
+      specific_leakage:
+        value: 10.4164954
+        unit: cm**2/m**2
+        rel_tol: 1.0e-06
+      normalised_leakage:
+        value: 1.04164954
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: N-3402-B1
+  title: Sharp orifice read at the test pressure itself
+  kind: boundary
+  source: With n = 0.5 and the reference at the test pressure the area is the plain orifice area Q·√(ρ/(2·ΔP)).
+  inputs:
+    test_flow: 900 m**3/h
+    exponent: 0.5
+    reference_pressure: 50 Pa
+  expect:
+    results:
+      leakage_area:
+        value: 273.861279
+        unit: cm**2
+        rel_tol: 1.0e-06
+      reference_flow:
+        value: 900.0
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      equivalent_diameter:
+        value: 186.732699
+        unit: mm
+        rel_tol: 1.0e-06
+      velocity:
+        value: 9.12870929
+        unit: m/s
+        rel_tol: 1.0e-06
+- id: N-3402-R1
+  title: Flow left out
+  kind: reject
+  source: The test flow is what the leakage area is worked out from.
+  inputs:
+    floor_area: 150 m**2
+  expect_error: missing_input
+- id: N-3402-R2
+  title: Exponent above a slit
+  kind: reject
+  source: The power law exponent cannot pass 1.
+  inputs:
+    test_flow: 1800 m**3/h
+    exponent: 1.4
+  expect_error: out_of_scope

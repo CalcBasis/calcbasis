@@ -1,0 +1,282 @@
+calculation: mechanical/N-8009
+cases:
+- id: N-8009-V1
+  title: Three straight characteristics that meet at 1.8 and 36.8 °C
+  kind: hand_calculation
+  source: Q = 30 + 0.8·t_e − 0.3·t_c, 3·(t_c − 30) and 2·(12 − t_e) are all 20.4 kW at t_e = 1.8 °C and t_c = 36.8 °C.
+  inputs:
+    compressor_coefficients: &id001
+    - coefficient: 30.0
+    - coefficient: 0.8
+    - coefficient: 0.0
+    - coefficient: -0.3
+    - coefficient: 0.0
+    - coefficient: 0.0
+    - coefficient: 0.0
+    - coefficient: 0.0
+    - coefficient: 0.0
+    condenser_slope: 3 kW/K
+    coolant_temperature: 30.0 degC
+    evaporator_slope: 2 kW/K
+    fluid_temperature: 12.0 degC
+    power_coefficients: &id002
+    - coefficient: 4.0
+    - coefficient: -0.1
+    - coefficient: 0.0
+    - coefficient: 0.15
+    - coefficient: 0.0
+    - coefficient: 0.0
+    - coefficient: 0.0
+    - coefficient: 0.0
+    - coefficient: 0.0
+  expect:
+    no_warnings: true
+    results:
+      evaporating_temperature:
+        value: 1.8
+        unit: degC
+        rel_tol: 1.0e-06
+      condensing_temperature:
+        value: 36.8
+        unit: degC
+        rel_tol: 1.0e-06
+      capacity:
+        value: 20.4
+        unit: kW
+        rel_tol: 1.0e-06
+      evaporator_difference:
+        value: 10.2
+        unit: delta_degC
+        rel_tol: 1.0e-06
+      condenser_difference:
+        value: 6.8
+        unit: delta_degC
+        rel_tol: 1.0e-06
+      lift:
+        value: 35.0
+        unit: delta_degC
+        rel_tol: 1.0e-06
+      power:
+        value: 9.34
+        unit: kW
+        rel_tol: 1.0e-06
+      cop:
+        value: 2.18415418
+        unit: '1'
+        rel_tol: 1.0e-06
+      heat_rejected:
+        value: 29.74
+        unit: kW
+        rel_tol: 1.0e-06
+- id: N-8009-V2
+  title: Evaporator with a curved characteristic
+  kind: cross_check
+  source: With c_1 = 0.02 kW/K² the balance point is found by nesting two root searches with scipy.
+  inputs:
+    compressor_coefficients: *id001
+    condenser_slope: 3 kW/K
+    coolant_temperature: 30.0 degC
+    evaporator_slope: 2 kW/K
+    fluid_temperature: 12.0 degC
+    power_coefficients: *id002
+    evaporator_curvature: 0.02 kW/K**2
+  expect:
+    no_warnings: true
+    results:
+      evaporating_temperature:
+        value: 2.4665081
+        unit: degC
+        rel_tol: 1.0e-06
+      condensing_temperature:
+        value: 36.9615777
+        unit: degC
+        rel_tol: 1.0e-06
+      capacity:
+        value: 20.8847332
+        unit: kW
+        rel_tol: 1.0e-06
+      evaporator_difference:
+        value: 9.5334919
+        unit: delta_degC
+        rel_tol: 1.0e-06
+      condenser_difference:
+        value: 6.96157772
+        unit: delta_degC
+        rel_tol: 1.0e-06
+      lift:
+        value: 34.4950696
+        unit: delta_degC
+        rel_tol: 1.0e-06
+      power:
+        value: 9.29758585
+        unit: kW
+        rel_tol: 1.0e-06
+      cop:
+        value: 2.24625333
+        unit: '1'
+        rel_tol: 1.0e-06
+      heat_rejected:
+        value: 30.182319
+        unit: kW
+        rel_tol: 1.0e-06
+- id: N-8009-V3
+  title: Warmer cooling water
+  kind: cross_check
+  source: 'The same machine with water of 35 °C: the condensing temperature rises and the capacity falls.'
+  inputs:
+    compressor_coefficients: *id001
+    condenser_slope: 3 kW/K
+    coolant_temperature: 35.0 degC
+    evaporator_slope: 2 kW/K
+    fluid_temperature: 12.0 degC
+    power_coefficients: *id002
+  expect:
+    no_warnings: true
+    results:
+      evaporating_temperature:
+        value: 2.3
+        unit: degC
+        rel_tol: 1.0e-06
+      condensing_temperature:
+        value: 41.4666667
+        unit: degC
+        rel_tol: 1.0e-06
+      capacity:
+        value: 19.4
+        unit: kW
+        rel_tol: 1.0e-06
+      evaporator_difference:
+        value: 9.7
+        unit: delta_degC
+        rel_tol: 1.0e-06
+      condenser_difference:
+        value: 6.46666667
+        unit: delta_degC
+        rel_tol: 1.0e-06
+      lift:
+        value: 39.1666667
+        unit: delta_degC
+        rel_tol: 1.0e-06
+      power:
+        value: 9.99
+        unit: kW
+        rel_tol: 1.0e-06
+      cop:
+        value: 1.94194194
+        unit: '1'
+        rel_tol: 1.0e-06
+      heat_rejected:
+        value: 29.39
+        unit: kW
+        rel_tol: 1.0e-06
+- id: N-8009-V4
+  title: Without the power
+  kind: cross_check
+  source: Only the three capacities, so no coefficient of performance.
+  inputs:
+    compressor_coefficients: *id001
+    condenser_slope: 3 kW/K
+    coolant_temperature: 30.0 degC
+    evaporator_slope: 2 kW/K
+    fluid_temperature: 12.0 degC
+  expect:
+    no_warnings: true
+    results:
+      evaporating_temperature:
+        value: 1.8
+        unit: degC
+        rel_tol: 1.0e-06
+      condensing_temperature:
+        value: 36.8
+        unit: degC
+        rel_tol: 1.0e-06
+      capacity:
+        value: 20.4
+        unit: kW
+        rel_tol: 1.0e-06
+      evaporator_difference:
+        value: 10.2
+        unit: delta_degC
+        rel_tol: 1.0e-06
+      condenser_difference:
+        value: 6.8
+        unit: delta_degC
+        rel_tol: 1.0e-06
+      lift:
+        value: 35.0
+        unit: delta_degC
+        rel_tol: 1.0e-06
+- id: N-8009-B1
+  title: Compressor with a flat characteristic
+  kind: boundary
+  source: 'A capacity of 20 kW whatever the temperatures: the two exchangers alone set 2 and 38 °C.'
+  inputs:
+    compressor_coefficients:
+    - coefficient: 20.0
+    - coefficient: 0.0
+    - coefficient: 0.0
+    - coefficient: 0.0
+    - coefficient: 0.0
+    - coefficient: 0.0
+    - coefficient: 0.0
+    - coefficient: 0.0
+    - coefficient: 0.0
+    condenser_slope: 2.5 kW/K
+    coolant_temperature: 30.0 degC
+    evaporator_slope: 2.5 kW/K
+    fluid_temperature: 10.0 degC
+  expect:
+    results:
+      evaporating_temperature:
+        value: 2.0
+        unit: degC
+        rel_tol: 1.0e-06
+      condensing_temperature:
+        value: 38.0
+        unit: degC
+        rel_tol: 1.0e-06
+      capacity:
+        value: 20.0
+        unit: kW
+        rel_tol: 1.0e-06
+- id: N-8009-R1
+  title: Characteristics that do not meet
+  kind: reject
+  source: A constant 500 kW against a condenser of 1 kW/K would need 500 K of difference.
+  inputs:
+    compressor_coefficients:
+    - coefficient: 500.0
+    - coefficient: 0.0
+    - coefficient: 0.0
+    - coefficient: 0.0
+    - coefficient: 0.0
+    - coefficient: 0.0
+    - coefficient: 0.0
+    - coefficient: 0.0
+    - coefficient: 0.0
+    condenser_slope: 1 kW/K
+    coolant_temperature: 30.0 degC
+    evaporator_slope: 1 kW/K
+    fluid_temperature: 12.0 degC
+  expect_error: out_of_scope
+- id: N-8009-R2
+  title: Power that comes out negative
+  kind: reject
+  source: The nine coefficients of the power are wrong.
+  inputs:
+    compressor_coefficients: *id001
+    condenser_slope: 3 kW/K
+    coolant_temperature: 30.0 degC
+    evaporator_slope: 2 kW/K
+    fluid_temperature: 12.0 degC
+    power_coefficients:
+    - coefficient: -5.0
+    - coefficient: 0.0
+    - coefficient: 0.0
+    - coefficient: 0.0
+    - coefficient: 0.0
+    - coefficient: 0.0
+    - coefficient: 0.0
+    - coefficient: 0.0
+    - coefficient: 0.0
+  expect_error: out_of_scope

@@ -1,0 +1,183 @@
+calculation: mechanical/N-2210
+cases:
+- id: N-2210-V1
+  title: Room left without heating on a cold night
+  kind: hand_calculation
+  source: τ = 20 000/(3.6·200) = 27.78 h, so after 6 h the room stands at 17.73 °C and reaches 16 °C after 8.85 h.
+  inputs:
+    conductance: 200 W/K
+    capacity: 20000 kJ/K
+    start_temperature: 20 degC
+    outdoor_temperature: 5 degC
+    time: 6 h
+    target_temperature: 16 degC
+  expect:
+    no_warnings: true
+    results:
+      time_constant:
+        value: 27.7777778
+        unit: h
+        rel_tol: 1.0e-06
+      steady_temperature:
+        value: 5.0
+        unit: degC
+        rel_tol: 1.0e-06
+      rate:
+        value: -0.54
+        unit: K/h
+        rel_tol: 1.0e-06
+      half_time:
+        value: 19.2540883
+        unit: h
+        rel_tol: 1.0e-06
+      gain_lift:
+        value: 0.0
+        unit: delta_degC
+        abs_tol: 1.0e-09
+      temperature:
+        value: 17.0860295
+        unit: degC
+        rel_tol: 1.0e-06
+      time_to_target:
+        value: 8.61541468
+        unit: h
+        rel_tol: 1.0e-06
+- id: N-2210-V2
+  title: Internal gains lift the steady temperature
+  kind: hand_calculation
+  source: 600 W over 150 W/K lift it by 4 K, to 6 °C.
+  inputs:
+    conductance: 150 W/K
+    capacity: 9000 kJ/K
+    start_temperature: 18 degC
+    outdoor_temperature: 2 degC
+    gains: 600 W
+    time: 12 h
+  expect:
+    no_warnings: true
+    results:
+      time_constant:
+        value: 16.6666667
+        unit: h
+        rel_tol: 1.0e-06
+      steady_temperature:
+        value: 6.0
+        unit: degC
+        rel_tol: 1.0e-06
+      rate:
+        value: -0.72
+        unit: K/h
+        rel_tol: 1.0e-06
+      half_time:
+        value: 11.552453
+        unit: h
+        rel_tol: 1.0e-06
+      gain_lift:
+        value: 4.0
+        unit: delta_degC
+        rel_tol: 1.0e-06
+      temperature:
+        value: 11.8410271
+        unit: degC
+        rel_tol: 1.0e-06
+- id: N-2210-V3
+  title: Heavy building warming up in summer
+  kind: hand_calculation
+  source: τ = 60 000/(3.6·80) = 208.3 h, so the room creeps towards 30 °C.
+  inputs:
+    conductance: 80 W/K
+    capacity: 60000 kJ/K
+    start_temperature: 22 degC
+    outdoor_temperature: 30 degC
+    time: 24 h
+    target_temperature: 26 degC
+  expect:
+    warnings:
+    - slow
+    results:
+      time_constant:
+        value: 208.333333
+        unit: h
+        rel_tol: 1.0e-06
+      steady_temperature:
+        value: 30.0
+        unit: degC
+        rel_tol: 1.0e-06
+      rate:
+        value: 0.0384
+        unit: K/h
+        rel_tol: 1.0e-06
+      half_time:
+        value: 144.405663
+        unit: h
+        rel_tol: 1.0e-06
+      gain_lift:
+        value: 0.0
+        unit: delta_degC
+        abs_tol: 1.0e-09
+      temperature:
+        value: 22.8704969
+        unit: degC
+        rel_tol: 1.0e-06
+      time_to_target:
+        value: 144.405663
+        unit: h
+        rel_tol: 1.0e-06
+- id: N-2210-B1
+  title: After the half time
+  kind: boundary
+  source: After 0.693·τ the room has covered exactly half of the way, so it stands at 12.5 °C.
+  inputs:
+    conductance: 200 W/K
+    capacity: 20000 kJ/K
+    start_temperature: 20 degC
+    outdoor_temperature: 5 degC
+    time: 19.254088348887368 h
+  expect:
+    results:
+      time_constant:
+        value: 27.7777778
+        unit: h
+        rel_tol: 1.0e-06
+      steady_temperature:
+        value: 5.0
+        unit: degC
+        rel_tol: 1.0e-06
+      rate:
+        value: -0.54
+        unit: K/h
+        rel_tol: 1.0e-06
+      half_time:
+        value: 19.2540883
+        unit: h
+        rel_tol: 1.0e-06
+      gain_lift:
+        value: 0.0
+        unit: delta_degC
+        abs_tol: 1.0e-09
+      temperature:
+        value: 12.5
+        unit: degC
+        rel_tol: 1.0e-06
+- id: N-2210-R1
+  title: Target beyond the steady temperature
+  kind: reject
+  source: The room never reaches 2 °C.
+  inputs:
+    conductance: 200 W/K
+    capacity: 20000 kJ/K
+    start_temperature: 20 degC
+    outdoor_temperature: 5 degC
+    target_temperature: 2 degC
+  expect_error: out_of_scope
+- id: N-2210-R2
+  title: Room already at its steady temperature
+  kind: reject
+  source: It never moves, so no time can be given.
+  inputs:
+    conductance: 200 W/K
+    capacity: 20000 kJ/K
+    start_temperature: 5 degC
+    outdoor_temperature: 5 degC
+    target_temperature: 4 degC
+  expect_error: out_of_scope

@@ -295,6 +295,13 @@ EDITIONS: tuple[Edition, ...] = (
         "2026-12-23",
     ),
     Edition(
+        "GB 50495-2009",
+        r"GB 50495-2009\b",
+        "GB 50495-2019",
+        "https://www.chinesestandard.net/PDF.aspx/GB50495-2019",
+        "2026-12-26",
+    ),
+    Edition(
         "GB 50072-2010",
         r"GB 50072-2010\b",
         "GB 50072-2021",

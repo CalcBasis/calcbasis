@@ -1,0 +1,168 @@
+calculation: mechanical/N-3403
+cases:
+- id: N-3403-V1
+  title: Winter day with a light wind
+  kind: hand_calculation
+  source: s = √(0.12²·20 + 0.132²·4²) and the flow is the leakage area times that velocity.
+  inputs:
+    leakage_area: 375 cm**2
+    outdoor_temperature: 0 degC
+    wind_speed: 4 m/s
+    volume: 375 m**3
+    floor_area: 150 m**2
+    height: 5 m
+  expect:
+    no_warnings: true
+    results:
+      specific_infiltration:
+        value: 0.752850583
+        unit: m/s
+        rel_tol: 1.0e-06
+      flow:
+        value: 101.634829
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      stack_part:
+        value: 0.536656315
+        unit: m/s
+        rel_tol: 1.0e-06
+      wind_part:
+        value: 0.528
+        unit: m/s
+        rel_tol: 1.0e-06
+      stack_share:
+        value: 0.508130081
+        unit: '1'
+        rel_tol: 1.0e-06
+      air_changes:
+        value: 0.27102621
+        unit: 1/h
+        rel_tol: 1.0e-06
+      normalised_leakage:
+        value: 0.307786103
+        unit: '1'
+        rel_tol: 1.0e-06
+      changes_from_leakage:
+        value: 0.333672404
+        unit: 1/h
+        rel_tol: 1.0e-06
+- id: N-3403-V2
+  title: Mild day, wind alone
+  kind: hand_calculation
+  source: 'With no temperature difference only the wind term is left: s = 0.132·6.'
+  inputs:
+    leakage_area: 375 cm**2
+    outdoor_temperature: 20 degC
+    wind_speed: 6 m/s
+    volume: 375 m**3
+  expect:
+    no_warnings: true
+    results:
+      specific_infiltration:
+        value: 0.792
+        unit: m/s
+        rel_tol: 1.0e-06
+      flow:
+        value: 106.92
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      stack_part:
+        value: 0.0
+        unit: m/s
+        abs_tol: 1.0e-09
+      wind_part:
+        value: 0.792
+        unit: m/s
+        rel_tol: 1.0e-06
+      stack_share:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      air_changes:
+        value: 0.28512
+        unit: 1/h
+        rel_tol: 1.0e-06
+- id: N-3403-V3
+  title: Tall house in a sheltered street
+  kind: hand_calculation
+  source: 'Factors of a three storey house in shelter: a larger stack factor and a smaller wind factor.'
+  inputs:
+    leakage_area: 200 cm**2
+    indoor_temperature: 22 degC
+    outdoor_temperature: -15 degC
+    wind_speed: 2 m/s
+    stack_factor: 0.16 m/(s*K**0.5)
+    wind_factor: 0.1
+    volume: 250 m**3
+  expect:
+    no_warnings: true
+    results:
+      specific_infiltration:
+        value: 0.993579388
+        unit: m/s
+        rel_tol: 1.0e-06
+      flow:
+        value: 71.5377159
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      stack_part:
+        value: 0.973242005
+        unit: m/s
+        rel_tol: 1.0e-06
+      wind_part:
+        value: 0.2
+        unit: m/s
+        rel_tol: 1.0e-06
+      stack_share:
+        value: 0.959481361
+        unit: '1'
+        rel_tol: 1.0e-06
+      air_changes:
+        value: 0.286150864
+        unit: 1/h
+        rel_tol: 1.0e-06
+- id: N-3403-B1
+  title: No wind and no temperature difference
+  kind: boundary
+  source: Neither force is left, so the model gives no infiltration at all.
+  inputs:
+    leakage_area: 375 cm**2
+    outdoor_temperature: 20 degC
+    wind_speed: 0 m/s
+    volume: 375 m**3
+  expect:
+    warnings:
+    - no_force
+    results:
+      specific_infiltration:
+        value: 0.0
+        unit: m/s
+        abs_tol: 1.0e-09
+      flow:
+        value: 0.0
+        unit: m**3/h
+        abs_tol: 1.0e-09
+      stack_part:
+        value: 0.0
+        unit: m/s
+        abs_tol: 1.0e-09
+      wind_part:
+        value: 0.0
+        unit: m/s
+        abs_tol: 1.0e-09
+      stack_share:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      air_changes:
+        value: 0.0
+        unit: 1/h
+        abs_tol: 1.0e-09
+- id: N-3403-R1
+  title: Leakage area left out
+  kind: reject
+  source: The flow is the leakage area times the specific infiltration.
+  inputs:
+    outdoor_temperature: 0 degC
+    wind_speed: 4 m/s
+  expect_error: missing_input

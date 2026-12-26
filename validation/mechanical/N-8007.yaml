@@ -1,0 +1,177 @@
+calculation: mechanical/N-8007
+cases:
+- id: N-8007-V1
+  title: Ammonia compressor from −10 to 35 °C
+  kind: hand_calculation
+  source: γ = 1.31, ratio 1350/290 = 4.655, and with an efficiency of 0.75 the discharge passes the 135 °C of the oil.
+  inputs:
+    suction_temperature: -10.0 degC
+    evaporator_pressure: 290.0 kPa
+    condenser_pressure: 1350.0 kPa
+    specific_heat_ratio: 1.31
+    isentropic_efficiency: 0.75
+    limit_temperature: 135.0 degC
+  expect:
+    warnings:
+    - over_limit
+    results:
+      isentropic_discharge:
+        value: 105.523149
+        unit: degC
+        rel_tol: 1.0e-06
+      discharge_temperature:
+        value: 144.030865
+        unit: degC
+        rel_tol: 1.0e-06
+      temperature_rise:
+        value: 154.030865
+        unit: delta_degC
+        rel_tol: 1.0e-06
+      pressure_ratio:
+        value: 4.65517241
+        unit: '1'
+        rel_tol: 1.0e-06
+      exponent:
+        value: 0.236641221
+        unit: '1'
+        rel_tol: 1.0e-06
+      margin:
+        value: -9.03086498
+        unit: delta_degC
+        rel_tol: 1.0e-06
+- id: N-8007-V2
+  title: Pressure ratio given directly
+  kind: hand_calculation
+  source: A ratio of 3 with γ = 1.16, as for R 22.
+  inputs:
+    suction_temperature: 5.0 degC
+    pressure_ratio: 3.0
+    specific_heat_ratio: 1.16
+  expect:
+    no_warnings: true
+    results:
+      isentropic_discharge:
+        value: 50.5098977
+        unit: degC
+        rel_tol: 1.0e-06
+      discharge_temperature:
+        value: 50.5098977
+        unit: degC
+        rel_tol: 1.0e-06
+      temperature_rise:
+        value: 45.5098977
+        unit: delta_degC
+        rel_tol: 1.0e-06
+      pressure_ratio:
+        value: 3.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      exponent:
+        value: 0.137931034
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: N-8007-V3
+  title: Over the limit of the oil
+  kind: hand_calculation
+  source: A ratio of 9 with ammonia and an efficiency of 0.7 passes 120 °C.
+  inputs:
+    suction_temperature: -25.0 degC
+    pressure_ratio: 9.0
+    specific_heat_ratio: 1.31
+    isentropic_efficiency: 0.7
+    limit_temperature: 120.0 degC
+  expect:
+    warnings:
+    - over_limit
+    results:
+      isentropic_discharge:
+        value: 144.225923
+        unit: degC
+        rel_tol: 1.0e-06
+      discharge_temperature:
+        value: 216.751319
+        unit: degC
+        rel_tol: 1.0e-06
+      temperature_rise:
+        value: 241.751319
+        unit: delta_degC
+        rel_tol: 1.0e-06
+      pressure_ratio:
+        value: 9.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      exponent:
+        value: 0.236641221
+        unit: '1'
+        rel_tol: 1.0e-06
+      margin:
+        value: -96.7513185
+        unit: delta_degC
+        rel_tol: 1.0e-06
+- id: N-8007-B1
+  title: Ideal compression
+  kind: boundary
+  source: At an efficiency of 1 the two discharge temperatures are the same.
+  inputs:
+    suction_temperature: 0.0 degC
+    pressure_ratio: 4.0
+  expect:
+    results:
+      isentropic_discharge:
+        value: 102.980132
+        unit: degC
+        rel_tol: 1.0e-06
+      discharge_temperature:
+        value: 102.980132
+        unit: degC
+        rel_tol: 1.0e-06
+- id: N-8007-P1
+  title: Pressure ratio above ten
+  kind: hand_calculation
+  source: A ratio of 12 is warned about.
+  inputs:
+    suction_temperature: -35.0 degC
+    pressure_ratio: 12.0
+    specific_heat_ratio: 1.3
+    isentropic_efficiency: 0.65
+  expect:
+    warnings:
+    - ratio_high
+    results:
+      isentropic_discharge:
+        value: 149.413919
+        unit: degC
+        rel_tol: 1.0e-06
+      discharge_temperature:
+        value: 248.713722
+        unit: degC
+        rel_tol: 1.0e-06
+      temperature_rise:
+        value: 283.713722
+        unit: delta_degC
+        rel_tol: 1.0e-06
+      pressure_ratio:
+        value: 12.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      exponent:
+        value: 0.230769231
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: N-8007-R1
+  title: Pressures and the ratio both given
+  kind: reject
+  source: Only one of the two is allowed.
+  inputs:
+    suction_temperature: 0.0 degC
+    evaporator_pressure: 300.0 kPa
+    condenser_pressure: 1200.0 kPa
+    pressure_ratio: 4.0
+  expect_error: out_of_scope
+- id: N-8007-R2
+  title: Nothing about the pressures
+  kind: reject
+  source: Neither the ratio nor the two pressures.
+  inputs:
+    suction_temperature: 0.0 degC
+  expect_error: missing_input

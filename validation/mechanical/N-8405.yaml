@@ -1,0 +1,167 @@
+calculation: mechanical/N-8405
+cases:
+- id: N-8405-V1
+  title: Coil store with a diaphragm vessel
+  kind: hand_calculation
+  source: The solution gains 30·(1060/1040 − 1) m³, and the vessel has to be 1.05 times that over 1 − 250/400.
+  inputs:
+    system_volume: 30 m**3
+    cold_density: 1060 kg/m**3
+    warm_density: 1040 kg/m**3
+    low_pressure: 250 kPa
+    high_pressure: 400 kPa
+  expect:
+    no_warnings: true
+    results:
+      pressure_factor:
+        value: 0.375
+        unit: '1'
+        rel_tol: 1.0e-06
+      expansion:
+        value: 0.576923077
+        unit: m**3
+        rel_tol: 1.0e-06
+      expansion_share:
+        value: 0.0192307692
+        unit: '1'
+        rel_tol: 1.0e-06
+      volume:
+        value: 1.61538462
+        unit: m**3
+        rel_tol: 1.0e-06
+      tank_volume:
+        value: 1.61538462
+        unit: m**3
+        rel_tol: 1.0e-06
+- id: N-8405-V2
+  title: The same store with an open tank
+  kind: hand_calculation
+  source: An open tank takes the gain itself, with no pressure factor and no margin.
+  inputs:
+    system_volume: 30 m**3
+    cold_density: 1060 kg/m**3
+    warm_density: 1040 kg/m**3
+    device: open_tank
+  expect:
+    no_warnings: true
+    results:
+      pressure_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      expansion:
+        value: 0.576923077
+        unit: m**3
+        rel_tol: 1.0e-06
+      expansion_share:
+        value: 0.0192307692
+        unit: '1'
+        rel_tol: 1.0e-06
+      volume:
+        value: 0.576923077
+        unit: m**3
+        rel_tol: 1.0e-06
+      tank_volume:
+        value: 0.576923077
+        unit: m**3
+        rel_tol: 1.0e-06
+- id: N-8405-V3
+  title: Capsule store with a diaphragm vessel
+  kind: hand_calculation
+  source: The capsules hold 8000·0.0012 m³, the ice takes 9 % more and the clause adds its 1.2.
+  inputs:
+    system: phase_change
+    capsule_volume: 0.0012 m**3
+    capsules: 8000
+    low_pressure: 250 kPa
+    high_pressure: 450 kPa
+    system_volume: 25 m**3
+  expect:
+    no_warnings: true
+    results:
+      pressure_factor:
+        value: 0.444444444
+        unit: '1'
+        rel_tol: 1.0e-06
+      capsule_total:
+        value: 9.6
+        unit: m**3
+        rel_tol: 1.0e-06
+      expansion:
+        value: 0.864
+        unit: m**3
+        rel_tol: 1.0e-06
+      expansion_share:
+        value: 0.03456
+        unit: '1'
+        rel_tol: 1.0e-06
+      volume:
+        value: 2.3328
+        unit: m**3
+        rel_tol: 1.0e-06
+      tank_volume:
+        value: 2.3328
+        unit: m**3
+        rel_tol: 1.0e-06
+- id: N-8405-B1
+  title: Capsules with an open tank
+  kind: boundary
+  source: Without the pressure factor and the margin only the 9 % of the ice is left.
+  inputs:
+    system: phase_change
+    device: open_tank
+    capsule_volume: 0.0012 m**3
+    capsules: 8000
+  expect:
+    results:
+      pressure_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      capsule_total:
+        value: 9.6
+        unit: m**3
+        rel_tol: 1.0e-06
+      expansion:
+        value: 0.864
+        unit: m**3
+        rel_tol: 1.0e-06
+      volume:
+        value: 0.864
+        unit: m**3
+        rel_tol: 1.0e-06
+      tank_volume:
+        value: 0.864
+        unit: m**3
+        rel_tol: 1.0e-06
+- id: N-8405-R1
+  title: Diaphragm vessel without its pressures
+  kind: reject
+  source: The factor 1 − P₁/P₂ needs both.
+  inputs:
+    system_volume: 30 m**3
+    cold_density: 1060 kg/m**3
+    warm_density: 1040 kg/m**3
+  expect_error: missing_input
+- id: N-8405-R2
+  title: Densities the wrong way round
+  kind: reject
+  source: The cold solution has to be the denser one.
+  inputs:
+    system_volume: 30 m**3
+    cold_density: 1040 kg/m**3
+    warm_density: 1060 kg/m**3
+    low_pressure: 250 kPa
+    high_pressure: 400 kPa
+  expect_error: out_of_scope
+- id: N-8405-R3
+  title: Highest pressure below the lowest
+  kind: reject
+  source: The make-up pump has to stop above the pressure where it starts.
+  inputs:
+    system_volume: 30 m**3
+    cold_density: 1060 kg/m**3
+    warm_density: 1040 kg/m**3
+    low_pressure: 250 kPa
+    high_pressure: 200 kPa
+  expect_error: out_of_scope

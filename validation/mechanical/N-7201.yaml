@@ -1,0 +1,213 @@
+calculation: mechanical/N-7201
+cases:
+- id: N-7201-V1
+  title: Pipes, boiler, radiators and a little else
+  kind: hand_calculation
+  source: π·50²·120/4000 = 235.6 L, π·32²·200/4000 = 160.8 L and π·20²·300/4000 = 94.2 L make 490.6 L of pipe.
+  inputs:
+    pipes:
+    - inner_diameter: 50.0 mm
+      length: 120.0 m
+    - inner_diameter: 32.0 mm
+      length: 200.0 m
+    - inner_diameter: 20.0 mm
+      length: 300.0 m
+    plant_volume: 250 L
+    terminal_volume: 400 L
+    other_volume: 50 L
+    allowance: 1.05
+    load: 150 kW
+    index: 3 L/kW
+  expect:
+    no_warnings: true
+    results:
+      pipe_volume:
+        value: 490.716772
+        unit: L
+        rel_tol: 1.0e-06
+      counted:
+        value: 1190.71677
+        unit: L
+        rel_tol: 1.0e-06
+      volume:
+        value: 1250.25261
+        unit: L
+        rel_tol: 1.0e-06
+      mass:
+        value: 1245.30338
+        unit: kg
+        rel_tol: 1.0e-06
+      pipe_share:
+        value: 0.412118804
+        unit: '1'
+        rel_tol: 1.0e-06
+      length:
+        value: 620.0
+        unit: m
+        rel_tol: 1.0e-06
+      volume_per_load:
+        value: 8.33501741
+        unit: L/kW
+        rel_tol: 1.0e-06
+      index_volume:
+        value: 450.0
+        unit: L
+        rel_tol: 1.0e-06
+      shortfall:
+        value: -800.252611
+        unit: L
+        rel_tol: 1.0e-06
+- id: N-7201-V2
+  title: Chilled water with a buffer tank
+  kind: hand_calculation
+  source: The tank of 2000 L brings the system up to 5 L per kW, at a water temperature of 8 °C.
+  inputs:
+    pipes:
+    - inner_diameter: 80.0 mm
+      length: 300.0 m
+    plant_volume: 800 L
+    terminal_volume: 1200 L
+    tank_volume: 2000 L
+    load: 400 kW
+    index: 5 L/kW
+    water_temperature: 8 degC
+  expect:
+    no_warnings: true
+    results:
+      pipe_volume:
+        value: 1507.96447
+        unit: L
+        rel_tol: 1.0e-06
+      counted:
+        value: 5507.96447
+        unit: L
+        rel_tol: 1.0e-06
+      volume:
+        value: 5507.96447
+        unit: L
+        rel_tol: 1.0e-06
+      mass:
+        value: 5507.62143
+        unit: kg
+        rel_tol: 1.0e-06
+      pipe_share:
+        value: 0.273778903
+        unit: '1'
+        rel_tol: 1.0e-06
+      length:
+        value: 300.0
+        unit: m
+        rel_tol: 1.0e-06
+      volume_per_load:
+        value: 13.7699112
+        unit: L/kW
+        rel_tol: 1.0e-06
+      index_volume:
+        value: 2000.0
+        unit: L
+        rel_tol: 1.0e-06
+      shortfall:
+        value: -3507.96447
+        unit: L
+        rel_tol: 1.0e-06
+- id: N-7201-P1
+  title: Too little water for the figure per kW
+  kind: cross_check
+  source: 1500 L against the 2000 L that 10 L per kW ask for.
+  inputs:
+    tank_volume: 1500 L
+    load: 200 kW
+    index: 10 L/kW
+  expect:
+    warnings:
+    - too_little
+    results:
+      pipe_volume:
+        value: 0.0
+        unit: L
+        abs_tol: 1.0e-09
+      counted:
+        value: 1500.0
+        unit: L
+        rel_tol: 1.0e-06
+      volume:
+        value: 1500.0
+        unit: L
+        rel_tol: 1.0e-06
+      mass:
+        value: 1494.06212
+        unit: kg
+        rel_tol: 1.0e-06
+      pipe_share:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      length:
+        value: 0.0
+        unit: m
+        abs_tol: 1.0e-09
+      volume_per_load:
+        value: 7.5
+        unit: L/kW
+        rel_tol: 1.0e-06
+      index_volume:
+        value: 2000.0
+        unit: L
+        rel_tol: 1.0e-06
+      shortfall:
+        value: 500.0
+        unit: L
+        rel_tol: 1.0e-06
+- id: N-7201-B1
+  title: Pipes alone, counted as they are
+  kind: boundary
+  source: An allowance of 1 leaves the counted volume as it stands.
+  inputs:
+    pipes:
+    - inner_diameter: 50.0 mm
+      length: 120.0 m
+    - inner_diameter: 32.0 mm
+      length: 200.0 m
+    - inner_diameter: 20.0 mm
+      length: 300.0 m
+  expect:
+    results:
+      pipe_volume:
+        value: 490.716772
+        unit: L
+        rel_tol: 1.0e-06
+      counted:
+        value: 490.716772
+        unit: L
+        rel_tol: 1.0e-06
+      volume:
+        value: 490.716772
+        unit: L
+        rel_tol: 1.0e-06
+      mass:
+        value: 488.774227
+        unit: kg
+        rel_tol: 1.0e-06
+      pipe_share:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      length:
+        value: 620.0
+        unit: m
+        rel_tol: 1.0e-06
+- id: N-7201-R1
+  title: Nothing anywhere
+  kind: reject
+  source: No pipes and no volumes.
+  inputs:
+    plant_volume: 0 L
+  expect_error: missing_input
+- id: N-7201-R2
+  title: A figure per kW without a load
+  kind: reject
+  source: The load is needed to use it.
+  inputs:
+    tank_volume: 1500 L
+    index: 10 L/kW
+  expect_error: missing_input

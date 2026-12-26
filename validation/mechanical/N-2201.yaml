@@ -1,0 +1,175 @@
+calculation: mechanical/N-2201
+cases:
+- id: N-2201-V1
+  title: A wall and the roof over it
+  kind: hand_calculation
+  source: 0.5·30·20 + 0.35·50·32 = 300 + 560 = 860 W.
+  inputs:
+    parts:
+    - transmittance: 0.5 W/(m**2*K)
+      area: 30.0 m**2
+      cltd: 20.0 delta_degC
+    - transmittance: 0.35 W/(m**2*K)
+      area: 50.0 m**2
+      cltd: 32.0 delta_degC
+  expect:
+    no_warnings: true
+    results:
+      load:
+        value: 860.0
+        unit: W
+        rel_tol: 1.0e-06
+      area:
+        value: 80.0
+        unit: m**2
+        rel_tol: 1.0e-06
+      load_per_area:
+        value: 10.75
+        unit: W/m**2
+        rel_tol: 1.0e-06
+      mean_transmittance:
+        value: 0.40625
+        unit: W/(m**2*K)
+        rel_tol: 1.0e-06
+      mean_cltd:
+        value: 26.4615385
+        unit: delta_degC
+        rel_tol: 1.0e-06
+      largest:
+        value: 560.0
+        unit: W
+        rel_tol: 1.0e-06
+- id: N-2201-V2
+  title: Three parts with a correction and the floor area
+  kind: hand_calculation
+  source: Every difference is raised by 1.5 K before it is multiplied.
+  inputs:
+    parts:
+    - transmittance: 0.5 W/(m**2*K)
+      area: 30.0 m**2
+      cltd: 20.0 delta_degC
+    - transmittance: 0.35 W/(m**2*K)
+      area: 50.0 m**2
+      cltd: 32.0 delta_degC
+    - transmittance: 2.2 W/(m**2*K)
+      area: 4.0 m**2
+      cltd: 11.0 delta_degC
+    correction: 1.5 delta_degC
+    floor_area: 120 m**2
+  expect:
+    no_warnings: true
+    results:
+      load:
+        value: 1018.75
+        unit: W
+        rel_tol: 1.0e-06
+      area:
+        value: 84.0
+        unit: m**2
+        rel_tol: 1.0e-06
+      load_per_area:
+        value: 12.1279762
+        unit: W/m**2
+        rel_tol: 1.0e-06
+      mean_transmittance:
+        value: 0.491666667
+        unit: W/(m**2*K)
+        rel_tol: 1.0e-06
+      mean_cltd:
+        value: 24.6670702
+        unit: delta_degC
+        rel_tol: 1.0e-06
+      largest:
+        value: 586.25
+        unit: W
+        rel_tol: 1.0e-06
+      floor_load:
+        value: 8.48958333
+        unit: W/m**2
+        rel_tol: 1.0e-06
+- id: N-2201-B1
+  title: Every part cooler than the room
+  kind: boundary
+  source: The envelope takes heat out of the zone at this hour.
+  inputs:
+    parts:
+    - transmittance: 0.6 W/(m**2*K)
+      area: 25.0 m**2
+      cltd: -2.0 delta_degC
+    - transmittance: 0.6 W/(m**2*K)
+      area: 25.0 m**2
+      cltd: -4.0 delta_degC
+  expect:
+    warnings:
+    - no_load
+    results:
+      load:
+        value: -90.0
+        unit: W
+        rel_tol: 1.0e-06
+      area:
+        value: 50.0
+        unit: m**2
+        rel_tol: 1.0e-06
+      load_per_area:
+        value: -1.8
+        unit: W/m**2
+        rel_tol: 1.0e-06
+      mean_transmittance:
+        value: 0.6
+        unit: W/(m**2*K)
+        rel_tol: 1.0e-06
+      mean_cltd:
+        value: -3.0
+        unit: delta_degC
+        rel_tol: 1.0e-06
+      largest:
+        value: -30.0
+        unit: W
+        rel_tol: 1.0e-06
+- id: N-2201-V3
+  title: One roof alone
+  kind: hand_calculation
+  source: 0.45·60·14 = 378 W, and the mean values are those of the part itself.
+  inputs:
+    parts:
+    - transmittance: 0.45 W/(m**2*K)
+      area: 60.0 m**2
+      cltd: 14.0 delta_degC
+  expect:
+    no_warnings: true
+    results:
+      load:
+        value: 378.0
+        unit: W
+        rel_tol: 1.0e-06
+      area:
+        value: 60.0
+        unit: m**2
+        rel_tol: 1.0e-06
+      load_per_area:
+        value: 6.3
+        unit: W/m**2
+        rel_tol: 1.0e-06
+      mean_transmittance:
+        value: 0.45
+        unit: W/(m**2*K)
+        rel_tol: 1.0e-06
+      mean_cltd:
+        value: 14.0
+        unit: delta_degC
+        rel_tol: 1.0e-06
+      largest:
+        value: 378.0
+        unit: W
+        rel_tol: 1.0e-06
+- id: N-2201-R1
+  title: Part without an area
+  kind: reject
+  source: An area of zero is not a part.
+  inputs:
+    parts:
+    - transmittance: 0.5 W/(m**2*K)
+      area: 0 m**2
+      cltd: 20 delta_degC
+  expect_error: out_of_scope
