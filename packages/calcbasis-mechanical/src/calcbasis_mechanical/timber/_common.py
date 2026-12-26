@@ -7,7 +7,7 @@ from __future__ import annotations
 
 import math
 
-from calcbasis import Param
+from calcbasis import Param, Source
 
 from ..foundations._gb import _read, not_negative, positive  # noqa: F401
 from ..masonry._common import _CEN, between, missing, scope_error  # noqa: F401
@@ -510,3 +510,109 @@ RACKING_FORCE = not_negative(
     default=0.0,
     default_reason="only the capacity is wanted",
 )
+
+
+# ---- Light timber frames, cross-laminated timber and fire to GB 50005 ----
+jgj265 = _read("JGJ/T 265-2012, Technical code for light wood trusses", _MOHURD, 2012, _LIBRARY + "60588ab671.html")
+beam_theory = Source(
+    title="Own derivation from beam theory",
+    publisher="CalcBasis",
+    license_status="own_derivation",
+    note="Continuous beams with equal spans; the coefficients were checked by a separate stiffness calculation.",
+)
+PANEL_DAMP = Param(
+    "damp_panels",
+    "yes: the panels hold 16 % to 19 % moisture. no: less than 16 %.",
+    kind="choice",
+    choices=("no", "yes"),
+    required=False,
+    default="no",
+    default_reason="dry panels",
+)
+FRAME_SPECIES = {"larch_pine": 1.0, "hemlock_fir": 0.9, "spruce_fir": 0.8, "other": 0.7}  # Table 9.2.4-2
+FRAME_WOOD = Param(
+    "frame_wood",
+    "larch_pine: larch, Douglas fir-larch, southern pine, European pine, larch and spruce. hemlock_fir: also "
+    "European Douglas fir. spruce_fir: Chinese fir, spruce-pine-fir, radiata pine. other: other North American wood.",
+    kind="choice",
+    choices=tuple(FRAME_SPECIES),
+)
+SHORT_LOAD = Param(
+    "wind_or_earthquake",
+    "yes: wind or earthquake acts, and the strength of the table rises by 1.25.",
+    kind="choice",
+    choices=("yes", "no"),
+    required=False,
+    default="yes",
+    default_reason="the usual horizontal load",
+)
+NAIL_RATIO = positive(
+    "nail_ratio",
+    "Diameter of your nails over that of the table, for nails of another size.",
+    "1",
+    "r_d",
+    required=False,
+    default=1.0,
+    default_reason="nails of the table",
+)
+
+
+def panel_strength(v) -> float:
+    """Factor on the shear strength of the tables in Annexes N and P."""
+    factor = 0.8 if v["damp_panels"] == "yes" else 1.0
+    factor *= FRAME_SPECIES[v["frame_wood"]] * v["nail_ratio"] ** 2
+    return factor * (1.25 if v["wind_or_earthquake"] == "yes" else 1.0)
+
+
+LAYERS = Param(
+    "layers",
+    "Layers from the bottom to the top. Boards across the span get along = 0.",
+    kind="table",
+    fields=(
+        positive("thickness", "Thickness of the layer.", "mm", "t_i"),
+        Param("along", "1: the boards run along the span. 0: across it.", hard_min=0.0, hard_max=1.0, whole=True),
+        positive("modulus", "Modulus of elasticity along the grain.", "MPa", "E_i"),
+    ),
+    min_rows=3,
+    max_rows=15,
+)
+PANEL_WIDTH = positive(
+    "width",
+    "Width of the panel that is checked.",
+    "mm",
+    "b",
+    required=False,
+    default=1000.0,
+    default_reason="1 m strip",
+)
+
+
+def cross_laminated(calc_id: str, v) -> tuple[float, float, list[tuple[float, float, float]]]:
+    """Depth, bending stiffness for 1 mm of width, and the layers along the span as (E, t, e)."""
+    rows = v["layers"]
+    if any(
+        abs(a["thickness"] - b["thickness"]) > 1e-6
+        or a["along"] != b["along"]
+        or (a["along"] == 1.0 and abs(a["modulus"] - b["modulus"]) > 1e-6)
+        for a, b in zip(rows, reversed(rows), strict=True)
+    ):
+        raise scope_error(calc_id, "the layers must be the same from both faces.", "Give a symmetrical layup.")
+    if rows[0]["along"] == 0.0:
+        raise scope_error(calc_id, "the outer layers must run along the span.", "Turn the panel, or drop these layers.")
+    depth = sum(row["thickness"] for row in rows)
+    along, stiffness, level = [], 0.0, -depth / 2.0
+    for row in rows:
+        thick, centre = row["thickness"], level + row["thickness"] / 2.0
+        level += thick
+        if row["along"] == 1.0:
+            along.append((row["modulus"], thick, centre))
+            stiffness += row["modulus"] * (thick**3 / 12.0 + thick * centre**2)
+    return depth, stiffness, along
+
+
+def gb_bent_column(push: float, side: float, offset: float, phi: float) -> tuple[float, float]:
+    """Strength and stability of 5.3.2 from N/(A f_c), M_0/(W f_m), N e_0/(W f_m) and the factor φ."""
+    bend = side + offset
+    grow = 1.0 + math.sqrt(push)
+    reduction = max(1.0 - bend / grow, 0.0) ** 2 * max(1.0 - offset / grow, 0.0)
+    return push + bend, push / (phi * max(reduction, 1e-6))

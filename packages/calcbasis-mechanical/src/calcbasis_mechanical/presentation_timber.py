@@ -50,6 +50,14 @@ TIMBER_GROUPS = {
         "name_zh": "木结构抗火",
         "description": ("Charring of bare and protected timber, the section that is left, and strengths in fire."),
     },
+    "timber-systems": {
+        "name": "Light timber frames and cross-laminated timber",
+        "name_zh": "轻型木结构与正交胶合木（国标）",
+        "description": (
+            "Floors, roofs, shear walls and studs of light timber frames, trusses, cross-laminated "
+            "timber, vibration and earthquake checks to GB 50005."
+        ),
+    },
 }
 
 TIMBER_SYMBOLS = {
@@ -373,6 +381,82 @@ TIMBER_SYMBOLS = {
     "e_lim": r"e_{lim}",
     "F_2": r"F_{2}",
     "s_2": r"s_{2}",
+    "f_vd": r"f_{vd}",
+    "V_d": r"V_{d}",
+    "V_E": r"V_{E}",
+    "r_d": r"r_{d}",
+    "B_e": r"B_{e}",
+    "B_0": r"B_{0}",
+    "M_1": r"M_{1}",
+    "M_2": r"M_{2}",
+    "q_e": r"q_{e}",
+    "l_o": r"l_{o}",
+    "b_o": r"b_{o}",
+    "a_o": r"a_{o}",
+    "c_o": r"c_{o}",
+    "K_w": r"K_{w}",
+    "H_w": r"H_{w}",
+    "d_a": r"d_{a}",
+    "θ_i": r"\theta_{i}",
+    "K_i": r"K_{i}",
+    "G_i": r"G_{i}",
+    "H_i": r"H_{i}",
+    "V_A": r"V_{A}",
+    "V_K": r"V_{K}",
+    "V_j": r"V_{j}",
+    "M_v": r"M_{v}",
+    "N_1": r"N_{1}",
+    "N_2": r"N_{2}",
+    "M_a": r"M_{a}",
+    "M_b": r"M_{b}",
+    "M_m": r"M_{m}",
+    "q_G": r"q_{G}",
+    "q_Q": r"q_{Q}",
+    "P_c": r"P_{c}",
+    "α_r": r"\alpha_{r}",
+    "t_i": r"t_{i}",
+    "E_i": r"E_{i}",
+    "E_l": r"E_{l}",
+    "n_b": r"n_{b}",
+    "f_r": r"f_{r}",
+    "τ_r": r"\tau_{r}",
+    "w_s": r"w_{s}",
+    "l_d": r"l_{d}",
+    "h_j": r"h_{j}",
+    "h_s": r"h_{s}",
+    "h_t": r"h_{t}",
+    "S_n": r"S_{n}",
+    "K_f": r"K_{f}",
+    "K_j": r"K_{j}",
+    "EI_e": r"EI_{e}",
+    "E_jA_j": r"E_jA_j",
+    "E_jI_j": r"E_jI_j",
+    "E_sA_s": r"E_sA_s",
+    "E_sA_p": r"E_sA_{s,\perp}",
+    "E_sI_s": r"E_sI_s",
+    "E_sI_p": r"E_sI_{s,\perp}",
+    "E_t": r"E_{t}",
+    "ρ_t": r"\rho_{t}",
+    "m_j": r"m_{j}",
+    "R_f": r"R_{f}",
+    "S_k": r"S_{k}",
+    "γ_RE": r"\gamma_{RE}",
+    "k_a": r"k_{a}",
+    "α_1": r"\alpha_{1}",
+    "G_eq": r"G_{eq}",
+    "F_Ek": r"F_{Ek}",
+    "F_i": r"F_{i}",
+    "V_i": r"V_{i}",
+    "f_tk": r"f_{tk}",
+    "λ_x": r"\lambda_{x}",
+    "I_r": r"I_{r}",
+    "b_r": r"b_{r}",
+    "h_r": r"h_{r}",
+    "W_x": r"W_{x}",
+    "W_y": r"W_{y}",
+    "u_s": r"u_{s}",
+    "w_k": r"w_{k}",
+    "k_st": r"k_{st}",
 }
 
 TIMBER = {
@@ -1354,6 +1438,302 @@ TIMBER = {
             r"n_{40} = \left[\left(\left(\frac{40}{f_1}\right)^2 - 1\right)\left(\frac{b}{l}\right)^4\frac{EI_l}{EI_b}\right]^{0.25}",
             r"v_u \le v_d = b_0^{f_1\zeta - 1}, \quad w_1 \le a",
             r"b_0 = 150,\; 120,\; 80,\; 50 \text{ for } a = 0.5,\; 1,\; 2,\; 4 \text{ mm/kN}",
+        ],
+    },
+    "mechanical/J-8002": {
+        "group": "timber-systems",
+        "slug": "j-8002-light-frame-diaphragm-shear",
+        "featured_case": "J-8002-V1",
+        "guidance": (
+            "Read the strength for the panel thickness, nail and nail spacing in Table P.0.3-2; blocked "
+            "panels with close nails carry two to three times as much as unblocked ones. Check the edge "
+            "members with mechanical/J-8003 as well."
+        ),
+        "formulas_latex": [
+            r"V_d = f_{vd} k B_e, \quad k = k_1 k_2 r_d^2 \cdot 1.25",
+            r"k_1 = 1.0 \text{ below 16 \% moisture}, \; 0.8 \text{ up to 19 \%}",
+            r"k_2 = 1.0,\; 0.9,\; 0.8 \text{ or } 0.7 \text{ by the wood of the frame}",
+            r"\text{factor } 1.25 \text{ only with wind or earthquake}",
+        ],
+    },
+    "mechanical/J-8003": {
+        "group": "timber-systems",
+        "slug": "j-8003-light-frame-diaphragm-edges",
+        "featured_case": "J-8003-V1",
+        "guidance": (
+            "The double top plate of the wall usually serves as the edge member: check it, and its nailed "
+            "splice, for the force from here. Openings near the end of the floor cost shear width, "
+            "openings near an edge add force to the edge member."
+        ),
+        "formulas_latex": [
+            r"B_e = B - b_o \text{ for } c_o < 0.61 \text{ m}, \text{ else } B_e = B",
+            r"N = \frac{M_1}{B_0} + \frac{M_2}{a_o}",
+            r"M_1 = \frac{qL^2}{8}, \quad M_2 = \frac{q_e l_o^2}{12}",
+            r"v = \frac{qL}{2B_e}",
+        ],
+    },
+    "mechanical/J-8004": {
+        "group": "timber-systems",
+        "slug": "j-8004-light-frame-shear-wall",
+        "featured_case": "J-8004-V1",
+        "guidance": (
+            "Table N.0.2 starts at 3.5 kN/m for thin panels with nails at 150 mm; nails at 50 mm give two "
+            "and a half times as much. Panels on both sides simply add. Check the uplift next, since "
+            "strong short piers fail at their anchors first."
+        ),
+        "formulas_latex": [
+            r"V_d = \sum f_{vd} k k_3 l, \quad k = k_1 k_2 r_d^2 \cdot 1.25",
+            r"\text{two sides: add the strengths of both}",
+            r"\text{only piers with } \frac{h}{l} \le 3.5",
+            r"k_3 = 1.0 \text{ to } 0.4 \text{ for unblocked panels, else } 1",
+        ],
+    },
+    "mechanical/J-8005": {
+        "group": "timber-systems",
+        "slug": "j-8005-shear-wall-end-uplift",
+        "featured_case": "J-8005-V1",
+        "guidance": (
+            "Short piers give large end forces, since the force grows with height over length. Take only "
+            "the permanent load that is sure to be there, with a factor of 1.0 or less. Uplift adds up "
+            "from storey to storey: enter the moment of the walls above."
+        ),
+        "formulas_latex": [
+            r"N = \frac{M}{B_0}, \quad M = V_E h + M_v",
+            r"N_t = \max\left(N - \frac{G}{2},\; 0\right)",
+            r"N_c = N + \frac{N_v}{2}",
+            r"\eta = \frac{2M}{G B_0}",
+        ],
+    },
+    "mechanical/J-8006": {
+        "group": "timber-systems",
+        "slug": "j-8006-timber-shear-wall-drift",
+        "featured_case": "J-8006-V1",
+        "guidance": (
+            "The shear part, that is the slip of the nails, usually gives most of the drift, and in short "
+            "walls the hold-down adds a similar amount. Closer nails and longer walls help both. Pass the "
+            "rotation of each storey on to the next one up."
+        ),
+        "formulas_latex": [
+            r"\Delta = \Delta_1 + \Delta_2 + \Delta_3 + \Delta_4",
+            r"\Delta_1 = \frac{V H_w^3}{3EI} + \frac{M H_w^2}{2EI}",
+            r"\Delta_2 = \frac{V H_w}{L K_w}, \quad \Delta_3 = \frac{H_w d_a}{L}, \quad \Delta_4 = \theta_i H_w",
+            r"\text{without } I: \; I = \frac{A_c L^2}{2}",
+            r"\text{limit: } \Delta \le \frac{H_w}{250}",
+        ],
+    },
+    "mechanical/J-8007": {
+        "group": "timber-systems",
+        "slug": "j-8007-timber-wall-force-share",
+        "featured_case": "J-8007-V1",
+        "guidance": (
+            "A bare wood floor is flexible, so walls take what their tributary area brings, whatever "
+            "their stiffness. A concrete topping makes it stiffer. When in doubt design every wall for "
+            "the larger value, as the standard asks beyond 15 %."
+        ),
+        "formulas_latex": [
+            r"V_A = V\frac{G_j}{\sum G_i}",
+            r"V_K = V\frac{K_j L_j}{\sum K_i L_i}",
+            r"\delta \le 0.15: \; V_j = V_A, \text{ else } V_j = \max(V_A,\; V_K)",
+        ],
+    },
+    "mechanical/J-8008": {
+        "group": "timber-systems",
+        "slug": "j-8008-timber-wall-stud",
+        "featured_case": "J-8008-V1",
+        "guidance": (
+            "Outer walls need two cases: full vertical load with wind, and wind with little vertical "
+            "load. A deeper stud helps far more than closer spacing. Studs beside openings carry the load "
+            "of the opening too: enter the wider spacing for them."
+        ),
+        "formulas_latex": [
+            r"N = n s, \quad M_0 = \frac{w s l^2}{8}, \quad e = e_0 \text{ or } 0.05h",
+            r"U_s = \frac{N}{A f_c} + \frac{M_0 + N e}{W f_m}",
+            r"U_b = \frac{N}{\varphi \varphi_m A f_c}",
+            r"\varphi_m = (1 - k)^2(1 - k_0)",
+            r"w_s = \frac{5 w_k s l^4}{384EI} \le \frac{l}{360} \text{ or } \frac{l}{250}",
+        ],
+    },
+    "mechanical/J-8101": {
+        "group": "timber-systems",
+        "slug": "j-8101-light-truss-member-design",
+        "featured_case": "J-8101-V1",
+        "guidance": (
+            "Feed the results into mechanical/J-6202 for a compressed member or J-6201 for a pulled one. "
+            "Long webs often need a brace in the middle: then the length out of the plane is half of the "
+            "web, so enter the web as a chord with the brace distance."
+        ),
+        "formulas_latex": [
+            r"N = \frac{N_1 + N_2}{2}",
+            r"M = \max(|M_a|,\; |M_m|,\; |M_b|)",
+            r"l_x = 0.8l, \quad l_y = a \text{ (chord)}, \; l \text{ (web)}",
+            r"k_{sys} = 1.15 \text{ for chords of sheathed trusses, else } 1",
+        ],
+    },
+    "mechanical/J-8107": {
+        "group": "timber-systems",
+        "slug": "j-8107-timber-rafter-batten-board",
+        "featured_case": "J-8107-V1",
+        "guidance": (
+            "Short battens and boards are governed by the worker, long rafters by deflection under snow. "
+            "For a batten both directions count, which can double the utilization on a steep roof. "
+            "Purlins have a calculation of their own, mechanical/J-6105."
+        ),
+        "formulas_latex": [
+            r"M_x = \frac{q\cos\alpha\, l^2}{8} + \frac{P_c\cos\alpha\, l}{4}",
+            r"\text{batten: } M_y \text{ with } \sin\alpha \text{ in place of } \cos\alpha",
+            r"U = \frac{M_x}{W_x f_m} + \frac{M_y}{W_y f_m}",
+            r"\text{with a worker } f_m \text{ rises by } 1.2",
+            r"w = \frac{5 q_k\cos\alpha\, l^4}{384EI} \le \frac{l}{150}",
+        ],
+    },
+    "mechanical/J-8301": {
+        "group": "timber-systems",
+        "slug": "j-8301-clt-stiffness-bending",
+        "featured_case": "J-8301-V1",
+        "guidance": (
+            "The outer layers do nearly all the work, so their thickness and grade decide. The "
+            "three-layer panel of 40 mm boards keeps 96 % of the stiffness of a solid one. Deflection or "
+            "vibration mostly govern floors, not strength."
+        ),
+        "formulas_latex": [
+            r"EI = \sum\left(E_i I_i + E_i A_i e_i^2\right), \text{ layers along the span only}",
+            r"I_i = \frac{b t_i^3}{12}, \quad A_i = b t_i",
+            r"\sigma_m = \frac{M E_l h}{2EI} \le k_c f_m",
+            r"k_c = 1 + 0.025n \le 1.2",
+        ],
+    },
+    "mechanical/J-8302": {
+        "group": "timber-systems",
+        "slug": "j-8302-clt-rolling-shear",
+        "featured_case": "J-8302-V1",
+        "guidance": (
+            "Rolling shear governs short, heavily loaded panels and panels on point supports. Wood shears "
+            "easily across its rings, so the strength is only about a third of that along the grain. More "
+            "or thicker outer layers help little; a deeper panel does."
+        ),
+        "formulas_latex": [
+            r"\tau_r = \frac{V \Delta S}{I_{ef}\, b} \le f_r",
+            r"\Delta S = \frac{\sum E_i b t_i e_i}{E_0}, \text{ layers on one side of the axis}",
+            r"I_{ef} = \frac{EI}{E_0}, \quad E_0 = \frac{\sum b t_i E_i}{A}",
+            r"f_r = 0.38f_v, \text{ or } 0.22f_v \text{ with grooves, a narrow panel or } p < 0.3 \text{ MPa}",
+        ],
+    },
+    "mechanical/J-8303": {
+        "group": "timber-systems",
+        "slug": "j-8303-clt-deflection",
+        "featured_case": "J-8303-V1",
+        "guidance": (
+            "Floors of 5 to 6 m usually need five layers and are governed by deflection or vibration. A "
+            "second span reduces the deflection by more than half, so run the panels over the middle "
+            "wall."
+        ),
+        "formulas_latex": [
+            r"w = \frac{5 q b l^4}{384 EI}",
+            r"EI = \sum\left(E_i I_i + E_i A_i e_i^2\right), \text{ layers along the span only}",
+            r"w \le \frac{l}{250}",
+        ],
+    },
+    "mechanical/J-8501": {
+        "group": "timber-members",
+        "slug": "j-8501-board-plywood-span",
+        "featured_case": "J-8501-V1",
+        "guidance": (
+            "Deflection governs most floors. Take the full thickness only for solid boards and OSB; for "
+            "plywood enter the section values of the maker, since the layers across the span hardly "
+            "count. Formwork panels have a calculation of their own in the concrete group."
+        ),
+        "formulas_latex": [
+            r"l_b = \sqrt{\frac{k_m f_m W}{q}}, \quad k_m = 8,\; 8,\; 10",
+            r"l_v = \frac{f_v A_s}{k_v q}, \quad k_v = 0.5,\; 0.625,\; 0.6",
+            r"l_d = \left(\frac{EI}{k_w q (l/w)}\right)^{1/3}, \quad k_w = \frac{5}{384},\; \frac{1}{185},\; \frac{1}{145}",
+            r"W = \frac{t^2}{6}, \quad I = \frac{t^3}{12}, \quad A_s = \frac{2t}{3} \text{ per width}",
+        ],
+    },
+    "mechanical/J-9001": {
+        "group": "timber-fire",
+        "slug": "j-9001-timber-char-section-gb",
+        "featured_case": "J-9001-V1",
+        "guidance": (
+            "One hour takes about 46 mm from every exposed side, so members below 150 mm of width seldom "
+            "last an hour without protection. Take the section into mechanical/J-9002. The European "
+            "method in J-9006 gives 49 to 55 mm for the same hour."
+        ),
+        "formulas_latex": [
+            r"d_{ef} = 1.2\beta_n t^{0.813} \quad (t \text{ in h})",
+            r"\text{three sides: } b_r = b - 2d_{ef}, \quad h_r = h - d_{ef}",
+            r"\text{four sides: } b_r = b - 2d_{ef}, \quad h_r = h - 2d_{ef}",
+            r"A_r = b_r h_r, \quad W_r = \frac{b_r h_r^2}{6}",
+        ],
+    },
+    "mechanical/J-9002": {
+        "group": "timber-fire",
+        "slug": "j-9002-timber-member-fire-gb",
+        "featured_case": "J-9002-V1",
+        "guidance": (
+            "Fire design works with unfactored loads and mean strengths, so a beam that is fully used in "
+            "the cold still has a reserve. Columns are worse off, because the slenderness grows as they "
+            "get thinner. Leave the strengths that you do not need empty."
+        ),
+        "formulas_latex": [
+            r"S_k \le R_f, \quad \text{mean strength } f = k f_k",
+            r"k = 2.36,\, 2.36,\, 1.49 \text{ (visual)}, \; 1.49,\, 1.49,\, 1.20 \text{ (machine)}, \; 1.36 \text{ (glulam)}",
+            r"(k \text{ for bending, tension, compression})",
+            r"\text{tension: } \frac{N_t}{A_r f_t} + \frac{M}{W_r f_m} \le 1",
+            r"\text{compression: } \frac{N}{A_r f_c} + \frac{M + N e_0}{W_r f_m} \le 1",
+            r"\text{buckling: } \frac{N}{\varphi_x \varphi_m A_r f_c} \le 1",
+        ],
+    },
+    "mechanical/J-9101": {
+        "group": "timber-systems",
+        "slug": "j-9101-light-timber-base-shear",
+        "featured_case": "J-9101-V1",
+        "guidance": (
+            "Light timber buildings are short and stiff, so the standard skips the period and takes the "
+            "top of the spectrum. The weight is small, which is why wind often governs: compare both. "
+            "Share the storey shear among the walls with mechanical/J-8007."
+        ),
+        "formulas_latex": [
+            r"F_{Ek} = \alpha_1 G_{eq}, \quad \alpha_1 = \alpha_{max}",
+            r"G_{eq} = 0.85\sum G_i, \quad \text{one storey: } G_1",
+            r"F_i = \frac{G_i H_i}{\sum G_j H_j}F_{Ek}",
+            r"V_i = \sum_{j \ge i} F_j, \text{ times } 1.15 \text{ for a weak storey}",
+            r"F_r = 1.2F_n",
+        ],
+    },
+    "mechanical/J-9102": {
+        "group": "timber-systems",
+        "slug": "j-9102-timber-seismic-check",
+        "featured_case": "J-9102-V1",
+        "guidance": (
+            "An earthquake is short and rare, so the resistance may be divided by 0.8 to 0.9. Do not also "
+            "raise the strength of wood for short loads unless the table asks for it, as it does with "
+            "1.25 for nailed walls and floors."
+        ),
+        "formulas_latex": [
+            r"k_a S \le \frac{R}{\gamma_{RE}}",
+            r"\gamma_{RE} = 0.80 \text{ (column, beam)}, \; 0.85 \text{ (tension, shear, wall)}, \; 0.90 \text{ (joint)}",
+            r"\gamma_{RE} = 1 \text{ for the vertical earthquake alone}",
+            r"k_a \ge 1.15 \text{ (transfer, weak storey)}, \; 1.2 \text{ (roof joint)}",
+        ],
+    },
+    "mechanical/J-9201": {
+        "group": "timber-systems",
+        "slug": "j-9201-joist-vibration-span",
+        "featured_case": "J-9201-V1",
+        "guidance": (
+            "Vibration often governs long joists. Deeper joists help most; bracing adds up to a tenth. A "
+            "concrete topping makes the floor stiffer but also heavier, so check that the span really "
+            "grows."
+        ),
+        "formulas_latex": [
+            r"l \le \frac{1}{8.22}\frac{(EI_e)^{0.284}}{K_s^{0.14} m^{0.15}} \quad (\text{N, m, kg})",
+            r"EI_e = EI_j + b(E_sI_s + E_tI_t) + EA_f h^2 - (EA_j + EA_f)y^2",
+            r"EA_f = \frac{B}{1 + 10\frac{B}{S_n l_1^2}}, \quad B = b(E_sA_s + E_tA_t)",
+            r"h = \frac{h_j}{2} + \frac{E_sA_s\frac{h_s}{2} + E_tA_t\left(h_s + \frac{h_t}{2}\right)}{E_sA_s + E_tA_t}",
+            r"y = \frac{EA_f}{EA_j + EA_f}h",
+            r"K_s = 0.0294 + 0.536r^{0.25} + 0.516r^{0.5} - 0.31r^{0.75}",
+            r"r = \frac{K_j}{K_j + K_f}, \quad K_j = \frac{EI_e}{l^3}",
+            r"K_f = \frac{0.585\, l\, EI_f}{b^3}, \; EI_f \text{ of panel and topping across the joists}",
         ],
     },
 }

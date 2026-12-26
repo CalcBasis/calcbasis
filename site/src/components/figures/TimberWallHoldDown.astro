@@ -1,0 +1,16 @@
+---
+/** Pier of a shear wall. Slots: V (force), h (height), B (distance of the end members), T (uplift), C (compression), G (load that holds the wall). */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 460 298" role="img" aria-label="A sheathed pier pushed at the top: one end lifts and is held by an anchor, the other end is pressed down.">
+  <Defs />
+  <rect x="150" y="50" width="150" height="150" fill="#e4e9eb" stroke="#14232b" stroke-width="2" /><rect x="140" y="40" width="170" height="12" fill="#ecd3a4" stroke="#14232b" stroke-width="2" /><rect x="140" y="196" width="170" height="10" fill="#ecd3a4" stroke="#14232b" stroke-width="2" /><rect x="150" y="52" width="14" height="144" fill="#ecd3a4" stroke="#14232b" stroke-width="2" /><rect x="286" y="52" width="14" height="144" fill="#ecd3a4" stroke="#14232b" stroke-width="2" /><rect x="195" y="52" width="7" height="144" fill="#ecd3a4" stroke="#14232b" stroke-width="2" /><rect x="245" y="52" width="7" height="144" fill="#ecd3a4" stroke="#14232b" stroke-width="2" />
+  <path d="M167 150 V262" fill="none" stroke="#14232b" stroke-width="4" /><rect x="120" y="206" width="210" height="40" fill="#e4e9eb" stroke="#14232b" stroke-width="2" />
+  <g stroke="#b93a0a" stroke-width="1.5" fill="none"><line x1="90" y1="46" x2="136" y2="46" marker-end="url(#ah)" /><line x1="134" y1="206" x2="134" y2="162" marker-end="url(#ah)" /><line x1="293" y1="246" x2="293" y2="210" marker-end="url(#ah)" /><line x1="225" y1="8" x2="225" y2="38" marker-end="url(#ah)" /></g>
+  <g stroke="#3a4a52" stroke-width="1" fill="none"><line x1="157" y1="274" x2="293" y2="274" marker-start="url(#ah)" marker-end="url(#ah)" /><line x1="350" y1="40" x2="350" y2="206" marker-start="url(#ah)" marker-end="url(#ah)" /><path d="M157 250 V280 M293 250 V280 M314 40 H356 M334 206 H356" stroke-width="1" /></g>
+  <g class="sym"><Sym s={l.V} x={100} y={36} anchor="middle" /><Sym s={l.T} x={126} y={180} anchor="end" /><Sym s={l.C} x={300} y={236} /><Sym s={l.G} x={234} y={24} /><Sym s={l.B} x={225} y={292} anchor="middle" /><Sym s={l.h} x={358} y={128} /></g>
+  <g class="note"></g>
+</svg>

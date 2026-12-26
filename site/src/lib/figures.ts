@@ -49,6 +49,7 @@ export type FigureName = 'bolted-joint' | 'thread-profile' | 'fillet-section' | 
   | 'timber-step' | 'timber-two-steps' | 'timber-dowel' | 'timber-spacing' | 'timber-lag' | 'timber-tie-rod' | 'timber-splice-plate' | 'timber-web-plate'
   | 'timber-slot-plate' | 'timber-steel-side' | 'timber-nail-pull' | 'timber-staple' | 'timber-screw' | 'timber-hanger' | 'timber-block-shear'
   | 'timber-layers' | 'timber-bracing' | 'timber-diaphragm' | 'timber-wall-panels' | 'timber-wall-length' | 'timber-char' | 'timber-floor-point'
+  | 'timber-rolling' | 'timber-clt-floor' | 'timber-floor-shear' | 'timber-floor-opening' | 'timber-wall-piers' | 'timber-wall-hold-down' | 'timber-wall-drift' | 'timber-wall-share' | 'timber-stud' | 'timber-truss-member' | 'timber-roof-batten' | 'timber-clt' | 'timber-deck' | 'timber-char-left' | 'timber-fire-member' | 'timber-storeys' | 'timber-joist-floor'
   | 'mason-flexure' | 'mason-ec-height' | 'mason-ec-wall' | 'mason-ec-point' | 'mason-ec-shear' | 'mason-panel' | 'mason-basement' | 'mason-ec-house'
   | 'mason-lintel' | 'mason-brick-lintel' | 'mason-cantilever' | 'mason-cant-bearing' | 'mason-canopy' | 'mason-tie-columns' | 'mason-block-wall' | 'mason-block-shear' | 'mason-block-column'
   | 'intake-model' | 'fan-part-load'
@@ -7069,6 +7070,91 @@ export const FIGURES: Record<string, FigureSpec> = {
     figure: 'timber-floor-point', title: 'Floor under a point load',
     labels: { w: 'w_1', l: 'l', m: 'm' },
     caption: '',
+  },
+  'mechanical/J-8002': {
+    figure: 'timber-floor-shear', title: 'Floor between two shear walls',
+    labels: { V: 'V_E', B: 'B_e', f: 'f_vd' },
+    caption: 'The panels pass the force into the wall along the effective width.',
+  },
+  'mechanical/J-8003': {
+    figure: 'timber-floor-opening', title: 'Floor with an opening',
+    labels: { q: 'q', L: 'L', B: 'B', N: 'N', lo: 'l_o', bo: 'b_o', ao: 'a_o', co: 'c_o' },
+    caption: 'The edge members carry tension on one side and compression on the other.',
+  },
+  'mechanical/J-8004': {
+    figure: 'timber-wall-piers', title: 'Wall with a door and a window',
+    labels: { V: 'V_E', h: 'h', l: 'l', f: 'f_vd' },
+    caption: 'Only the full-height parts beside the openings count.',
+  },
+  'mechanical/J-8005': {
+    figure: 'timber-wall-hold-down', title: 'Pier of a shear wall',
+    labels: { V: 'V_E', h: 'h', B: 'B_0', T: 'N_t', C: 'N_c', G: 'G' },
+    caption: 'The end on the side of the force lifts, the other end is pressed down.',
+  },
+  'mechanical/J-8006': {
+    figure: 'timber-wall-drift', title: 'Shear wall that moves',
+    labels: { V: 'V', M: 'M', H: 'H_w', L: 'L', D: 'Δ', a: 'd_a' },
+    caption: 'Bending, slip of the nails, lift of the anchor and the storeys below add up.',
+  },
+  'mechanical/J-8007': {
+    figure: 'timber-wall-share', title: 'Storey with three walls, seen from above',
+    labels: { V: 'V', l: 'L_i', G: 'G_i', F: 'V_j' },
+    caption: 'By area, the middle wall takes the load of the shaded part.',
+  },
+  'mechanical/J-8008': {
+    figure: 'timber-stud', title: 'Stud of an outer wall',
+    labels: { N: 'N', e: 'e', w: 'w', l: 'l', h: 'h' },
+    caption: 'The panels on both sides hold the stud along the wall.',
+  },
+  'mechanical/J-8101': {
+    figure: 'timber-truss-member', title: 'Piece of a chord between two nodes',
+    labels: { a: 'N_1', b: 'N_2', l: 'l' },
+    caption: 'The mean of the two axial forces and the largest moment count.',
+  },
+  'mechanical/J-8107': {
+    figure: 'timber-roof-batten', title: 'Battens on a rafter',
+    labels: { a: 'α', P: 'P_c', q: 'q_Q', b: 'b', h: 'h' },
+    caption: 'A batten bends in both directions, since the load is vertical and the batten is tilted.',
+  },
+  'mechanical/J-8301': {
+    figure: 'timber-clt', title: 'Cross-laminated panel',
+    labels: { b: 'b', h: 'h', t: 't_i' },
+    caption: 'Only the layers along the span count.',
+  },
+  'mechanical/J-8302': {
+    figure: 'timber-rolling', title: 'Cross layers under shear',
+    labels: { V: 'V', t: 't_i', s: 'τ_r' },
+    caption: 'The grain of the cross layers lies across the shear and rolls.',
+  },
+  'mechanical/J-8303': {
+    figure: 'timber-clt-floor', title: 'Floor panel on two walls',
+    labels: { q: 'q', l: 'l', w: 'w', h: 'h' },
+    caption: 'The layers across the span do not count for the stiffness.',
+  },
+  'mechanical/J-8501': {
+    figure: 'timber-deck', title: 'Board over joists',
+    labels: { q: 'q', t: 't', l: 'l' },
+    caption: 'Drawn for two spans.',
+  },
+  'mechanical/J-9001': {
+    figure: 'timber-char-left', title: 'Beam after a fire on three sides',
+    labels: { b: 'b', h: 'h', d: 'd_ef', r: 'b_r', k: 'h_r' },
+    caption: '',
+  },
+  'mechanical/J-9002': {
+    figure: 'timber-fire-member', title: 'Section that is left after the fire',
+    labels: { b: 'b_r', h: 'h_r', M: 'M', N: 'N' },
+    caption: 'The char carries nothing.',
+  },
+  'mechanical/J-9101': {
+    figure: 'timber-storeys', title: 'Building with its mass at the levels',
+    labels: { G: 'G_i', H: 'H_i', F: 'F_i', E: 'F_Ek' },
+    caption: 'The forces grow with weight and height.',
+  },
+  'mechanical/J-9201': {
+    figure: 'timber-joist-floor', title: 'Joists, panel and topping',
+    labels: { s: 'b', b: 'b_j', h: 'h_j', p: 'h_s', t: 'h_t' },
+    caption: 'The braces between the joists are one of the ways to stiffen the floor sideways.',
   },
   'mechanical/K-8006': {
     figure: 'crane-center-pivot', title: 'Upper part on rollers',

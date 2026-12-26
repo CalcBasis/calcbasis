@@ -1,0 +1,210 @@
+calculation: mechanical/J-8006
+cases:
+- id: J-8006-V1
+  title: 10 kN on a wall of 2.7 m x 2.4 m
+  kind: hand_calculation
+  source: Shear 10 · 2700/(2400 · 3) = 3.75 mm, anchor 2700 · 2/2400 = 2.25 mm, bending 0.22 mm.
+  inputs:
+    force: 10 kN
+    height: 2.7 m
+    length: 2.4 m
+    shear_stiffness: 3 kN/mm
+    modulus: 9500 MPa
+    chord_area: 10640 mm**2
+    moment: 0 kN*m
+    anchor_slip: 2 mm
+    rotation: 0
+  expect:
+    no_warnings: true
+    results:
+      drift:
+        value: 6.22537841
+        unit: mm
+        rel_tol: 1.0e-06
+      drift_ratio:
+        value: 0.00230569571
+        unit: '1'
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.576423927
+        unit: '1'
+        rel_tol: 1.0e-06
+      bending_part:
+        value: 0.225378413
+        unit: mm
+        rel_tol: 1.0e-06
+      shear_part:
+        value: 3.75
+        unit: mm
+        rel_tol: 1.0e-06
+      anchor_part:
+        value: 2.25
+        unit: mm
+        rel_tol: 1.0e-06
+      rotation_part:
+        value: 0.0
+        unit: mm
+        abs_tol: 1.0e-06
+      inertia_used:
+        value: 30643200000.0
+        unit: mm**4
+        rel_tol: 1.0e-06
+- id: J-8006-lower
+  title: Lower storey with moment and inertia
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of GB 50005-2017 9.3.8
+  inputs:
+    force: 20 kN
+    height: 2.7 m
+    length: 4.8 m
+    shear_stiffness: 4.4 kN/mm
+    modulus: 10000 MPa
+    inertia: 160000000000.0 mm**4
+    moment: 27 kN*m
+    anchor_slip: 1.5 mm
+    rotation: 0
+  expect:
+    no_warnings: true
+    results:
+      drift:
+        value: 3.54409006
+        unit: mm
+        rel_tol: 1.0e-06
+      drift_ratio:
+        value: 0.00131262595
+        unit: '1'
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.328156487
+        unit: '1'
+        rel_tol: 1.0e-06
+      bending_part:
+        value: 0.143521875
+        unit: mm
+        rel_tol: 1.0e-06
+      shear_part:
+        value: 2.55681818
+        unit: mm
+        rel_tol: 1.0e-06
+      anchor_part:
+        value: 0.84375
+        unit: mm
+        rel_tol: 1.0e-06
+      rotation_part:
+        value: 0.0
+        unit: mm
+        abs_tol: 1.0e-06
+      inertia_used:
+        value: 160000000000.0
+        unit: mm**4
+        rel_tol: 1.0e-06
+- id: J-8006-upper
+  title: Upper storey on a rotated one
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of GB 50005-2017 9.3.8
+  inputs:
+    force: 8 kN
+    height: 2.6 m
+    length: 3.6 m
+    shear_stiffness: 3 kN/mm
+    modulus: 9500 MPa
+    chord_area: 10640 mm**2
+    moment: 0 kN*m
+    anchor_slip: 1 mm
+    rotation: 0.0005
+  expect:
+    no_warnings: true
+    results:
+      drift:
+        value: 4.01970456
+        unit: mm
+        rel_tol: 1.0e-06
+      drift_ratio:
+        value: 0.00154604021
+        unit: '1'
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.386510054
+        unit: '1'
+        rel_tol: 1.0e-06
+      bending_part:
+        value: 0.0715564089
+        unit: mm
+        rel_tol: 1.0e-06
+      shear_part:
+        value: 1.92592593
+        unit: mm
+        rel_tol: 1.0e-06
+      anchor_part:
+        value: 0.722222222
+        unit: mm
+        rel_tol: 1.0e-06
+      rotation_part:
+        value: 1.3
+        unit: mm
+        rel_tol: 1.0e-06
+      inertia_used:
+        value: 68947200000.0
+        unit: mm**4
+        rel_tol: 1.0e-06
+- id: J-8006-soft
+  title: Short wall that moves too much
+  kind: boundary
+  source: Worked out in Python apart from the engine, from the printed equations of GB 50005-2017 9.3.8
+  inputs:
+    force: 10 kN
+    height: 2.7 m
+    length: 1.2 m
+    shear_stiffness: 2.6 kN/mm
+    modulus: 9500 MPa
+    chord_area: 5320 mm**2
+    moment: 0 kN*m
+    anchor_slip: 4 mm
+    rotation: 0
+  expect:
+    warnings:
+    - too_soft
+    results:
+      drift:
+        value: 19.4568735
+        unit: mm
+        rel_tol: 1.0e-06
+      drift_ratio:
+        value: 0.00720624943
+        unit: '1'
+        rel_tol: 1.0e-06
+      utilization:
+        value: 1.80156236
+        unit: '1'
+        rel_tol: 1.0e-06
+      bending_part:
+        value: 1.80302731
+        unit: mm
+        rel_tol: 1.0e-06
+      shear_part:
+        value: 8.65384615
+        unit: mm
+        rel_tol: 1.0e-06
+      anchor_part:
+        value: 9.0
+        unit: mm
+        rel_tol: 1.0e-06
+      rotation_part:
+        value: 0.0
+        unit: mm
+        abs_tol: 1.0e-06
+      inertia_used:
+        value: 3830400000.0
+        unit: mm**4
+        rel_tol: 1.0e-06
+- id: J-8006-no-area
+  title: No end members
+  kind: reject
+  source: The bending needs them.
+  inputs:
+    force: 10 kN
+    height: 2.7 m
+    length: 2.4 m
+    shear_stiffness: 3 kN/mm
+    modulus: 9500 MPa
+  expect_error: missing_input

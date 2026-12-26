@@ -1,0 +1,193 @@
+calculation: mechanical/J-8007
+cases:
+- id: J-8007-V1
+  title: Three walls, the first one
+  kind: hand_calculation
+  source: 'Area: 60 · 50/200 = 15 kN. Stiffness: 60 · 12/45 = 16 kN. 6.7 % apart, so 15 kN.'
+  inputs:
+    force: 60 kN
+    walls:
+    - length: 4 m
+      stiffness: 3 kN/mm
+      weight: 50
+    - length: 6 m
+      stiffness: 3 kN/mm
+      weight: 100
+    - length: 5 m
+      stiffness: 3 kN/mm
+      weight: 50
+    wall: 1
+  expect:
+    no_warnings: true
+    results:
+      design_force:
+        value: 15.0
+        unit: kN
+        rel_tol: 1.0e-06
+      force_by_area:
+        value: 15.0
+        unit: kN
+        rel_tol: 1.0e-06
+      force_by_stiffness:
+        value: 16.0
+        unit: kN
+        rel_tol: 1.0e-06
+      difference:
+        value: 0.0666666667
+        unit: '1'
+        rel_tol: 1.0e-06
+      force_per_length:
+        value: 3.75
+        unit: kN/m
+        rel_tol: 1.0e-06
+      largest_difference:
+        value: 0.333333333
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-8007-middle
+  title: The middle wall
+  kind: hand_calculation
+  source: 'Area 30 kN, stiffness 24 kN, 25 % apart: 30 kN.'
+  inputs:
+    force: 60 kN
+    walls:
+    - length: 4 m
+      stiffness: 3 kN/mm
+      weight: 50
+    - length: 6 m
+      stiffness: 3 kN/mm
+      weight: 100
+    - length: 5 m
+      stiffness: 3 kN/mm
+      weight: 50
+    wall: 2
+  expect:
+    no_warnings: true
+    results:
+      design_force:
+        value: 30.0
+        unit: kN
+        rel_tol: 1.0e-06
+      force_by_area:
+        value: 30.0
+        unit: kN
+        rel_tol: 1.0e-06
+      force_by_stiffness:
+        value: 24.0
+        unit: kN
+        rel_tol: 1.0e-06
+      difference:
+        value: 0.25
+        unit: '1'
+        rel_tol: 1.0e-06
+      force_per_length:
+        value: 5.0
+        unit: kN/m
+        rel_tol: 1.0e-06
+      largest_difference:
+        value: 0.333333333
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-8007-third
+  title: The third wall
+  kind: hand_calculation
+  source: 'Area 15 kN, stiffness 20 kN, 33 % apart: 20 kN.'
+  inputs:
+    force: 60 kN
+    walls:
+    - length: 4 m
+      stiffness: 3 kN/mm
+      weight: 50
+    - length: 6 m
+      stiffness: 3 kN/mm
+      weight: 100
+    - length: 5 m
+      stiffness: 3 kN/mm
+      weight: 50
+    wall: 3
+  expect:
+    no_warnings: true
+    results:
+      design_force:
+        value: 20.0
+        unit: kN
+        rel_tol: 1.0e-06
+      force_by_area:
+        value: 15.0
+        unit: kN
+        rel_tol: 1.0e-06
+      force_by_stiffness:
+        value: 20.0
+        unit: kN
+        rel_tol: 1.0e-06
+      difference:
+        value: 0.333333333
+        unit: '1'
+        rel_tol: 1.0e-06
+      force_per_length:
+        value: 4.0
+        unit: kN/m
+        rel_tol: 1.0e-06
+      largest_difference:
+        value: 0.333333333
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-8007-equal
+  title: Two equal walls
+  kind: boundary
+  source: Worked out in Python apart from the engine, from the printed equations of GB 50005-2017 9.1.5 and 9.1.10
+  inputs:
+    force: 40 kN
+    walls:
+    - length: 3 m
+      stiffness: 2.6 kN/mm
+      weight: 1
+    - length: 3 m
+      stiffness: 2.6 kN/mm
+      weight: 1
+    wall: 2
+  expect:
+    no_warnings: true
+    results:
+      design_force:
+        value: 20.0
+        unit: kN
+        rel_tol: 1.0e-06
+      force_by_area:
+        value: 20.0
+        unit: kN
+        rel_tol: 1.0e-06
+      force_by_stiffness:
+        value: 20.0
+        unit: kN
+        rel_tol: 1.0e-06
+      difference:
+        value: 2.22044605e-16
+        unit: '1'
+        abs_tol: 1.0e-06
+      force_per_length:
+        value: 6.66666667
+        unit: kN/m
+        rel_tol: 1.0e-06
+      largest_difference:
+        value: 2.22044605e-16
+        unit: '1'
+        abs_tol: 1.0e-06
+- id: J-8007-no-wall
+  title: Wall 4 of 3
+  kind: reject
+  source: There is no such wall.
+  inputs:
+    force: 60 kN
+    walls:
+    - length: 4 m
+      stiffness: 3 kN/mm
+      weight: 50
+    - length: 6 m
+      stiffness: 3 kN/mm
+      weight: 100
+    - length: 5 m
+      stiffness: 3 kN/mm
+      weight: 50
+    wall: 4
+  expect_error: out_of_scope

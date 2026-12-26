@@ -1,0 +1,171 @@
+calculation: mechanical/J-9101
+cases:
+- id: J-9101-V1
+  title: Two storeys of 200 kN and 100 kN, α = 0.16
+  kind: hand_calculation
+  source: G_eq = 255 kN, F_Ek = 40.8 kN; 200 · 3 = 100 · 6, so 20.4 kN at each level.
+  inputs:
+    seismic_coefficient: 0.16
+    storeys:
+    - weight: 200 kN
+      height: 3 m
+    - weight: 100 kN
+      height: 6 m
+    storey: 1
+  expect:
+    no_warnings: true
+    results:
+      storey_shear:
+        value: 40.8
+        unit: kN
+        rel_tol: 1.0e-06
+      storey_force:
+        value: 20.4
+        unit: kN
+        rel_tol: 1.0e-06
+      base_shear:
+        value: 40.8
+        unit: kN
+        rel_tol: 1.0e-06
+      equivalent_weight:
+        value: 255.0
+        unit: kN
+        rel_tol: 1.0e-06
+      roof_joint_force:
+        value: 24.48
+        unit: kN
+        rel_tol: 1.0e-06
+- id: J-9101-upper
+  title: Upper of three storeys
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of GB 50005-2017 4.2.6 and 4.2.9
+  inputs:
+    seismic_coefficient: 0.24
+    storeys:
+    - weight: 250 kN
+      height: 2.9 m
+    - weight: 230 kN
+      height: 5.7 m
+    - weight: 120 kN
+      height: 8.4 m
+    storey: 2
+  expect:
+    no_warnings: true
+    results:
+      storey_shear:
+        value: 93.247569
+        unit: kN
+        rel_tol: 1.0e-06
+      storey_force:
+        value: 52.7156373
+        unit: kN
+        rel_tol: 1.0e-06
+      base_shear:
+        value: 122.4
+        unit: kN
+        rel_tol: 1.0e-06
+      equivalent_weight:
+        value: 510.0
+        unit: kN
+        rel_tol: 1.0e-06
+      roof_joint_force:
+        value: 48.638318
+        unit: kN
+        rel_tol: 1.0e-06
+- id: J-9101-weak
+  title: Weak lowest storey
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of GB 50005-2017 4.2.6 and 4.2.9
+  inputs:
+    seismic_coefficient: 0.08
+    storeys:
+    - weight: 250 kN
+      height: 2.9 m
+    - weight: 230 kN
+      height: 5.7 m
+    - weight: 120 kN
+      height: 8.4 m
+    storey: 1
+    weak_storey: 'yes'
+  expect:
+    no_warnings: true
+    results:
+      storey_shear:
+        value: 46.92
+        unit: kN
+        rel_tol: 1.0e-06
+      storey_force:
+        value: 9.717477
+        unit: kN
+        rel_tol: 1.0e-06
+      base_shear:
+        value: 40.8
+        unit: kN
+        rel_tol: 1.0e-06
+      equivalent_weight:
+        value: 510.0
+        unit: kN
+        rel_tol: 1.0e-06
+      roof_joint_force:
+        value: 16.2127727
+        unit: kN
+        rel_tol: 1.0e-06
+- id: J-9101-one
+  title: 'One storey: the full weight counts'
+  kind: boundary
+  source: Worked out in Python apart from the engine, from the printed equations of GB 50005-2017 4.2.6 and 4.2.9
+  inputs:
+    seismic_coefficient: 0.16
+    storeys:
+    - weight: 150 kN
+      height: 3 m
+    storey: 1
+  expect:
+    no_warnings: true
+    results:
+      storey_shear:
+        value: 24.0
+        unit: kN
+        rel_tol: 1.0e-06
+      storey_force:
+        value: 24.0
+        unit: kN
+        rel_tol: 1.0e-06
+      base_shear:
+        value: 24.0
+        unit: kN
+        rel_tol: 1.0e-06
+      equivalent_weight:
+        value: 150.0
+        unit: kN
+        rel_tol: 1.0e-06
+      roof_joint_force:
+        value: 28.8
+        unit: kN
+        rel_tol: 1.0e-06
+- id: J-9101-no-storey
+  title: Third storey of two
+  kind: reject
+  source: There is none.
+  inputs:
+    seismic_coefficient: 0.16
+    storeys:
+    - weight: 200 kN
+      height: 3 m
+    - weight: 100 kN
+      height: 6 m
+    storey: 3
+  expect_error: out_of_scope
+- id: J-9101-order
+  title: Storeys from the top down
+  kind: reject
+  source: They must go up.
+  inputs:
+    seismic_coefficient: 0.16
+    storeys:
+    - weight: 100 kN
+      height: 6 m
+    - weight: 200 kN
+      height: 3 m
+    storey: 1
+  expect_error: out_of_scope

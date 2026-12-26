@@ -266,3 +266,57 @@ def test_wall_of_method_b_gains_from_load_and_closer_nails():
     assert loads == sorted(loads)
     nails = [strength(5, spacing) for spacing in (150, 100, 75, 50)]
     assert nails == sorted(nails)
+
+
+def test_clt_with_boards_one_way_is_a_solid_panel():
+    layers = [{"thickness": "40 mm", "along": 1, "modulus": "10000 MPa"} for _ in range(3)]
+    solid = _run("J-8301", layers=layers, moment="10 kN*m", bending_strength="13 MPa")
+    assert solid["stiffness"] == pytest.approx(10000 * 1000 * 120**3 / 12 / 1e9, rel=1e-9)
+    crossed = _run(
+        "J-8301", layers=[layers[0], layers[1] | {"along": 0}, layers[2]], moment="10 kN*m", bending_strength="13 MPa"
+    )
+    assert crossed["stiffness"] / solid["stiffness"] == pytest.approx(1 - 1 / 27, rel=1e-9)
+
+
+def test_forces_of_all_walls_and_storeys_add_up():
+    walls = [
+        {"length": "3 m", "stiffness": "2.6 kN/mm", "weight": 40},
+        {"length": "5 m", "stiffness": "3 kN/mm", "weight": 90},
+    ]
+    walls.append({"length": "4 m", "stiffness": "4.4 kN/mm", "weight": 60})
+    shares = [_run("J-8007", force="50 kN", walls=walls, wall=number) for number in (1, 2, 3)]
+    for name in ("force_by_area", "force_by_stiffness"):
+        assert sum(share[name] for share in shares) == pytest.approx(50.0, rel=1e-9)
+    storeys = [
+        {"weight": "250 kN", "height": "2.9 m"},
+        {"weight": "230 kN", "height": "5.7 m"},
+        {"weight": "90 kN", "height": "8.4 m"},
+    ]
+    levels = [_run("J-9101", seismic_coefficient=0.16, storeys=storeys, storey=number) for number in (1, 2, 3)]
+    assert sum(level["storey_force"] for level in levels) == pytest.approx(levels[0]["base_shear"], rel=1e-9)
+    assert levels[0]["storey_shear"] == pytest.approx(levels[0]["base_shear"], rel=1e-9)
+
+
+def test_vibration_span_grows_with_the_joist_and_glue():
+    floor = {"joist_spacing": "406 mm", "joist_width": "38 mm", "joist_modulus": "9700 MPa", "joist_mass": "4 kg/m"}
+    floor |= {"panel_thickness": "15.5 mm", "panel_density": "500 kg/m**3", "axial_along": "47 MN/m"}
+    floor |= {"bending_along": "0.63 kN*m**2/m", "bending_across": "2 kN*m**2/m"}
+    spans = [_run("J-9201", joist_depth=f"{depth} mm", **floor)["longest_span"] for depth in (140, 184, 235, 286)]
+    assert spans == sorted(spans)
+    assert _run("J-9201", joist_depth="235 mm", glued="yes", **floor)["longest_span"] > spans[2]
+
+
+def test_fire_on_a_column_is_never_kinder_with_moment_or_length():
+    column = {"grading": "glulam", "residual_width": "148 mm", "residual_depth": "148 mm", "compression": "60 kN"}
+    column |= {
+        "bending_strength_k": "28 MPa",
+        "compressive_strength_k": "24 MPa",
+        "modulus_k": "7900 MPa",
+        "wood": "glulam",
+    }
+    last = 0.0
+    for length in (1, 2, 3, 4, 5):
+        use = _run("J-9002", effective_length_depth=f"{length} m", **column)["utilization"]
+        assert use >= last
+        assert _run("J-9002", effective_length_depth=f"{length} m", moment="2 kN*m", **column)["utilization"] > use
+        last = use
