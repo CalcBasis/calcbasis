@@ -1,0 +1,314 @@
+calculation: mechanical/J-9401
+cases:
+- id: J-9401-V1
+  title: Friction pile of 300 mm
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of IS 2911 (Part 2) and IS 883:2016,
+    7.6
+  inputs:
+    load: 200 kN
+    shape: round
+    butt: 300 mm
+    tip: 180 mm
+    length: 8 m
+    carries_by: friction
+    compressive_strength: 7.8 MPa
+    modulus: 9000 MPa
+    driving_force: 350 kN
+    spacing: 950 mm
+  expect:
+    no_warnings: true
+    results:
+      stress:
+        value: 2.82942121
+        unit: MPa
+        rel_tol: 1.0e-06
+      permissible_stress:
+        value: 7.8
+        unit: MPa
+        rel_tol: 1.0e-06
+      capacity:
+        value: 551.349511
+        unit: kN
+        rel_tol: 1.0e-06
+      least_spacing:
+        value: 900.0
+        unit: mm
+        rel_tol: 1.0e-06
+      ordered_length:
+        value: 8.3
+        unit: m
+        rel_tol: 1.0e-06
+      sizes_met:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      driving_use:
+        value: 0.881675057
+        unit: '1'
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.881675057
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-9401-tip
+  title: Square pile on rock standing in water
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of IS 2911 (Part 2) and IS 883:2016,
+    7.6
+  inputs:
+    load: 90 kN
+    shape: square
+    butt: 300 mm
+    tip: 200 mm
+    length: 12 m
+    carries_by: tip
+    compressive_strength: 7.8 MPa
+    modulus: 9000 MPa
+    free_length: 4 m
+  expect:
+    no_warnings: true
+    results:
+      stress:
+        value: 2.25
+        unit: MPa
+        rel_tol: 1.0e-06
+      permissible_stress:
+        value: 6.35003016
+        unit: MPa
+        rel_tol: 1.0e-06
+      capacity:
+        value: 254.001206
+        unit: kN
+        rel_tol: 1.0e-06
+      least_spacing:
+        value: 1060.66017
+        unit: mm
+        rel_tol: 1.0e-06
+      ordered_length:
+        value: 12.6
+        unit: m
+        rel_tol: 1.0e-06
+      sizes_met:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.354329026
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-9401-least
+  title: Least sizes and spacing
+  kind: boundary
+  source: Worked out in Python apart from the engine, from the printed equations of IS 2911 (Part 2) and IS 883:2016,
+    7.6
+  inputs:
+    load: 80 kN
+    shape: round
+    butt: 300 mm
+    tip: 150 mm
+    length: 6 m
+    carries_by: tip
+    compressive_strength: 7.8 MPa
+    modulus: 9000 MPa
+    spacing: 750 mm
+  expect:
+    no_warnings: true
+    results:
+      stress:
+        value: 4.52707394
+        unit: MPa
+        rel_tol: 1.0e-06
+      permissible_stress:
+        value: 7.8
+        unit: MPa
+        rel_tol: 1.0e-06
+      capacity:
+        value: 137.837378
+        unit: kN
+        rel_tol: 1.0e-06
+      least_spacing:
+        value: 750.0
+        unit: mm
+        rel_tol: 1.0e-06
+      ordered_length:
+        value: 6.3
+        unit: m
+        rel_tol: 1.0e-06
+      sizes_met:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.580394094
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-9401-slender
+  title: Long free length
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of IS 2911 (Part 2) and IS 883:2016,
+    7.6
+  inputs:
+    load: 60 kN
+    shape: round
+    butt: 300 mm
+    tip: 200 mm
+    length: 14 m
+    carries_by: friction
+    compressive_strength: 9 MPa
+    modulus: 8000 MPa
+    free_length: 8 m
+  expect:
+    no_warnings: true
+    results:
+      stress:
+        value: 0.848826363
+        unit: MPa
+        rel_tol: 1.0e-06
+      permissible_stress:
+        value: 1.75762785
+        unit: MPa
+        rel_tol: 1.0e-06
+      capacity:
+        value: 124.239392
+        unit: kN
+        rel_tol: 1.0e-06
+      least_spacing:
+        value: 900.0
+        unit: mm
+        rel_tol: 1.0e-06
+      ordered_length:
+        value: 14.6
+        unit: m
+        rel_tol: 1.0e-06
+      sizes_met:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.482938617
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-9401-compaction
+  title: Thin piles that make sand denser
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of IS 2911 (Part 2) and IS 883:2016,
+    7.6
+  inputs:
+    load: 10 kN
+    shape: round
+    butt: 120 mm
+    tip: 90 mm
+    length: 3 m
+    carries_by: friction
+    purpose: compaction
+    compressive_strength: 6 MPa
+    modulus: 9000 MPa
+    spacing: 360 mm
+  expect:
+    no_warnings: true
+    results:
+      stress:
+        value: 0.884194128
+        unit: MPa
+        rel_tol: 1.0e-06
+      permissible_stress:
+        value: 6.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      capacity:
+        value: 67.8584013
+        unit: kN
+        rel_tol: 1.0e-06
+      least_spacing:
+        value: 360.0
+        unit: mm
+        rel_tol: 1.0e-06
+      ordered_length:
+        value: 3.3
+        unit: m
+        rel_tol: 1.0e-06
+      sizes_met:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.147365688
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-9401-poor
+  title: Thin, close and overloaded
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of IS 2911 (Part 2) and IS 883:2016,
+    7.6
+  inputs:
+    load: 250 kN
+    shape: round
+    butt: 250 mm
+    tip: 140 mm
+    length: 8 m
+    carries_by: tip
+    compressive_strength: 7.8 MPa
+    modulus: 9000 MPa
+    spacing: 500 mm
+  expect:
+    warnings:
+    - too_thin
+    - too_close
+    - overloaded
+    results:
+      stress:
+        value: 16.2403003
+        unit: MPa
+        rel_tol: 1.0e-06
+      permissible_stress:
+        value: 7.8
+        unit: MPa
+        rel_tol: 1.0e-06
+      capacity:
+        value: 120.071671
+        unit: kN
+        rel_tol: 1.0e-06
+      least_spacing:
+        value: 625.0
+        unit: mm
+        rel_tol: 1.0e-06
+      ordered_length:
+        value: 8.3
+        unit: m
+        rel_tol: 1.0e-06
+      sizes_met:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-06
+      utilization:
+        value: 2.08208978
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-9401-upside
+  title: Tip wider than the head
+  kind: reject
+  source: ''
+  inputs:
+    load: 100 kN
+    butt: 300 mm
+    tip: 320 mm
+    length: 8 m
+    carries_by: tip
+    compressive_strength: 7.8 MPa
+    modulus: 9000 MPa
+  expect_error: out_of_scope
+- id: J-9401-long
+  title: Free length above 50 sides
+  kind: reject
+  source: ''
+  inputs:
+    load: 100 kN
+    butt: 300 mm
+    tip: 200 mm
+    length: 8 m
+    carries_by: tip
+    compressive_strength: 7.8 MPa
+    modulus: 9000 MPa
+    free_length: 12 m
+  expect_error: out_of_scope

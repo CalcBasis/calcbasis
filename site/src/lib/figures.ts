@@ -55,6 +55,7 @@ export type FigureName = 'bolted-joint' | 'thread-profile' | 'fillet-section' | 
   | 'mason-dry-mix' | 'mason-lean' | 'mason-core' | 'mason-chases' | 'mason-corbel' | 'mason-span-limits' | 'mason-deep-shear' | 'mason-anchorage' | 'mason-prestress' | 'mason-panel-floor' | 'mason-weak-wall' | 'mason-earth-house' | 'mason-gap' | 'mason-fire-wall' | 'mason-belts'
   | 'mason-stone-cube' | 'mason-channel-wall' | 'mason-block-pad' | 'mason-ring-beam' | 'mason-module-section' | 'mason-filled-wall' | 'mason-aac-shear' | 'mason-sway-beam' | 'mason-adobe-rooms' | 'mason-survey-plan' | 'mason-edge-beam' | 'mason-push-out' | 'mason-tube-slice' | 'mason-point-load'
   | 'mason-chimney' | 'mason-chimney-hoops' | 'mason-chimney-bars' | 'mason-built-in-wall' | 'mason-burnt-wall' | 'mason-old-wall' | 'mason-core-shear' | 'mason-dome' | 'mason-dam-block'
+  | 'timber-test-curve' | 'timber-glulam-test' | 'timber-plate-test' | 'timber-tenon' | 'timber-glue-joints' | 'timber-stair' | 'timber-rotted-post' | 'timber-beam-channel' | 'timber-pile' | 'timber-pole' | 'timber-nailed-post' | 'timber-pole-stay' | 'timber-prop' | 'timber-post-wall'
   | 'mason-mortar-mix' | 'mason-prism' | 'mason-floor-ecc' | 'mason-cross-walls' | 'mason-parapet' | 'mason-panel-wind' | 'mason-shear-section' | 'mason-triangle' | 'mason-confined-load' | 'mason-tie-detail' | 'mason-wall-index' | 'mason-arch-ring' | 'mason-flat-arch' | 'mason-hinged-arch' | 'mason-seismic-pier' | 'mason-simple-plan' | 'mason-bands'
   | 'mason-stone' | 'mason-aac-block' | 'mason-joints' | 'mason-infill-ties' | 'mason-aac-panel' | 'mason-wall-plan' | 'mason-strong-storeys' | 'mason-cracked' | 'mason-jack-test' | 'mason-push-test' | 'mason-rebound' | 'mason-zone-scatter'
   | 'mason-portal' | 'mason-tipping' | 'mason-held-panel' | 'mason-flanged' | 'mason-link-beam' | 'mason-bar-lap' | 'mason-seismic-base' | 'mason-wall-bars' | 'mason-frame-base' | 'mason-frame-shear'
@@ -9017,6 +9018,76 @@ export const FIGURES: Record<string, FigureSpec> = {
     figure: 'mason-dam-block', title: 'Dam on its base',
     labels: { bt: 'b_t', b: 'b', h: 'h', hw: 'h_w', U: 'k_u', V: 'V', s1: 'σ_heel', s2: 'σ_toe' },
     caption: 'Water pushes from the left and lifts from below.',
+  },
+  'mechanical/J-5008': {
+    figure: 'timber-test-curve', title: 'Test results and the value that counts',
+    labels: { fk: 'f_k', m: 'm', ks: 'S' },
+    caption: 'The characteristic value lies k standard deviations below the mean.',
+  },
+  'mechanical/J-5009': {
+    figure: 'timber-glulam-test', title: 'Bending test of a whole beam',
+    labels: { h: 'h', ft: 'f_tlk', fj: 'f_mjk', fm: 'f_mk' },
+    caption: 'The outer boards and their finger joints decide the bending strength.',
+  },
+  'mechanical/J-7106': {
+    figure: 'timber-plate-test', title: 'Load on a truss plate at two angles',
+    labels: { a: 'α', b: 'β', n: 'n_r' },
+    caption: 'One angle is measured from the grain, the other from the long axis of the plate.',
+  },
+  'mechanical/J-7601': {
+    figure: 'timber-tenon', title: 'Dovetail tenon in a post',
+    labels: { b1: 'b_1', b2: 'b_2', l: 'l', T: 'T', h: 'h', H: 'H', V: 'V' },
+    caption: 'Left the plan, right the side view. The flanks hold the pull.',
+  },
+  'mechanical/J-7602': {
+    figure: 'timber-glue-joints', title: 'Finger joint and scarf',
+    labels: { N: 'N', lj: 'l_j', p: 'p', bt: 'b_t', n: 'n' },
+    caption: 'The blunt finger tips take away a part of the section.',
+  },
+  'mechanical/J-8502': {
+    figure: 'timber-stair', title: 'Stringer and tread of a stair',
+    labels: { g: 'g_s', r: 'r_s', B: 'B', t: 't', h: 'h', Q: 'Q', a: 'α' },
+    caption: 'The tread spans between two stringers.',
+  },
+  'mechanical/J-9305': {
+    figure: 'timber-rotted-post', title: 'Post with a rotted foot and heart',
+    labels: { N: 'N', hr: 'h_r', H: 'H', D: 'D', ds: 'd_s', di: 'd_i', dc: 'd_c' },
+    caption: 'Only the light ring of sound wood still carries load.',
+  },
+  'mechanical/J-9306': {
+    figure: 'timber-beam-channel', title: 'Channel bolted below a timber beam',
+    labels: { M: 'M_2', a: 'a', b: 'b', h: 'h', hs: 'h_s' },
+    caption: 'Steel and wood bend together and share the moment by their stiffness.',
+  },
+  'mechanical/J-9401': {
+    figure: 'timber-pile', title: 'Timber piles below a cap',
+    labels: { P: 'P', db: 'd_b', dt: 'd_t', L: 'L', s: 's' },
+    caption: 'The thick end is the head, and the thin end goes into the ground first.',
+  },
+  'mechanical/J-9402': {
+    figure: 'timber-pole', title: 'Wind on a pole and its wires',
+    labels: { H: 'H', DG: 'D_G', DT: 'D_T', Pw: 'P', Pc: 'P_c', L: 'L_i' },
+    caption: 'The wind on the wires pulls at the top, where it has the longest arm.',
+  },
+  'mechanical/J-9403': {
+    figure: 'timber-nailed-post', title: 'Post nailed together from boards',
+    labels: { F: 'F', hF: 'h_F', w: 'w', bf: 'b_f', tf: 't_f', hw: 'h_w', tw: 't_w', s: 's_n' },
+    caption: 'The nails pass the shear from the web to the flanges.',
+  },
+  'mechanical/J-9404': {
+    figure: 'timber-pole-stay', title: 'Stay that holds a pole',
+    labels: { F: 'F_h', T: 'T', N: 'N', hs: 'h_s', a: 'a', b: 'β', Dt: 'D_t' },
+    caption: 'The stay holds the level force and presses the pole down.',
+  },
+  'mechanical/J-9405': {
+    figure: 'timber-prop', title: 'Timber props below a slab',
+    labels: { q: 'q', s: 's_x', d: 'd', l: 'l_0', N: 'N' },
+    caption: 'Every prop carries the area halfway to its neighbours.',
+  },
+  'mechanical/J-9406': {
+    figure: 'timber-post-wall', title: 'Posts and planks that hold soil',
+    labels: { H: 'H', q: 'q', pb: 'p_b', f: 'f', t: 't', d: 'd', s: 's' },
+    caption: 'The lowest plank gets the largest pressure.',
   },
   'mechanical/K-8006': {
     figure: 'crane-center-pivot', title: 'Upper part on rollers',

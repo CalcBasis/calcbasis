@@ -1,0 +1,294 @@
+calculation: mechanical/J-9402
+cases:
+- id: J-9402-V1
+  title: Pole of 7.5 m with four wires over 50 m
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of IS 5978:1970, 8.2 to 8.6, as
+    added loads along the pole; the weakest section by a finer search
+  inputs:
+    height: 7.5 m
+    ground_diameter: 240 mm
+    top_diameter: 160 mm
+    wind_pressure: 0.75 kPa
+    wires:
+    - height: 7.3 m
+      wind: 3.5 N/m
+      number: 2
+    - height: 6.9 m
+      wind: 3.5 N/m
+      number: 2
+    span_left: 50 m
+    span_right: 50 m
+    rupture: 60 MPa
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.2331755
+        unit: '1'
+        rel_tol: 0.0001
+      safety_ground:
+        value: 10.7215381
+        unit: '1'
+        rel_tol: 1.0e-06
+      safety_critical:
+        value: 10.7215381
+        unit: '1'
+        rel_tol: 0.0001
+      moment:
+        value: 7.595
+        unit: kN*m
+        rel_tol: 1.0e-06
+      pole_moment:
+        value: 2.625
+        unit: kN*m
+        rel_tol: 1.0e-06
+      wire_moment:
+        value: 4.97
+        unit: kN*m
+        rel_tol: 1.0e-06
+      resistance:
+        value: 81.4300816
+        unit: kN*m
+        rel_tol: 1.0e-06
+      needed_load:
+        value: 2.75181159
+        unit: kN
+        rel_tol: 1.0e-06
+      pole_load:
+        value: 11.8014611
+        unit: kN
+        rel_tol: 1.0e-06
+      pole_class:
+        value: 7.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      critical_height:
+        value: 0.0
+        unit: m
+        abs_tol: 1.0e-06
+- id: J-9402-taper
+  title: Strong taper, weakest section above the ground
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of IS 5978:1970, 8.2 to 8.6, as
+    added loads along the pole; the weakest section by a finer search
+  inputs:
+    height: 9 m
+    ground_diameter: 300 mm
+    top_diameter: 130 mm
+    wind_pressure: 0.5 kPa
+    wires:
+    - height: 8.9 m
+      wind: 5 N/m
+      number: 3
+    span_left: 60 m
+    span_right: 50 m
+    rupture: 55 MPa
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.194042606
+        unit: '1'
+        rel_tol: 0.0001
+      safety_ground:
+        value: 14.7822088
+        unit: '1'
+        rel_tol: 1.0e-06
+      safety_critical:
+        value: 12.8837684
+        unit: '1'
+        rel_tol: 0.0001
+      moment:
+        value: 9.8625
+        unit: kN*m
+        rel_tol: 1.0e-06
+      pole_moment:
+        value: 2.52
+        unit: kN*m
+        rel_tol: 1.0e-06
+      wire_moment:
+        value: 7.3425
+        unit: kN*m
+        rel_tol: 1.0e-06
+      resistance:
+        value: 145.789534
+        unit: kN*m
+        rel_tol: 1.0e-06
+      needed_load:
+        value: 2.93526786
+        unit: kN
+        rel_tol: 1.0e-06
+      pole_load:
+        value: 17.3558969
+        unit: kN
+        rel_tol: 1.0e-06
+      pole_class:
+        value: 7.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-9402-weak
+  title: Thin pole and long spans
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of IS 5978:1970, 8.2 to 8.6, as
+    added loads along the pole; the weakest section by a finer search
+  inputs:
+    height: 9 m
+    ground_diameter: 200 mm
+    top_diameter: 130 mm
+    wind_pressure: 1 kPa
+    wires:
+    - height: 8.8 m
+      wind: 16 N/m
+      number: 8
+    span_left: 80 m
+    span_right: 80 m
+    rupture: 50 MPa
+    safety: 3
+  expect:
+    warnings:
+    - too_weak
+    - beyond_classes
+    results:
+      utilization:
+        value: 7.20032241
+        unit: '1'
+        rel_tol: 0.0001
+      safety_ground:
+        value: 0.416648009
+        unit: '1'
+        rel_tol: 1.0e-06
+      safety_critical:
+        value: 0.416648009
+        unit: '1'
+        rel_tol: 0.0001
+      moment:
+        value: 94.252
+        unit: kN*m
+        rel_tol: 1.0e-06
+      pole_moment:
+        value: 4.14
+        unit: kN*m
+        rel_tol: 1.0e-06
+      wire_moment:
+        value: 90.112
+        unit: kN*m
+        rel_tol: 1.0e-06
+      resistance:
+        value: 39.2699082
+        unit: kN*m
+        rel_tol: 1.0e-06
+      needed_load:
+        value: 33.6614286
+        unit: kN
+        rel_tol: 1.0e-06
+      pole_load:
+        value: 4.67498907
+        unit: kN
+        rel_tol: 1.0e-06
+      pole_class:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-06
+      critical_height:
+        value: 0.0
+        unit: m
+        abs_tol: 1.0e-06
+- id: J-9402-even
+  title: Even pole, where the ground is the weakest section
+  kind: boundary
+  source: Worked out in Python apart from the engine, from the printed equations of IS 5978:1970, 8.2 to 8.6, as
+    added loads along the pole; the weakest section by a finer search
+  inputs:
+    height: 8 m
+    ground_diameter: 200 mm
+    top_diameter: 200 mm
+    wind_pressure: 0.4 kPa
+    wires:
+    - height: 8 m
+      wind: 4 N/m
+      number: 2
+    span_left: 40 m
+    span_right: 40 m
+    rupture: 60 MPa
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.226353697
+        unit: '1'
+        rel_tol: 0.0001
+      safety_ground:
+        value: 11.0446617
+        unit: '1'
+        rel_tol: 1.0e-06
+      safety_critical:
+        value: 11.0446617
+        unit: '1'
+        rel_tol: 0.0001
+      moment:
+        value: 4.26666667
+        unit: kN*m
+        rel_tol: 1.0e-06
+      pole_moment:
+        value: 1.70666667
+        unit: kN*m
+        rel_tol: 1.0e-06
+      wire_moment:
+        value: 2.56
+        unit: kN*m
+        rel_tol: 1.0e-06
+      resistance:
+        value: 47.1238898
+        unit: kN*m
+        rel_tol: 1.0e-06
+      needed_load:
+        value: 1.44144144
+        unit: kN
+        rel_tol: 1.0e-06
+      pole_load:
+        value: 6.36809322
+        unit: kN
+        rel_tol: 1.0e-06
+      pole_class:
+        value: 7.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      critical_height:
+        value: 0.0
+        unit: m
+        abs_tol: 1.0e-06
+- id: J-9402-above
+  title: Wire above the pole
+  kind: reject
+  source: ''
+  inputs:
+    height: 7.5 m
+    ground_diameter: 240 mm
+    top_diameter: 160 mm
+    wind_pressure: 0.75 kPa
+    wires:
+    - height: 8 m
+      wind: 3.5 N/m
+      number: 2
+    span_left: 50 m
+    span_right: 50 m
+    rupture: 60 MPa
+  expect_error: out_of_scope
+- id: J-9402-upside
+  title: Pole thicker at the top
+  kind: reject
+  source: ''
+  inputs:
+    height: 7.5 m
+    ground_diameter: 240 mm
+    top_diameter: 260 mm
+    wind_pressure: 0.75 kPa
+    wires:
+    - height: 7.3 m
+      wind: 3.5 N/m
+      number: 2
+    span_left: 50 m
+    span_right: 50 m
+    rupture: 60 MPa
+  expect_error: out_of_scope

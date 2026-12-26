@@ -1,0 +1,321 @@
+calculation: mechanical/J-5009
+cases:
+- id: J-5009-V1
+  title: Thirty beams 450 mm deep, with shear tests
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of GB/T 50708-2012, Annex D
+  inputs:
+    method: beams
+    depth: 450 mm
+    bending:
+    - strength: 38.2 MPa
+    - strength: 41.5 MPa
+    - strength: 36.7 MPa
+    - strength: 43.9 MPa
+    - strength: 40.1 MPa
+    - strength: 39.4 MPa
+    - strength: 44.6 MPa
+    - strength: 37.8 MPa
+    - strength: 42.2 MPa
+    - strength: 40.8 MPa
+    - strength: 35.9 MPa
+    - strength: 43.1 MPa
+    - strength: 39.0 MPa
+    - strength: 41.9 MPa
+    - strength: 38.6 MPa
+    - strength: 38.9 MPa
+    - strength: 42.2 MPa
+    - strength: 37.4 MPa
+    - strength: 44.6 MPa
+    - strength: 40.8 MPa
+    - strength: 40.1 MPa
+    - strength: 45.3 MPa
+    - strength: 38.5 MPa
+    - strength: 42.9 MPa
+    - strength: 41.5 MPa
+    - strength: 36.6 MPa
+    - strength: 43.8 MPa
+    - strength: 39.7 MPa
+    - strength: 42.6 MPa
+    - strength: 39.3 MPa
+    moduli:
+    - modulus: 10800 MPa
+    - modulus: 11200 MPa
+    - modulus: 10950 MPa
+    - modulus: 11400 MPa
+    shear:
+    - strength: 5.8 MPa
+    - strength: 6.1 MPa
+    - strength: 5.5 MPa
+    - strength: 6.4 MPa
+    - strength: 5.9 MPa
+    - strength: 6.2 MPa
+    - strength: 5.7 MPa
+    - strength: 6.0 MPa
+    - strength: 6.3 MPa
+    - strength: 5.6 MPa
+    species_group: SZ2
+  expect:
+    no_warnings: true
+    results:
+      least_shear:
+        value: 4.1
+        unit: MPa
+        rel_tol: 1.0e-06
+      depth_factor:
+        value: 0.955948078
+        unit: '1'
+        rel_tol: 1.0e-06
+      bending_strength:
+        value: 34.17973
+        unit: MPa
+        rel_tol: 1.0e-06
+      mean_modulus:
+        value: 11087.5
+        unit: MPa
+        rel_tol: 1.0e-06
+      shear_strength:
+        value: 5.31308302
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: J-5009-limit
+  title: Beams of 300 mm, where the factor for the depth is 1
+  kind: boundary
+  source: Worked out in Python apart from the engine, from the printed equations of GB/T 50708-2012, Annex D
+  inputs:
+    method: beams
+    depth: 300 mm
+    bending:
+    - strength: 38.2 MPa
+    - strength: 41.5 MPa
+    - strength: 36.7 MPa
+    - strength: 43.9 MPa
+    - strength: 40.1 MPa
+    - strength: 39.4 MPa
+    - strength: 44.6 MPa
+    - strength: 37.8 MPa
+    - strength: 42.2 MPa
+    - strength: 40.8 MPa
+    - strength: 35.9 MPa
+    - strength: 43.1 MPa
+    - strength: 39.0 MPa
+    - strength: 41.9 MPa
+    - strength: 38.6 MPa
+    - strength: 38.9 MPa
+    - strength: 42.2 MPa
+    - strength: 37.4 MPa
+    - strength: 44.6 MPa
+    - strength: 40.8 MPa
+    - strength: 40.1 MPa
+    - strength: 45.3 MPa
+    - strength: 38.5 MPa
+    - strength: 42.9 MPa
+    - strength: 41.5 MPa
+    - strength: 36.6 MPa
+    - strength: 43.8 MPa
+    - strength: 39.7 MPa
+    - strength: 42.6 MPa
+    - strength: 39.3 MPa
+    species_group: SZ3
+  expect:
+    no_warnings: true
+    results:
+      least_shear:
+        value: 4.1
+        unit: MPa
+        rel_tol: 1.0e-06
+      depth_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      bending_strength:
+        value: 35.7547975
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: J-5009-boards
+  title: Boards with 18 MPa tensile strength
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of GB/T 50708-2012, Annex D
+  inputs:
+    method: boards
+    species_group: SZ3
+    board_tension: 18 MPa
+    board_modulus: 10500 MPa
+    finger_strength: 37 MPa
+  expect:
+    no_warnings: true
+    results:
+      least_shear:
+        value: 4.1
+        unit: MPa
+        rel_tol: 1.0e-06
+      bending_strength:
+        value: 30.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      mean_modulus:
+        value: 11025.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      finger_needed:
+        value: 36.0
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: J-5009-weak
+  title: Finger joints and shear below the limits
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of GB/T 50708-2012, Annex D
+  inputs:
+    method: boards
+    shear:
+    - strength: 4.0 MPa
+    - strength: 4.4 MPa
+    - strength: 4.2 MPa
+    - strength: 4.6 MPa
+    - strength: 4.1 MPa
+    - strength: 4.3 MPa
+    - strength: 4.5 MPa
+    - strength: 4.0 MPa
+    - strength: 4.2 MPa
+    - strength: 4.4 MPa
+    species_group: SZ1
+    board_tension: 22 MPa
+    board_modulus: 11500 MPa
+    finger_strength: 38 MPa
+  expect:
+    warnings:
+    - finger_joints_weak
+    - shear_too_low
+    results:
+      least_shear:
+        value: 4.5
+        unit: MPa
+        rel_tol: 1.0e-06
+      bending_strength:
+        value: 35.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      mean_modulus:
+        value: 12075.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      finger_needed:
+        value: 42.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      shear_strength:
+        value: 3.83716902
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: J-5009-few
+  title: Only 29 beams
+  kind: reject
+  source: ''
+  inputs:
+    method: beams
+    bending:
+    - strength: 38.2 MPa
+    - strength: 41.5 MPa
+    - strength: 36.7 MPa
+    - strength: 43.9 MPa
+    - strength: 40.1 MPa
+    - strength: 39.4 MPa
+    - strength: 44.6 MPa
+    - strength: 37.8 MPa
+    - strength: 42.2 MPa
+    - strength: 40.8 MPa
+    - strength: 35.9 MPa
+    - strength: 43.1 MPa
+    - strength: 39.0 MPa
+    - strength: 41.9 MPa
+    - strength: 38.6 MPa
+    - strength: 38.9 MPa
+    - strength: 42.2 MPa
+    - strength: 37.4 MPa
+    - strength: 44.6 MPa
+    - strength: 40.8 MPa
+    - strength: 40.1 MPa
+    - strength: 45.3 MPa
+    - strength: 38.5 MPa
+    - strength: 42.9 MPa
+    - strength: 41.5 MPa
+    - strength: 36.6 MPa
+    - strength: 43.8 MPa
+    - strength: 39.7 MPa
+    - strength: 42.6 MPa
+    depth: 450 mm
+  expect_error: out_of_scope
+- id: J-5009-shallow
+  title: Beams of 250 mm
+  kind: reject
+  source: ''
+  inputs:
+    method: beams
+    bending: &id001
+    - strength: 38.2 MPa
+    - strength: 41.5 MPa
+    - strength: 36.7 MPa
+    - strength: 43.9 MPa
+    - strength: 40.1 MPa
+    - strength: 39.4 MPa
+    - strength: 44.6 MPa
+    - strength: 37.8 MPa
+    - strength: 42.2 MPa
+    - strength: 40.8 MPa
+    - strength: 35.9 MPa
+    - strength: 43.1 MPa
+    - strength: 39.0 MPa
+    - strength: 41.9 MPa
+    - strength: 38.6 MPa
+    - strength: 38.9 MPa
+    - strength: 42.2 MPa
+    - strength: 37.4 MPa
+    - strength: 44.6 MPa
+    - strength: 40.8 MPa
+    - strength: 40.1 MPa
+    - strength: 45.3 MPa
+    - strength: 38.5 MPa
+    - strength: 42.9 MPa
+    - strength: 41.5 MPa
+    - strength: 36.6 MPa
+    - strength: 43.8 MPa
+    - strength: 39.7 MPa
+    - strength: 42.6 MPa
+    - strength: 39.3 MPa
+    depth: 250 mm
+  expect_error: out_of_scope
+- id: J-5009-no_depth
+  title: Beams without their depth
+  kind: reject
+  source: ''
+  inputs:
+    method: beams
+    bending: *id001
+  expect_error: missing_input
+- id: J-5009-no_modulus
+  title: Boards without their stiffness
+  kind: reject
+  source: ''
+  inputs:
+    method: boards
+    board_tension: 20 MPa
+  expect_error: missing_input
+- id: J-5009-few_shear
+  title: Nine shear tests
+  kind: reject
+  source: ''
+  inputs:
+    method: beams
+    bending: *id001
+    depth: 450 mm
+    shear:
+    - strength: 5.8 MPa
+    - strength: 6.1 MPa
+    - strength: 5.5 MPa
+    - strength: 6.4 MPa
+    - strength: 5.9 MPa
+    - strength: 6.2 MPa
+    - strength: 5.7 MPa
+    - strength: 6.0 MPa
+    - strength: 6.3 MPa
+  expect_error: out_of_scope

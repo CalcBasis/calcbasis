@@ -1,0 +1,317 @@
+calculation: mechanical/J-9305
+cases:
+- id: J-9305-V1
+  title: Post of 300 mm rotted 30 mm deep over the lowest 0.8 m
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of GB/T 50165-2020, 7.4 and GB
+    50005-2017, 5.1.4
+  inputs:
+    load: 120 kN
+    diameter: 300 mm
+    surface_rot: 30 mm
+    hollow: 0 mm
+    effective_length: 3.6 m
+    post_height: 3.6 m
+    rot_height: 0.8 m
+    compressive_strength: 10 MPa
+    wood: other_sawn
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.490793444
+        unit: '1'
+        rel_tol: 1.0e-06
+      capacity:
+        value: 244.502043
+        unit: kN
+        rel_tol: 1.0e-06
+      share_left:
+        value: 0.534123868
+        unit: '1'
+        rel_tol: 1.0e-06
+      area:
+        value: 45238.9342
+        unit: mm**2
+        rel_tol: 1.0e-06
+      slenderness:
+        value: 60.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      factor:
+        value: 0.540468178
+        unit: '1'
+        rel_tol: 1.0e-06
+      new_foot:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      filled_heart:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      plain_patch:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-9305-hollow
+  title: Hollow heart of 120 mm
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of GB/T 50165-2020, 7.4 and GB
+    50005-2017, 5.1.4
+  inputs:
+    load: 150 kN
+    diameter: 280 mm
+    surface_rot: 10 mm
+    hollow: 120 mm
+    effective_length: 4 m
+    post_height: 4 m
+    crack_depth: 60 mm
+    compressive_strength: 10 MPa
+    wood: strong
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.534564411
+        unit: '1'
+        rel_tol: 1.0e-06
+      capacity:
+        value: 280.602294
+        unit: kN
+        rel_tol: 1.0e-06
+      share_left:
+        value: 0.68880502
+        unit: '1'
+        rel_tol: 1.0e-06
+      area:
+        value: 41783.1823
+        unit: mm**2
+        rel_tol: 1.0e-06
+      slenderness:
+        value: 55.8744237
+        unit: '1'
+        rel_tol: 1.0e-06
+      factor:
+        value: 0.67156755
+        unit: '1'
+        rel_tol: 1.0e-06
+      new_foot:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      filled_heart:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      plain_patch:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-9305-limits
+  title: Rot, crack and shell exactly at their limits
+  kind: boundary
+  source: Worked out in Python apart from the engine, from the printed equations of GB/T 50165-2020, 7.4 and GB
+    50005-2017, 5.1.4
+  inputs:
+    load: 60 kN
+    diameter: 300 mm
+    surface_rot: 0 mm
+    hollow: 200 mm
+    effective_length: 4 m
+    post_height: 4 m
+    rot_height: 1.0 m
+    crack_depth: 100 mm
+    compressive_strength: 10 MPa
+    wood: other_sawn
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.223849684
+        unit: '1'
+        rel_tol: 1.0e-06
+      capacity:
+        value: 268.03701
+        unit: kN
+        rel_tol: 1.0e-06
+      share_left:
+        value: 0.633938113
+        unit: '1'
+        rel_tol: 1.0e-06
+      area:
+        value: 39269.9082
+        unit: mm**2
+        rel_tol: 1.0e-06
+      slenderness:
+        value: 44.3760157
+        unit: '1'
+        rel_tol: 1.0e-06
+      factor:
+        value: 0.682550641
+        unit: '1'
+        rel_tol: 1.0e-06
+      new_foot:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      filled_heart:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      plain_patch:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-9305-bad
+  title: Thin shell, high rot, deep crack and too much load
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of GB/T 50165-2020, 7.4 and GB
+    50005-2017, 5.1.4
+  inputs:
+    load: 400 kN
+    diameter: 300 mm
+    surface_rot: 30 mm
+    hollow: 180 mm
+    effective_length: 4.5 m
+    post_height: 4.5 m
+    rot_height: 1.5 m
+    crack_depth: 120 mm
+    compressive_strength: 10 MPa
+    wood: other_sawn
+  expect:
+    warnings:
+    - overloaded
+    - rot_too_high
+    - thin_shell
+    - deep_crack
+    results:
+      utilization:
+        value: 3.73937862
+        unit: '1'
+        rel_tol: 1.0e-06
+      capacity:
+        value: 106.969644
+        unit: kN
+        rel_tol: 1.0e-06
+      share_left:
+        value: 0.28
+        unit: '1'
+        rel_tol: 1.0e-06
+      area:
+        value: 19792.0337
+        unit: mm**2
+        rel_tol: 1.0e-06
+      slenderness:
+        value: 60.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      factor:
+        value: 0.540468178
+        unit: '1'
+        rel_tol: 1.0e-06
+      new_foot:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-06
+      filled_heart:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-06
+      plain_patch:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-06
+- id: J-9305-glulam
+  title: Slender glulam post
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of GB/T 50165-2020, 7.4 and GB
+    50005-2017, 5.1.4
+  inputs:
+    load: 40 kN
+    diameter: 200 mm
+    surface_rot: 10 mm
+    effective_length: 5 m
+    post_height: 5 m
+    compressive_strength: 17 MPa
+    wood: glulam
+    modulus_k: 8000 MPa
+    compressive_strength_k: 24 MPa
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.363146596
+        unit: '1'
+        rel_tol: 1.0e-06
+      capacity:
+        value: 110.148355
+        unit: kN
+        rel_tol: 1.0e-06
+      share_left:
+        value: 0.6561
+        unit: '1'
+        rel_tol: 1.0e-06
+      area:
+        value: 25446.9005
+        unit: mm**2
+        rel_tol: 1.0e-06
+      slenderness:
+        value: 111.111111
+        unit: '1'
+        rel_tol: 1.0e-06
+      factor:
+        value: 0.254620989
+        unit: '1'
+        rel_tol: 1.0e-06
+      new_foot:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      filled_heart:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      plain_patch:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-9305-gone
+  title: No sound wood left
+  kind: reject
+  source: ''
+  inputs:
+    load: 100 kN
+    diameter: 300 mm
+    effective_length: 4 m
+    post_height: 4 m
+    compressive_strength: 10 MPa
+    wood: strong
+    surface_rot: 60 mm
+    hollow: 180 mm
+  expect_error: out_of_scope
+- id: J-9305-above
+  title: Rot higher than the post
+  kind: reject
+  source: ''
+  inputs:
+    load: 100 kN
+    diameter: 300 mm
+    effective_length: 4 m
+    post_height: 4 m
+    compressive_strength: 10 MPa
+    wood: strong
+    rot_height: 5 m
+  expect_error: out_of_scope
+- id: J-9305-no_modulus
+  title: Glulam without its modulus
+  kind: reject
+  source: ''
+  inputs:
+    load: 100 kN
+    diameter: 300 mm
+    effective_length: 4 m
+    post_height: 4 m
+    compressive_strength: 10 MPa
+    wood: glulam
+  expect_error: missing_input

@@ -1,0 +1,231 @@
+calculation: mechanical/J-8502
+cases:
+- id: J-8502-V1
+  title: House stair of 0.9 m with 14 steps
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from plain statics
+  inputs:
+    load: 3 kPa
+    single_load: 2.25 kN
+    dead_load: 0.5 kPa
+    width: 0.9 m
+    going: 260 mm
+    rise: 175 mm
+    steps: 14
+    tread_depth: 290 mm
+    tread_thickness: 40 mm
+    stringer_width: 60 mm
+    stringer_depth: 240 mm
+    bending_strength: 11 MPa
+    shear_strength: 1.2 MPa
+    modulus: 9000 MPa
+  expect:
+    no_warnings: true
+    results:
+      tread_bending:
+        value: 6.71654095
+        unit: MPa
+        rel_tol: 1.0e-06
+      tread_shear:
+        value: 0.298512931
+        unit: MPa
+        rel_tol: 1.0e-06
+      tread_deflection:
+        value: 1.74804107
+        unit: mm
+        rel_tol: 1.0e-06
+      stringer_bending:
+        value: 4.52867187
+        unit: MPa
+        rel_tol: 1.0e-06
+      stringer_shear:
+        value: 0.247709717
+        unit: MPa
+        rel_tol: 1.0e-06
+      stringer_deflection:
+        value: 4.81114341
+        unit: mm
+        rel_tol: 1.0e-06
+      pitch:
+        value: 33.943587
+        unit: deg
+        rel_tol: 1.0e-06
+      step_measure:
+        value: 610.0
+        unit: mm
+        rel_tol: 1.0e-06
+      reaction:
+        value: 2.8665
+        unit: kN
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.610594632
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-8502-wide
+  title: Wide stair with thin treads
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from plain statics
+  inputs:
+    load: 5.25 kPa
+    single_load: 3 kN
+    dead_load: 0.7 kPa
+    load_factor: 1.4
+    width: 1.5 m
+    going: 280 mm
+    rise: 165 mm
+    steps: 12
+    tread_depth: 300 mm
+    tread_thickness: 35 mm
+    stringer_width: 80 mm
+    stringer_depth: 220 mm
+    bending_strength: 11 MPa
+    shear_strength: 1.2 MPa
+    modulus: 9000 MPa
+    deflection_ratio: 300
+  expect:
+    warnings:
+    - overloaded
+    results:
+      tread_bending:
+        value: 19.2673469
+        unit: MPa
+        rel_tol: 1.0e-06
+      tread_shear:
+        value: 0.449571429
+        unit: MPa
+        rel_tol: 1.0e-06
+      tread_deflection:
+        value: 16.5751249
+        unit: mm
+        rel_tol: 1.0e-06
+      stringer_bending:
+        value: 9.75849174
+        unit: MPa
+        rel_tol: 1.0e-06
+      stringer_shear:
+        value: 0.550479021
+        unit: MPa
+        rel_tol: 1.0e-06
+      stringer_deflection:
+        value: 9.6106358
+        unit: mm
+        rel_tol: 1.0e-06
+      pitch:
+        value: 30.5102374
+        unit: deg
+        rel_tol: 1.0e-06
+      step_measure:
+        value: 610.0
+        unit: mm
+        rel_tol: 1.0e-06
+      reaction:
+        value: 7.497
+        unit: kN
+        rel_tol: 1.0e-06
+      utilization:
+        value: 3.31502499
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-8502-even
+  title: No single load, tread as deep as the going
+  kind: boundary
+  source: Worked out in Python apart from the engine, from plain statics
+  inputs:
+    load: 4 kPa
+    single_load: 0 kN
+    dead_load: 0.5 kPa
+    width: 1 m
+    going: 250 mm
+    rise: 180 mm
+    steps: 10
+    tread_depth: 250 mm
+    tread_thickness: 45 mm
+    stringer_width: 60 mm
+    stringer_depth: 260 mm
+    bending_strength: 11 MPa
+    shear_strength: 1.2 MPa
+    modulus: 9000 MPa
+  expect:
+    no_warnings: true
+    results:
+      tread_bending:
+        value: 1.66666667
+        unit: MPa
+        rel_tol: 1.0e-06
+      tread_shear:
+        value: 0.075
+        unit: MPa
+        rel_tol: 1.0e-06
+      tread_deflection:
+        value: 0.591268152
+        unit: mm
+        rel_tol: 1.0e-06
+      stringer_bending:
+        value: 2.60031435
+        unit: MPa
+        rel_tol: 1.0e-06
+      stringer_shear:
+        value: 0.219465417
+        unit: MPa
+        rel_tol: 1.0e-06
+      stringer_deflection:
+        value: 1.22962836
+        unit: mm
+        rel_tol: 1.0e-06
+      pitch:
+        value: 35.7538873
+        unit: deg
+        rel_tol: 1.0e-06
+      step_measure:
+        value: 610.0
+        unit: mm
+        rel_tol: 1.0e-06
+      reaction:
+        value: 2.8125
+        unit: kN
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.236392214
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-8502-gap
+  title: Tread less deep than the going
+  kind: reject
+  source: ''
+  inputs:
+    load: 3 kPa
+    single_load: 2 kN
+    dead_load: 0.5 kPa
+    width: 0.9 m
+    going: 260 mm
+    rise: 175 mm
+    steps: 14
+    tread_depth: 240 mm
+    tread_thickness: 40 mm
+    stringer_width: 60 mm
+    stringer_depth: 240 mm
+    bending_strength: 11 MPa
+    shear_strength: 1.2 MPa
+    modulus: 9000 MPa
+  expect_error: out_of_scope
+- id: J-8502-half_step
+  title: Half a step
+  kind: reject
+  source: ''
+  inputs:
+    load: 3 kPa
+    single_load: 2 kN
+    dead_load: 0.5 kPa
+    width: 0.9 m
+    going: 260 mm
+    rise: 175 mm
+    steps: 13.5
+    tread_depth: 290 mm
+    tread_thickness: 40 mm
+    stringer_width: 60 mm
+    stringer_depth: 240 mm
+    bending_strength: 11 MPa
+    shear_strength: 1.2 MPa
+    modulus: 9000 MPa
+  expect_error: out_of_scope
