@@ -1,0 +1,176 @@
+calculation: mechanical/H-5005
+cases:
+- id: H-5005-V1
+  title: Chilled water pipe DN 200
+  kind: hand_calculation
+  source: With δ_0 the resistances give 28.0 °C at the surface; then K = 1.3.
+  inputs:
+    body: pipe
+    pipe_diameter: 219 mm
+    medium_temperature: 7 degC
+    ambient_temperature: 33 degC
+    dew_point: 27.7 degC
+    conductivity: 0.036 W/(m*K)
+    correction: 1.3
+  expect:
+    no_warnings: true
+    results:
+      used_dew_point:
+        value: 27.7
+        unit: degC
+        rel_tol: 1.0e-06
+      design_surface:
+        value: 28.0
+        unit: degC
+        rel_tol: 1.0e-06
+      basic_thickness:
+        value: 17.276286
+        unit: mm
+        rel_tol: 1.0e-06
+      thickness:
+        value: 22.4591717
+        unit: mm
+        rel_tol: 1.0e-06
+      rounded_thickness:
+        value: 30.0
+        unit: mm
+        rel_tol: 1.0e-06
+      surface_temperature:
+        value: 29.9902673
+        unit: degC
+        rel_tol: 1.0e-06
+      heat_flux:
+        value: -24.502234
+        unit: W/m**2
+        rel_tol: 1.0e-06
+      line_loss:
+        value: -21.4763147
+        unit: W/m
+        rel_tol: 1.0e-06
+- id: H-5005-V2
+  title: Flat wall
+  kind: hand_calculation
+  source: δ_0 = 0.036/8.141·21/5.
+  inputs:
+    body: flat
+    medium_temperature: 7 degC
+    ambient_temperature: 33 degC
+    dew_point: 27.7 degC
+    conductivity: 0.036 W/(m*K)
+    correction: 1.3
+  expect:
+    no_warnings: true
+    results:
+      basic_thickness:
+        value: 18.5726569
+        unit: mm
+        rel_tol: 1.0e-06
+      rounded_thickness:
+        value: 30.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: H-5005-V3
+  title: Dew point from the humidity
+  kind: cross_check
+  source: Dew point by the Magnus equation of the WMO, an independent fit.
+  inputs:
+    body: flat
+    medium_temperature: 7 degC
+    ambient_temperature: 33 degC
+    conductivity: 0.036 W/(m*K)
+    correction: 1.3
+    relative_humidity: 0.8
+  expect:
+    no_warnings: true
+    results:
+      used_dew_point:
+        value: 29.0848227
+        unit: degC
+        rel_tol: 0.003
+      basic_thickness:
+        value: 27.3809687
+        unit: mm
+        rel_tol: 0.02
+- id: H-5005-V4
+  title: Ethylene line at -100 °C
+  kind: hand_calculation
+  source: Root by bracketing.
+  inputs:
+    body: pipe
+    pipe_diameter: 88.9 mm
+    medium_temperature: -100 degC
+    ambient_temperature: 32 degC
+    dew_point: 24.7 degC
+    conductivity: 0.03 W/(m*K)
+    correction: 1.3
+  expect:
+    no_warnings: true
+    results:
+      basic_thickness:
+        value: 46.9011817
+        unit: mm
+        rel_tol: 1.0e-06
+- id: H-5005-B1
+  title: Without margin and correction
+  kind: boundary
+  source: The surface lies on the dew point.
+  inputs:
+    body: flat
+    medium_temperature: 7 degC
+    ambient_temperature: 33 degC
+    dew_point: 27.7 degC
+    conductivity: 0.036 W/(m*K)
+    correction: 1
+    dew_margin: 0 delta_degC
+  expect:
+    results:
+      design_surface:
+        value: 27.7
+        unit: degC
+        rel_tol: 1.0e-06
+      basic_thickness:
+        value: 17.2710691
+        unit: mm
+        rel_tol: 1.0e-06
+      thickness:
+        value: 17.2710691
+        unit: mm
+        rel_tol: 1.0e-06
+- id: H-5005-R1
+  title: Medium warmer than the dew point
+  kind: reject
+  source: Nothing condenses.
+  inputs:
+    body: pipe
+    pipe_diameter: 219 mm
+    medium_temperature: 29 degC
+    ambient_temperature: 33 degC
+    dew_point: 27.7 degC
+    conductivity: 0.036 W/(m*K)
+    correction: 1.3
+  expect_error: out_of_scope
+- id: H-5005-R2
+  title: Saturated air
+  kind: reject
+  source: No thickness helps.
+  inputs:
+    body: pipe
+    pipe_diameter: 219 mm
+    medium_temperature: 7 degC
+    ambient_temperature: 33 degC
+    dew_point: 32.9 degC
+    conductivity: 0.036 W/(m*K)
+    correction: 1.3
+  expect_error: out_of_scope
+- id: H-5005-R3
+  title: No humidity
+  kind: reject
+  source: Dew point or humidity is needed.
+  inputs:
+    body: pipe
+    pipe_diameter: 219 mm
+    medium_temperature: 7 degC
+    ambient_temperature: 33 degC
+    conductivity: 0.036 W/(m*K)
+    correction: 1.3
+  expect_error: missing_input

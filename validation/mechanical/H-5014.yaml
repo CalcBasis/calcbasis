@@ -1,0 +1,191 @@
+calculation: mechanical/H-5014
+cases:
+- id: H-5014-V1
+  title: Heat from extraction steam
+  kind: hand_calculation
+  source: 1000·1.3·0.75·900/(22 000·0.88).
+  inputs:
+    quantity: heat
+    fuel_price: 900 1/t
+    fuel_heat: 22000 kJ/kg
+    boiler_efficiency: 0.88
+    operating_factor: 1.3
+    exergy_factor: 0.75
+  expect:
+    no_warnings: true
+    results:
+      heat_cost:
+        value: 45.3254132
+        unit: 1/GJ
+        rel_tol: 1.0e-06
+- id: H-5014-V2
+  title: Cold at -25 °C
+  kind: hand_calculation
+  source: β = 248/45.
+  inputs:
+    quantity: cold
+    fuel_price: 900 1/t
+    fuel_heat: 22000 kJ/kg
+    boiler_efficiency: 0.88
+    operating_factor: 1.3
+    exergy_factor: 0.75
+    cold_temperature: -25 degC
+    ambient_temperature: 20 degC
+    machine_efficiency: 0.4
+    power_efficiency: 0.42
+    auxiliary_efficiency: 0.9
+    water_price: 0.8 1/m**3
+  expect:
+    no_warnings: true
+    results:
+      ideal_performance:
+        value: 5.51111111
+        unit: '1'
+        rel_tol: 1.0e-06
+      actual_performance:
+        value: 2.20444444
+        unit: '1'
+        rel_tol: 1.0e-06
+      cold_cost:
+        value: 103.993977
+        unit: 1/GJ
+        rel_tol: 1.0e-06
+- id: H-5014-V3
+  title: Deep cold at -100 °C with the plant
+  kind: hand_calculation
+  source: The price of cold plus 5 000 000/(12·8000·4).
+  inputs:
+    quantity: deep_cold
+    heat_price: 50 1/GJ
+    cold_temperature: -100 degC
+    ambient_temperature: 20 degC
+    machine_efficiency: 0.8
+    power_efficiency: 0.45
+    auxiliary_efficiency: 0.9
+    plant_investment: '5000000'
+    depreciation_years: '12'
+    cooling_capacity: 4 GJ/h
+  expect:
+    no_warnings: true
+    results:
+      cold_cost:
+        value: 120.064293
+        unit: 1/GJ
+        rel_tol: 1.0e-06
+      heat_cost:
+        value: 50.0
+        unit: 1/GJ
+        rel_tol: 1.0e-06
+- id: H-5014-V4
+  title: Finished insulation on a pipe
+  kind: hand_calculation
+  source: 100 mm on 219 mm.
+  inputs:
+    quantity: insulation
+    material_price: 600 1/m**3
+    layer_labour: 250 1/m**3
+    jacket_price: 60 1/m**2
+    jacket_labour: 15 1/m**2
+    other_layers: 20 1/m**2
+    pipe_diameter: 219 mm
+    thickness: 100 mm
+  expect:
+    no_warnings: true
+    results:
+      insulation_cost:
+        value: 2413.64
+        unit: 1/m**3
+        rel_tol: 1.0e-06
+      jacket_part:
+        value: 1491.64
+        unit: 1/m**3
+        rel_tol: 1.0e-06
+- id: H-5014-V5
+  title: Finished insulation on equipment
+  kind: hand_calculation
+  source: 1.0324/0.1·1.25·60.
+  inputs:
+    quantity: insulation
+    material_price: 600 1/m**3
+    layer_labour: 250 1/m**3
+    jacket_price: 60 1/m**2
+    thickness: 100 mm
+  expect:
+    no_warnings: true
+    results:
+      insulation_cost:
+        value: 1696.3
+        unit: 1/m**3
+        rel_tol: 1.0e-06
+      jacket_part:
+        value: 774.3
+        unit: 1/m**3
+        rel_tol: 1.0e-06
+- id: H-5014-B1
+  title: Very large pipe
+  kind: boundary
+  source: The jacket counts as on a flat wall.
+  inputs:
+    quantity: insulation
+    material_price: 600 1/m**3
+    layer_labour: 250 1/m**3
+    jacket_price: 60 1/m**2
+    thickness: 100 mm
+    pipe_diameter: 1000000 m
+  expect:
+    results:
+      jacket_part:
+        value: 774.3
+        unit: 1/m**3
+        rel_tol: 1.0e-05
+- id: H-5014-B2
+  title: Performance from the maker
+  kind: boundary
+  source: 50/(0.43·3·0.9).
+  inputs:
+    quantity: cold
+    heat_price: 50 1/GJ
+    performance: 3
+  expect:
+    results:
+      actual_performance:
+        value: 3.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      cold_cost:
+        value: 43.0663221
+        unit: 1/GJ
+        rel_tol: 1.0e-06
+- id: H-5014-R1
+  title: Deep cold asked as cold
+  kind: reject
+  source: Below −39 °C the other price holds.
+  inputs:
+    quantity: cold
+    heat_price: 50 1/GJ
+    cold_temperature: -100 degC
+    ambient_temperature: 20 degC
+    machine_efficiency: 0.5
+  expect_error: out_of_scope
+- id: H-5014-R2
+  title: Fuel left out
+  kind: reject
+  source: Heat needs a price of fuel or of heat.
+  inputs:
+    quantity: heat
+    fuel_heat: 22000 kJ/kg
+    boiler_efficiency: 0.88
+    operating_factor: 1.3
+    exergy_factor: 0.75
+  expect_error: missing_input
+- id: H-5014-R3
+  title: Medium warmer than the air
+  kind: reject
+  source: No cold is needed.
+  inputs:
+    quantity: cold
+    heat_price: 50 1/GJ
+    cold_temperature: 30 degC
+    ambient_temperature: 20 degC
+    machine_efficiency: 0.5
+  expect_error: out_of_scope

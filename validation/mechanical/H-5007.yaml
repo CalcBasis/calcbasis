@@ -1,0 +1,142 @@
+calculation: mechanical/H-5007
+cases:
+- id: H-5007-V1
+  title: Burn protection of a hot pipe
+  kind: hand_calculation
+  source: With the exact thickness the resistances give 60 °C at the surface.
+  inputs:
+    body: pipe
+    pipe_diameter: 108 mm
+    medium_temperature: 350 degC
+    ambient_temperature: 30 degC
+    conductivity: 0.06 W/(m*K)
+  expect:
+    no_warnings: true
+    results:
+      outer_diameter:
+        value: 211.703761
+        unit: mm
+        rel_tol: 1.0e-06
+      thickness:
+        value: 51.8518803
+        unit: mm
+        rel_tol: 1.0e-06
+      rounded_thickness:
+        value: 60.0
+        unit: mm
+        rel_tol: 1.0e-06
+      surface_temperature:
+        value: 55.4820941
+        unit: degC
+        rel_tol: 1.0e-06
+      heat_flux:
+        value: 207.449728
+        unit: W/m**2
+        rel_tol: 1.0e-06
+      line_loss:
+        value: 148.592739
+        unit: W/m
+        rel_tol: 1.0e-06
+- id: H-5007-V2
+  title: Flat wall
+  kind: hand_calculation
+  source: δ = 0.06/8.141·290/30.
+  inputs:
+    body: flat
+    medium_temperature: 350 degC
+    ambient_temperature: 30 degC
+    conductivity: 0.06 W/(m*K)
+  expect:
+    no_warnings: true
+    results:
+      thickness:
+        value: 71.2443189
+        unit: mm
+        rel_tol: 1.0e-06
+      rounded_thickness:
+        value: 80.0
+        unit: mm
+        rel_tol: 1.0e-06
+      surface_temperature:
+        value: 56.993589
+        unit: degC
+        rel_tol: 1.0e-06
+- id: H-5007-V3
+  title: Surface at 45 °C with a chosen coefficient
+  kind: hand_calculation
+  source: Root by bracketing.
+  inputs:
+    body: pipe
+    pipe_diameter: 108 mm
+    medium_temperature: 350 degC
+    ambient_temperature: 30 degC
+    conductivity: 0.06 W/(m*K)
+    surface_limit: 45 degC
+    surface_coefficient: 12 W/(m**2*K)
+  expect:
+    no_warnings: true
+    results:
+      thickness:
+        value: 69.2264262
+        unit: mm
+        rel_tol: 1.0e-06
+- id: H-5007-P1
+  title: Limit above 60 °C
+  kind: hand_calculation
+  source: Warning for the protection of people.
+  inputs:
+    body: flat
+    medium_temperature: 350 degC
+    ambient_temperature: 30 degC
+    conductivity: 0.06 W/(m*K)
+    surface_limit: 70 degC
+  expect:
+    warnings:
+    - burns
+    results:
+      thickness:
+        value: 51.5907137
+        unit: mm
+        rel_tol: 1.0e-06
+- id: H-5007-B1
+  title: Medium twice as far from the air
+  kind: boundary
+  source: Then (T_0 − T_sd)/(T_sd − T_a) = 1 and δ = λ/α_s, rounded up to 10 mm.
+  inputs:
+    body: flat
+    medium_temperature: 90 degC
+    ambient_temperature: 30 degC
+    conductivity: 0.06 W/(m*K)
+  expect:
+    results:
+      thickness:
+        value: 7.37010195
+        unit: mm
+        rel_tol: 1.0e-06
+      rounded_thickness:
+        value: 10.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: H-5007-R1
+  title: Medium at 55 °C
+  kind: reject
+  source: No protection is needed.
+  inputs:
+    body: pipe
+    pipe_diameter: 108 mm
+    medium_temperature: 55 degC
+    ambient_temperature: 30 degC
+    conductivity: 0.06 W/(m*K)
+  expect_error: out_of_scope
+- id: H-5007-R2
+  title: Limit below the air
+  kind: reject
+  source: Impossible without cooling.
+  inputs:
+    body: pipe
+    pipe_diameter: 108 mm
+    medium_temperature: 350 degC
+    ambient_temperature: 30 degC
+    conductivity: 0.06 W/(m*K)
+    surface_limit: 25 degC
+  expect_error: out_of_scope
