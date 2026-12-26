@@ -1,0 +1,17 @@
+---
+/** Masonry member under an eccentric load, and its section. Slots: N (load), e (eccentricity), H0 (height), h, b (section). */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 460 280" role="img" aria-label="A masonry member with a load beside its axis bends sideways. Its rectangular section is shown on the right.">
+  <Defs />
+  <path d="M110 50 H170 Q196 150 170 250 H110 Q136 150 110 50 Z" fill="#f3e3d8" stroke="#14232b" stroke-width="2" />
+  <g stroke="#9aa7ac" stroke-width="1" stroke-dasharray="4 4" fill="none"><path d="M140 28 V268" /><path d="M140 50 Q166 150 140 250" /></g>
+  <g stroke="#b93a0a" stroke-width="1.5" fill="none"><line x1="158" y1="10" x2="158" y2="48" marker-end="url(#ah)" /></g>
+  <rect x="290" y="100" width="60" height="110" fill="#f3e3d8" stroke="#14232b" stroke-width="2" /><g stroke="#9aa7ac" stroke-width="1" stroke-dasharray="4 4" fill="none"><path d="M276 155 H364 M320 90 V220" /></g><circle cx="338" cy="155" r="4" fill="#b3402a" />
+  <g stroke="#3a4a52" stroke-width="1" fill="none"><line x1="80" y1="50" x2="80" y2="250" marker-start="url(#ah)" marker-end="url(#ah)" /><line x1="290" y1="236" x2="350" y2="236" marker-start="url(#ah)" marker-end="url(#ah)" /><line x1="384" y1="100" x2="384" y2="210" marker-start="url(#ah)" marker-end="url(#ah)" /><line x1="320" y1="78" x2="338" y2="78" marker-start="url(#ah)" marker-end="url(#ah)" /><path d="M338 74 V150" stroke-width="1" /></g>
+  <g class="sym"><Sym s={l.N} x={168} y={22} /><Sym s={l.H0} x={72} y={154} anchor="end" /><Sym s={l.h} x={320} y={256} anchor="middle" /><Sym s={l.b} x={392} y={160} /><Sym s={l.e} x={329} y={68} anchor="middle" /></g>
+  <g class="note"></g>
+</svg>

@@ -1,0 +1,131 @@
+calculation: mechanical/U-2004
+cases:
+- id: U-2004-V1
+  title: First order from the half-life
+  kind: hand_calculation
+  source: k = ln 2/20 min; 99 % after ln 100/k; a quarter left after 40 min.
+  inputs:
+    order: 1
+    concentration: 0.5 mol/L
+    half_life: 20 min
+    conversion: 0.99
+    time: 40 min
+  expect:
+    no_warnings: true
+    results:
+      rate_factor:
+        value: 0.034657359
+        unit: 1/min
+        rel_tol: 1.0e-06
+      half_life_result:
+        value: 20.0
+        unit: min
+        rel_tol: 1.0e-06
+      second_half_life:
+        value: 20.0
+        unit: min
+        rel_tol: 1.0e-06
+      time_to_conversion:
+        value: 132.877124
+        unit: min
+        rel_tol: 1.0e-06
+      conversion_after:
+        value: 0.75
+        unit: '1'
+        rel_tol: 1.0e-06
+      concentration_after:
+        value: 0.125
+        unit: mol/L
+        rel_tol: 1.0e-06
+- id: U-2004-V2
+  title: Second order
+  kind: hand_calculation
+  source: t_½ = 1/(k·C0) = 5 min, then 10 min; after 20 min 1/C = 2 + 0.1·20·... = C0/(1 + k·C0·t).
+  inputs:
+    order: 2
+    concentration: 2 mol/L
+    rate_constant_second: 0.1 L/(mol*min)
+    conversion: 0.9
+    time: 20 min
+  expect:
+    no_warnings: true
+    results:
+      half_life_result:
+        value: 5.0
+        unit: min
+        rel_tol: 1.0e-06
+      second_half_life:
+        value: 10.0
+        unit: min
+        rel_tol: 1.0e-06
+      time_to_conversion:
+        value: 45.0
+        unit: min
+        rel_tol: 1.0e-06
+      concentration_after:
+        value: 0.4
+        unit: mol/L
+        rel_tol: 1.0e-06
+- id: U-2004-V3
+  title: Order 1.5
+  kind: cross_check
+  source: Numerical integration of dC/dt = −k·C^1.5 with scipy.
+  inputs:
+    order: 1.5
+    concentration: 1.6 mol/L
+    initial_rate: 0.04047715405015526 mol/(L*min)
+    time: 30 min
+  expect:
+    no_warnings: true
+    results:
+      concentration_after:
+        value: 0.840801296
+        unit: mol/L
+        rel_tol: 1.0e-07
+- id: U-2004-B1
+  title: Zero order runs dry
+  kind: boundary
+  source: C0/k = 10 min; after 15 min nothing is left.
+  inputs:
+    order: 0
+    concentration: 1 mol/L
+    initial_rate: 0.1 mol/(L*min)
+    conversion: 1
+    time: 15 min
+  expect:
+    results:
+      half_life_result:
+        value: 5.0
+        unit: min
+        rel_tol: 1.0e-06
+      second_half_life:
+        value: 2.5
+        unit: min
+        rel_tol: 1.0e-06
+      time_to_conversion:
+        value: 10.0
+        unit: min
+        rel_tol: 1.0e-06
+      concentration_after:
+        value: 0.0
+        unit: mol/L
+        abs_tol: 1.0e-09
+- id: U-2004-R1
+  title: Full conversion at first order
+  kind: reject
+  source: Takes endless time.
+  inputs:
+    order: 1
+    concentration: 1 mol/L
+    rate_constant: 0.1 1/min
+    conversion: 1
+  expect_error: out_of_scope
+- id: U-2004-R2
+  title: Constant of the wrong order
+  kind: reject
+  source: A first order constant with order 2.
+  inputs:
+    order: 2
+    concentration: 1 mol/L
+    rate_constant: 0.1 1/min
+  expect_error: invalid_value

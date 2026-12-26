@@ -1,0 +1,126 @@
+calculation: mechanical/U-1006
+cases:
+- id: U-1006-V1
+  title: Ammonia loop with 1 % inert gas
+  kind: cross_check
+  source: Balances of reactants and inert gas around the loop solved as linear equations.
+  inputs:
+    fresh_feed: 1000 kmol/h
+    inert_fraction: 0.01
+    single_pass_conversion: 0.2
+    purge_share: 0.02
+  expect:
+    no_warnings: true
+    results:
+      overall_conversion:
+        value: 0.925925926
+        unit: '1'
+        rel_tol: 1.0e-06
+      reactor_feed:
+        value: 5083.33333
+        unit: kmol/h
+        rel_tol: 1.0e-06
+      purge_flow:
+        value: 83.3333333
+        unit: kmol/h
+        rel_tol: 1.0e-06
+      recycle_flow:
+        value: 4083.33333
+        unit: kmol/h
+        rel_tol: 1.0e-06
+      recycle_ratio:
+        value: 4.08333333
+        unit: '1'
+        rel_tol: 1.0e-06
+      inert_reactor:
+        value: 0.0983606557
+        unit: '1'
+        rel_tol: 1.0e-06
+      inert_purge:
+        value: 0.12
+        unit: '1'
+        rel_tol: 1.0e-06
+      reactants_lost:
+        value: 73.3333333
+        unit: kmol/h
+        rel_tol: 1.0e-06
+- id: U-1006-V2
+  title: Purge for 10 % inert gas
+  kind: cross_check
+  source: Root of the same balances.
+  inputs:
+    fresh_feed: 1000 kmol/h
+    inert_fraction: 0.01
+    single_pass_conversion: 0.25
+    inert_limit: 0.1
+  expect:
+    no_warnings: true
+    results:
+      purge_share_result:
+        value: 0.0243902439
+        unit: '1'
+        rel_tol: 1.0e-06
+      inert_reactor:
+        value: 0.1
+        unit: '1'
+        rel_tol: 1.0e-06
+      overall_conversion:
+        value: 0.931818182
+        unit: '1'
+        rel_tol: 1.0e-06
+      reactor_feed:
+        value: 4100.0
+        unit: kmol/h
+        rel_tol: 1.0e-06
+- id: U-1006-B1
+  title: No recycle
+  kind: boundary
+  source: 'Everything is purged: one pass.'
+  inputs:
+    fresh_feed: 100 kmol/h
+    inert_fraction: 0.05
+    single_pass_conversion: 0.3
+    purge_share: 1
+  expect:
+    results:
+      overall_conversion:
+        value: 0.3
+        unit: '1'
+        rel_tol: 1.0e-06
+      recycle_flow:
+        value: 0.0
+        unit: kmol/h
+        abs_tol: 1.0e-09
+      purge_flow:
+        value: 71.5
+        unit: kmol/h
+        rel_tol: 1.0e-06
+- id: U-1006-B2
+  title: No inert gas
+  kind: boundary
+  source: N = 100/(1 − 0.9·0.7).
+  inputs:
+    fresh_feed: 100 kmol/h
+    inert_fraction: 0
+    single_pass_conversion: 0.3
+    purge_share: 0.1
+  expect:
+    results:
+      reactor_feed:
+        value: 270.27027
+        unit: kmol/h
+        rel_tol: 1.0e-06
+      inert_reactor:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+- id: U-1006-R1
+  title: Limit below the feed
+  kind: reject
+  source: The loop cannot be cleaner than the fresh feed.
+  inputs:
+    fresh_feed: 100 kmol/h
+    inert_fraction: 0.05
+    single_pass_conversion: 0.3
+    inert_limit: 0.02
+  expect_error: invalid_value

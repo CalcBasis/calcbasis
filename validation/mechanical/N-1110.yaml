@@ -1,0 +1,114 @@
+calculation: mechanical/N-1110
+cases:
+- id: N-1110-V1
+  title: Building site in the sun
+  kind: hand_calculation
+  source: 0.7·25 + 0.2·45 + 0.1·32 = 29.7 °C.
+  inputs:
+    readings:
+    - natural_wet_bulb: 25 degC
+      globe: 45 degC
+      air: 32 degC
+    sun: 'yes'
+    limit: 28 degC
+  expect:
+    warnings:
+    - limit_exceeded
+    results:
+      wbgt:
+        value: 29.7
+        unit: degC
+        rel_tol: 1.0e-06
+      highest:
+        value: 29.7
+        unit: degC
+        rel_tol: 1.0e-06
+      margin:
+        value: -1.7
+        unit: delta_degC
+        rel_tol: 1.0e-06
+- id: N-1110-V2
+  title: Foundry, two places
+  kind: hand_calculation
+  source: 0.7·26 + 0.3·50 = 33.2 for 20 min and 0.7·21 + 0.3·26 = 22.5 for 40 min.
+  inputs:
+    readings:
+    - natural_wet_bulb: 26 degC
+      globe: 50 degC
+      air: 33 degC
+      weight: 20
+    - natural_wet_bulb: 21 degC
+      globe: 26 degC
+      air: 25 degC
+      weight: 40
+    limit: 28 degC
+  expect:
+    no_warnings: true
+    results:
+      wbgt:
+        value: 26.0666667
+        unit: degC
+        rel_tol: 1.0e-06
+      highest:
+        value: 33.2
+        unit: degC
+        rel_tol: 1.0e-06
+      margin:
+        value: 1.93333333
+        unit: delta_degC
+        rel_tol: 1.0e-06
+- id: N-1110-V3
+  title: Two readings alike in weight
+  kind: hand_calculation
+  source: Plain mean.
+  inputs:
+    readings:
+    - natural_wet_bulb: 26 degC
+      globe: 50 degC
+      air: 33 degC
+    - natural_wet_bulb: 21 degC
+      globe: 26 degC
+      air: 25 degC
+  expect:
+    no_warnings: true
+    results:
+      wbgt:
+        value: 27.85
+        unit: degC
+        rel_tol: 1.0e-06
+- id: N-1110-B1
+  title: Saturated air in the shade
+  kind: boundary
+  source: All three thermometers read the same.
+  inputs:
+    readings:
+    - natural_wet_bulb: 28 degC
+      globe: 28 degC
+      air: 28 degC
+    sun: 'yes'
+  expect:
+    results:
+      wbgt:
+        value: 28.0
+        unit: degC
+        rel_tol: 1.0e-06
+- id: N-1110-R1
+  title: Air temperature left out
+  kind: reject
+  source: Every reading needs it.
+  inputs:
+    readings:
+    - natural_wet_bulb: 25 degC
+      globe: 45 degC
+    sun: 'yes'
+  expect_error: missing_input
+- id: N-1110-R2
+  title: Thermometers exchanged
+  kind: reject
+  source: The wet bulb cannot be warmer than the globe.
+  inputs:
+    readings:
+    - natural_wet_bulb: 45 degC
+      globe: 25 degC
+      air: 30 degC
+  expect_error: out_of_scope

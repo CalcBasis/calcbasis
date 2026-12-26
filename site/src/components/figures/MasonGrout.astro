@@ -1,0 +1,14 @@
+---
+/** Plan of a hollow block wall with grouted cavities. Slots: d (void ratio), r (share filled), f (blocks), fc (grout). */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 460 240" role="img" aria-label="Plan of three hollow blocks. Every second cavity is filled with grout and holds a bar.">
+  <Defs />
+  <rect x="50" y="80" width="116" height="76" fill="#f3e3d8" stroke="#14232b" stroke-width="2" /><rect x="60" y="94" width="44" height="48" fill="#b9c4c9" stroke="#14232b" stroke-width="2" /><circle cx="82" cy="118" r="4" fill="#3a4a52" /><rect x="110" y="94" width="44" height="48" fill="#fff" stroke="#14232b" stroke-width="2" /><rect x="170" y="80" width="116" height="76" fill="#f3e3d8" stroke="#14232b" stroke-width="2" /><rect x="180" y="94" width="44" height="48" fill="#b9c4c9" stroke="#14232b" stroke-width="2" /><circle cx="202" cy="118" r="4" fill="#3a4a52" /><rect x="230" y="94" width="44" height="48" fill="#fff" stroke="#14232b" stroke-width="2" /><rect x="290" y="80" width="116" height="76" fill="#f3e3d8" stroke="#14232b" stroke-width="2" /><rect x="300" y="94" width="44" height="48" fill="#b9c4c9" stroke="#14232b" stroke-width="2" /><circle cx="322" cy="118" r="4" fill="#3a4a52" /><rect x="350" y="94" width="44" height="48" fill="#fff" stroke="#14232b" stroke-width="2" />
+  <path d="M82 100 L70 50 M135 100 L160 50 M202 136 L202 214" fill="none" stroke="#9aa7ac" stroke-width="1" />
+  <g class="sym"><Sym s={l.fc} x={40} y={42} /><Sym s={l.d} x={176} y={42} /><Sym s={l.f} x={300} y={196} /><Sym s={l.r} x={212} y={226} /></g>
+  <g class="note"><text x="62" y="42">grout</text><text x="192" y="42">share of the cavities</text><text x="316" y="196">strength without grout</text><text x="226" y="226">share of the cavities that are filled</text></g>
+</svg>

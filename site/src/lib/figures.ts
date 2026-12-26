@@ -42,6 +42,7 @@ export type FigureName = 'bolted-joint' | 'thread-profile' | 'fillet-section' | 
   | 'air-lift-pump' | 'axial-blade-triangles' | 'impeller-eye-triangle' | 'volute-torus'
   | 'supersonic-ejector' | 'vaned-diffuser' | 'duct-sound-path' | 'rotating-stall'
   | 'impeller-disc-stress' | 'reference-fan'
+  | 'mason-grout' | 'mason-plan' | 'mason-wind' | 'mason-beam-end' | 'mason-pilaster' | 'mason-slender' | 'mason-stiffened' | 'mason-stepped' | 'mason-eccentric' | 'mason-patch' | 'mason-beam-bearing' | 'mason-pad' | 'mason-spreader' | 'mason-bending' | 'mason-shear'
   | 'intake-model' | 'fan-part-load'
   | 'conveyor-section' | 'conveyor-line' | 'belt-loading' | 'conveyor-pulley' | 'drive-tensions' | 'conveyor-discharge'
   | 'rotary-dryer' | 'rotary-flights' | 'drum-pair' | 'calandria' | 'sorption-curve' | 'cost-curves'
@@ -51,6 +52,8 @@ export type FigureName = 'bolted-joint' | 'thread-profile' | 'fillet-section' | 
   | 'barometric-leg' | 'forced-circulation' | 'recirculating-dryer' | 'belt-dryer' | 'tray-stack' | 'thickener-train' | 'shrinking-core' | 'extraction-column'
   | 'layered-wall' | 'layered-ring' | 'parallel-paths' | 'tapered-strut' | 'insulation-pins' | 'heated-slab' | 'heated-round' | 'straight-fin' | 'finned-wall' | 'vapor-profile' | 'thermal-bridges' | 'sunlit-roof' | 'ground-floor' | 'bent-profile'
   | 'vapor-curve' | 'azeotrope-lens' | 'boiling-lens' | 'gas-over-water' | 'live-steam-column' | 'pressure-swing' | 'solvent-swap' | 'steam-still' | 'sieve-pattern' | 'tray-plan' | 'nozzle-cones' | 'absorber-stripper' | 'two-films' | 'separation-work'
+  | 'reactor-balance' | 'limiting-bars' | 'mole-change' | 'reactor-loop' | 'yield-chain' | 'arrhenius-hill' | 'arrhenius-plot' | 'decay-halves' | 'two-way-rates' | 'catalyst-hours' | 'batch-reactor' | 'semi-batch-dosing' | 'series-reaction' | 'stirred-flow' | 'stirred-row' | 'plug-flow-tube' | 'swelling-flow' | 'inverse-rate' | 'rate-table' | 'tube-bundle-reactor' | 'pressure-bed' | 'tracer-pulse' | 'tracer-step' | 'ideal-ages' | 'tank-model' | 'axial-spread' | 'taylor-tube'
+  | 'seated-person' | 'globe-thermometer' | 'draught-desk' | 'comfort-band' | 'supply-line' | 'coil-bypass' | 'air-handling-unit' | 'cooling-tower' | 'enthalpy-lines'
   | 'pipes-in-box' | 'thaw-zone' | 'board-above-pipe' | 'loop-against-frost'
   | 'tilted-gap' | 'wall-in-wind' | 'pool-fire' | 'sun-path' | 'frost-layer' | 'borehole-tubes' | 'soil-grains' | 'glazing-panes' | 'powder-vacuum'
   | 'sphere-in-flow' | 'recovery-skin' | 'annulus-gap' | 'bed-gas-solid' | 'bed-grains' | 'gas-blend' | 'louvre-rays' | 'wall-damping' | 'index-scale'
@@ -3525,6 +3528,91 @@ export const FIGURES: Record<string, FigureSpec> = {
     labels: { D: 'D', Db: 'D_b', L: 'L', d: 'd', F: 'F' },
     caption: 'A pull on the screw shears the plastic along the red faces. If the boss is thin, it tears off below the insert instead.',
   },
+  'mechanical/N-1101': {
+    figure: 'seated-person', title: 'Heat balance of a person',
+    labels: { ta: 't_a', tr: 't_r', va: 'v_a', RH: 'RH', M: 'M_t', Icl: 'I_c', C: 'C_c', R: 'R_c', E: 'E_s' },
+    caption: 'When the losses match the heat produced, people feel neutral.',
+  },
+  'mechanical/N-1102': {
+    figure: 'globe-thermometer', title: 'Globe between radiation and air',
+    labels: { tg: 't_g', ta: 't_a', v: 'v_a', D: 'D_g', tr: 't_r' },
+    caption: 'In wind the globe stays closer to the air and the correction grows.',
+  },
+  'mechanical/N-1104': {
+    figure: 'seated-person', title: 'Air and surfaces around a person',
+    labels: { ta: 't_a', tr: 't_r', va: 'v_a', C: 'h_c', R: 'h_r', to: 't_o' },
+    caption: 'The faster the air, the more its own temperature counts.',
+  },
+  'mechanical/N-1106': {
+    figure: 'comfort-band', title: 'Accepted room temperature',
+    labels: { tm: 't_m', tn: 't_n', tL: 't_L2', tU: 't_U2', to: 't_o' },
+    caption: 'People adapt to the weather of the last days, not to that of the hour.',
+  },
+  'mechanical/N-1108': {
+    figure: 'draught-desk', title: 'Air outlet above a desk',
+    labels: { ta: 't_a', va: 'v_a', Tu: 'T_u', DR: 'DR' },
+    caption: 'Unsteady air is felt more than a smooth stream of the same mean velocity.',
+  },
+  'mechanical/N-1109': {
+    figure: 'draught-desk', title: 'Warm above, cold below',
+    labels: { dth: 'Δ t_h', tF: 't_F', dtp: 'Δ t_p', PD: 'PD' },
+    caption: 'Each cause has its own share; the largest one decides.',
+  },
+  'mechanical/N-1110': {
+    figure: 'globe-thermometer', title: 'The three thermometers',
+    labels: { tg: 't_g', ta: 't_a', tnw: 't_nw', W: 'WBGT' },
+    caption: 'The wet thermometer counts most, because sweat has to evaporate.',
+  },
+  'mechanical/N-5001': {
+    figure: 'supply-line', title: 'From supply air to room air',
+    labels: { ti: 't_i', ts: 't_s', tadp: 't_ADP', Wi: 'W_i', Ws: 'W_s', eps: 'ε_h', phi: 'φ_i' },
+    caption: 'A room with much moisture has a steep line, which may miss the curve.',
+  },
+  'mechanical/N-5003': {
+    figure: 'coil-bypass', title: 'Air through a cooling coil',
+    labels: { t1: 't_1', W1: 'W_1', t2: 't_2', W2: 'W_2', tD: 't_D', X: 'X', b: 'β_c', dh: 'Δ h' },
+    caption: 'More rows and closer fins leave less air untouched.',
+  },
+  'mechanical/N-5004': {
+    figure: 'air-handling-unit', title: 'Air handling unit in summer',
+    labels: { to: 't_o', mo: 'm_o', xo: 'x_o', tm: 't_m', Qc: 'Q_c', tc: 't_cg', Qh: 'Q_h', ts: 't_s', ms: 'm_s', ti: 't_i' },
+    caption: 'Reheat adds its heat to the coil load a second time.',
+  },
+  'mechanical/N-9001': {
+    figure: 'cooling-tower', title: 'Water and air in the tower',
+    labels: { Th: 'T_h', Tc: 'T_c', L: 'L', twb: 't_wb' },
+    caption: 'The wet bulb temperature of the air is the limit for the cold water.',
+  },
+  'mechanical/N-9002': {
+    figure: 'enthalpy-lines', title: 'Driving difference in the tower',
+    labels: { Tc: 'T_c', Th: 'T_h', h1: 'h_1', h2: 'h_2', dh: 'Δ h_a', lam: 'λ' },
+    caption: 'Where the gap is small, the water needs much more surface.',
+  },
+  'mechanical/N-9003': {
+    figure: 'enthalpy-lines', title: 'Line of the least air flow',
+    labels: { Tc: 'T_c', Th: 'T_h', h2: 'h_2', lam: 'λ', lm: 'λ_m' },
+    caption: 'The dashed line touches the curve: there the tower would need endless height.',
+  },
+  'mechanical/N-9004': {
+    figure: 'cooling-tower', title: 'Height of the fill',
+    labels: { Th: 'T_h', Tc: 'T_c', L: 'L_a', G: 'G_a', t1: 't_1', Z: 'Z_f' },
+    caption: 'Only the wetted fill is counted, not the spray above and the rain below.',
+  },
+  'mechanical/N-9005': {
+    figure: 'cooling-tower', title: 'An existing tower on another day',
+    labels: { Th: 'T_h', Tc: 'T_c', L: 'λ', twb: 't_wb', t2: 't_2' },
+    caption: 'With the same heat load the range stays and both water temperatures move.',
+  },
+  'mechanical/N-9101': {
+    figure: 'cooling-tower', title: 'Where the water goes',
+    labels: { Th: 'T_h', Tc: 'T_c', L: 'V_w', t1: 't_1', t2: 't_2', E: 'E', twb: 't_wb' },
+    caption: 'The leaving air is saturated and warmer, so it carries more water.',
+  },
+  'mechanical/N-9102': {
+    figure: 'cooling-tower', title: 'Water balance of the tower',
+    labels: { E: 'E', D: 'D', B: 'B', M: 'M_w' },
+    caption: 'Blowdown carries the salts away that the vapour leaves behind.',
+  },
   'mechanical/P-101': {
     figure: 'pipe-section', title: 'Pipe cross section',
     labels: { D: 'D', t: 't', d: 'd' },
@@ -6595,6 +6683,86 @@ export const FIGURES: Record<string, FigureSpec> = {
     labels: { b: 'β', hh: 'h_h', x: 'x', pv: 'p_vf', pn: 'p_n', pt: 'p_te' },
     caption: 'The solid presses on the wall and rubs along it on its way down.',
   },
+  'mechanical/J-1003': {
+    figure: 'mason-grout', title: 'Hollow block wall with grout, from above',
+    labels: { d: 'δ', r: 'ρ', f: 'f', fc: 'f_c' },
+    caption: 'δ times ρ is the area of the grout over the area of the wall.',
+  },
+  'mechanical/J-1301': {
+    figure: 'mason-plan', title: 'Cross walls hold the floors',
+    labels: { s: 's', L: 'L', h: 'h' },
+    caption: 'The closer the cross walls, the stiffer the building.',
+  },
+  'mechanical/J-1303': {
+    figure: 'mason-wind', title: 'Outer wall in the wind',
+    labels: { w: 'w', Hi: 'H_i', M: 'M', H: 'H' },
+    caption: 'The floors hold the wall. It bends between them like a beam over many supports.',
+  },
+  'mechanical/J-1304': {
+    figure: 'mason-beam-end', title: 'Floor beam on a wall',
+    labels: { Nl: 'N_l', Nu: 'N_u', a0: 'a_0', h: 'h' },
+    caption: 'The reaction acts at 0.4·a_0 from the inner face.',
+  },
+  'mechanical/J-1305': {
+    figure: 'mason-pilaster', title: 'Wall with a pilaster, from above',
+    labels: { bf: 'b_f', hf: 'h_f', b: 'b', h: 'h', y1: 'y_1', y2: 'y_2' },
+    caption: 'The dot marks the centroid of the T section.',
+  },
+  'mechanical/J-1401': {
+    figure: 'mason-slender', title: 'Wall in section and from outside',
+    labels: { H0: 'H_0', h: 'h', s: 's', bs: 'b_s' },
+    caption: 'Windows weaken the wall and lower the limit.',
+  },
+  'mechanical/J-1402': {
+    figure: 'mason-stiffened', title: 'Long wall with stiffeners',
+    labels: { sw: 's_w', l: 'l', H: 'H', bc: 'b_c' },
+    caption: 'The whole wall and each panel between two stiffeners are checked.',
+  },
+  'mechanical/J-1403': {
+    figure: 'mason-stepped', title: 'Stepped column of a crane hall',
+    labels: { H: 'H', Hu: 'H_u', Iu: 'I_u', Il: 'I_l' },
+    caption: 'The two parts get effective heights of their own.',
+  },
+  'mechanical/J-2001': {
+    figure: 'mason-eccentric', title: 'Load beside the axis',
+    labels: { N: 'N', e: 'e', H0: 'H_0', h: 'h', b: 'b' },
+    caption: 'The member bends sideways, which adds to the eccentricity.',
+  },
+  'mechanical/J-2003': {
+    figure: 'mason-pilaster', title: 'Wall with a pilaster, from above',
+    labels: { bf: 'b_f', hf: 'h_f', b: 'b', h: 'h', y1: 'y_1', y2: 'y_2' },
+    caption: 'The dot marks the centroid. The eccentricity counts from there.',
+  },
+  'mechanical/J-2101': {
+    figure: 'mason-patch', title: 'Load on a small area, from above',
+    labels: { a: 'a', b: 'b', h: 'h', Al: 'A_l', A0: 'A_0' },
+    caption: 'Shown for a load in the middle of a wall.',
+  },
+  'mechanical/J-2102': {
+    figure: 'mason-beam-bearing', title: 'End of a beam on masonry',
+    labels: { Nl: 'N_l', a0: 'a_0', a: 'a', hc: 'h_c', b: 'b', h: 'h', Al: 'A_l' },
+    caption: 'The end of the beam turns, so only the length a_0 presses on the wall.',
+  },
+  'mechanical/J-2103': {
+    figure: 'mason-pad', title: 'Concrete pad below a beam',
+    labels: { N0: 'N_0', Nl: 'N_l', ab: 'a_b', tb: 't_b', bb: 'b_b', b: 'b' },
+    caption: 'Left the section of the wall, right the view along the beam.',
+  },
+  'mechanical/J-2104': {
+    figure: 'mason-spreader', title: 'Beam along the wall below a point load',
+    labels: { Nl: 'N_l', L0: 'L_0', hb: 'h_b' },
+    caption: 'The pressure below the beam reaches over the length L_0.',
+  },
+  'mechanical/J-2202': {
+    figure: 'mason-bending', title: 'Strip of a wall in bending and shear',
+    labels: { M: 'M', V: 'V', h: 'h' },
+    caption: 'Seen in section.',
+  },
+  'mechanical/J-2203': {
+    figure: 'mason-shear', title: 'Sliding along a bed joint',
+    labels: { V: 'V', s: 'σ_0', A: 'A' },
+    caption: 'Compression presses the joint together and adds friction.',
+  },
   'mechanical/K-8006': {
     figure: 'crane-center-pivot', title: 'Upper part on rollers',
     labels: { V: 'V', M: 'M', a: 'a', b: 'b', c: 'c', Rv: 'R_v', Rh: 'R_h', Z: 'Z' },
@@ -6674,6 +6842,151 @@ export const FIGURES: Record<string, FigureSpec> = {
     figure: 'crane-corroded-girder', title: 'Box girder with lost thickness',
     labels: { b: 'b', hw: 'h_w', t1: 't_1', t2: 't_2', tw: 't_w', c1: 'c_1', c2: 'c_2' },
     caption: 'The red strips show what rust has taken from the flanges.',
+  },
+  'mechanical/U-1001': {
+    figure: 'reactor-balance', title: 'What the feed turns into',
+    labels: { in: 'n_A0', X: 'X', S: 'S', p: 'n_f', u: 'n_U', r: 'n_A' },
+    caption: 'The yield counts on the whole feed, the selectivity only on what reacted.',
+  },
+  'mechanical/U-1002': {
+    figure: 'limiting-bars', title: 'Which reactant runs out',
+    labels: { xm: 'ξ_m', e: 'e_2' },
+    caption: 'Compare the amounts only after division by the coefficients.',
+  },
+  'mechanical/U-1003': {
+    figure: 'mole-change', title: 'Feed and product gas',
+    labels: { c0: 'C_A0', ca: 'C_A', cc: 'C_C', X: 'X', R: 'R_v', e: 'ε' },
+    caption: 'In a liquid the volume stays the same and only the reaction counts.',
+  },
+  'mechanical/U-1004': {
+    figure: 'reactor-balance', title: 'Several reactions in one reactor',
+    labels: { in: 'n_t0', X: 'ξ_1', S: 'X_1', p: 'n_4', u: 'n_5', r: 'n_1' },
+    caption: 'Each extent moves all species of its reaction at once.',
+  },
+  'mechanical/U-1006': {
+    figure: 'reactor-loop', title: 'Loop with purge',
+    labels: { F: 'F', y: 'y_F', Fr: 'F_r', yr: 'y_R', X: 'X_s', R: 'R_f', P: 'P_g', yp: 'y_P' },
+    caption: 'A small purge gives a high conversion but much inert gas in the loop.',
+  },
+  'mechanical/U-1007': {
+    figure: 'yield-chain', title: 'Back from the product to the feed',
+    labels: { F: 'F_A0', mr: 'm_r', X: 'X', S: 'S', eta: 'η_r', m: 'm_h' },
+    caption: 'Conversion, selectivity and recovery multiply.',
+  },
+  'mechanical/U-2001': {
+    figure: 'arrhenius-hill', title: 'Barrier and rate constant',
+    labels: { E: 'E_a', ka: 'k_a', kb: 'k_b', ta: 't_a', tb: 't_b' },
+    caption: 'The higher the barrier, the more a few degrees matter.',
+  },
+  'mechanical/U-2002': {
+    figure: 'arrhenius-plot', title: 'Line through the tests',
+    labels: { E: 'E_a', A: 'A', r2: 'r_2', kx: 'k_x' },
+    caption: 'A bend in the points shows a change of the mechanism or a limit by diffusion.',
+  },
+  'mechanical/U-2004': {
+    figure: 'decay-halves', title: 'Half-lives of a first order reaction',
+    labels: { c0: 'C_A0', t1: 't_1', t2: 't_2', tx: 't_g', c: 'C_A' },
+    caption: 'At second order every half-life is twice as long as the one before.',
+  },
+  'mechanical/U-2005': {
+    figure: 'two-way-rates', title: 'On the way to equilibrium',
+    labels: { rf: 'r_f', rr: 'r_r', r: 'r' },
+    caption: 'The net rate is the gap between the two curves.',
+  },
+  'mechanical/U-2205': {
+    figure: 'catalyst-hours', title: 'Gas through a catalyst bed',
+    labels: { q: 'q_n', V: 'V', S: 'S_v', tau: 'τ', e: 'ε_b', W: 'W_c', qr: 'q_r' },
+    caption: 'The space velocity uses the flow at standard conditions, the space time the flow in the bed.',
+  },
+  'mechanical/U-3001': {
+    figure: 'batch-reactor', title: 'Batch reactor',
+    labels: { c0: 'C_A0', c: 'C_A', t: 't', X: 'X', Xm: 'X_m' },
+    caption: 'The last percent of conversion takes the most time.',
+  },
+  'mechanical/U-3002': {
+    figure: 'rate-table', title: 'Area below the measured points',
+    labels: { t: 't', X: 'Δ X' },
+    caption: 'Take more points where the rate changes fast.',
+  },
+  'mechanical/U-3005': {
+    figure: 'semi-batch-dosing', title: 'Dosing into a stirred vessel',
+    labels: { q: 'q_f', cf: 'C_Bf', V0: 'V_0', r: 'r', xm: 'x_m', td: 't_d' },
+    caption: 'Slower dosing or a faster reaction lowers the accumulation.',
+  },
+  'mechanical/U-3007': {
+    figure: 'series-reaction', title: 'A turns into B, B into C',
+    labels: { to: 't_o', Y: 'Y_o', k1: 'k_1', k2: 'k_2' },
+    caption: 'A low conversion with recycle protects a product that reacts on.',
+  },
+  'mechanical/U-3101': {
+    figure: 'stirred-flow', title: 'Continuous stirred tank',
+    labels: { q: 'q', c0: 'C_A0', V: 'V', tau: 'τ', r: 'r_e', c: 'C_A', X: 'X' },
+    caption: 'The feed is diluted at once to the outlet concentration.',
+  },
+  'mechanical/U-3102': {
+    figure: 'stirred-row', title: 'Stirred tanks in series',
+    labels: { q: 'q', c0: 'C_A0', V1: 'V_i', X1: 'X_1', X2: 'X_2', X: 'X', N: 'N' },
+    caption: 'With many tanks the row behaves like a plug flow reactor.',
+  },
+  'mechanical/U-3201': {
+    figure: 'plug-flow-tube', title: 'Plug flow reactor',
+    labels: { q: 'q', c0: 'C_A0', V: 'V', X: 'X', tau: 'τ', c: 'C_A' },
+    caption: 'Each slice reacts like a small batch on its way.',
+  },
+  'mechanical/U-3202': {
+    figure: 'swelling-flow', title: 'Gas that changes its volume',
+    labels: { q: 'q', c0: 'C_A0', qe: 'q_e', c: 'C_A', V: 'V', e: 'ε', tau: 't_r', X: 'X' },
+    caption: 'The true residence time differs from volume over feed flow.',
+  },
+  'mechanical/U-3203': {
+    figure: 'inverse-rate', title: 'Volumes in the diagram of the reciprocal rate',
+    labels: { Vt: 'V_ct', Vp: 'V_c', Xs: 'X_s' },
+    caption: 'The best split puts a stirred tank before the highest rate and a tube behind it.',
+  },
+  'mechanical/U-3204': {
+    figure: 'tube-bundle-reactor', title: 'Parallel reactor tubes',
+    labels: { q: 'q', u: 'u', L: 'L', d: 'd', N: 'N_t', dp: 'Δ p' },
+    caption: 'The volume is fixed by the reaction, the diameter by speed and pressure drop.',
+  },
+  'mechanical/U-3206': {
+    figure: 'pressure-bed', title: 'Packed bed with pressure drop',
+    labels: { F: 'F_A0', W: 'W', X: 'X', p: 'π_p', r: 'r_0' },
+    caption: 'Larger particles lower the pressure drop.',
+  },
+  'mechanical/U-4001': {
+    figure: 'tracer-pulse', title: 'Pulse of tracer',
+    labels: { m: 'm_T', V: 'V', q: 'q', tm: 't_m', tp: 't_p', A: 'A_C', sg: 'σ' },
+    caption: 'An early peak points to a short cut, a long tail to dead corners.',
+  },
+  'mechanical/U-4002': {
+    figure: 'tracer-step', title: 'Step of tracer',
+    labels: { c0: 'C_0', tm: 't_m', t10: 't_10', t50: 't_50', t90: 't_90' },
+    caption: 'The ratio of the 90 % and 10 % times shows the spread.',
+  },
+  'mechanical/U-4003': {
+    figure: 'ideal-ages', title: 'Residence times of ideal reactors',
+    labels: { tau: 'τ', sg: 'σ' },
+    caption: 'Compare a measured curve with these shapes.',
+  },
+  'mechanical/U-4101': {
+    figure: 'tank-model', title: 'Tanks in series as a model',
+    labels: { tm: 't_m', sg: 'σ_2', N: 'N', k: 'k_1', X: 'X' },
+    caption: 'The number of tanks need not be whole.',
+  },
+  'mechanical/U-4102': {
+    figure: 'axial-spread', title: 'Spreading of tracer along a tube',
+    labels: { u: 'u', Da: 'D_a', L: 'L', Pe: 'Pe', tau: 'τ' },
+    caption: 'A narrow curve means a large Peclet number.',
+  },
+  'mechanical/U-4103': {
+    figure: 'axial-spread', title: 'Tube with mixing along the axis',
+    labels: { Pe: 'Pe', tau: 'τ', X: 'X', u: 'k_1' },
+    caption: 'Mixing along the axis costs conversion, most at high conversion.',
+  },
+  'mechanical/U-4104': {
+    figure: 'taylor-tube', title: 'Laminar flow and diffusion',
+    labels: { u: 'u', d: 'd', Dm: 'D_m', Da: 'D_a', L: 'L' },
+    caption: 'Slow diffusion makes the spread larger, not smaller.',
   },
   'mechanical/V-1002': {
     figure: 'vessel-level', title: 'Liquid column above a component',

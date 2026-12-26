@@ -1,0 +1,208 @@
+calculation: mechanical/J-1305
+cases:
+- id: J-1305-V1
+  title: Pier of 2.0 m with a pilaster of 370 by 250 mm
+  kind: hand_calculation
+  source: Two rectangles, 2000·240 and 370·250 mm, by the parallel axis rule.
+  inputs:
+    building: several
+    wall_thickness: 240 mm
+    pilaster_width: 370 mm
+    total_depth: 490 mm
+    pilaster_spacing: 3.6 m
+    pier_width: 2 m
+  expect:
+    no_warnings: true
+    results:
+      flange_width:
+        value: 2000.0
+        unit: mm
+        rel_tol: 1.0e-06
+      area:
+        value: 0.5725
+        unit: m**2
+        rel_tol: 1.0e-06
+      flange_distance:
+        value: 159.585153
+        unit: mm
+        rel_tol: 1.0e-06
+      pilaster_distance:
+        value: 330.414847
+        unit: mm
+        rel_tol: 1.0e-06
+      second_moment:
+        value: 7440984810.0
+        unit: mm**4
+        rel_tol: 1.0e-06
+      radius:
+        value: 114.005936
+        unit: mm
+        rel_tol: 1.0e-06
+      equivalent_thickness:
+        value: 399.020775
+        unit: mm
+        rel_tol: 1.0e-06
+- id: J-1305-V2
+  title: Storey without windows
+  kind: hand_calculation
+  source: 370 + 2·3300/3 = 2570 mm, less than the spacing of 4 m.
+  inputs:
+    building: several
+    wall_thickness: 240 mm
+    pilaster_width: 370 mm
+    total_depth: 490 mm
+    pilaster_spacing: 4 m
+    wall_height: 3.3 m
+  expect:
+    no_warnings: true
+    results:
+      flange_width:
+        value: 2570.0
+        unit: mm
+        rel_tol: 1.0e-06
+      area:
+        value: 0.7093
+        unit: m**2
+        rel_tol: 1.0e-06
+      flange_distance:
+        value: 151.950515
+        unit: mm
+        rel_tol: 1.0e-06
+      pilaster_distance:
+        value: 338.049485
+        unit: mm
+        rel_tol: 1.0e-06
+      second_moment:
+        value: 8270644800.0
+        unit: mm**4
+        rel_tol: 1.0e-06
+      radius:
+        value: 107.98283
+        unit: mm
+        rel_tol: 1.0e-06
+      equivalent_thickness:
+        value: 377.939905
+        unit: mm
+        rel_tol: 1.0e-06
+- id: J-1305-V3
+  title: Hall with windows
+  kind: hand_calculation
+  source: 490 + 2·6000/3 = 4490 mm; the pier of 3 m governs.
+  inputs:
+    building: single
+    wall_thickness: 240 mm
+    pilaster_width: 490 mm
+    total_depth: 620 mm
+    pilaster_spacing: 6 m
+    wall_height: 6 m
+    pier_width: 3 m
+  expect:
+    no_warnings: true
+    results:
+      flange_width:
+        value: 3000.0
+        unit: mm
+        rel_tol: 1.0e-06
+      area:
+        value: 0.9062
+        unit: m**2
+        rel_tol: 1.0e-06
+      flange_distance:
+        value: 183.696756
+        unit: mm
+        rel_tol: 1.0e-06
+      pilaster_distance:
+        value: 436.303244
+        unit: mm
+        rel_tol: 1.0e-06
+      second_moment:
+        value: 19913722500.0
+        unit: mm**4
+        rel_tol: 1.0e-06
+      radius:
+        value: 148.239587
+        unit: mm
+        rel_tol: 1.0e-06
+      equivalent_thickness:
+        value: 518.838555
+        unit: mm
+        rel_tol: 1.0e-06
+- id: J-1305-B1
+  title: Pier as wide as the pilaster
+  kind: boundary
+  source: 'A rectangle: 3.5·h/√12 is 1.0104·h.'
+  inputs:
+    building: several
+    wall_thickness: 240 mm
+    pilaster_width: 490 mm
+    total_depth: 490 mm
+    pilaster_spacing: 3 m
+    pier_width: 0.49 m
+  expect:
+    no_warnings: true
+    results:
+      equivalent_thickness:
+        value: 495.077856
+        unit: mm
+        rel_tol: 1.0e-06
+      flange_distance:
+        value: 245.0
+        unit: mm
+        rel_tol: 1.0e-06
+      second_moment:
+        value: 4804000830.0
+        unit: mm**4
+        rel_tol: 1.0e-06
+- id: J-1305-B2
+  title: Strip footing
+  kind: boundary
+  source: The flange is the whole distance of the pilasters.
+  inputs:
+    building: footing
+    wall_thickness: 240 mm
+    pilaster_width: 370 mm
+    total_depth: 490 mm
+    pilaster_spacing: 4 m
+  expect:
+    no_warnings: true
+    results:
+      flange_width:
+        value: 4000.0
+        unit: mm
+        rel_tol: 1.0e-06
+      area:
+        value: 1.0525
+        unit: m**2
+        rel_tol: 1.0e-06
+      flange_distance:
+        value: 141.532067
+        unit: mm
+        rel_tol: 1.0e-06
+      pilaster_distance:
+        value: 348.467933
+        unit: mm
+        rel_tol: 1.0e-06
+      second_moment:
+        value: 10154112900.0
+        unit: mm**4
+        rel_tol: 1.0e-06
+      radius:
+        value: 98.2222642
+        unit: mm
+        rel_tol: 1.0e-06
+      equivalent_thickness:
+        value: 343.777925
+        unit: mm
+        rel_tol: 1.0e-06
+- id: J-1305-R1
+  title: No pilaster
+  kind: reject
+  source: The total depth is that of the wall.
+  inputs:
+    building: several
+    wall_thickness: 240 mm
+    pilaster_width: 370 mm
+    total_depth: 240 mm
+    pilaster_spacing: 3 m
+    pier_width: 1.5 m
+  expect_error: invalid_value

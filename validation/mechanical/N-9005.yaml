@@ -1,0 +1,136 @@
+calculation: mechanical/N-9005
+cases:
+- id: N-9005-V1
+  title: Example 2 of EGG-GTH-5775
+  kind: published
+  source: 'Wet bulb down from 69 to 60 °F with the same heat: the report finds 79.5 °F and 105.5 °F.'
+  inputs:
+    cooling_range: 14.444444444444445 delta_degC
+    air_temperature: 21.111111 degC
+    air_wet_bulb: 15.555556 degC
+    water_air_ratio: 1.3
+    merkel_number: 1.49
+  expect:
+    no_warnings: true
+    results:
+      cold_water_temperature:
+        value: 26.3888889
+        unit: degC
+        rel_tol: 0.01
+      hot_water_result:
+        value: 40.8333333
+        unit: degC
+        rel_tol: 0.005
+- id: N-9005-V2
+  title: Example 3, fan at half speed
+  kind: published
+  source: 'L/G rises from 1.30 to 2.17: characteristic 1.096, 89.6 °F and 115.6 °F.'
+  inputs:
+    cooling_range: 14.444444444444445 delta_degC
+    air_temperature: 21.111111 degC
+    air_wet_bulb: 15.555556 degC
+    water_air_ratio: 2.17
+    merkel_number: 1.49
+    design_ratio: 1.3
+  expect:
+    warnings:
+    - ratio_range
+    results:
+      merkel_number_result:
+        value: 1.096
+        unit: '1'
+        rel_tol: 0.001
+      cold_water_temperature:
+        value: 32.0
+        unit: degC
+        rel_tol: 0.01
+      hot_water_result:
+        value: 46.4444444
+        unit: degC
+        rel_tol: 0.005
+- id: N-9005-V3
+  title: Warm water fixed
+  kind: cross_check
+  source: Root search with PsychroLib; close to part c of NPTEL example 6.3.
+  inputs:
+    hot_water_temperature: 42 degC
+    air_temperature: 32 degC
+    air_wet_bulb: 25.5 degC
+    water_air_ratio: 1.436
+    merkel_number: 1.83
+  expect:
+    no_warnings: true
+    results:
+      cold_water_temperature:
+        value: 30.5136613
+        unit: degC
+        rel_tol: 0.001
+      range:
+        value: 11.4863387
+        unit: delta_degC
+        rel_tol: 0.002
+      approach:
+        value: 5.01366128
+        unit: delta_degC
+        rel_tol: 0.005
+      wet_bulb:
+        value: 25.5
+        unit: degC
+        rel_tol: 0.001
+- id: N-9005-V4
+  title: Back to the design
+  kind: cross_check
+  source: The characteristic of the task gives its cold water back.
+  inputs:
+    cooling_range: 10 delta_degC
+    air_temperature: 30 degC
+    air_wet_bulb: 24 degC
+    water_air_ratio: 1.2
+    merkel_number: 1.2815692736481572
+  expect:
+    no_warnings: true
+    results:
+      cold_water_temperature:
+        value: 30.0
+        unit: degC
+        rel_tol: 0.001
+- id: N-9005-B1
+  title: Half the design ratio
+  kind: boundary
+  source: 'The last ratio without a warning: factor 0.5^(−0.6).'
+  inputs:
+    cooling_range: 14.444444444444445 delta_degC
+    air_temperature: 21.111111 degC
+    air_wet_bulb: 15.555556 degC
+    water_air_ratio: 0.65
+    merkel_number: 1.49
+    design_ratio: 1.3
+  expect:
+    results:
+      merkel_number_result:
+        value: 2.25841768
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: N-9005-R1
+  title: Water too cold
+  kind: reject
+  source: It is below the wet bulb temperature.
+  inputs:
+    hot_water_temperature: 15 degC
+    air_temperature: 30 degC
+    air_wet_bulb: 25 degC
+    water_air_ratio: 1
+    merkel_number: 1
+  expect_error: out_of_scope
+- id: N-9005-R2
+  title: Range and warm water
+  kind: reject
+  source: Only one may be given.
+  inputs:
+    cooling_range: 14.444444444444445 delta_degC
+    air_temperature: 21.111111 degC
+    air_wet_bulb: 15.555556 degC
+    water_air_ratio: 1.3
+    merkel_number: 1.49
+    hot_water_temperature: 42 degC
+  expect_error: invalid_value

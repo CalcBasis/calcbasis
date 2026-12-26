@@ -1,0 +1,121 @@
+calculation: mechanical/U-3201
+cases:
+- id: U-3201-V1
+  title: First order, 90 %
+  kind: hand_calculation
+  source: V = q·ln 10/k; one tank 9·q/k.
+  inputs:
+    order: 1
+    rate_constant: 0.1 1/min
+    concentration: 2 mol/L
+    flow: 6 m**3/h
+    conversion: 0.9
+  expect:
+    no_warnings: true
+    results:
+      volume_result:
+        value: 2.30258509
+        unit: m**3
+        rel_tol: 1.0e-06
+      space_time:
+        value: 23.0258509
+        unit: min
+        rel_tol: 1.0e-06
+      stirred_tank_volume:
+        value: 9.0
+        unit: m**3
+        rel_tol: 1.0e-06
+      concentration_out:
+        value: 0.2
+        unit: mol/L
+        rel_tol: 1.0e-06
+      converted_flow:
+        value: 10.8
+        unit: kmol/h
+        rel_tol: 1.0e-06
+- id: U-3201-V2
+  title: Second order, example of the source
+  kind: published
+  source: 'Example 13-6: k·C_A0·τ = 3.7 gives X = 0.787 in a plug flow reactor.'
+  inputs:
+    order: 2
+    rate_constant_second: 0.37 L/(mol*s)
+    concentration: 0.01 mol/L
+    flow: 3.6 m**3/h
+    volume: 1 m**3
+  expect:
+    no_warnings: true
+    results:
+      conversion_result:
+        value: 0.787
+        unit: '1'
+        rel_tol: 0.001
+      space_time:
+        value: 1000.0
+        unit: s
+        rel_tol: 1.0e-06
+- id: U-3201-V3
+  title: Two reactants
+  kind: cross_check
+  source: Quadrature.
+  inputs:
+    kinetics: two_reactants
+    rate_constant_second: 0.02 L/(mol*min)
+    concentration: 1.5 mol/L
+    reactant_ratio: 1.4
+    reactant_coefficient: 2
+    flow: 6 m**3/h
+    conversion: 0.6
+  expect:
+    no_warnings: true
+    results:
+      volume_result:
+        value: 5.72010787
+        unit: m**3
+        rel_tol: 1.0e-06
+- id: U-3201-V4
+  title: Order 1.7 in a given volume
+  kind: hand_calculation
+  source: (1 − X)^(−0.7) = 1 + 0.7·s·τ with s·τ = 1.5.
+  inputs:
+    order: 1.7
+    initial_rate: 0.03 mol/(L*min)
+    concentration: 0.6 mol/L
+    flow: 2 m**3/h
+    volume: 1 m**3
+  expect:
+    no_warnings: true
+    results:
+      conversion_result:
+        value: 0.641377659
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: U-3201-B1
+  title: Nearly first order
+  kind: boundary
+  source: Order 1 + 1e-13 joins the first order.
+  inputs:
+    order: 1.0000000000001
+    initial_rate: 0.2 mol/(L*min)
+    concentration: 2 mol/L
+    flow: 6 m**3/h
+    conversion: 0.9
+  expect:
+    results:
+      volume_result:
+        value: 2.30258509
+        unit: m**3
+        rel_tol: 1.0e-06
+- id: U-3201-R1
+  title: Equilibrium itself
+  kind: reject
+  source: Takes an endless tube.
+  inputs:
+    kinetics: reversible
+    rate_constant: 0.1 1/min
+    equilibrium_constant: 3
+    product_ratio: 0.2
+    concentration: 1 mol/L
+    flow: 1 m**3/h
+    conversion: 0.7
+  expect_error: out_of_scope

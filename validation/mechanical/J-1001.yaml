@@ -1,0 +1,147 @@
+calculation: mechanical/J-1001
+cases:
+- id: J-1001-V1
+  title: MU15 bricks with M7.5 mortar
+  kind: hand_calculation
+  source: Table 3.2.1-1 gives 2.07 MPa.
+  inputs:
+    brick: fired_solid
+    brick_grade: MU15
+    mortar: M7.5
+  expect:
+    no_warnings: true
+    results:
+      strength:
+        value: 2.07
+        unit: MPa
+        rel_tol: 1.0e-06
+      table_strength:
+        value: 2.07
+        unit: MPa
+        rel_tol: 1.0e-06
+      adjustment:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      material_factor:
+        value: 1.6
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-1001-P1
+  title: Characteristic value for MU20 and M10
+  kind: published
+  source: GB 50003-2011, Table B.0.2-1 prints f_k = 4.27 MPa.
+  inputs:
+    brick: fired_solid
+    brick_grade: MU20
+    mortar: M10
+  expect:
+    no_warnings: true
+    results:
+      characteristic_strength:
+        value: 4.27
+        unit: MPa
+        rel_tol: 0.002
+- id: J-1001-P2
+  title: Characteristic value for MU30 and M15
+  kind: published
+  source: GB 50003-2011, Table B.0.2-1 prints f_k = 6.30 MPa.
+  inputs:
+    brick: fired_solid
+    brick_grade: MU30
+    mortar: M15
+  expect:
+    no_warnings: true
+    results:
+      characteristic_strength:
+        value: 6.3
+        unit: MPa
+        rel_tol: 0.002
+- id: J-1001-V2
+  title: Small pier of perforated bricks, class C, cement mortar
+  kind: hand_calculation
+  source: 1.30·0.9 (holes)·1.6/1.8·(0.1813 + 0.7)·0.9 with A = 0.37·0.49 m².
+  inputs:
+    brick: fired_perforated
+    brick_grade: MU10
+    mortar: M2.5
+    hole_ratio: 0.35
+    workmanship: C
+    section_area: 0.1813 m**2
+    cement_mortar: 'yes'
+  expect:
+    warnings:
+    - workmanship_c
+    - weak_mortar
+    results:
+      strength:
+        value: 0.8248968
+        unit: MPa
+        rel_tol: 1.0e-06
+      adjustment:
+        value: 0.79317
+        unit: '1'
+        rel_tol: 1.0e-06
+      hole_factor:
+        value: 0.9
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-1001-V3
+  title: Reinforced pier during building, class A
+  kind: hand_calculation
+  source: 2.67·1.6/1.5·(0.15 + 0.8)·1.1.
+  inputs:
+    brick: concrete_brick
+    brick_grade: MU20
+    mortar: M10
+    workmanship: A
+    reinforced: 'yes'
+    section_area: 0.15 m**2
+    stage: construction
+  expect:
+    no_warnings: true
+    results:
+      strength:
+        value: 2.97616
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: J-1001-B1
+  title: Section of exactly 0.3 m²
+  kind: boundary
+  source: From 0.3 m² the factor is 1.0.
+  inputs:
+    brick: autoclaved_brick
+    brick_grade: MU25
+    mortar: M15
+    section_area: 0.3 m**2
+  expect:
+    no_warnings: true
+    results:
+      strength:
+        value: 3.6
+        unit: MPa
+        rel_tol: 1.0e-06
+      adjustment:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-1001-R1
+  title: Pair that the table does not have
+  kind: reject
+  source: MU10 has no value with M15.
+  inputs:
+    brick: fired_solid
+    brick_grade: MU10
+    mortar: M15
+  expect_error: invalid_value
+- id: J-1001-R2
+  title: Reinforced masonry of class C
+  kind: reject
+  source: JGJ/T 14 and the material rules exclude it.
+  inputs:
+    brick: fired_solid
+    brick_grade: MU15
+    mortar: M10
+    workmanship: C
+    reinforced: 'yes'
+  expect_error: out_of_scope
