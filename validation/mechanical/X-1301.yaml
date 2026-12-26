@@ -1,0 +1,378 @@
+calculation: mechanical/X-1301
+cases:
+- id: X-1301-V1
+  title: Hexane at 400 K and 10 bar, Peng-Robinson
+  kind: cross_check
+  source: Calculated with the open-source library thermo. (example of its documentation).
+  inputs:
+    model: peng_robinson
+    temperature: 126.85 degC
+    pressure: 1000 kPa
+    components:
+    - fraction: 1
+      critical_temperature: 507.6 K
+      critical_pressure: 3025 kPa
+      acentric_factor: 0.2975
+      molar_mass: 86.18 g/mol
+  expect:
+    no_warnings: true
+    results:
+      phases:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      compressibility:
+        value: 0.0469282237
+        unit: '1'
+        rel_tol: 1.0e-07
+      density:
+        value: 552.176853
+        unit: kg/m**3
+        rel_tol: 1.0e-07
+      molar_volume:
+        value: 156.073185
+        unit: cm**3/mol
+        rel_tol: 1.0e-07
+      residual_enthalpy:
+        value: -26.1118776
+        unit: kJ/mol
+        rel_tol: 1.0e-07
+      liquid_compressibility:
+        value: 0.0469282237
+        unit: '1'
+        rel_tol: 1.0e-07
+      vapor_compressibility:
+        value: 0.644021422
+        unit: '1'
+        rel_tol: 1.0e-07
+      liquid_enthalpy:
+        value: -26.1118776
+        unit: kJ/mol
+        rel_tol: 1.0e-07
+      vapor_enthalpy:
+        value: -3.54930058
+        unit: kJ/mol
+        rel_tol: 1.0e-07
+      fugacity_1:
+        value: 0.421597008
+        unit: '1'
+        rel_tol: 1.0e-07
+      k_wilson_1:
+        value: 0.464233981
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: X-1301-V2
+  title: Natural gas at 60 bar with interaction parameters
+  kind: cross_check
+  source: Calculated with the open-source library thermo.
+  inputs:
+    model: peng_robinson
+    temperature: 20 degC
+    pressure: 6000 kPa
+    components:
+    - fraction: 0.8
+      critical_temperature: 190.56 K
+      critical_pressure: 4599 kPa
+      acentric_factor: 0.011
+      molar_mass: 16.04 g/mol
+    - fraction: 0.12
+      critical_temperature: 305.3 K
+      critical_pressure: 4872 kPa
+      acentric_factor: 0.099
+      molar_mass: 30.07 g/mol
+    - fraction: 0.08
+      critical_temperature: 304.2 K
+      critical_pressure: 7383 kPa
+      acentric_factor: 0.224
+      molar_mass: 44.01 g/mol
+    interactions: &id001
+    - first: 1
+      second: 2
+      parameter: 0.003
+    - first: 1
+      second: 3
+      parameter: 0.1
+    - first: 2
+      second: 3
+      parameter: 0.13
+  expect:
+    no_warnings: true
+    results:
+      phases:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      compressibility:
+        value: 0.827445946
+        unit: '1'
+        rel_tol: 1.0e-07
+      density:
+        value: 59.3846472
+        unit: kg/m**3
+        rel_tol: 1.0e-07
+      molar_volume:
+        value: 336.134017
+        unit: cm**3/mol
+        rel_tol: 1.0e-07
+      residual_enthalpy:
+        value: -1.49388598
+        unit: kJ/mol
+        rel_tol: 1.0e-07
+      fugacity_1:
+        value: 0.878467556
+        unit: '1'
+        rel_tol: 1.0e-07
+      fugacity_2:
+        value: 0.638150302
+        unit: '1'
+        rel_tol: 1.0e-07
+      fugacity_3:
+        value: 0.757312277
+        unit: '1'
+        rel_tol: 1.0e-07
+      k_wilson_1:
+        value: 5.124446
+        unit: '1'
+        rel_tol: 1.0e-06
+      k_wilson_2:
+        value: 0.635809676
+        unit: '1'
+        rel_tol: 1.0e-06
+      k_wilson_3:
+        value: 0.960465097
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: X-1301-V3
+  title: The same gas after Soave
+  kind: cross_check
+  source: Calculated with the open-source library thermo.
+  inputs:
+    model: soave_redlich_kwong
+    temperature: 20 degC
+    pressure: 6000 kPa
+    components:
+    - fraction: 0.8
+      critical_temperature: 190.56 K
+      critical_pressure: 4599 kPa
+      acentric_factor: 0.011
+      molar_mass: 16.04 g/mol
+    - fraction: 0.12
+      critical_temperature: 305.3 K
+      critical_pressure: 4872 kPa
+      acentric_factor: 0.099
+      molar_mass: 30.07 g/mol
+    - fraction: 0.08
+      critical_temperature: 304.2 K
+      critical_pressure: 7383 kPa
+      acentric_factor: 0.224
+      molar_mass: 44.01 g/mol
+    interactions: *id001
+  expect:
+    no_warnings: true
+    results:
+      phases:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      compressibility:
+        value: 0.85491408
+        unit: '1'
+        rel_tol: 1.0e-07
+      density:
+        value: 57.4766362
+        unit: kg/m**3
+        rel_tol: 1.0e-07
+      molar_volume:
+        value: 347.292419
+        unit: cm**3/mol
+        rel_tol: 1.0e-07
+      residual_enthalpy:
+        value: -1.41123639
+        unit: kJ/mol
+        rel_tol: 1.0e-07
+      fugacity_1:
+        value: 0.904441515
+        unit: '1'
+        rel_tol: 1.0e-07
+      fugacity_2:
+        value: 0.667245566
+        unit: '1'
+        rel_tol: 1.0e-07
+      fugacity_3:
+        value: 0.777810024
+        unit: '1'
+        rel_tol: 1.0e-07
+      k_wilson_1:
+        value: 5.124446
+        unit: '1'
+        rel_tol: 1.0e-06
+      k_wilson_2:
+        value: 0.635809676
+        unit: '1'
+        rel_tol: 1.0e-06
+      k_wilson_3:
+        value: 0.960465097
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: X-1301-V4
+  title: Propane and pentane as a liquid
+  kind: cross_check
+  source: Calculated with the open-source library thermo.
+  inputs:
+    model: soave_redlich_kwong
+    temperature: 25 degC
+    pressure: 2000 kPa
+    components:
+    - fraction: 0.4
+      critical_temperature: 369.83 K
+      critical_pressure: 4248 kPa
+      acentric_factor: 0.152
+      molar_mass: 44.1 g/mol
+    - fraction: 0.6
+      critical_temperature: 469.7 K
+      critical_pressure: 3370 kPa
+      acentric_factor: 0.251
+      molar_mass: 72.15 g/mol
+  expect:
+    no_warnings: true
+    results:
+      phases:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      compressibility:
+        value: 0.0912281422
+        unit: '1'
+        rel_tol: 1.0e-07
+      density:
+        value: 538.844363
+        unit: kg/m**3
+        rel_tol: 1.0e-07
+      molar_volume:
+        value: 113.075322
+        unit: cm**3/mol
+        rel_tol: 1.0e-07
+      residual_enthalpy:
+        value: -22.7734294
+        unit: kJ/mol
+        rel_tol: 1.0e-07
+      fugacity_1:
+        value: 0.436251846
+        unit: '1'
+        rel_tol: 1.0e-07
+      fugacity_2:
+        value: 0.0365208788
+        unit: '1'
+        rel_tol: 1.0e-07
+      k_wilson_1:
+        value: 0.47999992
+        unit: '1'
+        rel_tol: 1.0e-06
+      k_wilson_2:
+        value: 0.0353105786
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: X-1301-B1
+  title: Thin gas
+  kind: boundary
+  source: 'At 1 Pa the gas is ideal: Z = 1 and φ = 1.'
+  inputs:
+    model: peng_robinson
+    temperature: 126.85 degC
+    pressure: 0.001 kPa
+    components:
+    - fraction: 1
+      critical_temperature: 507.6 K
+      critical_pressure: 3025 kPa
+      acentric_factor: 0.2975
+      molar_mass: 86.18 g/mol
+  expect:
+    results:
+      compressibility:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      fugacity_1:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      density:
+        value: 2.59126789e-05
+        unit: kg/m**3
+        rel_tol: 1.0e-06
+- id: X-1301-B2
+  title: Hydrogen
+  kind: boundary
+  source: Outside the usual field of the equation.
+  inputs:
+    model: peng_robinson
+    temperature: 25 degC
+    pressure: 10000 kPa
+    components:
+    - fraction: 1
+      critical_temperature: 33.2 K
+      critical_pressure: 1313 kPa
+      acentric_factor: -0.216
+      molar_mass: 2.016 g/mol
+  expect:
+    warnings:
+    - quantum_gas
+    results:
+      phases:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      compressibility:
+        value: 1.03511087
+        unit: '1'
+        rel_tol: 1.0e-07
+      density:
+        value: 7.8566003
+        unit: kg/m**3
+        rel_tol: 1.0e-07
+      molar_volume:
+        value: 256.599537
+        unit: cm**3/mol
+        rel_tol: 1.0e-07
+      residual_enthalpy:
+        value: -0.00743775572
+        unit: kJ/mol
+        rel_tol: 1.0e-07
+      fugacity_1:
+        value: 1.03206605
+        unit: '1'
+        rel_tol: 1.0e-07
+      k_wilson_1:
+        value: 5.53450986
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: X-1301-R1
+  title: Fractions that do not add up
+  kind: reject
+  source: A fifth is missing.
+  inputs:
+    model: peng_robinson
+    temperature: 25 degC
+    pressure: 1000 kPa
+    components:
+    - fraction: 0.8
+      critical_temperature: 507.6 K
+      critical_pressure: 3025 kPa
+      acentric_factor: 0.2975
+      molar_mass: 86.18 g/mol
+  expect_error: invalid_value
+- id: X-1301-R2
+  title: Far too cold
+  kind: reject
+  source: The substance is solid.
+  inputs:
+    model: peng_robinson
+    temperature: -200 degC
+    pressure: 1000 kPa
+    components:
+    - fraction: 1
+      critical_temperature: 507.6 K
+      critical_pressure: 3025 kPa
+      acentric_factor: 0.2975
+      molar_mass: 86.18 g/mol
+  expect_error: out_of_scope

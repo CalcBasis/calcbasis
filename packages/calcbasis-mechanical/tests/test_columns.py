@@ -148,3 +148,57 @@ def test_duties_agree_with_the_balance():
         feed_quality=0.6,
     )
     assert heat["boilup"] == pytest.approx(flows["bottom_vapor"])
+
+
+def test_equilibrium_curve_agrees_with_the_bubble_point():
+    curve = _run("X-1201", **PAIR, pressure="101.325 kPa", liquid_fraction=0.3)
+    parts = [
+        {"fraction": x, "antoine_a": a, "antoine_b": b, "antoine_c": c}
+        for x, a, b, c in ((0.3, 8.20417, 1642.89, 230.3), (0.7, 8.07131, 1730.63, 233.426))
+    ]
+    bubble = _run("X-1401", components=parts, **MMHG, pressure="101.325 kPa")
+    assert curve["temperature"] == pytest.approx(bubble["bubble_temperature"], abs=1e-6)
+    assert curve["vapor_fraction"] == pytest.approx(bubble["vapor_1"], rel=1e-7)
+
+
+def test_henry_constants_come_back_through_another_definition():
+    state = {"temperature": "25 degC", "solvent_density": "997 kg/m**3", "solvent_molar_mass": "18.015 g/mol"}
+    first = _run("X-1501", **state, pressure="101.325 kPa", dimensionless_constant=0.8)
+    again = _run("X-1501", **state, pressure="101.325 kPa", slope=first["converted_slope"])
+    for name in ("converted_dimensionless", "converted_solubility", "converted_mole_fraction"):
+        assert again[name] == pytest.approx(first[name], rel=1e-9)
+
+
+def test_overall_coefficients_meet_the_same_flux():
+    out = _run(
+        "X-5101",
+        slope=1.7,
+        gas_film="2 mol/(m**2*s)",
+        liquid_film="5 mol/(m**2*s)",
+        gas_fraction=0.08,
+        liquid_fraction=0.01,
+    )
+    assert out["flux"] == pytest.approx(2 * (0.08 - out["interface_gas"]), rel=1e-9)
+    assert out["flux"] == pytest.approx(5 * (out["interface_liquid"] - 0.01), rel=1e-9)
+    assert out["interface_gas"] == pytest.approx(1.7 * out["interface_liquid"], rel=1e-9)
+    assert out["overall_gas"] * 1.7 == pytest.approx(out["overall_liquid"], rel=1e-9)
+
+
+def test_drift_only_adds_to_the_flux_and_vanishes_for_a_dilute_vapor():
+    base = {"temperature": "25 degC", "pressure": "101.325 kPa", "diffusivity": "2.5e-5 m**2/s", "thickness": "50 mm"}
+    for p1 in (0.01, 3, 30, 80):
+        ends = {"partial_pressure_1": f"{p1} kPa", "partial_pressure_2": "0 kPa"}
+        still = _run("X-5106", mode="stagnant", **base, **ends)["flux"]
+        counter = _run("X-5106", mode="counterflow", **base, **ends)["flux"]
+        assert still > counter
+    ends = {"partial_pressure_1": "0.01 kPa", "partial_pressure_2": "0 kPa"}
+    still = _run("X-5106", mode="stagnant", **base, **ends)["flux"]
+    assert still == pytest.approx(_run("X-5106", mode="counterflow", **base, **ends)["flux"], rel=1e-4)
+
+
+def test_one_substance_in_a_mixture_keeps_its_density():
+    parts = [
+        {"fraction": f, "density": "870 kg/m**3", "viscosity": "0.6 mPa*s", "molar_mass": f"{m} g/mol"}
+        for f, m in ((0.4, 92.14), (0.6, 78.11))
+    ]
+    assert _run("X-1101", basis="mass", components=parts)["density"] == pytest.approx(870)

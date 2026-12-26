@@ -1,0 +1,156 @@
+calculation: mechanical/X-5101
+cases:
+- id: X-5101-V1
+  title: Ammonia in a wetted-wall column
+  kind: published
+  source: 'NPTEL, Mass Transfer Operation I, module 3, lecture 8, example 3.3: printed k_y = 3.28·10^−4 and k_x = 3.05·10^−3
+    kmol/(m²·s), flux 2.18·10^−5 kmol/(m²·s), y_i = 0.01362 and x_i = 8.305·10^−3. The printed intermediate values are rounded.'
+  inputs:
+    slope: 1.64
+    overall_gas_known: 0.2786 mol/(m**2*s)
+    known_gas_share: 0.85
+    gas_fraction: 0.08
+    liquid_fraction: 0.00115
+  expect:
+    no_warnings: true
+    results:
+      gas_film_used:
+        value: 0.328
+        unit: mol/(m**2*s)
+        rel_tol: 0.002
+      liquid_film_used:
+        value: 3.05
+        unit: mol/(m**2*s)
+        rel_tol: 0.002
+      flux:
+        value: 0.0218
+        unit: mol/(m**2*s)
+        rel_tol: 0.003
+      interface_gas:
+        value: 0.01362
+        unit: '1'
+        rel_tol: 0.012
+      interface_liquid:
+        value: 0.008305
+        unit: '1'
+        rel_tol: 0.012
+- id: X-5101-V2
+  title: Both films matter
+  kind: cross_check
+  source: Flux balance and equilibrium at the interface solved as two linear equations.
+  inputs:
+    slope: 0.8
+    gas_film: 0.5 mol/(m**2*s)
+    liquid_film: 0.9 mol/(m**2*s)
+    gas_fraction: 0.06
+    liquid_fraction: 0.01
+    interfacial_area: 120 1/m
+  expect:
+    no_warnings: true
+    results:
+      overall_gas:
+        value: 0.346153846
+        unit: mol/(m**2*s)
+        rel_tol: 1.0e-06
+      overall_liquid:
+        value: 0.276923077
+        unit: mol/(m**2*s)
+        rel_tol: 1.0e-06
+      gas_share:
+        value: 0.692307692
+        unit: '1'
+        rel_tol: 1.0e-06
+      flux:
+        value: 0.018
+        unit: mol/(m**2*s)
+        rel_tol: 1.0e-07
+      interface_gas:
+        value: 0.024
+        unit: '1'
+        rel_tol: 1.0e-06
+      interface_liquid:
+        value: 0.03
+        unit: '1'
+        rel_tol: 1.0e-06
+      volumetric_rate:
+        value: 2.16
+        unit: mol/(m**3*s)
+        rel_tol: 1.0e-06
+- id: X-5101-V3
+  title: Stripping of a gas of low solubility
+  kind: cross_check
+  source: The same equations; the solute leaves the liquid.
+  inputs:
+    slope: 2400
+    gas_film: 2 mol/(m**2*s)
+    liquid_film: 7 mol/(m**2*s)
+    gas_fraction: 0
+    liquid_fraction: 1.0e-05
+  expect:
+    warnings:
+    - stripping
+    - liquid_film_controls
+    results:
+      overall_gas:
+        value: 0.00291241939
+        unit: mol/(m**2*s)
+        rel_tol: 1.0e-06
+      overall_liquid:
+        value: 6.98980653
+        unit: mol/(m**2*s)
+        rel_tol: 1.0e-06
+      gas_share:
+        value: 0.00145620969
+        unit: '1'
+        rel_tol: 1.0e-06
+      flux:
+        value: -6.98980653e-05
+        unit: mol/(m**2*s)
+        rel_tol: 1.0e-07
+      interface_gas:
+        value: 3.49490327e-05
+        unit: '1'
+        rel_tol: 1.0e-06
+      interface_liquid:
+        value: 1.45620969e-08
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: X-5101-B1
+  title: Very soluble gas
+  kind: boundary
+  source: With m near 0 only the gas film counts.
+  inputs:
+    slope: 1.0e-09
+    gas_film: 0.5 mol/(m**2*s)
+    liquid_film: 0.9 mol/(m**2*s)
+  expect:
+    warnings:
+    - gas_film_controls
+    results:
+      overall_gas:
+        value: 0.5
+        unit: mol/(m**2*s)
+        rel_tol: 1.0e-07
+      gas_share:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-07
+- id: X-5101-R1
+  title: Only one film
+  kind: reject
+  source: The overall coefficient needs both.
+  inputs:
+    slope: 0.8
+    gas_film: 0.5 mol/(m**2*s)
+  expect_error: missing_input
+- id: X-5101-R2
+  title: Films and a measured value
+  kind: reject
+  source: One or the other.
+  inputs:
+    slope: 0.8
+    gas_film: 0.5 mol/(m**2*s)
+    liquid_film: 0.9 mol/(m**2*s)
+    overall_gas_known: 0.2 mol/(m**2*s)
+    known_gas_share: 0.5
+  expect_error: invalid_value

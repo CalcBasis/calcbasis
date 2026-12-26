@@ -86,8 +86,8 @@ Numbers from the catalog on 2026-12-26. New groups are added as they pass their 
 
 | | |
 | --- | --- |
-| **Calculations** | **5,115** in total: 4,440 open source, 675 closed source in the hosted service |
-| **Verification cases** | **30,998**: 2,161 from published literature, 12,009 hand calculations, 2,226 cross-checks, 6,488 boundary and 8,114 reject cases |
+| **Calculations** | **5,128** in total: 4,453 open source, 675 closed source in the hosted service |
+| **Verification cases** | **31,075**: 2,162 from published literature, 12,022 hand calculations, 2,247 cross-checks, 6,510 boundary and 8,134 reject cases |
 | **Codes and methods** | AISC 360, EN 1993 (parts 1-1 to 1-11), EN 1994, GB 50017, GB 50018, GB 50429, GB/T 50010, IS 8147, JGJ 99, JGJ 102, JGJ 386, ASME B31.1 / B31.3, ASME VIII, GB/T 150, GB/T 151, API 520, API 650, ISO 4301 / 4302 / 4304 / 4305, TEMA, VDI 2230, ISO 898, IIW, BS 7608, DNV-RP-C203, NASA-STD-5020, ASCE 7, EN 1991-1-4, GB 50009, GB 50007, and the classic fluid, heat transfer and mechanics literature |
 | **Languages** | Search works in English and Chinese; every calculation has an English and a Chinese name |
 | **Errata** | 22 confirmed errors, all fixed and [logged in public](ERRATA.md) |
@@ -650,27 +650,30 @@ diffusion out of particles, percolation, supercritical extraction and solubility
 </details>
 
 <details>
-<summary><b>🗼 Distillation and absorption</b> · 37 open, more being added</summary>
+<summary><b>🗼 Distillation and absorption</b> · 50 open, more being added</summary>
 
 <br>
 
 | Group | Open |
 | --- | ---: |
-| [Vapour-liquid equilibrium](https://calcbasis.com/calculations/mechanical/vapor-liquid-equilibrium/) | 9 |
+| [Vapour-liquid equilibrium](https://calcbasis.com/calculations/mechanical/vapor-liquid-equilibrium/) | 17 |
 | [Distillation methods](https://calcbasis.com/calculations/mechanical/distillation-methods/) | 12 |
-| [Absorption and stripping](https://calcbasis.com/calculations/mechanical/absorption-stripping/) | 6 |
+| [Absorption and stripping](https://calcbasis.com/calculations/mechanical/absorption-stripping/) | 11 |
 | [Gas treating and water stripping](https://calcbasis.com/calculations/mechanical/gas-treating/) | 5 |
 | [Column tests and energy](https://calcbasis.com/calculations/mechanical/column-energy/) | 5 |
 
+Properties: vapour pressure and heat of vaporization from the critical point, liquid density at another temperature,
+density and viscosity of a liquid mixture, diffusivity in gases and liquids, Peng-Robinson and Soave-Redlich-Kwong.
 Vapour-liquid equilibrium: Antoine constants, vapour pressure from two or three boiling points, activity coefficients
-by Margules, van Laar and Wilson, binary azeotropes, bubble and dew points, flashes with and without heat, Henry's
-law. Distillation: balances and feed condition, batch columns with constant or rising reflux, simple and molecular
-distillation, live steam, the products of an existing column, the split of a feed with many components, solvent swaps,
-pressure swing, steam distillation. Absorption: the loop of absorber and stripper, recirculated liquid, solvent
-losses, forms of the mass transfer coefficient, transfer units from a column test, the Hatta number and the
-enhancement factor. Amine circulation, lean and rich exchanger and reboiler duty, saturation of flue gas, air
-stripping of water, condenser and reboiler duties, column pressure from the coolant, vapour recompression, the least
-work of a separation and tests at total reflux. Tray and packing hydraulics are listed under process vessel sizing.
+by Margules, van Laar, Wilson and NRTL, boiling curves with x-y data, binary azeotropes, bubble and dew points, flashes
+with and without heat, Henry's law and its units. Distillation: balances and feed condition, batch columns with constant
+or rising reflux, simple and molecular distillation, live steam, the products of an existing column, the split of a feed
+with many components, solvent swaps, pressure swing, steam distillation. Absorption: the loop of absorber and stripper,
+recirculated liquid, solvent losses, two-film theory, diffusion through a stagnant film, forms of the mass transfer
+coefficient, transfer units from a column test, the Hatta number, the enhancement factor and slow reactions in the bulk.
+Amine circulation, lean and rich exchanger and reboiler duty, saturation of flue gas, air stripping of water, condenser
+and reboiler duties, column pressure from the coolant, vapour recompression, the least work of a separation and tests at
+total reflux. Tray and packing hydraulics are listed under process vessel sizing.
 
 </details>
 
@@ -1036,7 +1039,7 @@ access, no account, no metering. Locally, `report_issue` only returns a link to 
 }
 ```
 
-The local server runs the 4,440 open calculations. The closed-source ones are only in the hosted service.
+The local server runs the 4,453 open calculations. The closed-source ones are only in the hosted service.
 
 The packages are not on PyPI in a usable version yet (the names are reserved). Once they are,
 `pip install "calcbasis[mcp]" calcbasis-mechanical` will provide the `calcbasis-mcp` command without a

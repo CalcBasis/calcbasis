@@ -12749,6 +12749,46 @@ export const FIGURES: Record<string, FigureSpec> = {
     labels: { n: 'n', t1: 't_1', p1: 'p_1', Pm: 'P_m', tK: 't_K', p2: 'p_2', t2: 't_2', tR: 't_R', QH: 'Q_H', psi: 'ψ' },
     caption: 'Behind the reboiler the condensate is let down to the pressure of the column and serves as reflux and product.',
   },
+  'mechanical/X-1003': {
+    figure: 'vapor-curve', title: 'Vapour pressure curve',
+    labels: { p: 'p_A', t: 't' },
+    caption: 'The curve ends at the critical point. Critical point and acentric factor fix its level and its bend.',
+  },
+  'mechanical/X-1005': {
+    figure: 'towards-critical', title: 'Heat of vaporization over temperature',
+    labels: { v0: 'H_0', t0: 't_0', v: 'H_v', t: 't', Tc: 'T_c' },
+    caption: 'At the critical point liquid and vapour become one, and no heat is needed any more.',
+  },
+  'mechanical/X-1008': {
+    figure: 'towards-critical', title: 'Density over temperature',
+    labels: { v0: 'ρ_1', t0: 't_1', v: 'ρ_L', t: 't', Tc: 'T_c' },
+    caption: 'A liquid expands slowly at first and ever faster towards the critical point. Drawn without the density that remains there.',
+  },
+  'mechanical/X-1201': {
+    figure: 'equilibrium-curve', title: 'Equilibrium of an ideal mixture',
+    labels: { x: 'x', y: 'y', al: 'α', a1: 'α_1', a2: 'α_2' },
+    caption: 'The larger the relative volatility, the further the curve lies above the diagonal.',
+  },
+  'mechanical/X-1301': {
+    figure: 'cubic-isotherm', title: 'Two volumes at one pressure',
+    labels: { P: 'P', ZL: 'Z_L', ZV: 'Z_V', t: 't' },
+    caption: 'The smallest root belongs to the liquid, the largest to the vapour. The one between them has no meaning.',
+  },
+  'mechanical/X-5101': {
+    figure: 'two-films', title: 'Resistance on both sides',
+    labels: { yb: 'y', yi: 'y_i', ci: 'x_i', kg: 'k_y', kl: 'k_x', N: 'N_A' },
+    caption: 'The steeper the fall in a film, the larger its share of the resistance. At the interface both sides are in equilibrium.',
+  },
+  'mechanical/X-5106': {
+    figure: 'stefan-tube', title: 'Evaporation from a tube',
+    labels: { N: 'N_A', z: 'z', p1: 'p_1', p2: 'p_2', v: 'v_L', dz: 'Δ z' },
+    caption: 'The vapour has to find its way through gas at rest. As the level falls, the way gets longer.',
+  },
+  'mechanical/X-5201': {
+    figure: 'two-films', title: 'Reaction in film and bulk',
+    labels: { re: 'E', ci: 'c_i', kl: 'k_L', N: 'N_A' },
+    caption: 'A fast reaction uses the gas up inside the film. A slow one lets most of it through to the bulk.',
+  },
   'mechanical/S-4001': {
     figure: 'tray-column', title: 'Column with trays',
     labels: { D: 'D', Ht: 'H_t', v: 'u_n' },

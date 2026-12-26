@@ -9,10 +9,11 @@ COLUMN_GROUPS = {
         "name": "Vapour-liquid equilibrium",
         "name_zh": "汽液平衡与物性",
         "description": (
-            "Vapour pressure and boiling point from Antoine constants or a few measured points, activity "
-            "coefficients of binary mixtures by Margules, van Laar and Wilson, their constants from an "
-            "azeotrope, the azeotrope itself, bubble and dew points of mixtures, flashes with and without "
-            "heat, and the solubility of gases in water by Henry's law."
+            "Vapour pressure and boiling point from Antoine constants, a few measured points or the "
+            "critical point, heat of vaporization, density and viscosity of liquids and their mixtures, "
+            "equilibrium curves, activity coefficients by Margules, van Laar, Wilson and NRTL, "
+            "azeotropes, bubble and dew points, flashes with and without heat, the equations of state of "
+            "Peng-Robinson and Soave, and Henry's law with its many units."
         ),
     },
     "distillation-methods": {
@@ -30,8 +31,10 @@ COLUMN_GROUPS = {
         "name_zh": "吸收与解吸",
         "description": (
             "The loop of absorber and stripper with its solvent and stages, recirculation over an "
-            "absorber, solvent lost with the gas, the forms of a mass transfer coefficient, the height of "
-            "a transfer unit from a column test, and absorption with a chemical reaction in the liquid."
+            "absorber, solvent lost with the gas, diffusion coefficients in gases and liquids, diffusion "
+            "through a stagnant film, the two-film theory, the forms of a mass transfer coefficient, the "
+            "height of a transfer unit from a column test, and absorption with a chemical reaction in the "
+            "liquid."
         ),
     },
     "gas-treating": {
@@ -69,6 +72,25 @@ COLUMN_SYMBOLS = {
     "COP_C": r"\mathrm{COP}_C",
     "Δt_R": r"\Delta t_R",
     "Δt_W": r"\Delta t_W",
+    "ΔZ": r"\Delta Z",
+    "t_x1": r"t_{x1}",
+    "t_x2": r"t_{x2}",
+    "t_x3": r"t_{x3}",
+    "t_x4": r"t_{x4}",
+    "t_x5": r"t_{x5}",
+    "t_x6": r"t_{x6}",
+    "t_x7": r"t_{x7}",
+    "t_x8": r"t_{x8}",
+    "t_x9": r"t_{x9}",
+    "y_x1": r"y_{x1}",
+    "y_x2": r"y_{x2}",
+    "y_x3": r"y_{x3}",
+    "y_x4": r"y_{x4}",
+    "y_x5": r"y_{x5}",
+    "y_x6": r"y_{x6}",
+    "y_x7": r"y_{x7}",
+    "y_x8": r"y_{x8}",
+    "y_x9": r"y_{x9}",
 }
 
 COLUMNS = {
@@ -819,6 +841,237 @@ COLUMNS = {
             r"Q_H = n [H_v + w - c_L (t_2 - t_1)]",
             r"COP = \frac{Q_H}{P_m}, \quad COP_C = \frac{T_2}{T_2 - T_1}",
             r"\psi = \frac{c_L (t_2 - t_1)}{H_v}, \quad Q_Z = Q_R - Q_H",
+        ],
+    },
+    "mechanical/X-1003": {
+        "group": "vapor-liquid-equilibrium",
+        "slug": "x-1003-vapor-pressure-critical",
+        "featured_case": "X-1003-V1",
+        "guidance": (
+            "Use this when a data sheet gives only critical point, acentric factor or normal boiling "
+            "point. Two boiling points already make a better curve: mechanical/X-1004. Compare both "
+            "values here; when they differ by more than a few percent, look for measurements."
+        ),
+        "formulas_latex": [
+            r"T_r = \frac{T}{T_c}, \quad \tau = 1 - T_r",
+            r"\ln \frac{p_L}{P_c} = f_0 + \omega f_1",
+            r"f_0 = 5.92714 - \frac{6.09648}{T_r} - 1.28862 \ln T_r + 0.169347\, T_r^6",
+            r"f_1 = 15.2518 - \frac{15.6875}{T_r} - 13.4721 \ln T_r + 0.43577\, T_r^6",
+            r"\ln \frac{p_A}{P_c} = \frac{g_0 + \omega g_1 + \omega^2 g_2}{T_r}",
+            r"g_0 = -5.97616 \tau + 1.29874 \tau^{1.5} - 0.60394 \tau^{2.5} - 1.06841 \tau^5",
+            r"g_1 = -5.03365 \tau + 1.11505 \tau^{1.5} - 5.41217 \tau^{2.5} - 7.46628 \tau^5",
+            r"g_2 = -0.64771 \tau + 2.41539 \tau^{1.5} - 4.26979 \tau^{2.5} + 3.25259 \tau^5",
+            r"\omega = \frac{\ln (101.325\ \text{kPa} / P_c) - f_0(T_b)}{f_1(T_b)}",
+        ],
+    },
+    "mechanical/X-1005": {
+        "group": "vapor-liquid-equilibrium",
+        "slug": "x-1005-heat-of-vaporization",
+        "featured_case": "X-1005-V1",
+        "guidance": (
+            "Use this for the heats that mechanical/X-7001, mechanical/X-1404 and the evaporator "
+            "calculations ask for. Tables mostly give the heat at the normal boiling point; a column "
+            "under vacuum or pressure works at another temperature."
+        ),
+        "formulas_latex": [
+            r"H_v = H_0 \left( \frac{1 - T / T_c}{1 - T_0 / T_c} \right)^n",
+            r"H_0 = \Delta Z\, R\, \frac{\ln (p_b / p_a)}{1 / T_a - 1 / T_b}",
+            r"\frac{1}{T_0} = \frac{1}{2} \left( \frac{1}{T_a} + \frac{1}{T_b} \right)",
+            r"r_H = \frac{H_v}{H_0}, \quad h_v = \frac{H_v}{M}",
+        ],
+    },
+    "mechanical/X-1008": {
+        "group": "vapor-liquid-equilibrium",
+        "slug": "x-1008-liquid-density",
+        "featured_case": "X-1008-V1",
+        "guidance": (
+            "Use this to carry a density from a data sheet at 20 °C to the temperature on the trays or in "
+            "the tank. The expansion coefficient tells how much a closed vessel has to leave free. For "
+            "mixtures go on with mechanical/X-1101."
+        ),
+        "formulas_latex": [
+            r"V_L = \frac{R T_c}{P_c} Z_R^{\,1 + (1 - T / T_c)^{2/7}}",
+            r"\rho_L = \frac{M}{V_L}",
+            r"Z_R = \left( \frac{M P_c}{R T_c \rho_1} \right)^{1 / [1 + (1 - T_1 / T_c)^{2/7}]}",
+            r"\beta = -\frac{2}{7} \left( 1 - \frac{T}{T_c} \right)^{-5/7} \frac{\ln Z_R}{T_c}",
+            r"\rho_C = \frac{M}{V_c V_0 (1 - \omega V_1)}, \quad \theta = 1 - T_r",
+            r"V_0 = 1 - 1.52816\, \theta^{1/3} + 1.43907\, \theta^{2/3} - 0.81446\, \theta + 0.190454\, \theta^{4/3}",
+            r"V_1 = \frac{-0.296123 + 0.386914\, T_r - 0.0427258\, T_r^2 - 0.0480645\, T_r^3}{T_r - 1.00001}",
+        ],
+    },
+    "mechanical/X-1101": {
+        "group": "vapor-liquid-equilibrium",
+        "slug": "x-1101-liquid-mixture-properties",
+        "featured_case": "X-1101-V1",
+        "guidance": (
+            "Use this for the liquid data of tray and packing calculations, such as mechanical/S-4010 and "
+            "mechanical/S-4001. When the three viscosities lie close together any of them will do; when "
+            "they do not, measure."
+        ),
+        "formulas_latex": [
+            r"x_i = \frac{w_i / M_i}{\sum w_j / M_j}, \quad M_m = \sum x_i M_i",
+            r"\rho_m = \frac{1}{\sum w_i / \rho_i}, \quad V_m = \frac{M_m}{\rho_m}",
+            r"\ln \mu_x = \sum x_i \ln \mu_i",
+            r"\ln \mu_w = \sum w_i \ln \mu_i",
+            r"\mu_3 = \left( \sum x_i\, \mu_i^{1/3} \right)^3",
+            r"\nu_m = \frac{\mu_x}{\rho_m}",
+        ],
+    },
+    "mechanical/X-1105": {
+        "group": "absorption-stripping",
+        "slug": "x-1105-gas-diffusivity",
+        "featured_case": "X-1105-V1",
+        "guidance": (
+            "Use this for gas film coefficients, for evaporation with mechanical/X-5106 and wherever a "
+            "Schmidt number is asked for. A measured value at another temperature is a better start than "
+            "diffusion volumes."
+        ),
+        "formulas_latex": [
+            r"D = \frac{1.0133 \cdot 10^{-7}\, T^{1.75} \sqrt{1 / M_1 + 1 / M_2}}{P \left( v_1^{1/3} + v_2^{1/3} \right)^2}",
+            r"D = D_1 \left( \frac{T}{T_1} \right)^{1.75} \frac{P_1}{P}",
+            r"Sc = \frac{\nu}{D}, \quad e_T = \frac{1.75}{T}",
+        ],
+    },
+    "mechanical/X-1107": {
+        "group": "absorption-stripping",
+        "slug": "x-1107-liquid-diffusivity",
+        "featured_case": "X-1107-V1",
+        "guidance": (
+            "Use this for liquid film coefficients and for the Hatta number in mechanical/X-5203 and "
+            "mechanical/X-5201. The coefficient grows with temperature mostly because the solvent gets "
+            "thinner."
+        ),
+        "formulas_latex": [
+            r"D = \frac{1.173 \cdot 10^{-16} \sqrt{\varphi M_s}\, T}{\mu\, V_A^{0.6}}",
+            r"D = D_1 \frac{T}{T_1} \frac{\mu_1}{\mu}",
+            r"Sc = \frac{\mu}{\rho D}, \quad D_\mu = \frac{D \mu}{T}",
+        ],
+    },
+    "mechanical/X-1201": {
+        "group": "vapor-liquid-equilibrium",
+        "slug": "x-1201-binary-equilibrium-curve",
+        "featured_case": "X-1201-V1",
+        "guidance": (
+            "Use this to draw the equilibrium diagram of similar substances and to get the relative "
+            "volatility for mechanical/S-4011 and mechanical/S-4012. The error of the mean tells whether "
+            "a constant volatility is good enough."
+        ),
+        "formulas_latex": [
+            r"\log p_i = A_i - \frac{B_i}{T + C_i}",
+            r"x\, p_1(t) + (1 - x)\, p_2(t) = P",
+            r"y = \frac{x\, p_1(t)}{P}, \quad \alpha = \frac{p_1(t)}{p_2(t)}",
+            r"\alpha_m = \sqrt{\alpha_1 \alpha_2}",
+            r"y \approx \frac{\alpha_m x}{1 + (\alpha_m - 1) x}",
+        ],
+    },
+    "mechanical/X-1204": {
+        "group": "vapor-liquid-equilibrium",
+        "slug": "x-1204-nrtl-wilson-multicomponent",
+        "featured_case": "X-1204-V1",
+        "guidance": (
+            "Use this for mixtures of three or more substances that are not ideal. Take the coefficients "
+            "on to mechanical/X-1401 or mechanical/X-1403, and repeat them when the liquid changes much. "
+            "For two components with Margules or van Laar constants use mechanical/X-1203."
+        ),
+        "formulas_latex": [
+            r"\text{NRTL: } G_{\mathrm{ij}} = \exp(-\alpha_{\mathrm{ij}} \tau_{\mathrm{ij}})",
+            r"\begin{gathered} C_j = \frac{\sum_m x_m \tau_{\mathrm{mj}} G_{\mathrm{mj}}}{\sum_k G_{\mathrm{kj}} x_k} \\ \ln \gamma_i = C_i + \sum_j \frac{x_j G_{\mathrm{ij}}}{\sum_k G_{\mathrm{kj}} x_k} (\tau_{\mathrm{ij}} - C_j) \end{gathered}",
+            r"\begin{gathered} \text{Wilson: } s_i = \sum_j x_j \Lambda_{\mathrm{ij}} \\ \ln \gamma_i = 1 - \ln s_i - \sum_k \frac{x_k \Lambda_{\mathrm{ki}}}{s_k} \end{gathered}",
+            r"g_E = \sum x_i \ln \gamma_i",
+        ],
+    },
+    "mechanical/X-1301": {
+        "group": "vapor-liquid-equilibrium",
+        "slug": "x-1301-peng-robinson-srk",
+        "featured_case": "X-1301-V1",
+        "guidance": (
+            "Use this for gases under pressure, where the ideal gas law is off, and for light "
+            "hydrocarbons. Fugacity coefficients of vapour and liquid give the equilibrium constants. "
+            "Density of a gas from here fits into column and pipe calculations."
+        ),
+        "formulas_latex": [
+            r"P = \frac{R T}{v - b} - \frac{a}{(v + \epsilon b)(v + \sigma b)}",
+            r"\begin{gathered} a_i = \Omega_a \frac{R^2 T_{c}^2}{P_{c}} \left[ 1 + m \left( 1 - \sqrt{T / T_{c}} \right) \right]^2 \\ b_i = \Omega_b \frac{R T_{c}}{P_{c}} \end{gathered}",
+            r"\begin{gathered} \text{Peng-Robinson: } \epsilon = 1 - \sqrt{2}, \ \sigma = 1 + \sqrt{2} \\ \Omega_a = 0.45724, \ \Omega_b = 0.07780 \\ m = 0.37464 + 1.54226\, \omega - 0.26992\, \omega^2 \end{gathered}",
+            r"\begin{gathered} \text{Soave: } \epsilon = 0, \ \sigma = 1 \\ \Omega_a = 0.42748, \ \Omega_b = 0.08664 \\ m = 0.480 + 1.574\, \omega - 0.176\, \omega^2 \end{gathered}",
+            r"a = \sum_i \sum_j z_i z_j \sqrt{a_i a_j} (1 - k_{\mathrm{ij}}), \quad b = \sum_i z_i b_i",
+            r"B = \frac{b P}{R T}, \quad I = \frac{1}{\sigma - \epsilon} \ln \frac{Z + \sigma B}{Z + \epsilon B}",
+            r"\begin{gathered} \ln \varphi_i = \frac{b_i}{b} (Z - 1) - \ln (Z - B) \\ - \frac{a}{b R T} \left( \frac{2 \sum_j z_j a_{\mathrm{ij}}}{a} - \frac{b_i}{b} \right) I \end{gathered}",
+            r"H_r = R T (Z - 1) + \frac{T\, da/dT - a}{b} I",
+            r"K_i = \frac{P_c}{P} \exp \left[ 5.37 (1 + \omega) \left( 1 - \frac{T_c}{T} \right) \right]",
+        ],
+    },
+    "mechanical/X-1501": {
+        "group": "vapor-liquid-equilibrium",
+        "slug": "x-1501-henry-constant-conversion",
+        "featured_case": "X-1501-V1",
+        "guidance": (
+            "Use this first whenever a Henry constant comes from a table: a wrong definition is off by a "
+            "factor of thousands. The slope m goes into mechanical/S-4107 and mechanical/S-4108, the "
+            "dimensionless form into mechanical/X-6303."
+        ),
+        "formulas_latex": [
+            r"C_v = \frac{1}{C_c}",
+            r"C_x = C_v \frac{\rho_s}{M_s}",
+            r"C_d = \frac{C_v}{R T}",
+            r"C_b = \frac{C_c}{\rho_s}",
+            r"C_m = \frac{C_x}{P}",
+            r"\beta_B = C_c R \cdot 273.15\ \text{K}",
+        ],
+    },
+    "mechanical/X-5101": {
+        "group": "absorption-stripping",
+        "slug": "x-5101-two-film-theory",
+        "featured_case": "X-5101-V1",
+        "guidance": (
+            "Use this to find out which side of an absorber to improve. A soluble gas needs a better gas "
+            "side; a gas that hardly dissolves needs more interface and a turbulent liquid. Heights of "
+            "transfer units follow with mechanical/S-4107."
+        ),
+        "formulas_latex": [
+            r"\frac{1}{K_y} = \frac{1}{k_y} + \frac{m}{k_x}",
+            r"\frac{1}{K_x} = \frac{1}{m k_y} + \frac{1}{k_x}, \quad K_x = m K_y",
+            r"s_G = \frac{K_y}{k_y}",
+            r"\begin{gathered} N_A = K_y (y - m x) \\ = k_y (y - y_i) = k_x (x_i - x) \end{gathered}",
+            r"k_y = \frac{K_m}{s_m}, \quad k_x = \frac{m K_m}{1 - s_m}",
+            r"r_V = N_A a",
+        ],
+    },
+    "mechanical/X-5106": {
+        "group": "absorption-stripping",
+        "slug": "x-5106-stagnant-film-diffusion",
+        "featured_case": "X-5106-V1",
+        "guidance": (
+            "Use this for the loss from a narrow vessel or a vent pipe without draught and to measure a "
+            "diffusion coefficient in a tube. Get the vapour pressure from mechanical/X-1001 and the "
+            "diffusion coefficient from mechanical/X-1105."
+        ),
+        "formulas_latex": [
+            r"\text{stagnant: } N_A = \frac{D P}{R T z} \ln \frac{P - p_2}{P - p_1}",
+            r"\text{counterflow: } N_A = \frac{D (p_1 - p_2)}{R T z}",
+            r"f_D = \frac{P}{p_m}, \quad p_m = \frac{p_1 - p_2}{\ln [(P - p_2) / (P - p_1)]}",
+            r"k_p = \frac{N_A}{p_1 - p_2}, \quad m_A = N_A M",
+            r"v_L = \frac{N_A M}{\rho_L}",
+            r"\tau = \rho_L \frac{(z + \Delta z)^2 - z^2}{2 z M N_A}",
+        ],
+    },
+    "mechanical/X-5201": {
+        "group": "absorption-stripping",
+        "slug": "x-5201-first-order-absorption",
+        "featured_case": "X-5201-V1",
+        "guidance": (
+            "Use this before choosing the equipment: fast reactions need interface, slow ones need liquid "
+            "volume. When the reactant can run short at the interface, go on with mechanical/X-5203."
+        ),
+        "formulas_latex": [
+            r"\mathrm{Ha} = \frac{\sqrt{k_1 D}}{k_L}",
+            r"\delta = \frac{D}{k_L}, \quad \beta = \frac{\varepsilon_L}{a \delta}",
+            r"c_r = \frac{1}{\cosh \mathrm{Ha} + (\beta - 1) \mathrm{Ha} \sinh \mathrm{Ha}}",
+            r"E = \frac{\mathrm{Ha} (\cosh \mathrm{Ha} - c_r)}{\sinh \mathrm{Ha}}",
+            r"E_f = \frac{\mathrm{Ha}}{\tanh \mathrm{Ha}}",
+            r"s_F = 1 - \frac{(\beta - 1) \mathrm{Ha}^2 c_r}{E}",
+            r"\eta_L = \frac{E}{\beta\, \mathrm{Ha}^2}",
+            r"N_A = E k_L c_i, \quad r_V = N_A a",
         ],
     },
 }
