@@ -14,6 +14,38 @@ Every change to a calculation is recorded here and in the `changes` list of its 
 
 A calculation's version changes whenever a result or the accepted input range can change. CI compares a fingerprint of each calculation's inputs, outputs, formulas and code with `catalog.lock.json` and fails if it changed without a new version and an entry here.
 
+## 2026-12-26
+
+- `mechanical/U-1001` 1.0.0 · added · First release.
+- `mechanical/U-1002` 1.0.0 · added · First release.
+- `mechanical/U-1003` 1.0.0 · added · First release.
+- `mechanical/U-1004` 1.0.0 · added · First release.
+- `mechanical/U-1006` 1.0.0 · added · First release.
+- `mechanical/U-1007` 1.0.0 · added · First release.
+- `mechanical/U-2001` 1.0.0 · added · First release.
+- `mechanical/U-2002` 1.0.0 · added · First release.
+- `mechanical/U-2004` 1.0.0 · added · First release.
+- `mechanical/U-2005` 1.0.0 · added · First release.
+- `mechanical/U-2205` 1.0.0 · added · First release.
+- `mechanical/U-3001` 1.0.0 · added · First release.
+- `mechanical/U-3002` 1.0.0 · added · First release.
+- `mechanical/U-3005` 1.0.0 · added · First release.
+- `mechanical/U-3007` 1.0.0 · added · First release.
+- `mechanical/U-3101` 1.0.0 · added · First release.
+- `mechanical/U-3102` 1.0.0 · added · First release.
+- `mechanical/U-3201` 1.0.0 · added · First release.
+- `mechanical/U-3202` 1.0.0 · added · First release.
+- `mechanical/U-3203` 1.0.0 · added · First release.
+- `mechanical/U-3204` 1.0.0 · added · First release.
+- `mechanical/U-3206` 1.0.0 · added · First release.
+- `mechanical/U-4001` 1.0.0 · added · First release.
+- `mechanical/U-4002` 1.0.0 · added · First release.
+- `mechanical/U-4003` 1.0.0 · added · First release.
+- `mechanical/U-4101` 1.0.0 · added · First release.
+- `mechanical/U-4102` 1.0.0 · added · First release.
+- `mechanical/U-4103` 1.0.0 · added · First release.
+- `mechanical/U-4104` 1.0.0 · added · First release.
+
 ## 2026-12-25
 
 - **Engine** · search_calculations understands Chinese typed with wrong characters that sound right (焊逢 for 焊缝) and pinyin (luoshuan for 螺栓), and reports what it read in spelling_corrections. The search box on the website does the same and knows the synonyms of the engine. Reason: Most Chinese is typed by sound: such slips led to unrelated calculations, and pinyin found nothing.

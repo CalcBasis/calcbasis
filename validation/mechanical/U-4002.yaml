@@ -1,0 +1,198 @@
+calculation: mechanical/U-4002
+cases:
+- id: U-4002-V1
+  title: Two tanks in series, readings from the exact curve
+  kind: cross_check
+  source: scipy.integrate.simpson; the exact mean is 10 min and the exact variance 50 min².
+  inputs:
+    measurements: &id001
+    - time: 0 min
+      concentration: 0 g/m**3
+    - time: 1 min
+      concentration: 0.35046 g/m**3
+    - time: 2 min
+      concentration: 1.23104 g/m**3
+    - time: 3 min
+      concentration: 2.43802 g/m**3
+    - time: 4 min
+      concentration: 3.82416 g/m**3
+    - time: 6 min
+      concentration: 6.74746 g/m**3
+    - time: 8 min
+      concentration: 9.50138 g/m**3
+    - time: 10 min
+      concentration: 11.8799 g/m**3
+    - time: 13 min
+      concentration: 14.6523 g/m**3
+    - time: 16 min
+      concentration: 16.576 g/m**3
+    - time: 20 min
+      concentration: 18.1684 g/m**3
+    - time: 25 min
+      concentration: 19.1914 g/m**3
+    - time: 30 min
+      concentration: 19.653 g/m**3
+    - time: 40 min
+      concentration: 19.9396 g/m**3
+    step_concentration: 20 g/m**3
+    volume: 2 m**3
+    flow: 12 m**3/h
+  expect:
+    no_warnings: true
+    results:
+      mean_time:
+        value: 9.96570467
+        unit: min
+        rel_tol: 1.0e-06
+      variance:
+        value: 48.8115482
+        unit: min**2
+        rel_tol: 1.0e-06
+      tanks:
+        value: 2.03466748
+        unit: '1'
+        rel_tol: 1.0e-06
+      dead_share:
+        value: 0.00342953333
+        unit: '1'
+        rel_tol: 0.0001
+- id: U-4002-V2
+  title: Exact moments
+  kind: hand_calculation
+  source: 'Two equal tanks with a mean of 5 min each: 10 min and 50 min². The readings stop at 40 min, which lowers the
+    variance by 2 to 3 %.'
+  inputs:
+    measurements: *id001
+    step_concentration: 20 g/m**3
+  expect:
+    no_warnings: true
+    results:
+      mean_time:
+        value: 10.0
+        unit: min
+        rel_tol: 0.01
+      variance:
+        value: 50.0
+        unit: min**2
+        rel_tol: 0.03
+      tanks:
+        value: 2.0
+        unit: '1'
+        rel_tol: 0.03
+      time_50:
+        value: 8.39173495
+        unit: min
+        rel_tol: 0.01
+- id: U-4002-V3
+  title: Wash-out on straight lines
+  kind: cross_check
+  source: Quadrature of the broken line; half is out at 4.5 min.
+  inputs:
+    measurements:
+    - time: 0 min
+      concentration: 10 g/m**3
+    - time: 2 min
+      concentration: 10 g/m**3
+    - time: 4 min
+      concentration: 6 g/m**3
+    - time: 6 min
+      concentration: 2 g/m**3
+    - time: 8 min
+      concentration: 0 g/m**3
+    step_concentration: 10 g/m**3
+    step: 'off'
+    rule: trapezoid
+  expect:
+    no_warnings: true
+    results:
+      mean_time:
+        value: 4.6
+        unit: min
+        rel_tol: 1.0e-06
+      variance:
+        value: 2.57333333
+        unit: min**2
+        rel_tol: 1.0e-06
+      time_50:
+        value: 4.5
+        unit: min
+        rel_tol: 1.0e-06
+      time_10:
+        value: 2.5
+        unit: min
+        rel_tol: 1.0e-06
+      time_90:
+        value: 7.0
+        unit: min
+        rel_tol: 1.0e-06
+- id: U-4002-P1
+  title: Readings that start late and stop early
+  kind: cross_check
+  source: Trapezoid rule.
+  inputs:
+    measurements:
+    - time: 2 min
+      concentration: 1 g/m**3
+    - time: 4 min
+      concentration: 5 g/m**3
+    - time: 6 min
+      concentration: 8 g/m**3
+    - time: 8 min
+      concentration: 9 g/m**3
+    step_concentration: 10 g/m**3
+    rule: trapezoid
+  expect:
+    warnings:
+    - late_start
+    - not_steady
+    results:
+      mean_time:
+        value: 4.4
+        unit: min
+        rel_tol: 1.0e-06
+      share_end:
+        value: 0.9
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: U-4002-B1
+  title: All leaves within one step
+  kind: boundary
+  source: 'Even between 4 and 6 min: mean 5 min, variance 2²/12.'
+  inputs:
+    measurements:
+    - time: 0 min
+      concentration: 0 g/m**3
+    - time: 4 min
+      concentration: 0 g/m**3
+    - time: 6 min
+      concentration: 1 g/m**3
+    - time: 8 min
+      concentration: 1 g/m**3
+    step_concentration: 1 g/m**3
+    rule: trapezoid
+  expect:
+    results:
+      mean_time:
+        value: 5.0
+        unit: min
+        rel_tol: 1.0e-06
+      time_50:
+        value: 5.0
+        unit: min
+        rel_tol: 1.0e-06
+      share_end:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      variance:
+        value: 0.333333333
+        unit: min**2
+        rel_tol: 1.0e-06
+- id: U-4002-R1
+  title: Reading above the feed
+  kind: reject
+  source: Wrong step concentration.
+  inputs:
+    measurements: *id001
+    step_concentration: 10 g/m**3
+  expect_error: invalid_value

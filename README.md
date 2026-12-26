@@ -80,15 +80,15 @@ Numbers from the catalog on 2026-12-23. New groups are added as they pass their 
 
 | | |
 | --- | --- |
-| **Calculations** | **4,967** in total: 4,292 open source, 675 closed source in the hosted service |
-| **Verification cases** | **30,109**: 2,102 from published literature, 11,806 hand calculations, 2,056 cross-checks, 6,285 boundary and 7,860 reject cases |
+| **Calculations** | **4,996** in total: 4,321 open source, 675 closed source in the hosted service |
+| **Verification cases** | **30,277**: 2,107 from published literature, 11,856 hand calculations, 2,092 cross-checks, 6,318 boundary and 7,904 reject cases |
 | **Codes and methods** | AISC 360, EN 1993 (parts 1-1 to 1-11), EN 1994, GB 50017, GB 50018, GB 50429, GB/T 50010, IS 8147, JGJ 99, JGJ 102, JGJ 386, ASME B31.1 / B31.3, ASME VIII, GB/T 150, GB/T 151, API 520, API 650, ISO 4301 / 4302 / 4304 / 4305, TEMA, VDI 2230, ISO 898, IIW, BS 7608, DNV-RP-C203, NASA-STD-5020, ASCE 7, EN 1991-1-4, GB 50009, GB 50007, and the classic fluid, heat transfer and mechanics literature |
 | **Languages** | Search works in English and Chinese; every calculation has an English and a Chinese name |
 | **Errata** | 21 confirmed errors, all fixed and [logged in public](ERRATA.md) |
 
 ## What it covers
 
-Sixteen areas of mechanical, process-equipment, fluid power and structural engineering. Each group links to its pages on
+Seventeen areas of mechanical, process-equipment, fluid power and structural engineering. Each group links to its pages on
 [calcbasis.com](https://calcbasis.com/calculations/), where every calculation shows its inputs, formulas,
 limits, sources and a worked case.
 
@@ -634,6 +634,26 @@ diffusion out of particles, percolation, supercritical extraction and solubility
 </details>
 
 <details>
+<summary><b>⚗️ Chemical reactors</b> · 29 open, more being added</summary>
+
+<br>
+
+| Group | Open |
+| --- | ---: |
+| [Stoichiometry of reactors](https://calcbasis.com/calculations/mechanical/reaction-stoichiometry/) | 6 |
+| [Reaction rates and space velocity](https://calcbasis.com/calculations/mechanical/reaction-kinetics/) | 5 |
+| [Ideal reactors](https://calcbasis.com/calculations/mechanical/ideal-reactors/) | 11 |
+| [Residence time and real reactors](https://calcbasis.com/calculations/mechanical/residence-time/) | 7 |
+
+Stoichiometry: conversion, yield and selectivity, limiting reactant, composition with change of volume, several
+reactions at once, recycle with purge, raw material for a yearly output. Rates: Arrhenius equation, half-life,
+approach to equilibrium, space velocity. Reactors: batch, semi-batch, stirred tanks alone and in series, plug flow
+also for gases that swell, sizes from measured rates, tubes, packed beds with pressure drop, series reactions. Real
+reactors: tracer tests with a pulse or a step, residence time distribution, tanks in series, axial dispersion.
+
+</details>
+
+<details>
 <summary><b>🔥 Heat transfer and insulation</b> · 199 open, 14 hosted, more being added</summary>
 
 <br>
@@ -897,7 +917,7 @@ access, no account, no metering. Locally, `report_issue` only returns a link to 
 }
 ```
 
-The local server runs the 4,292 open calculations. The closed-source ones are only in the hosted service.
+The local server runs the 4,321 open calculations. The closed-source ones are only in the hosted service.
 
 The packages are not on PyPI in a usable version yet (the names are reserved). Once they are,
 `pip install "calcbasis[mcp]" calcbasis-mechanical` will provide the `calcbasis-mcp` command without a

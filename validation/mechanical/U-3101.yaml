@@ -1,0 +1,149 @@
+calculation: mechanical/U-3101
+cases:
+- id: U-3101-V1
+  title: First order, 80 %
+  kind: hand_calculation
+  source: 'k·τ = 0.8/0.2 = 4, τ = 40 min, 10 m³/h: 6.667 m³; plug flow ln 5/k.'
+  inputs:
+    order: 1
+    rate_constant: 0.1 1/min
+    concentration: 2 mol/L
+    flow: 10 m**3/h
+    conversion: 0.8
+  expect:
+    no_warnings: true
+    results:
+      space_time:
+        value: 40.0
+        unit: min
+        rel_tol: 1.0e-06
+      volume_result:
+        value: 6.66666667
+        unit: m**3
+        rel_tol: 1.0e-06
+      rate_out:
+        value: 0.04
+        unit: mol/(L*min)
+        rel_tol: 1.0e-06
+      plug_flow_volume:
+        value: 2.68239652
+        unit: m**3
+        rel_tol: 1.0e-06
+      volume_ratio:
+        value: 2.48533974
+        unit: '1'
+        rel_tol: 1.0e-06
+      converted_flow:
+        value: 16.0
+        unit: kmol/h
+        rel_tol: 1.0e-06
+- id: U-3101-V2
+  title: Second order, given volume
+  kind: hand_calculation
+  source: 'k·C0·τ = 3: X = 3·(1 − X)² is a quadratic equation.'
+  inputs:
+    order: 2
+    rate_constant_second: 0.05 L/(mol*min)
+    concentration: 2 mol/L
+    flow: 6 m**3/h
+    volume: 3 m**3
+  expect:
+    no_warnings: true
+    results:
+      space_time:
+        value: 30.0
+        unit: min
+        rel_tol: 1.0e-06
+      conversion_result:
+        value: 0.565741454
+        unit: '1'
+        rel_tol: 1.0e-06
+      concentration_out:
+        value: 0.868517092
+        unit: mol/L
+        rel_tol: 1.0e-06
+- id: U-3101-V3
+  title: Two reactants
+  kind: hand_calculation
+  source: X = 1.8·(1 − X)·(1.4 − 2X), quadratic.
+  inputs:
+    kinetics: two_reactants
+    rate_constant_second: 0.02 L/(mol*min)
+    concentration: 1.5 mol/L
+    reactant_ratio: 1.4
+    reactant_coefficient: 2
+    flow: 1 m**3/h
+    volume: 1 m**3
+  expect:
+    no_warnings: true
+    results:
+      conversion_result:
+        value: 0.461725504
+        unit: '1'
+        rel_tol: 1.0e-06
+      conversion_limit:
+        value: 0.7
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: U-3101-V4
+  title: Reversible
+  kind: hand_calculation
+  source: 'X = Da·[1 − X − (0.2 + X)/3], Da = 6: X = 5.6/9.'
+  inputs:
+    kinetics: reversible
+    rate_constant: 0.1 1/min
+    equilibrium_constant: 3
+    product_ratio: 0.2
+    concentration: 1 mol/L
+    flow: 1 m**3/h
+    volume: 1 m**3
+  expect:
+    no_warnings: true
+    results:
+      conversion_result:
+        value: 0.622222222
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: U-3101-B1
+  title: Zero order, tank larger than needed
+  kind: boundary
+  source: All of A is used up.
+  inputs:
+    order: 0
+    initial_rate: 0.1 mol/(L*min)
+    concentration: 1 mol/L
+    flow: 6 m**3/h
+    volume: 2 m**3
+  expect:
+    results:
+      conversion_result:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      concentration_out:
+        value: 0.0
+        unit: mol/L
+        abs_tol: 1.0e-09
+- id: U-3101-R1
+  title: Full conversion
+  kind: reject
+  source: No tank is large enough.
+  inputs:
+    order: 1
+    rate_constant: 0.1 1/min
+    concentration: 2 mol/L
+    flow: 10 m**3/h
+    conversion: 1
+  expect_error: out_of_scope
+- id: U-3101-R2
+  title: Conversion and volume
+  kind: reject
+  source: Only one of them.
+  inputs:
+    order: 1
+    rate_constant: 0.1 1/min
+    concentration: 2 mol/L
+    flow: 10 m**3/h
+    conversion: 0.5
+    volume: 1 m**3
+  expect_error: invalid_value

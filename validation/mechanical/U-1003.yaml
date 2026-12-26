@@ -1,0 +1,161 @@
+calculation: mechanical/U-1003
+cases:
+- id: U-1003-V1
+  title: Gas that doubles its moles
+  kind: hand_calculation
+  source: 'A → C + D, pure A: ε = 1, volume 1.6 times at X = 0.6.'
+  inputs:
+    phase: gas
+    concentration: 0.02 mol/L
+    conversion: 0.6
+    feed_fraction: 1
+    coefficient_c: 1
+    coefficient_d: 1
+  expect:
+    no_warnings: true
+    results:
+      expansion:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      volume_ratio:
+        value: 1.6
+        unit: '1'
+        rel_tol: 1.0e-06
+      concentration_a:
+        value: 0.005
+        unit: mol/L
+        rel_tol: 1.0e-06
+      concentration_c:
+        value: 0.0075
+        unit: mol/L
+        rel_tol: 1.0e-06
+      concentration_d:
+        value: 0.0075
+        unit: mol/L
+        rel_tol: 1.0e-06
+      fraction_a:
+        value: 0.25
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: U-1003-V2
+  title: Shrinking gas that heats up and loses pressure
+  kind: hand_calculation
+  source: 'SO2 + ½ O2 → SO3 with 28 % SO2 and ratio 1.9 of air oxygen: ε = −0.14, C_A0 = 0.28·p/(R·T).'
+  inputs:
+    phase: gas
+    feed_fraction: 0.28
+    feed_temperature: 226.85 degC
+    feed_pressure: 1000 kPa
+    temperature: 426.85 degC
+    pressure: 900 kPa
+    conversion: 0.8
+    coefficient_b: 0.5
+    ratio_b: 0.54
+  expect:
+    no_warnings: true
+    results:
+      mole_change:
+        value: -0.5
+        unit: '1'
+        rel_tol: 1.0e-06
+      expansion:
+        value: -0.14
+        unit: '1'
+        rel_tol: 1.0e-06
+      feed_concentration:
+        value: 0.0673525188
+        unit: mol/L
+        rel_tol: 1.0e-06
+      volume_ratio:
+        value: 1.38133333
+        unit: '1'
+        rel_tol: 1.0e-06
+      concentration_a:
+        value: 0.00975181257
+        unit: mol/L
+        rel_tol: 1.0e-06
+      concentration_b:
+        value: 0.0068262688
+        unit: mol/L
+        rel_tol: 1.0e-06
+      concentration_c:
+        value: 0.0390072503
+        unit: mol/L
+        rel_tol: 1.0e-06
+- id: U-1003-V3
+  title: Liquid with a second reactant
+  kind: hand_calculation
+  source: C_A0 = 2, B 1.5 times, 1:1.
+  inputs:
+    concentration: 2 mol/L
+    conversion: 0.75
+    coefficient_b: 1
+    ratio_b: 1.5
+  expect:
+    no_warnings: true
+    results:
+      concentration_a:
+        value: 0.5
+        unit: mol/L
+        rel_tol: 1.0e-06
+      concentration_b:
+        value: 1.5
+        unit: mol/L
+        rel_tol: 1.0e-06
+      concentration_c:
+        value: 1.5
+        unit: mol/L
+        rel_tol: 1.0e-06
+      volume_ratio:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: U-1003-B1
+  title: No conversion
+  kind: boundary
+  source: The feed.
+  inputs:
+    phase: gas
+    concentration: 0.05 mol/L
+    feed_fraction: 0.5
+    conversion: 0
+    ratio_b: 1
+    coefficient_b: 1
+  expect:
+    results:
+      concentration_a:
+        value: 0.05
+        unit: mol/L
+        rel_tol: 1.0e-06
+      concentration_b:
+        value: 0.05
+        unit: mol/L
+        rel_tol: 1.0e-06
+      concentration_c:
+        value: 0.0
+        unit: mol/L
+        abs_tol: 1.0e-09
+      volume_ratio:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: U-1003-R1
+  title: B runs out
+  kind: reject
+  source: Two moles of B needed, one there.
+  inputs:
+    concentration: 2 mol/L
+    conversion: 0.75
+    coefficient_b: 2
+    ratio_b: 1
+  expect_error: invalid_value
+- id: U-1003-R2
+  title: Gas without the share of A
+  kind: reject
+  source: The change of volume needs it.
+  inputs:
+    phase: gas
+    concentration: 0.05 mol/L
+    conversion: 0.5
+  expect_error: missing_input
