@@ -6,6 +6,7 @@ from . import (  # noqa: F401  (import registers the calculations)
     aluminium,
     columns,
     concrete,
+    conveying,
     cranes,
     fluidpower,
     foundations,

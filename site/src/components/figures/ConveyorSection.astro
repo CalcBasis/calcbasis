@@ -1,0 +1,17 @@
+---
+/** Load on a troughed belt over three rollers, drawn to scale. Slots: c (width of the surface), S1 (upper part), S2 (lower part), l3 (flat bottom), lam (trough angle), psi (surcharge angle), h (depth), e (free edge), A (whole area). */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 460 266" role="img" aria-label="A belt lies on three rollers and carries a heap whose surface is an arc between the two edges of the load.">
+  <Defs />
+  <path d="M305.9 197.5 L391.1 137.8 L400.3 150.9 L315.1 210.6 Z" fill="#cfd6d9" stroke="#14232b" stroke-width="1.5" /><path d="M68.9 137.8 L154.1 197.5 L144.9 210.6 L59.7 150.9 Z" fill="#cfd6d9" stroke="#14232b" stroke-width="1.5" /><path d="M161.8 199.0 L298.2 199.0 L298.2 215.0 L161.8 215.0 Z" fill="#cfd6d9" stroke="#14232b" stroke-width="1.5" />
+  <path d="M92.0 148.5 A403.6 403.6 0 0 1 368.0 148.5 L300.2 196 H159.8 Z" fill="#e3d3b4" stroke="#7a6844" stroke-width="1.5" />
+  <path d="M69.9 133.0 L159.8 196 H300.2 L390.1 133.0" stroke="#14232b" stroke-width="4" fill="none" stroke-linejoin="round" />
+  <g stroke="#9aa7ac" stroke-width="1" stroke-dasharray="4 4" fill="none"><path d="M92.0 148.5 H368.0" />{l.c && <path d="M92.0 144.5 V62 M368.0 144.5 V62" />}<path d="M300.2 196 H404.2" /><path d="M368.0 148.5 l-86.5 -31.5" /><path d="M159.8 218 V244 M300.2 218 V244" /></g>
+  <g stroke="#3a4a52" stroke-width="1" fill="none">{l.c && <line x1="91.97421073287148" y1="68" x2="368.0257892671285" y2="68" marker-start="url(#ah)" marker-end="url(#ah)" />}<line x1="159.8" y1="238" x2="300.2" y2="238" marker-start="url(#ah)" marker-end="url(#ah)" />{l.h && <line x1="230" y1="193" x2="230" y2="125.17020038875776" marker-start="url(#ah)" marker-end="url(#ah)" />}<path d="M362.2 196 A62 62 0 0 0 351.0 160.4" /><path d="M298.0 148.5 A70 70 0 0 1 302.2 124.6" /></g>
+  <g class="sym"><Sym s={l.c} x={230} y={60} anchor="middle" /><Sym s={l.S1} x={196} y={141.50787107013338} anchor="middle" /><Sym s={l.S2} x={196} y={180} anchor="middle" /><Sym s={l.A} x={196} y={180} anchor="middle" /><Sym s={l.l3} x={230} y={257} anchor="middle" /><Sym s={l.lam} x={369.2} y={184} /><Sym s={l.psi} x={294.0257892671285} y={140.50787107013338} anchor="end" /><Sym s={l.h} x={237} y={166} /></g>
+  <g class="note"></g>
+</svg>

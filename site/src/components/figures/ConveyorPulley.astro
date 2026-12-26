@@ -1,0 +1,16 @@
+---
+/** Pulley with the belt around it. Slots: T1, T2 (tensions), FT (resulting pull), D, d (diameters), t (belt thickness), wrap (angle of contact), mt (mass). */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 460 256" role="img" aria-label="A belt turns back around a pulley on a shaft; both belt runs pull to the left.">
+  <Defs />
+  <circle cx="300" cy="136" r="74" fill="#eef2f3" stroke="#14232b" stroke-width="2" /><circle cx="300" cy="136" r="16" fill="#cfd6d9" stroke="#14232b" stroke-width="1.5" />
+  <path d="M96 58 H300 A78 78 0 0 1 300 214 H96" stroke="#14232b" stroke-width="7" fill="none" />
+  <g stroke="#b93a0a" stroke-width="1.5" fill="none"><line x1="94" y1="58" x2="42" y2="58" marker-end="url(#af)" /><line x1="94" y1="214" x2="42" y2="214" marker-end="url(#af)" /><line x1="284" y1="136" x2="150" y2="136" marker-end="url(#af)" /></g>
+  <g stroke="#3a4a52" stroke-width="1" fill="none"><path d="M300 96 A40 40 0 0 1 300 176" marker-start="url(#ah)" marker-end="url(#ah)" /><line x1="424" y1="62" x2="424" y2="210" marker-start="url(#ah)" marker-end="url(#ah)" /><path d="M300 62 H430 M300 210 H430" stroke-dasharray="4 4" /><line x1="160" y1="30" x2="160" y2="53" marker-end="url(#ah)" /><line x1="160" y1="86" x2="160" y2="63" marker-end="url(#ah)" /></g>
+  <g class="sym"><Sym s={l.T1} x={64} y={48} anchor="middle" /><Sym s={l.T2} x={64} y={240} anchor="middle" /><Sym s={l.FT} x={196} y={128} anchor="middle" /><Sym s={l.D} x={431} y={141} /><Sym s={l.wrap} x={346} y={141} /><Sym s={l.t} x={168} y={36} /><Sym s={l.d} x={300} y={141} anchor="middle" /></g>
+  <g class="note"></g>
+</svg>
