@@ -1,0 +1,166 @@
+calculation: mechanical/N-5212
+cases:
+- id: N-5212-V1
+  title: Unit with a plate exchanger below 2 m³/s
+  kind: published
+  source: 'Annex III clause 2: 1100 + E − 300·q/2 with E = 3000·(0.73 − 0.73); here 1100 + 90 − 225 = 965 W/(m³/s).'
+  inputs:
+    unit_type: bidirectional
+    nominal_flow: 1.5 m**3/s
+    supply_loss: 260 Pa
+    supply_fan_efficiency: 0.62
+    exhaust_loss: 220 Pa
+    exhaust_fan_efficiency: 0.6
+    thermal_efficiency: 0.76
+  expect:
+    no_warnings: true
+    results:
+      sfp_internal:
+        value: 786.021505
+        unit: W*s/m**3
+        rel_tol: 1.0e-06
+      bonus:
+        value: 90.0
+        unit: W*s/m**3
+        rel_tol: 1.0e-06
+      limit:
+        value: 965.0
+        unit: W*s/m**3
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.814530057
+        unit: '1'
+        rel_tol: 1.0e-06
+      least_thermal_efficiency:
+        value: 0.73
+        unit: '1'
+        rel_tol: 1.0e-06
+      filter_correction:
+        value: 0.0
+        unit: W*s/m**3
+        abs_tol: 1.0e-09
+- id: N-5212-V2
+  title: Large unit with run-around coils and one filter missing
+  kind: published
+  source: 1300 + 3000·(0.72 − 0.68) − 150 = 1270 W/(m³/s) at 3 m³/s.
+  inputs:
+    unit_type: run_around
+    nominal_flow: 3 m**3/s
+    supply_loss: 300 Pa
+    supply_fan_efficiency: 0.65
+    exhaust_loss: 280 Pa
+    exhaust_fan_efficiency: 0.65
+    thermal_efficiency: 0.72
+    missing_filter: medium
+  expect:
+    no_warnings: true
+    results:
+      limit:
+        value: 1270.0
+        unit: W*s/m**3
+        rel_tol: 1.0e-06
+      bonus:
+        value: 120.0
+        unit: W*s/m**3
+        rel_tol: 1.0e-06
+      filter_correction:
+        value: 150.0
+        unit: W*s/m**3
+        rel_tol: 1.0e-06
+      sfp_internal:
+        value: 892.307692
+        unit: W*s/m**3
+        rel_tol: 1.0e-06
+- id: N-5212-V3
+  title: Unidirectional unit with a filter
+  kind: published
+  source: The limit is 230 W/(m³/s); the least fan efficiency at 5 kW is 6.2 %·ln 5 + 42 %.
+  inputs:
+    unit_type: unidirectional
+    nominal_flow: 1.2 m**3/s
+    supply_loss: 90 Pa
+    supply_fan_efficiency: 0.45
+    fan_input_power: 5 kW
+  expect:
+    warnings:
+    - fan_efficiency_too_low
+    results:
+      limit:
+        value: 230.0
+        unit: W*s/m**3
+        rel_tol: 1.0e-06
+      sfp_internal:
+        value: 200.0
+        unit: W*s/m**3
+        rel_tol: 1.0e-06
+      least_fan_efficiency:
+        value: 0.519785151
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: N-5212-P1
+  title: Heat recovery below the limit
+  kind: hand_calculation
+  source: 0.65 is below the 0.73 asked for, so there is no bonus.
+  inputs:
+    unit_type: bidirectional
+    nominal_flow: 1.5 m**3/s
+    supply_loss: 260 Pa
+    supply_fan_efficiency: 0.62
+    exhaust_loss: 220 Pa
+    exhaust_fan_efficiency: 0.6
+    thermal_efficiency: 0.65
+  expect:
+    warnings:
+    - heat_recovery_too_low
+    results:
+      bonus:
+        value: 0.0
+        unit: W*s/m**3
+        abs_tol: 1.0e-09
+      limit:
+        value: 875.0
+        unit: W*s/m**3
+        rel_tol: 1.0e-06
+- id: N-5212-B1
+  title: Exactly 2 m³/s
+  kind: boundary
+  source: 'From 2 m³/s on the limit no longer falls with the flow: 800 + 90.'
+  inputs:
+    unit_type: bidirectional
+    nominal_flow: 2 m**3/s
+    supply_loss: 200 Pa
+    supply_fan_efficiency: 0.62
+    exhaust_loss: 200 Pa
+    exhaust_fan_efficiency: 0.6
+    thermal_efficiency: 0.76
+  expect:
+    results:
+      limit:
+        value: 890.0
+        unit: W*s/m**3
+        rel_tol: 1.0e-06
+      sfp_internal:
+        value: 655.913978
+        unit: W*s/m**3
+        rel_tol: 1.0e-06
+- id: N-5212-R1
+  title: Unidirectional unit with heat recovery
+  kind: reject
+  source: A single stream has no exchanger.
+  inputs:
+    unit_type: unidirectional
+    nominal_flow: 1 m**3/s
+    supply_loss: 90 Pa
+    supply_fan_efficiency: 0.5
+    thermal_efficiency: 0.7
+  expect_error: out_of_scope
+- id: N-5212-R2
+  title: Exhaust side missing
+  kind: reject
+  source: A bidirectional unit without its exhaust data.
+  inputs:
+    unit_type: bidirectional
+    nominal_flow: 1 m**3/s
+    supply_loss: 200 Pa
+    supply_fan_efficiency: 0.6
+  expect_error: missing_input

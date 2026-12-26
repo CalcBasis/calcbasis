@@ -1,0 +1,164 @@
+calculation: mechanical/N-1211
+cases:
+- id: N-1211-V1
+  title: Classroom with one infected person
+  kind: published
+  source: 'Equation 20 of the paper: 1·25·0.5·2/300 = 0.0833 quanta, risk 8.0 %.'
+  inputs:
+    infectors: 1
+    quanta: 25 1/h
+    breathing_rate: 0.5 m**3/h
+    duration: 2 h
+    ventilation: 300 m**3/h
+    susceptible: 20
+  expect:
+    no_warnings: true
+    results:
+      dose:
+        value: 0.0833333333
+        unit: '1'
+        rel_tol: 1.0e-06
+      risk:
+        value: 0.0799555854
+        unit: '1'
+        rel_tol: 1.0e-06
+      cases:
+        value: 1.59911171
+        unit: '1'
+        rel_tol: 1.0e-06
+      clean_flow:
+        value: 300.0
+        unit: m**3/h
+        rel_tol: 1.0e-06
+- id: N-1211-V2
+  title: Masks and an air cleaner
+  kind: published
+  source: 'Equations 22 and 23: each mask holds back 0.5, so a quarter is left; the air cleaner adds 200 m³/h.'
+  inputs:
+    infectors: 1
+    quanta: 25 1/h
+    breathing_rate: 0.5 m**3/h
+    duration: 2 h
+    ventilation: 300 m**3/h
+    susceptible: 20
+    cleaner: 200 m**3/h
+    source_mask: 0.5
+    receiver_mask: 0.5
+  expect:
+    no_warnings: true
+    results:
+      clean_flow:
+        value: 500.0
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      dose:
+        value: 0.0125
+        unit: '1'
+        rel_tol: 1.0e-06
+      risk:
+        value: 0.0124221995
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: N-1211-V3
+  title: Clean air for a risk of 1 %
+  kind: hand_calculation
+  source: μ = 1·50·0.6·3/400 = 0.225; for 1 % the dose must be −ln(0.99) = 0.01005, so 8955 m³/h are needed.
+  inputs:
+    infectors: 1
+    quanta: 50 1/h
+    breathing_rate: 0.6 m**3/h
+    duration: 3 h
+    ventilation: 400 m**3/h
+    allowed_risk: 0.01
+  expect:
+    no_warnings: true
+    results:
+      dose:
+        value: 0.225
+        unit: '1'
+        rel_tol: 1.0e-06
+      needed_flow:
+        value: 8954.92462
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      missing_flow:
+        value: 8554.92462
+        unit: m**3/h
+        rel_tol: 1.0e-06
+- id: N-1211-V4
+  title: A share of the people infected
+  kind: hand_calculation
+  source: '0.02 infected persons out of 100: the dose is one fiftieth of that of one infector.'
+  inputs:
+    infectors: 0.02
+    quanta: 100 1/h
+    breathing_rate: 0.5 m**3/h
+    duration: 4 h
+    ventilation: 2000 m**3/h
+    susceptible: 100
+  expect:
+    no_warnings: true
+    results:
+      dose:
+        value: 0.002
+        unit: '1'
+        rel_tol: 1.0e-06
+      cases:
+        value: 0.199800133
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: N-1211-B1
+  title: Nobody infected
+  kind: boundary
+  source: Without an infector there is no risk.
+  inputs:
+    infectors: 0
+    quanta: 25 1/h
+    breathing_rate: 0.5 m**3/h
+    duration: 2 h
+    ventilation: 300 m**3/h
+    susceptible: 20
+  expect:
+    results:
+      risk:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      dose:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      cases:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+- id: N-1211-B2
+  title: Masks that hold back everything
+  kind: boundary
+  source: A mask of 1 leaves nothing.
+  inputs:
+    infectors: 1
+    quanta: 25 1/h
+    breathing_rate: 0.5 m**3/h
+    duration: 2 h
+    ventilation: 300 m**3/h
+    susceptible: 20
+    source_mask: 1
+  expect:
+    results:
+      risk:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+- id: N-1211-R1
+  title: No clean air
+  kind: reject
+  source: Neither ventilation nor cleaner.
+  inputs:
+    infectors: 1
+    quanta: 25 1/h
+    breathing_rate: 0.5 m**3/h
+    duration: 2 h
+    ventilation: 0 m**3/h
+    susceptible: 20
+  expect_error: out_of_scope

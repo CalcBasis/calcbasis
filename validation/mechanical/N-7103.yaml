@@ -1,0 +1,98 @@
+calculation: mechanical/N-7103
+cases:
+- id: N-7103-V1
+  title: Five storeys at 95/70 °C
+  kind: hand_calculation
+  source: 'Densities 961.9 and 977.8 kg/m³: 15·15.87·9.81 = 2335 Pa, two thirds count.'
+  inputs:
+    height: 15 m
+    supply_temperature: 95 degC
+    return_temperature: 70 degC
+  expect:
+    no_warnings: true
+    results:
+      full_pressure:
+        value: 2335.15459
+        unit: Pa
+        rel_tol: 1.0e-06
+      design_pressure:
+        value: 1556.76973
+        unit: Pa
+        rel_tol: 1.0e-06
+      supply_density:
+        value: 961.89
+        unit: kg/m**3
+        rel_tol: 0.0001
+      return_density:
+        value: 977.77
+        unit: kg/m**3
+        rel_tol: 0.0001
+- id: N-7103-V2
+  title: Compared with the loop
+  kind: hand_calculation
+  source: 75/50 °C, 30 m, 10 kPa.
+  inputs:
+    height: 30 m
+    supply_temperature: 75 degC
+    return_temperature: 50 degC
+    loop_loss: 10 kPa
+  expect:
+    warnings:
+    - strong_gravity
+    results:
+      design_pressure:
+        value: 2587.3528
+        unit: Pa
+        rel_tol: 1.0e-06
+      share:
+        value: 0.25873528
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: N-7103-V3
+  title: Small share
+  kind: hand_calculation
+  source: The same with 30 kPa.
+  inputs:
+    height: 30 m
+    supply_temperature: 75 degC
+    return_temperature: 50 degC
+    loop_loss: 30 kPa
+  expect:
+    no_warnings: true
+    results:
+      share:
+        value: 0.0862450932
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: N-7103-B1
+  title: Small difference
+  kind: boundary
+  source: At 41/40 °C hardly any pressure is left.
+  inputs:
+    height: 3 m
+    supply_temperature: 41 degC
+    return_temperature: 40 degC
+  expect:
+    results:
+      full_pressure:
+        value: 11.3601957
+        unit: Pa
+        rel_tol: 0.0001
+- id: N-7103-R1
+  title: Temperatures swapped
+  kind: reject
+  source: The supply is colder.
+  inputs:
+    height: 15 m
+    supply_temperature: 60 degC
+    return_temperature: 70 degC
+  expect_error: out_of_scope
+- id: N-7103-R2
+  title: Below the greatest density
+  kind: reject
+  source: 3 °C over 2 °C.
+  inputs:
+    height: 3 m
+    supply_temperature: 3 degC
+    return_temperature: 2 degC
+  expect_error: out_of_scope

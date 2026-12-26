@@ -1,0 +1,129 @@
+calculation: mechanical/N-5114
+cases:
+- id: N-5114-V1
+  title: Unit with filters and two coils
+  kind: hand_calculation
+  source: 520 + 430 = 950 Pa, plus 10 % = 1045 Pa; outside 525 Pa.
+  inputs:
+    sections: &id001
+    - pressure_loss: 20 Pa
+    - pressure_loss: 250 Pa
+    - pressure_loss: 120 Pa
+    - pressure_loss: 90 Pa
+    - pressure_loss: 40 Pa
+    supply_loss: 350 Pa
+    return_loss: 80 Pa
+    outlet_velocity: 10 m/s
+  expect:
+    no_warnings: true
+    results:
+      total_pressure:
+        value: 1045.0
+        unit: Pa
+        rel_tol: 1.0e-06
+      external_pressure:
+        value: 525.0
+        unit: Pa
+        rel_tol: 1.0e-06
+      internal_loss:
+        value: 520.0
+        unit: Pa
+        rel_tol: 1.0e-06
+      duct_loss:
+        value: 430.0
+        unit: Pa
+        rel_tol: 1.0e-06
+      internal_share:
+        value: 0.547368421
+        unit: '1'
+        rel_tol: 1.0e-06
+      static_pressure:
+        value: 985.0
+        unit: Pa
+        rel_tol: 1.0e-06
+- id: N-5114-V2
+  title: Fan with variable speed
+  kind: hand_calculation
+  source: Without allowance the external pressure is the loss of the ducts.
+  inputs:
+    sections: *id001
+    supply_loss: 350 Pa
+    return_loss: 80 Pa
+    margin: 0
+  expect:
+    no_warnings: true
+    results:
+      total_pressure:
+        value: 950.0
+        unit: Pa
+        rel_tol: 1.0e-06
+      external_pressure:
+        value: 430.0
+        unit: Pa
+        rel_tol: 1.0e-06
+- id: N-5114-V3
+  title: Allowance of 15 %
+  kind: hand_calculation
+  source: 1.15·950 = 1092.5 Pa.
+  inputs:
+    sections: *id001
+    supply_loss: 350 Pa
+    return_loss: 80 Pa
+    margin: 0.15
+  expect:
+    no_warnings: true
+    results:
+      total_pressure:
+        value: 1092.5
+        unit: Pa
+        rel_tol: 1.0e-06
+      external_pressure:
+        value: 572.5
+        unit: Pa
+        rel_tol: 1.0e-06
+- id: N-5114-B1
+  title: Unit without ducts
+  kind: boundary
+  source: Only the allowance is left outside.
+  inputs:
+    sections:
+    - pressure_loss: 200 Pa
+    supply_loss: 0 Pa
+  expect:
+    results:
+      total_pressure:
+        value: 220.0
+        unit: Pa
+        rel_tol: 1.0e-06
+      external_pressure:
+        value: 20.0
+        unit: Pa
+        rel_tol: 1.0e-06
+- id: N-5114-R1
+  title: No losses
+  kind: reject
+  source: All are zero.
+  inputs:
+    sections:
+    - pressure_loss: 0 Pa
+    supply_loss: 0 Pa
+  expect_error: out_of_scope
+- id: N-5114-R2
+  title: Outlet too fast
+  kind: reject
+  source: 0.6·40² = 960 Pa of 220 Pa.
+  inputs:
+    sections:
+    - pressure_loss: 200 Pa
+    supply_loss: 0 Pa
+    outlet_velocity: 40 m/s
+  expect_error: out_of_scope
+- id: N-5114-R3
+  title: Unit slip
+  kind: reject
+  source: 350 kPa.
+  inputs:
+    sections: *id001
+    supply_loss: 350 kPa
+    return_loss: 80 Pa
+  expect_error: out_of_scope

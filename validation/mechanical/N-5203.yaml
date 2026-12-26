@@ -1,0 +1,177 @@
+calculation: mechanical/N-5203
+cases:
+- id: N-5203-V1
+  title: Wheel in an office unit
+  kind: hand_calculation
+  source: 105.84 kW·h per K of degree hours... heat 89 082 kW·h, cold 26 136 kW·h; fans and drive 1.528 kW.
+  inputs:
+    air_flow: 12000 m**3/h
+    winter_efficiency: 0.7
+    summer_efficiency: 0.55
+    winter_degree_hours: 45000 delta_degC*h
+    summer_enthalpy_hours: 12000 kJ*h/kg
+    hours: 5000 h
+    supply_loss: 120 Pa
+    exhaust_loss: 110 Pa
+    fan_efficiency: 0.6
+    drive_power: 0.25 kW
+    heating_cop: 3.5
+    cooling_cop: 3.0
+  expect:
+    no_warnings: true
+    results:
+      heat_recovered:
+        value: 127260.0
+        unit: kW*h
+        rel_tol: 1.0e-06
+      cold_recovered:
+        value: 26400.0
+        unit: kW*h
+        rel_tol: 1.0e-06
+      extra_power:
+        value: 1.52777778
+        unit: kW
+        rel_tol: 1.0e-06
+      electricity_used:
+        value: 7638.88889
+        unit: kW*h
+        rel_tol: 1.0e-06
+      electricity_saved:
+        value: 45160.0
+        unit: kW*h
+        rel_tol: 1.0e-06
+      net_saving:
+        value: 37521.1111
+        unit: kW*h
+        rel_tol: 1.0e-06
+      seasonal_ratio:
+        value: 20.1154909
+        unit: '1'
+        rel_tol: 1.0e-06
+      break_even_difference:
+        value: 1.89081408
+        unit: delta_degC
+        rel_tol: 1.0e-06
+- id: N-5203-V2
+  title: With price and investment
+  kind: hand_calculation
+  source: The saving in money and the simple payback.
+  inputs:
+    air_flow: 12000 m**3/h
+    winter_efficiency: 0.7
+    summer_efficiency: 0.55
+    winter_degree_hours: 45000 delta_degC*h
+    summer_enthalpy_hours: 12000 kJ*h/kg
+    hours: 5000 h
+    supply_loss: 120 Pa
+    exhaust_loss: 110 Pa
+    fan_efficiency: 0.6
+    drive_power: 0.25 kW
+    heating_cop: 3.5
+    cooling_cop: 3.0
+    energy_price: 0.11 1/(kW*h)
+    investment: 9000.0
+  expect:
+    no_warnings: true
+    results:
+      yearly_saving:
+        value: 4127.32222
+        unit: '1'
+        rel_tol: 1.0e-06
+      payback:
+        value: 2.18059059
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: N-5203-V3
+  title: 'Mild climate: the fans eat the saving'
+  kind: hand_calculation
+  source: 'Only 4000 K·h and a heat pump of 4: the exchanger uses more than it saves.'
+  inputs:
+    air_flow: 12000 m**3/h
+    winter_efficiency: 0.5
+    summer_efficiency: 0.55
+    winter_degree_hours: 4000 delta_degC*h
+    summer_enthalpy_hours: 0 kJ*h/kg
+    hours: 5000 h
+    supply_loss: 120 Pa
+    exhaust_loss: 110 Pa
+    fan_efficiency: 0.6
+    drive_power: 0.25 kW
+    heating_cop: 4.0
+    cooling_cop: 3.0
+  expect:
+    warnings:
+    - no_saving
+    results:
+      heat_recovered:
+        value: 8080.0
+        unit: kW*h
+        rel_tol: 1.0e-06
+      net_saving:
+        value: -5618.88889
+        unit: kW*h
+        rel_tol: 1.0e-06
+- id: N-5203-B1
+  title: No recovery in summer
+  kind: boundary
+  source: Zero enthalpy hours give no cold.
+  inputs:
+    air_flow: 12000 m**3/h
+    winter_efficiency: 0.7
+    summer_efficiency: 0.55
+    winter_degree_hours: 45000 delta_degC*h
+    summer_enthalpy_hours: 0 kJ*h/kg
+    hours: 5000 h
+    supply_loss: 120 Pa
+    exhaust_loss: 110 Pa
+    fan_efficiency: 0.6
+    drive_power: 0.25 kW
+    heating_cop: 3.5
+    cooling_cop: 3.0
+  expect:
+    results:
+      cold_recovered:
+        value: 0.0
+        unit: kW*h
+        abs_tol: 1.0e-09
+      electricity_saved:
+        value: 36360.0
+        unit: kW*h
+        rel_tol: 1.0e-06
+- id: N-5203-R1
+  title: Nothing to recover
+  kind: reject
+  source: No degree hours at all.
+  inputs:
+    air_flow: 12000 m**3/h
+    winter_efficiency: 0.7
+    summer_efficiency: 0.55
+    winter_degree_hours: 0 delta_degC*h
+    summer_enthalpy_hours: 0 kJ*h/kg
+    hours: 5000 h
+    supply_loss: 120 Pa
+    exhaust_loss: 110 Pa
+    fan_efficiency: 0.6
+    drive_power: 0.25 kW
+    heating_cop: 3.5
+    cooling_cop: 3.0
+  expect_error: out_of_scope
+- id: N-5203-R2
+  title: Investment without a price
+  kind: reject
+  source: The payback needs the price of electricity.
+  inputs:
+    air_flow: 12000 m**3/h
+    winter_efficiency: 0.7
+    summer_efficiency: 0.55
+    winter_degree_hours: 45000 delta_degC*h
+    summer_enthalpy_hours: 12000 kJ*h/kg
+    hours: 5000 h
+    supply_loss: 120 Pa
+    exhaust_loss: 110 Pa
+    fan_efficiency: 0.6
+    drive_power: 0.25 kW
+    heating_cop: 3.5
+    cooling_cop: 3.0
+    investment: 9000.0
+  expect_error: missing_input

@@ -1,0 +1,14 @@
+---
+/** Water main with three branches and direct or reverse return. Slots: P0, Ps, Pb, Pr, H, Pmax, Pmin, Px, reverse, simple. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 460 300" role="img" aria-label="The loop with the highest loss rules the pump.">
+  <Defs />
+
+  <path d="M50 120 V50 H400 M200 50 V100 M300 50 V100 M400 48 V100" stroke="#2f6f8f" stroke-width="4" fill="none" /><path d="M200 150 V206 M300 150 V206 M400 150 V208" stroke="#c4572b" stroke-width="4" fill="none" />{l.reverse ? <path d="M200 206 H440 V262 H50 V180" stroke="#c4572b" stroke-width="4" fill="none" /> : <path d="M402 206 H50 V180" stroke="#c4572b" stroke-width="4" fill="none" />}<rect x="20" y="120" width="60" height="60" fill="#f7fafb" stroke="#14232b" stroke-width="2" /><rect x="174" y="100" width="52" height="50" fill="#f7fafb" stroke="#14232b" stroke-width="2" /><path d="M180 125 l5.0 -4.5 l5.0 9.0 l5.0 -9.0 l5.0 9.0 l5.0 -9.0 l5.0 9.0 l5.0 -9.0 l5.0 4.5" stroke="#14232b" stroke-width="1.5" fill="none" /><rect x="274" y="100" width="52" height="50" fill="#f7fafb" stroke="#14232b" stroke-width="2" /><path d="M280 125 l5.0 -4.5 l5.0 9.0 l5.0 -9.0 l5.0 9.0 l5.0 -9.0 l5.0 9.0 l5.0 -9.0 l5.0 4.5" stroke="#14232b" stroke-width="1.5" fill="none" /><rect x="374" y="100" width="52" height="50" fill="#f7fafb" stroke="#14232b" stroke-width="2" /><path d="M380 125 l5.0 -4.5 l5.0 9.0 l5.0 -9.0 l5.0 9.0 l5.0 -9.0 l5.0 9.0 l5.0 -9.0 l5.0 4.5" stroke="#14232b" stroke-width="1.5" fill="none" /><circle cx="110" cy="50" r="14" fill="#fff" stroke="#14232b" stroke-width="2" /><path d="M102 40 L124 50 L102 60" stroke="#14232b" stroke-width="2" fill="none" />
+  <g stroke="#3a4a52" stroke-width="1" fill="none">{l.Ps && <g><line x1="204" y1="30" x2="298" y2="30" marker-start="url(#ah)" marker-end="url(#ah)" /></g>}{l.Pr && <g><line x1="204" y1="226" x2="298" y2="226" marker-start="url(#ah)" marker-end="url(#ah)" /></g>}</g>
+  <g class="sym"><Sym s={l.P0} x={50} y={156} anchor="middle" /><Sym s={l.H} x={110} y={26} anchor="middle" /><Sym s={l.Ps} x={250} y={18} anchor="middle" /><Sym s={l.Pb} x={250} y={132} anchor="middle" /><Sym s={l.Pr} x={250} y={246} anchor="middle" /><Sym s={l.Pmin} x={168} y={86} anchor="end" /><Sym s={l.Pmax} x={400} y={34} anchor="middle" /><Sym s={l.Px} x={168} y={182} anchor="end" /></g>
+</svg>

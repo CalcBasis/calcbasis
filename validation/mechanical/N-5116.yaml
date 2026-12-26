@@ -1,0 +1,129 @@
+calculation: mechanical/N-5116
+cases:
+- id: N-5116-V1
+  title: Air handler with 20 000 m³/h
+  kind: hand_calculation
+  source: 1.2·20000·5/1000 = 120 kg/h; Manning for the half full circle.
+  inputs:
+    air_flow: 20000 m**3/h
+    entering_humidity: 14 g/kg
+    leaving_humidity: 9 g/kg
+    inner_diameter: 50 mm
+  expect:
+    no_warnings: true
+    results:
+      condensate:
+        value: 120.0
+        unit: kg/h
+        rel_tol: 1.0e-06
+      needed_diameter:
+        value: 21.6251019
+        unit: mm
+        rel_tol: 1.0e-06
+      velocity:
+        value: 0.181510827
+        unit: m/s
+        rel_tol: 1.0e-06
+      capacity:
+        value: 1121.70716
+        unit: kg/h
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.106979793
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: N-5116-V2
+  title: Fan coil units by their load
+  kind: hand_calculation
+  source: 500 kW·0.8 = 400 kg/h, 30 % filled, slope 1 %, smooth pipe.
+  inputs:
+    cooling_load: 500 kW
+    filling: 0.3
+    slope: 0.01
+    roughness: 0.009
+  expect:
+    no_warnings: true
+    results:
+      condensate:
+        value: 400.0
+        unit: kg/h
+        rel_tol: 1.0e-06
+      needed_diameter:
+        value: 38.0540247
+        unit: mm
+        rel_tol: 1.0e-06
+- id: N-5116-V3
+  title: Table of the code against this method
+  kind: cross_check
+  source: 'GB 50736 table 10 and the measures, table 5.10.6: DN 50 for up to 1100 kW at a slope of 0.003. At 0.8 kg/(h·kW),
+    880 kg/h need 47.7 mm at half filling, so DN 50 is enough.'
+  inputs:
+    cooling_load: 1100 kW
+    slope: 0.003
+  expect:
+    no_warnings: true
+    results:
+      needed_diameter:
+        value: 50.2392141
+        unit: mm
+        rel_tol: 1.0e-06
+- id: N-5116-V4
+  title: Pipe too small and too flat
+  kind: hand_calculation
+  source: 20 mm at a slope of 0.002.
+  inputs:
+    air_flow: 20000 m**3/h
+    entering_humidity: 14 g/kg
+    leaving_humidity: 9 g/kg
+    slope: 0.002
+    inner_diameter: 20 mm
+  expect:
+    warnings:
+    - pipe_too_small
+    - small_slope
+    results:
+      condensate:
+        value: 120.0
+        unit: kg/h
+        rel_tol: 1.0e-06
+- id: N-5116-B1
+  title: Smallest slope of the code
+  kind: boundary
+  source: 0.003 is still allowed.
+  inputs:
+    air_flow: 20000 m**3/h
+    entering_humidity: 14 g/kg
+    leaving_humidity: 9 g/kg
+    slope: 0.003
+  expect:
+    results:
+      needed_diameter:
+        value: 23.7987859
+        unit: mm
+        rel_tol: 1.0e-06
+- id: N-5116-R1
+  title: Dry coil
+  kind: reject
+  source: The humidity does not change.
+  inputs:
+    air_flow: 20000 m**3/h
+    entering_humidity: 14 g/kg
+    leaving_humidity: 14 g/kg
+  expect_error: out_of_scope
+- id: N-5116-R2
+  title: Humidity missing
+  kind: reject
+  source: Only the air flow is known.
+  inputs:
+    air_flow: 1000 m**3/h
+  expect_error: missing_input
+- id: N-5116-R3
+  title: Given twice
+  kind: reject
+  source: Air and load.
+  inputs:
+    air_flow: 20000 m**3/h
+    entering_humidity: 14 g/kg
+    leaving_humidity: 9 g/kg
+    cooling_load: 50 kW
+  expect_error: out_of_scope

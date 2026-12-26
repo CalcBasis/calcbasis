@@ -1,0 +1,13 @@
+---
+/** Tank with warm water above cold water. Slots: L, Q, dt, H, D, G, K. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 460 300" role="img" aria-label="Warm water floats on cold water. The thinner the mixed layer, the better.">
+  <Defs />
+
+  <rect x="130" y="40" width="160" height="220" rx="6" fill="#dcebf2" stroke="#14232b" stroke-width="2" /><rect x="132" y="42" width="156" height="100" fill="#f7dcc8" /><rect x="132" y="136" width="156" height="14" fill="#e6d9d6" /><path d="M160 62 H260 M160 240 H260" stroke="#14232b" stroke-width="5" /><path d="M210 62 V20 H340" stroke="#c4572b" stroke-width="4" fill="none" /><path d="M210 240 V278 H340" stroke="#2f6f8f" stroke-width="4" fill="none" /><g stroke="#b93a0a" stroke-width="1.5" fill="none"><line x1="300" y1="34" x2="336" y2="34" marker-end="url(#af)" /></g><g stroke="#2f6f8f" stroke-width="2" fill="none"><line x1="336" y1="264" x2="300" y2="264" marker-end="url(#ah)" /></g><g stroke="#3a4a52" stroke-width="1" fill="none"><line x1="106" y1="44" x2="106" y2="256" marker-start="url(#ah)" marker-end="url(#ah)" /><line x1="134" y1="292" x2="286" y2="292" marker-start="url(#ah)" marker-end="url(#ah)" /></g>
+  <g class="sym"><Sym s={l.H} x={98} y={154} anchor="end" /><Sym s={l.D} x={124} y={296} anchor="end" /><Sym s={l.L} x={210} y={196} anchor="middle" /><Sym s={l.Q} x={210} y={106} anchor="middle" /><Sym s={l.dt} x={304} y={146} /><Sym s={l.K} x={304} y={174} /><Sym s={l.G} x={346} y={270} /></g>
+</svg>

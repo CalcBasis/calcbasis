@@ -1,0 +1,14 @@
+---
+/** A piece of pipe filled with water, and its section. Slots: G, v, d, dw, s, l, R, dP, z, d1, d2. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 460 260" role="img" aria-label="The friction takes pressure along the pipe.">
+  <Defs />
+
+  <path d="M30 96 H290 V156 H30 Z" fill="#dcebf2" /><path d="M30 92 H290 M30 160 H290" stroke="#14232b" stroke-width="8" /><circle cx="384" cy="126" r="46" fill="#dcebf2" stroke="#14232b" stroke-width="9" />
+  <g stroke="#2f6f8f" stroke-width="2" fill="none"><line x1="44" y1="126" x2="110" y2="126" marker-end="url(#ah)" /></g><g stroke="#3a4a52" stroke-width="1" fill="none"><line x1="32" y1="196" x2="288" y2="196" marker-start="url(#ah)" marker-end="url(#ah)" /><line x1="30" y1="168" x2="30" y2="204"  /><line x1="290" y1="168" x2="290" y2="204"  /><line x1="342" y1="126" x2="426" y2="126" marker-start="url(#ah)" marker-end="url(#ah)" />{l.dw && <g><line x1="334" y1="60" x2="434" y2="60" marker-start="url(#ah)" marker-end="url(#ah)" /><line x1="334" y1="56" x2="334" y2="120" stroke-dasharray="4 4" /><line x1="434" y1="56" x2="434" y2="120" stroke-dasharray="4 4" /></g>}</g>
+  <g class="sym"><Sym s={l.G} x={60} y={116} /><Sym s={l.v} x={124} y={132} /><Sym s={l.d} x={384} y={118} anchor="middle" /><Sym s={l.dw} x={384} y={52} anchor="middle" /><Sym s={l.s} x={442} y={150} /><Sym s={l.l} x={160} y={190} anchor="middle" /><Sym s={l.R} x={220} y={132} anchor="middle" /><Sym s={l.dP} x={160} y={76} anchor="middle" /><Sym s={l.d1} x={384} y={206} anchor="middle" /><Sym s={l.d2} x={384} y={230} anchor="middle" /></g>
+</svg>

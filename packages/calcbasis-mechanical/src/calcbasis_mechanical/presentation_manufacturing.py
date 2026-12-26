@@ -258,6 +258,7 @@ MANUFACTURING_SYMBOLS = {
     "v_co": r"v_{co}",
     "K_ch": r"K_{ch}",
     "ΔU": r"\Delta U",
+    "ΔC": r"\Delta C",
     "Δr_v": r"\Delta r_v",
     "Δr_1": r"\Delta r_1",
     "Δr_a": r"\Delta r_a",

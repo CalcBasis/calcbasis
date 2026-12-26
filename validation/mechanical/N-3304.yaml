@@ -1,0 +1,127 @@
+calculation: mechanical/N-3304
+cases:
+- id: N-3304-V1
+  title: Room with a door and a window
+  kind: hand_calculation
+  source: 1.2·(6·24 + 12·4) = 230.4 m³/h; 3·150 = 450 m³/h by changes; with 300 m³/h of exhaust 530.4 m³/h.
+  inputs:
+    pressure: 10 Pa
+    gaps: &id001
+    - length: 6 m
+      leakage: 24 m**3/(h*m)
+    - length: 12 m
+      leakage: 4 m**3/(h*m)
+    room_volume: 150 m**3
+    air_changes: 3 1/h
+    exhaust: 300 m**3/h
+  expect:
+    no_warnings: true
+    results:
+      gap_flow:
+        value: 230.4
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      change_flow:
+        value: 450.0
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      pressure_flow:
+        value: 230.4
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      fresh_flow:
+        value: 530.4
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      least_pressure:
+        value: 5.0
+        unit: Pa
+        rel_tol: 1.0e-06
+      equivalent_changes:
+        value: 1.536
+        unit: 1/h
+        rel_tol: 1.0e-06
+- id: N-3304-V2
+  title: By air changes only
+  kind: hand_calculation
+  source: 1.5·200 m³/h.
+  inputs:
+    pressure: 5 Pa
+    neighbour: other_class
+    room_volume: 200 m**3
+    air_changes: 1.5 1/h
+  expect:
+    no_warnings: true
+    results:
+      pressure_flow:
+        value: 300.0
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      equivalent_changes:
+        value: 1.5
+        unit: 1/h
+        rel_tol: 1.0e-06
+- id: N-3304-V3
+  title: Outdoors with too little pressure
+  kind: hand_calculation
+  source: 5 Pa against outdoors, where 10 Pa are asked for; 4 changes are unusual.
+  inputs:
+    pressure: 5 Pa
+    neighbour: outdoors
+    room_volume: 200 m**3
+    air_changes: 4 1/h
+  expect:
+    warnings:
+    - pressure_too_low
+    - unusual_changes
+    results:
+      pressure_flow:
+        value: 800.0
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      least_pressure:
+        value: 10.0
+        unit: Pa
+        rel_tol: 1.0e-06
+- id: N-3304-B1
+  title: Exactly the least pressure
+  kind: boundary
+  source: 10 Pa to outdoors gives no warning.
+  inputs:
+    pressure: 10 Pa
+    gaps: *id001
+    room_volume: 150 m**3
+    air_changes: 3 1/h
+    exhaust: 300 m**3/h
+    neighbour: outdoors
+  expect:
+    results:
+      least_pressure:
+        value: 10.0
+        unit: Pa
+        rel_tol: 1.0e-06
+- id: N-3304-R1
+  title: No way to the flow
+  kind: reject
+  source: Neither gaps nor changes.
+  inputs:
+    pressure: 10 Pa
+  expect_error: missing_input
+- id: N-3304-R2
+  title: Changes without volume
+  kind: reject
+  source: The volume is missing.
+  inputs:
+    pressure: 10 Pa
+    air_changes: 3 1/h
+  expect_error: missing_input
+- id: N-3304-R3
+  title: Tight gaps
+  kind: reject
+  source: No leakage.
+  inputs:
+    pressure: 10 Pa
+    gaps:
+    - length: 6 m
+      leakage: 0 m**3/(h*m)
+  expect_error: out_of_scope
