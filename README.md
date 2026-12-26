@@ -86,8 +86,8 @@ Numbers from the catalog on 2026-12-26. New groups are added as they pass their 
 
 | | |
 | --- | --- |
-| **Calculations** | **6,189** in total: 5,494 open source, 695 closed source in the hosted service |
-| **Verification cases** | **37,580**: 2,578 from published literature, 14,087 hand calculations, 3,104 cross-checks, 7,950 boundary and 9,861 reject cases |
+| **Calculations** | **6,207** in total: 5,512 open source, 695 closed source in the hosted service |
+| **Verification cases** | **37,681**: 2,578 from published literature, 14,130 hand calculations, 3,118 cross-checks, 7,968 boundary and 9,887 reject cases |
 | **Codes and methods** | AISC 360, EN 1993 (parts 1-1 to 1-11), EN 1994, GB 50017, GB 50018, GB 50429, GB/T 50010, IS 8147, JGJ 99, JGJ 102, JGJ 386, ASME B31.1 / B31.3, ASME VIII, GB/T 150, GB/T 151, API 520, API 650, ISO 4301 / 4302 / 4304 / 4305, TEMA, VDI 2230, ISO 898, IIW, BS 7608, DNV-RP-C203, NASA-STD-5020, ASCE 7, EN 1991-1-4, GB 50009, GB 50007, and the classic fluid, heat transfer and mechanics literature |
 | **Languages** | Search works in English and Chinese; every calculation has an English and a Chinese name |
 | **Errata** | 22 confirmed errors, all fixed and [logged in public](ERRATA.md) |
@@ -813,7 +813,7 @@ length of a field of boreholes for a ground source heat pump; the solar absorpta
 </details>
 
 <details>
-<summary><b>💨 Heating, ventilation and air conditioning</b> · 196 open, more being added</summary>
+<summary><b>💨 Heating, ventilation and air conditioning</b> · 214 open, more being added</summary>
 
 <br>
 
@@ -821,14 +821,14 @@ length of a field of boreholes for a ground source heat pump; the solar absorpta
 | --- | ---: |
 | [Thermal comfort and heat stress](https://calcbasis.com/calculations/mechanical/thermal-comfort/) | 10 |
 | [Heating and cooling loads of buildings](https://calcbasis.com/calculations/mechanical/building-loads/) | 18 |
-| [Ventilation and indoor air](https://calcbasis.com/calculations/mechanical/ventilation/) | 27 |
+| [Ventilation and indoor air](https://calcbasis.com/calculations/mechanical/ventilation/) | 32 |
 | [Room air distribution and ducts](https://calcbasis.com/calculations/mechanical/room-air-distribution/) | 18 |
 | [Smoke control in buildings](https://calcbasis.com/calculations/mechanical/smoke-control/) | 30 |
-| [Air conditioning processes](https://calcbasis.com/calculations/mechanical/air-conditioning-processes/) | 31 |
+| [Air conditioning processes](https://calcbasis.com/calculations/mechanical/air-conditioning-processes/) | 32 |
 | [Radiators and radiant surfaces](https://calcbasis.com/calculations/mechanical/heating-cooling-terminals/) | 7 |
 | [Chilled and heating water systems](https://calcbasis.com/calculations/mechanical/hydronic-systems/) | 13 |
-| [Refrigeration, heat pumps and thermal storage](https://calcbasis.com/calculations/mechanical/refrigeration-heat-pumps/) | 34 |
-| [Cooling towers](https://calcbasis.com/calculations/mechanical/cooling-towers/) | 8 |
+| [Refrigeration, heat pumps and thermal storage](https://calcbasis.com/calculations/mechanical/refrigeration-heat-pumps/) | 42 |
+| [Cooling towers](https://calcbasis.com/calculations/mechanical/cooling-towers/) | 12 |
 
 Comfort: PMV and PPD, draughts, floors, layers of air and radiant asymmetry after ISO 7730, mean radiant and operative
 temperature, adaptive comfort of buildings without cooling, wet bulb globe temperature, heat index. Loads after
@@ -1199,7 +1199,7 @@ access, no account, no metering. Locally, `report_issue` only returns a link to 
 }
 ```
 
-The local server runs the 5,494 open calculations. The closed-source ones are only in the hosted service.
+The local server runs the 5,512 open calculations. The closed-source ones are only in the hosted service.
 
 The packages are not on PyPI in a usable version yet (the names are reserved). Once they are,
 `pip install "calcbasis[mcp]" calcbasis-mechanical` will provide the `calcbasis-mcp` command without a

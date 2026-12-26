@@ -681,6 +681,76 @@ EGG_TOWER = Source(
 )
 
 
+NIST_CONTAM = Source(
+    title="CONTAM User Guide and Program Documentation, version 3.4, NIST Technical Note 1887r1",
+    publisher="National Institute of Standards and Technology (NIST)",
+    year=2020,
+    license_status="method_cited",
+    section="Section 3.15 on wind, and section 8.3.3 on airflow elements: equations 18 to 21, 26 to 36 and 64 to 79",
+    url="https://nvlpubs.nist.gov/nistpubs/TechnicalNotes/NIST.TN.1887r1.pdf",
+    note="Read for the power law of a crack or an opening, the orifice form, the effective leakage area and its "
+    "conversion into a flow coefficient, the cracks of Clarke, the stairwell of Achakji and Tamura, the two way "
+    "flow through a large opening and the wind pressure on a wall with the terrain coefficients. The table of "
+    "flows of the single opening model prints the heading Δρ < 0 over both columns; the second one is Δρ > 0.",
+)
+LBNL_LEAKAGE = Source(
+    title="Analysis of U.S. Residential Air Leakage Database, LBNL-53367",
+    publisher="Lawrence Berkeley National Laboratory",
+    year=2003,
+    license_status="method_cited",
+    section="Section 2, equations 1 to 6",
+    url="https://www.osti.gov/servlets/purl/816784",
+    note="Read for the power law of a pressurisation test, the effective leakage area at a reference pressure, the "
+    "flow exponent of 0.65 that the report assumes when none is measured, and the normalised leakage.",
+)
+LBNL_INFILTRATION = Source(
+    title="Infiltration in ASHRAE's Residential Ventilation Standards, LBNL-1419E",
+    publisher="Lawrence Berkeley National Laboratory",
+    year=2008,
+    license_status="method_cited",
+    section="Sections on air tightness and the infiltration model, equations 1 to 5",
+    url="https://www.osti.gov/servlets/purl/943513",
+    note="Read for the infiltration model of Lawrence Berkeley: the specific infiltration from the stack and wind "
+    "factors, the factors of ASHRAE Standard 119 for usual houses, and the air changes from the normalised leakage.",
+)
+EGG_TOWER_SIZING = Source(
+    title="Cooling Tower Design and Optimization, EGG-GTH-5775",
+    publisher="EG&G Idaho for the U.S. Department of Energy",
+    year=1981,
+    license_status="method_cited",
+    section="Sections II.B, II.D to II.G and III, with examples 1 to 3",
+    url="https://www.osti.gov/servlets/purl/5281927",
+    note="Read for the outlet air temperature and the ratio of water to air, the loading factor with the base area "
+    "and the fill height, the water that is lost, the power of the pump and of the fan with one horsepower for "
+    "each 8000 actual cubic feet per minute, and the characteristic curve against the ratio of water to air.",
+)
+JGJ_158_SYSTEM = _chinese(
+    "JGJ 158-2018 Technical standard for cool storage air conditioning (蓄能空调工程技术标准)",
+    2018,
+    "Clauses 3.1.8, 3.3.5, 3.3.27 and 3.4.2 with their explanations",
+    "nuantong/b33c4226.html",
+    "Read for the storage rate, the electricity the secondary refrigerant pumps take for the cold they carry with "
+    "its limit, the expansion volume of the solution of an ice system and the power of an electric heat storage "
+    "boiler.",
+)
+GB_50787 = _chinese(
+    "GB 50787-2012 Code for design of renewable energy applications in civil buildings (民用建筑太阳能空调工程技术规范)",
+    2012,
+    "Clauses 4.2.1 and 4.2.2",
+    "jianzhu/9b6a6260dd.html",
+    "Read for the heat a solar cooling system has to collect, the area of the collectors with the loss of the pipes "
+    "and the tank, and the flow of the collector loop.",
+)
+GB_50495_OLD = _chinese(
+    "GB 50495-2009 Technical code for solar heating system (太阳能供热采暖工程技术规范)",
+    2009,
+    "Clause 3.4.3",
+    "nuantong/c9247024.html",
+    "Read for the area of the collectors of a short term heating system from the solar fraction. The edition of "
+    "2019 replaces it and was not read.",
+)
+
+
 def own(title: str, note: str) -> Source:
     return Source(title=title, publisher="CalcBasis", license_status="own_derivation", note=note)
 

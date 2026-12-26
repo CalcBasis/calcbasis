@@ -239,10 +239,97 @@ HVAC_SYMBOLS = {
     "Δt_j": r"\Delta t_j",
     "ΔP_ri": r"\Delta P_{ri}",
     "Δρ": r"\Delta \rho",
+    "f_cl": r"f_{cl}",
+    "A_Du": r"A_{Du}",
+    "A_cl": r"A_{cl}",
+    "Q_sen": r"Q_{sen}",
+    "p_sb": r"p_{sb}",
+    "V_inf": r"V_{inf}",
+    "ACH": r"ACH",
+    "V_vent": r"V_{vent}",
+    "Q_si": r"Q_{si}",
+    "Q_li": r"Q_{li}",
+    "Q_sv": r"Q_{sv}",
+    "Q_lv": r"Q_{lv}",
+    "P_env": r"P_{env}",
     "ΔCLTD": r"\Delta CLTD",
+    "CLTD_m": r"CLTD_m",
+    "CLF_p": r"CLF_p",
+    "CLF_l": r"CLF_l",
+    "CLF_a": r"CLF_a",
+    "Q_ps": r"Q_{ps}",
+    "Q_pl": r"Q_{pl}",
+    "Q_as": r"Q_{as}",
+    "Q_al": r"Q_{al}",
+    "Q_lat": r"Q_{lat}",
+    "SHGF_c": r"SHGF_c",
+    "I_DN": r"I_{DN}",
+    "F_WS": r"F_{WS}",
+    "F_WG": r"F_{WG}",
+    "dt": r"dt",
     "Δt_Q": r"\Delta t_Q",
+    "LEL": r"LEL",
+    "ELA": r"ELA",
+    "ELA_A": r"ELA_A",
+    "NL": r"NL",
+    "ACH_I": r"ACH_I",
+    "L_out": r"L_{out}",
+    "n_in": r"n_{in}",
+    "L_jc": r"L_{jc}",
+    "L_cj": r"L_{cj}",
+    "F_jc": r"F_{jc}",
+    "F_cj": r"F_{cj}",
+    "V_met": r"V_{met}",
+    "H_met": r"H_{met}",
+    "t_wx": r"t_{wx}",
+    "V_pipe": r"V_{pipe}",
+    "t_1x": r"t_{1x}",
+    "t_3x": r"t_{3x}",
     "Δt_sh": r"\Delta t_{sh}",
     "Δt_sc": r"\Delta t_{sc}",
+    "q_ex": r"q_{ex}",
+    "COP_x": r"COP_x",
+    "t_ds": r"t_{ds}",
+    "t_bo": r"t_{bo}",
+    "L_sc": r"L_{sc}",
+    "h_10": r"h_{10}",
+    "Q_rej": r"Q_{rej}",
+    "COP_s": r"COP_s",
+    "Q_aux": r"Q_{aux}",
+    "s_aux": r"s_{aux}",
+    "E_hp": r"E_{hp}",
+    "E_aux": r"E_{aux}",
+    "t_bal": r"t_{bal}",
+    "EER_s": r"EER_s",
+    "t_wh": r"t_{wh}",
+    "Q_ex": r"Q_{ex}",
+    "COP_w": r"COP_w",
+    "E_in": r"E_{in}",
+    "E_out": r"E_{out}",
+    "E_im": r"E_{im}",
+    "r_im": r"r_{im}",
+    "e_in": r"e_{in}",
+    "e_out": r"e_{out}",
+    "COP_t": r"COP_t",
+    "E_ref": r"E_{ref}",
+    "PER": r"PER",
+    "E_sv": r"E_{sv}",
+    "s_sv": r"s_{sv}",
+    "Σq": r"Σq",
+    "ECR_l": r"ECR_l",
+    "Σm": r"Σm",
+    "COP_d": r"COP_d",
+    "COP_n": r"COP_n",
+    "ΔW_y": r"\Delta W_y",
+    "η_cd": r"\eta_{cd}",
+    "U_hx": r"U_{hx}",
+    "A_hx": r"A_{hx}",
+    "Q_YR": r"Q_{YR}",
+    "A_IN": r"A_{IN}",
+    "Δγ": r"\Delta γ",
+    "GCR": r"GCR",
+    "Ka": r"Ka",
+    "ρ_mix": r"\rho_{mix}",
 }
 
 HVAC = {
@@ -1189,6 +1276,85 @@ HVAC = {
             r"u_N = \frac{N_{50}}{N_l}",
         ],
     },
+    "mechanical/N-3402": {
+        "group": "ventilation",
+        "slug": "n-3402-leakage-area",
+        "featured_case": "N-3402-V1",
+        "guidance": (
+            "Use this to turn a pressurisation test into a leakage area. For the fit of several measured "
+            "points use mechanical/N-3401."
+        ),
+        "formulas_latex": [
+            r"\kappa = \frac{Q_f}{\Delta P_f^{\,n}}, \quad Q = \kappa \, \Delta P^n",
+            r"ELA = \kappa \, \Delta P_r^{\,n} \frac{1}{C_d} \sqrt{\frac{\rho}{2 \Delta P_r}}",
+            r"NL = 1000 \, \frac{ELA}{A_f} \left( \frac{H}{2.5 \ \text{m}} \right)^{0.3}",
+            r"Q_x = \kappa \, \Delta P_x^{\,n}, \quad N_f = \frac{Q_f}{V}",
+        ],
+    },
+    "mechanical/N-3403": {
+        "group": "ventilation",
+        "slug": "n-3403-infiltration-model",
+        "featured_case": "N-3403-V1",
+        "guidance": (
+            "Use this for the air that leaks into a house by itself. For a zone with fans and several "
+            "openings use mechanical/N-3404."
+        ),
+        "formulas_latex": [
+            r"s = \sqrt{f_s^2 \, \Delta T + f_w^2 \, v^2}",
+            r"Q = ELA \cdot s",
+            r"ACH = \frac{Q}{V}",
+            r"NL = 1000 \, \frac{ELA}{A_f} \left( \frac{H}{2.5 \ \text{m}} \right)^{0.3}",
+            r"ACH_I = 1.44 \ \frac{\text{s}}{\text{h} \cdot \text{m}} \cdot NL \cdot s",
+        ],
+    },
+    "mechanical/N-3404": {
+        "group": "ventilation",
+        "slug": "n-3404-single-zone-infiltration",
+        "featured_case": "N-3404-V1",
+        "guidance": (
+            "Use this for one room or one house with several openings and fans. For the wind pressure on "
+            "each wall use mechanical/N-3408."
+        ),
+        "formulas_latex": [
+            r"\Delta P_j = \tfrac{1}{2} \rho_o V_H^2 C_{p,j} - P_i + g z_j (\rho_i - \rho_o)",
+            r"C_{b,j} = ELA_j C_d \sqrt{2 \rho} \, \Delta P_r^{\,0.5 - n_j}",
+            r"F_j = C_{b,j} \, \mathrm{sign}(\Delta P_j) \, |\Delta P_j|^{n_j}",
+            r"\sum F_j + \rho_o L_s - \rho_i L_e = 0",
+            r"z_n = \frac{P_i}{g (\rho_i - \rho_o)}",
+        ],
+    },
+    "mechanical/N-3405": {
+        "group": "ventilation",
+        "slug": "n-3405-large-opening",
+        "featured_case": "N-3405-V1",
+        "guidance": (
+            "Use this for an open door or hatch between two rooms. For a crack or a small vent use mechanical/N-3404."
+        ),
+        "formulas_latex": [
+            r"\rho = \frac{p_b}{R T}, \quad \Delta \rho = \rho_i - \rho_j",
+            r"Y = \frac{\Delta P_0}{g \, \Delta \rho}",
+            r"G = \tfrac{2}{3} W C_d \sqrt{2 g |\Delta \rho|}",
+            r"f_a = \left| \tfrac{H}{2} - Y \right|^{3/2}, \quad f_b = \left| \tfrac{H}{2} + Y \right|^{3/2}",
+            r"|Y| < \tfrac{H}{2}: \quad F_a = G \sqrt{\rho_j} \, f_a, \quad F_b = G \sqrt{\rho_i} \, f_b",
+            r"|Y| \ge \tfrac{H}{2}: \quad F = G \sqrt{\rho} \, |f_a - f_b|",
+            r"\Delta P_0 = 0: \quad F = \frac{C_d}{3} W \sqrt{\rho \, \Delta \rho \, g H^3}",
+        ],
+    },
+    "mechanical/N-3408": {
+        "group": "ventilation",
+        "slug": "n-3408-wind-pressure",
+        "featured_case": "N-3408-V1",
+        "guidance": (
+            "Use this to bring a wind speed from a weather station to a wall. For the load on the "
+            "structure use the load calculations instead."
+        ),
+        "formulas_latex": [
+            r"V_o = A_o V_{met}, \quad V_H = V_o \left( \frac{H}{H_{met}} \right)^{a}",
+            r"C_h = A_o^2 \left( \frac{H}{H_{met}} \right)^{2a}",
+            r"P_w = \tfrac{1}{2} \rho V_{met}^2 \, C_h \, f(\theta) = \tfrac{1}{2} \rho V_H^2 C_p",
+            r"\theta = \theta_w - \theta_s",
+        ],
+    },
     "mechanical/N-4001": {
         "group": "smoke-control",
         "slug": "n-4001-fire-heat-release",
@@ -1967,6 +2133,21 @@ HVAC = {
             r"E_n = 1 - \frac{C_{in}}{C_o}",
             r"E_x = 1 - \frac{C_{in}}{C_c}",
             r"D_f = E \, C_o Q_d t_f, \quad D_1 = E_1 C_o Q_d t_f",
+        ],
+    },
+    "mechanical/N-5111": {
+        "group": "air-conditioning-processes",
+        "slug": "n-5111-filter-dust-load",
+        "featured_case": "N-5111-V1",
+        "guidance": (
+            "Use this for the dust a filter of a fresh air system holds. For the concentration that "
+            "reaches each stage use mechanical/N-5110."
+        ),
+        "formulas_latex": [
+            r"D = \frac{C_x E_x Q_d t}{1000}",
+            r"t_c = \frac{1000 \, D_c}{C_x E_x Q_d}",
+            r"n_y = \frac{t_y}{t_c}",
+            r"C_2 = C_x (1 - E_x)",
         ],
     },
     "mechanical/N-5112": {
@@ -3440,6 +3621,119 @@ HVAC = {
             r"G_1 = \frac{L}{n_1}",
         ],
     },
+    "mechanical/N-8403": {
+        "group": "refrigeration-heat-pumps",
+        "slug": "n-8403-storage-rate",
+        "featured_case": "N-8403-V1",
+        "guidance": (
+            "Use this to say how much of a cycle the store carries. For the money it saves use mechanical/N-8407."
+        ),
+        "formulas_latex": [
+            r"SR = \frac{Q_s}{\sum_{i=1}^{n} q_i}",
+            r"q_m = \sum q_i - Q_s",
+            r"c_p = \frac{\min(Q_s, q_p)}{q_p}",
+        ],
+    },
+    "mechanical/N-8404": {
+        "group": "refrigeration-heat-pumps",
+        "slug": "n-8404-secondary-pump-ecr",
+        "featured_case": "N-8404-V1",
+        "guidance": (
+            "Use this for the glycol pumps of an ice storage plant. For the chilled water pumps use mechanical/N-7104."
+        ),
+        "formulas_latex": [
+            r"ECR = \frac{N}{Q} = 11.136 \sum \frac{m H}{\eta_b Q}",
+            r"ECR \le \frac{A B}{C_p \Delta T}",
+            r"N = \sum \frac{9.81 \, m H}{\eta_b \cdot 0.90 \cdot 0.98}",
+        ],
+    },
+    "mechanical/N-8405": {
+        "group": "refrigeration-heat-pumps",
+        "slug": "n-8405-expansion-volume",
+        "featured_case": "N-8405-V1",
+        "guidance": (
+            "Use this for the expansion device of the glycol of an ice storage plant. For ordinary "
+            "chilled water use the expansion calculations of the S group."
+        ),
+        "formulas_latex": [
+            r"V = \frac{\beta V_s \left( \frac{\rho_1}{\rho_2} - 1 \right)}{1 - \frac{P_1}{P_2}}",
+            r"V = V_s \left( \frac{\rho_1}{\rho_2} - 1 \right)",
+            r"V = \frac{1.2 \times 0.09 \, n V_c}{1 - \frac{P_1}{P_2}}",
+            r"V = 0.09 \, n V_c",
+        ],
+    },
+    "mechanical/N-8406": {
+        "group": "refrigeration-heat-pumps",
+        "slug": "n-8406-electric-boiler-power",
+        "featured_case": "N-8406-V1",
+        "guidance": (
+            "Use this for an electric boiler that charges a store in the valley hours. For the volume of "
+            "a water store use mechanical/N-8402."
+        ),
+        "formulas_latex": [
+            r"N = \frac{k \sum_{i=1}^{n} q_i}{n_1 \eta}",
+            r"W = N n_1",
+            r"Q_s = k \sum q_i",
+            r"Q_c = \frac{Q_s}{\eta_s}",
+        ],
+    },
+    "mechanical/N-8407": {
+        "group": "refrigeration-heat-pumps",
+        "slug": "n-8407-storage-payback",
+        "featured_case": "N-8407-V1",
+        "guidance": (
+            "Use this to compare a storage plant with a plain one under a time of use tariff. For the "
+            "storage rate itself use mechanical/N-8403."
+        ),
+        "formulas_latex": [
+            r"W_n = \frac{Q_s}{COP_n}, \quad W_d = \frac{Q_s}{COP_d}",
+            r"s_d = W_d p_p - W_n p_v",
+            r"S = n_d s_d + S_d - M",
+            r"T = \frac{I}{S}",
+            r"r_0 = \frac{COP_d}{COP_n}",
+        ],
+    },
+    "mechanical/N-8408": {
+        "group": "refrigeration-heat-pumps",
+        "slug": "n-8408-solar-cooling-collectors",
+        "featured_case": "N-8408-V1",
+        "guidance": ("Use this for solar cooling. For solar heating of a building use mechanical/N-8409."),
+        "formulas_latex": [
+            r"Q_{YR} = \frac{Q \cdot r}{COP}",
+            r"A_c = \frac{Q_{YR}}{J \eta_{cd} (1 - \eta_L)}",
+            r"A_{IN} = A_c \left( 1 + \frac{U_L A_c}{U_{hx} A_{hx}} \right)",
+            r"G_s = g A",
+        ],
+    },
+    "mechanical/N-8409": {
+        "group": "refrigeration-heat-pumps",
+        "slug": "n-8409-solar-heating-collectors",
+        "featured_case": "N-8409-V1",
+        "guidance": (
+            "Use this only for reference: the edition of 2019 replaces the one it follows. For solar "
+            "cooling use mechanical/N-8408."
+        ),
+        "formulas_latex": [
+            r"A_C = \frac{86400 \, Q_H f}{J_T \eta_{cd} (1 - \eta_L)}",
+            r"A_{IN} = A_C \left( 1 + \frac{U_L A_C}{U_{hx} A_{hx}} \right)",
+        ],
+    },
+    "mechanical/N-8413": {
+        "group": "refrigeration-heat-pumps",
+        "slug": "n-8413-collector-row-spacing",
+        "featured_case": "N-8413-V1",
+        "guidance": (
+            "Use this to space rows of collectors so they do not shade each other. For the position of "
+            "the sun use mechanical/H-4301."
+        ),
+        "formulas_latex": [
+            r"h = L \sin \beta, \quad b = L \cos \beta",
+            r"S = \frac{h \cos \Delta \gamma}{\tan \alpha}",
+            r"D = b + S, \quad d = S",
+            r"GCR = \frac{L}{D}",
+            r"W_f = (N - 1) D + b",
+        ],
+    },
     "mechanical/N-8501": {
         "group": "refrigeration-heat-pumps",
         "slug": "n-8501-cold-room-loads",
@@ -3577,6 +3871,68 @@ HVAC = {
             r"T_h = T_c + R_g \quad \text{or} \quad T_h = T_{hg}",
             r"R_w = T_h - T_c, \quad A_w = T_c - t_{wb}",
             r"h_2 = h_1 + 4.186 \, \lambda R_w",
+        ],
+    },
+    "mechanical/N-9006": {
+        "group": "cooling-towers",
+        "slug": "n-9006-tower-outlet-air",
+        "featured_case": "N-9006-V1",
+        "guidance": (
+            "Use this for the air that leaves a tower and the air flow of a rule of thumb design. For the "
+            "least air flow use mechanical/N-9003."
+        ),
+        "formulas_latex": [
+            r"t_2 = \frac{T_h + T_c}{2}",
+            r"h_2 = h_{sat}(t_2), \quad W_2 = W_{sat}(t_2)",
+            r"\lambda = \frac{L}{G} = \frac{h_2 - h_1}{c_w (T_h - T_c)}",
+            r"E = G (W_2 - W_1)",
+            r"Q = L c_w (T_h - T_c)",
+        ],
+    },
+    "mechanical/N-9007": {
+        "group": "cooling-towers",
+        "slug": "n-9007-tower-characteristic-curve",
+        "featured_case": "N-9007-V1",
+        "guidance": (
+            "Use this to move a tower characteristic to another ratio of water to air. For the Merkel "
+            "number of a duty use mechanical/N-9002."
+        ),
+        "formulas_latex": [
+            r"\frac{KaV}{L} = C \lambda^{M}",
+            r"C = \frac{(KaV/L)_d}{\lambda_d^{M}}",
+            r"r_K = \left( \frac{\lambda}{\lambda_d} \right)^{M}",
+            r"\frac{1}{2} \lambda_d \le \lambda \le \frac{3}{2} \lambda_d",
+        ],
+    },
+    "mechanical/N-9008": {
+        "group": "cooling-towers",
+        "slug": "n-9008-tower-loading-and-size",
+        "featured_case": "N-9008-V1",
+        "guidance": (
+            "Use this for the base area and the fill height from a loading factor. For the fill height "
+            "from a chosen fill use mechanical/N-9004."
+        ),
+        "formulas_latex": [
+            r"B = \frac{L}{\ell}",
+            r"Z = \frac{KaV}{L} \cdot \frac{\ell}{Ka}",
+            r"V = B Z",
+            r"B_1 = \frac{B}{N}, \quad a = \sqrt{r B_1}, \quad b = \frac{B_1}{a}",
+        ],
+    },
+    "mechanical/N-9009": {
+        "group": "cooling-towers",
+        "slug": "n-9009-tower-fan-pump-power",
+        "featured_case": "N-9009-V1",
+        "guidance": (
+            "Use this for a first estimate of the power of a tower. For a fan chosen from its curve use "
+            "the fan calculations of the Q group."
+        ),
+        "formulas_latex": [
+            r"F = G (v_a + H_t v_w), \quad v = \frac{R T}{p_b}",
+            r"P_F = p_F F",
+            r"H_p = Z + \Delta H",
+            r"P_p = \frac{L g H_p}{\eta}",
+            r"P = P_F + P_p",
         ],
     },
     "mechanical/N-9101": {

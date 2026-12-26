@@ -1,0 +1,220 @@
+calculation: mechanical/N-8407
+cases:
+- id: N-8407-V1
+  title: Ice store on a tariff of 1.2 against 0.35
+  kind: hand_calculation
+  source: 4000/5 kW·h would have been bought at 1.2 and 4000/3.3 kW·h are bought at 0.35; the price ratio 3.43 is above
+    the ratio 1.52 of the two coefficients of performance.
+  inputs:
+    shifted_cold: 4000 kW*h
+    peak_price: 1.2 1/(kW*h)
+    valley_price: 0.35 1/(kW*h)
+    extra_investment: 1500000
+  expect:
+    no_warnings: true
+    results:
+      night_electricity:
+        value: 1212.12121
+        unit: kW*h
+        rel_tol: 1.0e-06
+      day_electricity:
+        value: 800.0
+        unit: kW*h
+        rel_tol: 1.0e-06
+      extra_electricity:
+        value: 412.121212
+        unit: kW*h
+        rel_tol: 1.0e-06
+      daily_saving:
+        value: 535.757576
+        unit: '1'
+        rel_tol: 1.0e-06
+      yearly_saving:
+        value: 64290.9091
+        unit: 1/a
+        rel_tol: 1.0e-06
+      price_ratio:
+        value: 3.42857143
+        unit: '1'
+        rel_tol: 1.0e-06
+      break_even_ratio:
+        value: 1.51515152
+        unit: '1'
+        rel_tol: 1.0e-06
+      yearly_extra_electricity:
+        value: 49454.5455
+        unit: kW*h
+        rel_tol: 1.0e-06
+      saving_share:
+        value: 0.558080808
+        unit: '1'
+        rel_tol: 1.0e-06
+      payback:
+        value: 23.331448
+        unit: a
+        rel_tol: 1.0e-06
+- id: N-8407-V2
+  title: With a charge for the connected load and upkeep
+  kind: hand_calculation
+  source: The saving of the connected load is added and the upkeep taken off before the payback.
+  inputs:
+    shifted_cold: 6000 kW*h
+    peak_price: 1 1/(kW*h)
+    valley_price: 0.4 1/(kW*h)
+    day_cop: 5.5
+    night_cop: 3.5
+    days: 150
+    extra_investment: 2200000
+    extra_maintenance: 30000 1/a
+    demand_saving: 120000 1/a
+  expect:
+    no_warnings: true
+    results:
+      night_electricity:
+        value: 1714.28571
+        unit: kW*h
+        rel_tol: 1.0e-06
+      day_electricity:
+        value: 1090.90909
+        unit: kW*h
+        rel_tol: 1.0e-06
+      extra_electricity:
+        value: 623.376623
+        unit: kW*h
+        rel_tol: 1.0e-06
+      daily_saving:
+        value: 405.194805
+        unit: '1'
+        rel_tol: 1.0e-06
+      yearly_saving:
+        value: 150779.221
+        unit: 1/a
+        rel_tol: 1.0e-06
+      price_ratio:
+        value: 2.5
+        unit: '1'
+        rel_tol: 1.0e-06
+      break_even_ratio:
+        value: 1.57142857
+        unit: '1'
+        rel_tol: 1.0e-06
+      yearly_extra_electricity:
+        value: 93506.4935
+        unit: kW*h
+        rel_tol: 1.0e-06
+      saving_share:
+        value: 0.371428571
+        unit: '1'
+        rel_tol: 1.0e-06
+      payback:
+        value: 14.5908699
+        unit: a
+        rel_tol: 1.0e-06
+- id: N-8407-V3
+  title: Prices too close for the shift to pay
+  kind: cross_check
+  source: The price ratio 1.25 is below the ratio 1.52 of the two coefficients of performance, so the shift costs more than
+    it saves.
+  inputs:
+    shifted_cold: 4000 kW*h
+    peak_price: 0.5 1/(kW*h)
+    valley_price: 0.4 1/(kW*h)
+    extra_investment: 1500000
+  expect:
+    warnings:
+    - no_saving
+    - never_pays
+    results:
+      night_electricity:
+        value: 1212.12121
+        unit: kW*h
+        rel_tol: 1.0e-06
+      day_electricity:
+        value: 800.0
+        unit: kW*h
+        rel_tol: 1.0e-06
+      extra_electricity:
+        value: 412.121212
+        unit: kW*h
+        rel_tol: 1.0e-06
+      daily_saving:
+        value: -84.8484848
+        unit: '1'
+        rel_tol: 1.0e-06
+      yearly_saving:
+        value: -10181.8182
+        unit: 1/a
+        rel_tol: 1.0e-06
+      price_ratio:
+        value: 1.25
+        unit: '1'
+        rel_tol: 1.0e-06
+      break_even_ratio:
+        value: 1.51515152
+        unit: '1'
+        rel_tol: 1.0e-06
+      yearly_extra_electricity:
+        value: 49454.5455
+        unit: kW*h
+        rel_tol: 1.0e-06
+      saving_share:
+        value: -0.212121212
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: N-8407-B1
+  title: Store that makes cold as well as the day machine
+  kind: boundary
+  source: At the same coefficient of performance the break even ratio is 1 and the whole price difference is saved.
+  inputs:
+    shifted_cold: 4000 kW*h
+    peak_price: 1.2 1/(kW*h)
+    valley_price: 0.35 1/(kW*h)
+    extra_investment: 0
+    day_cop: 3.3
+    night_cop: 3.3
+  expect:
+    results:
+      night_electricity:
+        value: 1212.12121
+        unit: kW*h
+        rel_tol: 1.0e-06
+      day_electricity:
+        value: 1212.12121
+        unit: kW*h
+        rel_tol: 1.0e-06
+      extra_electricity:
+        value: 0.0
+        unit: kW*h
+        abs_tol: 1.0e-09
+      daily_saving:
+        value: 1030.30303
+        unit: '1'
+        rel_tol: 1.0e-06
+      yearly_saving:
+        value: 123636.364
+        unit: 1/a
+        rel_tol: 1.0e-06
+      price_ratio:
+        value: 3.42857143
+        unit: '1'
+        rel_tol: 1.0e-06
+      break_even_ratio:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      yearly_extra_electricity:
+        value: 0.0
+        unit: kW*h
+        abs_tol: 1.0e-09
+      saving_share:
+        value: 0.708333333
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: N-8407-R1
+  title: Valley price left out
+  kind: reject
+  source: Both prices are needed.
+  inputs:
+    shifted_cold: 4000 kW*h
+    peak_price: 1.2 1/(kW*h)
+  expect_error: missing_input

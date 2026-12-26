@@ -1,0 +1,161 @@
+calculation: mechanical/N-8409
+cases:
+- id: N-8409-V1
+  title: House of 30 kW with half of the heat from the sun
+  kind: hand_calculation
+  source: 86400·30000/10⁶ = 2592 MJ a day, of which half comes from collectors that give 14·0.5·0.8 MJ/(m²·d).
+  inputs:
+    heat_demand: 30000 W
+    irradiation: 14 MJ/(m**2*d)
+  expect:
+    no_warnings: true
+    results:
+      direct_area:
+        value: 231.428571
+        unit: m**2
+        rel_tol: 1.0e-06
+      daily_heat:
+        value: 2592.0
+        unit: MJ
+        rel_tol: 1.0e-06
+      solar_heat:
+        value: 1296.0
+        unit: MJ
+        rel_tol: 1.0e-06
+      useful_irradiation:
+        value: 5.6
+        unit: MJ/(m**2*d)
+        rel_tol: 1.0e-06
+      area:
+        value: 231.428571
+        unit: m**2
+        rel_tol: 1.0e-06
+      heat_per_area:
+        value: 5.6
+        unit: MJ/(m**2*d)
+        rel_tol: 1.0e-06
+- id: N-8409-V2
+  title: Colder region with a smaller solar fraction
+  kind: hand_calculation
+  source: A thinner irradiation and a larger loss share ask for more area for each MJ.
+  inputs:
+    heat_demand: 50000 W
+    irradiation: 11 MJ/(m**2*d)
+    solar_fraction: 0.35
+    collector_efficiency: 0.45
+    loss_share: 0.25
+  expect:
+    no_warnings: true
+    results:
+      direct_area:
+        value: 407.272727
+        unit: m**2
+        rel_tol: 1.0e-06
+      daily_heat:
+        value: 4320.0
+        unit: MJ
+        rel_tol: 1.0e-06
+      solar_heat:
+        value: 1512.0
+        unit: MJ
+        rel_tol: 1.0e-06
+      useful_irradiation:
+        value: 3.7125
+        unit: MJ/(m**2*d)
+        rel_tol: 1.0e-06
+      area:
+        value: 407.272727
+        unit: m**2
+        rel_tol: 1.0e-06
+      heat_per_area:
+        value: 3.7125
+        unit: MJ/(m**2*d)
+        rel_tol: 1.0e-06
+- id: N-8409-V3
+  title: The same house with an exchanger
+  kind: hand_calculation
+  source: The exchanger adds U_L·A_C/(U_hx·A_hx) to the area.
+  inputs:
+    heat_demand: 30000 W
+    irradiation: 14 MJ/(m**2*d)
+    system: indirect
+    loss_coefficient: 4 W/(m**2*K)
+    exchanger_coefficient: 1200 W/(m**2*K)
+    exchanger_area: 15 m**2
+  expect:
+    no_warnings: true
+    results:
+      direct_area:
+        value: 231.428571
+        unit: m**2
+        rel_tol: 1.0e-06
+      daily_heat:
+        value: 2592.0
+        unit: MJ
+        rel_tol: 1.0e-06
+      solar_heat:
+        value: 1296.0
+        unit: MJ
+        rel_tol: 1.0e-06
+      useful_irradiation:
+        value: 5.6
+        unit: MJ/(m**2*d)
+        rel_tol: 1.0e-06
+      indirect_area:
+        value: 243.330612
+        unit: m**2
+        rel_tol: 1.0e-06
+      area_increase:
+        value: 1.05142857
+        unit: '1'
+        rel_tol: 1.0e-06
+      area:
+        value: 243.330612
+        unit: m**2
+        rel_tol: 1.0e-06
+      heat_per_area:
+        value: 5.32608696
+        unit: MJ/(m**2*d)
+        rel_tol: 1.0e-06
+- id: N-8409-B1
+  title: All of the heat from the sun, no losses
+  kind: boundary
+  source: With f = 1 and no losses the area is the whole daily heat over J_T·η_cd.
+  inputs:
+    heat_demand: 30000 W
+    irradiation: 14 MJ/(m**2*d)
+    solar_fraction: 1.0
+    loss_share: 0.0
+  expect:
+    results:
+      direct_area:
+        value: 370.285714
+        unit: m**2
+        rel_tol: 1.0e-06
+      daily_heat:
+        value: 2592.0
+        unit: MJ
+        rel_tol: 1.0e-06
+      solar_heat:
+        value: 2592.0
+        unit: MJ
+        rel_tol: 1.0e-06
+      useful_irradiation:
+        value: 7.0
+        unit: MJ/(m**2*d)
+        rel_tol: 1.0e-06
+      area:
+        value: 370.285714
+        unit: m**2
+        rel_tol: 1.0e-06
+      heat_per_area:
+        value: 7.0
+        unit: MJ/(m**2*d)
+        rel_tol: 1.0e-06
+- id: N-8409-R1
+  title: Irradiation left out
+  kind: reject
+  source: The area follows the irradiation of the annex.
+  inputs:
+    heat_demand: 30000 W
+  expect_error: missing_input

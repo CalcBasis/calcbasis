@@ -310,6 +310,11 @@ A calculation's version changes whenever a result or the accepted input range ca
 - `mechanical/N-3303` 1.0.0 · added · First release.
 - `mechanical/N-3304` 1.0.0 · added · First release.
 - `mechanical/N-3401` 1.0.0 · added · First release.
+- `mechanical/N-3402` 1.0.0 · added · First release.
+- `mechanical/N-3403` 1.0.0 · added · First release.
+- `mechanical/N-3404` 1.0.0 · added · First release.
+- `mechanical/N-3405` 1.0.0 · added · First release.
+- `mechanical/N-3408` 1.0.0 · added · First release.
 - `mechanical/N-4001` 1.0.0 · added · First release.
 - `mechanical/N-4002` 1.0.0 · added · First release.
 - `mechanical/N-4003` 1.0.0 · added · First release.
@@ -355,6 +360,7 @@ A calculation's version changes whenever a result or the accepted input range ca
 - `mechanical/N-5108` 1.0.0 · added · First release.
 - `mechanical/N-5109` 1.0.0 · added · First release.
 - `mechanical/N-5110` 1.0.0 · added · First release.
+- `mechanical/N-5111` 1.0.0 · added · First release.
 - `mechanical/N-5112` 1.0.0 · added · First release.
 - `mechanical/N-5113` 1.0.0 · added · First release.
 - `mechanical/N-5114` 1.0.0 · added · First release.
@@ -440,6 +446,14 @@ A calculation's version changes whenever a result or the accepted input range ca
 - `mechanical/N-8310` 1.0.0 · added · First release.
 - `mechanical/N-8401` 1.0.0 · added · First release.
 - `mechanical/N-8402` 1.0.0 · added · First release.
+- `mechanical/N-8403` 1.0.0 · added · First release.
+- `mechanical/N-8404` 1.0.0 · added · First release.
+- `mechanical/N-8405` 1.0.0 · added · First release.
+- `mechanical/N-8406` 1.0.0 · added · First release.
+- `mechanical/N-8407` 1.0.0 · added · First release.
+- `mechanical/N-8408` 1.0.0 · added · First release.
+- `mechanical/N-8409` 1.0.0 · added · First release.
+- `mechanical/N-8413` 1.0.0 · added · First release.
 - `mechanical/N-8501` 1.0.0 · added · First release.
 - `mechanical/N-8504` 1.0.0 · added · First release.
 - `mechanical/N-8505` 1.0.0 · added · First release.
@@ -448,6 +462,10 @@ A calculation's version changes whenever a result or the accepted input range ca
 - `mechanical/N-9003` 1.0.0 · added · First release.
 - `mechanical/N-9004` 1.0.0 · added · First release.
 - `mechanical/N-9005` 1.0.0 · added · First release.
+- `mechanical/N-9006` 1.0.0 · added · First release.
+- `mechanical/N-9007` 1.0.0 · added · First release.
+- `mechanical/N-9008` 1.0.0 · added · First release.
+- `mechanical/N-9009` 1.0.0 · added · First release.
 - `mechanical/N-9101` 1.0.0 · added · First release.
 - `mechanical/N-9102` 1.0.0 · added · First release.
 - `mechanical/N-9104` 1.0.0 · added · First release.
