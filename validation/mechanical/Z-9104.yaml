@@ -1,0 +1,127 @@
+calculation: mechanical/Z-9104
+cases:
+- id: Z-9104-V1
+  title: Gantry of 18 m with two walkways
+  kind: hand_calculation
+  source: 1.942 + 0.118 + 1.2 + 4.5 + 1.5 kN/m on 6 kN/m of dead load.
+  inputs: &id001
+    span: 18 m
+    dead_load: 6 kN/m
+    belt_line_mass: 60 kg/m
+    load_line_mass: 120 kg/m
+    spillage_width: 1.2 m
+    walkway_width: 1.8 m
+    roof_load: 1.5 kN/m
+  expect:
+    no_warnings: true
+    results:
+      conveyor_load:
+        value: 1.9417167
+        unit: kN/m
+        rel_tol: 1.0e-06
+      dirt_load:
+        value: 0.1176798
+        unit: kN/m
+        rel_tol: 1.0e-06
+      spill_load:
+        value: 1.2
+        unit: kN/m
+        rel_tol: 1.0e-06
+      walk_load:
+        value: 4.5
+        unit: kN/m
+        rel_tol: 1.0e-06
+      total_load:
+        value: 15.2593965
+        unit: kN/m
+        rel_tol: 1.0e-06
+      moment:
+        value: 618.005558
+        unit: kN*m
+        rel_tol: 1.0e-06
+      shear:
+        value: 137.334568
+        unit: kN
+        rel_tol: 1.0e-06
+      trestle_load:
+        value: 258.469137
+        unit: kN
+        rel_tol: 1.0e-06
+- id: Z-9104-V2
+  title: Stiffness for span/325
+  kind: cross_check
+  source: Deflection by the unit load method, solved for the second moment of area.
+  inputs: *id001
+  expect:
+    no_warnings: true
+    results:
+      needed_inertia:
+        value: 179331.97
+        unit: cm**4
+        rel_tol: 1.0e-06
+      total_load:
+        value: 15.2593965
+        unit: kN/m
+        rel_tol: 1.0e-06
+- id: Z-9104-B1
+  title: Tripper gallery without live loads
+  kind: boundary
+  source: Factor 1.5; dirt, spillage and walkway set to zero.
+  inputs:
+    span: 18 m
+    dead_load: 6 kN/m
+    belt_line_mass: 60 kg/m
+    load_line_mass: 120 kg/m
+    spillage_width: 0 m
+    walkway_width: 0 m
+    roof_load: 0 kN/m
+    load_factor: 1.5
+    dirt_share: 0
+  expect:
+    no_warnings: true
+    results:
+      conveyor_load:
+        value: 2.6477955
+        unit: kN/m
+        rel_tol: 1.0e-06
+      total_load:
+        value: 8.6477955
+        unit: kN/m
+        rel_tol: 1.0e-06
+      trestle_load:
+        value: 155.660319
+        unit: kN
+        rel_tol: 1.0e-06
+- id: Z-9104-B2
+  title: Span above 20 m
+  kind: boundary
+  source: The code asks for a camber.
+  inputs:
+    span: 30 m
+    dead_load: 6 kN/m
+    belt_line_mass: 60 kg/m
+    load_line_mass: 120 kg/m
+    spillage_width: 1.2 m
+    walkway_width: 1.8 m
+    roof_load: 1.5 kN/m
+  expect:
+    warnings:
+    - camber
+    results:
+      moment:
+        value: 1716.68211
+        unit: kN*m
+        rel_tol: 1.0e-06
+- id: Z-9104-R1
+  title: No span
+  kind: reject
+  source: The span is zero.
+  inputs:
+    span: 0 m
+    dead_load: 6 kN/m
+    belt_line_mass: 60 kg/m
+    load_line_mass: 120 kg/m
+    spillage_width: 1.2 m
+    walkway_width: 1.8 m
+    roof_load: 1.5 kN/m
+  expect_error: out_of_scope

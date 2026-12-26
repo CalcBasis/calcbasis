@@ -1,0 +1,121 @@
+calculation: mechanical/Z-4207
+cases:
+- id: Z-4207-V1
+  title: Textile belt with covers of 5 and 2 mm
+  kind: hand_calculation
+  source: 7 mm of rubber weigh 8.05 kg/m².
+  inputs:
+    carcass: textile
+    belt_width: 1000 mm
+    carcass_mass: 5 kg/m**2
+    carcass_thickness: 4 mm
+    top_cover: 5 mm
+    back_cover: 2 mm
+    cover_density: 1150 kg/m**3
+    belt_length: 300 m
+  expect:
+    no_warnings: true
+    results:
+      area_mass:
+        value: 13.05
+        unit: kg/m**2
+        rel_tol: 1.0e-06
+      line_mass:
+        value: 13.05
+        unit: kg/m
+        rel_tol: 1.0e-06
+      thickness:
+        value: 11.0
+        unit: mm
+        rel_tol: 1.0e-06
+      cover_share:
+        value: 0.616858238
+        unit: '1'
+        rel_tol: 1.0e-06
+      belt_mass:
+        value: 3.915
+        unit: t
+        rel_tol: 1.0e-06
+- id: Z-4207-V2
+  title: Steel cord belt, 1.6 m wide
+  kind: hand_calculation
+  source: 12 mm of covers weigh 13.2 kg/m².
+  inputs:
+    carcass: steel_cord
+    belt_width: 1600 mm
+    carcass_mass: 20 kg/m**2
+    carcass_thickness: 7 mm
+    top_cover: 7 mm
+    back_cover: 5 mm
+    cover_density: 1100 kg/m**3
+  expect:
+    no_warnings: true
+    results:
+      area_mass:
+        value: 33.2
+        unit: kg/m**2
+        rel_tol: 1.0e-06
+      line_mass:
+        value: 53.12
+        unit: kg/m
+        rel_tol: 1.0e-06
+      thickness:
+        value: 19.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: Z-4207-B1
+  title: PVC belt at the upper end of the range
+  kind: boundary
+  source: 1.2 mm is still usual.
+  inputs:
+    carcass: pvc
+    belt_width: 1000 mm
+    carcass_mass: 5 kg/m**2
+    carcass_thickness: 4 mm
+    top_cover: 1.2 mm
+    back_cover: 1.2 mm
+    cover_density: 1150 kg/m**3
+  expect:
+    no_warnings: true
+    results:
+      thickness:
+        value: 6.4
+        unit: mm
+        rel_tol: 1.0e-06
+      area_mass:
+        value: 7.76
+        unit: kg/m**2
+        rel_tol: 1.0e-06
+- id: Z-4207-B2
+  title: Steel cord belt with a thin back cover
+  kind: boundary
+  source: The code asks for at least 4 mm.
+  inputs:
+    carcass: steel_cord
+    belt_width: 1000 mm
+    carcass_mass: 5 kg/m**2
+    carcass_thickness: 4 mm
+    top_cover: 8 mm
+    back_cover: 3 mm
+    cover_density: 1150 kg/m**3
+  expect:
+    warnings:
+    - back_cover
+    results:
+      thickness:
+        value: 15.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: Z-4207-R1
+  title: Carcass without mass
+  kind: reject
+  source: The mass must be above zero.
+  inputs:
+    carcass: textile
+    belt_width: 1000 mm
+    carcass_mass: 0 kg/m**2
+    carcass_thickness: 4 mm
+    top_cover: 5 mm
+    back_cover: 2 mm
+    cover_density: 1150 kg/m**3
+  expect_error: out_of_scope

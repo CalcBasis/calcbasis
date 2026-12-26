@@ -1,0 +1,143 @@
+calculation: mechanical/Z-4405
+cases:
+- id: Z-4405-V1
+  title: Alumina with the factors of the paper
+  kind: cross_check
+  source: The motion is integrated over time instead of over the angle.
+  inputs:
+    radius: 3 m
+    exit_angle: 65 deg
+    entry_speed: 4 m/s
+    entry_thickness: 150 mm
+    chute_width: 800 mm
+    friction: 0.45
+    side_factor: 0.2
+    speed_factor: 0.2
+    drag: 0.2 1/s
+    bulk_density: 1000 kg/m**3
+  expect:
+    no_warnings: true
+    results:
+      exit_speed:
+        value: 4.18336935
+        unit: m/s
+        rel_tol: 1.0e-06
+      exit_thickness:
+        value: 0.14342506
+        unit: m
+        rel_tol: 1.0e-06
+      greatest_speed:
+        value: 5.08488704
+        unit: m/s
+        rel_tol: 1.0e-05
+      greatest_speed_angle:
+        value: 31.7066566
+        unit: deg
+        rel_tol: 0.002
+      level_speed:
+        value: 3.79142022
+        unit: m/s
+        rel_tol: 1.0e-06
+      drop_speed:
+        value: 1.76796829
+        unit: m/s
+        rel_tol: 1.0e-06
+      simple_speed:
+        value: 5.10214416
+        unit: m/s
+        rel_tol: 1.0e-06
+      mass_flow:
+        value: 1728.0
+        unit: t/h
+        rel_tol: 1.0e-06
+      exit_pressure:
+        value: 2.11141332
+        unit: kPa
+        rel_tol: 1.0e-06
+- id: Z-4405-V2
+  title: Bottom friction only
+  kind: cross_check
+  source: The closed solution and the integration over time agree.
+  inputs:
+    radius: 2 m
+    entry_angle: 30 deg
+    exit_angle: 80 deg
+    entry_speed: 6 m/s
+    entry_thickness: 100 mm
+    chute_width: 1 m
+    friction: 0.35
+  expect:
+    warnings:
+    - stream_slows
+    results:
+      exit_speed:
+        value: 5.05241228
+        unit: m/s
+        rel_tol: 1.0e-06
+      simple_speed:
+        value: 5.05241228
+        unit: m/s
+        rel_tol: 1.0e-06
+- id: Z-4405-B1
+  title: No friction
+  kind: boundary
+  source: 'Energy: v² = v_0² + 2·g·R·sin θ.'
+  inputs:
+    radius: 2 m
+    exit_angle: 90 deg
+    entry_speed: 3 m/s
+    entry_thickness: 100 mm
+    chute_width: 1 m
+    friction: 0
+  expect:
+    no_warnings: true
+    results:
+      exit_speed:
+        value: 6.94453742
+        unit: m/s
+        rel_tol: 1.0e-08
+      simple_speed:
+        value: 6.94453742
+        unit: m/s
+        rel_tol: 1.0e-08
+      greatest_speed_angle:
+        value: 90.0
+        unit: deg
+        rel_tol: 1.0e-06
+      greatest_thickness:
+        value: 0.1
+        unit: m
+        rel_tol: 1.0e-06
+- id: Z-4405-R1
+  title: Exit before the entry
+  kind: reject
+  source: The angles are swapped.
+  inputs:
+    radius: 3 m
+    exit_angle: 65 deg
+    entry_speed: 4 m/s
+    entry_thickness: 150 mm
+    chute_width: 800 mm
+    friction: 0.45
+    side_factor: 0.2
+    speed_factor: 0.2
+    drag: 0.2 1/s
+    bulk_density: 1000 kg/m**3
+    entry_angle: 70 deg
+  expect_error: invalid_value
+- id: Z-4405-R2
+  title: Stream stops
+  kind: reject
+  source: A friction of 1.2 stops the stream before it is level.
+  inputs:
+    radius: 6 m
+    exit_angle: 90 deg
+    entry_speed: 4 m/s
+    entry_thickness: 150 mm
+    chute_width: 800 mm
+    friction: 1.2
+    side_factor: 0.2
+    speed_factor: 0.2
+    drag: 0.2 1/s
+    bulk_density: 1000 kg/m**3
+  expect_error: out_of_scope

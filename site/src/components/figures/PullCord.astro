@@ -1,0 +1,14 @@
+---
+/** Pull cord between two eyes on the way to its switch. Slots: se (eye spacing), y (sideways pull), F (hand force), T (tension), xs (switch travel). */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 460 198" role="img" aria-label="A cord is pulled down between two eyes; a switch at the right end feels the pull.">
+  <Defs />
+  <path d="M30 60 H90 L210 104 L330 60 H384" stroke="#b93a0a" stroke-width="3" fill="none" /><g stroke="#9aa7ac" stroke-width="1" stroke-dasharray="4 4" fill="none"><path d="M90 60 H330 M90 60 V152 M330 60 V152" /></g><circle cx="90" cy="60" r="8" fill="none" stroke="#14232b" stroke-width="2" /><circle cx="330" cy="60" r="8" fill="none" stroke="#14232b" stroke-width="2" /><path d="M384 42 H430 V78 H384 Z" fill="#cfd6d9" stroke="#14232b" stroke-width="1.5" /><path d="M24 44 V76" stroke="#14232b" stroke-width="2" />
+  <g stroke="#b93a0a" stroke-width="1.5" fill="none"><line x1="210" y1="108" x2="210" y2="146" marker-end="url(#ah)" /><line x1="300" y1="44" x2="346" y2="44" marker-end="url(#ah)" /></g><g stroke="#3a4a52" stroke-width="1" fill="none"><line x1="90" y1="170" x2="330" y2="170" marker-start="url(#ah)" marker-end="url(#ah)" /><line x1="180" y1="60" x2="180" y2="93" marker-start="url(#ah)" marker-end="url(#ah)" /><line x1="362" y1="90" x2="384" y2="90" marker-start="url(#ah)" marker-end="url(#ah)" /></g>
+  <g class="sym"><Sym s={l.se} x={210} y={188} anchor="middle" /><Sym s={l.y} x={172} y={82} anchor="end" /><Sym s={l.F} x={220} y={136} /><Sym s={l.T} x={322} y={36} anchor="middle" /><Sym s={l.xs} x={373} y={108} anchor="middle" /></g>
+  <g class="note"></g>
+</svg>

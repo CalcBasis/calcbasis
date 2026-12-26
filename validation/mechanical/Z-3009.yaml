@@ -1,0 +1,204 @@
+calculation: mechanical/Z-3009
+cases:
+- id: Z-3009-V1
+  title: Equal drives
+  kind: hand_calculation
+  source: With 1.6 times the rated force of one drive each motor runs at 80 % torque and 1.2 % slip.
+  inputs:
+    first_power: 110 kW
+    second_power: 110 kW
+    first_slip: 0.015
+    second_slip: 0.015
+    synchronous_speed: 1500 rpm
+    ratio: 20
+    first_diameter: 800 mm
+    second_diameter: 800 mm
+    drive_force: 56.8756750948 kN
+  expect:
+    no_warnings: true
+    results:
+      belt_speed:
+        value: 3.10389354
+        unit: m/s
+        rel_tol: 1.0e-06
+      first_load:
+        value: 0.8
+        unit: '1'
+        rel_tol: 1.0e-06
+      second_load:
+        value: 0.8
+        unit: '1'
+        rel_tol: 1.0e-06
+      first_share:
+        value: 0.5
+        unit: '1'
+        rel_tol: 1.0e-06
+      shift:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-06
+- id: Z-3009-V2
+  title: First pulley 0.5 % larger
+  kind: cross_check
+  source: Speed by trial from the two torque lines.
+  inputs:
+    first_power: 110 kW
+    second_power: 110 kW
+    first_slip: 0.015
+    second_slip: 0.015
+    synchronous_speed: 1500 rpm
+    ratio: 20
+    first_diameter: 804 mm
+    second_diameter: 800 mm
+    drive_force: 50 kN
+  expect:
+    no_warnings: true
+    results:
+      belt_speed:
+        value: 3.11610049
+        unit: m/s
+        rel_tol: 1.0e-06
+      first_force:
+        value: 30.7703133
+        unit: kN
+        rel_tol: 1.0e-06
+      second_force:
+        value: 19.2296867
+        unit: kN
+        rel_tol: 1.0e-06
+      first_load:
+        value: 0.869944202
+        unit: '1'
+        rel_tol: 1.0e-06
+      second_load:
+        value: 0.54096059
+        unit: '1'
+        rel_tol: 1.0e-06
+      first_share:
+        value: 0.615406266
+        unit: '1'
+        rel_tol: 1.0e-06
+      shift:
+        value: 0.328983612
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Z-3009-V3
+  title: Two different motors
+  kind: cross_check
+  source: 132 kW with 1.2 % and 90 kW with 2 % slip, gears of 95 %.
+  inputs:
+    first_power: 132 kW
+    second_power: 90 kW
+    first_slip: 0.012
+    second_slip: 0.02
+    synchronous_speed: 1500 rpm
+    ratio: 20
+    first_diameter: 800 mm
+    second_diameter: 800 mm
+    drive_force: 45 kN
+    efficiency: 0.95
+  expect:
+    no_warnings: true
+    results:
+      belt_speed:
+        value: 3.11186327
+        unit: m/s
+        rel_tol: 1.0e-06
+      first_force:
+        value: 31.8599764
+        unit: kN
+        rel_tol: 1.0e-06
+      second_force:
+        value: 13.1400236
+        unit: kN
+        rel_tol: 1.0e-06
+      first_load:
+        value: 0.788596291
+        unit: '1'
+        rel_tol: 1.0e-06
+      second_load:
+        value: 0.473157774
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Z-3009-B1
+  title: Light load and worn lagging
+  kind: boundary
+  source: '1.25 % of diameter at 1 % slip: the second motor is driven above its synchronous speed.'
+  inputs:
+    first_power: 110 kW
+    second_power: 110 kW
+    first_slip: 0.01
+    second_slip: 0.01
+    synchronous_speed: 1500 rpm
+    ratio: 20
+    first_diameter: 810 mm
+    second_diameter: 800 mm
+    drive_force: 10 kN
+  expect:
+    warnings:
+    - motor_brakes
+    results:
+      first_load:
+        value: 0.76631254
+        unit: '1'
+        rel_tol: 1.0e-06
+      second_load:
+        value: -0.474108553
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Z-3009-B2
+  title: Overload by a diameter 1 % larger
+  kind: boundary
+  source: The mean load is below 100 %, that of the first motor above.
+  inputs:
+    first_power: 110 kW
+    second_power: 110 kW
+    first_slip: 0.015
+    second_slip: 0.015
+    synchronous_speed: 1500 rpm
+    ratio: 20
+    first_diameter: 808 mm
+    second_diameter: 800 mm
+    drive_force: 65 kN
+  expect:
+    warnings:
+    - overload
+    results:
+      first_load:
+        value: 1.24754644
+        unit: '1'
+        rel_tol: 1.0e-06
+      second_load:
+        value: 0.593355233
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Z-3009-R1
+  title: Force that stalls both motors
+  kind: reject
+  source: 10 MN on two motors of 110 kW.
+  inputs:
+    first_power: 110 kW
+    second_power: 110 kW
+    first_slip: 0.015
+    second_slip: 0.015
+    synchronous_speed: 1500 rpm
+    ratio: 20
+    first_diameter: 800 mm
+    second_diameter: 800 mm
+    drive_force: 10000 kN
+  expect_error: out_of_scope
+- id: Z-3009-R2
+  title: Slip of one
+  kind: reject
+  source: A motor with 100 % slip stands still.
+  inputs:
+    first_power: 110 kW
+    second_power: 110 kW
+    first_slip: 1
+    second_slip: 0.015
+    synchronous_speed: 1500 rpm
+    ratio: 20
+    first_diameter: 800 mm
+    second_diameter: 800 mm
+    drive_force: 60 kN
+  expect_error: invalid_value

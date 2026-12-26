@@ -1,0 +1,151 @@
+calculation: mechanical/Z-4304
+cases:
+- id: Z-4304-V1
+  title: Carriage on four parts with two guide sheaves
+  kind: cross_check
+  source: The rope pull is followed from sheave to sheave.
+  inputs:
+    carriage_pull: 120 kN
+    carriage_friction: 6 kN
+    rope_parts: 4
+    guide_sheaves: 2
+    sheave_efficiency: 0.96
+    breaking_force: 250 kN
+    drum_diameter: 400 mm
+    carriage_speed: 1.5 m/min
+    drive_efficiency: 0.7
+    travel: 6 m
+  expect:
+    no_warnings: true
+    results:
+      pulling_force:
+        value: 36.3002
+        unit: kN
+        rel_tol: 1.0e-06
+      still_force:
+        value: 30.0
+        unit: kN
+        rel_tol: 1.0e-06
+      paying_out_force:
+        value: 24.6798181
+        unit: kN
+        rel_tol: 1.0e-06
+      rope_safety:
+        value: 6.8870144
+        unit: '1'
+        rel_tol: 1.0e-06
+      drum_torque:
+        value: 7.26004
+        unit: kN*m
+        rel_tol: 1.0e-06
+      drum_speed:
+        value: 4.77464829
+        unit: rpm
+        rel_tol: 1.0e-06
+      motor_power:
+        value: 5.18574285
+        unit: kW
+        rel_tol: 1.0e-06
+      rope_travel:
+        value: 24.0
+        unit: m
+        rel_tol: 1.0e-06
+      travel_time:
+        value: 4.0
+        unit: min
+        rel_tol: 1.0e-06
+      reeving_efficiency:
+        value: 0.867763814
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Z-4304-V2
+  title: One part, one guide sheave
+  kind: hand_calculation
+  source: 60 kN over 0.95.
+  inputs:
+    carriage_pull: 60 kN
+    rope_parts: 1
+    guide_sheaves: 1
+    sheave_efficiency: 0.95
+  expect:
+    no_warnings: true
+    results:
+      pulling_force:
+        value: 63.1578947
+        unit: kN
+        rel_tol: 1.0e-06
+      paying_out_force:
+        value: 57.0
+        unit: kN
+        rel_tol: 1.0e-06
+      reeving_efficiency:
+        value: 0.95
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Z-4304-B1
+  title: Sheaves without loss
+  kind: boundary
+  source: All pulls are equal.
+  inputs:
+    carriage_pull: 120 kN
+    rope_parts: 4
+    guide_sheaves: 2
+    sheave_efficiency: 1
+  expect:
+    no_warnings: true
+    results:
+      pulling_force:
+        value: 30.0
+        unit: kN
+        rel_tol: 1.0e-06
+      paying_out_force:
+        value: 30.0
+        unit: kN
+        rel_tol: 1.0e-06
+      reeving_efficiency:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Z-4304-B2
+  title: Carriage that sticks
+  kind: boundary
+  source: Friction as large as the pull of the belt.
+  inputs:
+    carriage_pull: 120 kN
+    carriage_friction: 120 kN
+    rope_parts: 4
+    guide_sheaves: 2
+    sheave_efficiency: 0.96
+    breaking_force: 250 kN
+    drum_diameter: 400 mm
+    carriage_speed: 1.5 m/min
+    drive_efficiency: 0.7
+    travel: 6 m
+  expect:
+    warnings:
+    - carriage_stays
+    results:
+      paying_out_force:
+        value: 0.0
+        unit: kN
+        abs_tol: 1.0e-06
+      pulling_force:
+        value: 69.1432381
+        unit: kN
+        rel_tol: 1.0e-06
+- id: Z-4304-R1
+  title: Two and a half parts
+  kind: reject
+  source: The number of rope parts must be whole.
+  inputs:
+    carriage_pull: 120 kN
+    carriage_friction: 6 kN
+    rope_parts: 2.5
+    guide_sheaves: 2
+    sheave_efficiency: 0.96
+    breaking_force: 250 kN
+    drum_diameter: 400 mm
+    carriage_speed: 1.5 m/min
+    drive_efficiency: 0.7
+    travel: 6 m
+  expect_error: out_of_scope

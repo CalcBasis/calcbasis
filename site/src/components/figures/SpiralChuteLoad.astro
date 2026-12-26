@@ -1,0 +1,15 @@
+---
+/** Load on a spiral chute in plan and along its path. Slots: R (radius), v (speed), H (height), al (slope), hS (centre of mass), b (width). */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 460 238" role="img" aria-label="Left: a box runs along the outer guard of a round chute. Right: the path unrolled, a slope with the box on it.">
+  <Defs />
+  <circle cx="120.0" cy="120.0" r="92" fill="#eef4f7" stroke="#14232b" stroke-width="3" /><circle cx="120.0" cy="120.0" r="34" fill="#fff" stroke="#14232b" stroke-width="2" /><circle cx="120.0" cy="120.0" r="3" fill="#14232b" /><rect x="153.1" y="67.1" width="42" height="30" transform="rotate(55.0 174.1 82.1)" fill="#e3d3b4" stroke="#14232b" stroke-width="2" />
+  <g stroke="#9aa7ac" stroke-width="1" stroke-dasharray="4 4" fill="none"><circle cx="120.0" cy="120.0" r="66"  /></g><g stroke="#3a4a52" stroke-width="1" fill="none"><path d="M120 120 L58.0 97.4" marker-end="url(#ah)" /></g><g stroke="#2f6f8f" stroke-width="1.5" fill="none"><line x1="188" y1="104" x2="184" y2="140" marker-end="url(#ah)" /></g>
+  <path d="M250 60 L430 190 H250 Z" fill="#eef4f7" stroke="#14232b" stroke-width="2" /><rect x="307.0" y="87.0" width="46" height="32" transform="rotate(35.8 330.0 103.0)" fill="#e3d3b4" stroke="#14232b" stroke-width="2" /><circle cx="330.0" cy="103.0" r="3" fill="#14232b" /><g stroke="#3a4a52" stroke-width="1" fill="none"><line x1="238" y1="60" x2="238" y2="190" marker-start="url(#ah)" marker-end="url(#ah)" /><path d="M388 190 A42 42 0 0 1 396 165.4" /></g><g stroke="#2f6f8f" stroke-width="1.5" fill="none"><line x1="364" y1="112" x2="398" y2="136.5" marker-end="url(#ah)" /></g>
+  <g class="sym"><Sym s={l.R} x={86} y={100} anchor="middle" /><Sym s={l.v} x={172} y={134} anchor="end" /><Sym s={l.v} x={388} y={118} /><Sym s={l.H} x={232} y={130} anchor="end" /><Sym s={l.al} x={380} y={182} anchor="end" /></g>
+  <g class="note"><text x="120" y="228" text-anchor="middle">from above</text><text x="340" y="214" text-anchor="middle">path unrolled</text></g>
+</svg>

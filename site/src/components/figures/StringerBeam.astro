@@ -1,0 +1,14 @@
+---
+/** Stringer of a conveyor between two stands with the loads of its idlers. Slots: L (span), ao (idler spacing), Po (idler load), f (deflection), R (support force). */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 460 250" role="img" aria-label="A beam between two stands bends under three idler loads.">
+  <Defs />
+  <path d="M60 84 L60 84.0 L68 85.3 L76 86.5 L84 87.7 L92 88.9 L100 90.1 L108 91.3 L116 92.4 L124 93.4 L132 94.4 L140 95.3 L148 96.2 L156 96.9 L164 97.6 L172 98.3 L180 98.8 L188 99.2 L196 99.6 L204 99.8 L212 100.0 L220 100.0 L228 100.0 L236 99.8 L244 99.6 L252 99.2 L260 98.8 L268 98.3 L276 97.6 L284 96.9 L292 96.2 L300 95.3 L308 94.4 L316 93.4 L324 92.4 L332 91.3 L340 90.1 L348 88.9 L356 87.7 L364 86.5 L372 85.3 L380 84.0" stroke="#14232b" stroke-width="7" fill="none" /><path d="M48 90 H72 V170 H48 Z M368 90 H392 V170 H368 Z" fill="#cfd6d9" stroke="#14232b" stroke-width="1.5" /><g stroke="#9aa7ac" stroke-width="1" stroke-dasharray="4 4" fill="none"><path d="M60 84 H380" /></g>
+  <g stroke="#b93a0a" stroke-width="1.5" fill="none"><line x1="120" y1="34" x2="120" y2="84" marker-end="url(#ah)" /><line x1="220" y1="34" x2="220" y2="90" marker-end="url(#ah)" /><line x1="320" y1="34" x2="320" y2="84" marker-end="url(#ah)" /><line x1="60" y1="206" x2="60" y2="176" marker-end="url(#ah)" /></g><g stroke="#3a4a52" stroke-width="1" fill="none"><line x1="120" y1="24" x2="220" y2="24" marker-start="url(#ah)" marker-end="url(#ah)" /><line x1="60" y1="222" x2="380" y2="222" marker-start="url(#ah)" marker-end="url(#ah)" />{l.f && <line x1="270" y1="84" x2="270" y2="96" marker-start="url(#ah)" marker-end="url(#ah)" />}</g>
+  <g class="sym"><Sym s={l.ao} x={170} y={18} anchor="middle" /><Sym s={l.Po} x={328} y={54} /><Sym s={l.L} x={220} y={240} anchor="middle" /><Sym s={l.f} x={270} y={116} anchor="middle" /><Sym s={l.R} x={70} y={200} /></g>
+  <g class="note"></g>
+</svg>

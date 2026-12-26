@@ -676,3 +676,384 @@ def catenary(span: float, extra: float) -> tuple[float, float]:
         high *= 2.0
     x = bisect(lambda u: longer(u) - extra / span, high / 2.0 if high > 0.001 else 0.0, high)
     return span / (2.0 * x), span / x * math.sinh(x / 2.0) ** 2
+
+
+# --- line planning, two drives, belt waves, tubular and sidewall belts, supports and wind ----------------------
+
+
+STRUCTURE_LOADS = belt_code(
+    "Clauses 8.14.2 to 8.14.5",
+    "Read for the load factor of 1.1 on belt and material (1.5 on trippers), incrustation of 10 % of the material, "
+    "spillage of 1 kPa, the walkway load of 2500 Pa, 80 % of it on trestles, and the limits of deflection.",
+)
+FRAME_LOADS = belt_code(
+    "Clause 8.14.8.1", "Read for the factor of 1.25 on belt tension and pulley weight in the design of head frames."
+)
+STATES = _own(
+    "Machines that fail independently",
+    "Each station has a binomial number of running machines; the line without buffers runs at its slowest station.",
+)
+BUFFER = _own("Balance of a surge bin", "Stock changes with the difference of inflow and outflow.")
+BACK_FRICTION = _own(
+    "Friction coefficient from measured power",
+    "The resistance equation of ISO 5048 as given in IS 11592:2000, clause 8.5.1, solved for the friction coefficient.",
+)
+TWO_DRIVES = _own(
+    "Two drive pulleys in series",
+    "On each pulley the ratio of the tensions may not exceed exp(friction times wrap); the tight side of the second "
+    "pulley is the slack side of the first.",
+)
+SLIP_LINES = _own(
+    "Two induction motors on one belt",
+    "The torque of each motor rises in proportion to its slip; both pulleys move at the speed of the belt.",
+)
+RAMPS = _own("Shape of a start ramp", "Acceleration and jerk are the derivatives of the speed over time.")
+WAVES = _own(
+    "Longitudinal wave in a belt",
+    "Momentum and stretch at the front of the wave give its speed and the step of the tension.",
+)
+TUBE_BELT = _own(
+    "Belt closed to a tube", "Circular section filled to a level; the belt is the circumference plus the lap."
+)
+POCKETS = _own(
+    "Material held by a cleat",
+    "The free surface starts at the edge of the cleat and rises at the surcharge angle against the horizontal.",
+)
+POINT_LOADS = _own(
+    "Simply supported beam with point loads and even load", "Superposition of the loads at their worst position."
+)
+FRAME_BALANCE = _own("Balance of a frame on two feet", "Sum of the forces and moments about the feet.")
+GALLERY_BEAM = _own("Simply supported beam with even load", "Moment, shear and deflection of a uniform beam.")
+WIND_FORCE = _own(
+    "Wind on a belt", "Dynamic pressure times coefficient and area against the weight of the belt across the slope."
+)
+CORD = _own(
+    "Pull cord between two eyes",
+    "The cord pulled aside forms a triangle: its extra length is the switch travel, and the tension balances the hand.",
+)
+STOPPING = _own("Stopping distance", "Distance during the response time and with constant deceleration after it.")
+
+
+def idler_loads(span: float, pitch: float, load: float) -> tuple[float, float, float]:
+    """Greatest reaction, greatest moment and E*I times midspan deflection for equal loads at a pitch, worst position."""
+
+    def moment_at(first: float, count: int, at: float) -> float:
+        places = [first + k * pitch for k in range(count)]
+        left = sum(load * (span - x) for x in places) / span
+        return left * at - sum(load * (at - x) for x in places if x < at)
+
+    most = int(span / pitch + 1e-9) + 1  # loads on the span with the first one at the support
+    reaction = sum(load * (span - k * pitch) / span for k in range(most))
+    moment = max(moment_at(0.0, most, k * pitch) for k in range(most))
+    for count in range(1, most + 1):
+        for k in range(count):
+            at = span / 2.0 + (k - (count - 1) / 2.0) * pitch / 2.0  # load and resultant equally far from the middle
+            first = at - k * pitch
+            if first >= 0.0 and first + (count - 1) * pitch <= span:
+                moment = max(moment, moment_at(first, count, at))
+    sag = 0.0
+    for shift in (0.0, 0.5):
+        places = [span / 2.0 + (k + shift) * pitch for k in range(-most - 1, most + 1)]
+        near = [min(x, span - x) for x in places if 0.0 < x < span]
+        sag = max(sag, sum(load * b * (3.0 * span**2 - 4.0 * b**2) / 48.0 for b in near))
+    return reaction, moment, sag
+
+
+STATION = (
+    Param("rate", "Flow that one machine of the station can pass.", unit="t/h", symbol="Q_i", hard_min=0.0),
+    Param("machines", "Equal machines side by side.", symbol="n_i", hard_min=1.0, hard_max=20.0, whole=True),
+    Param("availability", "Share of the time in which one machine runs.", symbol="A_i", hard_min=0.0, hard_max=1.0),
+)
+
+
+# --- light belts, belt mass, vertical screws and yard machines -------------------------------------------------
+
+
+def light_belt_guide(section: str, note: str) -> Source:
+    return Source(
+        title="Siegling Transilon conveyor and processing belts: calculation methods (ref. no. 304-2, 07/21)",
+        publisher="Forbo Siegling GmbH",
+        license_status="method_cited",
+        year=2021,
+        section=section,
+        url="https://www.forbo.com/media/document/4ebaace0-008f-466a-b319-6313530e12d8",
+        note=note,
+    )
+
+
+LIGHT_BELT_PULL = light_belt_guide(
+    "Unit goods conveying systems, pages 5 to 7, and example, pages 15 and 16",
+    "Read for the effective pull, the factors C1 to C3 and the power. The tables of friction and factors belong to the "
+    "belts of the maker and are not copied.",
+)
+LIGHT_BELT_TENSION = light_belt_guide(
+    "Take-up and elongation at fitting, pages 8, 9, 11 and 18",
+    "Read for the elongation at fitting, its constants of 0.75, 0.62 and 0.25, the take-up range and the tension weight.",
+)
+LIGHT_BELT_SHAFT = light_belt_guide(
+    "Shaft loads, pages 8, 10 and 17",
+    "Read for the shaft loads at rest and running, and the factor 1.5 when tensioning.",
+)
+LIGHT_BELT_BULK = light_belt_guide(
+    "Bulk goods conveying systems, pages 13 and 14",
+    "Read for the factor C4 by length, the friction of the support rollers and the roller spacing. The printed equation "
+    "for the mass on the belt multiplies by 3.6 where the units need a division; the mass balance is used.",
+)
+BELT_COVER = belt_code("Clause 8.6.3.3", "Read for the usual thickness of the back cover.")
+BELT_LAYERS = _own("Mass of a layered belt", "Carcass mass per area plus the covers at their density.")
+VERTICAL_SCREW = _own(
+    "Particle at the wall of a vertical screw",
+    "Weight, centrifugal force and friction at casing and flight balance while the particle rises at a steady speed.",
+)
+LAYERS = _own(
+    "Layers of a stockpile",
+    "Each pass leaves the material that flows out while the stacker covers the length; independent layers even out.",
+)
+YARD_LOADS = Source(
+    title="IS 13148 (Part 1):1999 / ISO 5049-1:1994, Mobile equipment for continuous handling of bulk materials: rules "
+    "for the design of steel structures",
+    publisher="Bureau of Indian Standards",
+    license_status="method_cited",
+    year=1999,
+    section="Clauses 3.1.2, 3.1.4, 9 and 10",
+    url=BIS + "is.13148.1.1999.pdf",
+    note="Read for the filling factor of 1.5, the share of full buckets, the digging and lateral forces, the safety "
+    "against overturning in table 31 and the safety against drifting with its friction values.",
+)
+
+LENGTH_FACTORS = ((25.0, 2.0), (50.0, 1.9), (75.0, 1.8), (100.0, 1.7), (150.0, 1.5), (200.0, 1.3))
+
+
+# --- sequence, flywheel, pulley shaft, take-up drives, detectors, scale, run back and spraying ----------------
+
+
+SEQUENCE = _own(
+    "Belts that start and stop one after another",
+    "Each belt starts when the next one runs at full speed; what a belt gives off while it stops is flow times half its "
+    "stopping time.",
+)
+BELT_START = (
+    Param("length", "Length of the conveyor.", unit="m", symbol="L_i", hard_min=0.0),
+    Param("speed", "Belt speed.", unit="m/s", symbol="v_i", hard_min=0.0),
+    Param("start_time", "Time from standstill to full speed.", unit="s", symbol="t_ai", hard_min=0.0),
+    Param("stop_time", "Time from full speed to standstill.", unit="s", symbol="t_si", hard_min=0.0),
+)
+SPEED_CONTROL = _own(
+    "Belt speed that follows the flow",
+    "Resistance equation of ISO 5048 as given in IS 11592:2000, clause 8.5.1, with the load per length at both speeds.",
+)
+FLOW_STEP = (
+    Param("flow", "Flow of material.", unit="t/h", symbol="Q_j", hard_min=0.0),
+    Param("hours", "Hours per year with this flow.", unit="h", symbol="h_j", hard_min=0.0),
+)
+FLYWHEEL_COAST = _own(
+    "Flywheel on a belt drive", "The inertia times the square of the speed ratio acts like more mass on the belt."
+)
+PULLEY_SHAFT = _own(
+    "Shaft through two hubs",
+    "Beam on two bearings with two equal loads at the hubs; stress after von Mises; the hubs are taken as free to tilt.",
+)
+COVER_WEAR = _own(
+    "Wear of a belt cover", "The depth lost is in proportion to the tonnes carried, or to the passes of the belt."
+)
+THREAD = _own(
+    "Screw under load",
+    "Force along a thread as an inclined plane with friction, stress in the core, and buckling after Euler and Johnson.",
+)
+WINCH = _own("Rope in several parts", "Each sheave passes on the share of the rope pull given by its efficiency.")
+DETECTOR = _own("Way of an object on a belt", "Belt speed times the time to react, and the way while the belt stops.")
+WEIGH_SPAN = _own(
+    "Load on a weigh span and pull of a belt out of line",
+    "The belt between the last fixed and the first weighed idler pulls like a stretched string.",
+)
+BAND = _own("Thin wide strip bent over a drum", "Bending without strain across the width: plate stiffness.")
+RUN_BACK = _own(
+    "Belt that runs back and empties itself",
+    "Work of slope and friction while the load runs off at the tail, with the mass that is left.",
+)
+WETTING = _own("Balance of dry solids and water", "The dry mass stays the same; moisture is water over wet mass.")
+
+
+# --- spiral chutes, noses, carriers, screw shafts and feeders, tube chains, pans, elevator heads, vibrators ---
+
+
+SPIRAL_CHUTE = _own(
+    "Load that slides on a helix",
+    "Weight along the slope against friction on the bed and on the outer guard, which presses the load into the curve.",
+)
+NOSE = _own(
+    "Belt over a fixed nose", "The pull grows by exp(friction times wrap); the added pull times speed turns to heat."
+)
+CARRIERS = _own(
+    "Loads that hang one behind the other",
+    "Upright boxes on a slope and boxes along the tangent of a bend may not touch.",
+)
+SCREW_SHAFT = _own(
+    "Pipe, coupling shaft and cross bolts under torque",
+    "Torsion of ring and circle; bolts in double shear; pressure even in the pipe wall and linear over the shaft.",
+)
+DRAW = _own(
+    "Material taken in along a screw", "Each turn moves on what fits between the flights; growth of it is taken in."
+)
+TUBE_CHAIN = _own(
+    "Chain through a tube", "Friction and lift are added from section to section, and bends multiply the pull."
+)
+CHAIN_SECTION = (
+    Param("length", "Length of the section along the tube.", unit="m", symbol="L_j", hard_min=0.0),
+    Param("rise", "Height gained over the section, negative downwards.", unit="m", symbol="H_j"),
+    Param("bend", "Bend at the end of the section.", unit="deg", symbol="β_j", hard_min=0.0, hard_max=180.0),
+    Param("load_share", "Share of the flow that is in this section.", symbol="k_j", hard_min=0.0, hard_max=1.0),
+)
+PAN = _own(
+    "Pan between two chains", "Simply supported beam; the falling lump gives its energy to the bending of the pan."
+)
+THROW_OFF = _own(
+    "Free flight from a bucket", "Speed of the head shaft at the moment of release, then a throw without air."
+)
+CRANK_DRIVE = _own(
+    "Mass on springs driven through a spring by a crank",
+    "Steady answer of one mass with viscous damping to a harmonic drive.",
+)
+TWO_MASS = _own("Two masses on one spring", "Steady vibration of two free masses, with viscous damping in the spring.")
+MAGNET = _own(
+    "Pull of an electromagnet", "Force of a gap: flux density squared times area over twice the field constant."
+)
+SHAKEN_BEAM = _own(
+    "Beam whose supports vibrate", "Exact solution of the beam equation with moving, hinged supports and an even mass."
+)
+WEIGH_FEEDER = _own("Load per length times speed", "Flow of a belt feeder with a measured load per length.")
+
+
+# --- curved chutes, pallet rollers, overhead chains, scraper chains, big elevators, spiral lifts, venturi feeders ---
+
+
+CURVED_CHUTE = Source(
+    title="A. W. Roberts and O. J. Scott, Flow of bulk solids through transfer chutes of variable geometry and profile",
+    publisher="Bulk Solids Handling, volume 1, no. 4, pages 715 to 727",
+    license_status="method_cited",
+    year=1981,
+    section="Equations 14, 15, 25 and 37",
+    url="https://www.bulk-online.com/sites/default/files/public/2023-10/BSH_1981_04_022.pdf",
+    note="Read for the motion of a stream in a curved chute and its equivalent friction factor.",
+)
+ROLLER_LOOPS = _own(
+    "Chain loops from roller to roller", "Every loop passes on the torque of all rollers behind it, and loses a share."
+)
+OVERHEAD_CHAIN = _own(
+    "Chain of an overhead conveyor",
+    "Friction and lift are added from section to section; every bend multiplies the pull.",
+)
+HUNG_SECTION = (
+    Param("length", "Length of the section along the track.", unit="m", symbol="L_j", hard_min=0.0),
+    Param("rise", "Height gained over the section, negative downwards.", unit="m", symbol="H_j"),
+    Param("load_share", "Share of the carriers that are loaded.", symbol="k_j", hard_min=0.0, hard_max=1.0),
+    Param("bend_factor", "Pull behind over pull before the bend at its end; 1 for none.", symbol="c_j", hard_min=1.0),
+)
+MOVING_TRAIN = _own(
+    "Equal loads in a row on a beam",
+    "The largest moment is below a load that lies as far from midspan as the resultant.",
+)
+FLIGHT_WEDGE = _own(
+    "Material in front of a flight",
+    "Its surface falls uphill by the slope less the angle at which the material stands.",
+)
+SCRAPER_CHAIN = Source(
+    title="Characteristic lines and chain load of chain scraper conveyors (NASA TM-75764, translated from German)",
+    publisher="NASA Technical Reports Server",
+    license_status="method_cited",
+    section="Friction coefficients, equation 3",
+    url="https://ntrs.nasa.gov/api/citations/19800018164/downloads/19800018164.pdf",
+    note="Read for the mixed friction factor of chain and load on the trough and the usual value of 0.35.",
+)
+SCRAPER_BALANCE = _own(
+    "Chain that drags material", "Friction, lift and digging of both runs, with a loss at the tail wheel."
+)
+SUPER_ELEVATOR = Source(
+    title="IS 12941:1990, Code of practice for selection and use of super capacity bucket elevator",
+    publisher="Bureau of Indian Standards",
+    license_status="method_cited",
+    year=1990,
+    section="Clauses 5.2 and 6.3, tables 2 and 3",
+    url=f"{BIS}is.12941.1990.pdf",
+    note="Read for capacity, chain pull and bucket sizes. Whether the code has been revised since was not found out.",
+)
+SUPER_BUCKETS = {  # litres when full, mass kg, spacing m, boot wheel m, largest lump of an even size mm
+    "405x325": (42.0, 28.0, 0.4572, 0.88324, 90.0),
+    "510x325": (53.0, 32.0, 0.4572, 0.88324, 90.0),
+    "610x325": (62.0, 36.0, 0.4572, 0.88324, 90.0),
+    "760x325": (79.0, 45.0, 0.4572, 0.88324, 90.0),
+    "915x325": (93.0, 52.0, 0.4572, 0.88324, 90.0),
+    "610x455": (116.0, 58.0, 0.6096, 0.98636, 115.0),
+    "760x455": (147.0, 80.0, 0.6096, 0.98636, 115.0),
+    "915x455": (175.0, 90.0, 0.6096, 0.98636, 115.0),
+    "1065x455": (202.0, 98.0, 0.6096, 0.98636, 115.0),
+    "1220x455": (232.0, 108.0, 0.6096, 0.98636, 115.0),
+}
+SWING_BUCKET = _own(
+    "Buckets hung on pins between two chains", "A bucket sets itself along the sum of gravity and its own acceleration."
+)
+POINT_MASS = Source(
+    title="E. M. Sloot and N. P. Kruyt, Transport of granular materials by inclined vibratory conveyors",
+    publisher="Powder Technology 87, pages 203 to 210",
+    license_status="method_cited",
+    year=1996,
+    section="Equations 5 to 18",
+    url="https://ris.utwente.nl/ws/files/6505252/Sloot96theoretical.pdf",
+    note="Read for the rest, slide and flight phases of a point mass on a sloping trough.",
+)
+SPIRAL_TRACK = _own(
+    "Slope of a spiral track", "Rise per turn over the length of one turn at the radius of the material."
+)
+TABLE_CONE = _own(
+    "Cone of material on a turning table",
+    "The plough takes the ring of the cone that lies outside its tip, once per turn.",
+)
+TABLE_CODE = Source(
+    title="IS 12108:1987, Specification for rotary table feeders",
+    publisher="Bureau of Indian Standards",
+    license_status="method_cited",
+    year=1987,
+    section="Clause on speed",
+    url=f"{BIS}is.12108.1987.pdf",
+    note="Read for the usual table speed of 3 to 8 turns per minute.",
+)
+VENTURI = _own(
+    "Air jet that draws in solids",
+    "Bernoulli to the throat at the pressure of the hopper; the diffuser recovers a share, less the start of the solids.",
+)
+PURGE = _own(
+    "Pipe that is blown empty", "What hangs in the pipe leaves at the speed of the solids after the feed stops."
+)
+STAND = _own(
+    "Pair of posts below a conveyor",
+    "Wind above the feet loads one post and lifts the other; sway adds bending if unbraced.",
+)
+
+
+# --- horizontal curves, impact plates, pulley discs ---
+
+
+SIDEWAYS_CURVE = Source(
+    title="Eytelwein documentation, package horizontal_curves (after K.-J. Grimmer and F. Kessler, 1987)",
+    publisher="Eytelwein project",
+    license_status="method_cited",
+    section="Conventional method: weight, material and tilted idler forces",
+    url="https://mdvoith.github.io/eytelwein/eytelwein.horizontal_curves.html",
+    note="Read for the side forces of weight and tilted idlers on a belt in a curve, with worked examples.",
+)
+IMPACT_PLATE = Source(
+    title="V. Molnár and others, Energy calculation model of an outgoing conveyor with a damping plate",
+    publisher="Mechanical Sciences 7, pages 167 to 177",
+    license_status="method_cited",
+    year=2016,
+    section="Equations 1 to 15, table 1",
+    url="https://ms.copernicus.org/articles/7/167/2016/ms-7-167-2016.pdf",
+    note="Read for the three phases. Its equations 4 and 9 are misprinted or wrong and are not used as printed.",
+)
+PLATE_REBOUND = _own(
+    "Rebound from an upright plate", "The level speed is multiplied by the restitution; the fall goes on unchanged."
+)
+PULLEY_DISCS = _own(
+    "Pulley shaft held by two flat discs",
+    "Bending line of the shaft, and the exact solution of a thin ring plate whose stiff hub is tilted in a stiff rim.",
+)
