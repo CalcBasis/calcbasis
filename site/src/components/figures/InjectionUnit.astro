@@ -1,0 +1,14 @@
+---
+/** Screw and barrel of an injection unit. Slots: D (screw), s (stroke), sc (cushion), V (shot volume). */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 460 245" role="img" aria-label="The screw has moved back and melt lies in front of it. A small cushion stays after injection.">
+  <Defs />
+  <path d="M20 72 H400 L440 116 V124 H424 L396 92 H20 Z M20 188 H400 L440 144 V136 H424 L396 168 H20 Z" fill="url(#hatch)" stroke="#14232b" stroke-width="2" /><rect x="20" y="106" width="260" height="48" fill="#dde3e6" stroke="#14232b" stroke-width="2" /><path d="M40 92 L62 168" stroke="#14232b" stroke-width="4" /><path d="M76 92 L98 168" stroke="#14232b" stroke-width="4" /><path d="M112 92 L134 168" stroke="#14232b" stroke-width="4" /><path d="M148 92 L170 168" stroke="#14232b" stroke-width="4" /><path d="M184 92 L206 168" stroke="#14232b" stroke-width="4" /><path d="M220 92 L242 168" stroke="#14232b" stroke-width="4" /><path d="M280 92 H396 L424 124 V136 L396 168 H280 Z" fill="#cfe3ee" stroke="#2f6f8f" stroke-width="1.5" />
+  <g stroke="#3a4a52" stroke-width="1" fill="none"><path d="M280 172 V232 M366 100 V232 M396 172 V232" /><line x1="282" y1="224" x2="364" y2="224" marker-start="url(#ah)" marker-end="url(#ah)" />{l.sc && <line x1="367" y1="224" x2="395" y2="224" marker-start="url(#ah)" marker-end="url(#ah)" />}<path d="M40 88 V50" stroke="none" /><line x1="262" y1="93" x2="262" y2="167" marker-start="url(#ah)" marker-end="url(#ah)" /></g>
+  <g class="sym"><Sym s={l.D} x={256} y={136} anchor="end" /><Sym s={l.s} x={322} y={216} anchor="middle" /><Sym s={l.sc} x={404} y={228} /><Sym s={l.V} x={322} y={136} anchor="middle" /></g>
+  <g class="note"><text x="120" y="60" text-anchor="middle">screw</text></g>
+</svg>

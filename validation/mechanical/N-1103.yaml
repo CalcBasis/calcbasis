@@ -1,0 +1,162 @@
+calculation: mechanical/N-1103
+cases:
+- id: N-1103-V1
+  title: Room with a cold window
+  kind: hand_calculation
+  source: 'Fourth powers weighted with the view factors: a window of 14 °C pulls the mean down.'
+  inputs:
+    surfaces:
+    - temperature: 14 degC
+      weight: 0.12
+    - temperature: 22 degC
+      weight: 0.18
+    - temperature: 22 degC
+      weight: 0.2
+    - temperature: 22 degC
+      weight: 0.2
+    - temperature: 20 degC
+      weight: 0.15
+    - temperature: 26 degC
+      weight: 0.15
+    air_temperature: 22 degC
+  expect:
+    no_warnings: true
+    results:
+      radiant_temperature:
+        value: 21.3917964
+        unit: degC
+        rel_tol: 1.0e-06
+      linear_temperature:
+        value: 21.34
+        unit: degC
+        rel_tol: 1.0e-06
+      weight_sum:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      coldest:
+        value: 14.0
+        unit: degC
+        rel_tol: 1.0e-06
+      warmest:
+        value: 26.0
+        unit: degC
+        rel_tol: 1.0e-06
+      difference:
+        value: -0.608203568
+        unit: delta_degC
+        rel_tol: 1.0e-06
+- id: N-1103-V2
+  title: By areas
+  kind: hand_calculation
+  source: The weights are the areas of three surfaces, 12, 30 and 18 m².
+  inputs:
+    surfaces:
+    - temperature: 18 degC
+      weight: 12.0
+    - temperature: 24 degC
+      weight: 30.0
+    - temperature: 21 degC
+      weight: 18.0
+    method: areas
+  expect:
+    warnings:
+    - areas_only
+    results:
+      radiant_temperature:
+        value: 21.9278215
+        unit: degC
+        rel_tol: 1.0e-06
+      linear_temperature:
+        value: 21.9
+        unit: degC
+        rel_tol: 1.0e-06
+      weight_sum:
+        value: 60.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: N-1103-V3
+  title: Heating panel in the ceiling
+  kind: hand_calculation
+  source: A panel of 45 °C over a fifth of the view.
+  inputs:
+    surfaces:
+    - temperature: 45 degC
+      weight: 0.2
+    - temperature: 19 degC
+      weight: 0.8
+  expect:
+    no_warnings: true
+    results:
+      radiant_temperature:
+        value: 24.7634609
+        unit: degC
+        rel_tol: 1.0e-06
+      linear_temperature:
+        value: 24.2
+        unit: degC
+        rel_tol: 1.0e-06
+- id: N-1103-B1
+  title: All surfaces alike
+  kind: boundary
+  source: One temperature all around.
+  inputs:
+    surfaces:
+    - temperature: 21 degC
+      weight: 0.5
+    - temperature: 21 degC
+      weight: 0.5
+    air_temperature: 21 degC
+  expect:
+    results:
+      radiant_temperature:
+        value: 21.0
+        unit: degC
+        rel_tol: 1.0e-06
+      difference:
+        value: 0.0
+        unit: delta_degC
+        abs_tol: 1.0e-09
+- id: N-1103-B2
+  title: View factors just within the tolerance
+  kind: boundary
+  source: They add up to 1.015 and are scaled to 1.
+  inputs:
+    surfaces:
+    - temperature: 20 degC
+      weight: 0.515
+    - temperature: 22 degC
+      weight: 0.5
+  expect:
+    results:
+      weight_sum:
+        value: 1.015
+        unit: '1'
+        rel_tol: 1.0e-06
+      radiant_temperature:
+        value: 20.9903205
+        unit: degC
+        rel_tol: 1.0e-06
+- id: N-1103-R1
+  title: View factors that do not add up
+  kind: reject
+  source: 0.5 in all.
+  inputs:
+    surfaces:
+    - temperature: 20 degC
+      weight: 0.25
+    - temperature: 22 degC
+      weight: 0.25
+  expect_error: out_of_scope
+- id: N-1103-R2
+  title: No weights
+  kind: reject
+  source: All zero.
+  inputs:
+    surfaces:
+    - temperature: 20 degC
+      weight: 0
+    - temperature: 22 degC
+      weight: 0
+    method: areas
+  expect_error: out_of_scope

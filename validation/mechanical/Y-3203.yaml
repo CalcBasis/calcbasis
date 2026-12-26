@@ -1,0 +1,112 @@
+calculation: mechanical/Y-3203
+cases:
+- id: Y-3203-V1
+  title: 50 mm die plate, 300 mm contour
+  kind: hand_calculation
+  source: 150 mm²/min, two trims at 300, two threadings of 3 min.
+  inputs:
+    height: 50 mm
+    contour_length: 300 mm
+    area_rate: 150 mm**2/min
+    trim_cuts: '2'
+    trim_rate: 300 mm**2/min
+    starts: '2'
+    threading_time: 3 min
+    wire_diameter: 0.25 mm
+    spark_gap: 0.04 mm
+    trim_stock: 0.02 mm
+    wire_speed: 10 m/min
+    wire_density: 8.4 g/cm**3
+  expect:
+    no_warnings: true
+    results:
+      feed_rate:
+        value: 3.0
+        unit: mm/min
+        rel_tol: 1.0e-06
+      time:
+        value: 206.0
+        unit: min
+        rel_tol: 1.0e-06
+      cut_area:
+        value: 150.0
+        unit: cm**2
+        rel_tol: 1.0e-06
+      offset:
+        value: 0.185
+        unit: mm
+        rel_tol: 1.0e-06
+      kerf:
+        value: 0.33
+        unit: mm
+        rel_tol: 1.0e-06
+      inside_radius:
+        value: 0.165
+        unit: mm
+        rel_tol: 1.0e-06
+      wire_length:
+        value: 2000.0
+        unit: m
+        rel_tol: 1.0e-06
+      wire_mass:
+        value: 0.824668072
+        unit: kg
+        rel_tol: 1.0e-06
+- id: Y-3203-V2
+  title: One cut
+  kind: hand_calculation
+  source: 20 mm high, 100 mm long.
+  inputs:
+    height: 20 mm
+    contour_length: 100 mm
+    area_rate: 100 mm**2/min
+    wire_diameter: 0.18 mm
+    spark_gap: 0.01 mm
+  expect:
+    no_warnings: true
+    results:
+      feed_rate:
+        value: 5.0
+        unit: mm/min
+        rel_tol: 1.0e-06
+      time:
+        value: 20.0
+        unit: min
+        rel_tol: 1.0e-06
+      offset:
+        value: 0.1
+        unit: mm
+        rel_tol: 1.0e-06
+- id: Y-3203-B1
+  title: No spark gap
+  kind: boundary
+  source: The offset is the radius of the wire.
+  inputs:
+    height: 20 mm
+    contour_length: 100 mm
+    area_rate: 100 mm**2/min
+    wire_diameter: 0.2 mm
+    spark_gap: 0 mm
+  expect:
+    no_warnings: true
+    results:
+      offset:
+        value: 0.1
+        unit: mm
+        rel_tol: 1.0e-06
+      kerf:
+        value: 0.2
+        unit: mm
+        rel_tol: 1.0e-06
+- id: Y-3203-R1
+  title: Trim cuts without their rate
+  kind: reject
+  source: Two trims.
+  inputs:
+    height: 20 mm
+    contour_length: 100 mm
+    area_rate: 100 mm**2/min
+    trim_cuts: '2'
+    wire_diameter: 0.2 mm
+    spark_gap: 0 mm
+  expect_error: missing_input

@@ -1,0 +1,14 @@
+---
+/** A grinding wheel, new and worn. Slots: ds (new), de (worn), bs (width), Vw (volume ground), ad (dressing). */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 460 250" role="img" aria-label="A wheel gets smaller by wear and dressing until it is replaced.">
+  <Defs />
+  <circle cx="150" cy="130" r="110" fill="#cfe3ee" stroke="#2f6f8f" stroke-width="1.5" /><circle cx="150" cy="130" r="72" fill="#ffffff" stroke="#2f6f8f" stroke-dasharray="6 4" /><circle cx="150" cy="130" r="22" fill="#dde3e6" stroke="#14232b" stroke-width="2" /><rect x="320" y="20" width="60" height="220" fill="#cfe3ee" stroke="#2f6f8f" stroke-width="1.5" /><path d="M310 130 H392" stroke="#9aa7ac" stroke-dasharray="14 4 3 4" /><path d="M320 58 H380 M320 202 H380" fill="none" stroke="#2f6f8f" stroke-width="1.5" stroke-dasharray="6 4" />
+  <g stroke="#3a4a52" stroke-width="1" fill="none"><line x1="322" y1="9" x2="378" y2="9" marker-start="url(#ah)" marker-end="url(#ah)" /><path d="M320 16 V4 M380 16 V4" /><path d="M384 20 H440 M384 240 H440 M384 58 H410 M384 202 H410" /><line x1="432" y1="22" x2="432" y2="238" marker-start="url(#ah)" marker-end="url(#ah)" /><line x1="402" y1="60" x2="402" y2="200" marker-start="url(#ah)" marker-end="url(#ah)" /></g>
+  <g class="sym"><Sym s={l.ds} x={424} y={100} anchor="end" /><Sym s={l.de} x={406} y={150} /><Sym s={l.bs} x={388} y={14} /></g>
+  <g class="note"><text x="150" y="134" text-anchor="middle"></text><text x="150" y="86" text-anchor="middle">worn</text><text x="150" y="46" text-anchor="middle">new</text></g>
+</svg>

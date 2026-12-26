@@ -1,0 +1,103 @@
+calculation: mechanical/U-6005
+cases:
+- id: U-6005-V1
+  title: Sphere, both balances solved numerically
+  kind: cross_check
+  source: The two diffusion equations solved by scipy.
+  inputs:
+    shape: sphere
+    size: 3 mm
+    rate_constant: 2 1/s
+    equilibrium_constant: 0.5
+    diffusivity: 0.05 cm**2/s
+    product_diffusivity: 0.02 cm**2/s
+    surface_concentration: 100 mol/m**3
+    surface_product: 10 mol/m**3
+  expect:
+    no_warnings: true
+    results:
+      rate:
+        value: 81.0763116
+        unit: mol/(m**3*s)
+        rel_tol: 1.0e-05
+      effectiveness:
+        value: 0.506726947
+        unit: '1'
+        rel_tol: 1.0e-05
+      modulus:
+        value: 4.64758002
+        unit: '1'
+        rel_tol: 1.0e-06
+      modulus_forward:
+        value: 1.8973666
+        unit: '1'
+        rel_tol: 1.0e-06
+      equilibrium_concentration:
+        value: 86.6666667
+        unit: mol/m**3
+        rel_tol: 1.0e-06
+- id: U-6005-V2
+  title: Slab, equal diffusivities
+  kind: hand_calculation
+  source: φ² = 3.6·1.25, η = tanh φ/φ, rate η·2·100.
+  inputs:
+    shape: slab
+    size: 3 mm
+    rate_constant: 2 1/s
+    equilibrium_constant: 4
+    diffusivity: 0.05 cm**2/s
+    surface_concentration: 100 mol/m**3
+  expect:
+    no_warnings: true
+    results:
+      effectiveness:
+        value: 0.458048654
+        unit: '1'
+        rel_tol: 1.0e-06
+      rate:
+        value: 91.6097308
+        unit: mol/(m**3*s)
+        rel_tol: 1.0e-06
+      effectiveness_forward:
+        value: 0.503862272
+        unit: '1'
+        rel_tol: 1.0e-06
+      equilibrium_concentration:
+        value: 20.0
+        unit: mol/m**3
+        rel_tol: 1.0e-06
+- id: U-6005-B1
+  title: Beyond the equilibrium
+  kind: boundary
+  source: '100 − 100/0.5 = −100 mol/m³: backwards.'
+  inputs:
+    shape: sphere
+    size: 3 mm
+    rate_constant: 2 1/s
+    equilibrium_constant: 0.5
+    diffusivity: 0.05 cm**2/s
+    product_diffusivity: 0.02 cm**2/s
+    surface_concentration: 100 mol/m**3
+    surface_product: 100 mol/m**3
+  expect:
+    warnings:
+    - runs_backwards
+    results:
+      rate:
+        value: -101.345389
+        unit: mol/(m**3*s)
+        rel_tol: 1.0e-05
+- id: U-6005-R1
+  title: No diffusion
+  kind: reject
+  source: The diffusivity must be positive.
+  inputs:
+    shape: sphere
+    size: 3 mm
+    rate_constant: 2 1/s
+    equilibrium_constant: 0.5
+    diffusivity: 0 cm**2/s
+    product_diffusivity: 0.02 cm**2/s
+    surface_concentration: 100 mol/m**3
+    surface_product: 10 mol/m**3
+  expect_error: out_of_scope

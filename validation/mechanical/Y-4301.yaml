@@ -1,0 +1,105 @@
+calculation: mechanical/Y-4301
+cases:
+- id: Y-4301-V1
+  title: Steel at 200 cm³/min, bulk ratio 10
+  kind: hand_calculation
+  source: 'Half of the time in the cut: 47.1 kg and 60 L per hour.'
+  inputs:
+    removal_rate: 200 cm**3/min
+    cutting_share: 50 percent
+    density: 7.85 g/cm**3
+    bulk_ratio: '10'
+    bin_volume: 600 L
+    conveyor_width: 200 mm
+    layer_height: 20 mm
+    conveyor_speed: 1 m/min
+  expect:
+    no_warnings: true
+    results:
+      chip_mass:
+        value: 47.1
+        unit: kg/hour
+        rel_tol: 1.0e-06
+      loose_volume:
+        value: 0.06
+        unit: m**3/hour
+        rel_tol: 1.0e-06
+      bulk_density:
+        value: 785.0
+        unit: kg/m**3
+        rel_tol: 1.0e-06
+      bin_time:
+        value: 10.0
+        unit: hour
+        rel_tol: 1.0e-06
+      needed_speed:
+        value: 0.5
+        unit: m/min
+        rel_tol: 1.0e-06
+      conveyor_capacity:
+        value: 0.24
+        unit: m**3/hour
+        rel_tol: 1.0e-06
+      conveyor_use:
+        value: 50.0
+        unit: percent
+        rel_tol: 1.0e-06
+- id: Y-4301-V2
+  title: Aluminium at 3000 cm³/min
+  kind: hand_calculation
+  source: Ratio 20 on a small conveyor.
+  inputs:
+    removal_rate: 3000 cm**3/min
+    density: 2.7 g/cm**3
+    bulk_ratio: '20'
+    conveyor_width: 300 mm
+    layer_height: 50 mm
+    conveyor_speed: 2 m/min
+  expect:
+    warnings:
+    - conveyor_overloaded
+    results:
+      chip_mass:
+        value: 486.0
+        unit: kg/hour
+        rel_tol: 1.0e-06
+      loose_volume:
+        value: 3.6
+        unit: m**3/hour
+        rel_tol: 1.0e-06
+      needed_speed:
+        value: 4.0
+        unit: m/min
+        rel_tol: 1.0e-06
+      conveyor_use:
+        value: 200.0
+        unit: percent
+        rel_tol: 1.0e-06
+- id: Y-4301-B1
+  title: Solid metal
+  kind: boundary
+  source: Bulk ratio of one.
+  inputs:
+    removal_rate: 100 cm**3/min
+    density: 7.85 g/cm**3
+    bulk_ratio: '1'
+  expect:
+    no_warnings: true
+    results:
+      loose_volume:
+        value: 0.006
+        unit: m**3/hour
+        rel_tol: 1.0e-06
+      bulk_density:
+        value: 7850.0
+        unit: kg/m**3
+        rel_tol: 1.0e-06
+- id: Y-4301-R1
+  title: Chips denser than the metal
+  kind: reject
+  source: Ratio 0.5.
+  inputs:
+    removal_rate: 100 cm**3/min
+    density: 7.85 g/cm**3
+    bulk_ratio: '0.5'
+  expect_error: out_of_scope

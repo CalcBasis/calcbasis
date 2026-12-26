@@ -1,0 +1,14 @@
+---
+/** A part between the jaws of a vise. Slots: Fs (clamping force), Fx (force along the jaws), Fz (lifting force), M (torque on the handle). */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 460 238" role="img" aria-label="Two jaws press on a part. Friction at both jaws holds it against the cutting force.">
+  <Defs />
+  <rect x="40" y="200" width="380" height="26" fill="#dde3e6" stroke="#14232b" stroke-width="2" /><rect x="70" y="70" width="70" height="130" fill="#dde3e6" stroke="#14232b" stroke-width="2" /><rect x="300" y="70" width="70" height="130" fill="#dde3e6" stroke="#14232b" stroke-width="2" /><rect x="140" y="40" width="160" height="140" fill="#eef4f7" stroke="#14232b" stroke-width="2" /><rect x="370" y="126" width="60" height="16" fill="#dde3e6" stroke="#14232b" stroke-width="2" />
+  <g stroke="#b93a0a" stroke-width="1.5" fill="none"><line x1="142" y1="136" x2="184" y2="136" marker-end="url(#af)" /><line x1="298" y1="136" x2="256" y2="136" marker-end="url(#af)" />{l.Fz && <g><line x1="220" y1="38" x2="220" y2="4" marker-end="url(#af)" /></g>}<circle cx="220" cy="76" r="9" /><circle cx="220" cy="76" r="2.5" fill="#b93a0a" /></g><g stroke="#3a4a52" stroke-width="1" fill="none"><path d="M430.5 114.3 L432.8 114.0 L435.2 114.0 L437.5 114.3 L439.7 114.8 L441.9 115.6 L444.0 116.7 L445.9 118.0 L447.7 119.5 L449.3 121.1 L450.7 123.0 L451.9 125.0 L452.8 127.2 L453.5 129.4 L453.9 131.7 L454.0 134.0 L453.9 136.3 L453.5 138.6 L452.8 140.8 L451.9 143.0 L450.7 145.0 L449.3 146.9 L447.7 148.5 L445.9 150.0 L444.0 151.3 L441.9 152.4 L439.7 153.2 L437.5 153.7 L435.2 154.0 L432.8 154.0 L430.5 153.7" marker-end="url(#ah)" /></g>
+  <g class="sym"><Sym s={l.Fs} x={170} y={126} anchor="middle" /><Sym s={l.Fx} x={236} y={81} /><Sym s={l.Fz} x={230} y={20} /><Sym s={l.M} x={430} y={102} anchor="middle" /></g>
+  <g class="note"><text x="105" y="96" text-anchor="middle">jaw</text><text x="335" y="96" text-anchor="middle">jaw</text><text x="220" y="166" text-anchor="middle">part</text></g>
+</svg>

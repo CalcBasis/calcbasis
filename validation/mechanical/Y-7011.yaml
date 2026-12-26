@@ -1,0 +1,121 @@
+calculation: mechanical/Y-7011
+cases:
+- id: Y-7011-V1
+  title: Outer size with two machined faces
+  kind: hand_calculation
+  source: 200 + 2·3 = 206 mm, one percent more is 208.06 mm.
+  inputs:
+    finished_size: 200 mm
+    machining_allowance: 3 mm
+    contraction: 1 percent
+  expect:
+    no_warnings: true
+    results:
+      casting_size:
+        value: 206.0
+        unit: mm
+        rel_tol: 1.0e-06
+      pattern_size:
+        value: 208.06
+        unit: mm
+        rel_tol: 1.0e-06
+      shrinkage_allowance:
+        value: 2.06
+        unit: mm
+        rel_tol: 1.0e-06
+      wide_end:
+        value: 208.06
+        unit: mm
+        rel_tol: 1.0e-06
+- id: Y-7011-V2
+  title: Bore with draft, counted from the pattern
+  kind: hand_calculation
+  source: 80 − 2·2 = 76 mm; 76/0.98; the draft of 1° over 100 mm narrows it.
+  inputs:
+    finished_size: 80 mm
+    machining_allowance: 2 mm
+    size_kind: bore
+    contraction: 2 percent
+    counted_from: pattern
+    draft_height: 100 mm
+    draft_angle: 1 deg
+  expect:
+    no_warnings: true
+    results:
+      casting_size:
+        value: 76.0
+        unit: mm
+        rel_tol: 1.0e-06
+      pattern_size:
+        value: 77.5510204
+        unit: mm
+        rel_tol: 1.0e-06
+      wide_end:
+        value: 74.0600074
+        unit: mm
+        rel_tol: 1.0e-06
+      scale_factor:
+        value: 1.02040816
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Y-7011-V3
+  title: Master pattern for an aluminium pattern
+  kind: hand_calculation
+  source: 1.02 times 1.013.
+  inputs:
+    finished_size: 100 mm
+    machined_faces: 0
+    contraction: 2 percent
+    master_contraction: 1.3 percent
+  expect:
+    no_warnings: true
+    results:
+      casting_size:
+        value: 100.0
+        unit: mm
+        rel_tol: 1.0e-06
+      scale_factor:
+        value: 1.03326
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Y-7011-B1
+  title: No contraction, no allowance
+  kind: boundary
+  source: Pattern and part are equal.
+  inputs:
+    finished_size: 100 mm
+    contraction: 0 percent
+  expect:
+    no_warnings: true
+    results:
+      pattern_size:
+        value: 100.0
+        unit: mm
+        rel_tol: 1.0e-06
+      scale_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      shrinkage_allowance:
+        value: 0.0
+        unit: mm
+        abs_tol: 1.0e-06
+- id: Y-7011-R1
+  title: Allowance closes the bore
+  kind: reject
+  source: 10 mm with 6 mm on each side.
+  inputs:
+    finished_size: 10 mm
+    machining_allowance: 6 mm
+    size_kind: bore
+    contraction: 1 percent
+  expect_error: out_of_scope
+- id: Y-7011-R2
+  title: Three machined ends
+  kind: reject
+  source: A size has two ends.
+  inputs:
+    finished_size: 10 mm
+    machined_faces: 3
+    contraction: 1 percent
+  expect_error: out_of_scope

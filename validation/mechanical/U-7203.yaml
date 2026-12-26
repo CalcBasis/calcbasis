@@ -1,0 +1,104 @@
+calculation: mechanical/U-7203
+cases:
+- id: U-7203-V1
+  title: Glass beads of the source in water
+  kind: hand_calculation
+  source: The correlations of the source put to numbers in cm, g and s; both values for the solid and both for the liquid
+    lie close together.
+  inputs:
+    liquid_velocity: 5 cm/s
+    gas_velocity: 7 cm/s
+    particle_diameter: 4.62 mm
+    particle_density: 2260 kg/m**3
+    liquid_density: 998 kg/m**3
+    liquid_viscosity: 1 mPa*s
+    surface_tension: 72 mN/m
+    solid_mass: 2.5 kg
+    bed_diameter: 76.2 mm
+  expect:
+    no_warnings: true
+    results:
+      solid_share:
+        value: 0.451738315
+        unit: '1'
+        rel_tol: 1.0e-06
+      solid_share_all:
+        value: 0.35251217
+        unit: '1'
+        rel_tol: 1.0e-06
+      gas_share:
+        value: 0.110604046
+        unit: '1'
+        rel_tol: 1.0e-06
+      liquid_share:
+        value: 0.437657639
+        unit: '1'
+        rel_tol: 1.0e-06
+      liquid_share_direct:
+        value: 0.406926059
+        unit: '1'
+        rel_tol: 1.0e-06
+      minimum_velocity:
+        value: 0.0252539468
+        unit: m/s
+        rel_tol: 1.0e-06
+      bed_height:
+        value: 0.536963565
+        unit: m
+        rel_tol: 1.0e-06
+      pressure_gradient:
+        value: 14295.2607
+        unit: Pa/m
+        rel_tol: 1.0e-06
+- id: U-7203-V2
+  title: Glycerine solution
+  kind: hand_calculation
+  source: Same relations with 6 mPa·s.
+  inputs:
+    liquid_velocity: 5 cm/s
+    gas_velocity: 7 cm/s
+    particle_diameter: 4.62 mm
+    particle_density: 2260 kg/m**3
+    liquid_density: 1120 kg/m**3
+    liquid_viscosity: 6 mPa*s
+    surface_tension: 72 mN/m
+  expect:
+    no_warnings: true
+    results:
+      solid_share:
+        value: 0.401798893
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: U-7203-B1
+  title: Small light catalyst
+  kind: boundary
+  source: Outside of the tests.
+  inputs:
+    liquid_velocity: 5 cm/s
+    gas_velocity: 7 cm/s
+    particle_diameter: 1.5 mm
+    particle_density: 2260 kg/m**3
+    liquid_density: 998 kg/m**3
+    liquid_viscosity: 1 mPa*s
+    surface_tension: 72 mN/m
+  expect:
+    warnings:
+    - outside_tests
+    results:
+      solid_share:
+        value: 0.334698321
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: U-7203-R1
+  title: Particles that float
+  kind: reject
+  source: Lighter than the liquid.
+  inputs:
+    liquid_velocity: 5 cm/s
+    gas_velocity: 7 cm/s
+    particle_diameter: 4.62 mm
+    particle_density: 950 kg/m**3
+    liquid_density: 998 kg/m**3
+    liquid_viscosity: 1 mPa*s
+    surface_tension: 72 mN/m
+  expect_error: out_of_scope

@@ -1,0 +1,104 @@
+calculation: mechanical/Y-8106
+cases:
+- id: Y-8106-V1
+  title: Heating, holding and cooling
+  kind: hand_calculation
+  source: Ramps integrated with scipy.
+  inputs:
+    segments:
+    - start_temperature: 800 degC
+      end_temperature: 930 degC
+      duration: 60 min
+    - start_temperature: 930 degC
+      end_temperature: 930 degC
+      duration: 300 min
+    - start_temperature: 930 degC
+      end_temperature: 840 degC
+      duration: 45 min
+    reference_temperature: 930 degC
+    diffusion_constant: 16.2 mm**2/s
+  expect:
+    no_warnings: true
+    results:
+      equivalent_time:
+        value: 357.598017
+        unit: min
+        rel_tol: 1.0e-06
+      total_time:
+        value: 405.0
+        unit: min
+        rel_tol: 1.0e-06
+      diffusion_length:
+        value: 0.601592347
+        unit: mm
+        rel_tol: 1.0e-06
+- id: Y-8106-V2
+  title: Ratio of the article
+  kind: published
+  source: '1500 °F against 1800 °F: 0.132.'
+  inputs:
+    segments:
+    - start_temperature: 1500 degF
+      end_temperature: 1500 degF
+      duration: 60 min
+    reference_temperature: 1800 degF
+  expect:
+    no_warnings: true
+    results:
+      time_ratio:
+        value: 0.132
+        unit: '1'
+        rel_tol: 0.006
+- id: Y-8106-V3
+  title: Dip of the furnace
+  kind: hand_calculation
+  source: 30 min at 880 °C in a cycle at 930 °C with 200 kJ/mol.
+  inputs:
+    segments:
+    - start_temperature: 930 degC
+      end_temperature: 930 degC
+      duration: 100 min
+    - start_temperature: 880 degC
+      end_temperature: 880 degC
+      duration: 30 min
+    reference_temperature: 930 degC
+    activation_energy: 200 kJ/mol
+  expect:
+    no_warnings: true
+    results:
+      equivalent_time:
+        value: 112.60779
+        unit: min
+        rel_tol: 1.0e-06
+- id: Y-8106-B1
+  title: All at the reference
+  kind: boundary
+  source: Equivalent and real time are the same.
+  inputs:
+    segments:
+    - start_temperature: 930 degC
+      end_temperature: 930 degC
+      duration: 90 min
+    reference_temperature: 930 degC
+  expect:
+    no_warnings: true
+    results:
+      equivalent_time:
+        value: 90.0
+        unit: min
+        rel_tol: 1.0e-06
+      time_ratio:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Y-8106-R1
+  title: No duration
+  kind: reject
+  source: Zero minutes.
+  inputs:
+    segments:
+    - start_temperature: 930 degC
+      end_temperature: 930 degC
+      duration: 0 min
+    reference_temperature: 930 degC
+  expect_error: out_of_scope

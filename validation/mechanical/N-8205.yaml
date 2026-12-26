@@ -1,0 +1,168 @@
+calculation: mechanical/N-8205
+cases:
+- id: N-8205-V1
+  title: House with 12 kW at -8 °C
+  kind: hand_calculation
+  source: 'Load 0.5 kW/K, capacity 0.25 kW/K: 0.5·(16 - t) = 7 + 0.25·(t + 7) gives t = -1 °C and 8.5 kW; at -8 °C 6.75
+    kW, so 5.25 kW are missing.'
+  inputs:
+    design_load: 12 kW
+    design_temperature: -8 degC
+    no_load_temperature: 16 degC
+    low_point: -7 degC
+    low_capacity: 7 kW
+    high_point: 7 degC
+    high_capacity: 10.5 kW
+  expect:
+    warnings:
+    - extrapolated
+    results:
+      balance_temperature:
+        value: -1.0
+        unit: degC
+        rel_tol: 1.0e-06
+      balance_load:
+        value: 8.5
+        unit: kW
+        rel_tol: 1.0e-06
+      design_capacity:
+        value: 6.75
+        unit: kW
+        rel_tol: 1.0e-06
+      auxiliary_heat:
+        value: 5.25
+        unit: kW
+        rel_tol: 1.0e-06
+      covered_share:
+        value: 0.5625
+        unit: '1'
+        rel_tol: 1.0e-06
+      load_slope:
+        value: 0.5
+        unit: kW/K
+        rel_tol: 1.0e-06
+- id: N-8205-V2
+  title: Mild place
+  kind: cross_check
+  source: Crossing of the two lines by a root search.
+  inputs:
+    design_load: 9 kW
+    design_temperature: -5 degC
+    no_load_temperature: 15 degC
+    low_point: -7 degC
+    low_capacity: 7 kW
+    high_point: 7 degC
+    high_capacity: 10.5 kW
+  expect:
+    no_warnings: true
+    results:
+      balance_temperature:
+        value: -2.85714286
+        unit: degC
+        rel_tol: 1.0e-06
+      auxiliary_heat:
+        value: 1.5
+        unit: kW
+        rel_tol: 1.0e-06
+- id: N-8205-V3
+  title: Large heat pump
+  kind: hand_calculation
+  source: 'The capacity at -5 °C is 7.5 kW against 6 kW: 0.3·(15 - t) = 8.75 + 0.25·t.'
+  inputs:
+    design_load: 6 kW
+    design_temperature: -5 degC
+    no_load_temperature: 15 degC
+    low_point: -7 degC
+    low_capacity: 7 kW
+    high_point: 7 degC
+    high_capacity: 10.5 kW
+  expect:
+    warnings:
+    - larger_than_load
+    results:
+      balance_temperature:
+        value: -7.72727273
+        unit: degC
+        rel_tol: 1.0e-06
+      auxiliary_heat:
+        value: 0.0
+        unit: kW
+        abs_tol: 1.0e-09
+      covered_share:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: N-8205-B1
+  title: Constant capacity
+  kind: boundary
+  source: 'A capacity that does not change with the temperature: 0.5·(16 - t) = 7.'
+  inputs:
+    design_load: 11.5 kW
+    design_temperature: -7 degC
+    no_load_temperature: 16 degC
+    low_point: -7 degC
+    low_capacity: 7 kW
+    high_point: 7 degC
+    high_capacity: 7 kW
+  expect:
+    results:
+      balance_temperature:
+        value: 2.0
+        unit: degC
+        rel_tol: 1.0e-06
+      auxiliary_heat:
+        value: 4.5
+        unit: kW
+        rel_tol: 1.0e-06
+- id: N-8205-R1
+  title: Points in the wrong order
+  kind: reject
+  source: low_point above high_point.
+  inputs:
+    design_load: 12 kW
+    design_temperature: -8 degC
+    no_load_temperature: 16 degC
+    low_point: 8 degC
+    low_capacity: 7 kW
+    high_point: 7 degC
+    high_capacity: 10.5 kW
+  expect_error: out_of_scope
+- id: N-8205-R2
+  title: Capacity that falls
+  kind: reject
+  source: Less capacity when it is warm.
+  inputs:
+    design_load: 12 kW
+    design_temperature: -8 degC
+    no_load_temperature: 16 degC
+    low_point: -7 degC
+    low_capacity: 7 kW
+    high_point: 7 degC
+    high_capacity: 5 kW
+  expect_error: out_of_scope
+- id: N-8205-R3
+  title: No heating needed
+  kind: reject
+  source: The design temperature is above the base.
+  inputs:
+    design_load: 12 kW
+    design_temperature: 17 degC
+    no_load_temperature: 16 degC
+    low_point: -7 degC
+    low_capacity: 7 kW
+    high_point: 7 degC
+    high_capacity: 10.5 kW
+  expect_error: out_of_scope
+- id: N-8205-R4
+  title: Line far below its points
+  kind: reject
+  source: At -40 °C the line is below zero.
+  inputs:
+    design_load: 12 kW
+    design_temperature: -40 degC
+    no_load_temperature: 16 degC
+    low_point: -7 degC
+    low_capacity: 7 kW
+    high_point: 7 degC
+    high_capacity: 10.5 kW
+  expect_error: out_of_scope

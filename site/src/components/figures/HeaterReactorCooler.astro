@@ -1,0 +1,13 @@
+---
+/** Heater, reactor and cooler in a row. Slots: Qh, Qr, Qc. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 460 220" role="img" aria-label="The feed takes up heat, the products give it off.">
+  <Defs />
+
+  <g stroke="#2f6f8f" stroke-width="2.5" fill="none"><line x1="10" y1="110" x2="72" y2="110" marker-end="url(#ah)" /><line x1="120" y1="110" x2="178" y2="110" marker-end="url(#ah)" /><line x1="270" y1="110" x2="328" y2="110" marker-end="url(#ah)" /><line x1="376" y1="110" x2="448" y2="110" marker-end="url(#ah)" /></g><circle cx="98" cy="110" r="24" fill="#fff" stroke="#14232b" stroke-width="2" /><path d="M74 110 h10 l7 -12 l12 24 l7 -12 h12" fill="none" stroke="#b93a0a" stroke-width="2" /><circle cx="352" cy="110" r="24" fill="#fff" stroke="#14232b" stroke-width="2" /><path d="M328 110 h10 l7 -12 l12 24 l7 -12 h12" fill="none" stroke="#2f6f8f" stroke-width="2" /><rect x="182" y="66" width="86" height="88" rx="14" fill="#f3d9cf" stroke="#14232b" stroke-width="2" /><g stroke="#b93a0a" stroke-width="1.5" fill="none"><line x1="98" y1="186" x2="98" y2="140" marker-end="url(#af)" /><line x1="225" y1="60" x2="225" y2="24" marker-end="url(#af)" /></g><g stroke="#2f6f8f" stroke-width="2" fill="none"><line x1="352" y1="140" x2="352" y2="186" marker-end="url(#ah)" /></g>
+  <g class="sym"><Sym s={l.Qh} x={98} y={206} anchor="middle" /><Sym s={l.Qr} x={240} y={40} /><Sym s={l.Qc} x={352} y={206} anchor="middle" /></g><g class="note"><text x="38" y="98" text-anchor="middle">feed</text><text x="412" y="98" text-anchor="middle">products</text></g>
+</svg>

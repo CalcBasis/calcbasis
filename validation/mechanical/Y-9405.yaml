@@ -1,0 +1,126 @@
+calculation: mechanical/Y-9405
+cases:
+- id: Y-9405-V1
+  title: Outer taper
+  kind: cross_check
+  source: 'Centres of the rollers found from their distance to the flank: 40 mm small end, 10°.'
+  inputs:
+    shape: outer_taper
+    pin_diameter: 10 mm
+    lower_reading: 60.91308501069271 mm
+    upper_reading: 71.4117246338036 mm
+    block_height: 60 mm
+  expect:
+    no_warnings: true
+    results:
+      half_angle:
+        value: 5.0
+        unit: deg
+        rel_tol: 1.0e-06
+      full_angle:
+        value: 10.0
+        unit: deg
+        rel_tol: 1.0e-06
+      diameter:
+        value: 40.0
+        unit: mm
+        rel_tol: 1.0e-06
+      taper_ratio:
+        value: 0.174977327
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Y-9405-V2
+  title: Taper hole with two balls
+  kind: cross_check
+  source: 'Mouth 50 mm, 16°: depths of balls that touch the flank.'
+  inputs:
+    shape: taper_hole
+    small_ball: 24 mm
+    large_ball: 40 mm
+    small_depth: 79.66068464767262 mm
+    large_depth: 14.178312373051085 mm
+  expect:
+    no_warnings: true
+    results:
+      half_angle:
+        value: 8.0
+        unit: deg
+        rel_tol: 1.0e-06
+      diameter:
+        value: 50.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: Y-9405-V3
+  title: Outer dovetail of 60°
+  kind: hand_calculation
+  source: 50 + 10·(1 + cot 30°) = 77.32 mm.
+  inputs:
+    shape: outer_dovetail
+    pin_diameter: 10 mm
+    dovetail_angle: 60 deg
+    corner_width: 50 mm
+  expect:
+    no_warnings: true
+    results:
+      reading:
+        value: 77.3205081
+        unit: mm
+        rel_tol: 1.0e-06
+      width:
+        value: 50.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: Y-9405-V4
+  title: Inner dovetail from the reading
+  kind: hand_calculation
+  source: 60 mm between pins of 10 mm at 60°.
+  inputs:
+    shape: inner_dovetail
+    pin_diameter: 10 mm
+    dovetail_angle: 60 deg
+    pin_reading: 60 mm
+  expect:
+    no_warnings: true
+    results:
+      width:
+        value: 87.3205081
+        unit: mm
+        rel_tol: 1.0e-06
+- id: Y-9405-B1
+  title: Nearly square slot
+  kind: boundary
+  source: '89°: cot 44.5°.'
+  inputs:
+    shape: inner_dovetail
+    pin_diameter: 10 mm
+    dovetail_angle: 89 deg
+    corner_width: 60 mm
+  expect:
+    no_warnings: true
+    results:
+      reading:
+        value: 39.8239261
+        unit: mm
+        rel_tol: 1.0e-06
+- id: Y-9405-R1
+  title: Taper upside down
+  kind: reject
+  source: Smaller reading above.
+  inputs:
+    shape: outer_taper
+    pin_diameter: 10 mm
+    lower_reading: 70 mm
+    upper_reading: 60 mm
+    block_height: 60 mm
+  expect_error: out_of_scope
+- id: Y-9405-R2
+  title: Balls exchanged
+  kind: reject
+  source: The small one sits higher.
+  inputs:
+    shape: taper_hole
+    small_ball: 24 mm
+    large_ball: 40 mm
+    small_depth: 2 mm
+    large_depth: 40 mm
+  expect_error: out_of_scope

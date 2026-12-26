@@ -1,0 +1,101 @@
+calculation: mechanical/Y-2211
+cases:
+- id: Y-2211-V1
+  title: 4 mm pilot, 8.5 mm mouth
+  kind: hand_calculation
+  source: 4.5/2·√3 = 3.897 mm of cone.
+  inputs:
+    pilot_diameter: 4 mm
+    pilot_length: 5 mm
+    mouth_diameter: 8.5 mm
+    axial_force: 5000 N
+    radial_force: 1000 N
+  expect:
+    no_warnings: true
+    results:
+      plunge_depth:
+        value: 8.89711432
+        unit: mm
+        rel_tol: 1.0e-06
+      cone_depth:
+        value: 3.89711432
+        unit: mm
+        rel_tol: 1.0e-06
+      seat_area:
+        value: 88.3572934
+        unit: mm**2
+        rel_tol: 1.0e-06
+      axial_pressure:
+        value: 113.176848
+        unit: MPa
+        rel_tol: 1.0e-06
+      radial_pressure:
+        value: 41.0560191
+        unit: MPa
+        rel_tol: 1.0e-06
+      lifting_force:
+        value: 577.350269
+        unit: N
+        rel_tol: 1.0e-06
+- id: Y-2211-V2
+  title: Mouth from the depth, 90° cone
+  kind: hand_calculation
+  source: 6 mm past a 2 mm pilot of 3 mm length.
+  inputs:
+    pilot_diameter: 2 mm
+    pilot_length: 3 mm
+    cone_angle: 90 deg
+    depth: 9 mm
+  expect:
+    no_warnings: true
+    results:
+      mouth:
+        value: 14.0
+        unit: mm
+        rel_tol: 1.0e-06
+      cone_depth:
+        value: 6.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: Y-2211-V3
+  title: Push too small
+  kind: hand_calculation
+  source: 1000 N against 5000 N across.
+  inputs:
+    pilot_diameter: 4 mm
+    pilot_length: 5 mm
+    mouth_diameter: 10 mm
+    axial_force: 1000 N
+    radial_force: 5000 N
+  expect:
+    warnings:
+    - centre_pushed_back
+    results:
+      lifting_force:
+        value: 2886.75135
+        unit: N
+        rel_tol: 1.0e-06
+- id: Y-2211-B1
+  title: Hardly a cone
+  kind: boundary
+  source: Mouth of 4.02 on a 4 mm pilot.
+  inputs:
+    pilot_diameter: 4 mm
+    pilot_length: 5 mm
+    mouth_diameter: 4.02 mm
+  expect:
+    no_warnings: true
+    results:
+      plunge_depth:
+        value: 5.01732051
+        unit: mm
+        rel_tol: 1.0e-06
+- id: Y-2211-R1
+  title: Only the pilot
+  kind: reject
+  source: Depth of 4 mm with a 5 mm pilot.
+  inputs:
+    pilot_diameter: 4 mm
+    pilot_length: 5 mm
+    depth: 4 mm
+  expect_error: out_of_scope

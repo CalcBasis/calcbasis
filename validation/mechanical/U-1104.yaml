@@ -1,0 +1,84 @@
+calculation: mechanical/U-1104
+cases:
+- id: U-1104-V1
+  title: Hydrogenation of ethylene
+  kind: cross_check
+  source: Heats of combustion from the heats of formation of U-1101; the result must be the difference of the heats of formation.
+  inputs:
+    species:
+    - coefficient: -1
+      combustion_enthalpy: -1323.1720007011104 kJ/mol
+    - coefficient: -1
+      combustion_enthalpy: -241.82600033961143 kJ/mol
+    - coefficient: 1
+      combustion_enthalpy: -1428.6464570742385 kJ/mol
+  expect:
+    no_warnings: true
+    results:
+      reaction_enthalpy:
+        value: -136.351544
+        unit: kJ/mol
+        rel_tol: 1.0e-05
+      per_mole:
+        value: -136.351544
+        unit: kJ/mol
+        rel_tol: 1.0e-05
+- id: U-1104-V2
+  title: Round numbers, two moles of the key reactant
+  kind: hand_calculation
+  source: −(−2·(−1000) + 1·(−1800)) = −200 kJ; per mole −100, per kg of 50 g/mol 2000 kJ.
+  inputs:
+    species:
+    - coefficient: -2
+      combustion_enthalpy: -1000 kJ/mol
+    - coefficient: 1
+      combustion_enthalpy: -1800 kJ/mol
+    molar_mass: 50 g/mol
+  expect:
+    no_warnings: true
+    results:
+      reaction_enthalpy:
+        value: -200.0
+        unit: kJ/mol
+        rel_tol: 1.0e-06
+      per_mole:
+        value: -100.0
+        unit: kJ/mol
+        rel_tol: 1.0e-06
+      released_mass:
+        value: 2000.0
+        unit: kJ/kg
+        rel_tol: 1.0e-06
+      largest_term:
+        value: 2000.0
+        unit: kJ/mol
+        rel_tol: 1.0e-06
+- id: U-1104-B1
+  title: Tiny difference
+  kind: boundary
+  source: '10 kJ out of 3000: very uncertain.'
+  inputs:
+    species:
+    - coefficient: -1
+      combustion_enthalpy: -3000 kJ/mol
+    - coefficient: 1
+      combustion_enthalpy: -2990 kJ/mol
+  expect:
+    warnings:
+    - small_difference
+    results:
+      reaction_enthalpy:
+        value: -10.0
+        unit: kJ/mol
+        rel_tol: 1.0e-06
+- id: U-1104-R1
+  title: Key reactant formed
+  kind: reject
+  source: Row 1 must be used up.
+  inputs:
+    species:
+    - coefficient: 1
+      combustion_enthalpy: -1000 kJ/mol
+    - coefficient: -1
+      combustion_enthalpy: -900 kJ/mol
+  expect_error: invalid_value

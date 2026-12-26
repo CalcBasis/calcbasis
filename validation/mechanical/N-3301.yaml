@@ -1,0 +1,140 @@
+calculation: mechanical/N-3301
+cases:
+- id: N-3301-V1
+  title: ISO 5 at 0.5 µm
+  kind: published
+  source: The table of the standard gives 3520 per m³.
+  inputs:
+    room_class: 5
+    particle_size: 0.5 um
+  expect:
+    no_warnings: true
+    results:
+      rounded_limit:
+        value: 3520.0
+        unit: 1/m**3
+        rel_tol: 1.0e-06
+      limit:
+        value: 3516.75725
+        unit: 1/m**3
+        rel_tol: 1.0e-06
+      limit_per_litre:
+        value: 3.51675725
+        unit: 1/L
+        rel_tol: 1.0e-06
+- id: N-3301-V2
+  title: ISO 9 at 0.5 µm
+  kind: published
+  source: The table of the standard gives 35 200 000 per m³.
+  inputs:
+    room_class: 9
+    particle_size: 0.5 um
+  expect:
+    no_warnings: true
+    results:
+      rounded_limit:
+        value: 35200000.0
+        unit: 1/m**3
+        rel_tol: 1.0e-06
+- id: N-3301-V3
+  title: Measured room
+  kind: hand_calculation
+  source: '200 000 per m³ at 0.5 µm: lg(200000/0.03517) = 6.755, so class 6.8; class 7 is met.'
+  inputs:
+    room_class: 7
+    particle_size: 0.5 um
+    measured: 200000 1/m**3
+  expect:
+    no_warnings: true
+    results:
+      measured_class:
+        value: 6.7548876
+        unit: '1'
+        rel_tol: 1.0e-06
+      reached_class:
+        value: 6.8
+        unit: '1'
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.568705731
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: N-3301-V4
+  title: Class not met
+  kind: hand_calculation
+  source: ISO 5 at 0.3 µm allows 10 200; 15 000 are measured.
+  inputs:
+    room_class: 5
+    particle_size: 0.3 um
+    measured: 15000 1/m**3
+  expect:
+    warnings:
+    - class_not_met
+    results:
+      rounded_limit:
+        value: 10200.0
+        unit: 1/m**3
+        rel_tol: 1.0e-06
+      utilization:
+        value: 1.47402031
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: N-3301-B1
+  title: Smallest size
+  kind: boundary
+  source: At 0.1 µm the limit is 10^N.
+  inputs:
+    room_class: 5
+    particle_size: 0.1 um
+  expect:
+    results:
+      limit:
+        value: 100000.0
+        unit: 1/m**3
+        rel_tol: 1.0e-06
+- id: N-3301-B2
+  title: Few large particles
+  kind: boundary
+  source: 'ISO 4 at 5 µm: 2.9 per m³.'
+  inputs:
+    room_class: 4
+    particle_size: 5 um
+  expect:
+    warnings:
+    - few_particles
+    results:
+      limit:
+        value: 2.92511127
+        unit: 1/m**3
+        rel_tol: 1.0e-06
+- id: N-3301-R1
+  title: Class in finer steps
+  kind: reject
+  source: 6.55.
+  inputs:
+    room_class: 6.55
+    particle_size: 0.5 um
+  expect_error: out_of_scope
+- id: N-3301-R2
+  title: Nothing given
+  kind: reject
+  source: Only the size.
+  inputs:
+    particle_size: 0.5 um
+  expect_error: missing_input
+- id: N-3301-R3
+  title: Size too large for the class
+  kind: reject
+  source: ISO 1 at 5 µm.
+  inputs:
+    room_class: 1
+    particle_size: 5 um
+  expect_error: out_of_scope
+- id: N-3301-R4
+  title: Air of a street
+  kind: reject
+  source: 10^9 particles per m³ are above class 9.
+  inputs:
+    particle_size: 0.5 um
+    measured: 1e9 1/m**3
+  expect_error: out_of_scope

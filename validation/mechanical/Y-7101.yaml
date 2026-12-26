@@ -1,0 +1,100 @@
+calculation: mechanical/Y-7101
+cases:
+- id: Y-7101-V1
+  title: 300 cm³ in 40 ms at 40 m/s
+  kind: hand_calculation
+  source: The metal runs 1.6 m; 300000 mm³ over 1600 mm is 187.5 mm².
+  inputs:
+    metal_volume: 300 cm**3
+    gate_speed: 40 m/s
+    fill_time: 40 ms
+    gate_thickness: 2.5 mm
+  expect:
+    no_warnings: true
+    results:
+      area:
+        value: 187.5
+        unit: mm**2
+        rel_tol: 1.0e-06
+      flow:
+        value: 7.5
+        unit: L/s
+        rel_tol: 1.0e-06
+      gate_length:
+        value: 75.0
+        unit: mm
+        rel_tol: 1.0e-06
+      metal_path:
+        value: 1.6
+        unit: m
+        rel_tol: 1.0e-06
+      time:
+        value: 40.0
+        unit: ms
+        rel_tol: 1.0e-06
+- id: Y-7101-V2
+  title: Time of a given gate
+  kind: hand_calculation
+  source: '150 cm³ through 100 mm² at 50 m/s: 1.5 m of metal take 30 ms.'
+  inputs:
+    metal_volume: 150 cm**3
+    gate_speed: 50 m/s
+    gate_area: 100 mm**2
+  expect:
+    no_warnings: true
+    results:
+      time:
+        value: 30.0
+        unit: ms
+        rel_tol: 1.0e-06
+      flow:
+        value: 5.0
+        unit: L/s
+        rel_tol: 1.0e-06
+      area:
+        value: 100.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+      gate_length:
+        value: 0.0
+        unit: mm
+        abs_tol: 1.0e-06
+- id: Y-7101-B1
+  title: Gate as thick as long
+  kind: boundary
+  source: A square gate of 10 mm.
+  inputs:
+    metal_volume: 100 cm**3
+    gate_speed: 20 m/s
+    fill_time: 50 ms
+    gate_thickness: 10 mm
+  expect:
+    no_warnings: true
+    results:
+      area:
+        value: 100.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+      gate_length:
+        value: 10.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: Y-7101-R1
+  title: Time and area
+  kind: reject
+  source: Only one can be given.
+  inputs:
+    metal_volume: 300 cm**3
+    gate_speed: 40 m/s
+    fill_time: 40 ms
+    gate_area: 100 mm**2
+  expect_error: invalid_value
+- id: Y-7101-R2
+  title: No speed
+  kind: reject
+  source: 0 m/s.
+  inputs:
+    metal_volume: 300 cm**3
+    gate_speed: 0 m/s
+    fill_time: 40 ms
+  expect_error: out_of_scope

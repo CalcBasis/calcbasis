@@ -1,0 +1,14 @@
+---
+/** A thin sleeve pressed out by oil. Slots: d (clamping diameter), s (wall), l (length), p (oil), X (clearance). */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 460 236" role="img" aria-label="Oil under a thin sleeve presses it out against the bore of the part.">
+  <Defs />
+  <path d="M90 20 H350 V56 H90 Z" fill="url(#hatch)" stroke="#14232b" stroke-width="2" /><path d="M60 66 H380 V210 H60 Z" fill="#dde3e6" stroke="#14232b" stroke-width="2" /><path d="M110 80 H330 V98 H110 Z" fill="#8fbcd2" stroke="#2f6f8f" /><path d="M30 210 H440" stroke="#9aa7ac" stroke-dasharray="14 4 3 4" /><g stroke="#2f6f8f" stroke-width="1.5" fill="none"><line x1="130" y1="96" x2="130" y2="83" marker-end="url(#ah)" /><line x1="168" y1="96" x2="168" y2="83" marker-end="url(#ah)" /><line x1="206" y1="96" x2="206" y2="83" marker-end="url(#ah)" /><line x1="244" y1="96" x2="244" y2="83" marker-end="url(#ah)" /><line x1="282" y1="96" x2="282" y2="83" marker-end="url(#ah)" /><line x1="320" y1="96" x2="320" y2="83" marker-end="url(#ah)" /></g>
+  <g stroke="#3a4a52" stroke-width="1" fill="none"><path d="M110 102 V136 M330 102 V136" /><line x1="112" y1="128" x2="328" y2="128" marker-start="url(#ah)" marker-end="url(#ah)" /><line x1="84" y1="67" x2="84" y2="209" marker-start="url(#ah)" marker-end="url(#ah)" />{l.X && <g><path d="M350 56 H420 M380 66 H420" /><path d="M408 34 V54" marker-end="url(#ah)" /><path d="M408 90 V68" marker-end="url(#ah)" /></g>}</g>
+  <g class="sym"><Sym s={l.p} x={344} y={95} /><Sym s={l.l} x={220} y={146} anchor="middle" /><Sym s={l.d} x={94} y={160} /><Sym s={l.X} x={418} y={66} /></g>
+  <g class="note"><text x="220" y="42" text-anchor="middle">part</text><text x="220" y="184" text-anchor="middle">body</text><text x="436" y="226" text-anchor="end">axis</text></g>
+</svg>

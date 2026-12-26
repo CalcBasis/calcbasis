@@ -1,0 +1,94 @@
+calculation: mechanical/U-7002
+cases:
+- id: U-7002-V1
+  title: Water and air, even bubbling at 0.01 m/s
+  kind: hand_calculation
+  source: Equations 37 and 38 of the review put to numbers; about 0.02 m/s, the lower end of the range that the review names.
+  inputs:
+    gas_velocity: 0.01 m/s
+    column_diameter: 0.24 m
+    clear_height: 1.2 m
+    opening: 4 mm
+    liquid_density: 998 kg/m**3
+    liquid_viscosity: 1.0 mPa*s
+    surface_tension: 72 mN/m
+  expect:
+    no_warnings: true
+    results:
+      swarm_velocity:
+        value: 0.408417902
+        unit: m/s
+        rel_tol: 1.0e-06
+      transition_velocity:
+        value: 0.0608323796
+        unit: m/s
+        rel_tol: 1.0e-06
+      holdup:
+        value: 0.024484725
+        unit: '1'
+        rel_tol: 1.0e-06
+      holdup_transition:
+        value: 0.148946409
+        unit: '1'
+        rel_tol: 1.0e-06
+      diameter_number:
+        value: 88.4319794
+        unit: '1'
+        rel_tol: 1.0e-06
+      aspect_ratio:
+        value: 5.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: U-7002-V2
+  title: Same column at 0.1 m/s
+  kind: hand_calculation
+  source: Far above the transition.
+  inputs:
+    gas_velocity: 0.1 m/s
+    column_diameter: 0.24 m
+    clear_height: 1.2 m
+    opening: 4 mm
+    liquid_density: 998 kg/m**3
+    liquid_viscosity: 1.0 mPa*s
+    surface_tension: 72 mN/m
+  expect:
+    warnings:
+    - churning
+    results:
+      velocity_ratio:
+        value: 1.64386139
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: U-7002-B1
+  title: Column of 0.1 m
+  kind: boundary
+  source: Below the number 52 the column is narrow.
+  inputs:
+    gas_velocity: 0.001 m/s
+    column_diameter: 0.1 m
+    clear_height: 1 m
+    opening: 4 mm
+    liquid_density: 998 kg/m**3
+    liquid_viscosity: 1.0 mPa*s
+    surface_tension: 72 mN/m
+  expect:
+    warnings:
+    - narrow_column
+    results:
+      diameter_number:
+        value: 36.8466581
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: U-7002-R1
+  title: Very viscous liquid
+  kind: reject
+  source: 'The exponential vanishes: the correlation does not hold.'
+  inputs:
+    gas_velocity: 0.01 m/s
+    column_diameter: 0.24 m
+    clear_height: 1.2 m
+    opening: 4 mm
+    liquid_density: 1200 kg/m**3
+    liquid_viscosity: 100 mPa*s
+    surface_tension: 65 mN/m
+  expect_error: out_of_scope

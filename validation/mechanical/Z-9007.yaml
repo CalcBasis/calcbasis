@@ -1,0 +1,147 @@
+calculation: mechanical/Z-9007
+cases:
+- id: Z-9007-V1
+  title: Reclaimer for coal with 8 buckets of 500 L
+  kind: hand_calculation
+  source: 48 discharges a minute give 1440 m³/h, by 1.5 for the design.
+  inputs:
+    bucket_volume: 500 L
+    buckets: 8
+    wheel_speed: 6 rpm
+    wheel_diameter: 6 m
+    bulk_density: 900 kg/m**3
+    motor_power: 90 kW
+    efficiency: 0.9
+    lift_height: 4 m
+  expect:
+    no_warnings: true
+    results:
+      discharges:
+        value: 48.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      nominal_flow:
+        value: 1440.0
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      design_flow:
+        value: 2160.0
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      design_mass_flow:
+        value: 1944.0
+        unit: t/h
+        rel_tol: 1.0e-06
+      cutting_speed:
+        value: 1.88495559
+        unit: m/s
+        rel_tol: 1.0e-06
+      lifting_power:
+        value: 21.182364
+        unit: kW
+        rel_tol: 1.0e-06
+      digging_force:
+        value: 31.7342415
+        unit: kN
+        rel_tol: 1.0e-06
+      lateral_force:
+        value: 9.52027245
+        unit: kN
+        rel_tol: 1.0e-06
+      specific_cut:
+        value: 0.02769335
+        unit: kWh/m**3
+        rel_tol: 1.0e-06
+      wheel_load:
+        value: 900.0
+        unit: kg
+        rel_tol: 1.0e-06
+      dirt_mass:
+        value: 1272.34502
+        unit: kg
+        rel_tol: 1.0e-06
+- id: Z-9007-V2
+  title: Flow limited to the nominal filling, no lift
+  kind: cross_check
+  source: 'All the power goes into digging: torque over radius gives the same force.'
+  inputs:
+    bucket_volume: 500 L
+    buckets: 8
+    wheel_speed: 6 rpm
+    wheel_diameter: 6 m
+    bulk_density: 900 kg/m**3
+    motor_power: 90 kW
+    efficiency: 0.9
+    lift_height: 0 m
+    fill_factor: 1
+  expect:
+    no_warnings: true
+    results:
+      design_flow:
+        value: 1440.0
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      lifting_power:
+        value: 0.0
+        unit: kW
+        abs_tol: 1.0e-06
+      digging_force:
+        value: 42.9718346
+        unit: kN
+        rel_tol: 1.0e-06
+- id: Z-9007-B1
+  title: Motor too small to lift
+  kind: boundary
+  source: 15 kW against 21 kW.
+  inputs:
+    bucket_volume: 500 L
+    buckets: 8
+    wheel_speed: 6 rpm
+    wheel_diameter: 6 m
+    bulk_density: 900 kg/m**3
+    motor_power: 15 kW
+    efficiency: 0.9
+    lift_height: 4 m
+  expect:
+    warnings:
+    - motor_too_small
+    results:
+      lifting_power:
+        value: 21.182364
+        unit: kW
+        rel_tol: 1.0e-06
+- id: Z-9007-B2
+  title: Wheel too fast to empty
+  kind: boundary
+  source: 1 % above the speed at which the material no longer falls out at the top.
+  inputs:
+    bucket_volume: 500 L
+    buckets: 8
+    wheel_speed: 17.4378310757 rpm
+    wheel_diameter: 6 m
+    bulk_density: 900 kg/m**3
+    motor_power: 500 kW
+    efficiency: 0.9
+    lift_height: 4 m
+  expect:
+    warnings:
+    - no_emptying
+    results:
+      cutting_speed:
+        value: 5.4782562
+        unit: m/s
+        rel_tol: 1.0e-06
+- id: Z-9007-R1
+  title: Half a bucket
+  kind: reject
+  source: The number of buckets must be whole.
+  inputs:
+    bucket_volume: 500 L
+    buckets: 7.5
+    wheel_speed: 6 rpm
+    wheel_diameter: 6 m
+    bulk_density: 900 kg/m**3
+    motor_power: 90 kW
+    efficiency: 0.9
+    lift_height: 4 m
+  expect_error: out_of_scope

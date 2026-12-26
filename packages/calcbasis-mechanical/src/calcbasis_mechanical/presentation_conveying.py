@@ -104,6 +104,29 @@ CONVEYING_GROUPS = {
             "top chains, also through curves."
         ),
     },
+    "conveyor-structures": {
+        "name": "Conveyor supports, galleries and safety",
+        "name_zh": "输送机机架、栈桥与安全",
+        "description": (
+            "Stringers, head frames, gallery loads, wind on the belt, and pull cords and stopping distance."
+        ),
+    },
+    "light-belt-conveyors": {
+        "name": "Light belts for unit goods and bulk goods",
+        "name_zh": "轻型输送带（件货与散料）",
+        "description": (
+            "Effective pull, belt choice, tensioning, shaft loads and power of thin fabric belts on "
+            "slider beds and rollers."
+        ),
+    },
+    "stockyard-machines": {
+        "name": "Stackers and reclaimers",
+        "name_zh": "堆料机与取料机",
+        "description": (
+            "Travel speed and layers of a stacker, capacity and digging force of a bucket wheel, and "
+            "stability of yard machines."
+        ),
+    },
 }
 
 CONVEYING_SYMBOLS = {
@@ -151,6 +174,50 @@ CONVEYING = {
             r"P_H = \frac{Q\, g\, H}{3600}, \quad P_F = \frac{f_t\, Q\, g\, L_h}{3600}",
             r"P_t = P_H + P_F, \quad e_t = \frac{P_t}{Q}, \quad e_{tk} = \frac{e_t}{L_h}",
             r"\eta = \frac{P_t}{P_m}",
+        ],
+    },
+    "mechanical/Z-1105": {
+        "group": "bulk-handling-basics",
+        "slug": "z-1105-conveyor-start-stop-sequence",
+        "featured_case": "Z-1105-V1",
+        "guidance": (
+            "Start from the discharge end and stop from the feed end. For an emergency stop the stopping "
+            "times should fall in the direction against the flow: a long uphill belt that feeds a slowly "
+            "stopping belt is safe, the reverse blocks the chute."
+        ),
+        "formulas_latex": [
+            r"t_{start} = \sum_i t_{a,i} + (n - 1)\, t_d, \quad t_{clear} = \sum_i \frac{L_i}{v_i}",
+            r"m_s = \max_i \frac{Q\, (t_{s,i} - t_{s,i+1})}{7.2}",
+            r"t_{max} = t_{s,k+1} + \frac{7.2\, m_r}{Q}",
+        ],
+    },
+    "mechanical/Z-1106": {
+        "group": "bulk-handling-basics",
+        "slug": "z-1106-conveying-line-availability",
+        "featured_case": "Z-1106-V1",
+        "guidance": (
+            "Use this to compare a spare line, a stronger machine or a surge bin. Ten machines of 98 % in "
+            "series run together only 82 % of the time. The gap between the two mean flows is what "
+            "buffers can win at most."
+        ),
+        "formulas_latex": [
+            r"P(q) = \prod_i P(k_i\, Q_i \ge q)",
+            r"Q_m = \sum_j (q_j - q_{j-1})\, P(q_j)",
+            r"Q_b = \min_i (n_i\, A_i\, Q_i)",
+        ],
+    },
+    "mechanical/Z-1107": {
+        "group": "bulk-handling-basics",
+        "slug": "z-1107-surge-bin-volume",
+        "featured_case": "Z-1107-V1",
+        "guidance": (
+            "Take stops that occur often, not the longest one ever. Give the greatest flows of both "
+            "lines: without spare capacity a bin helps only once."
+        ),
+        "formulas_latex": [
+            r"V_1 = \frac{Q_2\, t_1}{\rho}, \quad V_2 = \frac{Q_1\, t_2}{\rho}",
+            r"V = \frac{V_1 + V_2}{\varphi}, \quad z = \frac{V_1}{V_1 + V_2}",
+            r"t_r = \frac{Q_2\, t_1}{Q_{1max} - Q_2}, \quad t_d = \frac{Q_1\, t_2}{Q_{2max} - Q_1}",
         ],
     },
     "mechanical/Z-2001": {
@@ -291,6 +358,36 @@ CONVEYING = {
             r"P_N = k\, |P_M|, \quad E_a = \frac{P_M\, t_a}{\eta_m}, \quad e = \frac{P_M}{\eta_m\, Q\, L}",
         ],
     },
+    "mechanical/Z-2208": {
+        "group": "belt-conveyor-power",
+        "slug": "z-2208-variable-belt-speed-energy",
+        "featured_case": "Z-2208-V1",
+        "guidance": (
+            "Only the friction of belt and idlers is saved, never the lift: long level belts that often "
+            "run half empty gain most. If empty running makes up many hours, stopping the belt saves more "
+            "than slowing it."
+        ),
+        "formulas_latex": [
+            r"v_j = \max\left( v_{min},\ v_N \frac{Q_j}{Q_N} \right)",
+            r"P_j(v) = \left[ C f L g \left( m_0 + \frac{Q_j}{3.6\, v} \right) + 1000\, F_S \right] v + \frac{Q_j\, g H}{3.6}",
+            r"E_1 = \sum_j \frac{h_j P_j(v_N)}{\eta_1}, \quad E_2 = \sum_j \frac{h_j P_j(v_j)}{\eta_2}",
+        ],
+    },
+    "mechanical/Z-2209": {
+        "group": "belt-conveyor-power",
+        "slug": "z-2209-belt-friction-from-power",
+        "featured_case": "Z-2209-V1",
+        "guidance": (
+            "Measure once empty and once loaded. The friction of a healthy conveyor stays the same over "
+            "the years; a slow rise points to rollers and alignment. Use the value for the next design "
+            "instead of a book value."
+        ),
+        "formulas_latex": [
+            r"F_U = \frac{P_e\, \eta}{v}",
+            r"f = \frac{F_U - q_G\, H\, g - F_S}{C\, L\, g\, [q_{RO} + q_{RU} + (2\, q_B + q_G) \cos\delta]}",
+            r"w_t = \frac{P_e}{Q}, \quad W_a = P_e\, t_a",
+        ],
+    },
     "mechanical/Z-3001": {
         "group": "belt-conveyor-tension",
         "slug": "z-3001-belt-tension-slip-sag",
@@ -305,6 +402,36 @@ CONVEYING = {
             r"T_1 = T_E + T_2, \quad T_{1s} = \xi\, T_E + T_2",
             r"T_c = \frac{P_c (m_B + m_G) g}{8 S}, \quad T_r = \frac{P_r\, m_B\, g}{8 S}",
             r"r_s = \frac{T_{2u} (e^{\mu \varphi} - 1)}{\xi\, T_E}, \quad k_N = \frac{S_F\, T_1}{B}",
+        ],
+    },
+    "mechanical/Z-3006": {
+        "group": "belt-conveyor-tension",
+        "slug": "z-3006-two-drive-pulley-tensions",
+        "featured_case": "Z-3006-V1",
+        "guidance": (
+            "Use this when one drive pulley would need too much take-up tension. Real drives come in "
+            "steps such as 1:1 or 2:1. Compare the needed tension at that share with the one at the best "
+            "share."
+        ),
+        "formulas_latex": [
+            r"T_2 \ge \frac{F_2}{e^{\mu_2 \alpha_2} - 1}",
+            r"T_m = T_2 + F_2 \ge \frac{F_1}{e^{\mu_1 \alpha_1} - 1}",
+            r"k_{opt} = \frac{e_2 (e_1 - 1)}{e_1 e_2 - 1}, \quad T_{2opt} = \frac{p\, F_U}{e_1 e_2 - 1}, \quad e_i = e^{\mu_i \alpha_i}",
+        ],
+    },
+    "mechanical/Z-3009": {
+        "group": "belt-conveyor-tension",
+        "slug": "z-3009-two-motor-load-sharing",
+        "featured_case": "Z-3009-V1",
+        "guidance": (
+            "Use this to judge worn lagging on one of two pulleys. Motors with little slip react "
+            "strongly: with 1 % slip, 0.5 % of diameter shifts about half the rated load. More slip evens "
+            "the loads out."
+        ),
+        "formulas_latex": [
+            r"v_{0i} = \frac{\pi\, D_i\, n_0}{60\, i}",
+            r"F_i = \frac{F_{Ni}}{s_i} \left( 1 - \frac{v}{v_{0i}} \right), \quad F_{Ni} = \frac{\eta\, P_i}{v_{0i} (1 - s_i)}",
+            r"F_1 + F_2 = F_U",
         ],
     },
     "mechanical/Z-3101": {
@@ -395,6 +522,51 @@ CONVEYING = {
             r"r_r = \frac{R_{SL}}{k_f R_f}",
         ],
     },
+    "mechanical/Z-3110": {
+        "group": "belt-conveyor-motion",
+        "slug": "z-3110-flywheel-coasting-time",
+        "featured_case": "Z-3110-V1",
+        "guidance": (
+            "A flywheel on the fast shaft helps when a belt stops sooner than the one before it, or when "
+            "a sudden stop makes the belt go slack. Put it on the motor shaft: the inertia needed falls "
+            "with the square of the speed."
+        ),
+        "formulas_latex": [
+            r"t_0 = \frac{m\, v}{F_r}, \quad t_c = \frac{(m + m_f)\, v}{F_r}, \quad s_c = \frac{v\, t_c}{2}",
+            r"m_f = \frac{J_f}{1000} \left( \frac{\pi n}{30\, v} \right)^2",
+            r"M_f = \frac{8\, J_f}{D_f^2}, \quad t_A = \frac{(m + m_f)\, v}{F_A - F_r}",
+        ],
+    },
+    "mechanical/Z-3111": {
+        "group": "belt-conveyor-motion",
+        "slug": "z-3111-soft-start-ramp",
+        "featured_case": "Z-3111-V1",
+        "guidance": (
+            "Use this to set a converter or controlled coupling. Smooth ramps have a higher peak than a "
+            "straight one of the same time, so they must be longer. A trapezoid with a rounding share of "
+            "0.2 is a fair middle."
+        ),
+        "formulas_latex": [
+            r"a_{max} = k_a \frac{V}{T}, \quad s = \frac{V\, T}{2}",
+            r"k_a = 1,\ 2,\ \frac{\pi}{2},\ \frac{1}{1 - r}",
+            r"j_{max} = \frac{4\, V}{T^2},\ \frac{\pi^2\, V}{2\, T^2},\ \frac{V}{r (1 - r)\, T^2}",
+        ],
+    },
+    "mechanical/Z-3201": {
+        "group": "belt-conveyor-motion",
+        "slug": "z-3201-belt-stress-wave",
+        "featured_case": "Z-3201-V1",
+        "guidance": (
+            "Use this to see if a long conveyor starts as a rigid body or as a spring. Make the ramp "
+            "several times longer than the time once around. The jump in tension shows what a sudden stop "
+            "or a slipping brake can do."
+        ),
+        "formulas_latex": [
+            r"c = \sqrt{\frac{E\, B}{q}}, \quad q_o = q_B + q_G + q_{RO}, \quad q_u = q_B + q_{RU}",
+            r"t = \frac{L}{c}, \quad t_w = t_o + t_u",
+            r"dT = q\, c\, dv",
+        ],
+    },
     "mechanical/Z-3301": {
         "group": "belt-conveyor-motion",
         "slug": "z-3301-belt-concave-curve-radius",
@@ -440,6 +612,23 @@ CONVEYING = {
             r"h_t = \frac{B \sin\lambda}{3}, \quad y = h_t \;\text{ or }\; y = \tfrac{2}{3} h_t",
             r"\Delta T = k(r_T)\, T_m, \quad r_T = \frac{T_t}{T_m}",
             r"x = 0.707\, y \sqrt{\frac{E}{\Delta T}}, \quad \Delta T_b = \frac{E\, y^2}{2 x_b^2}",
+        ],
+    },
+    "mechanical/Z-3401": {
+        "group": "belt-conveyor-motion",
+        "slug": "z-3401-belt-horizontal-curve-radius",
+        "featured_case": "Z-3401-V1",
+        "guidance": (
+            "The empty belt at full starting pull often decides, because its weight is small while the "
+            "pull stays high. Bank more for the empty belt and tilt the rolls for the loaded one."
+        ),
+        "formulas_latex": [
+            r"F_T = \frac{1000\, T\, l}{R}, \quad R_{min} = \frac{1000\, T\, l}{F_H}",
+            r"b_{i,o} = \frac{B - b_c}{2} \pm e, \quad G = g (m_B + m_M)\, l \cos\alpha",
+            r"F_G = \frac{G}{B} \left[ b_i \sin(\lambda + \beta) \cos\lambda + b_c \sin\beta - b_o \sin(\lambda - \beta) \cos\lambda \right]",
+            r"F_{i,o} = f_v\, \mu_{i,o}\, G\, \frac{b_{i,o}}{B} \cos(\lambda \pm \beta) \cos\lambda",
+            r"F_c = \frac{f_v\, \mu_c\, G}{B} \left[ b_c \cos\beta + b_i \sin(\lambda + \beta) \sin\lambda + b_o \sin(\lambda - \beta) \sin\lambda \right]",
+            r"F_H = F_G + F_i + F_c - F_o, \quad F_H(e_s) = F_T",
         ],
     },
     "mechanical/Z-4001": {
@@ -502,6 +691,40 @@ CONVEYING = {
             r"D_e = D - 2\, C, \quad \varepsilon = \frac{2\, C}{D_e}",
         ],
     },
+    "mechanical/Z-4105": {
+        "group": "belt-conveyor-parts",
+        "slug": "z-4105-conveyor-pulley-shaft",
+        "featured_case": "Z-4105-V1",
+        "guidance": (
+            "On wide pulleys the slope at the hubs, not the stress, often sets the shaft diameter, "
+            "because it bends the end discs once per turn. Bringing the bearings closer to the hubs "
+            "lowers stress and slope at once."
+        ),
+        "formulas_latex": [
+            r"a = \frac{L - c}{2}, \quad M = \frac{F a}{2000}, \quad \sigma_b = \frac{32\, M}{\pi d^3}, \quad \tau = \frac{16\, T}{\pi d^3}",
+            r"\sigma_v = \sqrt{\sigma_b^2 + 3\, \tau^2}",
+            r"\theta = \frac{M c}{2\, E I}, \quad I = \frac{\pi d^4}{64}",
+            r"\theta_L = \theta + \frac{F a^2}{4\, E I_L}",
+            r"y_h = \theta\, a + \frac{F a^3}{6\, E I_L}, \quad y_m = y_h + \frac{\theta\, c}{4}",
+        ],
+    },
+    "mechanical/Z-4107": {
+        "group": "belt-conveyor-parts",
+        "slug": "z-4107-pulley-end-disc-bending",
+        "featured_case": "Z-4107-V1",
+        "guidance": (
+            "Discs fail by fatigue, because the bending turns once per turn of the pulley. A thicker "
+            "shaft relieves the disc; a thicker disc draws more moment to itself and gains less than "
+            "expected."
+        ),
+        "formulas_latex": [
+            r"M_0 = \frac{F a}{2}, \quad \theta = \frac{M_0}{c_d + \dfrac{2 E I}{b}}, \quad \theta_0 = \frac{M_0 b}{2 E I}, \quad I = \frac{\pi d^4}{64}",
+            r"c_d = \frac{4 \pi K}{\ln\frac{1}{\kappa} - \frac{1 - \kappa^2}{1 + \kappa^2}}, \quad K = \frac{E t^3}{12 (1 - \nu^2)}, \quad \kappa = \frac{D_h}{D_i}",
+            r"M_d = c_d\, \theta, \quad M_i = M_0 - M_d, \quad k_d = \frac{M_d}{M_0}",
+            r"\sigma_d = \frac{6\, M_d (1 - \kappa^2)}{\pi D_h t^2 (1 + \kappa^2)}, \quad \sigma_r = \kappa\, \sigma_d",
+            r"\theta_B = \theta + \frac{F a^2}{4 E I}, \quad \tau_d = \frac{2\, T}{\pi D_h^2 t}, \quad u = \frac{2\, \sigma_d}{\sigma_R}",
+        ],
+    },
     "mechanical/Z-4111": {
         "group": "belt-conveyor-parts",
         "slug": "z-4111-pulley-pressure-lagging-shear",
@@ -530,6 +753,19 @@ CONVEYING = {
             r"L_v = (n - 1)\, l_s, \quad L_s = L_v + B \tan\beta",
             r"k_u = \frac{n - 1}{n}, \quad F_s = k_u\, S_T\, B",
             r"S = \frac{F_s}{T}, \quad \tau = \frac{T}{n\, B\, l_s}",
+        ],
+    },
+    "mechanical/Z-4207": {
+        "group": "belt-conveyor-parts",
+        "slug": "z-4207-conveyor-belt-mass-thickness",
+        "featured_case": "Z-4207-V1",
+        "guidance": (
+            "Use this when only the build of a belt is known. The mass per metre goes into resistance, "
+            "sag and starting. Worn covers make a belt lighter, but design with the new one."
+        ),
+        "formulas_latex": [
+            r"m_a = m_k + \frac{\rho_c (t_1 + t_2)}{1000}",
+            r"q_B = \frac{m_a B}{1000}, \quad t = t_k + t_1 + t_2",
         ],
     },
     "mechanical/Z-4209": {
@@ -561,6 +797,21 @@ CONVEYING = {
             r"L_o = L + n_s\, L_v + L_e",
         ],
     },
+    "mechanical/Z-4211": {
+        "group": "belt-conveyor-parts",
+        "slug": "z-4211-belt-cover-wear-life",
+        "featured_case": "Z-4211-V1",
+        "guidance": (
+            "Measure across the width with an ultrasonic gauge and use the lowest reading. Order the new "
+            "belt when the years left come near the delivery time."
+        ),
+        "formulas_latex": [
+            r"w = 10^6\, \frac{t_0 - t_1}{M_1}",
+            r"M_r = 10^6\, \frac{t_1 - t_{min}}{w}, \quad a_r = \frac{M_r}{M_a}, \quad M_g = 10^6\, \frac{t_0 - t_{min}}{w}",
+            r"n_B = \frac{3600\, M_1 v}{Q\, L_B}, \quad w_n = 1000\, \frac{t_0 - t_1}{n_B}",
+            r"M_2 = M_g\, k_q\, \frac{L_2}{L_B}",
+        ],
+    },
     "mechanical/Z-4301": {
         "group": "belt-conveyor-parts",
         "slug": "z-4301-belt-take-up-weight",
@@ -575,6 +826,38 @@ CONVEYING = {
             r"S_r = \frac{F_u - m_w g + F_f}{i_r}, \quad m_{cw} = \frac{S_r}{g}",
             r"\Delta L = \varepsilon_B L_B, \quad L_r = 0.3\,\mathrm{m} + 0.005\, L_B",
             r"s_u = \frac{\Delta L + L_r + L_s}{2}",
+        ],
+    },
+    "mechanical/Z-4303": {
+        "group": "belt-conveyor-parts",
+        "slug": "z-4303-screw-take-up-force",
+        "featured_case": "Z-4303-V1",
+        "guidance": (
+            "Arrange the screws so that they are pulled, not pushed. Set the belt pull for the most "
+            "tensioned state, which is a start with a cold, freshly tensioned belt."
+        ),
+        "formulas_latex": [
+            r"F_1 = \frac{F_T + F_g}{z}",
+            r"T_a = T_g + F_1 \frac{\mu_c d_c}{2}, \quad T_g = F_1 \frac{d_2}{2} \tan(\varphi + \rho)",
+            r" \tan\varphi = \frac{P}{\pi d_2}, \quad \tan\rho = \frac{\mu}{\cos\beta}",
+            r"\sigma_v = \sqrt{\sigma^2 + 3\, \tau^2}, \quad \sigma = \frac{4\, F_1}{\pi d_3^2}, \quad \tau = \frac{16\, T_g}{\pi d_3^3}",
+            r"F_k = \frac{\pi^3 E d_3^4}{64\, l_k^2}\ \text{or}\ A R_e \left( 1 - \frac{\lambda^2}{2\, \lambda_g^2} \right)",
+        ],
+    },
+    "mechanical/Z-4304": {
+        "group": "belt-conveyor-parts",
+        "slug": "z-4304-winch-take-up-rope",
+        "featured_case": "Z-4304-V1",
+        "guidance": (
+            "Friction makes the belt tension differ between tensioning and paying out, so a load cell in "
+            "the rope near the winch reads too high or too low. Put it at the fixed end or between "
+            "carriage and rope."
+        ),
+        "formulas_latex": [
+            r"S_0 = \frac{F_T}{i}, \quad S_z = \frac{F_T + F_g}{i\, \eta_f}",
+            r"\eta_f = \eta_s^{n_s} \frac{1 - \eta_s^i}{i\, (1 - \eta_s)}",
+            r"S_n = (F_T - F_g)\, \eta_s^{n_s + i - 1}\, \frac{1 - \eta_s}{1 - \eta_s^i}",
+            r"T_D = \frac{S_z D}{2000}, \quad P = \frac{S_z\, i\, v_c}{60\, \eta_w}",
         ],
     },
     "mechanical/Z-4401": {
@@ -593,6 +876,23 @@ CONVEYING = {
             r"r_u = r + H_1, \quad V_u = V\, \frac{r_u}{r}",
         ],
     },
+    "mechanical/Z-4403": {
+        "group": "belt-conveyor-parts",
+        "slug": "z-4403-impact-plate-rebound-landing",
+        "featured_case": "Z-4403-V1",
+        "guidance": (
+            "Set the plate so that the stream hits it in its upper half at full and at low speed, and so "
+            "that the landing lies in the middle of the next belt. For cross belts take the landing "
+            "distance across the belt."
+        ),
+        "formulas_latex": [
+            r"\cos\varphi_1 = \min\left( 1, \frac{v^2}{g R} \right), \quad x_2 = d_1 - R \sin\varphi_1, \quad t_2 = \frac{x_2}{v \cos\varphi_1}",
+            r"y_2 = v \sin\varphi_1\, t_2 + \frac{g\, t_2^2}{2}, \quad h_2 = H - R (1 - \cos\varphi_1) - y_2",
+            r"v_2 = \sqrt{v_x^2 + v_y^2}, \quad \tan\varphi_2 = \frac{v_x}{v_y}, \quad v_r = \sqrt{(\varepsilon v_x)^2 + v_y^2}",
+            r"v_{3y} = \sqrt{v_y^2 + 2 g h_2}, \quad x_3 = \varepsilon v_x \frac{v_{3y} - v_y}{g}",
+            r"F_P = \frac{Q}{3.6} (1 + \varepsilon) v_x, \quad P_n = \frac{Q}{3600}\, v_n (v_n + \varepsilon v_x)",
+        ],
+    },
     "mechanical/Z-4404": {
         "group": "chutes-stockpiles",
         "slug": "z-4404-chute-flow-speed",
@@ -606,6 +906,22 @@ CONVEYING = {
             r"h = \frac{Q}{\rho\, b\, v}",
             r"v\, \frac{dv}{ds} = g \left( \sin\theta - \mu \cos\theta \left( 1 + \frac{K h}{b} \right) \right)",
             r"M = Q\, t, \quad P_f = Q \left( g L \sin\theta - \frac{v_e^2 - v_0^2}{2} \right)",
+        ],
+    },
+    "mechanical/Z-4405": {
+        "group": "chutes-stockpiles",
+        "slug": "z-4405-curved-chute-stream-speed",
+        "featured_case": "Z-4405-V1",
+        "guidance": (
+            "End the chute where the level part of the speed meets the belt speed and the vertical part "
+            "is still small. If the stream slows on the last degrees, cut the chute off earlier."
+        ),
+        "formulas_latex": [
+            r"\frac{dv}{d\theta} = \frac{R}{v} \left[ g \cos\theta - \mu_E \left( g \sin\theta + \frac{v^2}{R} \right) \right] - \beta_v R",
+            r"\mu_E = \mu \left[ 1 + k_{E0} \frac{H}{B} (1 + C v^2) \right], \quad v H = v_0 H_0",
+            r"v_s^2 = K(\theta_e) + e^{-2 \mu (\theta_e - \theta_0)} \left( v_0^2 - K(\theta_0) \right)",
+            r"K(\theta) = \frac{2 g R \left[ (1 - 2\mu^2) \sin\theta + 3 \mu \cos\theta \right]}{1 + 4 \mu^2}",
+            r"p_e = \frac{\rho\, H_e}{1000} \left( g \sin\theta_e + \frac{v_e^2}{R} \right)",
         ],
     },
     "mechanical/Z-4406": {
@@ -635,6 +951,176 @@ CONVEYING = {
             r"A_s = \frac{Q}{\rho\, v}, \quad \varphi = \frac{A_s}{b\, d}",
             r"A_n = \frac{A_s}{\varphi_a}, \quad d_n = \frac{A_n}{b}",
             r"Q_b = \frac{Q}{\varphi}, \quad b_{min} = k\, a",
+        ],
+    },
+    "mechanical/Z-4411": {
+        "group": "chutes-stockpiles",
+        "slug": "z-4411-spiral-chute-load-speed",
+        "featured_case": "Z-4411-V1",
+        "guidance": (
+            "On a spiral the guard friction limits the speed by itself, unlike on a straight chute. "
+            "Choose the slope so that the roughest load still slides and the smoothest one stays below "
+            "the speed that the exit can take."
+        ),
+        "formulas_latex": [
+            r"v_f = \sqrt{\frac{g R (\sin\alpha - \mu \cos\alpha)}{\mu_g \cos^2\alpha}}",
+            r"v_1^2 = v_f^2 + (v_0^2 - v_f^2)\, e^{-2 \mu_g \cos^2\alpha\, s / R}, \quad s = \frac{H}{\sin\alpha}",
+            r"n = \frac{H}{2 \pi R \tan\alpha}, \quad k_g = \frac{v_1^2 \cos^2\alpha}{g R}",
+            r"v_K = \sqrt{\frac{g R\, b}{2\, h_S \cos\alpha}}",
+        ],
+    },
+    "mechanical/Z-4505": {
+        "group": "belt-conveyor-parts",
+        "slug": "z-4505-tramp-metal-detector-distance",
+        "featured_case": "Z-4505-V1",
+        "guidance": (
+            "Belts that must be stopped need long distances. A gate at the head pulley needs far less, "
+            "but loses material. Test the chain with a marked piece of metal at full flow."
+        ),
+        "formulas_latex": [
+            r"L_{min} = v \left( t_1 + t_2 + \frac{t_3}{2} \right) + e",
+            r"L_{min} = v\, (t_1 + t_2 + t_3) + e",
+            r"t_o = \frac{2\, e}{v}, \quad m_1 = \frac{Q\, (t_o + t_3)}{3.6}",
+        ],
+    },
+    "mechanical/Z-4506": {
+        "group": "belt-conveyor-parts",
+        "slug": "z-4506-belt-scale-weigh-span",
+        "featured_case": "Z-4506-V1",
+        "guidance": (
+            "Place the scale where the tension is low and even, near the tail and away from the loading "
+            "point. More weighed idlers help twice: more load, and the same force from the tension."
+        ),
+        "formulas_latex": [
+            r"q_G = \frac{Q}{3.6\, v}, \quad L_w = \frac{n\, a}{1000}, \quad F_m = q_G\, L_w\, g \cos\delta",
+            r"F_e = \frac{2000\, T\, d_h}{a}, \quad e_h = 100\, \frac{F_e}{F_m}",
+            r"e_s = 100 \left( \frac{\cos(\delta - e_\delta)}{\cos\delta} - 1 \right), \quad e_g = \sqrt{e_h^2 + e_v^2 + e_s^2}",
+            r"M_t = \frac{d_t}{e_{zul}}, \quad t_t = \max\left( \frac{60\, M_t}{Q},\ \frac{L_B}{60\, v} \right)",
+        ],
+    },
+    "mechanical/Z-5002": {
+        "group": "belt-conveyor-parts",
+        "slug": "z-5002-pipe-conveyor-capacity",
+        "featured_case": "Z-5002-V1",
+        "guidance": (
+            "Use this for a first size of an enclosed belt. Too much filling presses the lap open. "
+            "Compare the width with a normal trough conveyor of the same flow: the tube needs a much "
+            "wider belt."
+        ),
+        "formulas_latex": [
+            r"A = \varphi \frac{\pi d^2}{4}, \quad Q = 3.6\, A\, v\, \rho",
+            r"B = \pi (d + t) + l_o",
+            r"\varphi = \frac{\theta - \sin\theta}{2 \pi}, \quad h = \frac{d}{2} \left( 1 - \cos \frac{\theta}{2} \right)",
+        ],
+    },
+    "mechanical/Z-5006": {
+        "group": "belt-conveyor-parts",
+        "slug": "z-5006-cleated-sidewall-belt-capacity",
+        "featured_case": "Z-5006-V1",
+        "guidance": (
+            "Use this to compare cleat height and spacing for steep lifts. At steep slopes the material "
+            "lies only near the cleat, so closer cleats carry more. Take the surcharge angle of the "
+            "moving material, which is below the angle of repose."
+        ),
+        "formulas_latex": [
+            r"\varepsilon = \delta - \beta",
+            r"V_p = \frac{b_u\, h_c^2}{2 \tan\varepsilon} \quad (h_c / \tan\varepsilon \le a_c)",
+            r"V_p = b_u\, a_c \left( h_c - \frac{a_c \tan\varepsilon}{2} \right)",
+            r"Q = 3.6\, \varphi\, V_p\, \rho\, \frac{v}{a_c}",
+        ],
+    },
+    "mechanical/Z-5012": {
+        "group": "light-belt-conveyors",
+        "slug": "z-5012-steel-band-conveyor-drum",
+        "featured_case": "Z-5012-V1",
+        "guidance": (
+            "Bending stress usually rules, and it falls with thinner belts, not with stronger pulls. A "
+            "common rule of thumb of a drum 1000 times as thick as the belt gives about 220 MPa with "
+            "steel."
+        ),
+        "formulas_latex": [
+            r"\sigma_b = \frac{E\, t}{(1 - \nu^2)(D + t)}, \quad \sigma_z = \frac{1000\, F}{b\, t}",
+            r"D_{min} = \frac{E\, t}{(1 - \nu^2)(\sigma_{zul} - \sigma_z)} - t",
+            r"X = 1000\, \alpha_T\, \vartheta_r\, L_c, \quad F_W = 2\, F",
+        ],
+    },
+    "mechanical/Z-5101": {
+        "group": "light-belt-conveyors",
+        "slug": "z-5101-light-belt-effective-pull",
+        "featured_case": "Z-5101-V1",
+        "guidance": (
+            "Use this for thin fabric belts in logistics, food and packaging. For rubber belts on idlers "
+            "use the ISO 5048 method instead. If the belt is too weak, look first at the friction of the "
+            "bed: a low friction fabric often halves the pull."
+        ),
+        "formulas_latex": [
+            r"F_U = \mu_R\, g\, (m + m_B + m_R) + g\, m \sin\alpha",
+            r"F_U = \mu_T\, g \left( m + \frac{m_B}{2} \right) + \mu_R\, g \left( \frac{m_B}{2} + m_R \right) + \mu_{ST}\, g\, m + g\, m \sin\alpha",
+            r"F_U = \mu_T\, g\, (m + m_B)",
+            r"F_1 = C_1\, F_U, \quad \frac{F_1}{b_0} \le C_2 = \varepsilon_{max}\, k_1",
+            r"d_A = \frac{180\, F_U\, C_3}{b_0\, \beta}, \quad P_A = \frac{F_U\, v}{1000}, \quad P_M = \frac{P_A}{\eta}",
+        ],
+    },
+    "mechanical/Z-5105": {
+        "group": "light-belt-conveyors",
+        "slug": "z-5105-belt-elongation-take-up",
+        "featured_case": "Z-5105-V1",
+        "guidance": (
+            "Mark two lines one metre apart on the slack belt and tension it until they have moved by "
+            "this percentage. A drive at the tail needs much more tension than one at the head."
+        ),
+        "formulas_latex": [
+            r"\varepsilon = \frac{F_U (C_1 - K)}{k_1\, b_0}, \quad K = 0.75,\ 0.62,\ 0.25",
+            r"X = \frac{(2\, Tol + \varepsilon)\, L_g}{200} + Z",
+            r"F = \varepsilon\, k_1\, b_0, \quad F_2 = F_U (C_1 - 1)",
+            r"F_R = 2\, F_2 \cos \frac{\gamma}{2} - F_{TR}",
+        ],
+    },
+    "mechanical/Z-5106": {
+        "group": "light-belt-conveyors",
+        "slug": "z-5106-light-belt-shaft-load",
+        "featured_case": "Z-5106-V1",
+        "guidance": (
+            "Size bearings with the running load and check shafts and frame with the load just after "
+            "tensioning, which is often the greatest. Use the result as even load on the drum in the "
+            "bending check."
+        ),
+        "formulas_latex": [
+            r"F_1 = C_1\, F_U, \quad F_2 = F_1 - F_U",
+            r"F_{WA} = \sqrt{F_1^2 + F_2^2 - 2\, F_1 F_2 \cos\beta}",
+            r"F_W = 2\, F \sin \frac{\beta_o}{2}, \quad F = \varepsilon\, k_1\, b_0",
+            r"F_{Wi} = k_T\, F_{W0}",
+        ],
+    },
+    "mechanical/Z-5108": {
+        "group": "light-belt-conveyors",
+        "slug": "z-5108-light-belt-bulk-goods",
+        "featured_case": "Z-5108-V1",
+        "guidance": (
+            "Use this for thin belts with grain, chips or fertiliser. With pull, factor and belt data go "
+            "on to the belt check for unit goods. Short belts are dominated by the extras in C4, long "
+            "ones by the rollers."
+        ),
+        "formulas_latex": [
+            r"m = \frac{Q_V\, \rho\, l_T}{3600\, v}",
+            r"F_U = g\, C_4\, f\, (m + m_B + m_R) + g\, m \sin\alpha",
+            r"m_B = 2\, m_b\, l_T, \quad f = 0.025,\ 0.050",
+            r"l_s = \frac{8000\, y_r\, F}{g\, (m_0 + m_b)}, \quad l_0 \le 2\, b_0",
+        ],
+    },
+    "mechanical/Z-5110": {
+        "group": "light-belt-conveyors",
+        "slug": "z-5110-knife-edge-belt-pull",
+        "featured_case": "Z-5110-V1",
+        "guidance": (
+            "Put the drive close behind the noses and keep the pull before them low, because each nose "
+            "multiplies it. With 180 degrees and a friction of 0.2 a nose nearly doubles the pull."
+        ),
+        "formulas_latex": [
+            r"F_{after} = F_{before}\, e^{\mu \beta}",
+            r"p_{max} = \frac{F_2}{b\, r}, \quad k_2 = \frac{F_2}{b}",
+            r"F_N = \sqrt{F_a^2 + F_2^2 - 2\, F_a F_2 \cos\beta}",
+            r"P_h = v \sum_i (F_{after,i} - F_{before,i}), \quad q = \frac{100\, v\, (F_2 - F_a)}{b\, r\, \beta}",
         ],
     },
     "mechanical/Z-5111": {
@@ -835,6 +1321,22 @@ CONVEYING = {
             r"\mu_n = \frac{F + m\, v / t_a}{m\, g \cos\beta}",
         ],
     },
+    "mechanical/Z-5312": {
+        "group": "roller-conveyors",
+        "slug": "z-5312-pallet-roller-conveyor-chain",
+        "featured_case": "Z-5312-V1",
+        "guidance": (
+            "With loops from roller to roller the first chain carries everything, so put the motor in the "
+            "middle of a long section and halve the number of rollers here. That also halves the chain "
+            "pull."
+        ),
+        "formulas_latex": [
+            r"F_r = n_L\, m\, g\, \frac{2 f + \mu_b d}{D} + n_R\, m_R\, g\, \frac{\mu_b d}{D}",
+            r"F_a = F_r + (n_L m + n_R m_R)\, a, \quad T_R = \frac{F_a D}{2000\, n_R}",
+            r"F_K = \frac{2000\, T_R}{d_K} \sum_{i=1}^{n_R} \eta_K^{-i}",
+            r"P = \frac{F_r v}{1000\, \eta\, \eta_m}, \quad \eta_m = \frac{n_R}{\sum \eta_K^{-i}}",
+        ],
+    },
     "mechanical/Z-5401": {
         "group": "unit-load-flow",
         "slug": "z-5401-unit-load-throughput",
@@ -952,6 +1454,53 @@ CONVEYING = {
             r"a = \frac{F - F_p}{m}",
         ],
     },
+    "mechanical/Z-5502": {
+        "group": "unit-load-flow",
+        "slug": "z-5502-overhead-carrier-spacing",
+        "featured_case": "Z-5502-V1",
+        "guidance": (
+            "On steep slopes long loads set the spacing, unless the slope is so steep that one load hangs "
+            "clear above the other. Turning loads across the track on slopes often allows a much smaller "
+            "spacing."
+        ),
+        "formulas_latex": [
+            r"p_1 = l + s, \quad p_2 = \min\left( \frac{l + s}{\cos\alpha},\ \frac{h + s}{\sin\alpha} \right)",
+            r"p_3 = R\, \theta, \quad \left( R - \frac{b}{2} \right) \sin\frac{\theta}{2} - \frac{l}{2} \cos\frac{\theta}{2} = \frac{s}{2}",
+            r"R_a = \sqrt{\left( R + \frac{b}{2} \right)^2 + \frac{l^2}{4}}, \quad R_i = R - \frac{b}{2}",
+            r"n = \frac{60000\, v}{p_u}",
+        ],
+    },
+    "mechanical/Z-5503": {
+        "group": "unit-load-flow",
+        "slug": "z-5503-overhead-conveyor-chain-pull",
+        "featured_case": "Z-5503-V1",
+        "guidance": (
+            "Place the drive behind the last rise, where the pull is highest, and the take-up right "
+            "behind the drive, where it is lowest."
+        ),
+        "formulas_latex": [
+            r"q_j = q_K + \frac{m_c + k_j m_L}{p}",
+            r"T_j = c_j \left[ T_{j-1} + g\, q_j \left( \mu \sqrt{L_j^2 - H_j^2} + H_j \right) \right]",
+            r"F = T_n - T_0, \quad P_M = \frac{F v}{60000\, \eta}",
+            r"m_G = \frac{2\, T_0}{g}",
+        ],
+    },
+    "mechanical/Z-5504": {
+        "group": "unit-load-flow",
+        "slug": "z-5504-overhead-track-moving-loads",
+        "featured_case": "Z-5504-V1",
+        "guidance": (
+            "Place hangers next to bends, stops and lifts as well. A hanger that fails doubles the span "
+            "and gives about four times the moment of the own weight."
+        ),
+        "formulas_latex": [
+            r"M_P = \max_n \left[ \frac{n P}{L} \left( \frac{L}{2} - \frac{e}{2} \right)^2 - P p \sum_{i=1}^{m} i \right]",
+            r"e = 0\ (n\ \text{odd}),\ \frac{p}{2}\ (n\ \text{even}), \quad m = \left\lfloor \frac{n - 1}{2} \right\rfloor",
+            r"M = M_P + \frac{g_0 L^2}{8}, \quad \sigma = \frac{1000\, M}{W}",
+            r"y = \sum_i \frac{P\, b_i (3 L^2 - 4 b_i^2)}{48\, E I} + \frac{5\, g_0 L^4}{384\, E I}",
+            r"R = P \left[ 1 + 2 \sum_{i p < L} \left( 1 - \frac{i p}{L} \right) \right] + g_0 L",
+        ],
+    },
     "mechanical/Z-6001": {
         "group": "screw-conveyors",
         "slug": "z-6001-screw-conveyor-capacity",
@@ -996,6 +1545,22 @@ CONVEYING = {
             r"k = 1 - 0.02\, \alpha, \quad M = 9549\, \frac{P_S}{n}",
         ],
     },
+    "mechanical/Z-6104": {
+        "group": "screw-conveyors",
+        "slug": "z-6104-screw-shaft-coupling-bolts",
+        "featured_case": "Z-6104-V1",
+        "guidance": (
+            "The bolts are often the weakest part, and they are cheap to replace: many designs leave it "
+            "so on purpose. Compare the limit with the torque of the motor at stall, not only with the "
+            "running torque."
+        ),
+        "formulas_latex": [
+            r"\tau_1 = \frac{16000\, T D_o}{\pi (D_o^4 - D_i^4)}, \quad \tau_2 = \frac{16000\, T}{\pi d^3}",
+            r"\tau_3 = \frac{4000\, T}{\pi z\, d_b^2 d}",
+            r"p_4 = \frac{4000\, T}{z\, d_b (D_o^2 - D_i^2)}, \quad p_5 = \frac{6000\, T}{z\, d_b\, d^2}",
+            r"F_a = \frac{2\, T}{d_e \tan(\alpha + \rho)}, \quad \tan\alpha = \frac{S}{\pi d_e}, \quad \tan\rho = \mu_s",
+        ],
+    },
     "mechanical/Z-6105": {
         "group": "screw-conveyors",
         "slug": "z-6105-screw-shaft-deflection",
@@ -1024,6 +1589,39 @@ CONVEYING = {
             r"f = \frac{\alpha_t\, \Delta T\, L^2}{8 h}, \quad \theta = \frac{\alpha_t\, \Delta T\, L}{2 h}",
         ],
     },
+    "mechanical/Z-6109": {
+        "group": "screw-conveyors",
+        "slug": "z-6109-vertical-screw-critical-speed",
+        "featured_case": "Z-6109-V1",
+        "guidance": (
+            "Use this to choose the speed of a vertical screw. Run well above the critical speed. Smooth "
+            "casings, which help a horizontal screw, make a vertical one worse, because friction at the "
+            "casing is what lifts."
+        ),
+        "formulas_latex": [
+            r"\tan\alpha = \frac{S}{\pi D}, \quad \tan\rho_s = \mu_s",
+            r"n_c = \frac{30}{\pi} \sqrt{\frac{2\, g \tan(\alpha + \rho_s)}{\mu_w D}}",
+            r"\frac{\mu_w\, \omega_m^2 D}{2\, g} = \frac{\sin(\alpha + \rho_s)}{\cos(\theta + \alpha + \rho_s)}",
+            r"v_z = \frac{(\omega - \omega_m)\, S}{2 \pi}, \quad \tan\theta = \frac{2\, v_z}{\omega_m D}",
+            r"Q = 3.6\, \varphi\, \rho\, v_z \frac{\pi (D^2 - d^2)}{4}",
+        ],
+    },
+    "mechanical/Z-6202": {
+        "group": "screw-conveyors",
+        "slug": "z-6202-screw-feeder-even-draw",
+        "featured_case": "Z-6202-V1",
+        "guidance": (
+            "Keep the first pitch small: what the first turn takes in all comes from the rear wall. Long "
+            "outlets need a shrinking shaft as well as a growing pitch, or two screws in series."
+        ),
+        "formulas_latex": [
+            r"Q = 6 \cdot 10^{-11}\, \eta\, \rho\, n\, S_L \frac{\pi (D^2 - d^2)}{4}",
+            r"S_x = S_0 + (S_L - S_0) \frac{x}{L}, \quad k_0 = \frac{S_0}{S_L}",
+            r"q = \frac{1000\, Q (1 - k_0)}{L}, \quad L_0 = \frac{L\, S_0}{S_L - S_0}",
+            r"N = \frac{L \ln(S_L / S_0)}{S_L - S_0}",
+            r"d_x = \sqrt{D^2 - (D^2 - d^2) \frac{S_x}{S_L}}",
+        ],
+    },
     "mechanical/Z-6301": {
         "group": "chain-conveyors-elevators",
         "slug": "z-6301-flight-conveyor-capacity",
@@ -1036,6 +1634,53 @@ CONVEYING = {
         "formulas_latex": [
             r"A = \varphi\, B\, h, \quad m_G = \rho A",
             r"Q_V = 3600\, A\, v_c, \quad Q_m = \rho\, Q_V",
+        ],
+    },
+    "mechanical/Z-6303": {
+        "group": "chain-conveyors-elevators",
+        "slug": "z-6303-inclined-flight-conveyor-filling",
+        "featured_case": "Z-6303-V1",
+        "guidance": (
+            "On steep slopes higher flights help twice: the wedge gets higher and longer. Doubling their "
+            "height gives four times the flow as long as the wedge ends before the next flight."
+        ),
+        "formulas_latex": [
+            r"\varphi = \min\left( \varphi_0,\ 1 - \frac{t \tan(\delta - \beta_d)}{2 h} \right) \quad \text{if}\ t \tan(\delta - \beta_d) \le h",
+            r"\varphi = \min\left( \varphi_0,\ \frac{h}{2\, t \tan(\delta - \beta_d)} \right) \quad \text{otherwise}",
+            r"Q = 3.6 \cdot 10^{-6}\, b\, h\, v\, \rho\, \varphi, \quad q = \frac{Q}{3.6\, v}",
+            r"t_1 = \frac{h}{\tan(\delta - \beta_d)}, \quad F_1 = \frac{q\, t\, g \sin\delta}{1000}",
+        ],
+    },
+    "mechanical/Z-6304": {
+        "group": "chain-conveyors-elevators",
+        "slug": "z-6304-scraper-conveyor-chain-pull",
+        "featured_case": "Z-6304-V1",
+        "guidance": (
+            "For a scraper reclaimer enter the angle of the boom as slope, the material that the scrapers "
+            "drag along the face, and the digging force from tests or from the maker. The report on mine "
+            "conveyors often used one factor of 0.35 for both runs."
+        ),
+        "formulas_latex": [
+            r"\mu_{mix} = \frac{\mu_M q_M + \mu_K q_K}{q_M + q_K}",
+            r"F_e = g\, q_K L (\mu_K \cos\delta - \sin\delta)",
+            r"F_l = g (q_M + q_K) L (\mu_{mix} \cos\delta + \sin\delta) + F_G",
+            r"T_2 = c_u (T_0 + F_e), \quad T_{max} = T_2 + F_l",
+            r"F = T_2 + F_l - T_0, \quad P_M = \frac{F v}{1000\, \eta}",
+        ],
+    },
+    "mechanical/Z-6309": {
+        "group": "chain-conveyors-elevators",
+        "slug": "z-6309-tube-chain-conveyor-pull",
+        "featured_case": "Z-6309-V1",
+        "guidance": (
+            "Bends just before the drive cost most, because the pull is highest there. Place the drive "
+            "behind the last discharge and lay the bends into the empty return where you can."
+        ),
+        "formulas_latex": [
+            r"q_M = \frac{Q}{3.6\, v}, \quad \varphi = \frac{4\, q_M}{\rho\, \pi D^2 (1 - k_s)}",
+            r"T_j = \left\{ T_{j-1} + g \left[ (\mu_K q_K + \mu_M k_j q_M)\, a_j + (q_K + k_j q_M) H_j \right] \right\} e^{\mu_K \beta_j}",
+            r"a_j = \sqrt{L_j^2 - H_j^2}",
+            r"F = T_n - T_0, \quad P = \frac{F v}{1000}, \quad P_M = \frac{P}{\eta}",
         ],
     },
     "mechanical/Z-6401": {
@@ -1064,6 +1709,22 @@ CONVEYING = {
             r"F_s = 2\, \mu_s\, K\, \frac{\rho\, g\, h^2}{2}\, L_s",
             r"F_u = F_r + F_H + F_s + F_x, \quad P = \frac{F_u\, v}{60\, \eta}",
             r"F_c = F_0 + F_u + \max\left(0,\, m_a g (H - \mu_r L_h)\right), \quad F_1 = \frac{F_c}{z}",
+        ],
+    },
+    "mechanical/Z-6405": {
+        "group": "chain-conveyors-elevators",
+        "slug": "z-6405-apron-pan-bending",
+        "featured_case": "Z-6405-V1",
+        "guidance": (
+            "A bed of fine material or a short drop does more than thicker steel. Note that a lump that "
+            "is only laid on without any fall still loads the pan with twice its weight if it is let go "
+            "at once."
+        ),
+        "formulas_latex": [
+            r"q = \frac{g}{1000} \left( \frac{\rho\, h_m t}{1000} + \frac{1000\, m_p}{L} \right)",
+            r"M_s = \frac{q L^2}{8 \cdot 10^6}, \quad y_s = \frac{5\, q L^4}{384\, E I}",
+            r"k_S = 1 + \sqrt{1 + \frac{2\, h_f}{y_0}}, \quad y_0 = \frac{m_S\, g L^3}{48\, z\, E I}",
+            r"F_S = \frac{k_S\, m_S\, g}{1000\, z}, \quad \sigma_S = \frac{F_S L}{4\, W}",
         ],
     },
     "mechanical/Z-6501": {
@@ -1138,6 +1799,50 @@ CONVEYING = {
             r"r_c = \frac{D + p}{2\, l_p}, \quad n_c = \frac{n_h}{\sqrt{r_c}}, \quad V_c = \frac{V_b}{\sqrt{r_c}}",
         ],
     },
+    "mechanical/Z-6509": {
+        "group": "chain-conveyors-elevators",
+        "slug": "z-6509-bucket-elevator-discharge-throw",
+        "featured_case": "Z-6509-V1",
+        "guidance": (
+            "Run it for several angles of release, for example 0, 30 and 60 degrees, and place the lip so "
+            "that the last inner grain still clears it. If that does not work, change the speed first."
+        ),
+        "formulas_latex": [
+            r"x = r \sin\theta + \omega r \cos\theta\, t, \quad -H = r \cos\theta - \omega r \sin\theta\, t - \frac{g t^2}{2}",
+            r"r_c = \frac{\omega^2 r_1}{g}, \quad \cos\theta_f = \min(1, r_c)",
+        ],
+    },
+    "mechanical/Z-6513": {
+        "group": "chain-conveyors-elevators",
+        "slug": "z-6513-super-capacity-bucket-elevator",
+        "featured_case": "Z-6513-V1",
+        "guidance": (
+            "The code recommends this type from about 150 t/h. If the design load exceeds the rated load "
+            "of the chain, a lighter bucket helps little: the chain often weighs more than the material."
+        ),
+        "formulas_latex": [
+            r"T = \frac{3.6\, F\, C\, \rho\, V}{1000\, S}",
+            r"P_{to} = P_c + P_b + P_m + P_d + \frac{g P_t}{2}, \quad P_D = \frac{P_{to}}{2} SF",
+            r"P_c = g H W_c, \quad P_b = \frac{g H W_b}{S}",
+            r"P_m = \frac{g H C \rho}{1000\, S}, \quad P_d = \frac{12\, g\, C \rho\, \zeta D_b}{1000\, S}",
+        ],
+    },
+    "mechanical/Z-6515": {
+        "group": "chain-conveyors-elevators",
+        "slug": "z-6515-pendulum-bucket-elevator-flow",
+        "featured_case": "Z-6515-V1",
+        "guidance": (
+            "These elevators handle fragile goods because they run slowly, mostly well below 0.5 m/s. If "
+            "more flow is wanted, take wider buckets rather than more speed."
+        ),
+        "formulas_latex": [
+            r"Q = \frac{3.6\, \varphi\, V_b\, \rho\, v}{t}, \quad q_M = \frac{Q}{3.6\, v}",
+            r"\beta_b = \arcsin\frac{v^2}{g R}, \quad k_g = 1 + \frac{v^2}{g R}",
+            r"\beta_a = 2 \arctan\frac{a}{g}",
+            r"F = g \left[ q_M H + \mu (q_K L_t + q_M L) \right]",
+            r"T_{max} = T_0 + F + a \left[ q_K (L_t + 2 H) + q_M (L + H) \right]",
+        ],
+    },
     "mechanical/Z-7001": {
         "group": "vibrating-conveyors-feeders",
         "slug": "z-7001-vibrating-conveyor-throw-number",
@@ -1199,6 +1904,102 @@ CONVEYING = {
             r"F_t = k\, a \sqrt{1 + (2 \zeta r)^2}, \quad T = \frac{F_t}{F_0}, \quad K = \frac{a\, \omega^2}{g}, \quad s_0 = \frac{m g}{k}",
         ],
     },
+    "mechanical/Z-7008": {
+        "group": "vibrating-conveyors-feeders",
+        "slug": "z-7008-crank-driven-trough",
+        "featured_case": "Z-7008-V1",
+        "guidance": (
+            "Such troughs run a little below resonance, where the trough springs carry most of the "
+            "inertia force and the rod only covers the losses. If the rod force is as large as mass times "
+            "acceleration, the springs are wrong."
+        ),
+        "formulas_latex": [
+            r"n_0 = \frac{30}{\pi} \sqrt{\frac{k + k_d}{m}}, \quad r = \frac{n}{n_0}",
+            r"a = \frac{e\, k_d}{k + k_d} \cdot \frac{1}{\sqrt{(1 - r^2)^2 + (2 \zeta r)^2}}",
+            r"F_d = k_d \left| e - a\, e^{-i \psi} \right|, \quad \tan\psi = \frac{2 \zeta r}{1 - r^2}",
+            r"P = \frac{\omega\, e\, k_d\, a \sin\psi}{2}, \quad T_{max} = \frac{e\, (F_d + k_d\, a \sin\psi)}{2}",
+            r"T_0 = \frac{e^2\, k\, k_d}{2\, (k + k_d)}",
+        ],
+    },
+    "mechanical/Z-7009": {
+        "group": "vibrating-conveyors-feeders",
+        "slug": "z-7009-two-mass-vibrating-conveyor",
+        "featured_case": "Z-7009-V1",
+        "guidance": (
+            "Below resonance added load lowers the natural frequency towards the working speed, so the "
+            "stroke tends to grow with load, which holds the flow up. Above it the stroke falls. Keep "
+            "some distance to resonance either way."
+        ),
+        "formulas_latex": [
+            r"m_r = \frac{m_1 m_2}{m_1 + m_2}, \quad n_0 = \frac{30}{\pi} \sqrt{\frac{k}{m_r}}, \quad r = \frac{n}{n_0}",
+            r"a_r = \frac{U}{m_2} \cdot \frac{r^2}{\sqrt{(1 - r^2)^2 + (2 \zeta r)^2}}",
+            r"a_1 = \frac{a_r\, k \sqrt{1 + (2 \zeta r)^2}}{m_1 \omega^2}",
+            r"P_v = \frac{c\, \omega^2 a_r^2}{2}, \quad c = 2 \zeta \sqrt{k\, m_r}",
+        ],
+    },
+    "mechanical/Z-7010": {
+        "group": "vibrating-conveyors-feeders",
+        "slug": "z-7010-electromagnetic-feeder-gap-force",
+        "featured_case": "Z-7010-V1",
+        "guidance": (
+            "Tune with the trough loaded as in service. Too small a gap lets the armature hammer on the "
+            "core, too large a gap draws a high current. A heavier counter body lowers the stroke in the "
+            "gap."
+        ),
+        "formulas_latex": [
+            r"f = 2 f_N\ \text{or}\ f_N, \quad k = \frac{m_r}{1000} \left( \frac{2 \pi f}{r} \right)^2",
+            r"m_r = \frac{m_1 m_2}{m_1 + m_2}, \quad a_r = a_1 \left( 1 + \frac{m_1}{m_2} \right)",
+            r"F_1 = k\, a_r \sqrt{(1 - r^2)^2 + (2 \zeta r)^2}, \quad F_p = 2\, F_1",
+            r"y_0 = \frac{F_1}{k}, \quad \delta = a_r + y_0 + s, \quad A = \frac{2 \cdot 10^4\, \mu_0 F_p}{B^2}",
+        ],
+    },
+    "mechanical/Z-7012": {
+        "group": "vibrating-conveyors-feeders",
+        "slug": "z-7012-vibrating-spiral-elevator-speed",
+        "featured_case": "Z-7012-V1",
+        "guidance": (
+            "Slopes cost much speed, most of all while the material only slides. For spirals keep the "
+            "slope small with a larger diameter and work with a throw number between about 1.5 and 3."
+        ),
+        "formulas_latex": [
+            r"\Gamma = \frac{r\, \omega^2 \sin\beta}{g \cos\alpha}, \quad K = \frac{r\, \omega^2}{g}",
+            r"\frac{dV}{d\tau} = \tan\beta \left[ -\frac{\pm\mu + \tan\alpha}{\Gamma} \pm \mu \sin\tau \right]",
+            r"\sin\delta = \frac{1}{\Gamma}, \quad \sin\delta - \sin\varepsilon + (\varepsilon - \delta) \cos\delta - \frac{(\varepsilon - \delta)^2 \sin\delta}{2} = 0",
+            r"|\Delta V| \le \mu \tan\beta \left[ \cos\varepsilon - \cos\delta + \frac{\varepsilon - \delta}{\Gamma} \right]",
+            r"v_m = r\, \omega \cos\beta\, \overline{V}, \quad \tan\alpha = \frac{s_T}{2 \pi R}",
+        ],
+    },
+    "mechanical/Z-7013": {
+        "group": "vibrating-conveyors-feeders",
+        "slug": "z-7013-vibrating-trough-beam-stress",
+        "featured_case": "Z-7013-V1",
+        "guidance": (
+            "Keep the bending frequency well above the working speed. A millimetre more amplitude in the "
+            "middle also changes the flow of material there: uneven bed depth along the trough is an "
+            "early sign."
+        ),
+        "formulas_latex": [
+            r"n_1 = \frac{30\, \pi}{L^2} \sqrt{\frac{E I}{q}}, \quad r = \frac{n}{n_1}, \quad \lambda = \frac{\pi \sqrt{r}}{L}",
+            r"a_m = \frac{a}{2} \left( \frac{1}{\cos(\lambda L / 2)} + \frac{1}{\cosh(\lambda L / 2)} \right)",
+            r"M_d = \frac{E I \lambda^2 a}{2} \left( \frac{1}{\cos(\lambda L / 2)} - \frac{1}{\cosh(\lambda L / 2)} \right)",
+            r"\sigma_a = \frac{M_d}{W}, \quad \sigma_m = \frac{q\, g L^2}{8\, W}, \quad \sigma_0 = \frac{q\, \omega^2 a L^2}{8\, W}",
+        ],
+    },
+    "mechanical/Z-7103": {
+        "group": "vibrating-conveyors-feeders",
+        "slug": "z-7103-rotary-table-feeder-flow",
+        "featured_case": "Z-7103-V1",
+        "guidance": (
+            "Set the flow roughly with the height of the sleeve and finely with the plough. The outer "
+            "ring gives little, so the first part of the plough travel changes the flow only slowly."
+        ),
+        "formulas_latex": [
+            r"R_1 = \frac{D_s}{2} + \frac{h}{\tan\beta}",
+            r"V = \frac{2 \pi \tan\beta}{10^6} \left[ \frac{R_1 (R_1^2 - r^2)}{2} - \frac{R_1^3 - r^3}{3} \right]",
+            r"Q = 6 \cdot 10^{-5}\, V\, n\, \rho",
+            r"n_{max} = \frac{30}{\pi} \sqrt{\frac{1000\, \mu g}{R_1}}",
+        ],
+    },
     "mechanical/Z-7105": {
         "group": "vibrating-conveyors-feeders",
         "slug": "z-7105-rotary-feeder-capacity",
@@ -1227,6 +2028,21 @@ CONVEYING = {
             r"Q_m = 3.6\, \rho\, \eta\, b\, h_g\, v_b, \quad m_G = \rho\, \eta\, b\, h_g",
             r"\tan\varepsilon = \frac{h_g - h_0}{L}",
             r"v_s = \eta\, v_b\, \frac{h_g - h_0}{L}",
+        ],
+    },
+    "mechanical/Z-7107": {
+        "group": "vibrating-conveyors-feeders",
+        "slug": "z-7107-weigh-feeder-belt-speed",
+        "featured_case": "Z-7107-V1",
+        "guidance": (
+            "Set the gate so that the usual flow lies between half and four fifths of the highest speed. "
+            "A thick, slow layer weighs better than a thin, fast one, because the same dirt on the belt "
+            "then counts less."
+        ),
+        "formulas_latex": [
+            r"q = \frac{k_f\, \rho\, b\, h}{10^6}, \quad v = \frac{Q}{3.6\, q}",
+            r"Q_{min} = 3.6\, q\, v_{min}, \quad Q_{max} = 3.6\, q\, v_{max}",
+            r"m_w = \frac{q\, L_w}{1000}, \quad e_0 = \frac{100\, m_0}{m_w}, \quad n = \frac{60000\, v}{\pi D}",
         ],
     },
     "mechanical/Z-7201": {
@@ -1352,6 +2168,39 @@ CONVEYING = {
             r"V_k = \frac{V_b}{t_c}, \quad V_s = V_b \left( 1 - \frac{t_d}{t_c} \right) \frac{p_a}{p_h - p_l}",
         ],
     },
+    "mechanical/Z-8303": {
+        "group": "pneumatic-conveying",
+        "slug": "z-8303-venturi-feeder-throat-pressure",
+        "featured_case": "Z-8303-V1",
+        "guidance": (
+            "Venturi feeders have no moving parts but waste air pressure: they suit short lines with a "
+            "small back pressure and a low loading. Above some tens of mbar a rotary valve uses much less "
+            "power."
+        ),
+        "formulas_latex": [
+            r"v_t = \sqrt{v_2^2 + \frac{2 (100\, p_2 + p_S)}{\rho_L\, \eta_D}}",
+            r"p_S = \mu_S\, \rho_L\, k_S\, v_2^2",
+            r"d_t = D \sqrt{\frac{v_2}{v_t}}, \quad p_1 = \frac{\rho_L v_t^2}{200\, \eta_N}",
+            r"P_B = \frac{V_L\, p_1}{36000\, \eta_B}",
+        ],
+    },
+    "mechanical/Z-8309": {
+        "group": "pneumatic-conveying",
+        "slug": "z-8309-conveying-line-purge-time",
+        "featured_case": "Z-8309-V1",
+        "guidance": (
+            "Always blow the pipe empty before a diverter valve turns: material in the valve jams it, and "
+            "a full line may not start again. Place the diverter near the feeder and use separate lines "
+            "if changes are frequent."
+        ),
+        "formulas_latex": [
+            r"v(x) = \frac{v_1 p_1}{p(x)}, \quad p(x)^2 = p_1^2 - (p_1^2 - p_2^2) \frac{x}{L}",
+            r"t_g = \frac{2\, L (p_1^2 + p_1 p_2 + p_2^2)}{3\, k_S\, v_1 p_1 (p_1 + p_2)}",
+            r"m_h = \frac{M_S\, t_g}{3600}, \quad t_p = k_t t_g, \quad v_m = \frac{L}{k_S t_g}",
+            r"V_p = \frac{t_p\, v_1 p_1}{1.013} \cdot \frac{\pi D^2}{4 \cdot 10^6}",
+            r"M_m = M_S \left( 1 - \frac{n_h (t_p + t_v)}{3600} \right)",
+        ],
+    },
     "mechanical/Z-9001": {
         "group": "chutes-stockpiles",
         "slug": "z-9001-conical-stockpile",
@@ -1396,6 +2245,174 @@ CONVEYING = {
             r"V_l = \int \max\left( 0,\; H - \rho_0 \tan\alpha - \tan\beta\, \min_i \rho_i \right) dA",
             r"n = 1: \quad \lambda = \left( \frac{\tan\alpha}{\tan\alpha + \tan\beta} \right)^2",
             r"D_c = \frac{2 H}{\tan\alpha + \tan\beta}, \quad M = \rho\, \frac{\pi H^3}{3 \tan^2\alpha}",
+        ],
+    },
+    "mechanical/Z-9005": {
+        "group": "stockyard-machines",
+        "slug": "z-9005-stacker-speed-layers",
+        "featured_case": "Z-9005-V1",
+        "guidance": (
+            "Use this to set the travel speed of a blending yard. Twice the speed gives twice the layers, "
+            "but only about 30 % less scatter. Look at the drive and wear of the stacker before you ask "
+            "for many hundred layers."
+        ),
+        "formulas_latex": [
+            r"m_1 = \frac{Q}{0.06\, v_s}, \quad N = \frac{A\, \rho}{m_1}",
+            r"v_w = \frac{N_w\, Q}{0.06\, A\, \rho}",
+            r"\sigma_{out} = \frac{\sigma_{in}}{\sqrt{N}}",
+        ],
+    },
+    "mechanical/Z-9007": {
+        "group": "stockyard-machines",
+        "slug": "z-9007-bucket-wheel-capacity-digging",
+        "featured_case": "Z-9007-V1",
+        "guidance": (
+            "Use this for a first look at a reclaimer or for the loads on its boom. If the flow is "
+            "limited by a controller, take that limit for the loads instead. The cutting speed must leave "
+            "the buckets time to empty at the top."
+        ),
+        "formulas_latex": [
+            r"z_s = z\, n, \quad Q_n = 0.06\, V_b\, z_s, \quad Q_d = k_f\, Q_n",
+            r"F_u = \frac{P\, \eta - P_h}{v_c}, \quad P_h = \frac{Q_d\, \rho\, g\, h}{3.6 \cdot 10^6}",
+            r"F_s = 0.3\, F_u, \quad v_c = \frac{\pi D n}{60}",
+            r"m_w = \frac{z\, V_b\, \rho}{4000}, \quad m_i = 0.05\, \rho \frac{\pi D^2}{4}",
+        ],
+    },
+    "mechanical/Z-9012": {
+        "group": "stockyard-machines",
+        "slug": "z-9012-stacker-reclaimer-stability",
+        "featured_case": "Z-9012-V1",
+        "guidance": (
+            "Check every tipping axis and boom position. Long booms tip forward when the boom belt is "
+            "full and dirty, and backward when it is empty with the ballast behind. Out of operation, the "
+            "storm along the rails usually decides on the clamps."
+        ),
+        "formulas_latex": [
+            r"M_s = G_m\, f, \quad M_k = P_V\, a + P_H\, h",
+            r"\nu_k = \frac{M_s}{M_k} \ge 1.5,\ 1.3,\ 1.2",
+            r"F_h = [0.14\, k_b + \mu (1 - k_b)]\, G_m \cos\alpha + 0.25\, F_c, \quad \mu = 0.01,\ 0.015",
+            r"\nu_d = \frac{F_h}{W + G_m \sin\alpha} \ge 1.3,\ 1.2",
+        ],
+    },
+    "mechanical/Z-9101": {
+        "group": "conveyor-structures",
+        "slug": "z-9101-conveyor-stringer-bending",
+        "featured_case": "Z-9101-V1",
+        "guidance": (
+            "Use this for the stand spacing of a floor mounted conveyor. The stress is mostly low and the "
+            "deflection decides, because a bent stringer lets the belt wander. For a bridge between "
+            "trestles use the gallery loads instead."
+        ),
+        "formulas_latex": [
+            r"P_o = \frac{g}{2} \{ [\gamma (q_B + q_G) + k_i\, q_G]\, a_o + m_o \}, \quad P_u = \frac{g}{2} (\gamma\, q_B\, a_u + m_u)",
+            r"M = M(P_o) + M(P_u) + \frac{q_s\, g\, L^2}{8}, \quad \sigma_b = \frac{M}{W}",
+            r"f = \sum \frac{P\, b\, (3 L^2 - 4 b^2)}{48\, E I} + \frac{5\, q_s\, g\, L^4}{384\, E I}",
+        ],
+    },
+    "mechanical/Z-9102": {
+        "group": "conveyor-structures",
+        "slug": "z-9102-conveyor-stand-post-strength",
+        "featured_case": "Z-9102-V1",
+        "guidance": (
+            "The Indian code asks to count belt, load, idlers, stringers, decks, the stand itself and its "
+            "cables. High stands should be braced: a swaying post has only a quarter of the buckling "
+            "load."
+        ),
+        "formulas_latex": [
+            r"N_{1,2} = \frac{V + g\, m_S / 1000}{2} \pm \frac{W h_W}{b}",
+            r"L_k = h\ \text{or}\ 2 h, \quad N_E = \frac{\pi^2 E I}{100\, L_k^2}",
+            r"M = \frac{W h_W}{2}\, k_s, \quad k_s = \frac{1}{1 - \dfrac{N_1 + N_2}{2 N_E}}",
+            r"\sigma = \frac{10\, N_1}{A} + \frac{1000\, M}{W_y}, \quad D = \frac{W \sqrt{b^2 + h^2}}{b}",
+        ],
+    },
+    "mechanical/Z-9103": {
+        "group": "conveyor-structures",
+        "slug": "z-9103-conveyor-head-frame-forces",
+        "featured_case": "Z-9103-V1",
+        "guidance": (
+            "Use this for foundations and anchor bolts. The long rear leg of a common head frame slopes "
+            "towards the tail so that the resultant falls between the feet. Uplift at the front feet "
+            "shows that it does not."
+        ),
+        "formulas_latex": [
+            r"H = \varphi_d (T_1 \cos\delta_1 + T_2 \cos\delta_2), \quad V = \varphi_d (T_1 \sin\delta_1 + T_2 \sin\delta_2 + m_p\, g)",
+            r"N_f = \frac{1}{2} \left( \frac{V x}{a} - \frac{H h}{a} + \frac{m_f\, g}{2} \right)",
+            r"N_r = \frac{1}{2} \left( \frac{V (a - x)}{a} + \frac{H h}{a} + \frac{m_f\, g}{2} \right)",
+        ],
+    },
+    "mechanical/Z-9104": {
+        "group": "conveyor-structures",
+        "slug": "z-9104-conveyor-gallery-loads",
+        "featured_case": "Z-9104-V1",
+        "guidance": (
+            "Use this for a first size of a conveyor bridge. For a truss, the moment over its depth gives "
+            "the chord force. National load codes may ask for other walkway and roof loads: put them in "
+            "place of the defaults."
+        ),
+        "formulas_latex": [
+            r"q_c = \gamma\, g\, (q_B + q_G), \quad q_i = k_i\, g\, q_G",
+            r"q = g_d + q_c + q_i + p_s\, b_s + p_w\, b_w + p_r",
+            r"M = \frac{q L^2}{8}, \quad V = \frac{q L}{2}, \quad R_t = [q - (1 - k_t)\, q_w]\, L",
+            r"I_n = \frac{5\, q\, n_f\, L^3}{384\, E}",
+        ],
+    },
+    "mechanical/Z-9106": {
+        "group": "conveyor-structures",
+        "slug": "z-9106-belt-wind-lift",
+        "featured_case": "Z-9106-V1",
+        "guidance": (
+            "Use this for open conveyors on bridges and in ports. Light textile belts lift at winds that "
+            "occur every year. A belt left loaded in a storm is much safer than an empty one."
+        ),
+        "formulas_latex": [
+            r"p_w = \frac{\rho_a v_w^2}{2}, \quad f_L = c_L\, p_w\, B, \quad f_G = (q_B + q_G)\, g \cos\delta",
+            r"v_L = \sqrt{\frac{2\, f_G}{\rho_a\, c_L\, B}}, \quad v_T = \frac{v_L}{\sqrt{1 + 2 e}}",
+            r"f_H = f_L \left( \frac{1}{2} + e \right) - \frac{f_G}{2} \ge 0, \quad f_W = c_f\, p_w\, h_g",
+        ],
+    },
+    "mechanical/Z-9201": {
+        "group": "conveyor-structures",
+        "slug": "z-9201-emergency-pull-cord",
+        "featured_case": "Z-9201-V1",
+        "guidance": (
+            "Use this to plan the spacing of switches and eyes along a belt. A wide eye spacing needs a "
+            "long pull but a small force. The stopping distance shows whether a person near a nip point "
+            "is safe after the trip."
+        ),
+        "formulas_latex": [
+            r"y = \frac{1}{2} \sqrt{(s_e + x_s)^2 - s_e^2}",
+            r"F_h = \frac{4\, T_c\, y}{s_e + x_s}",
+            r"L_{max} = \frac{x_s}{a\, dT}",
+            r"s_b = v\, t_r + \frac{v^2}{2\, a_b}",
+        ],
+    },
+    "mechanical/Z-9203": {
+        "group": "conveyor-structures",
+        "slug": "z-9203-belt-run-back-speed",
+        "featured_case": "Z-9203-V1",
+        "guidance": (
+            "The result shows why a holdback must never fail: even modest lifts give many times the "
+            "normal speed. The time to the trip speed tells how fast a second brake must act."
+        ),
+        "formulas_latex": [
+            r"F_0 = \frac{g\, [q_G H - f L (q_B + q_G)]}{1000}, \quad a_0 = \frac{F_0}{m_0 + q_G L / 1000}",
+            r"\frac{v^2(x)}{2} = \int_0^x \frac{N(s)}{m(s)}\, ds",
+            r"N(x) = g\, q_G (L - x) \left( \frac{H}{L} - f \right) - g f q_B L, \quad m(x) = 1000\, m_0 + q_G (L - x)",
+            r"x_m = L - \frac{f\, q_B L}{q_G (H/L - f)}",
+        ],
+    },
+    "mechanical/Z-9205": {
+        "group": "conveyor-structures",
+        "slug": "z-9205-transfer-point-water-spray",
+        "featured_case": "Z-9205-V1",
+        "guidance": (
+            "Spray where the material turns over, at the feed or at the head pulley, so that the water "
+            "mixes in. Remember that every tonne sold or burned carries this water with it."
+        ),
+        "formulas_latex": [
+            r"q = \frac{1000\, Q\, (w_2 - w_1)}{60\, (1 - w_2)}",
+            r"w = \frac{Q\, w_1 + 0.06\, q}{Q + 0.06\, q}, \quad Q_w = Q + 0.06\, q",
+            r"q_n = q_r \sqrt{\frac{p}{p_r}}, \quad n = \left\lceil \frac{q}{q_n} \right\rceil",
         ],
     },
 }

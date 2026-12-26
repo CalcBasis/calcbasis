@@ -1,0 +1,14 @@
+---
+/** Two mould halves with a cavity under pressure. Slots: Fc (clamping force), p (pressure), A (projected area). */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 460 260" role="img" aria-label="The melt pushes the mould halves apart. The clamping force holds them together.">
+  <Defs />
+  <path d="M90 60 H225 V240 H90 Z" fill="url(#hatch)" stroke="#14232b" stroke-width="2" /><path d="M235 60 H370 V240 H235 Z" fill="url(#hatch)" stroke="#14232b" stroke-width="2" /><path d="M225 84 H200 V216 H225 V210 H250 V90 H225 Z" fill="#cfe3ee" stroke="#2f6f8f" stroke-width="1.5" /><path d="M250 146 H370 V154 H250 Z" fill="#cfe3ee" stroke="#2f6f8f" stroke-width="1.5" />
+  <g stroke="#b93a0a" stroke-width="1.5" fill="none"><line x1="30" y1="110" x2="88" y2="110" marker-end="url(#af)" /><line x1="30" y1="190" x2="88" y2="190" marker-end="url(#af)" /><line x1="430" y1="110" x2="372" y2="110" marker-end="url(#af)" /><line x1="430" y1="190" x2="372" y2="190" marker-end="url(#af)" /></g><g stroke="#3a4a52" stroke-width="1" fill="none">{l.A && <path d="M196 84 H156 M196 216 H156" />}{l.A && <line x1="162" y1="86" x2="162" y2="214" marker-start="url(#ah)" marker-end="url(#ah)" />}</g>
+  <g class="sym"><Sym s={l.Fc} x={40} y={98} /><Sym s={l.p} x={225} y={155} anchor="middle" /><Sym s={l.A} x={154} y={154} anchor="end" /></g>
+  <g class="note"><text x="310" y="140" text-anchor="middle">melt</text></g>
+</svg>

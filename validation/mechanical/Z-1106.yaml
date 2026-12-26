@@ -1,0 +1,191 @@
+calculation: mechanical/Z-1106
+cases:
+- id: Z-1106-V1
+  title: Three conveyors in series
+  kind: hand_calculation
+  source: 0.98³ = 0.941192 of 500 t/h; with buffers 0.98.
+  inputs:
+    stations:
+    - rate: 500 t/h
+      machines: 1
+      availability: 0.98
+    - rate: 500 t/h
+      machines: 1
+      availability: 0.98
+    - rate: 500 t/h
+      machines: 1
+      availability: 0.98
+  expect:
+    no_warnings: true
+    results:
+      rated_flow:
+        value: 500.0
+        unit: t/h
+        rel_tol: 1.0e-06
+      mean_flow:
+        value: 470.596
+        unit: t/h
+        rel_tol: 1.0e-06
+      buffered_flow:
+        value: 490.0
+        unit: t/h
+        rel_tol: 1.0e-06
+      full_availability:
+        value: 0.941192
+        unit: '1'
+        rel_tol: 1.0e-06
+      effectiveness:
+        value: 0.941192
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Z-1106-V2
+  title: Parallel machines of different size
+  kind: cross_check
+  source: All 64 states of the six machines are listed and weighted with their probability.
+  inputs:
+    stations:
+    - rate: 600 t/h
+      machines: 1
+      availability: 0.95
+    - rate: 250 t/h
+      machines: 3
+      availability: 0.9
+    - rate: 400 t/h
+      machines: 2
+      availability: 0.97
+    demand: 560 t/h
+  expect:
+    warnings:
+    - needs_buffer
+    results:
+      rated_flow:
+        value: 600.0
+        unit: t/h
+        rel_tol: 1.0e-06
+      mean_flow:
+        value: 527.47904
+        unit: t/h
+        rel_tol: 1.0e-06
+      full_availability:
+        value: 0.651620295
+        unit: '1'
+        rel_tol: 1.0e-06
+      any_availability:
+        value: 0.948195855
+        unit: '1'
+        rel_tol: 1.0e-06
+      buffered_flow:
+        value: 570.0
+        unit: t/h
+        rel_tol: 1.0e-06
+      bottleneck:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      demand_ratio:
+        value: 0.941926858
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Z-1106-V3
+  title: Spare machine
+  kind: cross_check
+  source: A second feeder of the same size raises its station from 0.90 to 0.99.
+  inputs:
+    stations:
+    - rate: 300 t/h
+      machines: 2
+      availability: 0.9
+    - rate: 300 t/h
+      machines: 1
+      availability: 0.96
+  expect:
+    no_warnings: true
+    results:
+      rated_flow:
+        value: 300.0
+        unit: t/h
+        rel_tol: 1.0e-06
+      mean_flow:
+        value: 285.12
+        unit: t/h
+        rel_tol: 1.0e-06
+      any_availability:
+        value: 0.9504
+        unit: '1'
+        rel_tol: 1.0e-06
+      buffered_flow:
+        value: 288.0
+        unit: t/h
+        rel_tol: 1.0e-06
+      bottleneck:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Z-1106-B1
+  title: Machines that never fail
+  kind: boundary
+  source: The line always runs at the rate of its slowest station.
+  inputs:
+    stations:
+    - rate: 500 t/h
+      machines: 1
+      availability: 1
+    - rate: 300 t/h
+      machines: 2
+      availability: 1
+    demand: 500 t/h
+  expect:
+    no_warnings: true
+    results:
+      mean_flow:
+        value: 500.0
+        unit: t/h
+        rel_tol: 1.0e-06
+      effectiveness:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      full_availability:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      demand_ratio:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Z-1106-B2
+  title: Demand above what buffers can give
+  kind: boundary
+  source: One machine of 90 % gives 450 t/h at most.
+  inputs:
+    stations:
+    - rate: 500 t/h
+      machines: 1
+      availability: 0.9
+    demand: 460 t/h
+  expect:
+    warnings:
+    - never_enough
+    results:
+      mean_flow:
+        value: 450.0
+        unit: t/h
+        rel_tol: 1.0e-06
+      buffered_flow:
+        value: 450.0
+        unit: t/h
+        rel_tol: 1.0e-06
+      demand_ratio:
+        value: 0.97826087
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Z-1106-R1
+  title: Station without flow
+  kind: reject
+  source: The rate is zero.
+  inputs:
+    stations:
+    - rate: 0 t/h
+      machines: 1
+      availability: 0.9
+  expect_error: invalid_value

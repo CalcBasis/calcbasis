@@ -1,0 +1,168 @@
+calculation: mechanical/N-8401
+cases:
+- id: N-8401-V1
+  title: Office, partial storage
+  kind: hand_calculation
+  source: 7400 kWh/(10 + 5.2) = 486.8 kW; the store holds 5.2·486.8 = 2531.6 kWh. Two hours need less than the chiller gives.
+  inputs:
+    hours_of_day: &id001
+    - load: 400 kW
+    - load: 600 kW
+    - load: 800 kW
+    - load: 900 kW
+    - load: 1000 kW
+    - load: 1000 kW
+    - load: 900 kW
+    - load: 800 kW
+    - load: 600 kW
+    - load: 400 kW
+    ice_hours: 8 h
+    day_hours: 10 h
+    ice_factor: 0.65
+  expect:
+    warnings:
+    - chiller_not_full
+    results:
+      chiller_capacity:
+        value: 486.842105
+        unit: kW
+        rel_tol: 1.0e-06
+      storage:
+        value: 2531.57895
+        unit: kWh
+        rel_tol: 1.0e-06
+      nominal_storage:
+        value: 2658.15789
+        unit: kWh
+        rel_tol: 1.0e-06
+      ice_capacity:
+        value: 316.447368
+        unit: kW
+        rel_tol: 1.0e-06
+      daily_load:
+        value: 7400.0
+        unit: kWh
+        rel_tol: 1.0e-06
+      peak_load:
+        value: 1000.0
+        unit: kW
+        rel_tol: 1.0e-06
+      chiller_share:
+        value: 0.486842105
+        unit: '1'
+        rel_tol: 1.0e-06
+      storage_share:
+        value: 0.342105263
+        unit: '1'
+        rel_tol: 1.0e-06
+      largest_discharge:
+        value: 513.157895
+        unit: kW
+        rel_tol: 1.0e-06
+- id: N-8401-V2
+  title: Full storage
+  kind: hand_calculation
+  source: 7400/5.2 = 1423.1 kW.
+  inputs:
+    hours_of_day: *id001
+    ice_hours: 8 h
+    ice_factor: 0.65
+    strategy: full
+  expect:
+    no_warnings: true
+    results:
+      chiller_capacity:
+        value: 1423.07692
+        unit: kW
+        rel_tol: 1.0e-06
+      storage:
+        value: 7400.0
+        unit: kWh
+        rel_tol: 1.0e-06
+      storage_share:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      largest_discharge:
+        value: 1000.0
+        unit: kW
+        rel_tol: 1.0e-06
+- id: N-8401-V3
+  title: Slow store
+  kind: hand_calculation
+  source: 513.2 kW at 15 % per hour need 3421 kWh.
+  inputs:
+    hours_of_day: *id001
+    ice_hours: 8 h
+    day_hours: 10 h
+    ice_factor: 0.65
+    discharge_rate: 0.15
+  expect:
+    warnings:
+    - discharge_rules
+    - chiller_not_full
+    results:
+      storage:
+        value: 3421.05263
+        unit: kWh
+        rel_tol: 1.0e-06
+      chiller_capacity:
+        value: 657.894737
+        unit: kW
+        rel_tol: 1.0e-06
+- id: N-8401-B1
+  title: Even load
+  kind: boundary
+  source: 'With an even load the chiller runs fully in all hours: 5000/(10 + 5.2).'
+  inputs:
+    hours_of_day:
+    - load: 500 kW
+    - load: 500 kW
+    - load: 500 kW
+    - load: 500 kW
+    - load: 500 kW
+    - load: 500 kW
+    - load: 500 kW
+    - load: 500 kW
+    - load: 500 kW
+    - load: 500 kW
+    ice_hours: 8 h
+    day_hours: 10 h
+    ice_factor: 0.65
+  expect:
+    results:
+      chiller_capacity:
+        value: 328.947368
+        unit: kW
+        rel_tol: 1.0e-06
+- id: N-8401-R1
+  title: Day too long
+  kind: reject
+  source: 18 + 8 hours.
+  inputs:
+    hours_of_day: *id001
+    ice_hours: 8 h
+    day_hours: 18 h
+    ice_factor: 0.65
+  expect_error: out_of_scope
+- id: N-8401-R2
+  title: Hours by day missing
+  kind: reject
+  source: Partial storage without day_hours.
+  inputs:
+    hours_of_day: *id001
+    ice_hours: 8 h
+    ice_factor: 0.65
+  expect_error: missing_input
+- id: N-8401-R3
+  title: No load
+  kind: reject
+  source: All hours are zero.
+  inputs:
+    hours_of_day:
+    - load: 0 kW
+    - load: 0 kW
+    ice_hours: 8 h
+    day_hours: 10 h
+    ice_factor: 0.65
+  expect_error: out_of_scope

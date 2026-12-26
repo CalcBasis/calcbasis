@@ -1,0 +1,211 @@
+calculation: mechanical/Z-4107
+cases:
+- id: Z-4107-V1
+  title: Pulley of 600 mm with discs of 25 mm
+  kind: cross_check
+  source: The ring plate is solved numerically; its stiffness follows from the strain energy.
+  inputs:
+    belt_load: 120 kN
+    bearing_arm: 250 mm
+    disc_distance: 1200 mm
+    shaft_diameter: 160 mm
+    hub_diameter: 260 mm
+    shell_diameter: 600 mm
+    disc_thickness: 25 mm
+    torque: 6000 N*m
+    allowed_range: 120 MPa
+  expect:
+    warnings:
+    - disc_overstressed
+    results:
+      free_tilt:
+        value: 4.66873628
+        unit: arcmin
+        rel_tol: 1.0e-06
+      hub_tilt:
+        value: 1.45895323
+        unit: arcmin
+        rel_tol: 1.0e-06
+      bearing_tilt:
+        value: 2.43160662
+        unit: arcmin
+        rel_tol: 1.0e-06
+      shaft_moment:
+        value: 15000.0
+        unit: N*m
+        rel_tol: 1.0e-06
+      disc_moment:
+        value: 10312.5863
+        unit: N*m
+        rel_tol: 1.0e-06
+      inner_moment:
+        value: 4687.4137
+        unit: N*m
+        rel_tol: 1.0e-06
+      disc_share:
+        value: 0.687505753
+        unit: '1'
+        rel_tol: 1.0e-06
+      disc_stiffness:
+        value: 24299.6551
+        unit: kN*m/rad
+        rel_tol: 1.0e-06
+      disc_stress:
+        value: 82.8810568
+        unit: MPa
+        rel_tol: 1.0e-05
+      rim_stress:
+        value: 35.9151246
+        unit: MPa
+        rel_tol: 1.0e-05
+      shaft_stress:
+        value: 37.3019398
+        unit: MPa
+        rel_tol: 1.0e-06
+      disc_shear:
+        value: 2.26018854
+        unit: MPa
+        rel_tol: 1.0e-06
+      range_use:
+        value: 1.38135095
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: Z-4107-V2
+  title: Large pulley with thick discs
+  kind: cross_check
+  source: Discs of 50 mm take most of the moment.
+  inputs:
+    belt_load: 400 kN
+    bearing_arm: 350 mm
+    disc_distance: 1500 mm
+    shaft_diameter: 240 mm
+    hub_diameter: 400 mm
+    shell_diameter: 950 mm
+    disc_thickness: 50 mm
+  expect:
+    no_warnings: true
+    results:
+      free_tilt:
+        value: 5.37961382
+        unit: arcmin
+        rel_tol: 1.0e-06
+      hub_tilt:
+        value: 1.0788574
+        unit: arcmin
+        rel_tol: 1.0e-06
+      bearing_tilt:
+        value: 2.33410062
+        unit: arcmin
+        rel_tol: 1.0e-06
+      shaft_moment:
+        value: 70000.0
+        unit: N*m
+        rel_tol: 1.0e-06
+      disc_moment:
+        value: 55961.8143
+        unit: N*m
+        rel_tol: 1.0e-06
+      inner_moment:
+        value: 14038.1857
+        unit: N*m
+        rel_tol: 1.0e-06
+      disc_share:
+        value: 0.79945449
+        unit: '1'
+        rel_tol: 1.0e-06
+      disc_stiffness:
+        value: 178320.645
+        unit: kN*m/rad
+        rel_tol: 1.0e-06
+      disc_stress:
+        value: 74.6896945
+        unit: MPa
+        rel_tol: 1.0e-05
+      rim_stress:
+        value: 31.4482924
+        unit: MPa
+        rel_tol: 1.0e-05
+      shaft_stress:
+        value: 51.5779908
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: Z-4107-B1
+  title: Discs as thin as foil
+  kind: boundary
+  source: The shaft carries all of the moment.
+  inputs:
+    belt_load: 120 kN
+    bearing_arm: 250 mm
+    disc_distance: 1200 mm
+    shaft_diameter: 160 mm
+    hub_diameter: 260 mm
+    shell_diameter: 600 mm
+    disc_thickness: 0.1 mm
+    torque: 0 N*m
+    allowed_range: 120 MPa
+  expect:
+    no_warnings: true
+    results:
+      disc_share:
+        value: 1.40803751e-07
+        unit: '1'
+        rel_tol: 1.0e-05
+      hub_tilt:
+        value: 4.66873628
+        unit: arcmin
+        rel_tol: 1.0e-05
+- id: Z-4107-B2
+  title: Small hub and tight limit
+  kind: boundary
+  source: A hub of 170 mm on a shaft of 160 mm, with 1 arcmin allowed.
+  inputs:
+    belt_load: 120 kN
+    bearing_arm: 250 mm
+    disc_distance: 1200 mm
+    shaft_diameter: 160 mm
+    hub_diameter: 170 mm
+    shell_diameter: 600 mm
+    disc_thickness: 25 mm
+    torque: 6000 N*m
+    allowed_range: 60 MPa
+    allowed_tilt: 1 arcmin
+  expect:
+    warnings:
+    - disc_overstressed
+    - tilt_too_large
+    - small_hub
+    results:
+      shaft_moment:
+        value: 15000.0
+        unit: N*m
+        rel_tol: 1.0e-06
+- id: Z-4107-R1
+  title: Hub thinner than the shaft
+  kind: reject
+  source: 150 mm do not go around 160 mm.
+  inputs:
+    belt_load: 120 kN
+    bearing_arm: 250 mm
+    disc_distance: 1200 mm
+    shaft_diameter: 160 mm
+    hub_diameter: 150 mm
+    shell_diameter: 600 mm
+    disc_thickness: 25 mm
+    torque: 6000 N*m
+    allowed_range: 120 MPa
+  expect_error: invalid_value
+- id: Z-4107-R2
+  title: Narrow ring
+  kind: reject
+  source: A hub of 550 mm in a shell of 600 mm.
+  inputs:
+    belt_load: 120 kN
+    bearing_arm: 250 mm
+    disc_distance: 1200 mm
+    shaft_diameter: 160 mm
+    hub_diameter: 550 mm
+    shell_diameter: 600 mm
+    disc_thickness: 25 mm
+    torque: 6000 N*m
+    allowed_range: 120 MPa
+  expect_error: out_of_scope

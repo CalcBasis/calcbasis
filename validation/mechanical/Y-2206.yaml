@@ -1,0 +1,107 @@
+calculation: mechanical/Y-2206
+cases:
+- id: Y-2206-V1
+  title: 100 mm deep, pecks of 15 mm, full retract
+  kind: cross_check
+  source: Every move added up in a loop.
+  inputs:
+    cycle: full_retract
+    depth: 100 mm
+    peck: 15 mm
+    feed_rate: 200 mm/min
+    rapid_rate: 10000 mm/min
+    clearance: 3 mm
+    lift: 1 mm
+    holes: '12'
+    hole_change: 2 s
+  expect:
+    no_warnings: true
+    results:
+      pecks:
+        value: 7.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      hole_time:
+        value: 37.278
+        unit: s
+        rel_tol: 1.0e-06
+      plain_time:
+        value: 31.518
+        unit: s
+        rel_tol: 1.0e-06
+      extra_time:
+        value: 5.76
+        unit: s
+        rel_tol: 1.0e-06
+      feed_share:
+        value: 80.4764204
+        unit: percent
+        rel_tol: 1.0e-06
+      total_time:
+        value: 7.82226667
+        unit: min
+        rel_tol: 1.0e-06
+- id: Y-2206-V2
+  title: Chip breaking with a dwell
+  kind: cross_check
+  source: The same loop with a short lift.
+  inputs:
+    cycle: chip_break
+    depth: 50 mm
+    peck: 5 mm
+    feed_rate: 300 mm/min
+    rapid_rate: 8000 mm/min
+    clearance: 2 mm
+    lift: 0.5 mm
+    dwell: 0.2 s
+  expect:
+    no_warnings: true
+    results:
+      pecks:
+        value: 10.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      hole_time:
+        value: 13.72375
+        unit: s
+        rel_tol: 1.0e-06
+- id: Y-2206-B1
+  title: Peck deeper than the hole
+  kind: boundary
+  source: 'One go: no time lost.'
+  inputs:
+    cycle: full_retract
+    depth: 10 mm
+    peck: 20 mm
+    feed_rate: 200 mm/min
+    rapid_rate: 10000 mm/min
+    clearance: 2 mm
+    lift: 1 mm
+  expect:
+    no_warnings: true
+    results:
+      pecks:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      hole_time:
+        value: 3.672
+        unit: s
+        rel_tol: 1.0e-06
+      extra_time:
+        value: 0.0
+        unit: s
+        abs_tol: 1.0e-06
+- id: Y-2206-R1
+  title: Lift as long as the peck
+  kind: reject
+  source: 5 mm each.
+  inputs:
+    cycle: chip_break
+    depth: 50 mm
+    peck: 5 mm
+    feed_rate: 300 mm/min
+    rapid_rate: 8000 mm/min
+    clearance: 2 mm
+    lift: 5 mm
+  expect_error: out_of_scope

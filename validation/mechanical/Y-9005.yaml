@@ -1,0 +1,105 @@
+calculation: mechanical/Y-9005
+cases:
+- id: Y-9005-V1
+  title: 100 000 parts a year
+  kind: hand_calculation
+  source: 6 min with 2 % rejects; 4000 h at 85 %.
+  inputs:
+    good_pieces: 100000
+    piece_time: 6 min
+    reject_share: 2 percent
+    available_time: 4000 hour
+    usable_share: 85 percent
+    machines: 4
+  expect:
+    no_warnings: true
+    results:
+      exact_machines:
+        value: 3.00120048
+        unit: '1'
+        rel_tol: 1.0e-06
+      needed_machines:
+        value: 4.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      load:
+        value: 75.030012
+        unit: percent
+        rel_tol: 1.0e-06
+      hand_load:
+        value: 75.030012
+        unit: percent
+        rel_tol: 1.0e-06
+      possible_pieces:
+        value: 133280.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Y-9005-V2
+  title: With setups
+  kind: hand_calculation
+  source: 30 min per 60 pieces add half a minute.
+  inputs:
+    good_pieces: 12000
+    piece_time: 4.5 min
+    setup_time: 30 min
+    batch_size: 60
+    available_time: 400 hour
+    machines: 2
+  expect:
+    warnings:
+    - too_few_machines
+    results:
+      work_hours:
+        value: 1000.0
+        unit: hour
+        rel_tol: 1.0e-06
+      needed_machines:
+        value: 3.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      hand_load:
+        value: 125.0
+        unit: percent
+        rel_tol: 1.0e-06
+- id: Y-9005-B1
+  title: Exactly full
+  kind: boundary
+  source: One machine at 100 %.
+  inputs:
+    good_pieces: 600
+    piece_time: 1 min
+    available_time: 10 hour
+  expect:
+    no_warnings: true
+    results:
+      needed_machines:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      load:
+        value: 100.0
+        unit: percent
+        rel_tol: 1.0e-06
+      possible_pieces:
+        value: 600.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Y-9005-R1
+  title: Units mixed up
+  kind: reject
+  source: 10 h per piece and a billion pieces.
+  inputs:
+    good_pieces: 1000000000
+    piece_time: 600 min
+    available_time: 2000 hour
+  expect_error: out_of_scope
+- id: Y-9005-R2
+  title: Setup without batch
+  kind: reject
+  source: The share of the setup is unknown.
+  inputs:
+    good_pieces: 100
+    piece_time: 1 min
+    setup_time: 30 min
+    available_time: 10 hour
+  expect_error: missing_input

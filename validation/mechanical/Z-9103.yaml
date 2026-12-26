@@ -1,0 +1,148 @@
+calculation: mechanical/Z-9103
+cases:
+- id: Z-9103-V1
+  title: Head pulley at the end of a 10 deg conveyor
+  kind: cross_check
+  source: Moments about the front and the rear feet.
+  inputs:
+    carry_tension: 80 kN
+    return_tension: 30 kN
+    carry_angle: 10 deg
+    return_angle: 10 deg
+    pulley_mass: 1200 kg
+    frame_mass: 1500 kg
+    axis_height: 1.6 m
+    foot_distance: 2.5 m
+    axis_position: 2 m
+  expect:
+    warnings:
+    - uplift
+    results:
+      horizontal_force:
+        value: 135.411066
+        unit: kN
+        rel_tol: 1.0e-06
+      vertical_force:
+        value: 38.5865994
+        unit: kN
+        rel_tol: 1.0e-06
+      pulley_resultant:
+        value: 140.801571
+        unit: kN
+        rel_tol: 1.0e-06
+      rear_foot:
+        value: 50.8676948
+        unit: kN
+        rel_tol: 1.0e-06
+      front_foot:
+        value: -24.2194076
+        unit: kN
+        rel_tol: 1.0e-06
+      foot_shear:
+        value: 67.705533
+        unit: kN
+        rel_tol: 1.0e-06
+      needed_ballast:
+        value: 9.87876904
+        unit: t
+        rel_tol: 1.0e-06
+- id: Z-9103-V2
+  title: Light belt, heavy frame
+  kind: cross_check
+  source: 'Small pull: all feet stay pressed.'
+  inputs:
+    carry_tension: 10 kN
+    return_tension: 4 kN
+    carry_angle: 0 deg
+    return_angle: 5 deg
+    pulley_mass: 2000 kg
+    frame_mass: 3000 kg
+    axis_height: 1 m
+    foot_distance: 3 m
+    axis_position: 1.5 m
+  expect:
+    no_warnings: true
+    results:
+      horizontal_force:
+        value: 17.4809735
+        unit: kN
+        rel_tol: 1.0e-06
+      rear_foot:
+        value: 16.506584
+        unit: kN
+        rel_tol: 1.0e-06
+      front_foot:
+        value: 10.6795928
+        unit: kN
+        rel_tol: 1.0e-06
+      needed_ballast:
+        value: 0.0
+        unit: t
+        abs_tol: 1.0e-06
+- id: Z-9103-B1
+  title: Level pull and no frame weight
+  kind: boundary
+  source: 'The axis stands at half the height at which the resultant would pass through the rear feet: the front
+    feet keep half of their share.'
+  inputs:
+    carry_tension: 10 kN
+    return_tension: 10 kN
+    carry_angle: 0 deg
+    return_angle: 0 deg
+    pulley_mass: 2000 kg
+    frame_mass: 0 kg
+    axis_height: 0.73549875 m
+    foot_distance: 3 m
+    axis_position: 1.5 m
+    dynamic_factor: 1
+  expect:
+    no_warnings: true
+    results:
+      front_foot:
+        value: 2.4516625
+        unit: kN
+        rel_tol: 1.0e-06
+      rear_foot:
+        value: 7.3549875
+        unit: kN
+        rel_tol: 1.0e-06
+- id: Z-9103-B2
+  title: With the ballast found in the first case
+  kind: boundary
+  source: 'The mass is added to the frame, slightly rounded up: no uplift is left.'
+  inputs:
+    carry_tension: 80 kN
+    return_tension: 30 kN
+    carry_angle: 10 deg
+    return_angle: 10 deg
+    pulley_mass: 1200 kg
+    frame_mass: 11379.769044 kg
+    axis_height: 1.6 m
+    foot_distance: 2.5 m
+    axis_position: 2 m
+  expect:
+    no_warnings: true
+    results:
+      front_foot:
+        value: 0.0024516625
+        unit: kN
+        rel_tol: 0.001
+      needed_ballast:
+        value: 0.0
+        unit: t
+        abs_tol: 1.0e-06
+- id: Z-9103-R1
+  title: Feet at the same place
+  kind: reject
+  source: The distance must be above zero.
+  inputs:
+    carry_tension: 80 kN
+    return_tension: 30 kN
+    carry_angle: 10 deg
+    return_angle: 10 deg
+    pulley_mass: 1200 kg
+    frame_mass: 1500 kg
+    axis_height: 1.6 m
+    foot_distance: 0 m
+    axis_position: 2 m
+  expect_error: out_of_scope

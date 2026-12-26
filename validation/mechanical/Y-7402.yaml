@@ -1,0 +1,141 @@
+calculation: mechanical/Y-7402
+cases:
+- id: Y-7402-V1
+  title: Six parts
+  kind: hand_calculation
+  source: 3000 layers of 10 s are 8.33 h; 240 cm³ at 8.64 cm³/h are 27.78 h.
+  inputs:
+    build_height: 90 mm
+    layer_thickness: 30 um
+    part_volume: 40 cm**3
+    parts: 6
+    scan_speed: 800 mm/s
+    hatch_distance: 100 um
+    layer_change: 10 s
+  expect:
+    no_warnings: true
+    results:
+      layer_count:
+        value: 3000.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      change_time:
+        value: 8.33333333
+        unit: hour
+        rel_tol: 1.0e-06
+      scan_time:
+        value: 27.7777778
+        unit: hour
+        rel_tol: 1.0e-06
+      build_time:
+        value: 36.1111111
+        unit: hour
+        rel_tol: 1.0e-06
+      time_per_part:
+        value: 6.01851852
+        unit: hour
+        rel_tol: 1.0e-06
+      mean_rate:
+        value: 6.64615385
+        unit: cm**3/hour
+        rel_tol: 1.0e-06
+- id: Y-7402-V2
+  title: Supports, two lasers, contours, fixed time
+  kind: hand_calculation
+  source: 5 cm³ supports, 10 % jumps; the contour is 120 cm² over 0.03 mm, twice, at 400 mm/s.
+  inputs:
+    build_height: 90 mm
+    layer_thickness: 30 um
+    part_volume: 40 cm**3
+    parts: 6
+    scan_speed: 800 mm/s
+    hatch_distance: 100 um
+    layer_change: 10 s
+    support_volume: 5 cm**3
+    lasers: 2
+    jump_share: 10 percent
+    contour_surface: 120 cm**2
+    contour_speed: 400 mm/s
+    contour_passes: 2
+    fixed_time: 3 hour
+  expect:
+    no_warnings: true
+    results:
+      scan_time:
+        value: 17.1875
+        unit: hour
+        rel_tol: 1.0e-06
+      contour_time:
+        value: 1.66666667
+        unit: hour
+        rel_tol: 1.0e-06
+      build_time:
+        value: 30.1875
+        unit: hour
+        rel_tol: 1.0e-06
+- id: Y-7402-B1
+  title: Height just over full layers
+  kind: boundary
+  source: 90.01 mm need one layer more.
+  inputs:
+    build_height: 90.01 mm
+    layer_thickness: 30 um
+    part_volume: 40 cm**3
+    parts: 6
+    scan_speed: 800 mm/s
+    hatch_distance: 100 um
+    layer_change: 10 s
+  expect:
+    no_warnings: true
+    results:
+      layer_count:
+        value: 3001.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Y-7402-V3
+  title: One small part
+  kind: hand_calculation
+  source: '2 cm³: the layer changes take most of the time.'
+  inputs:
+    build_height: 90 mm
+    layer_thickness: 30 um
+    part_volume: 2 cm**3
+    parts: 1
+    scan_speed: 800 mm/s
+    hatch_distance: 100 um
+    layer_change: 10 s
+  expect:
+    warnings:
+    - mostly_layer_change
+    results:
+      build_time:
+        value: 8.56481481
+        unit: hour
+        rel_tol: 1.0e-06
+- id: Y-7402-R1
+  title: Contour without speed
+  kind: reject
+  source: The speed is missing.
+  inputs:
+    build_height: 90 mm
+    layer_thickness: 30 um
+    part_volume: 40 cm**3
+    parts: 6
+    scan_speed: 800 mm/s
+    hatch_distance: 100 um
+    layer_change: 10 s
+    contour_surface: 120 cm**2
+  expect_error: missing_input
+- id: Y-7402-R2
+  title: No parts
+  kind: reject
+  source: '0.'
+  inputs:
+    build_height: 90 mm
+    layer_thickness: 30 um
+    part_volume: 40 cm**3
+    parts: 0
+    scan_speed: 800 mm/s
+    hatch_distance: 100 um
+    layer_change: 10 s
+  expect_error: out_of_scope

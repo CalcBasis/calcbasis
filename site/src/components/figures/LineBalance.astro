@@ -1,0 +1,13 @@
+---
+/** Work of five stations against the takt. Slots: Tt (takt), Tc (cycle of the slowest). */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 460 250" role="img" aria-label="Bars show the work of each station. The slowest one sets the cycle, which must stay under the takt.">
+  <Defs />
+  <path d="M50 24 V220 H435" fill="none" stroke="#14232b" stroke-width="2" /><rect x="80" y="130" width="44" height="90" fill="#cfe3ee" stroke="#2f6f8f" stroke-width="1.5" /><rect x="146" y="100" width="44" height="120" fill="#f3b69b" stroke="#b93a0a" stroke-width="1.5" /><rect x="212" y="116" width="44" height="104" fill="#cfe3ee" stroke="#2f6f8f" stroke-width="1.5" /><rect x="278" y="144" width="44" height="76" fill="#cfe3ee" stroke="#2f6f8f" stroke-width="1.5" /><rect x="344" y="110" width="44" height="110" fill="#cfe3ee" stroke="#2f6f8f" stroke-width="1.5" /><path d="M50 100 H430" fill="none" stroke="#9aa7ac" stroke-dasharray="5 4" /><path d="M50 60 H430" stroke="#b93a0a" stroke-width="1.5" />
+  <g class="sym"><Sym s={l.Tt} x={42} y={64} anchor="end" /><Sym s={l.Tc} x={42} y={104} anchor="end" /></g>
+  <g class="note"><text x="240" y="240" text-anchor="middle">stations</text><text x="58" y="34">time per piece</text></g>
+</svg>

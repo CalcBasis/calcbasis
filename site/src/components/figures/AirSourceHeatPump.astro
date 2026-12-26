@@ -1,0 +1,13 @@
+---
+/** Air source heat pump that heats a building. Slots: q, Q, n, P, Qh, k1, k2, ta, Qx, Qd. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 460 280" role="img" aria-label="Cold air and frost on the coil lower the output.">
+  <Defs />
+
+  <rect x="70" y="130" width="110" height="90" fill="#f7fafb" stroke="#14232b" stroke-width="2" /><circle cx="114" cy="175" r="32" fill="#fff" stroke="#14232b" stroke-width="2" /><path d="M114 175 l-20 -14 M114 175 l20 14 M114 175 l14 -20 M114 175 l-14 20" stroke="#14232b" stroke-width="4" /><path d="M158 144 v60 M168 144 v60" stroke="#6b7c85" stroke-width="2" /><path d="M290 120 L360 60 L430 120 V220 H290 Z" fill="#f7dcc8" stroke="#14232b" stroke-width="3" /><path d="M20 220 H440" stroke="#14232b" stroke-width="2" /><path d="M180 160 H290" stroke="#c4572b" stroke-width="4" fill="none" /><path d="M180 194 H290" stroke="#2f6f8f" stroke-width="4" fill="none" /><g stroke="#2f6f8f" stroke-width="2" fill="none"><line x1="16" y1="175" x2="62" y2="175" marker-end="url(#ah)" /></g><g stroke="#b93a0a" stroke-width="1.5" fill="none"><line x1="222" y1="146" x2="262" y2="146" marker-end="url(#af)" /></g>
+  <g class="sym"><Sym s={l.ta} x={12} y={162} /><Sym s={l.q} x={125} y={110} anchor="middle" /><Sym s={l.n} x={125} y={244} anchor="middle" /><Sym s={l.k1} x={60} y={88} /><Sym s={l.k2} x={60} y={64} /><Sym s={l.Q} x={236} y={134} anchor="middle" /><Sym s={l.P} x={236} y={212} anchor="middle" /><Sym s={l.Qh} x={360} y={150} anchor="middle" /><Sym s={l.Qd} x={360} y={150} anchor="middle" /><Sym s={l.Qx} x={360} y={186} anchor="middle" /></g>
+</svg>

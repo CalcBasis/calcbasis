@@ -1,0 +1,86 @@
+calculation: mechanical/Y-2308
+cases:
+- id: Y-2308-V1
+  title: M10 × 1.5
+  kind: cross_check
+  source: Volume of the profile integrated along one pitch.
+  inputs:
+    major_diameter: 10 mm
+    minor_diameter: 8.376202367904177 mm
+    pitch: 1.5 mm
+  expect:
+    no_warnings: true
+    results:
+      blank:
+        value: 9.10718248
+        unit: mm
+        rel_tol: 1.0e-06
+      pitch_diameter:
+        value: 9.02572142
+        unit: mm
+        rel_tol: 1.0e-06
+      root_flat:
+        value: 0.375
+        unit: mm
+        rel_tol: 1.0e-06
+      blank_offset:
+        value: 0.0814610597
+        unit: mm
+        rel_tol: 1.0e-05
+      gain:
+        value: 7.28574598
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Y-2308-V2
+  title: Blank 0.03 mm larger
+  kind: cross_check
+  source: Major diameter found so that the integrated volume fits.
+  inputs:
+    major_diameter: 12 mm
+    minor_diameter: 10.4 mm
+    pitch: 1.75 mm
+    crest_flat: 0.3 mm
+    blank_diameter: 11.144768788403965 mm
+  expect:
+    no_warnings: true
+    results:
+      blank:
+        value: 11.1147688
+        unit: mm
+        rel_tol: 1.0e-06
+      major_result:
+        value: 12.1992974
+        unit: mm
+        rel_tol: 1.0e-06
+      root_flat:
+        value: 0.526239569
+        unit: mm
+        rel_tol: 1.0e-06
+- id: Y-2308-B1
+  title: Blank as calculated
+  kind: boundary
+  source: The thread comes back.
+  inputs:
+    major_diameter: 12 mm
+    minor_diameter: 10.4 mm
+    pitch: 1.75 mm
+    crest_flat: 0.3 mm
+    blank_diameter: 11.114768788403966 mm
+  expect:
+    no_warnings: true
+    results:
+      major_result:
+        value: 12.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: Y-2308-R1
+  title: Blank as large as the thread
+  kind: reject
+  source: 12 mm bar for M12.
+  inputs:
+    major_diameter: 12 mm
+    minor_diameter: 10.4 mm
+    pitch: 1.75 mm
+    crest_flat: 0.3 mm
+    blank_diameter: 12 mm
+  expect_error: out_of_scope

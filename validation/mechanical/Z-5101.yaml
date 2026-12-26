@@ -1,0 +1,229 @@
+calculation: mechanical/Z-5101
+cases:
+- id: Z-5101-P1
+  title: Worked example of the guide
+  kind: published
+  source: 'Forbo Siegling, Transilon calculation methods, ref. no. 304-2, pages 15 and 16: 4340 N, rounded to 4350
+    N; 6960 N; 11.6 against 12 N/mm; 181 mm; 3.5 kW; 4.4 kW'
+  inputs: &id001
+    support: slider_bed
+    goods_mass: 1200 kg
+    belt_mass: 157.5 kg
+    roller_mass: 570 kg
+    bed_friction: 0.33
+    roller_friction: 0.033
+    belt_width: 600 mm
+    speed: 0.8 m/s
+    pull_factor: 1.6
+    relaxed_modulus: 8 N/mm
+    allowed_elongation: 1.5
+    drum_factor: 25
+    efficiency: 0.8
+  expect:
+    no_warnings: true
+    results:
+      effective_pull:
+        value: 4350.0
+        unit: N
+        rel_tol: 0.003
+      greatest_pull:
+        value: 6960.0
+        unit: N
+        rel_tol: 0.003
+      pull_per_width:
+        value: 11.6
+        unit: N/mm
+        rel_tol: 0.004
+      strength:
+        value: 12.0
+        unit: N/mm
+        rel_tol: 1.0e-06
+      drum_diameter:
+        value: 181.0
+        unit: mm
+        rel_tol: 0.003
+      drum_power:
+        value: 3.5
+        unit: kW
+        rel_tol: 0.01
+      motor_power:
+        value: 4.35
+        unit: kW
+        rel_tol: 0.003
+- id: Z-5101-V1
+  title: The same conveyor to more digits
+  kind: hand_calculation
+  source: 1200 + 78.75 kg slide, 78.75 + 570 kg roll.
+  inputs: *id001
+  expect:
+    no_warnings: true
+    results:
+      effective_pull:
+        value: 4348.23184
+        unit: N
+        rel_tol: 1.0e-06
+      least_pull:
+        value: 2608.9391
+        unit: N
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.966273741
+        unit: '1'
+        rel_tol: 1.0e-06
+      drum_diameter:
+        value: 181.176326
+        unit: mm
+        rel_tol: 1.0e-06
+- id: Z-5101-V2
+  title: Rollers, 12 deg uphill
+  kind: hand_calculation
+  source: Friction of 550 kg and the weight of 400 kg along the slope.
+  inputs:
+    support: rollers
+    goods_mass: 400 kg
+    belt_mass: 90 kg
+    roller_mass: 60 kg
+    slope: 12 deg
+    roller_friction: 0.033
+    belt_width: 500 mm
+    speed: 0.5 m/s
+    pull_factor: 2.1
+    relaxed_modulus: 8 N/mm
+    allowed_elongation: 1.5
+  expect:
+    no_warnings: true
+    results:
+      effective_pull:
+        value: 993.557571
+        unit: N
+        rel_tol: 1.0e-06
+      greatest_pull:
+        value: 2086.4709
+        unit: N
+        rel_tol: 1.0e-06
+      drum_power:
+        value: 0.496778785
+        unit: kW
+        rel_tol: 1.0e-06
+- id: Z-5101-B1
+  title: Goods held back on the belt
+  kind: boundary
+  source: 'Friction against 1200 kg of stopped goods is added: this belt is now too weak.'
+  inputs:
+    support: slider_bed
+    goods_mass: 1200 kg
+    belt_mass: 157.5 kg
+    roller_mass: 570 kg
+    bed_friction: 0.33
+    roller_friction: 0.033
+    belt_width: 600 mm
+    speed: 0.8 m/s
+    pull_factor: 1.6
+    relaxed_modulus: 8 N/mm
+    allowed_elongation: 1.5
+    drum_factor: 25
+    efficiency: 0.8
+    goods_friction: 0.33
+  expect:
+    warnings:
+    - belt_too_weak
+    results:
+      effective_pull:
+        value: 8231.66524
+        unit: N
+        rel_tol: 1.0e-06
+      utilization:
+        value: 1.82925894
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Z-5101-B2
+  title: Two beds, both strands loaded
+  kind: boundary
+  source: The whole belt slides.
+  inputs:
+    support: two_beds
+    goods_mass: 1200 kg
+    belt_mass: 157.5 kg
+    roller_mass: 100 kg
+    bed_friction: 0.33
+    belt_width: 800 mm
+    speed: 0.8 m/s
+    pull_factor: 1.6
+    relaxed_modulus: 8 N/mm
+    allowed_elongation: 1.5
+  expect:
+    no_warnings: true
+    results:
+      effective_pull:
+        value: 4393.13403
+        unit: N
+        rel_tol: 1.0e-06
+      pull_per_width:
+        value: 8.78626807
+        unit: N/mm
+        rel_tol: 1.0e-06
+- id: Z-5101-B3
+  title: Rollers, 12 deg downhill
+  kind: boundary
+  source: The goods drive the belt.
+  inputs:
+    support: rollers
+    goods_mass: 400 kg
+    belt_mass: 90 kg
+    roller_mass: 60 kg
+    slope: -12 deg
+    roller_friction: 0.033
+    belt_width: 500 mm
+    speed: 0.5 m/s
+    pull_factor: 2.1
+    relaxed_modulus: 8 N/mm
+    allowed_elongation: 1.5
+  expect:
+    warnings:
+    - goods_drive
+    results:
+      effective_pull:
+        value: -637.576176
+        unit: N
+        rel_tol: 1.0e-06
+      drum_power:
+        value: -0.318788088
+        unit: kW
+        rel_tol: 1.0e-06
+- id: Z-5101-R1
+  title: Slider bed without its friction
+  kind: reject
+  source: The friction factor of the bed is missing.
+  inputs:
+    support: slider_bed
+    goods_mass: 1200 kg
+    belt_mass: 157.5 kg
+    roller_mass: 570 kg
+    roller_friction: 0.033
+    belt_width: 600 mm
+    speed: 0.8 m/s
+    pull_factor: 1.6
+    relaxed_modulus: 8 N/mm
+    allowed_elongation: 1.5
+    drum_factor: 25
+    efficiency: 0.8
+  expect_error: missing_input
+- id: Z-5101-R2
+  title: C1 below one
+  kind: reject
+  source: The slack side would have to push.
+  inputs:
+    support: slider_bed
+    goods_mass: 1200 kg
+    belt_mass: 157.5 kg
+    roller_mass: 570 kg
+    bed_friction: 0.33
+    roller_friction: 0.033
+    belt_width: 600 mm
+    speed: 0.8 m/s
+    pull_factor: 0.9
+    relaxed_modulus: 8 N/mm
+    allowed_elongation: 1.5
+    drum_factor: 25
+    efficiency: 0.8
+  expect_error: out_of_scope

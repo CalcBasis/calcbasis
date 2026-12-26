@@ -1,0 +1,13 @@
+---
+/** Temperature of a batch over the time: heating, holding, cooling. Slots: tR, tg, te. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 460 262" role="img" aria-label="The hot part of the course does most of the work.">
+  <Defs />
+
+  <path d="M80 20 V210 H440" stroke="#14232b" stroke-width="1.5" fill="none" /><path d="M80 180 L170 62 H290 L400 172" stroke="#b93a0a" stroke-width="2.5" fill="none" /><path d="M150 210 V88 H318 V210 Z" fill="#f3d9cf" fill-opacity="0.6" /><g stroke="#3a4a52" stroke-width="1" fill="none"><line x1="80" y1="88" x2="430" y2="88" stroke-dasharray="4 4" /><line x1="150" y1="200" x2="318" y2="200" marker-start="url(#ah)" marker-end="url(#ah)" /><line x1="400" y1="172" x2="400" y2="216" stroke-dasharray="4 4" /></g>
+  <g class="sym"><Sym s={l.tR} x={72} y={93} anchor="end" /><Sym s={l.te} x={234} y={190} anchor="middle" /><Sym s={l.tg} x={400} y={232} anchor="middle" /></g><g class="note"><text x="90" y="30" text-anchor="start">temperature</text><text x="440" y="250" text-anchor="end">time</text></g>
+</svg>

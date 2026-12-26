@@ -1,0 +1,125 @@
+calculation: mechanical/Y-2111
+cases:
+- id: Y-2111-V1
+  title: 50 mm cutter, 10 mm stock, 20 mm step
+  kind: cross_check
+  source: Area integrated across the step.
+  inputs:
+    tool_diameter: 50 mm
+    wall_depth: 10 mm
+    step: 20 mm
+    teeth: '4'
+    feed_per_tooth: 0.1 mm
+    cutting_speed: 150 m/min
+    specific_force: 2000 MPa
+    plunge_depth: 100 mm
+    wall_length: 205 mm
+    retract_feed: 10000 mm/min
+  expect:
+    no_warnings: true
+    results:
+      section:
+        value: 186.326814
+        unit: mm**2
+        rel_tol: 1.0e-06
+      ridge:
+        value: 2.08712153
+        unit: mm
+        rel_tol: 1.0e-06
+      feed_rate:
+        value: 381.971863
+        unit: mm/min
+        rel_tol: 1.0e-06
+      removal_rate:
+        value: 71.1716002
+        unit: cm**3/min
+        rel_tol: 1.0e-06
+      power:
+        value: 2.37238667
+        unit: kW
+        rel_tol: 1.0e-06
+      torque:
+        value: 23.7238667
+        unit: N*m
+        rel_tol: 1.0e-06
+      plunges:
+        value: 11.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      time:
+        value: 2.98979327
+        unit: min
+        rel_tol: 1.0e-06
+- id: Y-2111-V2
+  title: Stock of half the cutter
+  kind: cross_check
+  source: 20 mm cutter, 10 mm stock, 6 mm step.
+  inputs:
+    tool_diameter: 20 mm
+    wall_depth: 10 mm
+    step: 6 mm
+    teeth: '2'
+    feed_per_tooth: 0.08 mm
+    cutting_speed: 100 m/min
+    specific_force: 1500 MPa
+    plunge_depth: 50 mm
+    wall_length: 60 mm
+  expect:
+    no_warnings: true
+    results:
+      section:
+        value: 59.0874414
+        unit: mm**2
+        rel_tol: 1.0e-06
+      ridge:
+        value: 0.460607986
+        unit: mm
+        rel_tol: 1.0e-06
+      plunges:
+        value: 10.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Y-2111-B1
+  title: Step as wide as the ridge allows
+  kind: boundary
+  source: '20 mm cutter, step 12 mm: ridge of exactly 2 mm in 2.5 mm stock.'
+  inputs:
+    tool_diameter: 20 mm
+    wall_depth: 2.5 mm
+    step: 12 mm
+    teeth: '2'
+    feed_per_tooth: 0.08 mm
+    cutting_speed: 100 m/min
+    specific_force: 1500 MPa
+    plunge_depth: 50 mm
+    wall_length: 60 mm
+  expect:
+    no_warnings: true
+    results:
+      ridge:
+        value: 2.0
+        unit: mm
+        rel_tol: 1.0e-06
+      section:
+        value: 22.3501109
+        unit: mm**2
+        rel_tol: 1.0e-06
+      plunges:
+        value: 5.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Y-2111-R1
+  title: Ridges as high as the stock
+  kind: reject
+  source: Step 16 mm leaves 4 mm.
+  inputs:
+    tool_diameter: 20 mm
+    wall_depth: 4 mm
+    step: 16 mm
+    teeth: '2'
+    feed_per_tooth: 0.08 mm
+    cutting_speed: 100 m/min
+    specific_force: 1500 MPa
+    plunge_depth: 50 mm
+    wall_length: 60 mm
+  expect_error: out_of_scope

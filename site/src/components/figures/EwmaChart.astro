@@ -1,0 +1,13 @@
+---
+/** Single values and their weighted mean between narrow limits. Slots: U, L (limits), M (target), z (weighted mean). */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 460 246" role="img" aria-label="Single values stay inside wide limits, but their weighted mean leaves its narrow limits after a small shift.">
+  <Defs />
+  <path d="M50 24 V220 H435" fill="none" stroke="#14232b" stroke-width="2" /><path d="M50 140 H430" fill="none" stroke="#9aa7ac" stroke-dasharray="5 4" /><path d="M50 74 H430 M50 206 H430" stroke="#b93a0a" stroke-width="1.5" /><circle cx="80" cy="125" r="3.5" fill="#ffffff" stroke="#9aa7ac" /><circle cx="114" cy="180" r="3.5" fill="#ffffff" stroke="#9aa7ac" /><circle cx="148" cy="115" r="3.5" fill="#ffffff" stroke="#9aa7ac" /><circle cx="182" cy="150" r="3.5" fill="#ffffff" stroke="#9aa7ac" /><circle cx="216" cy="110" r="3.5" fill="#ffffff" stroke="#9aa7ac" /><circle cx="250" cy="95" r="3.5" fill="#ffffff" stroke="#9aa7ac" /><circle cx="284" cy="65" r="3.5" fill="#ffffff" stroke="#9aa7ac" /><circle cx="318" cy="100" r="3.5" fill="#ffffff" stroke="#9aa7ac" /><circle cx="352" cy="45" r="3.5" fill="#ffffff" stroke="#9aa7ac" /><circle cx="386" cy="80" r="3.5" fill="#ffffff" stroke="#9aa7ac" /><circle cx="420" cy="40" r="3.5" fill="#ffffff" stroke="#9aa7ac" /><path d="M80.0 135.3 L114.0 149.2 L148.0 138.6 L182.0 142.2 L216.0 132.2 L250.0 120.5 L284.0 102.9 L318.0 101.6 L352.0 83.5 L386.0 81.7 L420.0 68.0" fill="none" stroke="#2f6f8f" stroke-width="2.5" />
+  <g class="sym"><Sym s={l.U} x={42} y={78} anchor="end" /><Sym s={l.M} x={42} y={144} anchor="end" /><Sym s={l.L} x={42} y={210} anchor="end" /><Sym s={l.z} x={428} y={72} /></g>
+  <g class="note"><text x="430" y="238" text-anchor="end">samples</text></g>
+</svg>

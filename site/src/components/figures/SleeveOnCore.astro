@@ -1,0 +1,14 @@
+---
+/** A plastic sleeve on a tapered core with ejector pins. Slots: d (core), L (length), t (wall), ph (draft), F (force). */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 460 298" role="img" aria-label="A shrunk sleeve grips a slightly tapered core. Pins push it off.">
+  <Defs />
+  <path d="M178 50 H282 L294 210 H166 Z" fill="#dde3e6" stroke="#14232b" stroke-width="2" /><path d="M178 50 L166 210 H142 L154 50 Z M282 50 L294 210 H318 L306 50 Z" fill="#cfe3ee" stroke="#2f6f8f" stroke-width="1.5" /><rect x="60" y="210" width="340" height="34" fill="url(#hatch)" stroke="#14232b" stroke-width="2" /><path d="M148 212 H160 V262 H148 Z M300 212 H312 V262 H300 Z" fill="#dde3e6" stroke="#14232b" stroke-width="2" />
+  <g stroke="#b93a0a" stroke-width="1.5" fill="none"><line x1="154" y1="290" x2="154" y2="264" marker-end="url(#af)" /><line x1="306" y1="290" x2="306" y2="264" marker-end="url(#af)" /></g><g stroke="#3a4a52" stroke-width="1" fill="none"><line x1="174" y1="130" x2="286" y2="130" marker-start="url(#ah)" marker-end="url(#ah)" /><path d="M150 50 H96 M138 210 H96" /><line x1="104" y1="52" x2="104" y2="208" marker-start="url(#ah)" marker-end="url(#ah)" /><line x1="344" y1="90" x2="310" y2="90" marker-end="url(#ah)" /><line x1="256" y1="90" x2="284" y2="90" marker-end="url(#ah)" />{l.ph && <path d="M282 50 V26 M282 50 L280.5 26" stroke-dasharray="4 3" />}</g>
+  <g class="sym"><Sym s={l.d} x={230} y={122} anchor="middle" /><Sym s={l.L} x={96} y={134} anchor="end" /><Sym s={l.t} x={350} y={95} /><Sym s={l.F} x={230} y={286} anchor="middle" /><Sym s={l.ph} x={290} y={36} /></g>
+  <g class="note"><text x="230" y="180" text-anchor="middle">core</text></g>
+</svg>

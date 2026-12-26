@@ -1,0 +1,156 @@
+calculation: mechanical/N-1206
+cases:
+- id: N-1206-V1
+  title: Office of the example, supply at the ceiling
+  kind: published
+  source: 'Table 8 of the explanation of clause 3.6.4: 30·10 + 2.16·50 = 408 m³/h at an efficiency of 1.'
+  inputs:
+    persons: 10
+    flow_per_person: 30 m**3/h
+    floor_area: 50 m**2
+  expect:
+    no_warnings: true
+    results:
+      fresh_flow:
+        value: 408.0
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      basic_flow:
+        value: 408.0
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      person_flow:
+        value: 300.0
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      building_flow:
+        value: 108.0
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      area_rate:
+        value: 2.16
+        unit: m/h
+        rel_tol: 1.0e-06
+      ventilation_efficiency:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      flow_per_head:
+        value: 40.8
+        unit: m**3/h
+        rel_tol: 1.0e-06
+- id: N-1206-V2
+  title: The same with warm air from above
+  kind: published
+  source: 'Table 8: heating with more than 8 K and return above gives 0.8 and 510 m³/h.'
+  inputs:
+    persons: 10
+    flow_per_person: 30 m**3/h
+    floor_area: 50 m**2
+    air_distribution: heating_ceiling_supply_ceiling_return_above_8K
+  expect:
+    no_warnings: true
+    results:
+      fresh_flow:
+        value: 510.0
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      ventilation_efficiency:
+        value: 0.8
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: N-1206-V3
+  title: The same with displacement ventilation
+  kind: published
+  source: 'Table 8: cooling from below with a slow supply gives 1.2 and 340 m³/h.'
+  inputs:
+    persons: 10
+    flow_per_person: 30 m**3/h
+    floor_area: 50 m**2
+    air_distribution: cooling_floor_supply_ceiling_return_slow
+  expect:
+    no_warnings: true
+    results:
+      fresh_flow:
+        value: 340.0
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      ventilation_efficiency:
+        value: 1.2
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: N-1206-V4
+  title: The same with the outlets next to each other
+  kind: published
+  source: 'Table 8: 0.5 and 816 m³/h.'
+  inputs:
+    persons: 10
+    flow_per_person: 30 m**3/h
+    floor_area: 50 m**2
+    air_distribution: supply_next_to_return
+  expect:
+    warnings:
+    - poor_distribution
+    results:
+      fresh_flow:
+        value: 816.0
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      ventilation_efficiency:
+        value: 0.5
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: N-1206-B1
+  title: Building of grade 1
+  kind: boundary
+  source: Low emission materials ask for nothing.
+  inputs:
+    persons: 10
+    flow_per_person: 30 m**3/h
+    floor_area: 50 m**2
+    pollution: grade_1
+  expect:
+    results:
+      building_flow:
+        value: 0.0
+        unit: m**3/h
+        abs_tol: 1.0e-09
+      fresh_flow:
+        value: 300.0
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      area_rate:
+        value: 0.0
+        unit: m/h
+        abs_tol: 1.0e-09
+- id: N-1206-V5
+  title: Grade 3 and an efficiency of your own
+  kind: hand_calculation
+  source: 3.24·50 = 162; (300 + 162)/0.9 = 513.33 m³/h.
+  inputs:
+    persons: 10
+    flow_per_person: 30 m**3/h
+    floor_area: 50 m**2
+    pollution: grade_3
+    efficiency: 0.9
+  expect:
+    no_warnings: true
+    results:
+      fresh_flow:
+        value: 513.333333
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      building_flow:
+        value: 162.0
+        unit: m**3/h
+        rel_tol: 1.0e-06
+- id: N-1206-R1
+  title: Empty room of grade 1
+  kind: reject
+  source: Nobody and no pollution.
+  inputs:
+    persons: 0
+    flow_per_person: 30 m**3/h
+    floor_area: 50 m**2
+    pollution: grade_1
+  expect_error: out_of_scope

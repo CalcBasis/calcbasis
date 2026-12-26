@@ -1,0 +1,135 @@
+calculation: mechanical/Y-7403
+cases:
+- id: Y-7403-V1
+  title: Machine and material
+  kind: hand_calculation
+  source: '120000 a year over 5000 h: 24 an hour; 96 machine and 18 powder per part.'
+  inputs:
+    build_time: 40 hour
+    parts: 10
+    machine_price: 600000
+    write_off: 5 year
+    running_hours: 5000 hour
+    part_mass: 0.3 kg
+    material_price: 60
+  expect:
+    no_warnings: true
+    results:
+      machine_rate:
+        value: 24.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      machine_cost:
+        value: 96.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      material_cost:
+        value: 18.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      cost_per_part:
+        value: 114.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      machine_share:
+        value: 84.2105263
+        unit: percent
+        rel_tol: 1.0e-06
+- id: Y-7403-V2
+  title: Everything counted
+  kind: hand_calculation
+  source: '30000 upkeep: 30 an hour; 20 % failures: 8 good parts.'
+  inputs:
+    build_time: 40 hour
+    parts: 10
+    machine_price: 600000
+    write_off: 5 year
+    running_hours: 5000 hour
+    part_mass: 0.3 kg
+    material_price: 60
+    upkeep: 30000
+    material_loss: 10 percent
+    mean_power: 5 kW
+    energy_price: 0.2
+    build_labour: 4 hour
+    part_labour: 30 min
+    wage: 40
+    extra_cost: 12
+    failure: 20 percent
+  expect:
+    no_warnings: true
+    results:
+      machine_cost:
+        value: 150.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      material_cost:
+        value: 24.75
+        unit: '1'
+        rel_tol: 1.0e-06
+      energy_cost:
+        value: 5.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      labour_cost:
+        value: 40.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      cost_per_part:
+        value: 231.75
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Y-7403-B1
+  title: Machine paid off
+  kind: boundary
+  source: Only the powder is left.
+  inputs:
+    build_time: 40 hour
+    parts: 10
+    machine_price: 0
+    write_off: 5 year
+    running_hours: 5000 hour
+    part_mass: 0.3 kg
+    material_price: 60
+  expect:
+    no_warnings: true
+    results:
+      machine_cost:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-06
+      cost_per_part:
+        value: 18.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      machine_share:
+        value: 0.0
+        unit: percent
+        abs_tol: 1.0e-06
+- id: Y-7403-R1
+  title: More hours than a year has
+  kind: reject
+  source: 9000 h.
+  inputs:
+    build_time: 40 hour
+    parts: 10
+    machine_price: 600000
+    write_off: 5 year
+    running_hours: 9000 hour
+    part_mass: 0.3 kg
+    material_price: 60
+  expect_error: out_of_scope
+- id: Y-7403-R2
+  title: Every build fails
+  kind: reject
+  source: 100 %.
+  inputs:
+    build_time: 40 hour
+    parts: 10
+    machine_price: 600000
+    write_off: 5 year
+    running_hours: 5000 hour
+    part_mass: 0.3 kg
+    material_price: 60
+    failure: 100 percent
+  expect_error: out_of_scope

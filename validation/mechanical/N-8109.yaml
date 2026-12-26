@@ -1,0 +1,165 @@
+calculation: mechanical/N-8109
+cases:
+- id: N-8109-V1
+  title: Copper suction line
+  kind: cross_check
+  source: Friction factor by a separate root search of the Colebrook equation.
+  inputs:
+    mass_flow: 0.05 kg/s
+    inner_diameter: 26 mm
+    length: 20 m
+    fitting_length: 5 m
+    density: 14.4 kg/m**3
+    viscosity: 1.15e-05 Pa*s
+    saturation_slope: 11 kPa/K
+  expect:
+    no_warnings: true
+    results:
+      velocity:
+        value: 6.5398974
+        unit: m/s
+        rel_tol: 1.0e-06
+      reynolds:
+        value: 212916.312
+        unit: '1'
+        rel_tol: 1.0e-06
+      friction_factor:
+        value: 0.0159221194
+        unit: '1'
+        rel_tol: 1.0e-06
+      unit_loss:
+        value: 188.58272
+        unit: Pa/m
+        rel_tol: 1.0e-06
+      pressure_loss:
+        value: 4.71456799
+        unit: kPa
+        rel_tol: 1.0e-06
+      temperature_loss:
+        value: 0.42859709
+        unit: delta_degC
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.42859709
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: N-8109-V2
+  title: Smaller pipe, slope from the evaporation
+  kind: cross_check
+  source: dp/dT = 200/(273.15·0.069) = 10.61 kPa/K; the loss is above 1 K.
+  inputs:
+    mass_flow: 0.05 kg/s
+    inner_diameter: 20 mm
+    length: 20 m
+    fitting_length: 5 m
+    density: 14.4 kg/m**3
+    viscosity: 1.15e-05 Pa*s
+    saturation_temperature: 0 degC
+    latent_heat: 200 kJ/kg
+    volume_change: 0.069 m**3/kg
+  expect:
+    warnings:
+    - loss_above_limit
+    results:
+      slope:
+        value: 10.6115714
+        unit: kPa/K
+        rel_tol: 1.0e-06
+      temperature_loss:
+        value: 1.594924
+        unit: delta_degC
+        rel_tol: 1.0e-06
+- id: N-8109-V3
+  title: Rising liquid line
+  kind: cross_check
+  source: 'Friction and 6 m of height: 1200·9.80665·6 = 70.6 kPa.'
+  inputs:
+    mass_flow: 0.02 kg/s
+    inner_diameter: 10 mm
+    length: 10 m
+    density: 1200 kg/m**3
+    viscosity: 2e-04 Pa*s
+    saturation_slope: 25 kPa/K
+    rise: 6 m
+    allowed_loss: 4 delta_degC
+  expect:
+    no_warnings: true
+    results:
+      pressure_loss:
+        value: 71.3982985
+        unit: kPa
+        rel_tol: 1.0e-06
+      temperature_loss:
+        value: 2.85593194
+        unit: delta_degC
+        rel_tol: 1.0e-06
+- id: N-8109-B1
+  title: Laminar flow
+  kind: boundary
+  source: λ = 64/Re.
+  inputs:
+    mass_flow: 0.001 kg/s
+    inner_diameter: 50 mm
+    length: 10 m
+    density: 800 kg/m**3
+    viscosity: 0.002 Pa*s
+    roughness: 0 mm
+    saturation_slope: 10 kPa/K
+  expect:
+    results:
+      friction_factor:
+        value: 5.02654825
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: N-8109-R1
+  title: Slope missing
+  kind: reject
+  source: No slope and no evaporation data.
+  inputs:
+    mass_flow: 0.05 kg/s
+    inner_diameter: 26 mm
+    length: 20 m
+    fitting_length: 5 m
+    density: 14.4 kg/m**3
+    viscosity: 1.15e-05 Pa*s
+  expect_error: missing_input
+- id: N-8109-R2
+  title: Much too small
+  kind: reject
+  source: 8 mm for this flow.
+  inputs:
+    mass_flow: 0.05 kg/s
+    inner_diameter: 8 mm
+    length: 20 m
+    fitting_length: 5 m
+    density: 14.4 kg/m**3
+    viscosity: 1.15e-05 Pa*s
+    saturation_slope: 11 kPa/K
+  expect_error: out_of_scope
+- id: N-8109-R3
+  title: Long line with large loss
+  kind: reject
+  source: More than 10 K.
+  inputs:
+    mass_flow: 0.05 kg/s
+    inner_diameter: 18 mm
+    length: 400 m
+    fitting_length: 5 m
+    density: 14.4 kg/m**3
+    viscosity: 1.15e-05 Pa*s
+    saturation_slope: 11 kPa/K
+  expect_error: out_of_scope
+- id: N-8109-R4
+  title: Slope given twice
+  kind: reject
+  source: Slope and evaporation data.
+  inputs:
+    mass_flow: 0.05 kg/s
+    inner_diameter: 26 mm
+    length: 20 m
+    fitting_length: 5 m
+    density: 14.4 kg/m**3
+    viscosity: 1.15e-05 Pa*s
+    saturation_slope: 11 kPa/K
+    latent_heat: 200 kJ/kg
+  expect_error: out_of_scope

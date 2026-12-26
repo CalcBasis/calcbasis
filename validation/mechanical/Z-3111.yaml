@@ -1,0 +1,149 @@
+calculation: mechanical/Z-3111
+cases:
+- id: Z-3111-V1
+  title: Triangle
+  kind: cross_check
+  source: Scaled so that its integral is 4 m/s; the distance follows from a second integration.
+  inputs:
+    speed_change: 4 m/s
+    ramp_time: 20 s
+    shape: triangle
+  expect:
+    no_warnings: true
+    results:
+      peak_acceleration:
+        value: 0.4
+        unit: m/s**2
+        rel_tol: 1.0e-06
+      mean_acceleration:
+        value: 0.2
+        unit: m/s**2
+        rel_tol: 1.0e-06
+      peak_factor:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      jerk:
+        value: 0.04
+        unit: m/s**3
+        rel_tol: 1.0e-06
+      distance:
+        value: 40.0
+        unit: m
+        rel_tol: 1.0e-06
+- id: Z-3111-V2
+  title: Half sine
+  kind: cross_check
+  source: 'The jerk is greatest at the start: a_max·π/T. Shortest ramp for 0.2 m/s² and 0.03 m/s³.'
+  inputs:
+    speed_change: 4 m/s
+    ramp_time: 20 s
+    shape: half_sine
+    allowed_acceleration: 0.4 m/s**2
+    allowed_jerk: 0.05 m/s**3
+  expect:
+    no_warnings: true
+    results:
+      peak_acceleration:
+        value: 0.314159265
+        unit: m/s**2
+        rel_tol: 1.0e-06
+      jerk:
+        value: 0.049348022
+        unit: m/s**3
+        rel_tol: 1.0e-06
+      distance:
+        value: 40.0
+        unit: m
+        rel_tol: 1.0e-06
+      shortest_time:
+        value: 19.8691765
+        unit: s
+        rel_tol: 1.0e-06
+- id: Z-3111-V3
+  title: Trapezoid with 20 % rounding
+  kind: cross_check
+  source: Rise in 4 s, 12 s constant, fall in 4 s.
+  inputs:
+    speed_change: 4 m/s
+    ramp_time: 20 s
+    shape: trapezoid
+    rounding_share: 0.2
+  expect:
+    no_warnings: true
+    results:
+      peak_acceleration:
+        value: 0.25
+        unit: m/s**2
+        rel_tol: 1.0e-06
+      peak_factor:
+        value: 1.25
+        unit: '1'
+        rel_tol: 1.0e-06
+      jerk:
+        value: 0.0625
+        unit: m/s**3
+        rel_tol: 1.0e-06
+      distance:
+        value: 40.0
+        unit: m
+        rel_tol: 1.0e-06
+- id: Z-3111-B1
+  title: Constant acceleration
+  kind: boundary
+  source: The jerk has no limit and is not given.
+  inputs:
+    speed_change: 4 m/s
+    ramp_time: 20 s
+    shape: constant
+    allowed_acceleration: 0.2 m/s**2
+  expect:
+    no_warnings: true
+    results:
+      peak_acceleration:
+        value: 0.2
+        unit: m/s**2
+        rel_tol: 1.0e-06
+      distance:
+        value: 40.0
+        unit: m
+        rel_tol: 1.0e-06
+      shortest_time:
+        value: 20.0
+        unit: s
+        rel_tol: 1.0e-06
+- id: Z-3111-B2
+  title: Trapezoid with 50 % rounding is the triangle
+  kind: boundary
+  source: No constant part is left; the ramp is too short for 0.3 m/s².
+  inputs:
+    speed_change: 4 m/s
+    ramp_time: 20 s
+    shape: trapezoid
+    rounding_share: 0.5
+    allowed_acceleration: 0.3 m/s**2
+  expect:
+    warnings:
+    - ramp_too_short
+    results:
+      peak_acceleration:
+        value: 0.4
+        unit: m/s**2
+        rel_tol: 1.0e-06
+      jerk:
+        value: 0.04
+        unit: m/s**3
+        rel_tol: 1.0e-06
+      shortest_time:
+        value: 26.6666667
+        unit: s
+        rel_tol: 1.0e-06
+- id: Z-3111-R1
+  title: Trapezoid without rounding share
+  kind: reject
+  source: The share is missing.
+  inputs:
+    speed_change: 4 m/s
+    ramp_time: 20 s
+    shape: trapezoid
+  expect_error: invalid_value

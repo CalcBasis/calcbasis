@@ -1,0 +1,168 @@
+calculation: mechanical/N-1205
+cases:
+- id: N-1205-V1
+  title: Carbon dioxide after a lesson
+  kind: cross_check
+  source: Least squares on the logarithm with numpy, background 400 ppm.
+  inputs:
+    readings:
+    - time: 0 h
+      concentration: 2000.0
+    - time: 0.25 h
+      concentration: 1700.0
+    - time: 0.5 h
+      concentration: 1430.0
+    - time: 0.75 h
+      concentration: 1230.0
+    - time: 1.0 h
+      concentration: 1040.0
+    background: 400
+    volume: 180 m**3
+    removal: 0.9
+  expect:
+    no_warnings: true
+    results:
+      air_changes:
+        value: 0.912510123
+        unit: 1/h
+        rel_tol: 1.0e-06
+      standard_error:
+        value: 0.0198274272
+        unit: 1/h
+        rel_tol: 1.0e-06
+      determination:
+        value: 0.998585627
+        unit: '1'
+        rel_tol: 1.0e-06
+      start_concentration:
+        value: 1619.49936
+        unit: '1'
+        rel_tol: 1.0e-06
+      air_flow:
+        value: 164.251822
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      time_constant:
+        value: 1.09587825
+        unit: h
+        rel_tol: 1.0e-06
+      removal_time:
+        value: 2.52335293
+        unit: h
+        rel_tol: 1.0e-06
+- id: N-1205-V2
+  title: Exactly one half per hour
+  kind: hand_calculation
+  source: 'The concentration halves every hour: n = ln 2.'
+  inputs:
+    readings:
+    - time: 0 h
+      concentration: 100.0
+    - time: 1 h
+      concentration: 50.0
+    - time: 2 h
+      concentration: 25.0
+    - time: 3 h
+      concentration: 12.5
+  expect:
+    no_warnings: true
+    results:
+      air_changes:
+        value: 0.693147181
+        unit: 1/h
+        rel_tol: 1.0e-06
+      determination:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      start_concentration:
+        value: 100.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      time_constant:
+        value: 1.44269504
+        unit: h
+        rel_tol: 1.0e-06
+- id: N-1205-V3
+  title: Readings with scatter
+  kind: cross_check
+  source: Same regression; the warning comes from the poor fit.
+  inputs:
+    readings:
+    - time: 0 h
+      concentration: 1000.0
+    - time: 0.5 h
+      concentration: 600.0
+    - time: 1 h
+      concentration: 500.0
+    - time: 1.5 h
+      concentration: 250.0
+    - time: 2 h
+      concentration: 200.0
+  expect:
+    warnings:
+    - scatter
+    results:
+      air_changes:
+        value: 0.818868912
+        unit: 1/h
+        rel_tol: 1.0e-06
+- id: N-1205-B1
+  title: Two readings only
+  kind: boundary
+  source: No standard error, and a warning.
+  inputs:
+    readings:
+    - time: 0 h
+      concentration: 800.0
+    - time: 2 h
+      concentration: 200.0
+  expect:
+    warnings:
+    - two_readings
+    results:
+      air_changes:
+        value: 0.693147181
+        unit: 1/h
+        rel_tol: 1.0e-06
+- id: N-1205-R1
+  title: A reading at the background
+  kind: reject
+  source: The last reading equals the background.
+  inputs:
+    readings:
+    - time: 0 h
+      concentration: 900.0
+    - time: 1 h
+      concentration: 500.0
+    - time: 2 h
+      concentration: 400.0
+    background: 400
+  expect_error: out_of_scope
+- id: N-1205-R2
+  title: The gas does not fall
+  kind: reject
+  source: It rises.
+  inputs:
+    readings:
+    - time: 0 h
+      concentration: 400.0
+    - time: 1 h
+      concentration: 600.0
+  expect_error: out_of_scope
+- id: N-1205-R3
+  title: Everything removed
+  kind: reject
+  source: A share of 1.
+  inputs:
+    readings:
+    - time: 0 h
+      concentration: 100.0
+    - time: 1 h
+      concentration: 50.0
+    - time: 2 h
+      concentration: 25.0
+    - time: 3 h
+      concentration: 12.5
+    removal: 1
+  expect_error: out_of_scope

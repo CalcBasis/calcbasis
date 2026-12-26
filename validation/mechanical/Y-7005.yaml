@@ -1,0 +1,148 @@
+calculation: mechanical/Y-7005
+cases:
+- id: Y-7005-V1
+  title: Plate with a side riser
+  kind: cross_check
+  source: Roots of the two conditions written with surfaces and volumes.
+  inputs:
+    casting_modulus: 2 cm
+    casting_volume: 4000 cm**3
+    modulus_ratio: 1.2
+    shrinkage: 4 percent
+    feed_share: 16 percent
+    height_ratio: 1.5
+    position: side
+  expect:
+    no_warnings: true
+    results:
+      diameter_modulus:
+        value: 128.0
+        unit: mm
+        rel_tol: 1.0e-06
+      diameter_volume:
+        value: 104.212352
+        unit: mm
+        rel_tol: 1.0e-06
+      riser_diameter:
+        value: 128.0
+        unit: mm
+        rel_tol: 1.0e-06
+      riser_volume:
+        value: 2470.64899
+        unit: cm**3
+        rel_tol: 1.0e-06
+      riser_modulus:
+        value: 2.4
+        unit: cm
+        rel_tol: 1.0e-06
+      needed_metal:
+        value: 258.82596
+        unit: cm**3
+        rel_tol: 1.0e-06
+      casting_yield:
+        value: 61.8176014
+        unit: percent
+        rel_tol: 1.0e-06
+- id: Y-7005-V2
+  title: Heavy ring with a top riser
+  kind: cross_check
+  source: The metal needed governs.
+  inputs:
+    casting_modulus: 2 cm
+    casting_volume: 60000 cm**3
+    modulus_ratio: 1.2
+    shrinkage: 6 percent
+    feed_share: 16 percent
+    height_ratio: 1
+    position: top
+  expect:
+    warnings:
+    - volume_governs
+    results:
+      diameter_modulus:
+        value: 120.0
+        unit: mm
+        rel_tol: 1.0e-06
+      diameter_volume:
+        value: 357.880092
+        unit: mm
+        rel_tol: 1.0e-06
+      riser_diameter:
+        value: 357.880092
+        unit: mm
+        rel_tol: 1.0e-06
+      riser_volume:
+        value: 36000.0
+        unit: cm**3
+        rel_tol: 1.0e-06
+      riser_modulus:
+        value: 7.15760183
+        unit: cm
+        rel_tol: 1.0e-06
+      needed_metal:
+        value: 5760.0
+        unit: cm**3
+        rel_tol: 1.0e-06
+      casting_yield:
+        value: 62.5
+        unit: percent
+        rel_tol: 1.0e-06
+- id: Y-7005-V3
+  title: Side riser as high as wide
+  kind: hand_calculation
+  source: The modulus is D/6, so D = 6·1.2·2 = 14.4 cm.
+  inputs:
+    casting_modulus: 2 cm
+    casting_volume: 1000 cm**3
+    modulus_ratio: 1.2
+    shrinkage: 3 percent
+    feed_share: 20 percent
+    height_ratio: 1
+    position: side
+  expect:
+    no_warnings: true
+    results:
+      riser_diameter:
+        value: 144.0
+        unit: mm
+        rel_tol: 1.0e-06
+      riser_modulus:
+        value: 2.4
+        unit: cm
+        rel_tol: 1.0e-06
+- id: Y-7005-B1
+  title: Riser freezes at the same time
+  kind: boundary
+  source: 'Ratio of exactly 1: riser and casting have the same modulus.'
+  inputs:
+    casting_modulus: 2 cm
+    casting_volume: 1000 cm**3
+    modulus_ratio: 1
+    shrinkage: 3 percent
+    feed_share: 20 percent
+    height_ratio: 1
+    position: top
+  expect:
+    no_warnings: true
+    results:
+      riser_diameter:
+        value: 100.0
+        unit: mm
+        rel_tol: 1.0e-06
+      riser_modulus:
+        value: 2.0
+        unit: cm
+        rel_tol: 1.0e-06
+- id: Y-7005-R1
+  title: Riser cannot feed
+  kind: reject
+  source: Feed share equal to the shrinkage.
+  inputs:
+    casting_modulus: 2 cm
+    casting_volume: 1000 cm**3
+    modulus_ratio: 1.2
+    shrinkage: 5 percent
+    feed_share: 5 percent
+    height_ratio: 1
+    position: top
+  expect_error: out_of_scope

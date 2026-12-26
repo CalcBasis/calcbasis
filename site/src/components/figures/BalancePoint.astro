@@ -1,0 +1,13 @@
+---
+/** Heat load of a building and capacity of a heat pump over the outdoor temperature. Slots: Qd, Qhp, Qx, tbp, td, t0, Qbp. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 460 290" role="img" aria-label="Left of the crossing the heat pump alone is not enough.">
+  <Defs />
+
+  <path d="M60 240 H440 M60 240 V30" stroke="#14232b" stroke-width="2" /><path d="M110 60 L238 145 L110 178 Z" fill="#f7dcc8" /><path d="M110 60 L380 240" stroke="#c4572b" stroke-width="4" /><path d="M110 178 L420 98" stroke="#2f6f8f" stroke-width="4" /><circle cx="238" cy="145" r="6" fill="#14232b" /><g stroke="#3a4a52" stroke-width="1" fill="none"><line x1="110" y1="50" x2="110" y2="246" stroke-dasharray="4 4" /><line x1="238" y1="150" x2="238" y2="246" stroke-dasharray="4 4" /></g>
+  <g class="sym"><Sym s={l.Qd} x={120} y={56} /><Sym s={l.Qhp} x={118} y={200} /><Sym s={l.Qx} x={120} y={134} /><Sym s={l.tbp} x={238} y={262} anchor="middle" /><Sym s={l.td} x={110} y={262} anchor="middle" /><Sym s={l.t0} x={380} y={262} anchor="middle" /><Sym s={l.Qbp} x={238} y={122} anchor="middle" /></g>
+</svg>

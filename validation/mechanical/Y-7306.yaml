@@ -1,0 +1,112 @@
+calculation: mechanical/Y-7306
+cases:
+- id: Y-7306-V1
+  title: From 150 to 170 °C
+  kind: hand_calculation
+  source: '90000/8.3145·(1/423.15 − 1/443.15) = 1.1545: 3.17 times as fast.'
+  inputs:
+    known_temperature: 150 degC
+    known_time: 20 min
+    activation_energy: 90 kJ/mol
+    new_temperature: 170 degC
+  expect:
+    no_warnings: true
+    results:
+      rate_ratio:
+        value: 3.17243076
+        unit: '1'
+        rel_tol: 1.0e-06
+      new_time:
+        value: 6.3043141
+        unit: min
+        rel_tol: 1.0e-06
+      ten_degree_factor:
+        value: 1.80502748
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Y-7306-V2
+  title: Middle of a thick part
+  kind: hand_calculation
+  source: Four steps are added up.
+  inputs:
+    known_temperature: 150 degC
+    known_time: 20 min
+    activation_energy: 90 kJ/mol
+    new_temperature: 150 degC
+    steps:
+    - step_temperature: 120 degC
+      step_time: 10 min
+    - step_temperature: 140 degC
+      step_time: 15 min
+    - step_temperature: 150 degC
+      step_time: 5 min
+    - step_temperature: 130 degC
+      step_time: 10 min
+  expect:
+    no_warnings: true
+    results:
+      equivalent_time:
+        value: 17.3068226
+        unit: min
+        rel_tol: 1.0e-06
+      cure_state:
+        value: 86.5341128
+        unit: percent
+        rel_tol: 1.0e-06
+      new_time:
+        value: 20.0
+        unit: min
+        rel_tol: 1.0e-06
+- id: Y-7306-B1
+  title: 40 K colder
+  kind: boundary
+  source: The remark comes only beyond 40 K.
+  inputs:
+    known_temperature: 150 degC
+    known_time: 20 min
+    activation_energy: 90 kJ/mol
+    new_temperature: 110 degC
+  expect:
+    no_warnings: true
+    results:
+      new_time:
+        value: 288.966134
+        unit: min
+        rel_tol: 1.0e-06
+- id: Y-7306-V3
+  title: Room temperature
+  kind: hand_calculation
+  source: 125 K colder.
+  inputs:
+    known_temperature: 150 degC
+    known_time: 20 min
+    activation_energy: 90 kJ/mol
+    new_temperature: 25 degC
+  expect:
+    warnings:
+    - far_from_test
+    results:
+      new_time:
+        value: 909392.153
+        unit: min
+        rel_tol: 1.0e-06
+- id: Y-7306-R1
+  title: Reaction stops
+  kind: reject
+  source: −100 °C.
+  inputs:
+    known_temperature: 150 degC
+    known_time: 20 min
+    activation_energy: 90 kJ/mol
+    new_temperature: -100 degC
+  expect_error: out_of_scope
+- id: Y-7306-R2
+  title: Below absolute zero
+  kind: reject
+  source: −300 °C.
+  inputs:
+    known_temperature: 150 degC
+    known_time: 20 min
+    activation_energy: 90 kJ/mol
+    new_temperature: -300 degC
+  expect_error: out_of_scope

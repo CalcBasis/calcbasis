@@ -1,0 +1,104 @@
+calculation: mechanical/Y-1309
+cases:
+- id: Y-1309-V1
+  title: 10 kW, all into the coolant
+  kind: hand_calculation
+  source: '5 K: 600/(4.18·5) = 28.7 L/min.'
+  inputs:
+    cutting_power: 10 kW
+    coolant_share: 100 percent
+    allowed_rise: 5 delta_degC
+    tank_volume: 200 L
+    pump_power: 1 kW
+    tank_losses: 2 kW
+  expect:
+    no_warnings: true
+    results:
+      flow_result:
+        value: 28.708134
+        unit: L/min
+        rel_tol: 1.0e-06
+      coolant_heat:
+        value: 10.0
+        unit: kW
+        rel_tol: 1.0e-06
+      cooler_power:
+        value: 9.0
+        unit: kW
+        rel_tol: 1.0e-06
+      tank_rate:
+        value: 38.7559809
+        unit: delta_degC/hour
+        rel_tol: 1.0e-06
+      turnover:
+        value: 6.96666667
+        unit: min
+        rel_tol: 1.0e-06
+- id: Y-1309-V2
+  title: Rise with 20 L/min of oil
+  kind: hand_calculation
+  source: '8 kW, 60 %: 288/(0.88·1.9·20).'
+  inputs:
+    cutting_power: 8 kW
+    coolant_share: 60 percent
+    flow: 20 L/min
+    density: 880 kg/m**3
+    heat_capacity: 1900 J/(kg*K)
+  expect:
+    no_warnings: true
+    results:
+      rise:
+        value: 8.61244019
+        unit: delta_degC
+        rel_tol: 1.0e-06
+      flow_result:
+        value: 20.0
+        unit: L/min
+        rel_tol: 1.0e-06
+- id: Y-1309-V3
+  title: Far too little flow
+  kind: hand_calculation
+  source: 20 kW in 5 L/min.
+  inputs:
+    cutting_power: 20 kW
+    coolant_share: 100 percent
+    flow: 5 L/min
+  expect:
+    warnings:
+    - hot_coolant
+    results:
+      rise:
+        value: 57.4162679
+        unit: delta_degC
+        rel_tol: 1.0e-06
+- id: Y-1309-B1
+  title: The tank gives off all the heat
+  kind: boundary
+  source: No cooler needed.
+  inputs:
+    cutting_power: 2 kW
+    coolant_share: 50 percent
+    flow: 20 L/min
+    tank_losses: 1 kW
+    tank_volume: 100 L
+  expect:
+    no_warnings: true
+    results:
+      cooler_power:
+        value: 0.0
+        unit: kW
+        abs_tol: 1.0e-06
+      tank_rate:
+        value: 0.0
+        unit: delta_degC/hour
+        abs_tol: 1.0e-06
+- id: Y-1309-R1
+  title: Flow and rise both given
+  kind: reject
+  source: One fixes the other.
+  inputs:
+    cutting_power: 2 kW
+    coolant_share: 50 percent
+    flow: 20 L/min
+    allowed_rise: 5 delta_degC
+  expect_error: invalid_value

@@ -1,0 +1,155 @@
+calculation: mechanical/N-8001
+cases:
+- id: N-8001-V1
+  title: Ammonia plant of 100 tons, isentropic
+  kind: published
+  source: 'NPTEL lecture 18, question 8: 0.328 kg/s, 409.6 kJ/kg, 134.35 kW, COP 2.618.'
+  inputs:
+    cooling_load: 351.67 kW
+    evaporator_enthalpy: 1414 kJ/kg
+    isentropic_enthalpy: 1823.6 kJ/kg
+    liquid_enthalpy: 341.8 kJ/kg
+  expect:
+    no_warnings: true
+    results:
+      mass_flow:
+        value: 0.328
+        unit: kg/s
+        rel_tol: 0.002
+      power:
+        value: 134.35
+        unit: kW
+        rel_tol: 0.001
+      cop:
+        value: 2.618
+        unit: '1'
+        rel_tol: 0.001
+      effect:
+        value: 1072.2
+        unit: kJ/kg
+        rel_tol: 1.0e-06
+      work:
+        value: 409.6
+        unit: kJ/kg
+        rel_tol: 1.0e-06
+- id: N-8001-V2
+  title: Superheat, subcooling and losses
+  kind: hand_calculation
+  source: q = 160, m = 0.625 kg/s, w = 30/0.75 = 40 kJ/kg, h2 = 450; 25 kW at the shaft, 27.78 kW electric; condenser 0.625·210
+    = 131.25 kW.
+  inputs:
+    cooling_load: 100 kW
+    evaporator_enthalpy: 400 kJ/kg
+    suction_enthalpy: 410 kJ/kg
+    isentropic_enthalpy: 440 kJ/kg
+    liquid_enthalpy: 240 kJ/kg
+    isentropic_efficiency: 0.75
+    drive_efficiency: 0.9
+    suction_volume: 0.06 m**3/kg
+  expect:
+    no_warnings: true
+    results:
+      mass_flow:
+        value: 0.625
+        unit: kg/s
+        rel_tol: 1.0e-06
+      power:
+        value: 25.0
+        unit: kW
+        rel_tol: 1.0e-06
+      input_power:
+        value: 27.7777778
+        unit: kW
+        rel_tol: 1.0e-06
+      heat_rejected:
+        value: 131.25
+        unit: kW
+        rel_tol: 1.0e-06
+      cop:
+        value: 3.6
+        unit: '1'
+        rel_tol: 1.0e-06
+      heating_cop:
+        value: 4.725
+        unit: '1'
+        rel_tol: 1.0e-06
+      discharge_enthalpy:
+        value: 450.0
+        unit: kJ/kg
+        rel_tol: 1.0e-06
+      suction_flow:
+        value: 0.0375
+        unit: m**3/s
+        rel_tol: 1.0e-06
+      volumetric_effect:
+        value: 2666.66667
+        unit: kJ/m**3
+        rel_tol: 1.0e-06
+- id: N-8001-V3
+  title: Water vapour as refrigerant
+  kind: published
+  source: 'NPTEL lecture 18, question 7: 2355 and 343.45 kJ/kg give COP 6.86; 152.19 m³/kg gives 15.4 kJ/m³ (rounded).'
+  inputs:
+    cooling_load: 10 kW
+    evaporator_enthalpy: 2355 kJ/kg
+    isentropic_enthalpy: 2698.45 kJ/kg
+    liquid_enthalpy: 0 kJ/kg
+    suction_volume: 152.19 m**3/kg
+  expect:
+    no_warnings: true
+    results:
+      cop:
+        value: 6.86
+        unit: '1'
+        rel_tol: 0.001
+      volumetric_effect:
+        value: 15.4
+        unit: kJ/m**3
+        rel_tol: 0.006
+- id: N-8001-B1
+  title: Suction line without heat
+  kind: boundary
+  source: h1 = he changes nothing.
+  inputs:
+    cooling_load: 351.67 kW
+    evaporator_enthalpy: 1414 kJ/kg
+    isentropic_enthalpy: 1823.6 kJ/kg
+    liquid_enthalpy: 341.8 kJ/kg
+    suction_enthalpy: 1414 kJ/kg
+  expect:
+    results:
+      power:
+        value: 134.344369
+        unit: kW
+        rel_tol: 1.0e-06
+- id: N-8001-R1
+  title: No refrigeration effect
+  kind: reject
+  source: Liquid above vapour.
+  inputs:
+    cooling_load: 351.67 kW
+    evaporator_enthalpy: 1414 kJ/kg
+    isentropic_enthalpy: 1823.6 kJ/kg
+    liquid_enthalpy: 1500 kJ/kg
+  expect_error: out_of_scope
+- id: N-8001-R2
+  title: No work
+  kind: reject
+  source: Isentropic enthalpy below the inlet.
+  inputs:
+    cooling_load: 351.67 kW
+    evaporator_enthalpy: 1414 kJ/kg
+    isentropic_enthalpy: 1400 kJ/kg
+    liquid_enthalpy: 341.8 kJ/kg
+  expect_error: out_of_scope
+- id: N-8001-R3
+  title: Suction line that cools
+  kind: reject
+  source: h1 below he.
+  inputs:
+    cooling_load: 351.67 kW
+    evaporator_enthalpy: 1414 kJ/kg
+    isentropic_enthalpy: 1823.6 kJ/kg
+    liquid_enthalpy: 341.8 kJ/kg
+    suction_enthalpy: 1400 kJ/kg
+  expect_error: out_of_scope

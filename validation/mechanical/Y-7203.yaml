@@ -1,0 +1,131 @@
+calculation: mechanical/Y-7203
+cases:
+- id: Y-7203-V1
+  title: Two parts and a runner
+  kind: hand_calculation
+  source: '100 g take 125 cm³: 99.5 mm of a 40 mm screw.'
+  inputs:
+    part_mass: 45 g
+    cavities: 2
+    runner_mass: 10 g
+    melt_density: 0.8 g/cm**3
+    screw_diameter: 40 mm
+  expect:
+    no_warnings: true
+    results:
+      shot_mass:
+        value: 100.0
+        unit: g
+        rel_tol: 1.0e-06
+      shot_volume:
+        value: 125.0
+        unit: cm**3
+        rel_tol: 1.0e-06
+      stroke:
+        value: 99.4718394
+        unit: mm
+        rel_tol: 1.0e-06
+      stroke_ratio:
+        value: 2.48679599
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Y-7203-V2
+  title: Cushion, back flow and time in the barrel
+  kind: hand_calculation
+  source: '250 g in the barrel are 2.5 shots of 24 s: 1 min; 15 kg/h.'
+  inputs:
+    part_mass: 45 g
+    cavities: 2
+    runner_mass: 10 g
+    melt_density: 0.8 g/cm**3
+    screw_diameter: 40 mm
+    cushion: 5 mm
+    backflow: 5 percent
+    machine_stroke: 160 mm
+    barrel_mass: 250 g
+    cycle_time: 24 s
+  expect:
+    no_warnings: true
+    results:
+      dosing_stroke:
+        value: 109.707199
+        unit: mm
+        rel_tol: 1.0e-06
+      machine_use:
+        value: 0.685669996
+        unit: '1'
+        rel_tol: 1.0e-06
+      residence_time:
+        value: 1.0
+        unit: min
+        rel_tol: 1.0e-06
+      throughput:
+        value: 15.0
+        unit: kg/hour
+        rel_tol: 1.0e-06
+- id: Y-7203-V3
+  title: Machine too small
+  kind: hand_calculation
+  source: The stroke is 80 mm.
+  inputs:
+    part_mass: 45 g
+    cavities: 2
+    runner_mass: 10 g
+    melt_density: 0.8 g/cm**3
+    screw_diameter: 40 mm
+    machine_stroke: 80 mm
+  expect:
+    warnings:
+    - stroke_too_long
+    results:
+      machine_use:
+        value: 1.24339799
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Y-7203-V4
+  title: Small shot
+  kind: hand_calculation
+  source: 20 g on the same screw.
+  inputs:
+    part_mass: 20 g
+    melt_density: 0.8 g/cm**3
+    screw_diameter: 40 mm
+  expect:
+    warnings:
+    - unusual_stroke
+    results:
+      stroke:
+        value: 19.8943679
+        unit: mm
+        rel_tol: 1.0e-06
+- id: Y-7203-B1
+  title: Stroke of exactly two diameters
+  kind: boundary
+  source: V = π/4·D²·2·D.
+  inputs:
+    part_mass: 100.530964915 g
+    melt_density: 1 g/cm**3
+    screw_diameter: 40 mm
+  expect:
+    no_warnings: true
+    results:
+      stroke:
+        value: 80.0
+        unit: mm
+        rel_tol: 1.0e-06
+      stroke_ratio:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Y-7203-R1
+  title: All flows back
+  kind: reject
+  source: 60 %.
+  inputs:
+    part_mass: 45 g
+    cavities: 2
+    runner_mass: 10 g
+    melt_density: 0.8 g/cm**3
+    screw_diameter: 40 mm
+    backflow: 60 percent
+  expect_error: out_of_scope

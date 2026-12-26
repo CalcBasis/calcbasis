@@ -1,0 +1,84 @@
+calculation: mechanical/U-2203
+cases:
+- id: U-2203-V1
+  title: Temperature after 4000 h
+  kind: cross_check
+  source: Decay integrated by scipy with the temperature that keeps rate constant times activity.
+  inputs:
+    start_temperature: 400 degC
+    decay_constant: 1e-4 1/h
+    activation_energy: 100 kJ/mol
+    decay_energy: 150 kJ/mol
+    time: 4000 h
+  expect:
+    no_warnings: true
+    results:
+      temperature_result:
+        value: 423.829111
+        unit: degC
+        rel_tol: 1.0e-07
+      activity:
+        value: 0.542883523
+        unit: '1'
+        rel_tol: 1.0e-05
+      rise_rate_start:
+        value: 0.0904209628
+        unit: delta_degC/day
+        rel_tol: 1.0e-06
+- id: U-2203-V2
+  title: 'Second order decay with little activation energy: time for the temperature'
+  kind: cross_check
+  source: Decay integrated by scipy; the way back must give 3000 h.
+  inputs:
+    start_temperature: 350 degC
+    decay_constant: 2e-4 1/h
+    activation_energy: 80 kJ/mol
+    decay_energy: 20 kJ/mol
+    activity_order: 2
+    temperature: 370.656857000 degC
+  expect:
+    no_warnings: true
+    results:
+      time_result:
+        value: 3000.0
+        unit: h
+        rel_tol: 1.0e-06
+- id: U-2203-B1
+  title: Exponent that vanishes
+  kind: boundary
+  source: 'Order 2 with equal energies: 1/T falls in a straight line, t = (E/R)·y/k.'
+  inputs:
+    start_temperature: 400 degC
+    decay_constant: 1e-4 1/h
+    activation_energy: 100 kJ/mol
+    decay_energy: 100 kJ/mol
+    activity_order: 2
+    temperature: 450 degC
+  expect:
+    results:
+      time_result:
+        value: 12353.6581
+        unit: h
+        rel_tol: 1.0e-06
+- id: U-2203-R1
+  title: Catalyst dead
+  kind: reject
+  source: The temperature would have to rise without limit.
+  inputs:
+    start_temperature: 400 degC
+    decay_constant: 1e-4 1/h
+    activation_energy: 100 kJ/mol
+    decay_energy: 150 kJ/mol
+    time: 20000 h
+  expect_error: out_of_scope
+- id: U-2203-R2
+  title: Lower temperature
+  kind: reject
+  source: It must rise.
+  inputs:
+    start_temperature: 400 degC
+    decay_constant: 1e-4 1/h
+    activation_energy: 100 kJ/mol
+    decay_energy: 150 kJ/mol
+    temperature: 390 degC
+  expect_error: invalid_value

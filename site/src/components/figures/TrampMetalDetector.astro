@@ -1,0 +1,14 @@
+---
+/** Belt with a metal detector and the way to the stop point. Slots: v (speed), L (least distance), xs (stop position), e (error). */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 460 208" role="img" aria-label="A belt passes through a detector; a piece of metal lies on it and must stop before the head pulley.">
+  <Defs />
+  <path d="M30 100 H420" stroke="#14232b" stroke-width="4" fill="none" stroke-linejoin="round" /><path d="M50 100 Q60 78 84 82 T130 78 T180 82 T230 78 T280 82 T330 78 T370 88 L386 100 Z" fill="#e3d3b4" stroke="none" /><path d="M88 56 H112 V122 H88 Z" fill="none" stroke="#14232b" stroke-width="5" /><path d="M318 90 h16 v7 h-16 Z" fill="#b93a0a" /><circle cx="420" cy="126" r="26" fill="#cfd6d9" stroke="#14232b" stroke-width="1.5" /><path d="M420 100 A26 26 0 0 1 420 152" stroke="#14232b" stroke-width="4" fill="none" stroke-linejoin="round" />
+  <g stroke="#2f6f8f" stroke-width="1.5" fill="none"><line x1="180" y1="54" x2="240" y2="54" marker-end="url(#ah)" /></g><g stroke="#3a4a52" stroke-width="1" fill="none"><line x1="100" y1="150" x2="326" y2="150" marker-start="url(#ah)" marker-end="url(#ah)" /><line x1="326" y1="150" x2="380" y2="150" marker-start="url(#ah)" marker-end="url(#ah)" /><line x1="100" y1="180" x2="380" y2="180" marker-start="url(#ah)" marker-end="url(#ah)" /></g><g stroke="#9aa7ac" stroke-width="1" stroke-dasharray="4 4" fill="none"><path d="M100 124 V188 M326 102 V156 M380 102 V188" /></g>
+  <g class="sym"><Sym s={l.v} x={250} y={59} /><Sym s={l.xs} x={213} y={168} anchor="middle" /><Sym s={l.e} x={353} y={168} anchor="middle" /><Sym s={l.L} x={240} y={198} anchor="middle" /></g>
+  <g class="note"><text x="100" y="46" text-anchor="middle">detector</text></g>
+</svg>
