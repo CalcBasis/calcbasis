@@ -1,0 +1,111 @@
+calculation: mechanical/Z-2106
+cases:
+- id: Z-2106-V1
+  title: Tail pulley, fabric belt
+  kind: cross_check
+  source: Load on the shaft from the components of both belt runs and the weight.
+  inputs:
+    belt_width: 1000 mm
+    carcass: fabric
+    belt_thickness: 12 mm
+    pulley_diameter: 630 mm
+    shaft_diameter: 120 mm
+    tension_in: 30 kN
+    tension_out: 30.5 kN
+    wrap_angle: 180 deg
+    pulley_mass: 600 kg
+    pull_elevation: 0 deg
+  expect:
+    no_warnings: true
+    results:
+      belt_pull:
+        value: 60.5
+        unit: kN
+        rel_tol: 1.0e-06
+      shaft_load:
+        value: 60.7854533
+        unit: kN
+        rel_tol: 1.0e-06
+      wrap_resistance:
+        value: 75.8571429
+        unit: N
+        rel_tol: 1.0e-06
+      bearing_resistance:
+        value: 57.8909079
+        unit: N
+        rel_tol: 1.0e-06
+      total_resistance:
+        value: 133.748051
+        unit: N
+        rel_tol: 1.0e-06
+- id: Z-2106-V2
+  title: Drive pulley, steel cord belt, 210 deg
+  kind: cross_check
+  source: Both belt runs as vectors; the pull points 15 deg down.
+  inputs:
+    belt_width: 1400 mm
+    carcass: steel_cord
+    belt_thickness: 20 mm
+    pulley_diameter: 1250 mm
+    shaft_diameter: 260 mm
+    tension_in: 250 kN
+    tension_out: 120 kN
+    wrap_angle: 210 deg
+    pulley_mass: 3500 kg
+    pull_elevation: -15 deg
+  expect:
+    no_warnings: true
+    results:
+      belt_pull:
+        value: 358.972874
+        unit: kN
+        rel_tol: 1.0e-06
+      shaft_load:
+        value: 369.347391
+        unit: kN
+        rel_tol: 1.0e-06
+      wrap_resistance:
+        value: 408.96
+        unit: N
+        rel_tol: 1.0e-06
+      bearing_resistance:
+        value: 384.121286
+        unit: N
+        rel_tol: 1.0e-06
+- id: Z-2106-B1
+  title: Belt that only touches
+  kind: boundary
+  source: At 0 deg equal tensions cancel; only bending is left.
+  inputs:
+    belt_width: 1000 mm
+    carcass: fabric
+    belt_thickness: 10 mm
+    pulley_diameter: 500 mm
+    shaft_diameter: 100 mm
+    tension_in: 10 kN
+    tension_out: 10 kN
+    wrap_angle: 0.0001 deg
+  expect:
+    no_warnings: true
+    results:
+      wrap_resistance:
+        value: 43.2
+        unit: N
+        rel_tol: 1.0e-06
+      bearing_resistance:
+        value: 1.74532925e-05
+        unit: N
+        rel_tol: 0.001
+- id: Z-2106-R1
+  title: Shaft as thick as the pulley
+  kind: reject
+  source: Impossible.
+  inputs:
+    belt_width: 1000 mm
+    carcass: fabric
+    belt_thickness: 10 mm
+    pulley_diameter: 500 mm
+    shaft_diameter: 500 mm
+    tension_in: 10 kN
+    tension_out: 10 kN
+  expect_error: invalid_value

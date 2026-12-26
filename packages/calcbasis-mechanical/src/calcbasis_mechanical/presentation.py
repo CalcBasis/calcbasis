@@ -14,6 +14,7 @@ from __future__ import annotations
 
 from .presentation_aluminium import ALUMINIUM, ALUMINIUM_GROUPS, ALUMINIUM_SYMBOLS
 from .presentation_concrete import CONCRETE_GROUPS, CONCRETE_SYMBOLS, CONCRETES
+from .presentation_conveying import CONVEYING, CONVEYING_GROUPS, CONVEYING_SYMBOLS
 from .presentation_cranes import CRANE_GROUPS, CRANE_SYMBOLS, CRANES
 from .presentation_fluidpower import FLUID_POWER, FLUID_POWER_GROUPS, FLUID_POWER_SYMBOLS
 from .presentation_foundations import FOUNDATION_GROUPS, FOUNDATION_SYMBOLS, FOUNDATIONS
@@ -6412,6 +6413,9 @@ SYMBOLS.update({k: v for k, v in CONCRETE_SYMBOLS.items() if k not in SYMBOLS})
 CALCULATIONS.update(MASONRY)
 GROUPS.update(MASONRY_GROUPS)
 SYMBOLS.update({k: v for k, v in MASONRY_SYMBOLS.items() if k not in SYMBOLS})
+CALCULATIONS.update(CONVEYING)
+GROUPS.update(CONVEYING_GROUPS)
+SYMBOLS.update({k: v for k, v in CONVEYING_SYMBOLS.items() if k not in SYMBOLS})
 CALCULATIONS.update(MANUFACTURING)
 GROUPS.update(MANUFACTURING_GROUPS)
 SYMBOLS.update({k: v for k, v in MANUFACTURING_SYMBOLS.items() if k not in SYMBOLS})

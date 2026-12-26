@@ -1,0 +1,225 @@
+"""Shared sources, inputs and relations of the conveyor calculations (IDs Z-1xxx to Z-9xxx).
+
+Inside the formulas mass flow is in t/h, density in kg/m³, speed in m/s, belt width in mm and forces in kN.
+"""
+
+from __future__ import annotations
+
+import math
+
+from calcbasis import CalcError, Param, Source
+
+from ..unitops._common import G, one_of, scope_error  # noqa: F401
+
+BIS = "https://law.resource.org/pub/in/bis/S08/"
+
+
+def _own(title: str, note: str) -> Source:
+    return Source(title=title, publisher="CalcBasis", license_status="own_derivation", note=note)
+
+
+def belt_code(section: str, note: str) -> Source:
+    return Source(
+        title="IS 11592:2000, Selection and design of belt conveyors: Code of practice (first revision)",
+        publisher="Bureau of Indian Standards",
+        license_status="method_cited",
+        year=2000,
+        section=section,
+        url=f"{BIS}is.11592.2000.pdf",
+        note=f"{note} The method follows ISO 5048:1989, which was not read itself. Whether the Indian code has been "
+        "revised since was not found out.",
+    )
+
+
+IDLER_LENGTHS = Source(
+    title="IS 8598:2019, Idlers and idler sets for belt conveyors",
+    publisher="Bureau of Indian Standards",
+    license_status="method_cited",
+    year=2019,
+    section="Table 2",
+    url="https://archive.org/details/gov.in.is.8598.2019",
+    note="Read for the length of the rollers of three-roll sets.",
+)
+FLOW = _own("Balance of a steady stream", "Mass per metre is mass flow over speed; volume is mass over bulk density.")
+DEMAND = _own("Production plan", "Mean flow is the yearly mass over the running hours; the peak is a multiple of it.")
+SECTION = _own(
+    "Geometry of the load on a troughed belt",
+    "A trapezium or triangle between the rollers below a segment of a circle that meets the edges at the surcharge "
+    "angle.",
+)
+POWER = _own("Power of a moving belt", "Force times speed, divided by or multiplied with the efficiency of the drive.")
+PULLEY_LOAD = _own("Load on a pulley", "Vector sum of the two belt tensions and the weight of the pulley.")
+THROW = _own(
+    "Free flight from the head pulley",
+    "Material leaves where gravity can no longer hold it on the circular path, then moves as a free body without air "
+    "resistance.",
+)
+
+# Length of the rollers of three-roll sets by belt width, both in mm; 10 mm of gap are added between two rollers.
+CENTRE_ROLLS = {
+    400: 160,
+    500: 200,
+    650: 250,
+    800: 315,
+    1000: 380,
+    1200: 465,
+    1400: 530,
+    1600: 600,
+    1800: 670,
+    2000: 750,
+}
+ROLL_GAP = 10.0
+# Slope factor over the slope in degrees
+SLOPE_FACTORS = (
+    (0, 1.0),
+    (2, 1.0),
+    (4, 0.99),
+    (6, 0.98),
+    (8, 0.97),
+    (10, 0.95),
+    (12, 0.93),
+    (14, 0.91),
+    (16, 0.89),
+    (18, 0.85),
+    (20, 0.81),
+    (21, 0.78),
+    (22, 0.76),
+    (23, 0.73),
+    (24, 0.71),
+    (25, 0.68),
+    (26, 0.66),
+    (27, 0.64),
+    (28, 0.61),
+    (29, 0.59),
+    (30, 0.56),
+)
+IDLER_SETS = ("three_roll", "two_roll", "flat")
+
+
+def interpolate(table, x: float) -> float:
+    for (xa, ya), (xb, yb) in zip(table, table[1:], strict=False):
+        if x <= xb:
+            return ya + (yb - ya) * (x - xa) / (xb - xa)
+    return table[-1][1]
+
+
+def loaded_width(belt_width: float) -> float:
+    """Width of belt that carries material, in mm."""
+    return 0.9 * belt_width - 50.0 if belt_width <= 2000.0 else belt_width - 250.0
+
+
+def segment(angle: float) -> float:
+    """Area of a circular segment over the square of its chord; angle in radians between chord and arc at the edge."""
+    if angle < 1e-4:
+        return angle / 6.0
+    return (2.0 * angle - math.sin(2.0 * angle)) / (8.0 * math.sin(angle) ** 2)
+
+
+def load_section(width: float, centre: float, trough: float, surcharge: float) -> tuple[float, float, float, float]:
+    """Lower and upper area in m², width of the surface and depth in the middle in mm; lengths in mm, angles in deg."""
+    lift, heap = math.radians(trough), math.radians(surcharge)
+    side = max(0.0, (width - centre) / 2.0)
+    bottom = min(width, centre)
+    surface = bottom + 2.0 * side * math.cos(lift)
+    lower = side * math.sin(lift) * (bottom + side * math.cos(lift)) / 1e6
+    upper = surface**2 * segment(heap) / 1e6
+    return lower, upper, surface, side * math.sin(lift) + surface / 2.0 * math.tan(heap / 2.0)
+
+
+def section_of(calc_id: str, v, ctx, belt_width: float | None = None):
+    """Loaded width and load section from the inputs of SECTION_INPUTS."""
+    belt = v["belt_width"] if belt_width is None else belt_width
+    kind = v["idler_set"]
+    if kind == "flat":
+        if v["trough_angle"]:
+            raise CalcError("invalid_value", f"{calc_id}: a flat belt has no trough angle.", hint="Leave it out.")
+        trough, centre = 0.0, belt
+    else:
+        trough = v["trough_angle"]
+        if trough is None:
+            raise CalcError("missing_input", f"{calc_id}: trough_angle is needed.", hint="Common values: 20 to 45 deg.")
+        centre = 0.0
+    if v["centre_roll_length"] is not None and kind != "three_roll":
+        raise CalcError(
+            "invalid_value",
+            f"{calc_id}: only a three-roll set has a centre roll.",
+            hint="Leave out centre_roll_length.",
+        )
+    if kind == "three_roll":
+        centre = v["centre_roll_length"]
+        if centre is None:
+            if belt not in CENTRE_ROLLS:
+                raise CalcError(
+                    "missing_input",
+                    f"{calc_id}: centre_roll_length is needed for a belt of {belt:g} mm.",
+                    hint="It is known only for " + ", ".join(str(w) for w in CENTRE_ROLLS) + " mm.",
+                )
+            centre = CENTRE_ROLLS[belt] + ROLL_GAP
+            if belt_width is None:
+                ctx.default_used(
+                    "centre_roll_length", centre, "mm", "three equal rollers of IS 8598:2019 with a gap of 10 mm"
+                )
+    width = loaded_width(belt)
+    return width, load_section(width, centre, trough, v["surcharge_angle"])
+
+
+def slope_factor(slope: float) -> float:
+    return interpolate(SLOPE_FACTORS, abs(slope))
+
+
+BELT_WIDTH = Param("belt_width", "Width of the belt.", unit="mm", symbol="B", hard_min=300.0, hard_max=3200.0)
+IDLER_SET = Param(
+    "idler_set",
+    "Carrying idlers: three rollers, two rollers in a V, or a flat belt.",
+    kind="choice",
+    choices=IDLER_SETS,
+    required=False,
+    default="three_roll",
+    default_reason="usual set for bulk material",
+)
+TROUGH = Param(
+    "trough_angle",
+    "Angle of the side rollers to the level; leave out for a flat belt.",
+    unit="deg",
+    symbol="λ",
+    required=False,
+    hard_min=0.0,
+    hard_max=60.0,
+)
+SURCHARGE = Param(
+    "surcharge_angle",
+    "Angle of the heap to the level at the edge of the moving load, less than the angle of repose. 20 deg is usual, "
+    "down to 0 for material that flows like a liquid.",
+    unit="deg",
+    symbol="ψ",
+    hard_min=0.0,
+    hard_max=45.0,
+)
+CENTRE_ROLL = Param(
+    "centre_roll_length",
+    "Width of the flat bottom of the trough: length of the centre roller with one gap. Three-roll sets only.",
+    unit="mm",
+    symbol="l_3",
+    required=False,
+    hard_min=0.0,
+)
+SLOPE = Param(
+    "slope",
+    "Slope of the conveyor, negative downhill.",
+    unit="deg",
+    symbol="δ",
+    required=False,
+    default=0.0,
+    default_reason="level conveyor",
+    hard_min=-30.0,
+    hard_max=30.0,
+)
+
+
+def density(description: str = "Bulk density of the material as it lies on the conveyor.") -> Param:
+    return Param("bulk_density", description, unit="kg/m**3", symbol="ρ", hard_min=0.0, hard_min_exclusive=True)
+
+
+TROUGH_NEEDED = Param(
+    "trough_angle", "Angle of the side rollers to the level.", unit="deg", symbol="λ", hard_min=0.0, hard_max=60.0
+)

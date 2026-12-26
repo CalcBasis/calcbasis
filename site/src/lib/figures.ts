@@ -44,6 +44,7 @@ export type FigureName = 'bolted-joint' | 'thread-profile' | 'fillet-section' | 
   | 'impeller-disc-stress' | 'reference-fan'
   | 'mason-grout' | 'mason-plan' | 'mason-wind' | 'mason-beam-end' | 'mason-pilaster' | 'mason-slender' | 'mason-stiffened' | 'mason-stepped' | 'mason-eccentric' | 'mason-patch' | 'mason-beam-bearing' | 'mason-pad' | 'mason-spreader' | 'mason-bending' | 'mason-shear'
   | 'intake-model' | 'fan-part-load'
+  | 'conveyor-section' | 'conveyor-line' | 'belt-loading' | 'conveyor-pulley' | 'drive-tensions' | 'conveyor-discharge'
   | 'rotary-dryer' | 'rotary-flights' | 'drum-pair' | 'calandria' | 'sorption-curve' | 'cost-curves'
   | 'mixer-settler' | 'rotating-disc-column' | 'film-tubes' | 'submerged-burner' | 'desiccant-wheel' | 'solubility-cross' | 'log-line' | 'nucleus-barrier' | 'pool-surface' | 'board-shrink' | 'moisture-decay'
   | 'vapor-recompressor' | 'flash-stages' | 'through-bed' | 'tunnel-dryer' | 'fluid-bed-dryer' | 'flash-dryer' | 'gas-loop' | 'stage-steps' | 'solar-dryer'
@@ -12643,5 +12644,40 @@ export const FIGURES: Record<string, FigureSpec> = {
     figure: 'scallop-ridges', title: 'Ridges between two paths',
     labels: { r: 'r', s: 's', h: 'h' },
     caption: 'Half the step over leaves a quarter of the ridge height.',
+  },
+  'mechanical/Z-2001': {
+    figure: 'conveyor-section', title: 'Load on a troughed belt',
+    labels: { c: 'c', S1: 'S_1', S2: 'S_2', l3: 'l_3', lam: 'λ', psi: 'ψ', h: 'h' },
+    caption: 'A belt of 1000 mm at 35° with a surcharge angle of 20°, drawn to scale. The edges of the belt stay free.',
+  },
+  'mechanical/Z-2006': {
+    figure: 'conveyor-section', title: 'Section that carries the flow',
+    labels: { A: 'A', l3: 'l_3', lam: 'λ', psi: 'ψ' },
+    caption: 'The flow is this section times the speed, less a few percent on a slope.',
+  },
+  'mechanical/Z-2101': {
+    figure: 'conveyor-line', title: 'Belt conveyor with one slope',
+    labels: { L: 'L', H: 'H', mG: 'm_G', V: 'V', TE: 'T_E', d: 'δ' },
+    caption: 'Friction acts along the whole length of both runs. The lift counts only for the material, since the belt goes up and comes down again.',
+  },
+  'mechanical/Z-2104': {
+    figure: 'belt-loading', title: 'Material comes up to belt speed',
+    labels: { V0: 'V_0', V: 'V', la: 'l_a', Ra: 'R_a' },
+    caption: 'Until the material is as fast as the belt it slides, rubs on the skirts and pulls the belt back.',
+  },
+  'mechanical/Z-2106': {
+    figure: 'conveyor-pulley', title: 'Forces on a pulley',
+    labels: { T1: 'T_1', T2: 'T_2', FT: 'F_T', D: 'D', wrap: 'φ', t: 't', d: 'd' },
+    caption: 'Shown for a belt that turns back. The weight of the pulley is added to the pull of the belt.',
+  },
+  'mechanical/Z-3001': {
+    figure: 'drive-tensions', title: 'Slip at the pulley and sag between the idlers',
+    labels: { T1: 'T_1', T2: 'T_2', phi: 'φ', TE: 'T_E', Pc: 'P_c', m: 'm_G' },
+    caption: 'The slack side must hold the belt on the pulley, and the belt must be tight enough to carry its load between the idlers.',
+  },
+  'mechanical/Z-4401': {
+    figure: 'conveyor-discharge', title: 'Stream behind the head pulley',
+    labels: { V: 'V', D: 'D', H1: 'H_1', h: 'h', x: 'x', xu: 'x_u', Vh: 'V_h' },
+    caption: 'Drawn to scale for 2.5 m/s and a pulley of 800 mm. The upper edge moves faster than the belt and lands farther out.',
   },
 };
