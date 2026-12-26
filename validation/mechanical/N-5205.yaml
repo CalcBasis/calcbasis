@@ -1,0 +1,163 @@
+calculation: mechanical/N-5205
+cases:
+- id: N-5205-V1
+  title: Two equal coils with a brine loop
+  kind: cross_check
+  source: Each coil from the counterflow effectiveness; the three balances solved for the heat.
+  inputs:
+    outdoor_temperature: -5 degC
+    exhaust_temperature: 22 degC
+    fresh_flow: 3 kg/s
+    exhaust_conductance: 9 kW/K
+    fresh_conductance: 9 kW/K
+    loop_flow: 2 kg/s
+    loop_heat: 3.7 kJ/(kg*K)
+    freezing_temperature: -20 degC
+  expect:
+    no_warnings: true
+    results:
+      heat:
+        value: 44.3699082
+        unit: kW
+        rel_tol: 1.0e-06
+      efficiency:
+        value: 0.544509586
+        unit: '1'
+        rel_tol: 1.0e-06
+      fresh_outlet:
+        value: 9.70175883
+        unit: degC
+        rel_tol: 1.0e-06
+      exhaust_outlet:
+        value: 7.29824117
+        unit: degC
+        rel_tol: 1.0e-06
+      loop_warm:
+        value: 11.4979668
+        unit: degC
+        rel_tol: 1.0e-06
+      loop_cold:
+        value: 5.50203323
+        unit: degC
+        rel_tol: 1.0e-06
+      fresh_effectiveness:
+        value: 0.891125497
+        unit: '1'
+        rel_tol: 1.0e-06
+      exhaust_effectiveness:
+        value: 0.891125497
+        unit: '1'
+        rel_tol: 1.0e-06
+      loop_flow_used:
+        value: 2.0
+        unit: kg/s
+        rel_tol: 1.0e-06
+      best_loop_flow:
+        value: 0.815678724
+        unit: kg/s
+        rel_tol: 0.0001
+- id: N-5205-V2
+  title: Best flow of the loop
+  kind: cross_check
+  source: Without a flow the best one is used; it lies near the air flow times the ratio of the specific heats.
+  inputs:
+    outdoor_temperature: -5 degC
+    exhaust_temperature: 22 degC
+    fresh_flow: 3 kg/s
+    exhaust_conductance: 9 kW/K
+    fresh_conductance: 9 kW/K
+    loop_heat: 3.7 kJ/(kg*K)
+    freezing_temperature: -20 degC
+  expect:
+    no_warnings: true
+    results:
+      loop_flow_used:
+        value: 0.815678724
+        unit: kg/s
+        rel_tol: 0.0001
+      heat:
+        value: 48.7745411
+        unit: kW
+        rel_tol: 1.0e-06
+      best_efficiency:
+        value: 0.598563448
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: N-5205-V3
+  title: 'Summer: the exhaust air cools the fresh air'
+  kind: cross_check
+  source: The heat flows the other way; the amount comes out the same way.
+  inputs:
+    outdoor_temperature: 32 degC
+    exhaust_temperature: 24 degC
+    fresh_flow: 4 kg/s
+    exhaust_flow: 3.5 kg/s
+    fresh_conductance: 10 kW/K
+    exhaust_conductance: 8 kW/K
+    loop_flow: 2.5 kg/s
+    loop_heat: 4.19 kJ/(kg*K)
+  expect:
+    no_warnings: true
+    results:
+      heat:
+        value: 15.0121067
+        unit: kW
+        rel_tol: 1.0e-09
+      efficiency:
+        value: 0.466330352
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: N-5205-P1
+  title: Loop that can freeze
+  kind: hand_calculation
+  source: Water in the loop at −5 °C outside.
+  inputs:
+    outdoor_temperature: -5 degC
+    exhaust_temperature: 22 degC
+    fresh_flow: 3 kg/s
+    exhaust_conductance: 9 kW/K
+    fresh_conductance: 9 kW/K
+    loop_flow: 2 kg/s
+    loop_heat: 4.19 kJ/(kg*K)
+    freezing_temperature: 0 degC
+  expect:
+    warnings:
+    - loop_freezes
+    results:
+      heat:
+        value: 43.7441257
+        unit: kW
+        rel_tol: 1.0e-09
+- id: N-5205-B1
+  title: Loop with a huge flow
+  kind: boundary
+  source: A very fast loop behaves like two exchangers with a constant middle temperature.
+  inputs:
+    outdoor_temperature: -5 degC
+    exhaust_temperature: 22 degC
+    fresh_flow: 3 kg/s
+    exhaust_conductance: 9 kW/K
+    fresh_conductance: 9 kW/K
+    loop_flow: 1000 kg/s
+    loop_heat: 3.7 kJ/(kg*K)
+    freezing_temperature: -20 degC
+  expect:
+    results:
+      heat:
+        value: 38.6894555
+        unit: kW
+        rel_tol: 1.0e-06
+- id: N-5205-R1
+  title: Both air streams alike
+  kind: reject
+  source: 22 °C on both sides.
+  inputs:
+    outdoor_temperature: 22 degC
+    exhaust_temperature: 22 degC
+    fresh_flow: 3 kg/s
+    exhaust_conductance: 9 kW/K
+    fresh_conductance: 9 kW/K
+    loop_flow: 2 kg/s
+    loop_heat: 3.7 kJ/(kg*K)
+    freezing_temperature: -20 degC
+  expect_error: out_of_scope

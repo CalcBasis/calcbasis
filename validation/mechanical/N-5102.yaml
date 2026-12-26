@@ -1,0 +1,165 @@
+calculation: mechanical/N-5102
+cases:
+- id: N-5102-V1
+  title: Heating coil for 10 000 m³/h
+  kind: hand_calculation
+  source: 117.83 kW; water 5.07 m³/h; mean difference 37.0 K by the logarithmic mean; 1.1·117830/(35·37.0) = 100.2 m².
+  inputs:
+    air_volume_flow: 10000 m**3/h
+    air_inlet: -5 degC
+    air_outlet: 30 degC
+    water_supply: 60 degC
+    water_return: 40 degC
+    transmittance: 35 W/(m**2*K)
+    surface: 40 m**2
+    face_area: 1.2 m**2
+    tube_area: 0.004 m**2
+  expect:
+    warnings:
+    - coil_too_small
+    results:
+      heat:
+        value: 117.833333
+        unit: kW
+        rel_tol: 1.0e-06
+      water_flow:
+        value: 5.06567948
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      mean_difference:
+        value: 36.9945519
+        unit: delta_degC
+        rel_tol: 1.0e-06
+      needed_surface:
+        value: 100.10483
+        unit: m**2
+        rel_tol: 1.0e-06
+      utilization:
+        value: 2.50262075
+        unit: '1'
+        rel_tol: 1.0e-06
+      face_velocity:
+        value: 2.31481481
+        unit: m/s
+        rel_tol: 1.0e-06
+      mass_velocity:
+        value: 2.77777778
+        unit: kg/(m**2*s)
+        rel_tol: 1.0e-06
+      water_velocity:
+        value: 0.351783298
+        unit: m/s
+        rel_tol: 1.0e-06
+- id: N-5102-V2
+  title: Preheater with hot water of 85 °C
+  kind: hand_calculation
+  source: 24.24 kW; mean difference 56.2 K.
+  inputs:
+    air_volume_flow: 6000 m**3/h
+    air_inlet: 10 degC
+    air_outlet: 22 degC
+    water_supply: 85 degC
+    water_return: 60 degC
+  expect:
+    no_warnings: true
+    results:
+      heat:
+        value: 24.24
+        unit: kW
+        rel_tol: 1.0e-06
+      mean_difference:
+        value: 56.2498516
+        unit: delta_degC
+        rel_tol: 1.0e-06
+      water_flow:
+        value: 0.833666109
+        unit: m**3/h
+        rel_tol: 1.0e-06
+- id: N-5102-V3
+  title: Correction for crossflow
+  kind: hand_calculation
+  source: A factor of 0.9 on the mean difference.
+  inputs:
+    air_volume_flow: 10000 m**3/h
+    air_inlet: -5 degC
+    air_outlet: 30 degC
+    water_supply: 60 degC
+    water_return: 40 degC
+    transmittance: 35 W/(m**2*K)
+    surface: 40 m**2
+    face_area: 1.2 m**2
+    tube_area: 0.004 m**2
+    correction: 0.9
+    margin: 0
+  expect:
+    warnings:
+    - coil_too_small
+    results:
+      mean_difference:
+        value: 33.2950967
+        unit: delta_degC
+        rel_tol: 1.0e-06
+      needed_surface:
+        value: 101.11599
+        unit: m**2
+        rel_tol: 1.0e-06
+- id: N-5102-B1
+  title: Equal differences at both ends
+  kind: boundary
+  source: 'The mean difference is that difference itself: 60 − 30 = 40 − 10 = 30 K.'
+  inputs:
+    air_volume_flow: 6000 m**3/h
+    air_inlet: 10 degC
+    air_outlet: 30 degC
+    water_supply: 60 degC
+    water_return: 40 degC
+  expect:
+    results:
+      mean_difference:
+        value: 30.0
+        unit: delta_degC
+        rel_tol: 1.0e-06
+- id: N-5102-R1
+  title: Air that gets colder
+  kind: reject
+  source: From 30 to 20 °C.
+  inputs:
+    air_volume_flow: 10000 m**3/h
+    air_inlet: 30 degC
+    air_outlet: 20 degC
+    water_supply: 60 degC
+    water_return: 40 degC
+    transmittance: 35 W/(m**2*K)
+    surface: 40 m**2
+    face_area: 1.2 m**2
+    tube_area: 0.004 m**2
+  expect_error: out_of_scope
+- id: N-5102-R2
+  title: Water colder than the air at the outlet
+  kind: reject
+  source: Water back at 25 °C for air of 30 °C.
+  inputs:
+    air_volume_flow: 10000 m**3/h
+    air_inlet: -5 degC
+    air_outlet: 30 degC
+    water_supply: 28 degC
+    water_return: 25 degC
+    transmittance: 35 W/(m**2*K)
+    surface: 40 m**2
+    face_area: 1.2 m**2
+    tube_area: 0.004 m**2
+  expect_error: out_of_scope
+- id: N-5102-R3
+  title: Coil without its coefficient
+  kind: reject
+  source: A surface without a heat transfer coefficient.
+  inputs:
+    air_volume_flow: 10000 m**3/h
+    air_inlet: -5 degC
+    air_outlet: 30 degC
+    water_supply: 60 degC
+    water_return: 40 degC
+    surface: 40 m**2
+    face_area: 1.2 m**2
+    tube_area: 0.004 m**2
+  expect_error: missing_input

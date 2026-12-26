@@ -233,6 +233,12 @@ EXTRA_KEYWORDS: dict[str, tuple[str, ...]] = {
         "室内舒适度评价",
     ),
     "mechanical/N-1102": ("black globe thermometer", "MRT from globe", "黑球温度计换算", "辐射温度测量"),
+    "mechanical/N-1103": (
+        "radiant temperature cold window",
+        "area weighted radiant temperature",
+        "冷辐射 窗户 表面温度",
+        "辐射温度加权计算",
+    ),
     "mechanical/N-1104": ("resultant temperature", "dry resultant temperature", "作用温度计算", "冷墙面体感"),
     "mechanical/N-1106": (
         "comfort in naturally ventilated buildings",
@@ -267,6 +273,36 @@ EXTRA_KEYWORDS: dict[str, tuple[str, ...]] = {
         "formaldehyde in a new room",
         "空气净化器选型",
         "甲醛浓度衰减",
+    ),
+    "mechanical/N-1205": (
+        "concentration decay method ventilation measurement",
+        "CO2 decay air changes per hour",
+        "浓度衰减法测换气次数",
+        "通风量实测",
+    ),
+    "mechanical/N-1206": (
+        "JGJ 461 fresh air grade of pollution",
+        "ventilation effectiveness table",
+        "污染散发强度等级新风量",
+        "送风方式通风效率",
+    ),
+    "mechanical/N-1209": (
+        "CADR air cleaner sizing PM2.5",
+        "filter efficiency fresh air return air",
+        "空气净化器洁净空气量",
+        "过滤器效率选择",
+    ),
+    "mechanical/N-1210": (
+        "JGJ 440 residential ventilation air changes",
+        "bedroom carbon dioxide fresh air",
+        "住宅新风系统风量",
+        "卧室二氧化碳浓度新风",
+    ),
+    "mechanical/N-1211": (
+        "quanta emission rate ventilation risk",
+        "masks and air cleaner infection risk",
+        "呼吸道传染病通风量",
+        "量子浓度感染概率",
     ),
     "mechanical/N-2001": ("heat loss of a room", "radiator output needed", "房间采暖负荷", "朝向修正 高度附加"),
     "mechanical/N-2003": (
@@ -508,6 +544,12 @@ EXTRA_KEYWORDS: dict[str, tuple[str, ...]] = {
         "新风冷负荷",
         "再热负荷",
     ),
+    "mechanical/N-5005": (
+        "avoid reheat air conditioning",
+        "coil dew point second return",
+        "一次回风再热量",
+        "二次回风风量分配",
+    ),
     "mechanical/N-5007": (
         "heating coil load with fresh air",
         "steam humidifier size",
@@ -519,6 +561,19 @@ EXTRA_KEYWORDS: dict[str, tuple[str, ...]] = {
         "critical zone fresh air",
         "新风比修正公式",
         "全空气系统总新风量",
+    ),
+    "mechanical/N-5009": ("freeze protection mixing box", "fog in the mixing section", "新风预热量计算", "混合段结露"),
+    "mechanical/N-5101": (
+        "enthalpy effectiveness cooling coil",
+        "sensible heat factor coil outlet",
+        "表冷器析湿系数",
+        "冷却盘管出风参数",
+    ),
+    "mechanical/N-5102": (
+        "log mean temperature difference air heater",
+        "face velocity heating coil",
+        "空气加热器选型",
+        "热水盘管水量计算",
     ),
     "mechanical/N-5108": (
         "swamp cooler two stage",
@@ -533,6 +588,18 @@ EXTRA_KEYWORDS: dict[str, tuple[str, ...]] = {
         "新风过滤",
         "过滤器选型",
         "过滤器更换周期",
+    ),
+    "mechanical/N-5112": (
+        "filter life cycle cost energy",
+        "pressure drop rise filter",
+        "过滤器能耗费用",
+        "终阻力更换周期",
+    ),
+    "mechanical/N-5113": (
+        "AHU length of sections",
+        "face velocity 2.5 m/s unit",
+        "组合式空调机组尺寸",
+        "机组迎面风速取值",
     ),
     "mechanical/N-5114": (
         "AHU fan pressure from sections and ducts",
@@ -554,6 +621,24 @@ EXTRA_KEYWORDS: dict[str, tuple[str, ...]] = {
         "排风热回收节能量",
         "热回收结霜",
     ),
+    "mechanical/N-5203": (
+        "degree hours heat recovery saving",
+        "payback of heat recovery",
+        "排风热回收经济性",
+        "热回收装置阻力能耗",
+    ),
+    "mechanical/N-5205": (
+        "glycol loop energy recovery",
+        "coupled coil heat recovery",
+        "中间热媒式热回收",
+        "环路流量比优化",
+    ),
+    "mechanical/N-5206": (
+        "free cooling outdoor air enthalpy control",
+        "economizer bin hours saving",
+        "焓值控制自然冷却",
+        "新风比调节节能",
+    ),
     "mechanical/N-5207": ("DOAS", "dry fresh air for chilled ceilings", "新风除湿露点", "独立新风系统"),
     "mechanical/N-5208": (
         "VAV box sizing reheat",
@@ -562,6 +647,18 @@ EXTRA_KEYWORDS: dict[str, tuple[str, ...]] = {
         "变风量箱风量计算",
     ),
     "mechanical/N-5211": ("fan energy of ventilation", "SFP limit", "风机单位风量功耗", "空调风系统节能"),
+    "mechanical/N-5212": (
+        "ecodesign 1253/2014 ventilation unit",
+        "SFP limit heat recovery bonus",
+        "比风功率欧盟生态设计",
+        "热回收效率奖励",
+    ),
+    "mechanical/N-5214": (
+        "dehumidifier energy factor",
+        "desiccant wheel regeneration energy",
+        "转轮除湿再生能耗",
+        "新风除湿机组能效",
+    ),
     "mechanical/N-6001": (
         "circular free jet velocity decay",
         "isothermal jet throw",

@@ -200,6 +200,52 @@ JGJ_461 = _chinese(
     "jianzhu/8af3e37389.html",
     "Read for the balance of a pollutant in a room with fresh air, leaks, return air and air cleaners.",
 )
+JGJ_461_FRESH = _chinese(
+    "JGJ/T 461-2019 Standard for design of indoor air quality of public buildings (公共建筑室内空气质量控制设计标准)",
+    2019,
+    "Clauses 3.6.1 to 3.6.4 and 3.8.2 with their explanations, table 3.6.3, annex D",
+    "jianzhu/8af3e37389.html",
+    "Read for the fresh air of persons and of the building, the ventilation efficiency of annex D and the clean air of filters by position. Equation 3.8.2-4 of the text differs from its own derivation in the explanation; the derivation is followed.",
+)
+JGJ_440_AIR = _chinese(
+    "JGJ/T 440-2018 Technical standard for fresh air systems of residential buildings (住宅新风系统技术标准)",
+    2018,
+    "Clauses 4.2.1 to 4.2.3 and 4.6.1 with their explanations, table 4.2.1",
+    "nuantong/4e470d18.html",
+    "Read for the air changes by living area per person, the check of the bedrooms for carbon dioxide and the efficiency of the filters for fine dust.",
+)
+NIST_INFECTION = Source(
+    title="Capacity models and transmission risk mitigation: an engineering framework to predict the effect of air "
+    "disinfection by germicidal ultraviolet radiation",
+    publisher="Journal of Research of the National Institute of Standards and Technology, volume 126, article 126057",
+    year=2021,
+    license_status="method_cited",
+    section="Equations 1 and 20 to 27, appendix B",
+    url="https://nvlpubs.nist.gov/nistpubs/jres/126/jres.126.057.pdf",
+    note="Read for the Wells-Riley equation with masks and for the clean air flow that an inactivation is worth.",
+)
+EU_1253 = Source(
+    title="Commission Regulation (EU) No 1253/2014 implementing Directive 2009/125/EC with regard to ecodesign "
+    "requirements for ventilation units",
+    publisher="European Union; text as kept by the United Kingdom on legislation.gov.uk",
+    year=2014,
+    license_status="method_cited",
+    section="Annex I part 2, annex III clause 2, annex IX",
+    url="https://www.legislation.gov.uk/eur/2014/1253/annex/III",
+    note="Read for the definitions, for the limits of the internal specific fan power from 1 January 2018 with the "
+    "efficiency bonus, and for the filter correction. In October 2026 the European Commission names this regulation "
+    "as the one in force for ventilation units and a revision as under way.",
+)
+PNL_COIL = Source(
+    title="Dry/wet performance of a plate-fin air-cooled heat exchanger with continuous corrugated fins, PNL-3428",
+    publisher="Pacific Northwest Laboratory for the United States Department of Energy",
+    year=1981,
+    license_status="method_cited",
+    section="Clause 4.2, table 3, appendix A, equations A-17 to A-42",
+    url="https://www.osti.gov/servlets/purl/6547791",
+    note="Read for the enthalpy potential of a wet surface and for the transformation of the resistance on the water "
+    "side with the slope of the saturation line, which is the saturation specific heat used here.",
+)
 NPTEL_VENTILATION = Source(
     title="NPTEL course 112105129, Refrigeration and Air Conditioning, lecture 40: ventilation for cooling",
     publisher="NPTEL (IIT Kharagpur)",

@@ -1324,7 +1324,7 @@
     }
   },
   "counts": {
-    "available": 4813,
+    "available": 4830,
     "hosted": 675,
     "planned": 0
   },
@@ -995610,6 +995610,220 @@
       "featured_case": "N-1102-V1"
     },
     {
+      "id": "mechanical/N-1103",
+      "name": "Mean radiant temperature from surface temperatures and view factors",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Mean radiant temperature at a point or for a person from the temperatures of the surfaces around and their view factors, or from their areas as an estimate, with the share of each surface and the linear approximation.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "method",
+          "description": "view_factors: the weights are the view factors from the person to the surfaces and add up to 1. areas: the weights are the areas of the surfaces.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "view_factors",
+            "areas"
+          ],
+          "default": {
+            "value": "view_factors",
+            "reason": "the exact way"
+          }
+        },
+        {
+          "name": "surfaces",
+          "description": "Surfaces seen from the person: walls, windows, floor, ceiling, panels.",
+          "kind": "table",
+          "required": true,
+          "row_fields": [
+            {
+              "name": "temperature",
+              "description": "Temperature of the surface.",
+              "kind": "quantity",
+              "required": true,
+              "symbol": "t_j",
+              "unit": "degC",
+              "range": {
+                "hard_min": -60.0,
+                "hard_min_exclusive": false,
+                "hard_max": 300.0,
+                "unit": "degC"
+              },
+              "symbol_latex": "t_{j}"
+            },
+            {
+              "name": "weight",
+              "description": "View factor of the surface, or its area in m² with the method areas. Give the number without a unit.",
+              "kind": "quantity",
+              "required": true,
+              "symbol": "F_j",
+              "unit": "1",
+              "range": {
+                "hard_min": 0.0,
+                "hard_min_exclusive": false,
+                "unit": "1"
+              },
+              "symbol_latex": "F_{j}"
+            }
+          ],
+          "min_rows": 1,
+          "max_rows": 40
+        },
+        {
+          "name": "air_temperature",
+          "description": "Temperature of the air, to compare.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "t_a",
+          "unit": "degC",
+          "range": {
+            "hard_min": -40.0,
+            "hard_min_exclusive": false,
+            "hard_max": 60.0,
+            "unit": "degC"
+          },
+          "symbol_latex": "t_a"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "radiant_temperature",
+          "description": "Mean radiant temperature.",
+          "unit": "degC",
+          "symbol": "t_r",
+          "symbol_latex": "t_r"
+        },
+        {
+          "name": "linear_temperature",
+          "description": "Mean of the temperatures themselves.",
+          "unit": "degC",
+          "symbol": "t_l",
+          "symbol_latex": "t_l"
+        },
+        {
+          "name": "weight_sum",
+          "description": "Sum of the weights as given.",
+          "unit": "1",
+          "symbol": "S_F",
+          "symbol_latex": "S_{F}"
+        },
+        {
+          "name": "coldest",
+          "description": "Temperature of the coldest surface.",
+          "unit": "degC",
+          "symbol": "t_min",
+          "symbol_latex": "t_{min}"
+        },
+        {
+          "name": "warmest",
+          "description": "Temperature of the warmest surface.",
+          "unit": "degC",
+          "symbol": "t_max",
+          "symbol_latex": "t_{max}"
+        },
+        {
+          "name": "difference",
+          "description": "Mean radiant temperature less air temperature.",
+          "unit": "delta_degC",
+          "symbol": "Δt_ra",
+          "symbol_latex": "\\Delta t_{ra}"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "S_F = Σ F_j",
+          "latex": "S_F = \\sum F_j"
+        },
+        {
+          "text": "t_r = [Σ F_j·(t_j + 273.15)⁴/S_F]^0.25 − 273.15",
+          "latex": "t_r = \\left[ \\frac{\\sum F_j (t_j + 273.15)^4}{S_F} \\right]^{0.25} - 273.15"
+        },
+        {
+          "text": "t_l = Σ F_j·t_j/S_F",
+          "latex": "t_l = \\frac{\\sum F_j t_j}{S_F}"
+        },
+        {
+          "text": "t_min = min(t_j), t_max = max(t_j)",
+          "latex": "t_{min} = \\min t_j, \\quad t_{max} = \\max t_j"
+        },
+        {
+          "text": "Δt_ra = t_r − t_a",
+          "latex": "\\Delta t_{ra} = t_r - t_a"
+        }
+      ],
+      "assumptions": [
+        "All surfaces are black for heat radiation, which is good for the usual building materials. Bright metal is not.",
+        "Each surface has one temperature."
+      ],
+      "limitations": [
+        "View factors add up to 1. A sum between 0.98 and 1.02 is scaled to 1; anything else is refused.",
+        "Areas instead of view factors ignore where the person is. Near a window or a panel the error is large.",
+        "The radiation of the sun on the person is not in the result.",
+        "For the view factor of a rectangle use the view factor calculations, such as mechanical/H-4101."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Exchange of radiation in an enclosure of black surfaces",
+          "license_status": "own_derivation",
+          "publisher": "CalcBasis",
+          "note": "The person receives Σ F_j·σ·T_j⁴; one temperature t_r all around gives the same."
+        }
+      ],
+      "related": [
+        "mechanical/N-1102",
+        "mechanical/N-1104",
+        "mechanical/H-4101"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 7,
+        "by_kind": {
+          "boundary": 2,
+          "hand_calculation": 3,
+          "reject": 2
+        },
+        "file": "validation/mechanical/N-1103.yaml"
+      },
+      "name_zh": "由表面温度和角系数求平均辐射温度",
+      "keywords": [
+        "mean radiant temperature",
+        "view factor person",
+        "surface temperatures",
+        "cold window radiation",
+        "radiant temperature of a room",
+        "angle factor",
+        "平均辐射温度",
+        "角系数",
+        "围护结构内表面温度",
+        "冷辐射",
+        "面积加权平均辐射温度",
+        "radiant temperature cold window",
+        "area weighted radiant temperature",
+        "冷辐射 窗户 表面温度",
+        "辐射温度加权计算"
+      ],
+      "group": "thermal-comfort",
+      "slug": "n-1103-radiant-temperature-surfaces",
+      "guidance": "Use this when you know the temperature of each surface around a person. From a globe thermometer use mechanical/N-1102.",
+      "updated": "2026-12-26T04:38:23+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-26",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "featured_case": "N-1103-V1"
+    },
+    {
       "id": "mechanical/N-1104",
       "name": "Operative temperature of a room",
       "version": "1.0.0",
@@ -997895,6 +998109,1485 @@
         }
       ],
       "featured_case": "N-1204-V1"
+    },
+    {
+      "id": "mechanical/N-1205",
+      "name": "Air change rate from the decay of a tracer gas, and time to clear a room",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Air changes per hour of a room from measured concentrations of a tracer gas or of carbon dioxide after the source stops, by regression of the logarithm, with its uncertainty, the flow of outdoor air and the time that removes a wanted share.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "readings",
+          "description": "Readings after the source has stopped.",
+          "kind": "table",
+          "required": true,
+          "row_fields": [
+            {
+              "name": "time",
+              "description": "Time of the reading.",
+              "kind": "quantity",
+              "required": true,
+              "symbol": "τ_j",
+              "unit": "h",
+              "range": {
+                "hard_min": 0.0,
+                "hard_min_exclusive": false,
+                "unit": "h"
+              },
+              "symbol_latex": "\\tau_j"
+            },
+            {
+              "name": "concentration",
+              "description": "Concentration at this time, in any unit, the same for all readings and the background.",
+              "kind": "quantity",
+              "required": true,
+              "symbol": "c_j",
+              "unit": "1",
+              "range": {
+                "hard_min": 0.0,
+                "hard_min_exclusive": false,
+                "unit": "1"
+              },
+              "symbol_latex": "c_{j}"
+            }
+          ],
+          "min_rows": 1,
+          "max_rows": 200
+        },
+        {
+          "name": "background",
+          "description": "Concentration of the gas in the outdoor air, in the same unit.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "c_b",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "1"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "the outdoor air has none of the gas",
+            "unit": "1"
+          },
+          "symbol_latex": "c_b"
+        },
+        {
+          "name": "volume",
+          "description": "Air volume of the room.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "V_r",
+          "unit": "m**3",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m**3"
+          },
+          "symbol_latex": "V_r"
+        },
+        {
+          "name": "removal",
+          "description": "Share of a pollutant to be removed, for the time that this takes.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "η_x",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "symbol_latex": "\\eta_x"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "air_changes",
+          "description": "Air changes per hour.",
+          "unit": "1/h",
+          "symbol": "n_a",
+          "symbol_latex": "n_{a}"
+        },
+        {
+          "name": "standard_error",
+          "description": "Standard error of the air changes, from three readings on.",
+          "unit": "1/h",
+          "symbol": "s_n",
+          "symbol_latex": "s_{n}"
+        },
+        {
+          "name": "determination",
+          "description": "Coefficient of determination of the straight line.",
+          "unit": "1",
+          "symbol": "R_2",
+          "symbol_latex": "R_2"
+        },
+        {
+          "name": "start_concentration",
+          "description": "Concentration above the background at time 0, from the line.",
+          "unit": "1",
+          "symbol": "c_0",
+          "symbol_latex": "c_0"
+        },
+        {
+          "name": "air_flow",
+          "description": "Outdoor air that enters.",
+          "unit": "m**3/h",
+          "symbol": "V_o",
+          "symbol_latex": "V_{o}"
+        },
+        {
+          "name": "time_constant",
+          "description": "Time in which the air is changed once.",
+          "unit": "h",
+          "symbol": "τ_c",
+          "symbol_latex": "\\tau_c"
+        },
+        {
+          "name": "removal_time",
+          "description": "Time that removes the wanted share.",
+          "unit": "h",
+          "symbol": "τ_x",
+          "symbol_latex": "\\tau_x"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "y_j = ln(c_j − c_b)",
+          "latex": "y_j = \\ln (c_j - c_b)"
+        },
+        {
+          "text": "n_a = −Σ (τ_j − τ_m)·(y_j − y_m)/Σ (τ_j − τ_m)²",
+          "latex": "n_a = - \\frac{\\sum (\\tau_j - \\tau_m)(y_j - y_m)}{\\sum (\\tau_j - \\tau_m)^2}"
+        },
+        {
+          "text": "c_0 = exp(y_m + n_a·τ_m)",
+          "latex": "c_0 = \\exp (y_m + n_a \\tau_m)"
+        },
+        {
+          "text": "R_2 = 1 − Σ (y_j − y_m + n_a·(τ_j − τ_m))²/Σ (y_j − y_m)²",
+          "latex": "R_2 = 1 - \\frac{\\sum [y_j - y_m + n_a (\\tau_j - \\tau_m)]^2}{\\sum (y_j - y_m)^2}"
+        },
+        {
+          "text": "s_n = {Σ (y_j − y_m + n_a·(τ_j − τ_m))²/[(J − 2)·Σ (τ_j − τ_m)²]}^0.5",
+          "latex": "s_n = \\left\\{ \\frac{\\sum [y_j - y_m + n_a (\\tau_j - \\tau_m)]^2}{(J - 2) \\sum (\\tau_j - \\tau_m)^2} \\right\\}^{0.5}"
+        },
+        {
+          "text": "V_o = n_a·V_r",
+          "latex": "V_o = n_a V_r"
+        },
+        {
+          "text": "τ_c = 1/n_a",
+          "latex": "\\tau_c = \\frac{1}{n_a}"
+        },
+        {
+          "text": "τ_x = −ln(1 − η_x)/n_a",
+          "latex": "\\tau_x = - \\frac{\\ln (1 - \\eta_x)}{n_a}"
+        }
+      ],
+      "assumptions": [
+        "The air in the room is well mixed, the air change is steady, and nothing gives off or takes up the gas.",
+        "The air that comes in has the background concentration."
+      ],
+      "limitations": [
+        "Nobody may be in the room when carbon dioxide is the tracer.",
+        "Air from other rooms counts as outdoor air only if it holds no tracer.",
+        "The standard error covers the scatter of the readings, not poor mixing or a wrong background.",
+        "In a poorly mixed room it takes longer to remove a pollutant than the result says."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Mass balance of a well mixed room",
+          "license_status": "own_derivation",
+          "publisher": "CalcBasis",
+          "note": "V·dc/dt = −V_o·(c − c_b), so the logarithm of the excess falls on a straight line; the slope comes from least squares."
+        }
+      ],
+      "related": [
+        "mechanical/N-1203",
+        "mechanical/N-1204",
+        "mechanical/N-3401"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 7,
+        "by_kind": {
+          "boundary": 1,
+          "cross_check": 2,
+          "hand_calculation": 1,
+          "reject": 3
+        },
+        "file": "validation/mechanical/N-1205.yaml"
+      },
+      "name_zh": "示踪气体浓度衰减法求换气次数",
+      "keywords": [
+        "tracer gas decay",
+        "air change rate measurement",
+        "CO2 decay test",
+        "concentration decay method",
+        "clearance time ventilation",
+        "ACH from CO2",
+        "示踪气体衰减法",
+        "换气次数测试",
+        "CO2衰减法",
+        "实测新风量",
+        "通风排除时间",
+        "concentration decay method ventilation measurement",
+        "CO2 decay air changes per hour",
+        "浓度衰减法测换气次数",
+        "通风量实测"
+      ],
+      "group": "ventilation",
+      "slug": "n-1205-tracer-gas-decay",
+      "guidance": "Use this for readings of a tracer gas or of carbon dioxide after the source has stopped. For the fresh air a room needs use mechanical/N-1206.",
+      "updated": "2026-12-26T04:38:23+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-26",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "featured_case": "N-1205-V1"
+    },
+    {
+      "id": "mechanical/N-1206",
+      "name": "Fresh air for persons and building materials with ventilation efficiency (JGJ/T 461)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Least fresh air of a public building after JGJ/T 461-2019: the sum of the need of the persons and of the materials in the room by pollution grade, corrected for how well the supply air reaches the persons.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "persons",
+          "description": "Number of persons.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "n_p",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 100000.0,
+            "unit": "1"
+          },
+          "symbol_latex": "n_p"
+        },
+        {
+          "name": "flow_per_person",
+          "description": "Fresh air per person after GB 50736, 30 m³/h in offices.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "v_p",
+          "unit": "m**3/h",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "m**3/h"
+          },
+          "symbol_latex": "v_{p}"
+        },
+        {
+          "name": "floor_area",
+          "description": "Floor area of the room.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "A_f",
+          "unit": "m**2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m**2"
+          },
+          "symbol_latex": "A_f"
+        },
+        {
+          "name": "pollution",
+          "description": "Pollution grade of the building by its finishing materials, annex C: grade 1 almost only low emission materials, grade 2 mostly materials of grade 2, grade 3 all others.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "grade_1",
+            "grade_2",
+            "grade_3"
+          ],
+          "default": {
+            "value": "grade_2",
+            "reason": "middle grade"
+          }
+        },
+        {
+          "name": "air_distribution",
+          "description": "How the air enters and leaves, table D.0.1. Fast and slow mean a supply velocity above or not above 0.8 m/s, for heating with a supply air at most 8 K warmer than the room.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "cooling_ceiling_supply_floor_return",
+            "heating_ceiling_supply_floor_return",
+            "heating_ceiling_supply_ceiling_return_above_8K",
+            "heating_ceiling_supply_ceiling_return_fast",
+            "heating_ceiling_supply_ceiling_return_slow",
+            "cooling_floor_supply_ceiling_return_fast",
+            "cooling_floor_supply_ceiling_return_slow",
+            "heating_floor_supply_floor_return",
+            "heating_floor_supply_ceiling_return",
+            "opposite_supply_and_return",
+            "supply_next_to_return"
+          ],
+          "default": {
+            "value": "cooling_ceiling_supply_floor_return",
+            "reason": "efficiency of 1"
+          }
+        },
+        {
+          "name": "efficiency",
+          "description": "Ventilation efficiency of your own, instead of the table.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "M_g",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.1,
+            "hard_min_exclusive": false,
+            "hard_max": 2.0,
+            "unit": "1"
+          },
+          "symbol_latex": "M_{g}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "fresh_flow",
+          "description": "Least fresh air with the ventilation efficiency.",
+          "unit": "m**3/h",
+          "symbol": "Q_f",
+          "symbol_latex": "Q_f"
+        },
+        {
+          "name": "basic_flow",
+          "description": "Least fresh air without it.",
+          "unit": "m**3/h",
+          "symbol": "Q_b",
+          "symbol_latex": "Q_b"
+        },
+        {
+          "name": "person_flow",
+          "description": "Part for the persons.",
+          "unit": "m**3/h",
+          "symbol": "Q_p",
+          "symbol_latex": "Q_{p}"
+        },
+        {
+          "name": "building_flow",
+          "description": "Part for the building materials.",
+          "unit": "m**3/h",
+          "symbol": "Q_a",
+          "symbol_latex": "Q_{a}"
+        },
+        {
+          "name": "area_rate",
+          "description": "Fresh air per floor area for the materials.",
+          "unit": "m/h",
+          "symbol": "q_a",
+          "symbol_latex": "q_a"
+        },
+        {
+          "name": "ventilation_efficiency",
+          "description": "Ventilation efficiency.",
+          "unit": "1",
+          "symbol": "M",
+          "symbol_latex": "M"
+        },
+        {
+          "name": "flow_per_head",
+          "description": "Fresh air per person in the end.",
+          "unit": "m**3/h",
+          "symbol": "v_f",
+          "symbol_latex": "v_{f}"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "Q_p = n_p·v_p",
+          "latex": "Q_p = n_p v_p"
+        },
+        {
+          "text": "q_a = 0, 2.16 or 3.24 m³/(h·m²) for grade 1, 2 or 3",
+          "latex": "q_a = 0, \\ 2.16 \\ \\text{or} \\ 3.24 \\ \\text{m}^3/(\\text{h} \\cdot \\text{m}^2) \\ \\text{for grade 1, 2 or 3}"
+        },
+        {
+          "text": "Q_a = q_a·A_f",
+          "latex": "Q_a = q_a A_f"
+        },
+        {
+          "text": "Q_b = Q_p + Q_a",
+          "latex": "Q_b = Q_p + Q_a"
+        },
+        {
+          "text": "M = M_g, or table D.0.1",
+          "latex": "M = M_g, \\ \\text{or table D.0.1}"
+        },
+        {
+          "text": "Q_f = Q_b/M",
+          "latex": "Q_f = \\frac{Q_b}{M}"
+        },
+        {
+          "text": "v_f = Q_f/n_p",
+          "latex": "v_f = \\frac{Q_f}{n_p}"
+        }
+      ],
+      "assumptions": [
+        "Persons and materials pollute the air independently, so their needs are added. GB 50736 takes the larger one instead."
+      ],
+      "limitations": [
+        "The make-up for exhaust air and the air that keeps the pressure are not in the result: see mechanical/N-1201.",
+        "The efficiencies of the table are upper limits. A poor layout of the outlets gives less.",
+        "For the concentration that results use mechanical/N-1204.",
+        "JGJ/T 461 is a recommended standard. The mandatory values per person are in GB 50736."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "JGJ/T 461-2019 Standard for design of indoor air quality of public buildings (公共建筑室内空气质量控制设计标准)",
+          "license_status": "method_cited",
+          "publisher": "China; text on yuanlin8.com",
+          "year": 2019,
+          "section": "Clauses 3.7.1 and 3.7.2, equations 3.7.1 and 3.7.2",
+          "url": "https://www.yuanlin8.com/guifan/jianzhu/8af3e37389.html",
+          "note": "Read for the balance of a pollutant in a room with fresh air, leaks, return air and air cleaners."
+        }
+      ],
+      "related": [
+        "mechanical/N-1201",
+        "mechanical/N-1204",
+        "mechanical/N-6103"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 7,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 1,
+          "published": 4,
+          "reject": 1
+        },
+        "file": "validation/mechanical/N-1206.yaml"
+      },
+      "name_zh": "人员与建筑材料的新风量和通风效率（JGJ/T 461）",
+      "keywords": [
+        "fresh air building pollution",
+        "ventilation effectiveness",
+        "zone air distribution effectiveness",
+        "low emission materials",
+        "outdoor air per floor area",
+        "minimum fresh air JGJ/T 461",
+        "最小新风量",
+        "建筑污染分级",
+        "换气效率",
+        "按地板面积新风量",
+        "送风形式",
+        "JGJ 461 fresh air grade of pollution",
+        "ventilation effectiveness table",
+        "污染散发强度等级新风量",
+        "送风方式通风效率"
+      ],
+      "group": "ventilation",
+      "slug": "n-1206-fresh-air-efficiency",
+      "guidance": "Use this for an office or another room where the materials give off pollutants too. For a dwelling use mechanical/N-1210.",
+      "updated": "2026-12-26T04:38:23+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-26",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "featured_case": "N-1206-V1"
+    },
+    {
+      "id": "mechanical/N-1209",
+      "name": "Clean air delivery rate and filter efficiency by position: fresh, return or supply air (JGJ/T 461)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Clean air that filters in the fresh air, in the return air or in the whole supply air must deliver to keep a pollutant in a room at its limit, the efficiency that this asks of each position, and which one needs the least.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "volume",
+          "description": "Volume of the room.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "V_r",
+          "unit": "m**3",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m**3"
+          },
+          "symbol_latex": "V_r"
+        },
+        {
+          "name": "outdoor_level",
+          "description": "Concentration outdoors.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "C_o",
+          "unit": "ug/m**3",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "ug/m**3"
+          },
+          "symbol_latex": "C_{o}"
+        },
+        {
+          "name": "limit",
+          "description": "Concentration allowed in the room.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "C",
+          "unit": "ug/m**3",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "ug/m**3"
+          },
+          "symbol_latex": "C"
+        },
+        {
+          "name": "source",
+          "description": "Release of the pollutant in the room.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "G",
+          "unit": "ug/h",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "ug/h"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "no source in the room",
+            "unit": "ug/h"
+          },
+          "symbol_latex": "G"
+        },
+        {
+          "name": "leak_changes",
+          "description": "Air changes by leaks.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "a_l",
+          "unit": "1/h",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "1/h"
+          },
+          "symbol_latex": "a_l"
+        },
+        {
+          "name": "penetration",
+          "description": "Share of the pollutant that passes the leaks.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "P_l",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "the gaps hold nothing back",
+            "unit": "1"
+          },
+          "symbol_latex": "P_l"
+        },
+        {
+          "name": "fresh_changes",
+          "description": "Air changes of the fresh air.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "a_o",
+          "unit": "1/h",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "1/h"
+          },
+          "symbol_latex": "a_{o}"
+        },
+        {
+          "name": "return_changes",
+          "description": "Air changes of the return air, or of an air cleaner.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "a_r",
+          "unit": "1/h",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "1/h"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "no return air",
+            "unit": "1/h"
+          },
+          "symbol_latex": "a_r"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "return_cadr",
+          "description": "Clean air of a filter in the return air, or of an air cleaner.",
+          "unit": "m**3/h",
+          "symbol": "L_r",
+          "symbol_latex": "L_r"
+        },
+        {
+          "name": "fresh_cadr",
+          "description": "Clean air of a filter in the fresh air.",
+          "unit": "m**3/h",
+          "symbol": "L_o",
+          "symbol_latex": "L_o"
+        },
+        {
+          "name": "supply_cadr",
+          "description": "Clean air of a filter in the whole supply air.",
+          "unit": "m**3/h",
+          "symbol": "L_s",
+          "symbol_latex": "L_s"
+        },
+        {
+          "name": "return_efficiency",
+          "description": "Efficiency needed in the return air.",
+          "unit": "1",
+          "symbol": "η_r",
+          "symbol_latex": "\\eta_r"
+        },
+        {
+          "name": "fresh_efficiency",
+          "description": "Efficiency needed in the fresh air.",
+          "unit": "1",
+          "symbol": "η_o",
+          "symbol_latex": "\\eta_o"
+        },
+        {
+          "name": "supply_efficiency",
+          "description": "Efficiency needed in the supply air.",
+          "unit": "1",
+          "symbol": "η_s",
+          "symbol_latex": "\\eta_s"
+        },
+        {
+          "name": "unfiltered_level",
+          "description": "Concentration without any filter.",
+          "unit": "ug/m**3",
+          "symbol": "C_e",
+          "symbol_latex": "C_{e}"
+        },
+        {
+          "name": "excess",
+          "description": "Pollutant to be held back.",
+          "unit": "ug/h",
+          "symbol": "E_x",
+          "symbol_latex": "E_{x}"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "C_e = (G/V_r + a_l·P_l·C_o + a_o·C_o)/(a_l + a_o)",
+          "latex": "C_e = \\frac{G/V_r + a_l P_l C_o + a_o C_o}{a_l + a_o}"
+        },
+        {
+          "text": "E_x = G + V_r·(a_l·P_l + a_o)·C_o − V_r·(a_l + a_o)·C",
+          "latex": "E_x = G + V_r (a_l P_l + a_o) C_o - V_r (a_l + a_o) C"
+        },
+        {
+          "text": "L_r = E_x/C, η_r = L_r/(a_r·V_r)",
+          "latex": "L_r = \\frac{E_x}{C}, \\quad \\eta_r = \\frac{L_r}{a_r V_r}"
+        },
+        {
+          "text": "L_o = E_x/C_o, η_o = L_o/(a_o·V_r)",
+          "latex": "L_o = \\frac{E_x}{C_o}, \\quad \\eta_o = \\frac{L_o}{a_o V_r}"
+        },
+        {
+          "text": "L_s = E_x·(a_r + a_o)/(a_r·C + a_o·C_o), η_s = L_s/[(a_r + a_o)·V_r]",
+          "latex": "L_s = \\frac{E_x (a_r + a_o)}{a_r C + a_o C_o}, \\quad \\eta_s = \\frac{L_s}{(a_r + a_o) V_r}"
+        }
+      ],
+      "assumptions": [
+        "Steady state in a well mixed room. Each result is for one filter position alone."
+      ],
+      "limitations": [
+        "An efficiency above 1 means that this position alone cannot do it; the efficiency is then left out.",
+        "The efficiency is for the pollutant and its particle size at the real air flow.",
+        "Equation 3.8.2-4 of the standard is printed with the air changes of the leaks where its own derivation has those of the return air. The result follows the derivation.",
+        "For the course over time and for filters in several positions use mechanical/N-1204."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "JGJ/T 461-2019 Standard for design of indoor air quality of public buildings (公共建筑室内空气质量控制设计标准)",
+          "license_status": "method_cited",
+          "publisher": "China; text on yuanlin8.com",
+          "year": 2019,
+          "section": "Clauses 3.7.1 and 3.7.2, equations 3.7.1 and 3.7.2",
+          "url": "https://www.yuanlin8.com/guifan/jianzhu/8af3e37389.html",
+          "note": "Read for the balance of a pollutant in a room with fresh air, leaks, return air and air cleaners."
+        }
+      ],
+      "related": [
+        "mechanical/N-1204",
+        "mechanical/N-5110",
+        "mechanical/N-1210"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 7,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 3,
+          "published": 2,
+          "reject": 1
+        },
+        "file": "validation/mechanical/N-1209.yaml"
+      },
+      "name_zh": "新风、回风或送风过滤器的洁净空气量（JGJ/T 461）",
+      "keywords": [
+        "clean air delivery rate",
+        "CADR ventilation system",
+        "filter position",
+        "PM2.5 filter efficiency",
+        "return air filter",
+        "supply air filter",
+        "洁净空气量",
+        "净化设备选型",
+        "PM2.5过滤效率",
+        "新风净化",
+        "回风净化",
+        "总送风净化",
+        "CADR air cleaner sizing PM2.5",
+        "filter efficiency fresh air return air",
+        "空气净化器洁净空气量",
+        "过滤器效率选择"
+      ],
+      "group": "ventilation",
+      "slug": "n-1209-clean-air-position",
+      "guidance": "Use this to size a particle filter or an air cleaner by the position it sits in. For the class of a clean room use mechanical/N-3301.",
+      "updated": "2026-12-26T04:38:23+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-26",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "featured_case": "N-1209-V1"
+    },
+    {
+      "id": "mechanical/N-1210",
+      "name": "Fresh air system of a dwelling: air flow and fine dust filter (JGJ/T 440)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Design air flow of the fresh air system of a dwelling after JGJ/T 440-2018 from its area, height and persons, the flow of each bedroom with the check for carbon dioxide, and the efficiency of the filters for fine dust.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "floor_area",
+          "description": "Living area of the dwelling.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "A_f",
+          "unit": "m**2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m**2"
+          },
+          "symbol_latex": "A_f"
+        },
+        {
+          "name": "height",
+          "description": "Clear height of the rooms.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "h_r",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 10.0,
+            "unit": "m"
+          },
+          "symbol_latex": "h_r"
+        },
+        {
+          "name": "persons",
+          "description": "Persons who live there.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "n_p",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "hard_max": 100.0,
+            "unit": "1"
+          },
+          "whole_number": true,
+          "symbol_latex": "n_p"
+        },
+        {
+          "name": "bedrooms",
+          "description": "Bedrooms.",
+          "kind": "table",
+          "required": true,
+          "row_fields": [
+            {
+              "name": "area",
+              "description": "Floor area of the bedroom.",
+              "kind": "quantity",
+              "required": true,
+              "symbol": "A_i",
+              "unit": "m**2",
+              "range": {
+                "hard_min": 0.0,
+                "hard_min_exclusive": true,
+                "unit": "m**2"
+              },
+              "symbol_latex": "A_i"
+            },
+            {
+              "name": "sleepers",
+              "description": "Persons who sleep in it.",
+              "kind": "quantity",
+              "required": true,
+              "symbol": "n_i",
+              "unit": "1",
+              "range": {
+                "hard_min": 1.0,
+                "hard_min_exclusive": false,
+                "hard_max": 20.0,
+                "unit": "1"
+              },
+              "whole_number": true,
+              "symbol_latex": "n_{i}"
+            }
+          ],
+          "min_rows": 1,
+          "max_rows": 20
+        },
+        {
+          "name": "living_area",
+          "description": "Floor area of the living room.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "A_w",
+          "unit": "m**2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m**2"
+          },
+          "symbol_latex": "A_w"
+        },
+        {
+          "name": "generation",
+          "description": "Carbon dioxide that a sleeping adult breathes out.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "g_c",
+          "unit": "L/h",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "L/h"
+          },
+          "default": {
+            "value": 14.4,
+            "reason": "sleeping adult, explanation of clause 4.2.2",
+            "unit": "L/h"
+          },
+          "symbol_latex": "g_{c}"
+        },
+        {
+          "name": "indoor_co2",
+          "description": "Highest share of carbon dioxide in the air of the room.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "y_2",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 0.05,
+            "unit": "1"
+          },
+          "default": {
+            "value": 0.001,
+            "reason": "0.1 %, clause 4.2.2",
+            "unit": "1"
+          },
+          "symbol_latex": "y_{2}"
+        },
+        {
+          "name": "outdoor_co2",
+          "description": "Share of carbon dioxide in the outdoor air.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "y_0",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 0.05,
+            "unit": "1"
+          },
+          "default": {
+            "value": 0.0004,
+            "reason": "0.04 %, clause 4.2.2",
+            "unit": "1"
+          },
+          "symbol_latex": "y_0"
+        },
+        {
+          "name": "indoor_dust",
+          "description": "Fine dust (PM2.5) allowed in the rooms.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "C_in",
+          "unit": "ug/m**3",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "ug/m**3"
+          },
+          "symbol_latex": "C_{in}"
+        },
+        {
+          "name": "outdoor_dust",
+          "description": "Fine dust outdoors: mean of the days exceeded on five days a year.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "C_out",
+          "unit": "ug/m**3",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "ug/m**3"
+          },
+          "symbol_latex": "C_{\\mathrm{out}}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "design_flow",
+          "description": "Design flow of the fresh air.",
+          "unit": "m**3/h",
+          "symbol": "Q_o",
+          "symbol_latex": "Q_{o}"
+        },
+        {
+          "name": "minimum_flow",
+          "description": "Flow from the air changes of the whole dwelling.",
+          "unit": "m**3/h",
+          "symbol": "Q_min",
+          "symbol_latex": "Q_{min}"
+        },
+        {
+          "name": "rooms_flow",
+          "description": "Sum of bedrooms and living room.",
+          "unit": "m**3/h",
+          "symbol": "Q_r",
+          "symbol_latex": "Q_r"
+        },
+        {
+          "name": "living_flow",
+          "description": "Flow of the living room.",
+          "unit": "m**3/h",
+          "symbol": "Q_w",
+          "symbol_latex": "Q_w"
+        },
+        {
+          "name": "largest_bedroom_flow",
+          "description": "Largest flow of a bedroom.",
+          "unit": "m**3/h",
+          "symbol": "Q_bm",
+          "symbol_latex": "Q_{\\mathrm{bm}}"
+        },
+        {
+          "name": "air_changes",
+          "description": "Air changes of the table.",
+          "unit": "1/h",
+          "symbol": "n",
+          "symbol_latex": "n"
+        },
+        {
+          "name": "area_per_person",
+          "description": "Living area per person.",
+          "unit": "m**2",
+          "symbol": "F_p",
+          "symbol_latex": "F_p"
+        },
+        {
+          "name": "filter_efficiency",
+          "description": "Efficiency needed for fine dust.",
+          "unit": "1",
+          "symbol": "E_p",
+          "symbol_latex": "E_{p}"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "F_p = A_f/n_p",
+          "latex": "F_p = \\frac{A_f}{n_p}"
+        },
+        {
+          "text": "n = 0.70 (F_p ≤ 10 m²), 0.60 (≤ 20 m²), 0.50 (≤ 50 m²), 0.45 (> 50 m²) 1/h",
+          "latex": "n = 0.70 \\ (F_p \\le 10 \\ \\text{m}^2), \\ 0.60 \\ (\\le 20), \\ 0.50 \\ (\\le 50), \\ 0.45 \\ (> 50) \\ \\text{h}^{-1}"
+        },
+        {
+          "text": "Q_min = A_f·h_r·n",
+          "latex": "Q_{min} = A_f h_r n"
+        },
+        {
+          "text": "Q_bi = max[A_i·h_r·n, n_i·g_c/(1000·(y_2 − y_0))], Q_bm = max(Q_bi)",
+          "latex": "Q_{bi} = \\max \\left[ A_i h_r n, \\ \\frac{n_i g_c}{1000 (y_2 - y_0)} \\right], \\quad Q_{bm} = \\max Q_{bi}"
+        },
+        {
+          "text": "Q_w = A_w·h_r·n",
+          "latex": "Q_w = A_w h_r n"
+        },
+        {
+          "text": "Q_r = Σ Q_bi + Q_w",
+          "latex": "Q_r = \\sum Q_{bi} + Q_w"
+        },
+        {
+          "text": "Q_o = max(Q_min, Q_r)",
+          "latex": "Q_o = \\max (Q_{min}, \\ Q_r)"
+        },
+        {
+          "text": "E_p = 1 − C_in/C_out",
+          "latex": "E_p = 1 - \\frac{C_{in}}{C_{out}}"
+        }
+      ],
+      "assumptions": [
+        "The outdoor air goes to bedrooms and living room and leaves through kitchen and bathroom.",
+        "The room does not hold sources of dust, and leaks bring in none."
+      ],
+      "limitations": [
+        "The flow is for the fresh air system. Range hood and bathroom fan need their own make-up air.",
+        "The standard takes the efficiency from the outdoor air only. For leaks, sources and air cleaners use mechanical/N-1204.",
+        "JGJ/T 440 is a recommended standard. The air changes are those of GB 50736."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "JGJ/T 440-2018 Technical standard for fresh air systems of residential buildings (住宅新风系统技术标准)",
+          "license_status": "method_cited",
+          "publisher": "China; text on yuanlin8.com",
+          "year": 2018,
+          "section": "Clauses 4.2.1 to 4.2.3 and 4.6.1 with their explanations, table 4.2.1",
+          "url": "https://www.yuanlin8.com/guifan/nuantong/4e470d18.html",
+          "note": "Read for the air changes by living area per person, the check of the bedrooms for carbon dioxide and the efficiency of the filters for fine dust."
+        }
+      ],
+      "related": [
+        "mechanical/N-1201",
+        "mechanical/N-1203",
+        "mechanical/N-5110"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 8,
+        "by_kind": {
+          "boundary": 2,
+          "hand_calculation": 3,
+          "reject": 3
+        },
+        "file": "validation/mechanical/N-1210.yaml"
+      },
+      "name_zh": "住宅新风系统的风量与细颗粒物过滤（JGJ/T 440）",
+      "keywords": [
+        "dwelling ventilation",
+        "residential fresh air system",
+        "bedroom CO2",
+        "air changes per person area",
+        "PM2.5 filter dwelling",
+        "whole house ventilation",
+        "住宅新风系统",
+        "住宅新风量",
+        "卧室新风量",
+        "人均居住面积",
+        "综合净化效率",
+        "换气次数法",
+        "JGJ 440 residential ventilation air changes",
+        "bedroom carbon dioxide fresh air",
+        "住宅新风系统风量",
+        "卧室二氧化碳浓度新风"
+      ],
+      "group": "ventilation",
+      "slug": "n-1210-dwelling-fresh-air",
+      "guidance": "Use this for a dwelling. For an office, where the materials count too, use mechanical/N-1206.",
+      "updated": "2026-12-26T04:38:23+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-26",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "featured_case": "N-1210-V1"
+    },
+    {
+      "id": "mechanical/N-1211",
+      "name": "Risk of airborne infection in a room and clean air to limit it (Wells-Riley)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Probability that a person in a room is infected through the air after the Wells-Riley equation, from the infected persons, their release of quanta, the breathing rate, the time and the clean air, with masks, and the clean air that keeps the risk below a limit.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "infectors",
+          "description": "Infected persons in the room. It may be below 1: persons times the share of infected people in the population.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "I_p",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "1"
+          },
+          "symbol_latex": "I_p"
+        },
+        {
+          "name": "quanta",
+          "description": "Quanta that one infected person releases per hour, for the disease and the activity.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "q_g",
+          "unit": "1/h",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "1/h"
+          },
+          "symbol_latex": "q_{g}"
+        },
+        {
+          "name": "breathing_rate",
+          "description": "Air that a person breathes.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "p_b",
+          "unit": "m**3/h",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 10.0,
+            "unit": "m**3/h"
+          },
+          "symbol_latex": "p_b"
+        },
+        {
+          "name": "duration",
+          "description": "Time in the room.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_d",
+          "unit": "h",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "h"
+          },
+          "symbol_latex": "t_{d}"
+        },
+        {
+          "name": "ventilation",
+          "description": "Outdoor air of the room.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "Q_v",
+          "unit": "m**3/h",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "m**3/h"
+          },
+          "symbol_latex": "Q_v"
+        },
+        {
+          "name": "cleaner",
+          "description": "Clean air of filters, air cleaners and ultraviolet light, as an equal flow.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "Q_c",
+          "unit": "m**3/h",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "m**3/h"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "no other removal",
+            "unit": "m**3/h"
+          },
+          "symbol_latex": "Q_{c}"
+        },
+        {
+          "name": "source_mask",
+          "description": "Share that the masks of the infected persons hold back.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "η_1",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "no masks",
+            "unit": "1"
+          },
+          "symbol_latex": "\\eta_1"
+        },
+        {
+          "name": "receiver_mask",
+          "description": "Share that the masks of the others hold back.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "η_2",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "no masks",
+            "unit": "1"
+          },
+          "symbol_latex": "\\eta_2"
+        },
+        {
+          "name": "susceptible",
+          "description": "Persons who can be infected, for the expected number of cases.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "n_s",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "1"
+          },
+          "symbol_latex": "n_s"
+        },
+        {
+          "name": "allowed_risk",
+          "description": "Highest risk that is accepted.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "P_a",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 0.99,
+            "unit": "1"
+          },
+          "symbol_latex": "P_a"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "risk",
+          "description": "Probability of infection of one person.",
+          "unit": "1",
+          "symbol": "P_i",
+          "symbol_latex": "P_{i}"
+        },
+        {
+          "name": "dose",
+          "description": "Quanta that a person breathes in.",
+          "unit": "1",
+          "symbol": "μ_q",
+          "symbol_latex": "\\mu_{q}"
+        },
+        {
+          "name": "cases",
+          "description": "Expected new cases.",
+          "unit": "1",
+          "symbol": "T_n",
+          "symbol_latex": "T_{n}"
+        },
+        {
+          "name": "clean_flow",
+          "description": "Clean air of the room.",
+          "unit": "m**3/h",
+          "symbol": "Q_t",
+          "symbol_latex": "Q_t"
+        },
+        {
+          "name": "needed_flow",
+          "description": "Clean air for the accepted risk.",
+          "unit": "m**3/h",
+          "symbol": "Q_n",
+          "symbol_latex": "Q_n"
+        },
+        {
+          "name": "missing_flow",
+          "description": "Clean air that is still missing.",
+          "unit": "m**3/h",
+          "symbol": "Q_x",
+          "symbol_latex": "Q_x"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "Q_t = Q_v + Q_c",
+          "latex": "Q_t = Q_v + Q_c"
+        },
+        {
+          "text": "μ_q = I_p·q_g·p_b·t_d·(1 − η_1)·(1 − η_2)/Q_t",
+          "latex": "\\mu_q = \\frac{I_p q_g p_b t_d (1 - \\eta_1)(1 - \\eta_2)}{Q_t}"
+        },
+        {
+          "text": "P_i = 1 − exp(−μ_q)",
+          "latex": "P_i = 1 - \\exp (- \\mu_q)"
+        },
+        {
+          "text": "T_n = n_s·P_i",
+          "latex": "T_n = n_s P_i"
+        },
+        {
+          "text": "Q_n = μ_q·Q_t/[−ln(1 − P_a)]",
+          "latex": "Q_n = \\frac{\\mu_q Q_t}{- \\ln (1 - P_a)}"
+        },
+        {
+          "text": "Q_x = max(Q_n − Q_t, 0)",
+          "latex": "Q_x = \\max (Q_n - Q_t, \\ 0)"
+        }
+      ],
+      "assumptions": [
+        "The air is well mixed and the concentration is steady during the whole stay.",
+        "The infected persons are in the room all the time and release quanta evenly.",
+        "A person who breathes in one quantum is infected with a probability of 63 %."
+      ],
+      "limitations": [
+        "Quanta per hour are derived from outbreaks and differ by a factor of 10 and more for one disease. Use the result to compare measures, not as a forecast.",
+        "Infection at close range, by droplets and by touch is not in the result.",
+        "Settling and decay of the germs count only if you add them to the clean air.",
+        "This is no medical advice. Follow the rules of the health authority."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Capacity models and transmission risk mitigation: an engineering framework to predict the effect of air disinfection by germicidal ultraviolet radiation",
+          "license_status": "method_cited",
+          "publisher": "Journal of Research of the National Institute of Standards and Technology, volume 126, article 126057",
+          "year": 2021,
+          "section": "Equations 1 and 20 to 27, appendix B",
+          "url": "https://nvlpubs.nist.gov/nistpubs/jres/126/jres.126.057.pdf",
+          "note": "Read for the Wells-Riley equation with masks and for the clean air flow that an inactivation is worth."
+        }
+      ],
+      "related": [
+        "mechanical/N-1204",
+        "mechanical/N-1203",
+        "mechanical/N-3302"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 7,
+        "by_kind": {
+          "boundary": 2,
+          "hand_calculation": 2,
+          "published": 2,
+          "reject": 1
+        },
+        "file": "validation/mechanical/N-1211.yaml"
+      },
+      "name_zh": "室内空气传播感染风险与所需洁净空气量（Wells-Riley）",
+      "keywords": [
+        "Wells-Riley equation",
+        "airborne infection risk",
+        "quanta generation rate",
+        "ventilation infection control",
+        "equivalent clean air",
+        "aerosol transmission",
+        "空气传播感染概率",
+        "量子生成率",
+        "通风防疫",
+        "感染风险",
+        "等效洁净空气量",
+        "quanta emission rate ventilation risk",
+        "masks and air cleaner infection risk",
+        "呼吸道传染病通风量",
+        "量子浓度感染概率"
+      ],
+      "group": "ventilation",
+      "slug": "n-1211-airborne-infection-risk",
+      "guidance": "Use this to judge a room or to find the clean air that holds the risk down. The clean air of a filter in a given position is in mechanical/N-1209.",
+      "updated": "2026-12-26T04:38:23+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-26",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "featured_case": "N-1211-V1"
     },
     {
       "id": "mechanical/N-2001",
@@ -1014835,6 +1016528,443 @@
       "featured_case": "N-5004-V1"
     },
     {
+      "id": "mechanical/N-5005",
+      "name": "Air conditioning with second return air: coil load without reheat",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Summer operation of an air system that mixes part of the return air in behind the cooling coil: the state the coil must reach, the three air flows, the coil load, and the reheat and cooling saved against a system that reheats.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "room_temperature",
+          "description": "Temperature (dry bulb) of the air in the room.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_i",
+          "unit": "degC",
+          "range": {
+            "hard_min": -100.0,
+            "hard_min_exclusive": false,
+            "hard_max": 200.0,
+            "unit": "degC",
+            "reason": "range of the vapour pressure formula"
+          },
+          "symbol_latex": "t_i"
+        },
+        {
+          "name": "room_relative_humidity",
+          "description": "Relative humidity of the air in the room. Give one of the three humidities. Between 0 and 1, or in percent with the unit %.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "φ_i",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "symbol_latex": "\\varphi_i"
+        },
+        {
+          "name": "room_wet_bulb",
+          "description": "Wet bulb temperature of the air in the room.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "t_wi",
+          "unit": "degC",
+          "range": {
+            "hard_min": -100.0,
+            "hard_min_exclusive": false,
+            "hard_max": 200.0,
+            "unit": "degC",
+            "reason": "range of the vapour pressure formula"
+          },
+          "symbol_latex": "t_{wi}"
+        },
+        {
+          "name": "room_humidity_ratio",
+          "description": "Water in the air in the room, kg per kg of dry air.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "W_i",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "1"
+          },
+          "symbol_latex": "W_i"
+        },
+        {
+          "name": "outdoor_temperature",
+          "description": "Temperature (dry bulb) of the outdoor air.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_o",
+          "unit": "degC",
+          "range": {
+            "hard_min": -100.0,
+            "hard_min_exclusive": false,
+            "hard_max": 200.0,
+            "unit": "degC",
+            "reason": "range of the vapour pressure formula"
+          },
+          "symbol_latex": "t_{o}"
+        },
+        {
+          "name": "outdoor_relative_humidity",
+          "description": "Relative humidity of the outdoor air. Give one of the three humidities. Between 0 and 1, or in percent with the unit %.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "φ_o",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "symbol_latex": "\\varphi_{o}"
+        },
+        {
+          "name": "outdoor_wet_bulb",
+          "description": "Wet bulb temperature of the outdoor air.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "t_wo",
+          "unit": "degC",
+          "range": {
+            "hard_min": -100.0,
+            "hard_min_exclusive": false,
+            "hard_max": 200.0,
+            "unit": "degC",
+            "reason": "range of the vapour pressure formula"
+          },
+          "symbol_latex": "t_{\\mathrm{wo}}"
+        },
+        {
+          "name": "outdoor_humidity_ratio",
+          "description": "Water in the outdoor air, kg per kg of dry air.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "W_o",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "1"
+          },
+          "symbol_latex": "W_o"
+        },
+        {
+          "name": "sensible_load",
+          "description": "Sensible heat of the room.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "Q_s",
+          "unit": "kW",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kW"
+          },
+          "symbol_latex": "Q_s"
+        },
+        {
+          "name": "latent_load",
+          "description": "Latent heat of the room.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "Q_l",
+          "unit": "kW",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kW"
+          },
+          "symbol_latex": "Q_{l}"
+        },
+        {
+          "name": "supply_temperature",
+          "description": "Temperature of the supply air.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_s",
+          "unit": "degC",
+          "range": {
+            "hard_min": -10.0,
+            "hard_min_exclusive": false,
+            "hard_max": 40.0,
+            "unit": "degC"
+          },
+          "symbol_latex": "t_s"
+        },
+        {
+          "name": "fresh_share",
+          "description": "Share of the fresh air in the supply air.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "x_o",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "symbol_latex": "x_{o}"
+        },
+        {
+          "name": "coil_humidity",
+          "description": "Relative humidity of the air behind the coil.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "φ_c",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.7,
+            "hard_min_exclusive": false,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 0.95,
+            "reason": "usual for coils of four and more rows",
+            "unit": "1"
+          },
+          "symbol_latex": "\\varphi_c"
+        },
+        {
+          "name": "absolute_pressure",
+          "description": "Absolute pressure of the air. Leave it out for sea level, or give the altitude instead.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "p",
+          "unit": "kPa",
+          "range": {
+            "hard_min": 10.0,
+            "hard_min_exclusive": false,
+            "hard_max": 1000.0,
+            "unit": "kPa",
+            "reason": "the relations treat humid air as an ideal gas"
+          },
+          "symbol_latex": "p"
+        },
+        {
+          "name": "altitude",
+          "description": "Height above sea level, for the pressure of the standard atmosphere.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "Z",
+          "unit": "m",
+          "range": {
+            "hard_min": -5000.0,
+            "hard_min_exclusive": false,
+            "hard_max": 11000.0,
+            "unit": "m"
+          },
+          "symbol_latex": "Z"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "coil_load",
+          "description": "Load of the cooling coil.",
+          "unit": "kW",
+          "symbol": "Q_c",
+          "symbol_latex": "Q_{c}"
+        },
+        {
+          "name": "supply_flow",
+          "description": "Supply air (dry air).",
+          "unit": "kg/s",
+          "symbol": "m_s",
+          "symbol_latex": "m_s"
+        },
+        {
+          "name": "coil_flow",
+          "description": "Air through the coil.",
+          "unit": "kg/s",
+          "symbol": "m_c",
+          "symbol_latex": "m_c"
+        },
+        {
+          "name": "second_return",
+          "description": "Return air mixed in behind the coil.",
+          "unit": "kg/s",
+          "symbol": "m_2",
+          "symbol_latex": "m_{2}"
+        },
+        {
+          "name": "first_return",
+          "description": "Return air mixed in before the coil.",
+          "unit": "kg/s",
+          "symbol": "m_1",
+          "symbol_latex": "m_1"
+        },
+        {
+          "name": "fresh_flow",
+          "description": "Fresh air.",
+          "unit": "kg/s",
+          "symbol": "m_o",
+          "symbol_latex": "m_o"
+        },
+        {
+          "name": "coil_outlet_temperature",
+          "description": "Temperature behind the coil.",
+          "unit": "degC",
+          "symbol": "t_c",
+          "symbol_latex": "t_{c}"
+        },
+        {
+          "name": "coil_outlet_humidity",
+          "description": "Water in the air behind the coil.",
+          "unit": "1",
+          "symbol": "W_c",
+          "symbol_latex": "W_{c}"
+        },
+        {
+          "name": "supply_humidity",
+          "description": "Water in the supply air.",
+          "unit": "1",
+          "symbol": "W_s",
+          "symbol_latex": "W_{s}"
+        },
+        {
+          "name": "reheat_saved",
+          "description": "Reheat that a system without second return air needs.",
+          "unit": "kW",
+          "symbol": "Q_h",
+          "symbol_latex": "Q_{h}"
+        },
+        {
+          "name": "saving",
+          "description": "Share of the coil load that is saved against it.",
+          "unit": "1",
+          "symbol": "s_c",
+          "symbol_latex": "s_c"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "m_s = Q_s/[(1.006 + 1.86·W_i)·(t_i − t_s)], W_s = W_i − Q_l/(2501·m_s)",
+          "latex": "m_s = \\frac{Q_s}{(1.006 + 1.86 W_i)(t_i - t_s)}, \\quad W_s = W_i - \\frac{Q_l}{2501 m_s}"
+        },
+        {
+          "text": "h_c = h_i − z·(h_i − h_s), W_c = W_i − z·(W_i − W_s), z ≥ 1 with φ(t_c, W_c) = φ_c",
+          "latex": "h_c = h_i - z (h_i - h_s), \\quad W_c = W_i - z (W_i - W_s), \\quad \\varphi (t_c, W_c) = \\varphi_c"
+        },
+        {
+          "text": "m_c = m_s/z, m_2 = m_s − m_c",
+          "latex": "m_c = \\frac{m_s}{z}, \\quad m_2 = m_s - m_c"
+        },
+        {
+          "text": "m_o = x_o·m_s, m_1 = m_c − m_o",
+          "latex": "m_o = x_o m_s, \\quad m_1 = m_c - m_o"
+        },
+        {
+          "text": "Q_c = m_c·[(m_o·h_o + m_1·h_i)/m_c − h_c]",
+          "latex": "Q_c = m_o h_o + m_1 h_i - m_c h_c"
+        },
+        {
+          "text": "Q_h = m_s·(h_s − h_d), φ(t_d, W_s) = φ_c",
+          "latex": "Q_h = m_s (h_s - h_d), \\quad \\varphi (t_d, W_s) = \\varphi_c"
+        },
+        {
+          "text": "s_c = Q_h/(Q_c + Q_h)",
+          "latex": "s_c = \\frac{Q_h}{Q_c + Q_h}"
+        }
+      ],
+      "assumptions": [
+        "The room is well mixed. Fan and duct gains are left out; add them to the sensible load.",
+        "The air behind the coil lies on the line from the room through the supply state, extended to φ_c."
+      ],
+      "limitations": [
+        "The coil must be colder than for a system with reheat. Check that the chilled water can do it.",
+        "When the load falls, the coil state or the split between the return flows has to change. This is one point of operation.",
+        "All the fresh air must pass the coil, so its share cannot exceed that of the coil."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "NPTEL course 112105129, Refrigeration and Air Conditioning, lecture 30: psychrometry of air conditioning systems",
+          "license_status": "method_cited",
+          "publisher": "NPTEL (IIT Kharagpur)",
+          "section": "Equations 30.1 to 30.17, questions 4 and 6",
+          "url": "https://archive.nptel.ac.in/content/storage2/courses/112105129/pdf/R&AC%20Lecture%2030.pdf",
+          "note": "Read for the balances of the room and of the coil, the sensible heat factors, the bypass factor and the worked examples, which are used as verification cases."
+        },
+        {
+          "title": "PsychroLib 2.5.0, functions after ASHRAE Handbook, Fundamentals (2017), chapter 1",
+          "license_status": "open_license",
+          "publisher": "D. Thevenard and D. Meyer (open source, MIT licence)",
+          "year": 2020,
+          "section": "GetSatVapPres, GetHumRatioFromTWetBulb, GetMoistAirEnthalpy, GetMoistAirVolume, GetStandardAtmPressure",
+          "url": "https://github.com/psychrometrics/psychrolib",
+          "note": "Read in the source code for all constants. The handbook of 2017 itself was not read."
+        },
+        {
+          "title": "Mixing line",
+          "license_status": "own_derivation",
+          "publisher": "CalcBasis",
+          "note": "Return air and coil air mix on a straight line in enthalpy and humidity, so the coil state lies on the extension of the line from room to supply air."
+        }
+      ],
+      "related": [
+        "mechanical/N-5004",
+        "mechanical/N-5003",
+        "mechanical/N-5001"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 6,
+        "by_kind": {
+          "boundary": 1,
+          "cross_check": 2,
+          "reject": 3
+        },
+        "file": "validation/mechanical/N-5005.yaml"
+      },
+      "name_zh": "二次回风系统的机器露点与冷量",
+      "keywords": [
+        "second return air",
+        "secondary return air",
+        "face and bypass",
+        "coil bypass return",
+        "reheat avoidance",
+        "return air bypass around coil",
+        "二次回风",
+        "二次回风系统",
+        "机器露点",
+        "一次回风再热",
+        "回风旁通",
+        "再热量节省",
+        "avoid reheat air conditioning",
+        "coil dew point second return",
+        "一次回风再热量",
+        "二次回风风量分配"
+      ],
+      "group": "air-conditioning-processes",
+      "slug": "n-5005-second-return-air",
+      "guidance": "Use this for a system that mixes return air in behind the coil instead of reheating. The system with reheat is in mechanical/N-5004.",
+      "updated": "2026-12-26T04:38:23+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-26",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "featured_case": "N-5005-V1"
+    },
+    {
       "id": "mechanical/N-5007",
       "name": "Air conditioning in winter: heating coil and humidifier",
       "version": "1.0.0",
@@ -1015465,6 +1017595,1186 @@
       "featured_case": "N-5008-V1"
     },
     {
+      "id": "mechanical/N-5009",
+      "name": "Mixing fresh and return air in winter: frost, fog and preheat",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Temperature of the mixture of cold fresh air and return air, whether it is too cold for the coils or forms fog, the largest share of fresh air without preheating, and the preheat that avoids both.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "return_temperature",
+          "description": "Temperature (dry bulb) of the return air.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_r",
+          "unit": "degC",
+          "range": {
+            "hard_min": -100.0,
+            "hard_min_exclusive": false,
+            "hard_max": 200.0,
+            "unit": "degC",
+            "reason": "range of the vapour pressure formula"
+          },
+          "symbol_latex": "t_r"
+        },
+        {
+          "name": "return_relative_humidity",
+          "description": "Relative humidity of the return air. Give one of the three humidities. Between 0 and 1, or in percent with the unit %.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "φ_r",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "symbol_latex": "\\varphi_r"
+        },
+        {
+          "name": "return_wet_bulb",
+          "description": "Wet bulb temperature of the return air.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "t_wr",
+          "unit": "degC",
+          "range": {
+            "hard_min": -100.0,
+            "hard_min_exclusive": false,
+            "hard_max": 200.0,
+            "unit": "degC",
+            "reason": "range of the vapour pressure formula"
+          },
+          "symbol_latex": "t_{\\mathrm{wr}}"
+        },
+        {
+          "name": "return_humidity_ratio",
+          "description": "Water in the return air, kg per kg of dry air.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "W_r",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "1"
+          },
+          "symbol_latex": "W_r"
+        },
+        {
+          "name": "outdoor_temperature",
+          "description": "Temperature (dry bulb) of the outdoor air.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_o",
+          "unit": "degC",
+          "range": {
+            "hard_min": -100.0,
+            "hard_min_exclusive": false,
+            "hard_max": 200.0,
+            "unit": "degC",
+            "reason": "range of the vapour pressure formula"
+          },
+          "symbol_latex": "t_{o}"
+        },
+        {
+          "name": "outdoor_relative_humidity",
+          "description": "Relative humidity of the outdoor air. Give one of the three humidities. Between 0 and 1, or in percent with the unit %.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "φ_o",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "symbol_latex": "\\varphi_{o}"
+        },
+        {
+          "name": "outdoor_wet_bulb",
+          "description": "Wet bulb temperature of the outdoor air.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "t_wo",
+          "unit": "degC",
+          "range": {
+            "hard_min": -100.0,
+            "hard_min_exclusive": false,
+            "hard_max": 200.0,
+            "unit": "degC",
+            "reason": "range of the vapour pressure formula"
+          },
+          "symbol_latex": "t_{\\mathrm{wo}}"
+        },
+        {
+          "name": "outdoor_humidity_ratio",
+          "description": "Water in the outdoor air, kg per kg of dry air.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "W_o",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "1"
+          },
+          "symbol_latex": "W_o"
+        },
+        {
+          "name": "supply_flow",
+          "description": "Mass flow of the mixture (dry air).",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "m_s",
+          "unit": "kg/s",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kg/s"
+          },
+          "symbol_latex": "m_s"
+        },
+        {
+          "name": "fresh_share",
+          "description": "Share of the fresh air.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "x_o",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "symbol_latex": "x_{o}"
+        },
+        {
+          "name": "least_temperature",
+          "description": "Lowest temperature of the mixture that is accepted.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "t_l",
+          "unit": "degC",
+          "range": {
+            "hard_min": -20.0,
+            "hard_min_exclusive": false,
+            "hard_max": 30.0,
+            "unit": "degC"
+          },
+          "default": {
+            "value": 5.0,
+            "reason": "5 K above freezing",
+            "unit": "degC"
+          },
+          "symbol_latex": "t_l"
+        },
+        {
+          "name": "absolute_pressure",
+          "description": "Absolute pressure of the air. Leave it out for sea level, or give the altitude instead.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "p",
+          "unit": "kPa",
+          "range": {
+            "hard_min": 10.0,
+            "hard_min_exclusive": false,
+            "hard_max": 1000.0,
+            "unit": "kPa",
+            "reason": "the relations treat humid air as an ideal gas"
+          },
+          "symbol_latex": "p"
+        },
+        {
+          "name": "altitude",
+          "description": "Height above sea level, for the pressure of the standard atmosphere.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "Z",
+          "unit": "m",
+          "range": {
+            "hard_min": -5000.0,
+            "hard_min_exclusive": false,
+            "hard_max": 11000.0,
+            "unit": "m"
+          },
+          "symbol_latex": "Z"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "mixed_temperature",
+          "description": "Temperature of the mixture without preheating.",
+          "unit": "degC",
+          "symbol": "t_m",
+          "symbol_latex": "t_{m}"
+        },
+        {
+          "name": "mixed_humidity",
+          "description": "Water in the mixture.",
+          "unit": "1",
+          "symbol": "W_m",
+          "symbol_latex": "W_{m}"
+        },
+        {
+          "name": "mixed_relative_humidity",
+          "description": "Relative humidity of the mixture without preheating; more than 1 means fog.",
+          "unit": "1",
+          "symbol": "φ_m",
+          "symbol_latex": "\\varphi_m"
+        },
+        {
+          "name": "largest_share",
+          "description": "Largest share of fresh air without preheating.",
+          "unit": "1",
+          "symbol": "x_m",
+          "symbol_latex": "x_m"
+        },
+        {
+          "name": "preheat_temperature",
+          "description": "Temperature to which the fresh air must be heated.",
+          "unit": "degC",
+          "symbol": "t_p",
+          "symbol_latex": "t_p"
+        },
+        {
+          "name": "preheat",
+          "description": "Heat for the fresh air.",
+          "unit": "kW",
+          "symbol": "Q_p",
+          "symbol_latex": "Q_{p}"
+        },
+        {
+          "name": "final_temperature",
+          "description": "Temperature of the mixture with preheating.",
+          "unit": "degC",
+          "symbol": "t_f",
+          "symbol_latex": "t_f"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "h_m = x_o·h_o + (1 − x_o)·h_r, W_m = x_o·W_o + (1 − x_o)·W_r",
+          "latex": "h_m = x_o h_o + (1 - x_o) h_r, \\quad W_m = x_o W_o + (1 - x_o) W_r"
+        },
+        {
+          "text": "t_m = (h_m − 2501·W_m)/(1.006 + 1.86·W_m)",
+          "latex": "t_m = \\frac{h_m - 2501 W_m}{1.006 + 1.86 W_m}"
+        },
+        {
+          "text": "φ_m = φ(t_m, W_m)",
+          "latex": "\\varphi_m = \\varphi (t_m, W_m)"
+        },
+        {
+          "text": "t_f = max(t_m, t_l, t(φ = 1, W_m))",
+          "latex": "t_f = \\max [t_m, \\ t_l, \\ t (\\varphi = 1, W_m)]"
+        },
+        {
+          "text": "h_p = [h(t_f, W_m) − (1 − x_o)·h_r]/x_o, t_p = (h_p − 2501·W_o)/(1.006 + 1.86·W_o)",
+          "latex": "h_p = \\frac{h (t_f, W_m) - (1 - x_o) h_r}{x_o}, \\quad t_p = \\frac{h_p - 2501 W_o}{1.006 + 1.86 W_o}"
+        },
+        {
+          "text": "Q_p = x_o·m_s·(h_p − h_o)",
+          "latex": "Q_p = x_o m_s (h_p - h_o)"
+        },
+        {
+          "text": "x_m: t_m(x_m) = t_l",
+          "latex": "x_m: \\ t_m (x_m) = t_l"
+        }
+      ],
+      "assumptions": [
+        "Both air streams mix fully. Heat of the fan is left out.",
+        "The preheater adds no water."
+      ],
+      "limitations": [
+        "In real mixing boxes the streams stay apart. Air below 0 °C can reach a coil although the mean is warm enough, so keep a frost thermostat and water flow.",
+        "Fog that settles wets filters. The largest share looks at the temperature only, not at fog.",
+        "The heat to warm the mixture up to the supply air comes on top: see mechanical/N-5007."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "PsychroLib 2.5.0, functions after ASHRAE Handbook, Fundamentals (2017), chapter 1",
+          "license_status": "open_license",
+          "publisher": "D. Thevenard and D. Meyer (open source, MIT licence)",
+          "year": 2020,
+          "section": "GetSatVapPres, GetHumRatioFromTWetBulb, GetMoistAirEnthalpy, GetMoistAirVolume, GetStandardAtmPressure",
+          "url": "https://github.com/psychrometrics/psychrolib",
+          "note": "Read in the source code for all constants. The handbook of 2017 itself was not read."
+        },
+        {
+          "title": "Mixing of two air streams",
+          "license_status": "own_derivation",
+          "publisher": "CalcBasis",
+          "note": "Balance of heat and water; the mixture must be warm enough and not above saturation."
+        }
+      ],
+      "related": [
+        "mechanical/N-5007",
+        "mechanical/N-5202",
+        "mechanical/N-5102"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 6,
+        "by_kind": {
+          "boundary": 1,
+          "cross_check": 3,
+          "reject": 2
+        },
+        "file": "validation/mechanical/N-5009.yaml"
+      },
+      "name_zh": "冬季新回风混合的结霜、结雾与预热",
+      "keywords": [
+        "mixed air temperature winter",
+        "freeze protection",
+        "preheat coil",
+        "fog in mixing box",
+        "minimum mixed air temperature",
+        "coil freezing",
+        "混合风温度",
+        "新风预热",
+        "防冻",
+        "混合结露",
+        "预热量",
+        "冬季新回风混合",
+        "freeze protection mixing box",
+        "fog in the mixing section",
+        "新风预热量计算",
+        "混合段结露"
+      ],
+      "group": "air-conditioning-processes",
+      "slug": "n-5009-winter-mixing",
+      "guidance": "Use this to check a mixing box in winter and to find the preheat it needs. The heat up to the supply air is in mechanical/N-5007.",
+      "updated": "2026-12-26T04:38:23+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-26",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "featured_case": "N-5009-V1"
+    },
+    {
+      "id": "mechanical/N-5101",
+      "name": "Chilled water cooling coil: total and sensible capacity, dry or wet",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Capacity of a chilled water coil from its thermal conductances on the air and on the water side: total, sensible and latent heat, the air and the water behind it and the condensate, with the enthalpy method for a wet surface.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "inlet_temperature",
+          "description": "Temperature (dry bulb) of the air before the coil.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_1",
+          "unit": "degC",
+          "range": {
+            "hard_min": -100.0,
+            "hard_min_exclusive": false,
+            "hard_max": 200.0,
+            "unit": "degC",
+            "reason": "range of the vapour pressure formula"
+          },
+          "symbol_latex": "t_1"
+        },
+        {
+          "name": "inlet_relative_humidity",
+          "description": "Relative humidity of the air before the coil. Give one of the three humidities. Between 0 and 1, or in percent with the unit %.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "φ_1",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "symbol_latex": "\\varphi_1"
+        },
+        {
+          "name": "inlet_wet_bulb",
+          "description": "Wet bulb temperature of the air before the coil.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "t_w1",
+          "unit": "degC",
+          "range": {
+            "hard_min": -100.0,
+            "hard_min_exclusive": false,
+            "hard_max": 200.0,
+            "unit": "degC",
+            "reason": "range of the vapour pressure formula"
+          },
+          "symbol_latex": "t_{w1}"
+        },
+        {
+          "name": "inlet_humidity_ratio",
+          "description": "Water in the air before the coil, kg per kg of dry air.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "W_1",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "1"
+          },
+          "symbol_latex": "W_1"
+        },
+        {
+          "name": "air_flow",
+          "description": "Mass flow of the air (dry air).",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "m_a",
+          "unit": "kg/s",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kg/s"
+          },
+          "symbol_latex": "m_{a}"
+        },
+        {
+          "name": "water_inlet",
+          "description": "Temperature of the water at the inlet.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_w1",
+          "unit": "degC",
+          "range": {
+            "hard_min": -10.0,
+            "hard_min_exclusive": false,
+            "hard_max": 40.0,
+            "unit": "degC"
+          },
+          "symbol_latex": "t_{w1}"
+        },
+        {
+          "name": "water_flow",
+          "description": "Mass flow of the water.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "m_w",
+          "unit": "kg/s",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kg/s"
+          },
+          "symbol_latex": "m_w"
+        },
+        {
+          "name": "air_conductance",
+          "description": "Conductance of the air side for sensible heat: coefficient times fin efficiency times surface.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "U_a",
+          "unit": "kW/K",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kW/K"
+          },
+          "symbol_latex": "U_{a}"
+        },
+        {
+          "name": "water_conductance",
+          "description": "Conductance of the water side with tube wall and fouling.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "U_w",
+          "unit": "kW/K",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kW/K"
+          },
+          "symbol_latex": "U_{w}"
+        },
+        {
+          "name": "water_heat",
+          "description": "Specific heat of the water or brine.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "c_w",
+          "unit": "kJ/(kg*K)",
+          "range": {
+            "hard_min": 2.0,
+            "hard_min_exclusive": false,
+            "hard_max": 5.0,
+            "unit": "kJ/(kg*K)"
+          },
+          "default": {
+            "value": 4.187,
+            "reason": "water",
+            "unit": "kJ/(kg*K)"
+          },
+          "symbol_latex": "c_w"
+        },
+        {
+          "name": "wanted_load",
+          "description": "Total cooling capacity that you need.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "Q_n",
+          "unit": "kW",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kW"
+          },
+          "symbol_latex": "Q_n"
+        },
+        {
+          "name": "absolute_pressure",
+          "description": "Absolute pressure of the air. Leave it out for sea level, or give the altitude instead.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "p",
+          "unit": "kPa",
+          "range": {
+            "hard_min": 10.0,
+            "hard_min_exclusive": false,
+            "hard_max": 1000.0,
+            "unit": "kPa",
+            "reason": "the relations treat humid air as an ideal gas"
+          },
+          "symbol_latex": "p"
+        },
+        {
+          "name": "altitude",
+          "description": "Height above sea level, for the pressure of the standard atmosphere.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "Z",
+          "unit": "m",
+          "range": {
+            "hard_min": -5000.0,
+            "hard_min_exclusive": false,
+            "hard_max": 11000.0,
+            "unit": "m"
+          },
+          "symbol_latex": "Z"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "total_load",
+          "description": "Total capacity.",
+          "unit": "kW",
+          "symbol": "Q_t",
+          "symbol_latex": "Q_t"
+        },
+        {
+          "name": "sensible_load",
+          "description": "Sensible capacity.",
+          "unit": "kW",
+          "symbol": "Q_s",
+          "symbol_latex": "Q_s"
+        },
+        {
+          "name": "latent_load",
+          "description": "Latent capacity.",
+          "unit": "kW",
+          "symbol": "Q_l",
+          "symbol_latex": "Q_{l}"
+        },
+        {
+          "name": "sensible_factor",
+          "description": "Sensible share.",
+          "unit": "1",
+          "symbol": "SHF",
+          "symbol_latex": "\\mathrm{SHF}"
+        },
+        {
+          "name": "moisture_factor",
+          "description": "Total over sensible heat (coefficient of moisture separation).",
+          "unit": "1",
+          "symbol": "ξ",
+          "symbol_latex": "\\xi"
+        },
+        {
+          "name": "outlet_temperature",
+          "description": "Temperature of the air behind the coil.",
+          "unit": "degC",
+          "symbol": "t_2",
+          "symbol_latex": "t_2"
+        },
+        {
+          "name": "outlet_humidity",
+          "description": "Water in the air behind the coil.",
+          "unit": "1",
+          "symbol": "W_2",
+          "symbol_latex": "W_2"
+        },
+        {
+          "name": "outlet_relative_humidity",
+          "description": "Relative humidity behind the coil.",
+          "unit": "1",
+          "symbol": "φ_2",
+          "symbol_latex": "\\varphi_2"
+        },
+        {
+          "name": "water_outlet",
+          "description": "Temperature of the water at the outlet.",
+          "unit": "degC",
+          "symbol": "t_w2",
+          "symbol_latex": "t_{w2}"
+        },
+        {
+          "name": "condensate",
+          "description": "Condensate.",
+          "unit": "kg/h",
+          "symbol": "m_k",
+          "symbol_latex": "m_{k}"
+        },
+        {
+          "name": "effectiveness",
+          "description": "Effectiveness, of temperature when dry, of enthalpy when wet.",
+          "unit": "1",
+          "symbol": "ε",
+          "symbol_latex": "\\varepsilon"
+        },
+        {
+          "name": "utilization",
+          "description": "Capacity needed over capacity.",
+          "unit": "1",
+          "symbol": "u",
+          "symbol_latex": "u"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "dry: Q_d = ε_d·C_min·(t_1 − t_w1), C_a = m_a·c_p, c_p = 1.006 + 1.86·W_1",
+          "latex": "\\text{dry:} \\ Q_d = \\varepsilon_d C_{min} (t_1 - t_{w1}), \\quad C_a = m_a c_p"
+        },
+        {
+          "text": "NTU = 1/[(1/U_a + 1/U_w)·C_min], r = C_min/C_max",
+          "latex": "NTU = \\frac{1}{(1/U_a + 1/U_w) C_{min}}, \\quad r = \\frac{C_{min}}{C_{max}}"
+        },
+        {
+          "text": "wet: Q_e = ε_w·m_a·[h_1 − h_sat(t_w1)]",
+          "latex": "\\text{wet:} \\ Q_e = \\varepsilon_w m_a [h_1 - h_{sat} (t_{w1})]"
+        },
+        {
+          "text": "NTU_w = 1/[(c_p/U_a + c_s/U_w)·m_a], r_w = m_a·c_s/(m_w·c_w)",
+          "latex": "NTU_w = \\frac{1}{(c_p/U_a + c_s/U_w) m_a}, \\quad r_w = \\frac{m_a c_s}{m_w c_w}"
+        },
+        {
+          "text": "c_s = [h_sat(t_w2) − h_sat(t_w1)]/(t_w2 − t_w1)",
+          "latex": "c_s = \\frac{h_{sat} (t_{w2}) - h_{sat} (t_{w1})}{t_{w2} - t_{w1}}"
+        },
+        {
+          "text": "t_w2 = t_w1 + Q_e/(m_w·c_w)",
+          "latex": "t_{w2} = t_{w1} + \\frac{Q_e}{m_w c_w}"
+        },
+        {
+          "text": "ε = [1 − exp(−NTU·(1 − r))]/[1 − r·exp(−NTU·(1 − r))]",
+          "latex": "\\varepsilon = \\frac{1 - \\exp [-NTU (1 - r)]}{1 - r \\exp [-NTU (1 - r)]}"
+        },
+        {
+          "text": "Q_t = max(Q_d, Q_e)",
+          "latex": "Q_t = \\max (Q_d, \\ Q_e)"
+        },
+        {
+          "text": "h_e = h_1 − (Q_t/m_a)/(1 − exp(−N_a)), h_sat(t_e) = h_e",
+          "latex": "h_e = h_1 - \\frac{Q_t/m_a}{1 - \\exp (-N_a)}, \\quad h_{sat} (t_e) = h_e"
+        },
+        {
+          "text": "N_a = U_a/(m_a·c_p)",
+          "latex": "N_a = \\frac{U_a}{m_a c_p}"
+        },
+        {
+          "text": "t_2 = t_e + (t_1 − t_e)·exp(−N_a)",
+          "latex": "t_2 = t_e + (t_1 - t_e) \\exp (-N_a)"
+        },
+        {
+          "text": "W_2 = (h_1 − Q_t/m_a − 1.006·t_2)/(2501 + 1.86·t_2)",
+          "latex": "W_2 = \\frac{h_1 - Q_t/m_a - 1.006 \\, t_2}{2501 + 1.86 \\, t_2}"
+        },
+        {
+          "text": "Q_s = m_a·c_p·(t_1 − t_2), Q_l = Q_t − Q_s",
+          "latex": "Q_s = m_a c_p (t_1 - t_2), \\quad Q_l = Q_t - Q_s"
+        },
+        {
+          "text": "SHF = Q_s/Q_t, ξ = Q_t/Q_s",
+          "latex": "SHF = \\frac{Q_s}{Q_t}, \\quad \\xi = \\frac{Q_t}{Q_s}"
+        },
+        {
+          "text": "m_k = 3600·m_a·(W_1 − W_2)",
+          "latex": "m_k = 3600 \\, m_a (W_1 - W_2)"
+        },
+        {
+          "text": "u = Q_n/Q_t",
+          "latex": "u = \\frac{Q_n}{Q_t}"
+        }
+      ],
+      "assumptions": [
+        "Air and water flow against each other, which is right for coils of four and more rows.",
+        "Heat and water move alike between air and wet surface (Lewis number of 1).",
+        "The coil is all dry or all wet. Both ways give a little less than a coil that is wet in part, so the larger one counts."
+      ],
+      "limitations": [
+        "The conductances must be for your air and water flow. Take them from tests or from the maker; water on the fins changes the air side by 10 to 20 %.",
+        "The capacity of a coil that is wet in part is up to about 5 % larger.",
+        "The heat of the condensate is left out, below 2 %.",
+        "For one or two rows the crossflow gives less."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Dry/wet performance of a plate-fin air-cooled heat exchanger with continuous corrugated fins, PNL-3428",
+          "license_status": "method_cited",
+          "publisher": "Pacific Northwest Laboratory for the United States Department of Energy",
+          "year": 1981,
+          "section": "Clause 4.2, table 3, appendix A, equations A-17 to A-42",
+          "url": "https://www.osti.gov/servlets/purl/6547791",
+          "note": "Read for the enthalpy potential of a wet surface and for the transformation of the resistance on the water side with the slope of the saturation line, which is the saturation specific heat used here."
+        },
+        {
+          "title": "PsychroLib 2.5.0, functions after ASHRAE Handbook, Fundamentals (2017), chapter 1",
+          "license_status": "open_license",
+          "publisher": "D. Thevenard and D. Meyer (open source, MIT licence)",
+          "year": 2020,
+          "section": "GetSatVapPres, GetHumRatioFromTWetBulb, GetMoistAirEnthalpy, GetMoistAirVolume, GetStandardAtmPressure",
+          "url": "https://github.com/psychrometrics/psychrolib",
+          "note": "Read in the source code for all constants. The handbook of 2017 itself was not read."
+        },
+        {
+          "title": "Enthalpy method",
+          "license_status": "own_derivation",
+          "publisher": "CalcBasis",
+          "note": "On a wet surface the difference of enthalpy between air and saturated air at the surface drives heat and water together; the saturation line is taken as straight over the range of the water."
+        }
+      ],
+      "related": [
+        "mechanical/N-5003",
+        "mechanical/D-1009",
+        "mechanical/N-5102"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 6,
+        "by_kind": {
+          "boundary": 1,
+          "cross_check": 2,
+          "hand_calculation": 1,
+          "reject": 2
+        },
+        "file": "validation/mechanical/N-5101.yaml"
+      },
+      "name_zh": "冷水表面冷却器的全热量与显热量（干工况与湿工况）",
+      "keywords": [
+        "wet coil",
+        "cooling coil capacity",
+        "chilled water coil rating",
+        "dehumidifying coil",
+        "sensible heat ratio of a coil",
+        "enthalpy effectiveness",
+        "表冷器",
+        "湿工况",
+        "析湿系数",
+        "表冷器选型",
+        "冷却盘管冷量",
+        "显热比",
+        "enthalpy effectiveness cooling coil",
+        "sensible heat factor coil outlet",
+        "表冷器析湿系数",
+        "冷却盘管出风参数"
+      ],
+      "group": "air-conditioning-processes",
+      "slug": "n-5101-chilled-water-coil",
+      "guidance": "Use this when you know the heat transfer of the coil on both sides. To pick the supply state of a system first use mechanical/N-5003.",
+      "updated": "2026-12-26T04:38:23+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-26",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "featured_case": "N-5101-V1"
+    },
+    {
+      "id": "mechanical/N-5102",
+      "name": "Heating coil: heat, hot water flow and surface",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Heat that an air heating coil must give, the flow of hot water, the mean temperature difference and the surface of the coil, with the face velocity of the air and the check of a chosen coil.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "air_volume_flow",
+          "description": "Air flow at the density below.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "V_a",
+          "unit": "m**3/h",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m**3/h"
+          },
+          "symbol_latex": "V_a"
+        },
+        {
+          "name": "air_density",
+          "description": "Density of the air.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "ρ_a",
+          "unit": "kg/m**3",
+          "range": {
+            "hard_min": 0.5,
+            "hard_min_exclusive": false,
+            "hard_max": 2.0,
+            "unit": "kg/m**3"
+          },
+          "default": {
+            "value": 1.2,
+            "reason": "air at about 20 °C at sea level",
+            "unit": "kg/m**3"
+          },
+          "symbol_latex": "\\rho_a"
+        },
+        {
+          "name": "air_inlet",
+          "description": "Air before the coil.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_1",
+          "unit": "degC",
+          "range": {
+            "hard_min": -60.0,
+            "hard_min_exclusive": false,
+            "hard_max": 80.0,
+            "unit": "degC"
+          },
+          "symbol_latex": "t_1"
+        },
+        {
+          "name": "air_outlet",
+          "description": "Air behind the coil.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_2",
+          "unit": "degC",
+          "range": {
+            "hard_min": -40.0,
+            "hard_min_exclusive": false,
+            "hard_max": 120.0,
+            "unit": "degC"
+          },
+          "symbol_latex": "t_2"
+        },
+        {
+          "name": "water_supply",
+          "description": "Water at the inlet.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_w1",
+          "unit": "degC",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 200.0,
+            "unit": "degC"
+          },
+          "symbol_latex": "t_{w1}"
+        },
+        {
+          "name": "water_return",
+          "description": "Water at the outlet.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_w2",
+          "unit": "degC",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 200.0,
+            "unit": "degC"
+          },
+          "symbol_latex": "t_{w2}"
+        },
+        {
+          "name": "transmittance",
+          "description": "Heat transfer coefficient of the coil on its outer surface at this air and water flow.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "K",
+          "unit": "W/(m**2*K)",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "W/(m**2*K)"
+          },
+          "symbol_latex": "K"
+        },
+        {
+          "name": "correction",
+          "description": "Factor for flow that is not pure counterflow.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "F_c",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.3,
+            "hard_min_exclusive": false,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "counterflow, three and more rows",
+            "unit": "1"
+          },
+          "symbol_latex": "F_c"
+        },
+        {
+          "name": "margin",
+          "description": "Allowance on the surface for fouling and tolerance.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "m_g",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 0.1,
+            "reason": "10 %, an assumption",
+            "unit": "1"
+          },
+          "symbol_latex": "m_{g}"
+        },
+        {
+          "name": "surface",
+          "description": "Outer surface of the chosen coil.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "A_g",
+          "unit": "m**2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m**2"
+          },
+          "symbol_latex": "A_g"
+        },
+        {
+          "name": "face_area",
+          "description": "Face area of the coil.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "A_y",
+          "unit": "m**2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m**2"
+          },
+          "symbol_latex": "A_{y}"
+        },
+        {
+          "name": "tube_area",
+          "description": "Free area of the tubes of one water pass.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "f_w",
+          "unit": "m**2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m**2"
+          },
+          "symbol_latex": "f_w"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "heat",
+          "description": "Heat of the coil.",
+          "unit": "kW",
+          "symbol": "Q",
+          "symbol_latex": "Q"
+        },
+        {
+          "name": "water_flow",
+          "description": "Flow of the hot water.",
+          "unit": "m**3/h",
+          "symbol": "G",
+          "symbol_latex": "G"
+        },
+        {
+          "name": "mean_difference",
+          "description": "Mean temperature difference.",
+          "unit": "delta_degC",
+          "symbol": "Δt_m",
+          "symbol_latex": "\\Delta t_m"
+        },
+        {
+          "name": "needed_surface",
+          "description": "Surface needed with the allowance.",
+          "unit": "m**2",
+          "symbol": "A_n",
+          "symbol_latex": "A_n"
+        },
+        {
+          "name": "utilization",
+          "description": "Surface needed over the chosen one.",
+          "unit": "1",
+          "symbol": "u",
+          "symbol_latex": "u"
+        },
+        {
+          "name": "face_velocity",
+          "description": "Face velocity of the air.",
+          "unit": "m/s",
+          "symbol": "v_y",
+          "symbol_latex": "v_{y}"
+        },
+        {
+          "name": "mass_velocity",
+          "description": "Mass velocity in the face area.",
+          "unit": "kg/(m**2*s)",
+          "symbol": "v_ρ",
+          "symbol_latex": "v_{\\rho}"
+        },
+        {
+          "name": "water_velocity",
+          "description": "Velocity of the water in the tubes.",
+          "unit": "m/s",
+          "symbol": "w",
+          "symbol_latex": "w"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "Q = V_a·ρ_a·c_p·(t_2 − t_1)/3600, c_p = 1.01 kJ/(kg·K)",
+          "latex": "Q = \\frac{V_a \\rho_a c_p (t_2 - t_1)}{3600}, \\quad c_p = 1.01 \\ \\text{kJ/(kg·K)}"
+        },
+        {
+          "text": "G = 3600·Q/[4.187·1000·(t_w1 − t_w2)]",
+          "latex": "G = \\frac{3600 \\, Q}{4.187 \\cdot 1000 \\, (t_{w1} - t_{w2})}"
+        },
+        {
+          "text": "Δt_m = F_c·[(t_w1 − t_2) − (t_w2 − t_1)]/ln[(t_w1 − t_2)/(t_w2 − t_1)]",
+          "latex": "\\Delta t_m = F_c \\frac{(t_{w1} - t_2) - (t_{w2} - t_1)}{\\ln \\frac{t_{w1} - t_2}{t_{w2} - t_1}}"
+        },
+        {
+          "text": "A_n = (1 + m_g)·1000·Q/(K·Δt_m)",
+          "latex": "A_n = \\frac{(1 + m_g) \\cdot 1000 \\, Q}{K \\, \\Delta t_m}"
+        },
+        {
+          "text": "u = A_n/A_g",
+          "latex": "u = \\frac{A_n}{A_g}"
+        },
+        {
+          "text": "v_y = V_a/(3600·A_y), v_ρ = v_y·ρ_a",
+          "latex": "v_y = \\frac{V_a}{3600 \\, A_y}, \\quad v_\\rho = v_y \\rho_a"
+        },
+        {
+          "text": "w = G/(3600·f_w)",
+          "latex": "w = \\frac{G}{3600 \\, f_w}"
+        }
+      ],
+      "assumptions": [
+        "Water has 1000 kg/m³ and 4.187 kJ/(kg·K).",
+        "The heat transfer coefficient is the same all over the coil."
+      ],
+      "limitations": [
+        "The heat transfer coefficient depends on both flows. Take it from the maker for your mass velocity and water velocity.",
+        "For steam use the condensing temperature for both water temperatures minus 0.1 K, and find the steam flow elsewhere.",
+        "In winter a coil with slow water and air below 0 °C can freeze: see mechanical/N-5009."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Heat balance and logarithmic mean temperature difference",
+          "license_status": "own_derivation",
+          "publisher": "CalcBasis",
+          "note": "Heat taken up by the air equals heat given off by the water and heat passed through the surface."
+        }
+      ],
+      "related": [
+        "mechanical/N-5007",
+        "mechanical/N-5009",
+        "mechanical/N-7109"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 7,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 3,
+          "reject": 3
+        },
+        "file": "validation/mechanical/N-5102.yaml"
+      },
+      "name_zh": "热水加热盘管的热量、水量与面积",
+      "keywords": [
+        "heating coil sizing",
+        "hot water coil",
+        "air heater surface",
+        "coil face velocity",
+        "log mean temperature difference coil",
+        "air heating battery",
+        "加热盘管",
+        "空气加热器",
+        "热水盘管选型",
+        "加热器面积",
+        "热水流量",
+        "迎面风速",
+        "log mean temperature difference air heater",
+        "face velocity heating coil",
+        "空气加热器选型",
+        "热水盘管水量计算"
+      ],
+      "group": "air-conditioning-processes",
+      "slug": "n-5102-heating-coil",
+      "guidance": "Use this for an air heating coil with hot water. For the coil that cools use mechanical/N-5101.",
+      "updated": "2026-12-26T04:38:23+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-26",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "featured_case": "N-5102-V1"
+    },
+    {
       "id": "mechanical/N-5108",
       "name": "Indirect and two-stage evaporative cooling of air",
       "version": "1.0.0",
@@ -1016038,6 +1019348,605 @@
         }
       ],
       "featured_case": "N-5110-V1"
+    },
+    {
+      "id": "mechanical/N-5112",
+      "name": "Air filter: mean pressure loss, energy, cost per year and best time to change",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Mean pressure loss of an air filter that clogs, the electricity of the fan for it, the cost per year of energy and filters, and the running time and final pressure loss at which this cost is least.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "air_flow",
+          "description": "Air flow through the filter.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "V_a",
+          "unit": "m**3/h",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m**3/h"
+          },
+          "symbol_latex": "V_a"
+        },
+        {
+          "name": "initial_loss",
+          "description": "Pressure loss of the clean filter.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "p_1",
+          "unit": "Pa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "Pa"
+          },
+          "symbol_latex": "p_1"
+        },
+        {
+          "name": "final_loss",
+          "description": "Pressure loss when the filter is changed.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "p_2",
+          "unit": "Pa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "Pa"
+          },
+          "symbol_latex": "p_2"
+        },
+        {
+          "name": "service_time",
+          "description": "Running time between two changes.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_f",
+          "unit": "h",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "h"
+          },
+          "symbol_latex": "t_f"
+        },
+        {
+          "name": "exponent",
+          "description": "Exponent of the rise of the pressure loss over time: 1 for a straight line, more if it rises faster in the end.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "n_e",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.2,
+            "hard_min_exclusive": false,
+            "hard_max": 6.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "straight line",
+            "unit": "1"
+          },
+          "symbol_latex": "n_{e}"
+        },
+        {
+          "name": "fan_efficiency",
+          "description": "Efficiency of fan, drive and motor together.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "η_f",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.05,
+            "hard_min_exclusive": false,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "symbol_latex": "\\eta_f"
+        },
+        {
+          "name": "yearly_hours",
+          "description": "Running time per year.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "h_y",
+          "unit": "h",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 8784.0,
+            "unit": "h"
+          },
+          "default": {
+            "value": 8760.0,
+            "reason": "runs all year",
+            "unit": "h"
+          },
+          "symbol_latex": "h_{y}"
+        },
+        {
+          "name": "energy_price",
+          "description": "Price of electricity per kWh, in any currency, the same everywhere.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "k_e",
+          "unit": "1/(kW*h)",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "1/(kW*h)"
+          },
+          "symbol_latex": "k_{e}"
+        },
+        {
+          "name": "change_cost",
+          "description": "Filter, labour and disposal for one change, in any currency, the same everywhere.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "C_f",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "1"
+          },
+          "symbol_latex": "C_f"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "mean_loss",
+          "description": "Mean pressure loss.",
+          "unit": "Pa",
+          "symbol": "p_m",
+          "symbol_latex": "p_{m}"
+        },
+        {
+          "name": "yearly_energy",
+          "description": "Electricity of the fan for the filter per year.",
+          "unit": "kW*h",
+          "symbol": "E_y",
+          "symbol_latex": "E_{y}"
+        },
+        {
+          "name": "yearly_energy_cost",
+          "description": "Cost of this electricity per year.",
+          "unit": "1",
+          "symbol": "C_e",
+          "symbol_latex": "C_{e}"
+        },
+        {
+          "name": "yearly_change_cost",
+          "description": "Cost of the changes per year.",
+          "unit": "1",
+          "symbol": "C_c",
+          "symbol_latex": "C_{c}"
+        },
+        {
+          "name": "yearly_cost",
+          "description": "Total cost per year.",
+          "unit": "1",
+          "symbol": "C_y",
+          "symbol_latex": "C_{y}"
+        },
+        {
+          "name": "best_time",
+          "description": "Running time with the least cost.",
+          "unit": "h",
+          "symbol": "t_b",
+          "symbol_latex": "t_b"
+        },
+        {
+          "name": "best_final_loss",
+          "description": "Pressure loss at that time.",
+          "unit": "Pa",
+          "symbol": "p_b",
+          "symbol_latex": "p_b"
+        },
+        {
+          "name": "best_yearly_cost",
+          "description": "Cost per year with that time.",
+          "unit": "1",
+          "symbol": "C_b",
+          "symbol_latex": "C_b"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "p(t) = p_1 + (p_2 − p_1)·(t/t_f)^n_e",
+          "latex": "p(t) = p_1 + (p_2 - p_1) \\left( \\frac{t}{t_f} \\right)^{n_e}"
+        },
+        {
+          "text": "p_m = p_1 + (p_2 − p_1)/(n_e + 1)",
+          "latex": "p_m = p_1 + \\frac{p_2 - p_1}{n_e + 1}"
+        },
+        {
+          "text": "E_y = V_a·p_m·h_y/(3.6·10⁶·η_f)",
+          "latex": "E_y = \\frac{V_a p_m h_y}{3.6 \\cdot 10^6 \\eta_f}"
+        },
+        {
+          "text": "C_e = E_y·k_e, C_c = C_f·h_y/t_f, C_y = C_e + C_c",
+          "latex": "C_e = E_y k_e, \\quad C_c = \\frac{C_f h_y}{t_f}, \\quad C_y = C_e + C_c"
+        },
+        {
+          "text": "t_b = t_f·{C_f·(n_e + 1)·3.6·10⁶·η_f/[k_e·V_a·(p_2 − p_1)·n_e·t_f]}^[1/(n_e + 1)]",
+          "latex": "t_b = t_f \\left[ \\frac{C_f (n_e + 1) \\cdot 3.6 \\cdot 10^6 \\eta_f}{k_e V_a (p_2 - p_1) n_e t_f} \\right]^{\\frac{1}{n_e + 1}}"
+        },
+        {
+          "text": "p_b = p(t_b)",
+          "latex": "p_b = p (t_b)"
+        },
+        {
+          "text": "C_b = C_y(t_b)",
+          "latex": "C_b = C_y (t_b)"
+        }
+      ],
+      "assumptions": [
+        "The fan keeps the air flow constant, by its speed or by a damper that opens as the filter clogs.",
+        "The dust load is the same all the time.",
+        "Prices do not change and money has no interest."
+      ],
+      "limitations": [
+        "Never go above the final pressure loss that the maker allows, whatever the best time says.",
+        "Hygiene asks for a change after a given time, often one year for the first filter stage, even if the cost says later.",
+        "Without control the air flow falls as the filter clogs, and the energy differs."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Energy of the fan and least cost per time",
+          "license_status": "own_derivation",
+          "publisher": "CalcBasis",
+          "note": "Fan power is flow times pressure loss over efficiency; the mean over the time of service and the derivative of the cost per hour give the results."
+        }
+      ],
+      "related": [
+        "mechanical/N-5110",
+        "mechanical/N-5114",
+        "mechanical/N-5211"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 6,
+        "by_kind": {
+          "boundary": 2,
+          "hand_calculation": 3,
+          "reject": 1
+        },
+        "file": "validation/mechanical/N-5112.yaml"
+      },
+      "name_zh": "空气过滤器的平均阻力、年费用与最佳更换时间",
+      "keywords": [
+        "air filter life cycle cost",
+        "filter change interval",
+        "final pressure drop",
+        "average pressure drop filter",
+        "filter energy consumption",
+        "optimum final resistance",
+        "过滤器寿命周期费用",
+        "过滤器终阻力",
+        "平均阻力",
+        "更换周期",
+        "过滤器能耗",
+        "filter life cycle cost energy",
+        "pressure drop rise filter",
+        "过滤器能耗费用",
+        "终阻力更换周期"
+      ],
+      "group": "air-conditioning-processes",
+      "slug": "n-5112-filter-change-time",
+      "guidance": "Use this to compare filters and to see when a filter is better changed. The fan power of the unit is in mechanical/N-5212.",
+      "updated": "2026-12-26T04:38:23+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-26",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "featured_case": "N-5112-V1"
+    },
+    {
+      "id": "mechanical/N-5113",
+      "name": "Air handling unit: cross-section, face velocity and length",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Inner cross-section of an air handling unit from the air flow and the face velocity, the height for a given width, the real velocities of the sections, and the length with the access sections.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "air_flow",
+          "description": "Air flow of the unit.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "V_a",
+          "unit": "m**3/h",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m**3/h"
+          },
+          "symbol_latex": "V_a"
+        },
+        {
+          "name": "face_velocity",
+          "description": "Velocity to design for.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "v_d",
+          "unit": "m/s",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 10.0,
+            "unit": "m/s"
+          },
+          "default": {
+            "value": 2.5,
+            "reason": "usual limit without drift eliminator, an assumption",
+            "unit": "m/s"
+          },
+          "symbol_latex": "v_d"
+        },
+        {
+          "name": "inner_width",
+          "description": "Inner width of the unit.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "B",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "B"
+        },
+        {
+          "name": "inner_height",
+          "description": "Inner height of the unit.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "H",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "H"
+        },
+        {
+          "name": "sections",
+          "description": "Sections in the direction of the air.",
+          "kind": "table",
+          "required": true,
+          "row_fields": [
+            {
+              "name": "length",
+              "description": "Length of the section.",
+              "kind": "quantity",
+              "required": true,
+              "symbol": "l_i",
+              "unit": "m",
+              "range": {
+                "hard_min": 0.0,
+                "hard_min_exclusive": true,
+                "unit": "m"
+              },
+              "symbol_latex": "l_{i}"
+            },
+            {
+              "name": "free_share",
+              "description": "Free share of the cross-section, such as the face of a coil or filter within the casing.",
+              "kind": "quantity",
+              "required": false,
+              "symbol": "f_i",
+              "unit": "1",
+              "range": {
+                "hard_min": 0.05,
+                "hard_min_exclusive": false,
+                "hard_max": 1.0,
+                "unit": "1"
+              },
+              "default": {
+                "value": 1.0,
+                "reason": "full cross-section",
+                "unit": "1"
+              },
+              "symbol_latex": "f_i"
+            }
+          ],
+          "min_rows": 1,
+          "max_rows": 30
+        },
+        {
+          "name": "panel",
+          "description": "Thickness of the casing.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "s_p",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "mm"
+          },
+          "default": {
+            "value": 50.0,
+            "reason": "usual insulated panel",
+            "unit": "mm"
+          },
+          "symbol_latex": "s_p"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "needed_area",
+          "description": "Cross-section needed.",
+          "unit": "m**2",
+          "symbol": "A_n",
+          "symbol_latex": "A_n"
+        },
+        {
+          "name": "needed_height",
+          "description": "Height needed with the given width.",
+          "unit": "m",
+          "symbol": "H_n",
+          "symbol_latex": "H_{n}"
+        },
+        {
+          "name": "velocity",
+          "description": "Velocity in the chosen cross-section.",
+          "unit": "m/s",
+          "symbol": "v",
+          "symbol_latex": "v"
+        },
+        {
+          "name": "highest_velocity",
+          "description": "Highest velocity in a section.",
+          "unit": "m/s",
+          "symbol": "v_m",
+          "symbol_latex": "v_m"
+        },
+        {
+          "name": "total_length",
+          "description": "Length with the casing.",
+          "unit": "m",
+          "symbol": "L_t",
+          "symbol_latex": "L_t"
+        },
+        {
+          "name": "outer_width",
+          "description": "Outer width.",
+          "unit": "m",
+          "symbol": "B_o",
+          "symbol_latex": "B_{o}"
+        },
+        {
+          "name": "outer_height",
+          "description": "Outer height.",
+          "unit": "m",
+          "symbol": "H_o",
+          "symbol_latex": "H_{o}"
+        },
+        {
+          "name": "square_side",
+          "description": "Side of a square cross-section.",
+          "unit": "m",
+          "symbol": "a_q",
+          "symbol_latex": "a_{q}"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "A_n = V_a/(3600·v_d)",
+          "latex": "A_n = \\frac{V_a}{3600 \\, v_d}"
+        },
+        {
+          "text": "H_n = A_n/B",
+          "latex": "H_n = \\frac{A_n}{B}"
+        },
+        {
+          "text": "v = V_a/(3600·B·H)",
+          "latex": "v = \\frac{V_a}{3600 \\, B H}"
+        },
+        {
+          "text": "v_m = max(v/f_i)",
+          "latex": "v_m = \\max \\frac{v}{f_i}"
+        },
+        {
+          "text": "L_t = Σ l_i + 2·s_p",
+          "latex": "L_t = \\sum l_i + 2 s_p"
+        },
+        {
+          "text": "B_o = B + 2·s_p, H_o = H + 2·s_p",
+          "latex": "B_o = B + 2 s_p, \\quad H_o = H + 2 s_p"
+        },
+        {
+          "text": "a_q = A_n^0.5",
+          "latex": "a_q = A_n^{0.5}"
+        }
+      ],
+      "assumptions": [
+        "The air fills the whole cross-section evenly."
+      ],
+      "limitations": [
+        "Behind wet coils more than about 2.5 m/s carries water along. The maker gives the limit.",
+        "Leave the same width beside the unit to pull out coils, and room for doors.",
+        "Base frame, connections and dampers come on top."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Continuity",
+          "license_status": "own_derivation",
+          "publisher": "CalcBasis",
+          "note": "Flow is velocity times cross-section; lengths of the sections add up."
+        }
+      ],
+      "related": [
+        "mechanical/N-5114",
+        "mechanical/N-5101",
+        "mechanical/N-5102"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 5,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 3,
+          "reject": 1
+        },
+        "file": "validation/mechanical/N-5113.yaml"
+      },
+      "name_zh": "空气处理机组的断面尺寸、迎面风速与长度",
+      "keywords": [
+        "air handling unit size",
+        "AHU dimensions",
+        "coil face velocity",
+        "AHU cross section",
+        "unit length",
+        "face area",
+        "空调箱尺寸",
+        "空调箱断面",
+        "迎面风速",
+        "功能段长度",
+        "组合式空调机组",
+        "空调机房布置",
+        "AHU length of sections",
+        "face velocity 2.5 m/s unit",
+        "组合式空调机组尺寸",
+        "机组迎面风速取值"
+      ],
+      "group": "air-conditioning-processes",
+      "slug": "n-5113-unit-cross-section",
+      "guidance": "Use this to lay a unit out. The pressure that its fan must give is in mechanical/Q-6109.",
+      "updated": "2026-12-26T04:38:23+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-26",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "featured_case": "N-5113-V1"
     },
     {
       "id": "mechanical/N-5114",
@@ -1017590,6 +1021499,1196 @@
       "featured_case": "N-5202-V1"
     },
     {
+      "id": "mechanical/N-5203",
+      "name": "Heat recovery of ventilation: net energy saved over a year",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Heat and cold that a heat exchanger or wheel recovers from the exhaust air over a year, the electricity that its pressure loss and drive cost, the net saving in electricity and money, and the outdoor temperature from which it pays.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "air_flow",
+          "description": "Air flow, the same on both sides.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "V_a",
+          "unit": "m**3/h",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m**3/h"
+          },
+          "symbol_latex": "V_a"
+        },
+        {
+          "name": "air_density",
+          "description": "Density of the air.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "ρ_a",
+          "unit": "kg/m**3",
+          "range": {
+            "hard_min": 0.5,
+            "hard_min_exclusive": false,
+            "hard_max": 2.0,
+            "unit": "kg/m**3"
+          },
+          "default": {
+            "value": 1.2,
+            "reason": "air at about 20 °C at sea level",
+            "unit": "kg/m**3"
+          },
+          "symbol_latex": "\\rho_a"
+        },
+        {
+          "name": "winter_efficiency",
+          "description": "Efficiency in winter: of temperature.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "η_w",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "symbol_latex": "\\eta_w"
+        },
+        {
+          "name": "summer_efficiency",
+          "description": "Efficiency in summer: of enthalpy for wheels, of temperature for plates.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "η_u",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "symbol_latex": "\\eta_u"
+        },
+        {
+          "name": "winter_degree_hours",
+          "description": "Sum over the heating hours of room less outdoor temperature, in K times hours.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "G_w",
+          "unit": "delta_degC*h",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "delta_degC*h"
+          },
+          "symbol_latex": "G_w"
+        },
+        {
+          "name": "summer_enthalpy_hours",
+          "description": "Sum over the cooling hours of outdoor less room enthalpy, in kJ/kg times hours.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "G_u",
+          "unit": "kJ*h/kg",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kJ*h/kg"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "no recovery in summer",
+            "unit": "kJ*h/kg"
+          },
+          "symbol_latex": "G_{u}"
+        },
+        {
+          "name": "hours",
+          "description": "Hours in which the air passes the exchanger.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "h_y",
+          "unit": "h",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 8784.0,
+            "unit": "h"
+          },
+          "symbol_latex": "h_{y}"
+        },
+        {
+          "name": "supply_loss",
+          "description": "Pressure loss on the supply side with its filter.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "Δp_1",
+          "unit": "Pa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "Pa"
+          },
+          "symbol_latex": "\\Delta p_1"
+        },
+        {
+          "name": "exhaust_loss",
+          "description": "Pressure loss on the exhaust side with its filter.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "Δp_2",
+          "unit": "Pa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "Pa"
+          },
+          "symbol_latex": "\\Delta p_2"
+        },
+        {
+          "name": "fan_efficiency",
+          "description": "Efficiency of fan, drive and motor together.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "η_f",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.05,
+            "hard_min_exclusive": false,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "symbol_latex": "\\eta_f"
+        },
+        {
+          "name": "drive_power",
+          "description": "Power of the wheel or the pump.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "P_d",
+          "unit": "kW",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kW"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "no drive",
+            "unit": "kW"
+          },
+          "symbol_latex": "P_{d}"
+        },
+        {
+          "name": "heating_cop",
+          "description": "Heat per electricity of the heating that is saved.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "COP_h",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.1,
+            "hard_min_exclusive": false,
+            "hard_max": 30.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "electric heating",
+            "unit": "1"
+          },
+          "symbol_latex": "\\mathrm{COP}_{h}"
+        },
+        {
+          "name": "cooling_cop",
+          "description": "Cold per electricity of the cooling that is saved.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "COP_c",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.1,
+            "hard_min_exclusive": false,
+            "hard_max": 30.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 3.0,
+            "reason": "small cooling plant, an assumption",
+            "unit": "1"
+          },
+          "symbol_latex": "\\mathrm{COP}_{c}"
+        },
+        {
+          "name": "energy_price",
+          "description": "Price of electricity per kWh, in any currency, the same everywhere.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "k_e",
+          "unit": "1/(kW*h)",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "1/(kW*h)"
+          },
+          "symbol_latex": "k_{e}"
+        },
+        {
+          "name": "investment",
+          "description": "Extra cost of the heat recovery, in any currency, the same everywhere.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "C_i",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "1"
+          },
+          "symbol_latex": "C_i"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "heat_recovered",
+          "description": "Heat recovered per year.",
+          "unit": "kW*h",
+          "symbol": "Q_w",
+          "symbol_latex": "Q_w"
+        },
+        {
+          "name": "cold_recovered",
+          "description": "Cold recovered per year.",
+          "unit": "kW*h",
+          "symbol": "Q_u",
+          "symbol_latex": "Q_{u}"
+        },
+        {
+          "name": "electricity_used",
+          "description": "Electricity of fans and drive per year.",
+          "unit": "kW*h",
+          "symbol": "E_f",
+          "symbol_latex": "E_{f}"
+        },
+        {
+          "name": "electricity_saved",
+          "description": "Electricity of heating and cooling saved per year.",
+          "unit": "kW*h",
+          "symbol": "E_s",
+          "symbol_latex": "E_s"
+        },
+        {
+          "name": "net_saving",
+          "description": "Net electricity saved per year.",
+          "unit": "kW*h",
+          "symbol": "E_n",
+          "symbol_latex": "E_{n}"
+        },
+        {
+          "name": "seasonal_ratio",
+          "description": "Heat and cold recovered per electricity used.",
+          "unit": "1",
+          "symbol": "r_e",
+          "symbol_latex": "r_{e}"
+        },
+        {
+          "name": "extra_power",
+          "description": "Power of fans and drive for the exchanger.",
+          "unit": "kW",
+          "symbol": "P_x",
+          "symbol_latex": "P_{x}"
+        },
+        {
+          "name": "break_even_difference",
+          "description": "Temperature difference from which it pays in winter.",
+          "unit": "delta_degC",
+          "symbol": "Δt_b",
+          "symbol_latex": "\\Delta t_b"
+        },
+        {
+          "name": "yearly_saving",
+          "description": "Money saved per year.",
+          "unit": "1",
+          "symbol": "C_y",
+          "symbol_latex": "C_{y}"
+        },
+        {
+          "name": "payback",
+          "description": "Simple payback time in years.",
+          "unit": "1",
+          "symbol": "n_y",
+          "symbol_latex": "n_{y}"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "Q_w = V_a·ρ_a·1.01·η_w·G_w/3600",
+          "latex": "Q_w = \\frac{V_a \\rho_a \\cdot 1.01 \\, \\eta_w G_w}{3600}"
+        },
+        {
+          "text": "Q_u = V_a·ρ_a·η_u·G_u/3600",
+          "latex": "Q_u = \\frac{V_a \\rho_a \\eta_u G_u}{3600}"
+        },
+        {
+          "text": "P_x = V_a·(Δp_1 + Δp_2)/(3.6·10⁶·η_f) + P_d",
+          "latex": "P_x = \\frac{V_a (\\Delta p_1 + \\Delta p_2)}{3.6 \\cdot 10^6 \\eta_f} + P_d"
+        },
+        {
+          "text": "E_f = P_x·h_y",
+          "latex": "E_f = P_x h_y"
+        },
+        {
+          "text": "E_s = Q_w/COP_h + Q_u/COP_c",
+          "latex": "E_s = \\frac{Q_w}{COP_h} + \\frac{Q_u}{COP_c}"
+        },
+        {
+          "text": "E_n = E_s − E_f",
+          "latex": "E_n = E_s - E_f"
+        },
+        {
+          "text": "r_e = (Q_w + Q_u)/E_f",
+          "latex": "r_e = \\frac{Q_w + Q_u}{E_f}"
+        },
+        {
+          "text": "Δt_b = 3600·P_x·COP_h/(V_a·ρ_a·1.01·η_w)",
+          "latex": "\\Delta t_b = \\frac{3600 \\, P_x COP_h}{V_a \\rho_a \\cdot 1.01 \\, \\eta_w}"
+        },
+        {
+          "text": "C_y = E_n·k_e, n_y = C_i/C_y",
+          "latex": "C_y = E_n k_e, \\quad n_y = \\frac{C_i}{C_y}"
+        }
+      ],
+      "assumptions": [
+        "Both air flows are equal and the efficiencies stay the same over the season.",
+        "The heat of the fans is left out."
+      ],
+      "limitations": [
+        "In mild weather the exchanger should be bypassed. Count only the hours in which it runs, and the degree hours of these hours.",
+        "Frost protection lowers the heat recovered in cold places.",
+        "For degree hours from monthly means see mechanical/N-1007: degree days times 24.",
+        "Heat from gas or district heating has another price than electricity. Take the ratio of the prices as heating_cop."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Sum of the heat over the year",
+          "license_status": "own_derivation",
+          "publisher": "CalcBasis",
+          "note": "The heat recovered is flow, efficiency and temperature difference summed over the hours; the fans need flow times pressure loss over efficiency."
+        }
+      ],
+      "related": [
+        "mechanical/N-5202",
+        "mechanical/N-5201",
+        "mechanical/N-1007"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 6,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 3,
+          "reject": 2
+        },
+        "file": "validation/mechanical/N-5203.yaml"
+      },
+      "name_zh": "通风热回收装置的全年净节能量",
+      "keywords": [
+        "heat recovery net saving",
+        "seasonal heat recovery",
+        "degree hours ventilation",
+        "fan energy of heat recovery",
+        "energy wheel payback",
+        "heat recovery coefficient of performance",
+        "热回收节能量",
+        "热回收装置能耗",
+        "热回收回收期",
+        "风机附加能耗",
+        "净节能",
+        "degree hours heat recovery saving",
+        "payback of heat recovery",
+        "排风热回收经济性",
+        "热回收装置阻力能耗"
+      ],
+      "group": "air-conditioning-processes",
+      "slug": "n-5203-recovery-net-saving",
+      "guidance": "Use this to judge whether a heat recovery device pays off. Its efficiency at one point of operation is in mechanical/N-5202.",
+      "updated": "2026-12-26T04:38:23+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-26",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "featured_case": "N-5203-V1"
+    },
+    {
+      "id": "mechanical/N-5205",
+      "name": "Run-around coils: heat recovery efficiency and best flow of the loop",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Heat recovered by two coils joined by a loop of water or brine between exhaust air and fresh air: efficiency, air and loop temperatures, and the flow of the loop that recovers most.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "outdoor_temperature",
+          "description": "Fresh air before its coil.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_1",
+          "unit": "degC",
+          "range": {
+            "hard_min": -60.0,
+            "hard_min_exclusive": false,
+            "hard_max": 60.0,
+            "unit": "degC"
+          },
+          "symbol_latex": "t_1"
+        },
+        {
+          "name": "exhaust_temperature",
+          "description": "Exhaust air before its coil.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_3",
+          "unit": "degC",
+          "range": {
+            "hard_min": -20.0,
+            "hard_min_exclusive": false,
+            "hard_max": 100.0,
+            "unit": "degC"
+          },
+          "symbol_latex": "t_{3}"
+        },
+        {
+          "name": "fresh_flow",
+          "description": "Mass flow of the fresh air.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "m_f",
+          "unit": "kg/s",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kg/s"
+          },
+          "symbol_latex": "m_f"
+        },
+        {
+          "name": "exhaust_flow",
+          "description": "Mass flow of the exhaust air; equal to the fresh air if left out.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "m_e",
+          "unit": "kg/s",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kg/s"
+          },
+          "symbol_latex": "m_e"
+        },
+        {
+          "name": "fresh_conductance",
+          "description": "Conductance of the coil in the fresh air: coefficient times surface.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "U_f",
+          "unit": "kW/K",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kW/K"
+          },
+          "symbol_latex": "U_{f}"
+        },
+        {
+          "name": "exhaust_conductance",
+          "description": "Conductance of the coil in the exhaust air.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "U_e",
+          "unit": "kW/K",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kW/K"
+          },
+          "symbol_latex": "U_{e}"
+        },
+        {
+          "name": "loop_flow",
+          "description": "Mass flow of the loop; the best one if left out.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "m_l",
+          "unit": "kg/s",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kg/s"
+          },
+          "symbol_latex": "m_l"
+        },
+        {
+          "name": "loop_heat",
+          "description": "Specific heat of the liquid in the loop: water 4.19, a brine with 30 % glycol about 3.7.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "c_l",
+          "unit": "kJ/(kg*K)",
+          "range": {
+            "hard_min": 1.5,
+            "hard_min_exclusive": false,
+            "hard_max": 5.0,
+            "unit": "kJ/(kg*K)"
+          },
+          "symbol_latex": "c_{l}"
+        },
+        {
+          "name": "freezing_temperature",
+          "description": "Freezing temperature of the liquid.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "t_z",
+          "unit": "degC",
+          "range": {
+            "hard_min": -80.0,
+            "hard_min_exclusive": false,
+            "hard_max": 5.0,
+            "unit": "degC"
+          },
+          "symbol_latex": "t_{z}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "heat",
+          "description": "Heat recovered.",
+          "unit": "kW",
+          "symbol": "Q",
+          "symbol_latex": "Q"
+        },
+        {
+          "name": "efficiency",
+          "description": "Temperature efficiency on the side of the fresh air.",
+          "unit": "1",
+          "symbol": "η_t",
+          "symbol_latex": "\\eta_t"
+        },
+        {
+          "name": "fresh_outlet",
+          "description": "Fresh air behind its coil.",
+          "unit": "degC",
+          "symbol": "t_2",
+          "symbol_latex": "t_2"
+        },
+        {
+          "name": "exhaust_outlet",
+          "description": "Exhaust air behind its coil.",
+          "unit": "degC",
+          "symbol": "t_4",
+          "symbol_latex": "t_{4}"
+        },
+        {
+          "name": "loop_warm",
+          "description": "Warm side of the loop.",
+          "unit": "degC",
+          "symbol": "t_lw",
+          "symbol_latex": "t_{\\mathrm{lw}}"
+        },
+        {
+          "name": "loop_cold",
+          "description": "Cold side of the loop.",
+          "unit": "degC",
+          "symbol": "t_lc",
+          "symbol_latex": "t_{\\mathrm{lc}}"
+        },
+        {
+          "name": "fresh_effectiveness",
+          "description": "Effectiveness of the coil in the fresh air.",
+          "unit": "1",
+          "symbol": "ε_f",
+          "symbol_latex": "\\varepsilon_f"
+        },
+        {
+          "name": "exhaust_effectiveness",
+          "description": "Effectiveness of the coil in the exhaust air.",
+          "unit": "1",
+          "symbol": "ε_e",
+          "symbol_latex": "\\varepsilon_e"
+        },
+        {
+          "name": "loop_flow_used",
+          "description": "Flow of the loop.",
+          "unit": "kg/s",
+          "symbol": "m_lu",
+          "symbol_latex": "m_{\\mathrm{lu}}"
+        },
+        {
+          "name": "best_loop_flow",
+          "description": "Flow of the loop that recovers most.",
+          "unit": "kg/s",
+          "symbol": "m_lb",
+          "symbol_latex": "m_{\\mathrm{lb}}"
+        },
+        {
+          "name": "best_efficiency",
+          "description": "Efficiency with that flow.",
+          "unit": "1",
+          "symbol": "η_b",
+          "symbol_latex": "\\eta_b"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "C_f = 1.006·m_f, C_e = 1.006·m_e, C_l = c_l·m_lu",
+          "latex": "C_f = 1.006 \\, m_f, \\quad C_e = 1.006 \\, m_e, \\quad C_l = c_l m_l"
+        },
+        {
+          "text": "ε = [1 − exp(−N·(1 − r))]/[1 − r·exp(−N·(1 − r))], N = U/C_min, r = C_min/C_max for each coil",
+          "latex": "\\varepsilon = \\frac{1 - \\exp [-N (1 - r)]}{1 - r \\exp [-N (1 - r)]}, \\quad N = \\frac{U}{C_{min}}, \\quad r = \\frac{C_{min}}{C_{max}}"
+        },
+        {
+          "text": "X = 1/(ε_f·min(C_f, C_l)) + 1/(ε_e·min(C_e, C_l)) − 1/C_l",
+          "latex": "X = \\frac{1}{\\varepsilon_f \\min (C_f, C_l)} + \\frac{1}{\\varepsilon_e \\min (C_e, C_l)} - \\frac{1}{C_l}"
+        },
+        {
+          "text": "Q = |t_3 − t_1|/X",
+          "latex": "Q = \\frac{|t_3 - t_1|}{X}"
+        },
+        {
+          "text": "η_t = Q/(C_f·|t_3 − t_1|)",
+          "latex": "\\eta_t = \\frac{Q}{C_f |t_3 - t_1|}"
+        },
+        {
+          "text": "t_2 = t_1 ± Q/C_f, t_4 = t_3 ∓ Q/C_e",
+          "latex": "t_2 = t_1 \\pm \\frac{Q}{C_f}, \\quad t_4 = t_3 \\mp \\frac{Q}{C_e}"
+        },
+        {
+          "text": "t_lw, t_lc = t_1 ± Q/(ε_f·min(C_f, C_l)), t_3 ∓ Q/(ε_e·min(C_e, C_l))",
+          "latex": "t_{lw} = t_1 \\pm \\frac{Q}{\\varepsilon_f \\min (C_f, C_l)}, \\quad t_{lc} = t_3 \\mp \\frac{Q}{\\varepsilon_e \\min (C_e, C_l)}"
+        },
+        {
+          "text": "η_b = max(η_t) over m_l, at m_lb",
+          "latex": "\\eta_b = \\max \\eta_t \\ \\text{over} \\ m_l, \\ \\text{at} \\ m_{lb}"
+        }
+      ],
+      "assumptions": [
+        "Both coils work in counterflow and without condensation. The pipes of the loop lose no heat.",
+        "The conductances do not change with the flow of the loop."
+      ],
+      "limitations": [
+        "With condensation in the exhaust coil more heat is recovered; the result is on the safe side.",
+        "A slower loop also lowers the heat transfer in the tubes. Find the conductances for the flow you use.",
+        "Below 0 °C on the cold side of the loop the exhaust coil can ice up.",
+        "EU rules ask for at least 68 % from non-residential units with run-around coils: see mechanical/N-5212."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Two heat exchangers in series with a loop",
+          "license_status": "own_derivation",
+          "publisher": "CalcBasis",
+          "note": "Each coil passes ε·C_min times the difference of its inlet temperatures; the loop carries the same heat as C_l times its temperature difference."
+        }
+      ],
+      "related": [
+        "mechanical/N-5202",
+        "mechanical/N-5203",
+        "mechanical/V-9006"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 6,
+        "by_kind": {
+          "boundary": 1,
+          "cross_check": 3,
+          "hand_calculation": 1,
+          "reject": 1
+        },
+        "file": "validation/mechanical/N-5205.yaml"
+      },
+      "name_zh": "中间热媒式（乙二醇）热回收的效率与最佳环路流量",
+      "keywords": [
+        "run-around coil",
+        "coil energy recovery loop",
+        "glycol heat recovery",
+        "two coil heat recovery",
+        "loop flow optimum",
+        "heat recovery effectiveness",
+        "盘管环路式热回收",
+        "中间热媒热回收",
+        "乙二醇热回收",
+        "液体循环式热回收",
+        "热回收效率",
+        "glycol loop energy recovery",
+        "coupled coil heat recovery",
+        "中间热媒式热回收",
+        "环路流量比优化"
+      ],
+      "group": "air-conditioning-processes",
+      "slug": "n-5205-run-around-coils",
+      "guidance": "Use this for two coils joined by a loop of brine. For a wheel or a plate exchanger use mechanical/N-5202.",
+      "updated": "2026-12-26T04:38:23+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-26",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "featured_case": "N-5205-V1"
+    },
+    {
+      "id": "mechanical/N-5206",
+      "name": "Air economizer: hours and energy of cooling with outdoor air",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Cooling load of an air system over the year with and without a control that takes more outdoor air when it is cool, by temperature, by enthalpy or by both, from the hours of the outdoor states.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "return_temperature",
+          "description": "Temperature (dry bulb) of the return air.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_r",
+          "unit": "degC",
+          "range": {
+            "hard_min": -100.0,
+            "hard_min_exclusive": false,
+            "hard_max": 200.0,
+            "unit": "degC",
+            "reason": "range of the vapour pressure formula"
+          },
+          "symbol_latex": "t_r"
+        },
+        {
+          "name": "return_relative_humidity",
+          "description": "Relative humidity of the return air. Give one of the three humidities. Between 0 and 1, or in percent with the unit %.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "φ_r",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "symbol_latex": "\\varphi_r"
+        },
+        {
+          "name": "return_wet_bulb",
+          "description": "Wet bulb temperature of the return air.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "t_wr",
+          "unit": "degC",
+          "range": {
+            "hard_min": -100.0,
+            "hard_min_exclusive": false,
+            "hard_max": 200.0,
+            "unit": "degC",
+            "reason": "range of the vapour pressure formula"
+          },
+          "symbol_latex": "t_{\\mathrm{wr}}"
+        },
+        {
+          "name": "return_humidity_ratio",
+          "description": "Water in the return air, kg per kg of dry air.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "W_r",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "1"
+          },
+          "symbol_latex": "W_r"
+        },
+        {
+          "name": "bins",
+          "description": "States of the outdoor air in the hours with cooling demand.",
+          "kind": "table",
+          "required": true,
+          "row_fields": [
+            {
+              "name": "temperature",
+              "description": "Temperature.",
+              "kind": "quantity",
+              "required": true,
+              "symbol": "t_j",
+              "unit": "degC",
+              "range": {
+                "hard_min": -40.0,
+                "hard_min_exclusive": false,
+                "hard_max": 60.0,
+                "unit": "degC"
+              },
+              "symbol_latex": "t_{j}"
+            },
+            {
+              "name": "relative_humidity",
+              "description": "Relative humidity.",
+              "kind": "quantity",
+              "required": true,
+              "symbol": "φ_j",
+              "unit": "1",
+              "range": {
+                "hard_min": 0.0,
+                "hard_min_exclusive": false,
+                "hard_max": 1.0,
+                "unit": "1"
+              },
+              "symbol_latex": "\\varphi_{j}"
+            },
+            {
+              "name": "hours",
+              "description": "Hours in which the state occurs.",
+              "kind": "quantity",
+              "required": true,
+              "symbol": "h_j",
+              "unit": "h",
+              "range": {
+                "hard_min": 0.0,
+                "hard_min_exclusive": false,
+                "unit": "h"
+              },
+              "symbol_latex": "h_{j}"
+            }
+          ],
+          "min_rows": 1,
+          "max_rows": 200
+        },
+        {
+          "name": "supply_flow",
+          "description": "Mass flow of the supply air (dry air).",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "m_s",
+          "unit": "kg/s",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kg/s"
+          },
+          "symbol_latex": "m_s"
+        },
+        {
+          "name": "coil_temperature",
+          "description": "Temperature of the air behind the coil.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_c",
+          "unit": "degC",
+          "range": {
+            "hard_min": 2.0,
+            "hard_min_exclusive": false,
+            "hard_max": 30.0,
+            "unit": "degC"
+          },
+          "symbol_latex": "t_{c}"
+        },
+        {
+          "name": "coil_humidity",
+          "description": "Relative humidity of the air behind a wet coil.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "φ_c",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.7,
+            "hard_min_exclusive": false,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 0.95,
+            "reason": "usual for coils of four and more rows",
+            "unit": "1"
+          },
+          "symbol_latex": "\\varphi_c"
+        },
+        {
+          "name": "least_share",
+          "description": "Least share of outdoor air.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "x_l",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "symbol_latex": "x_{l}"
+        },
+        {
+          "name": "largest_share",
+          "description": "Largest share of outdoor air that ducts and dampers allow.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "x_h",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "ducts for full outdoor air",
+            "unit": "1"
+          },
+          "symbol_latex": "x_{h}"
+        },
+        {
+          "name": "control",
+          "description": "When more outdoor air is taken: temperature, below the return temperature; enthalpy, below the return enthalpy; both, only if both are lower.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "temperature",
+            "enthalpy",
+            "both"
+          ],
+          "default": {
+            "value": "enthalpy",
+            "reason": "least cooling in humid weather"
+          }
+        },
+        {
+          "name": "cooling_cop",
+          "description": "Cold per electricity of the cooling plant.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "COP_c",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.1,
+            "hard_min_exclusive": false,
+            "hard_max": 30.0,
+            "unit": "1"
+          },
+          "symbol_latex": "\\mathrm{COP}_{c}"
+        },
+        {
+          "name": "absolute_pressure",
+          "description": "Absolute pressure of the air. Leave it out for sea level, or give the altitude instead.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "p",
+          "unit": "kPa",
+          "range": {
+            "hard_min": 10.0,
+            "hard_min_exclusive": false,
+            "hard_max": 1000.0,
+            "unit": "kPa",
+            "reason": "the relations treat humid air as an ideal gas"
+          },
+          "symbol_latex": "p"
+        },
+        {
+          "name": "altitude",
+          "description": "Height above sea level, for the pressure of the standard atmosphere.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "Z",
+          "unit": "m",
+          "range": {
+            "hard_min": -5000.0,
+            "hard_min_exclusive": false,
+            "hard_max": 11000.0,
+            "unit": "m"
+          },
+          "symbol_latex": "Z"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "cooling_base",
+          "description": "Cooling with the least outdoor air.",
+          "unit": "kW*h",
+          "symbol": "Q_a",
+          "symbol_latex": "Q_{a}"
+        },
+        {
+          "name": "cooling_economizer",
+          "description": "Cooling with the control.",
+          "unit": "kW*h",
+          "symbol": "Q_b",
+          "symbol_latex": "Q_b"
+        },
+        {
+          "name": "saving",
+          "description": "Cooling saved.",
+          "unit": "kW*h",
+          "symbol": "Q_v",
+          "symbol_latex": "Q_v"
+        },
+        {
+          "name": "saving_share",
+          "description": "Share saved.",
+          "unit": "1",
+          "symbol": "s_v",
+          "symbol_latex": "s_{v}"
+        },
+        {
+          "name": "free_hours",
+          "description": "Hours without any cooling by the plant.",
+          "unit": "h",
+          "symbol": "h_f",
+          "symbol_latex": "h_f"
+        },
+        {
+          "name": "partial_hours",
+          "description": "Hours with more outdoor air and some cooling by the plant.",
+          "unit": "h",
+          "symbol": "h_p",
+          "symbol_latex": "h_p"
+        },
+        {
+          "name": "total_hours",
+          "description": "All hours of the table.",
+          "unit": "h",
+          "symbol": "h_t",
+          "symbol_latex": "h_t"
+        },
+        {
+          "name": "electricity_saved",
+          "description": "Electricity saved.",
+          "unit": "kW*h",
+          "symbol": "E_v",
+          "symbol_latex": "E_{v}"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "x_j = (t_r − t_c)/(t_r − t_j) within x_l and x_h (t_j ≤ t_c), x_h (t_j > t_c, control open), x_l (closed)",
+          "latex": "x_j = \\frac{t_r - t_c}{t_r - t_j} \\ \\text{within} \\ x_l \\ \\text{and} \\ x_h"
+        },
+        {
+          "text": "h_m = x_j·h_o + (1 − x_j)·h_r, W_m = x_j·W_o + (1 − x_j)·W_r",
+          "latex": "h_m = x_j h_o + (1 - x_j) h_r, \\quad W_m = x_j W_o + (1 - x_j) W_r"
+        },
+        {
+          "text": "q_j = m_s·(h_m − h_c) if W_m > W_c = W(t_c, φ_c), else m_s·(1.006 + 1.86·W_m)·(t_m − t_c), not below 0",
+          "latex": "q_j = m_s (h_m - h_c) \\ (W_m > W_c), \\ \\text{else} \\ m_s (1.006 + 1.86 W_m)(t_m - t_c)"
+        },
+        {
+          "text": "Q_b = Σ q_j·h_j; Q_a the same with x_j = x_l",
+          "latex": "Q_b = \\sum q_j h_j, \\quad Q_a \\ \\text{the same with} \\ x_j = x_l"
+        },
+        {
+          "text": "Q_v = Q_a − Q_b, s_v = Q_v/Q_a",
+          "latex": "Q_v = Q_a - Q_b, \\quad s_v = \\frac{Q_v}{Q_a}"
+        },
+        {
+          "text": "E_v = Q_v/COP_c",
+          "latex": "E_v = \\frac{Q_v}{COP_c}"
+        }
+      ],
+      "assumptions": [
+        "The supply air has the same flow and the same temperature behind the coil in all hours.",
+        "The state of the return air stays the same."
+      ],
+      "limitations": [
+        "Use only hours in which the rooms ask for cooling and the system runs.",
+        "In dry cool weather much outdoor air dries the rooms. Humidifying can cost more than the saving.",
+        "Sensors of enthalpy drift. A poor sensor can lose the advantage over the temperature control.",
+        "Exhaust fans and dampers must cope with the large flow of outdoor air."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "PsychroLib 2.5.0, functions after ASHRAE Handbook, Fundamentals (2017), chapter 1",
+          "license_status": "open_license",
+          "publisher": "D. Thevenard and D. Meyer (open source, MIT licence)",
+          "year": 2020,
+          "section": "GetSatVapPres, GetHumRatioFromTWetBulb, GetMoistAirEnthalpy, GetMoistAirVolume, GetStandardAtmPressure",
+          "url": "https://github.com/psychrometrics/psychrolib",
+          "note": "Read in the source code for all constants. The handbook of 2017 itself was not read."
+        },
+        {
+          "title": "Balance of each outdoor state",
+          "license_status": "own_derivation",
+          "publisher": "CalcBasis",
+          "note": "Mixture of outdoor and return air, cooled to the state behind the coil, times the hours of the state."
+        }
+      ],
+      "related": [
+        "mechanical/N-5004",
+        "mechanical/N-5208",
+        "mechanical/N-1007"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 6,
+        "by_kind": {
+          "boundary": 1,
+          "cross_check": 3,
+          "reject": 2
+        },
+        "file": "validation/mechanical/N-5206.yaml"
+      },
+      "name_zh": "新风冷却（全新风）的小时数与节能量",
+      "keywords": [
+        "air economizer",
+        "free cooling hours",
+        "enthalpy control outdoor air",
+        "dry bulb changeover",
+        "outdoor air cooling",
+        "bin method cooling",
+        "新风经济器",
+        "过渡季全新风",
+        "焓值控制",
+        "免费供冷",
+        "新风供冷小时数",
+        "变新风比",
+        "free cooling outdoor air enthalpy control",
+        "economizer bin hours saving",
+        "焓值控制自然冷却",
+        "新风比调节节能"
+      ],
+      "group": "air-conditioning-processes",
+      "slug": "n-5206-air-economizer",
+      "guidance": "Use this for the hours of a weather file sorted into bins. The state behind the coil comes from mechanical/N-5003.",
+      "updated": "2026-12-26T04:38:23+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-26",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "featured_case": "N-5206-V1"
+    },
+    {
       "id": "mechanical/N-5207",
       "name": "Dedicated outdoor air system: dew point of the supply air",
       "version": "1.0.0",
@@ -1018518,6 +1023617,763 @@
         }
       ],
       "featured_case": "N-5211-V1"
+    },
+    {
+      "id": "mechanical/N-5212",
+      "name": "Internal specific fan power SFPint of a ventilation unit and its limit (EU 1253/2014)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Internal specific fan power of a non-residential ventilation unit from the internal pressure losses and fan efficiencies, and its limit after Regulation (EU) No 1253/2014 with the bonus for heat recovery and the correction for missing filters.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "unit_type",
+          "description": "bidirectional: supply and exhaust air with heat recovery by plates or wheel. run_around: the same with run-around coils. unidirectional: one air stream with a filter.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "bidirectional",
+            "run_around",
+            "unidirectional"
+          ],
+          "default": {
+            "value": "bidirectional",
+            "reason": "unit with plates or wheel"
+          }
+        },
+        {
+          "name": "nominal_flow",
+          "description": "Nominal air flow.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "q_n",
+          "unit": "m**3/s",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m**3/s"
+          },
+          "symbol_latex": "q_{n}"
+        },
+        {
+          "name": "supply_loss",
+          "description": "Internal static pressure loss of the ventilation components on the supply side: casing, clean fine filter, heat recovery.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "Δp_1",
+          "unit": "Pa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "Pa"
+          },
+          "symbol_latex": "\\Delta p_1"
+        },
+        {
+          "name": "supply_fan_efficiency",
+          "description": "Static efficiency of the supply fan with motor and drive.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "η_1",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.05,
+            "hard_min_exclusive": false,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "symbol_latex": "\\eta_1"
+        },
+        {
+          "name": "exhaust_loss",
+          "description": "Internal static pressure loss on the exhaust side: casing, clean medium filter, heat recovery.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "Δp_2",
+          "unit": "Pa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "Pa"
+          },
+          "symbol_latex": "\\Delta p_2"
+        },
+        {
+          "name": "exhaust_fan_efficiency",
+          "description": "Static efficiency of the exhaust fan with motor and drive.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "η_2",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.05,
+            "hard_min_exclusive": false,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "symbol_latex": "\\eta_2"
+        },
+        {
+          "name": "thermal_efficiency",
+          "description": "Thermal efficiency of the heat recovery, dry, with equal flows.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "η_t",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "symbol_latex": "\\eta_t"
+        },
+        {
+          "name": "missing_filter",
+          "description": "Filter that the unit lacks against the reference: medium on the exhaust side, fine on the supply side.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "none",
+            "medium",
+            "fine",
+            "both"
+          ],
+          "default": {
+            "value": "none",
+            "reason": "reference configuration"
+          }
+        },
+        {
+          "name": "fan_input_power",
+          "description": "Electric input power of the fan drive, for the least fan efficiency of a unidirectional unit.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "P_n",
+          "unit": "kW",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kW"
+          },
+          "symbol_latex": "P_n"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "sfp_internal",
+          "description": "Internal specific fan power.",
+          "unit": "W/(m**3/s)",
+          "symbol": "SFP_i",
+          "symbol_latex": "\\mathrm{SFP}_{i}"
+        },
+        {
+          "name": "limit",
+          "description": "Highest value allowed.",
+          "unit": "W/(m**3/s)",
+          "symbol": "SFP_l",
+          "symbol_latex": "\\mathrm{SFP}_{l}"
+        },
+        {
+          "name": "utilization",
+          "description": "Value over its limit.",
+          "unit": "1",
+          "symbol": "u",
+          "symbol_latex": "u"
+        },
+        {
+          "name": "bonus",
+          "description": "Bonus for the efficiency of the heat recovery.",
+          "unit": "W/(m**3/s)",
+          "symbol": "E",
+          "symbol_latex": "E"
+        },
+        {
+          "name": "filter_correction",
+          "description": "Correction for missing filters.",
+          "unit": "W/(m**3/s)",
+          "symbol": "F",
+          "symbol_latex": "F"
+        },
+        {
+          "name": "least_thermal_efficiency",
+          "description": "Least thermal efficiency.",
+          "unit": "1",
+          "symbol": "η_tm",
+          "symbol_latex": "η_{\\mathrm{tm}}"
+        },
+        {
+          "name": "least_fan_efficiency",
+          "description": "Least fan efficiency of a unidirectional unit.",
+          "unit": "1",
+          "symbol": "η_vu",
+          "symbol_latex": "η_{\\mathrm{vu}}"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "SFP_i = Δp_1/η_1 + Δp_2/η_2",
+          "latex": "SFP_i = \\frac{\\Delta p_1}{\\eta_1} + \\frac{\\Delta p_2}{\\eta_2}"
+        },
+        {
+          "text": "E = 3000·(η_t − η_tm), not below 0; η_tm = 0.73, or 0.68 (run-around)",
+          "latex": "E = 3000 (\\eta_t - \\eta_{tm}), \\ \\text{not below 0}; \\quad \\eta_{tm} = 0.73, \\ \\text{or} \\ 0.68 \\ \\text{(run-around)}"
+        },
+        {
+          "text": "F = 0, 150 (medium missing), 190 (fine missing) or 340 (both missing)",
+          "latex": "F = 0, \\ 150 \\ \\text{(medium missing)}, \\ 190 \\ \\text{(fine missing)}, \\ 340 \\ \\text{(both)}"
+        },
+        {
+          "text": "bidirectional: SFP_l = 1100 + E − 300·q_n/2 − F (q_n < 2 m³/s), 800 + E − F (q_n ≥ 2 m³/s)",
+          "latex": "\\text{bidirectional:} \\ SFP_l = 1100 + E - 150 \\, q_n - F \\ (q_n < 2), \\ 800 + E - F"
+        },
+        {
+          "text": "run-around: SFP_l = 1600 + E − 300·q_n/2 − F (q_n < 2 m³/s), 1300 + E − F (q_n ≥ 2 m³/s)",
+          "latex": "\\text{run-around:} \\ SFP_l = 1600 + E - 150 \\, q_n - F \\ (q_n < 2), \\ 1300 + E - F"
+        },
+        {
+          "text": "unidirectional: SFP_l = 230",
+          "latex": "\\text{unidirectional:} \\ SFP_l = 230"
+        },
+        {
+          "text": "η_vu = 0.062·ln(P_n) + 0.42 (P_n ≤ 30 kW), 0.631 (P_n > 30 kW)",
+          "latex": "\\eta_{vu} = 0.062 \\ln P_n + 0.42 \\ (P_n \\le 30 \\ \\text{kW}), \\ 0.631"
+        },
+        {
+          "text": "u = SFP_i/SFP_l",
+          "latex": "u = \\frac{SFP_i}{SFP_l}"
+        }
+      ],
+      "assumptions": [
+        "Requirements since 1 January 2018 (second stage).",
+        "The pressure losses are for the nominal flow and clean filters of the reference configuration."
+      ],
+      "limitations": [
+        "Losses of coils, humidifiers and silencers and of the ducts are not part of the internal losses.",
+        "A unit also needs a drive with several speeds, a thermal bypass and a filter alarm.",
+        "The text was read in the version that the United Kingdom kept, with the requirements of 2018. In October 2026 the Commission named the regulation as in force and a revision as under way.",
+        "Units for dwellings have other rules."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Commission Regulation (EU) No 1253/2014 implementing Directive 2009/125/EC with regard to ecodesign requirements for ventilation units",
+          "license_status": "method_cited",
+          "publisher": "European Union; text as kept by the United Kingdom on legislation.gov.uk",
+          "year": 2014,
+          "section": "Annex I part 2, annex III clause 2, annex IX",
+          "url": "https://www.legislation.gov.uk/eur/2014/1253/annex/III",
+          "note": "Read for the definitions, for the limits of the internal specific fan power from 1 January 2018 with the efficiency bonus, and for the filter correction. In October 2026 the European Commission names this regulation as the one in force for ventilation units and a revision as under way."
+        }
+      ],
+      "related": [
+        "mechanical/N-5211",
+        "mechanical/N-5205",
+        "mechanical/N-5114"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 7,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 1,
+          "published": 3,
+          "reject": 2
+        },
+        "file": "validation/mechanical/N-5212.yaml"
+      },
+      "name_zh": "通风机组的内部比风功率 SFPint 与限值（EU 1253/2014）",
+      "keywords": [
+        "SFPint",
+        "internal specific fan power",
+        "ErP 2018 ventilation unit",
+        "ecodesign 1253/2014",
+        "non-residential ventilation unit",
+        "NRVU limit",
+        "efficiency bonus heat recovery",
+        "内部比功率",
+        "欧盟生态设计",
+        "通风机组能效",
+        "非住宅通风机组",
+        "ecodesign 1253/2014 ventilation unit",
+        "SFP limit heat recovery bonus",
+        "比风功率欧盟生态设计",
+        "热回收效率奖励"
+      ],
+      "group": "air-conditioning-processes",
+      "slug": "n-5212-sfp-internal",
+      "guidance": "Use this to check a unit against the European ecodesign limit. The pressure of the whole system is in mechanical/Q-6109.",
+      "updated": "2026-12-26T04:38:23+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-26",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "featured_case": "N-5212-V1"
+    },
+    {
+      "id": "mechanical/N-5214",
+      "name": "Dehumidifying fresh air unit: water removed per kWh and efficiency",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Water that a fresh air dehumidifier or dehumidifying unit removes from the air, per hour and per kilowatt hour of all its electricity and heat, its cooling per electricity, and the energy for a season.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "inlet_temperature",
+          "description": "Temperature (dry bulb) of the air before the unit.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_1",
+          "unit": "degC",
+          "range": {
+            "hard_min": -100.0,
+            "hard_min_exclusive": false,
+            "hard_max": 200.0,
+            "unit": "degC",
+            "reason": "range of the vapour pressure formula"
+          },
+          "symbol_latex": "t_1"
+        },
+        {
+          "name": "inlet_relative_humidity",
+          "description": "Relative humidity of the air before the unit. Give one of the three humidities. Between 0 and 1, or in percent with the unit %.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "φ_1",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "symbol_latex": "\\varphi_1"
+        },
+        {
+          "name": "inlet_wet_bulb",
+          "description": "Wet bulb temperature of the air before the unit.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "t_w1",
+          "unit": "degC",
+          "range": {
+            "hard_min": -100.0,
+            "hard_min_exclusive": false,
+            "hard_max": 200.0,
+            "unit": "degC",
+            "reason": "range of the vapour pressure formula"
+          },
+          "symbol_latex": "t_{w1}"
+        },
+        {
+          "name": "inlet_humidity_ratio",
+          "description": "Water in the air before the unit, kg per kg of dry air.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "W_1",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "1"
+          },
+          "symbol_latex": "W_1"
+        },
+        {
+          "name": "outlet_temperature",
+          "description": "Temperature (dry bulb) of the air behind the unit.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_2",
+          "unit": "degC",
+          "range": {
+            "hard_min": -100.0,
+            "hard_min_exclusive": false,
+            "hard_max": 200.0,
+            "unit": "degC",
+            "reason": "range of the vapour pressure formula"
+          },
+          "symbol_latex": "t_2"
+        },
+        {
+          "name": "outlet_relative_humidity",
+          "description": "Relative humidity of the air behind the unit. Give one of the three humidities. Between 0 and 1, or in percent with the unit %.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "φ_2",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "symbol_latex": "\\varphi_2"
+        },
+        {
+          "name": "outlet_wet_bulb",
+          "description": "Wet bulb temperature of the air behind the unit.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "t_w2",
+          "unit": "degC",
+          "range": {
+            "hard_min": -100.0,
+            "hard_min_exclusive": false,
+            "hard_max": 200.0,
+            "unit": "degC",
+            "reason": "range of the vapour pressure formula"
+          },
+          "symbol_latex": "t_{w2}"
+        },
+        {
+          "name": "outlet_humidity_ratio",
+          "description": "Water in the air behind the unit, kg per kg of dry air.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "W_2",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "1"
+          },
+          "symbol_latex": "W_2"
+        },
+        {
+          "name": "air_flow",
+          "description": "Mass flow of the air (dry air).",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "m_a",
+          "unit": "kg/s",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kg/s"
+          },
+          "symbol_latex": "m_{a}"
+        },
+        {
+          "name": "compressor_power",
+          "description": "Electric power of the compressors.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "P_1",
+          "unit": "kW",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kW"
+          },
+          "symbol_latex": "P_1"
+        },
+        {
+          "name": "fan_power",
+          "description": "Electric power of the fans.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "P_2",
+          "unit": "kW",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kW"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "fans not counted",
+            "unit": "kW"
+          },
+          "symbol_latex": "P_2"
+        },
+        {
+          "name": "other_power",
+          "description": "Electric power of pumps, wheel, electric heaters and control.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "P_3",
+          "unit": "kW",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kW"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "nothing else",
+            "unit": "kW"
+          },
+          "symbol_latex": "P_{3}"
+        },
+        {
+          "name": "heat_input",
+          "description": "Heat from outside, such as hot water or steam for the regeneration.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "Q_h",
+          "unit": "kW",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kW"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "no heat from outside",
+            "unit": "kW"
+          },
+          "symbol_latex": "Q_{h}"
+        },
+        {
+          "name": "heat_cop",
+          "description": "Heat per electricity to value this heat.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "COP_h",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.1,
+            "hard_min_exclusive": false,
+            "hard_max": 30.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "heat counts like electricity",
+            "unit": "1"
+          },
+          "symbol_latex": "\\mathrm{COP}_{h}"
+        },
+        {
+          "name": "season_water",
+          "description": "Water to be removed in a season.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "M_w",
+          "unit": "kg",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kg"
+          },
+          "symbol_latex": "M_w"
+        },
+        {
+          "name": "absolute_pressure",
+          "description": "Absolute pressure of the air. Leave it out for sea level, or give the altitude instead.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "p",
+          "unit": "kPa",
+          "range": {
+            "hard_min": 10.0,
+            "hard_min_exclusive": false,
+            "hard_max": 1000.0,
+            "unit": "kPa",
+            "reason": "the relations treat humid air as an ideal gas"
+          },
+          "symbol_latex": "p"
+        },
+        {
+          "name": "altitude",
+          "description": "Height above sea level, for the pressure of the standard atmosphere.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "Z",
+          "unit": "m",
+          "range": {
+            "hard_min": -5000.0,
+            "hard_min_exclusive": false,
+            "hard_max": 11000.0,
+            "unit": "m"
+          },
+          "symbol_latex": "Z"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "removal_efficiency",
+          "description": "Water removed per energy.",
+          "unit": "kg/(kW*h)",
+          "symbol": "MRE",
+          "symbol_latex": "\\mathrm{MRE}"
+        },
+        {
+          "name": "water",
+          "description": "Water removed.",
+          "unit": "kg/h",
+          "symbol": "m_w",
+          "symbol_latex": "m_w"
+        },
+        {
+          "name": "total_power",
+          "description": "Energy used, with the heat valued as electricity.",
+          "unit": "kW",
+          "symbol": "P_t",
+          "symbol_latex": "P_t"
+        },
+        {
+          "name": "cooling",
+          "description": "Drop of enthalpy of the air.",
+          "unit": "kW",
+          "symbol": "Q_t",
+          "symbol_latex": "Q_t"
+        },
+        {
+          "name": "latent",
+          "description": "Latent part.",
+          "unit": "kW",
+          "symbol": "Q_l",
+          "symbol_latex": "Q_{l}"
+        },
+        {
+          "name": "cop",
+          "description": "Drop of enthalpy per energy.",
+          "unit": "1",
+          "symbol": "COP",
+          "symbol_latex": "\\mathrm{COP}"
+        },
+        {
+          "name": "latent_ratio",
+          "description": "Latent heat per energy.",
+          "unit": "1",
+          "symbol": "COP_l",
+          "symbol_latex": "\\mathrm{COP}_{l}"
+        },
+        {
+          "name": "season_energy",
+          "description": "Energy for the season.",
+          "unit": "kW*h",
+          "symbol": "E_y",
+          "symbol_latex": "E_{y}"
+        },
+        {
+          "name": "season_hours",
+          "description": "Running time for the season.",
+          "unit": "h",
+          "symbol": "h_y",
+          "symbol_latex": "h_{y}"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "m_w = 3600·m_a·(W_1 − W_2)",
+          "latex": "m_w = 3600 \\, m_a (W_1 - W_2)"
+        },
+        {
+          "text": "P_t = P_1 + P_2 + P_3 + Q_h/COP_h",
+          "latex": "P_t = P_1 + P_2 + P_3 + \\frac{Q_h}{COP_h}"
+        },
+        {
+          "text": "MRE = m_w/P_t",
+          "latex": "MRE = \\frac{m_w}{P_t}"
+        },
+        {
+          "text": "Q_t = m_a·(h_1 − h_2)",
+          "latex": "Q_t = m_a (h_1 - h_2)"
+        },
+        {
+          "text": "Q_l = 2501·m_a·(W_1 − W_2)",
+          "latex": "Q_l = 2501 \\, m_a (W_1 - W_2)"
+        },
+        {
+          "text": "COP = Q_t/P_t, COP_l = Q_l/P_t",
+          "latex": "COP = \\frac{Q_t}{P_t}, \\quad COP_l = \\frac{Q_l}{P_t}"
+        },
+        {
+          "text": "E_y = M_w/MRE, h_y = M_w/m_w",
+          "latex": "E_y = \\frac{M_w}{MRE}, \\quad h_y = \\frac{M_w}{m_w}"
+        }
+      ],
+      "assumptions": [
+        "Steady operation with the same mass flow of dry air before and behind the unit."
+      ],
+      "limitations": [
+        "Values of different units compare only at the same states of the air. Humid warm air gives high values.",
+        "For the season use the value at the mean state, not at the design state.",
+        "A unit whose outlet air is warm leaves sensible load for other coils. Look at the coefficient of performance too.",
+        "Without the fans the value is too good."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "PsychroLib 2.5.0, functions after ASHRAE Handbook, Fundamentals (2017), chapter 1",
+          "license_status": "open_license",
+          "publisher": "D. Thevenard and D. Meyer (open source, MIT licence)",
+          "year": 2020,
+          "section": "GetSatVapPres, GetHumRatioFromTWetBulb, GetMoistAirEnthalpy, GetMoistAirVolume, GetStandardAtmPressure",
+          "url": "https://github.com/psychrometrics/psychrolib",
+          "note": "Read in the source code for all constants. The handbook of 2017 itself was not read."
+        },
+        {
+          "title": "Definitions",
+          "license_status": "own_derivation",
+          "publisher": "CalcBasis",
+          "note": "Water removed and enthalpy drop from the two states of the air, over all energy that goes in."
+        }
+      ],
+      "related": [
+        "mechanical/N-5207",
+        "mechanical/D-1009",
+        "mechanical/N-5201"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 7,
+        "by_kind": {
+          "boundary": 1,
+          "cross_check": 3,
+          "hand_calculation": 1,
+          "reject": 2
+        },
+        "file": "validation/mechanical/N-5214.yaml"
+      },
+      "name_zh": "除湿新风机组的除湿效率（每千瓦时除水量）",
+      "keywords": [
+        "moisture removal efficiency",
+        "MRE",
+        "dehumidifier efficiency",
+        "liters per kWh",
+        "dedicated outdoor air unit efficiency",
+        "latent cooling efficiency",
+        "单位能耗除湿量",
+        "除湿机能效",
+        "新风除湿机",
+        "除湿量",
+        "溶液除湿机组性能系数",
+        "dehumidifier energy factor",
+        "desiccant wheel regeneration energy",
+        "转轮除湿再生能耗",
+        "新风除湿机组能效"
+      ],
+      "group": "air-conditioning-processes",
+      "slug": "n-5214-moisture-removal",
+      "guidance": "Use this to compare dehumidifiers and wheels, and to find the energy of a season. The coil of a unit is in mechanical/N-5101.",
+      "updated": "2026-12-26T04:38:23+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-26",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "featured_case": "N-5214-V1"
     },
     {
       "id": "mechanical/N-6001",

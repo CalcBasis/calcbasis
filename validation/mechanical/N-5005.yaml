@@ -1,0 +1,157 @@
+calculation: mechanical/N-5005
+cases:
+- id: N-5005-V1
+  title: Office in summer with 20 % fresh air
+  kind: cross_check
+  source: States from PsychroLib; the point on the line from room to supply air where the relative humidity reaches 0.95,
+    found with a root finder.
+  inputs:
+    room_temperature: 26 degC
+    room_relative_humidity: 0.55
+    outdoor_temperature: 34 degC
+    outdoor_relative_humidity: 0.6
+    sensible_load: 40 kW
+    latent_load: 12 kW
+    supply_temperature: 16 degC
+    fresh_share: 0.2
+  expect:
+    no_warnings: true
+    results:
+      supply_flow:
+        value: 3.89290315
+        unit: kg/s
+        rel_tol: 1.0e-06
+      coil_flow:
+        value: 3.60186719
+        unit: kg/s
+        rel_tol: 1.0e-05
+      second_return:
+        value: 0.29103596
+        unit: kg/s
+        rel_tol: 0.0001
+      first_return:
+        value: 2.82328656
+        unit: kg/s
+        rel_tol: 0.0001
+      fresh_flow:
+        value: 0.77858063
+        unit: kg/s
+        rel_tol: 1.0e-06
+      coil_outlet_temperature:
+        value: 15.1900327
+        unit: degC
+        rel_tol: 1.0e-05
+      coil_outlet_humidity:
+        value: 0.0102328331
+        unit: '1'
+        rel_tol: 1.0e-05
+      supply_humidity:
+        value: 0.0103324225
+        unit: '1'
+        rel_tol: 1.0e-06
+      coil_load:
+        value: 75.8733475
+        unit: kW
+        rel_tol: 0.0001
+      reheat_saved:
+        value: 2.64097532
+        unit: kW
+        rel_tol: 0.0001
+      saving:
+        value: 0.0336368605
+        unit: '1'
+        rel_tol: 0.0001
+- id: N-5005-V2
+  title: Larger room with little moisture
+  kind: cross_check
+  source: The same way; the dry load makes the coil state much colder than the supply air.
+  inputs:
+    room_temperature: 25 degC
+    room_relative_humidity: 0.5
+    outdoor_temperature: 33 degC
+    outdoor_relative_humidity: 0.55
+    sensible_load: 60 kW
+    latent_load: 10 kW
+    supply_temperature: 15 degC
+    fresh_share: 0.15
+  expect:
+    no_warnings: true
+    results:
+      coil_outlet_temperature:
+        value: 13.3867635
+        unit: degC
+        rel_tol: 1.0e-05
+      coil_load:
+        value: 94.4035916
+        unit: kW
+        rel_tol: 0.0001
+      supply_flow:
+        value: 5.85720863
+        unit: kg/s
+        rel_tol: 1.0e-06
+- id: N-5005-B1
+  title: 'Moist room: the coil nearly reaches the supply air itself'
+  kind: boundary
+  source: The latent load is chosen so that the supply air lies at a relative humidity of 0.9499, just below the coil state,
+    which leaves almost no second return air.
+  inputs:
+    room_temperature: 26 degC
+    room_relative_humidity: 0.6
+    outdoor_temperature: 32 degC
+    outdoor_relative_humidity: 0.65
+    sensible_load: 30 kW
+    latent_load: 3.316779251086958 kW
+    supply_temperature: 18 degC
+    fresh_share: 0.25
+  expect:
+    results:
+      coil_flow:
+        value: 3.64171564
+        unit: kg/s
+        rel_tol: 1.0e-05
+      second_return:
+        value: 0.000807856191
+        unit: kg/s
+        rel_tol: 0.001
+- id: N-5005-R1
+  title: Supply air warmer than the room
+  kind: reject
+  source: 28 °C in a room of 26 °C.
+  inputs:
+    room_temperature: 26 degC
+    room_relative_humidity: 0.55
+    outdoor_temperature: 34 degC
+    outdoor_relative_humidity: 0.6
+    sensible_load: 40 kW
+    latent_load: 12 kW
+    supply_temperature: 28 degC
+    fresh_share: 0.2
+  expect_error: out_of_scope
+- id: N-5005-R2
+  title: More fresh air than coil air
+  kind: reject
+  source: 95 % fresh air, more than the share that passes the coil.
+  inputs:
+    room_temperature: 26 degC
+    room_relative_humidity: 0.55
+    outdoor_temperature: 34 degC
+    outdoor_relative_humidity: 0.6
+    sensible_load: 40 kW
+    latent_load: 12 kW
+    supply_temperature: 16 degC
+    fresh_share: 0.95
+  expect_error: out_of_scope
+- id: N-5005-R3
+  title: Supply air more humid than a coil can make it
+  kind: reject
+  source: A latent load of 0 leaves the supply air at the humidity of the room, which is above saturation at 16 °C.
+  inputs:
+    room_temperature: 26 degC
+    room_relative_humidity: 0.55
+    outdoor_temperature: 34 degC
+    outdoor_relative_humidity: 0.6
+    sensible_load: 40 kW
+    latent_load: 0 kW
+    supply_temperature: 16 degC
+    fresh_share: 0.2
+  expect_error: out_of_scope
