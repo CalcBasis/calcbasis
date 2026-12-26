@@ -1038,6 +1038,7 @@ A calculation's version changes whenever a result or the accepted input range ca
 - `mechanical/Y-9405` 1.0.0 · added · First release. ([#644](https://github.com/CalcBasis/calcbasis/pull/644))
 - `mechanical/Y-9406` 1.0.0 · added · First release. ([#644](https://github.com/CalcBasis/calcbasis/pull/644))
 - `mechanical/Y-9407` 1.0.0 · added · First release. ([#650](https://github.com/CalcBasis/calcbasis/pull/650))
+- `mechanical/Z-1002` 1.0.0 · added · First release.
 - `mechanical/Z-1101` 1.0.0 · added · First release. ([#630](https://github.com/CalcBasis/calcbasis/pull/630))
 - `mechanical/Z-1102` 1.0.0 · added · First release. ([#630](https://github.com/CalcBasis/calcbasis/pull/630))
 - `mechanical/Z-1104` 1.0.0 · added · First release. ([#637](https://github.com/CalcBasis/calcbasis/pull/637))
@@ -1055,6 +1056,7 @@ A calculation's version changes whenever a result or the accepted input range ca
 - `mechanical/Z-2201` 1.0.0 · added · First release. ([#630](https://github.com/CalcBasis/calcbasis/pull/630))
 - `mechanical/Z-2208` 1.0.0 · added · First release. ([#645](https://github.com/CalcBasis/calcbasis/pull/645))
 - `mechanical/Z-2209` 1.0.0 · added · First release. ([#645](https://github.com/CalcBasis/calcbasis/pull/645))
+- `mechanical/Z-2402` 1.0.0 · added · First release.
 - `mechanical/Z-3001` 1.0.0 · added · First release. ([#630](https://github.com/CalcBasis/calcbasis/pull/630))
 - `mechanical/Z-3006` 1.0.0 · added · First release. ([#645](https://github.com/CalcBasis/calcbasis/pull/645))
 - `mechanical/Z-3009` 1.0.0 · added · First release. ([#645](https://github.com/CalcBasis/calcbasis/pull/645))
@@ -1067,6 +1069,7 @@ A calculation's version changes whenever a result or the accepted input range ca
 - `mechanical/Z-3110` 1.0.0 · added · First release. ([#645](https://github.com/CalcBasis/calcbasis/pull/645))
 - `mechanical/Z-3111` 1.0.0 · added · First release. ([#645](https://github.com/CalcBasis/calcbasis/pull/645))
 - `mechanical/Z-3201` 1.0.0 · added · First release. ([#645](https://github.com/CalcBasis/calcbasis/pull/645))
+- `mechanical/Z-3204` 1.0.0 · added · First release.
 - `mechanical/Z-3301` 1.0.0 · added · First release. ([#637](https://github.com/CalcBasis/calcbasis/pull/637))
 - `mechanical/Z-3303` 1.0.0 · added · First release. ([#637](https://github.com/CalcBasis/calcbasis/pull/637))
 - `mechanical/Z-3305` 1.0.0 · added · First release. ([#637](https://github.com/CalcBasis/calcbasis/pull/637))
@@ -1074,6 +1077,7 @@ A calculation's version changes whenever a result or the accepted input range ca
 - `mechanical/Z-4001` 1.0.0 · added · First release. ([#637](https://github.com/CalcBasis/calcbasis/pull/637))
 - `mechanical/Z-4008` 1.0.0 · added · First release. ([#637](https://github.com/CalcBasis/calcbasis/pull/637))
 - `mechanical/Z-4010` 1.0.0 · added · First release. ([#637](https://github.com/CalcBasis/calcbasis/pull/637))
+- `mechanical/Z-4012` 1.0.0 · added · First release.
 - `mechanical/Z-4103` 1.0.0 · added · First release. ([#637](https://github.com/CalcBasis/calcbasis/pull/637))
 - `mechanical/Z-4105` 1.0.0 · added · First release. ([#645](https://github.com/CalcBasis/calcbasis/pull/645))
 - `mechanical/Z-4107` 1.0.0 · added · First release. ([#645](https://github.com/CalcBasis/calcbasis/pull/645))
@@ -1140,6 +1144,7 @@ A calculation's version changes whenever a result or the accepted input range ca
 - `mechanical/Z-6303` 1.0.0 · added · First release. ([#645](https://github.com/CalcBasis/calcbasis/pull/645))
 - `mechanical/Z-6304` 1.0.0 · added · First release. ([#645](https://github.com/CalcBasis/calcbasis/pull/645))
 - `mechanical/Z-6309` 1.0.0 · added · First release. ([#645](https://github.com/CalcBasis/calcbasis/pull/645))
+- `mechanical/Z-6310` 1.0.0 · added · First release.
 - `mechanical/Z-6401` 1.0.0 · added · First release. ([#637](https://github.com/CalcBasis/calcbasis/pull/637))
 - `mechanical/Z-6404` 1.0.0 · added · First release. ([#637](https://github.com/CalcBasis/calcbasis/pull/637))
 - `mechanical/Z-6405` 1.0.0 · added · First release. ([#645](https://github.com/CalcBasis/calcbasis/pull/645))
@@ -1169,6 +1174,7 @@ A calculation's version changes whenever a result or the accepted input range ca
 - `mechanical/Z-8001` 1.0.0 · added · First release. ([#637](https://github.com/CalcBasis/calcbasis/pull/637))
 - `mechanical/Z-8004` 1.0.0 · added · First release. ([#637](https://github.com/CalcBasis/calcbasis/pull/637))
 - `mechanical/Z-8102` 1.0.0 · added · First release. ([#637](https://github.com/CalcBasis/calcbasis/pull/637))
+- `mechanical/Z-8106` 1.0.0 · added · First release.
 - `mechanical/Z-8108` 1.0.0 · added · First release. ([#637](https://github.com/CalcBasis/calcbasis/pull/637))
 - `mechanical/Z-8206` 1.0.0 · added · First release. ([#637](https://github.com/CalcBasis/calcbasis/pull/637))
 - `mechanical/Z-8207` 1.0.0 · added · First release. ([#637](https://github.com/CalcBasis/calcbasis/pull/637))
@@ -1179,6 +1185,7 @@ A calculation's version changes whenever a result or the accepted input range ca
 - `mechanical/Z-9003` 1.0.0 · added · First release. ([#637](https://github.com/CalcBasis/calcbasis/pull/637))
 - `mechanical/Z-9005` 1.0.0 · added · First release. ([#645](https://github.com/CalcBasis/calcbasis/pull/645))
 - `mechanical/Z-9007` 1.0.0 · added · First release. ([#645](https://github.com/CalcBasis/calcbasis/pull/645))
+- `mechanical/Z-9011` 1.0.0 · added · First release.
 - `mechanical/Z-9012` 1.0.0 · added · First release. ([#645](https://github.com/CalcBasis/calcbasis/pull/645))
 - `mechanical/Z-9101` 1.0.0 · added · First release. ([#645](https://github.com/CalcBasis/calcbasis/pull/645))
 - `mechanical/Z-9102` 1.0.0 · added · First release. ([#645](https://github.com/CalcBasis/calcbasis/pull/645))

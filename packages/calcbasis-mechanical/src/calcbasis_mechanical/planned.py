@@ -8283,6 +8283,90 @@ _PLANNED = (
         keywords=("buffer size", "transfer line", "two machine line", "decoupling", "blocking", "starvation", "availability", "缓冲容量", "缓冲区", "产线平衡", "故障", "在制品", "节拍",),
         related=("mechanical/Y-9201", "mechanical/Y-9202", "mechanical/Y-9203", "mechanical/Y-9004",),
     ),
+    PlannedCalculation(
+        id="mechanical/Z-1002",
+        name="Bulk material data: density, angle of repose and greatest belt inclination",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Loose bulk density, angle of repose, recommended greatest belt inclination and handling class of about 460 bulk materials after IS 8730:2023, with the volume flow for a given mass flow and a check of the conveyor slope."
+        ),
+        methods=("IS 8730:2023, tables 1 to 3",),
+        keywords=("bulk material properties", "bulk density table", "angle of repose", "maximum belt inclination", "material code", "flowability", "abrasiveness", "IS 8730", "散料特性", "松散密度", "堆积密度", "堆积角", "安息角", "最大倾角", "物料特性表", "煤 密度", "矿石 密度",),
+        related=("mechanical/Z-1101", "mechanical/Z-2001", "mechanical/Z-2006", "mechanical/L-1103",),
+    ),
+    PlannedCalculation(
+        id="mechanical/Z-2402",
+        name="Belt conveyor with several slopes, loading and unloading points: tensions and power",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Belt tension at every point of a conveyor with several slopes, feeds and discharges, for the belt as fed, empty, and loaded only where the material hinders or only where it drives, with the take-up tension that prevents slip and sag in all four cases and the greatest pulley power."
+        ),
+        methods=("Balance of each section of the belt in four load cases",),
+        keywords=("undulating belt conveyor", "multi-slope conveyor", "point by point tension", "downhill conveyor", "regenerative conveyor", "several loading points", "extendable conveyor", "多坡段", "逐点张力", "起伏线路", "下运输送机", "多点加料", "多点卸料", "可伸缩输送机", "带式输送机整机计算",),
+        related=("mechanical/Z-2101", "mechanical/Z-3001", "mechanical/Z-2104", "mechanical/Z-2106", "mechanical/Z-3301", "mechanical/Z-3303", "mechanical/Z-3204",),
+    ),
+    PlannedCalculation(
+        id="mechanical/Z-3204",
+        name="Starting and stopping of a long belt conveyor with an elastic belt",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Tension waves in the belt of a long conveyor during a controlled start, a controlled stop or a coasting stop with or without brake, from the waves that run along the carrying and return side: highest and lowest tension with place and time, peak drive force, movement of the take-up and the time until the belt rests."
+        ),
+        methods=("Method of characteristics for the elastic belt",),
+        keywords=("belt conveyor dynamics", "dynamic simulation", "elastic belt", "belt start-up", "emergency stop", "coasting stop", "take-up travel", "low tension", "输送带动力学", "动态分析", "动张力", "起动", "紧急停机", "自由停车", "低张力", "拉紧行程", "多质量弹簧模型",),
+        related=("mechanical/Z-3102", "mechanical/Z-3104", "mechanical/Z-3106", "mechanical/Z-3111", "mechanical/Z-3201", "mechanical/Z-2402",),
+    ),
+    PlannedCalculation(
+        id="mechanical/Z-4012",
+        name="Idler set for a belt width: roller length, mounting and spindle ends",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Dimensions of a carrying or return idler set after IS 8598:2019: roller length, mounting distances, bolt and slot, clearance under the roller, spindle end, tilt, gap and permissible run-out, with the edge distance of the belt and the speed of the roller."
+        ),
+        methods=("IS 8598:2019, tables 1 to 9",),
+        keywords=("idler dimensions", "roller length", "idler frame", "spindle end", "mounting dimensions", "run-out", "IS 8598", "roller diameter", "return idler", "托辊尺寸", "托辊长度", "轴端尺寸", "安装尺寸", "托辊径向跳动", "托辊架", "托辊选型",),
+        related=("mechanical/Z-4001", "mechanical/Z-4008", "mechanical/Z-2007",),
+    ),
+    PlannedCalculation(
+        id="mechanical/Z-6310",
+        name="Twin-strand scraper chain: pretension and uneven load on the strands",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Pretension that keeps a twin-strand scraper chain with fixed shafts taut under load, chain forces at both sprockets with a head and a tail drive, and the share of the load that the shorter strand carries when the strands differ in length."
+        ),
+        methods=("Elastic balance of the chain loop between fixed shafts",),
+        keywords=("armoured face conveyor", "AFC", "twin inboard chain", "double strand chain", "chain pretension", "slack chain", "uneven chain load", "scraper conveyor", "刮板输送机", "双链", "预紧力", "不均载", "链条松弛", "负荷分配", "中双链", "边双链",),
+        related=("mechanical/Z-6301", "mechanical/Z-6304", "mechanical/Z-6303",),
+    ),
+    PlannedCalculation(
+        id="mechanical/Z-8106",
+        name="Dilute pneumatic conveying line, section by section, under pressure or vacuum",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Pressure along a dilute phase conveying line with bends, risers and larger pipes towards the end, with the expansion of the air in every step, for a line that blows into a silo or one that sucks from the open air: pressure at the blower or vacuum pump, air speeds, and flow and power for its selection."
+        ),
+        methods=("Pressure gradient of dilute phase conveying integrated along the pipe",),
+        keywords=("dilute phase conveying", "pressure conveying", "vacuum conveying", "pressure drop along line", "blower selection", "vacuum pump selection", "stepped pipeline", "气力输送", "稀相", "正压输送", "负压输送", "吸送", "逐段压降", "罗茨风机选型", "真空泵选型", "变径管",),
+        related=("mechanical/Z-8001", "mechanical/Z-8004", "mechanical/Z-8102", "mechanical/Z-8108", "mechanical/Z-7105", "mechanical/Z-8303",),
+    ),
+    PlannedCalculation(
+        id="mechanical/Z-9011",
+        name="Stackers and reclaimers: load combinations and allowable stresses",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Governing load case at one point of the steel structure of a stacker, reclaimer or ship loader: the stresses of the single loads are combined for load cases I, II and III 1 to III 9 of ISO 5049-1 in the most unfavourable way and compared with the allowable stresses."
+        ),
+        methods=("ISO 5049-1:1994, table 4 and clause 5.3",),
+        keywords=("ISO 5049-1", "IS 13148", "load combination", "load case", "stacker", "reclaimer", "ship loader", "bucket wheel", "allowable stress", "equivalent stress", "载荷组合", "许用应力", "堆取料机钢结构", "装船机", "斗轮机", "工况组合", "折算应力",),
+        related=("mechanical/Z-9012", "mechanical/Z-9007",),
+    ),
 )  # fmt: skip
 
 for _entry in _PLANNED:
