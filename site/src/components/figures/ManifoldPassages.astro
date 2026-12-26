@@ -1,0 +1,21 @@
+---
+/** Drilled passages in a block. Slots: d, L, Q, dp, Kb. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 230" role="img" aria-label="A block with drilled passages that meet at right angles. Two holes are closed with plugs.">
+  <Defs />
+  <rect x="60" y="30" width="320" height="170" fill="url(#hatch)" stroke="#14232b" stroke-width="1.9" />
+  <path d="M100 30 V146 H290 V64 H380" fill="none" stroke="#14232b" stroke-width="29" />
+  <path d="M100 28 V146 H290 V64 H384" fill="none" stroke="#d6e6ef" stroke-width="25.5" />
+  <line x1="100" y1="4" x2="100" y2="52" stroke="#2f6f8f" stroke-width="2.5" marker-end="url(#ah)" />
+  <line x1="364" y1="64" x2="416" y2="64" stroke="#2f6f8f" stroke-width="2.5" marker-end="url(#ah)" />
+  <path d="M108 132 C108 144 116 146 126 146" fill="none" stroke="#2f6f8f" stroke-width="1.5" />
+  {l.Kb && <><path d="M296 152 L334 176" fill="none" stroke="#3a4a52" stroke-width="1" /></>}
+  {l.d && <><line x1="190" y1="134" x2="190" y2="158" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.L && <><path d="M100 164 V222 M290 164 V222" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="101" y1="214" x2="289" y2="214" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  <g class="sym halo"><Sym s={l.Q} x={112} y={22} /><Sym s={l.Kb} x={340} y={184} /><Sym s={l.d} x={196} y={152} /><Sym s={l.L} x={298} y={220} /></g>
+  <g class="sym load halo"><Sym s={l.dp} x={402} y={96} anchor="middle" /></g>
+</svg>

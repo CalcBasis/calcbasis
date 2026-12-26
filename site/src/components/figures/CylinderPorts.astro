@@ -1,0 +1,26 @@
+---
+/** Cylinder with the flow in its two ports. Slots: D, d, dc, dr, Q, vc, vr, v1. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 220" role="img" aria-label="A cylinder cut open with a port at each end. Oil flows in at one port and out at the other.">
+  <Defs />
+  <rect x="60" y="86" width="100" height="88" fill="#d6e6ef" stroke="#14232b" stroke-width="0.1" /><rect x="180" y="86" width="130" height="88" fill="#eef4f7" stroke="#14232b" stroke-width="0.1" /><rect x="46" y="77" width="278" height="9" fill="url(#hatch)" stroke="#14232b" stroke-width="1.7" /><rect x="46" y="174" width="278" height="9" fill="url(#hatch)" stroke="#14232b" stroke-width="1.7" /><rect x="46" y="86" width="14" height="88" fill="url(#hatch)" stroke="#14232b" stroke-width="1.7" /><rect x="310" y="86" width="14" height="25" fill="url(#hatch)" stroke="#14232b" stroke-width="1.7" /><rect x="310" y="149" width="14" height="25" fill="url(#hatch)" stroke="#14232b" stroke-width="1.7" /><rect x="180" y="111" width="230" height="38" fill="#c6d0d4" stroke="#14232b" stroke-width="1.7" /><rect x="160" y="87" width="20" height="86" fill="#8fa0a8" stroke="#14232b" stroke-width="1.7" />
+  <rect x="82" y="40" width="30" height="40" fill="#ffffff" stroke="#14232b" stroke-width="0.1" />
+  <rect x="83" y="76" width="28" height="14" fill="#d6e6ef" stroke="#14232b" stroke-width="0.1" />
+  <rect x="83" y="40" width="28" height="46" fill="#d6e6ef" stroke="#14232b" stroke-width="0.1" />
+  <path d="M82 40 V86 M112 40 V86" fill="none" stroke="#14232b" stroke-width="1.8" />
+  <rect x="271" y="40" width="22" height="50" fill="#eef4f7" stroke="#14232b" stroke-width="0.1" />
+  <path d="M270 40 V86 M294 40 V86" fill="none" stroke="#14232b" stroke-width="1.8" />
+  <line x1="97" y1="14" x2="97" y2="62" stroke="#2f6f8f" stroke-width="2.5" marker-end="url(#ah)" />
+  <line x1="282" y1="66" x2="282" y2="18" stroke="#2f6f8f" stroke-width="2.5" marker-end="url(#ah)" />
+  {l.vc && <></>}
+  {l.dc && <><line x1="83" y1="72" x2="111" y2="72" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.dr && <><line x1="271" y1="76" x2="293" y2="76" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.D && <><line x1="140" y1="87" x2="140" y2="173" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.d && <><line x1="240" y1="112" x2="240" y2="148" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.v1 && <><line x1="330" y1="96" x2="372" y2="96" stroke="#2f6f8f" stroke-width="2.5" marker-end="url(#ah)" /></>}
+  <g class="sym halo"><Sym s={l.Q} x={106} y={26} /><Sym s={l.vc} x={120} y={60} /><Sym s={l.vr} x={302} y={60} /><Sym s={l.dc} x={76} y={72} anchor="end" /><Sym s={l.dr} x={264} y={76} anchor="end" /><Sym s={l.D} x={134} y={156} anchor="end" /><Sym s={l.d} x={246} y={136} /><Sym s={l.v1} x={378} y={102} /></g>
+</svg>

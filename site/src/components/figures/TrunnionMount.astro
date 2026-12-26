@@ -1,0 +1,28 @@
+---
+/** Cylinder held by a trunnion on each side. Slots: F, dT, b, a, FT, p. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 240" role="img" aria-label="A cylinder barrel seen from its end with a short pin on each side in a bearing.">
+  <Defs />
+  <circle cx="220" cy="120" r="64" fill="#dfe5e7" stroke="#14232b" stroke-width="1.9" />
+  <circle cx="220" cy="120" r="48" fill="#ffffff" stroke="#14232b" stroke-width="1.6" />
+  <circle cx="220" cy="120" r="18" fill="#c6d0d4" stroke="#14232b" stroke-width="1.6" />
+  <rect x="84" y="102" width="72" height="36" fill="#c6d0d4" stroke="#14232b" stroke-width="1.8" />
+  <rect x="284" y="102" width="72" height="36" fill="#c6d0d4" stroke="#14232b" stroke-width="1.8" />
+  
+  <rect x="92" y="138" width="44" height="54" fill="#8fa0a8" stroke="#14232b" stroke-width="1.7" /><rect x="92" y="76" width="44" height="26" fill="#8fa0a8" stroke="#14232b" stroke-width="1.7" />
+  <rect x="304" y="138" width="44" height="54" fill="#8fa0a8" stroke="#14232b" stroke-width="1.7" /><rect x="304" y="76" width="44" height="26" fill="#8fa0a8" stroke="#14232b" stroke-width="1.7" />
+  <path d="M70 192 H370" fill="none" stroke="#14232b" stroke-width="2" /><rect x="70" y="192" width="300" height="8" fill="url(#hatch)" />
+  <line x1="220" y1="14" x2="220" y2="52" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" />
+  <line x1="114" y1="232" x2="114" y2="204" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" />
+  <line x1="326" y1="232" x2="326" y2="204" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" />
+  {l.dT && <><path d="M360 102 H404 M360 138 H404" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="396" y1="103" x2="396" y2="137" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.b && <><path d="M304 72 V44 M348 72 V44" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="305" y1="52" x2="347" y2="52" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.a && <></>}
+  
+  <g class="sym halo"><Sym s={l.dT} x={402} y={126} /><Sym s={l.b} x={326} y={46} anchor="middle" /></g>
+  <g class="sym load halo"><Sym s={l.F} x={228} y={30} /><Sym s={l.FT} x={122} y={226} /></g>
+</svg>

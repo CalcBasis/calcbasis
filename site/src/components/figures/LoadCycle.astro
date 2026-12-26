@@ -1,0 +1,24 @@
+---
+/** Force and speed of a cylinder over one cycle. Slots: F, Q, t, s, D. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 262" role="img" aria-label="A bar diagram of the force in four phases of a cycle, and below it the flow in the same phases.">
+  <Defs />
+  <path d="M50 116 H420 M60 126 V14" fill="none" stroke="#3a4a52" stroke-width="1" />
+  <rect x="60" y="86" width="70" height="30" fill="#f3c9b8" stroke="#14232b" stroke-width="1.6" />
+  <rect x="130" y="32" width="110" height="84" fill="#f3c9b8" stroke="#14232b" stroke-width="1.6" />
+  <rect x="240" y="58" width="50" height="58" fill="#f3c9b8" stroke="#14232b" stroke-width="1.6" />
+  <rect x="290" y="96" width="100" height="20" fill="#f3c9b8" stroke="#14232b" stroke-width="1.6" />
+  <path d="M50 226 H420 M60 236 V134" fill="none" stroke="#3a4a52" stroke-width="1" />
+  <rect x="60" y="150" width="70" height="76" fill="#d6e6ef" stroke="#14232b" stroke-width="1.6" />
+  <rect x="130" y="200" width="110" height="26" fill="#d6e6ef" stroke="#14232b" stroke-width="1.6" />
+  <rect x="240" y="188" width="50" height="38" fill="#d6e6ef" stroke="#14232b" stroke-width="1.6" />
+  <rect x="290" y="156" width="100" height="70" fill="#d6e6ef" stroke="#14232b" stroke-width="1.6" />
+  {l.t && <><path d="M130 226 V248 M240 226 V248" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="131" y1="242" x2="239" y2="242" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  <g class="sym halo"><Sym s={l.Q} x={56} y={144} anchor="end" /><Sym s={l.t} x={252} y={247} /></g>
+  <g class="sym load halo"><Sym s={l.F} x={50} y={28} anchor="end" /></g>
+  <g class="note"><text x="400" y="244" text-anchor="middle">time</text></g>
+</svg>

@@ -1,0 +1,25 @@
+---
+/** Rod heater in an oil tank. Slots: d, l, To, Tw, q, h, P. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 220" role="img" aria-label="Two heating rods reach into the oil of a tank from the side. Heat leaves over their surface.">
+  <Defs />
+  <rect x="90" y="56" width="310" height="134" fill="#d6e6ef" stroke="#14232b" stroke-width="0.1" /><path d="M90 30 V190 H400 V30" fill="none" stroke="#14232b" stroke-width="2.2" /><path d="M90 56 H400" fill="none" stroke="#3a4a52" stroke-width="1" />
+  <rect x="74" y="86" width="16" height="70" fill="#8fa0a8" stroke="#14232b" stroke-width="1.8" />
+  <rect x="90" y="98" width="210" height="14" fill="#f3c9b8" stroke="#14232b" stroke-width="1.8" />
+  <rect x="90" y="130" width="210" height="14" fill="#f3c9b8" stroke="#14232b" stroke-width="1.8" />
+  <path d="M74 105 H40 M74 137 H40" fill="none" stroke="#14232b" stroke-width="2.4" />
+  <line x1="140" y1="94" x2="140" y2="72" stroke="#b93a0a" stroke-width="1.6" marker-end="url(#af)" />
+  <line x1="190" y1="94" x2="190" y2="72" stroke="#b93a0a" stroke-width="1.6" marker-end="url(#af)" />
+  <line x1="240" y1="94" x2="240" y2="72" stroke="#b93a0a" stroke-width="1.6" marker-end="url(#af)" />
+  <line x1="140" y1="148" x2="140" y2="168" stroke="#b93a0a" stroke-width="1.6" marker-end="url(#af)" />
+  <line x1="190" y1="148" x2="190" y2="168" stroke="#b93a0a" stroke-width="1.6" marker-end="url(#af)" />
+  <line x1="240" y1="148" x2="240" y2="168" stroke="#b93a0a" stroke-width="1.6" marker-end="url(#af)" />
+  {l.d && <><path d="M304 130 H350 M304 144 H350" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="342" y1="112" x2="342" y2="129" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /><line x1="342" y1="162" x2="342" y2="145" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /></>}
+  {l.l && <><path d="M90 194 V214 M300 150 V214" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="91" y1="208" x2="299" y2="208" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  <g class="sym halo"><Sym s={l.To} x={350} y={90} anchor="middle" /><Sym s={l.d} x={350} y={142} /><Sym s={l.l} x={306} y={212} /></g>
+  <g class="sym load halo"><Sym s={l.q} x={252} y={80} /></g>
+</svg>

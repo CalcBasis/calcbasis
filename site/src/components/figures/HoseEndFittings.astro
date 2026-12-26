@@ -1,0 +1,24 @@
+---
+/** Hose with narrow end fittings. Slots: d, di, L, li, Q, dp. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 200" role="img" aria-label="A hose cut along its axis. The bore of the fittings at both ends is narrower than the hose.">
+  <Defs />
+  <rect x="90" y="50" width="260" height="16" fill="#4d5b62" stroke="#14232b" stroke-width="1.7" />
+  <rect x="90" y="114" width="260" height="16" fill="#4d5b62" stroke="#14232b" stroke-width="1.7" />
+  <rect x="90" y="66" width="260" height="48" fill="#d6e6ef" stroke="#14232b" stroke-width="0.1" />
+  <rect x="50" y="66" width="70" height="12" fill="#c6d0d4" stroke="#14232b" stroke-width="1.6" /><rect x="50" y="102" width="70" height="12" fill="#c6d0d4" stroke="#14232b" stroke-width="1.6" />
+  <rect x="320" y="66" width="70" height="12" fill="#c6d0d4" stroke="#14232b" stroke-width="1.6" /><rect x="320" y="102" width="70" height="12" fill="#c6d0d4" stroke="#14232b" stroke-width="1.6" />
+  <rect x="50" y="78" width="340" height="24" fill="#d6e6ef" stroke="#14232b" stroke-width="0.1" />
+  <line x1="10" y1="90" x2="48" y2="90" stroke="#2f6f8f" stroke-width="2.5" marker-end="url(#ah)" />
+  <line x1="180" y1="90" x2="250" y2="90" stroke="#2f6f8f" stroke-width="2.5" marker-end="url(#ah)" />
+  {l.d && <><line x1="280" y1="67" x2="280" y2="113" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.di && <><path d="M394 78 H424 M394 102 H424" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="416" y1="58" x2="416" y2="77" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /><line x1="416" y1="122" x2="416" y2="103" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /></>}
+  {l.L && <><path d="M120 134 V176 M320 134 V176" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="121" y1="168" x2="319" y2="168" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.li && <><path d="M50 118 V176 M120 134 V176" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="51" y1="168" x2="119" y2="168" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  <g class="sym halo"><Sym s={l.Q} x={26} y={80} anchor="middle" /><Sym s={l.d} x={286} y={96} /><Sym s={l.di} x={412} y={140} anchor="middle" /><Sym s={l.L} x={220} y={162} anchor="middle" /><Sym s={l.li} x={85} y={162} anchor="middle" /></g>
+  <g class="sym load halo"><Sym s={l.dp} x={220} y={40} anchor="middle" /></g>
+</svg>

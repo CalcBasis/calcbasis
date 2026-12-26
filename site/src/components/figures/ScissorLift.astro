@@ -1,0 +1,38 @@
+---
+/** Lifting table on crossed arms with a cylinder. Slots: m, L, h, th, F, a, b, l. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 300" role="img" aria-label="A platform on two pairs of crossed arms. A slanted cylinder pushes the arms up.">
+  <Defs />
+  <rect x="70" y="40" width="260" height="14" fill="#c6d0d4" stroke="#14232b" stroke-width="1.8" />
+  <rect x="60" y="264" width="280" height="10" fill="#c6d0d4" stroke="#14232b" stroke-width="1.8" />
+  <path d="M40 274 H370" fill="none" stroke="#14232b" stroke-width="2" /><rect x="40" y="274" width="330" height="8" fill="url(#hatch)" />
+  <path d="M90 254 L310 156" fill="none" stroke="#14232b" stroke-width="9" /><path d="M90 254 L310 156" fill="none" stroke="#c6d0d4" stroke-width="5.6" />
+  <path d="M310 254 L90 156" fill="none" stroke="#14232b" stroke-width="9" /><path d="M310 254 L90 156" fill="none" stroke="#c6d0d4" stroke-width="5.6" />
+  <path d="M90 156 L310 62" fill="none" stroke="#14232b" stroke-width="9" /><path d="M90 156 L310 62" fill="none" stroke="#c6d0d4" stroke-width="5.6" />
+  <path d="M310 156 L90 62" fill="none" stroke="#14232b" stroke-width="9" /><path d="M310 156 L90 62" fill="none" stroke="#c6d0d4" stroke-width="5.6" />
+  <circle cx="90" cy="254" r="5" fill="#ffffff" stroke="#14232b" stroke-width="1.5" />
+  <circle cx="90" cy="156" r="5" fill="#ffffff" stroke="#14232b" stroke-width="1.5" />
+  <circle cx="90" cy="62" r="5" fill="#ffffff" stroke="#14232b" stroke-width="1.5" />
+  <circle cx="310" cy="254" r="5" fill="#ffffff" stroke="#14232b" stroke-width="1.5" />
+  <circle cx="310" cy="156" r="5" fill="#ffffff" stroke="#14232b" stroke-width="1.5" />
+  <circle cx="310" cy="62" r="5" fill="#ffffff" stroke="#14232b" stroke-width="1.5" />
+  <circle cx="200" cy="205" r="5" fill="#ffffff" stroke="#14232b" stroke-width="1.5" />
+  <circle cx="200" cy="109" r="5" fill="#ffffff" stroke="#14232b" stroke-width="1.5" />
+  <path d="M150 254 L205 214" fill="none" stroke="#14232b" stroke-width="13" />
+  <path d="M150 254 L205 214" fill="none" stroke="#f3c9b8" stroke-width="9.6" />
+  <path d="M205 214 L256 180" fill="none" stroke="#14232b" stroke-width="5" />
+  <circle cx="150" cy="254" r="5" fill="#ffffff" stroke="#14232b" stroke-width="1.4" />
+  <circle cx="256" cy="180" r="5" fill="#ffffff" stroke="#14232b" stroke-width="1.4" />
+  {l.W && <><line x1="200" y1="6" x2="200" y2="38" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /></>}
+  {l.h && <><path d="M318 62 H396 M318 254 H396" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="388" y1="63" x2="388" y2="253" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.L && <></>}
+  {l.L && <></>}
+  {l.th && <><path d="M136 254 A46 46 0 0 0 132 235.3" fill="none" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /><path d="M96 254 H146" fill="none" stroke="#3a4a52" stroke-width="1" stroke-dasharray="5 3" /></>}
+  {l.F && <></>}
+  <g class="sym halo"><Sym s={l.h} x={394} y={164} /><Sym s={l.th} x={140} y={246} /></g>
+  <g class="sym load halo"><Sym s={l.W} x={208} y={26} /><Sym s={l.F} x={212} y={240} /></g>
+</svg>

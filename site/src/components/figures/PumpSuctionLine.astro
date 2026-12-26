@@ -1,0 +1,23 @@
+---
+/** Pump that draws oil from a tank through a suction line. Slots: h, d, L, ps, Q, pt. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 240" role="img" aria-label="A tank with a pump beside it. The oil level is above the pump by h.">
+  <Defs />
+  <rect x="40" y="76" width="150" height="124" fill="#d6e6ef" stroke="#14232b" stroke-width="0.1" /><path d="M40 40 V200 H190 V40" fill="none" stroke="#14232b" stroke-width="2.2" /><path d="M40 76 H190" fill="none" stroke="#3a4a52" stroke-width="1" />
+  <path d="M190 170 H330" fill="none" stroke="#14232b" stroke-width="20" />
+  <path d="M186 170 H332" fill="none" stroke="#d6e6ef" stroke-width="16.4" />
+  <circle cx="350" cy="170" r="24" fill="#ffffff" stroke="#14232b" stroke-width="1.9" />
+  <path d="M350 150 L341 164 L359 164 Z" fill="#14232b" stroke="#14232b" stroke-width="1" />
+  <path d="M350 146 V60" fill="none" stroke="#14232b" stroke-width="2.6" />
+  <line x1="350" y1="96" x2="350" y2="56" stroke="#2f6f8f" stroke-width="2.5" marker-end="url(#ah)" />
+  <line x1="226" y1="170" x2="276" y2="170" stroke="#2f6f8f" stroke-width="2.5" marker-end="url(#ah)" />
+  <path d="M318 194 V180" fill="none" stroke="#3a4a52" stroke-width="1" />
+  {l.h && <><path d="M194 76 H424 M378 170 H424" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="416" y1="77" x2="416" y2="169" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.d && <><path d="M210 160 H210" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="206" y1="138" x2="206" y2="161" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /><line x1="206" y1="202" x2="206" y2="179" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /></>}
+  <g class="sym halo"><Sym s={l.Q} x={250} y={152} anchor="middle" /><Sym s={l.h} x={410} y={128} anchor="end" /><Sym s={l.d} x={212} y={200} /></g>
+  <g class="sym load halo"><Sym s={l.ps} x={318} y={208} anchor="middle" /><Sym s={l.pt} x={116} y={62} anchor="middle" /></g>
+</svg>

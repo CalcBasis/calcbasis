@@ -1,0 +1,24 @@
+---
+/** Rod pushed beside its middle line. Slots: F, e, lK, w0, y, d. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 450 200" role="img" aria-label="A bowed rod between two hinges. The push acts a little beside the middle line.">
+  <Defs />
+  <path d="M40 96 H410" fill="none" stroke="#3a4a52" stroke-width="1" stroke-dasharray="8 3 2 3" />
+  <path d="M50 90 Q225 40 400 90 L400 102 Q225 52 50 102 Z" fill="#c6d0d4" stroke="#14232b" stroke-width="1.8" />
+  <path d="M50 96 Q225 72 400 96" fill="none" stroke="#3a4a52" stroke-width="1" stroke-dasharray="5 3" />
+  <line x1="8" y1="118" x2="44" y2="118" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" />
+  <line x1="442" y1="118" x2="406" y2="118" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" />
+  <rect x="44" y="86" width="6" height="38" fill="#8fa0a8" stroke="#14232b" stroke-width="1.4" />
+  <rect x="400" y="86" width="6" height="38" fill="#8fa0a8" stroke="#14232b" stroke-width="1.4" />
+  {l.e && <><path d="M60 118 H96" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="84" y1="78" x2="84" y2="95" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /><line x1="84" y1="138" x2="84" y2="119" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /></>}
+  {l.lK && <><path d="M47 128 V182 M403 128 V182" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="48" y1="174" x2="402" y2="174" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.w0 && <></>}
+  {l.y && <><line x1="225" y1="122" x2="225" y2="97" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /><line x1="225" y1="34" x2="225" y2="64" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /></>}
+  {l.d && <><path d="M330 74 L350 42" fill="none" stroke="#3a4a52" stroke-width="1" /></>}
+  <g class="sym halo"><Sym s={l.e} x={92} y={138} /><Sym s={l.lK} x={225} y={168} anchor="middle" /><Sym s={l.y} x={234} y={118} /><Sym s={l.d} x={354} y={40} /></g>
+  <g class="sym load halo"><Sym s={l.F} x={22} y={108} anchor="middle" /></g>
+</svg>

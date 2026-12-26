@@ -1,0 +1,22 @@
+---
+/** Bent tube and its section. Slots: Da, t, R, p, tb. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 230" role="img" aria-label="A tube bent by a quarter turn. The wall on the outside of the bend is thinner.">
+  <Defs />
+  <path d="M40 40 H140 A110 110 0 0 1 250 150 V210 H238 V150 A98 98 0 0 0 140 52 H40 Z" fill="url(#hatch)" stroke="#14232b" stroke-width="1.7" />
+  <path d="M40 92 H140 A58 58 0 0 1 198 150 V210 H183 V150 A43 43 0 0 0 140 107 H40 Z" fill="url(#hatch)" stroke="#14232b" stroke-width="1.7" />
+  <path d="M40 52 H140 A98 98 0 0 1 238 150 V210 H198 V150 A58 58 0 0 0 140 92 H40 Z" fill="#f6d9c9" stroke="#14232b" stroke-width="0.5" />
+  <path d="M140 107 V150 H183" fill="none" stroke="#3a4a52" stroke-width="1" />
+  {l.R && <><line x1="140" y1="150" x2="193" y2="97" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /></>}
+  {l.tb && <><path d="M214 76 L262 44" fill="none" stroke="#3a4a52" stroke-width="1" /></>}
+  <circle cx="350" cy="130" r="54" fill="url(#hatch)" stroke="#14232b" stroke-width="1.8" />
+  <circle cx="350" cy="130" r="40" fill="#f6d9c9" stroke="#14232b" stroke-width="1.8" />
+  {l.Da && <><path d="M296 134 V212 M404 134 V212" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="297" y1="204" x2="403" y2="204" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.t && <><path d="M394 104 L418 76" fill="none" stroke="#3a4a52" stroke-width="1" /></>}
+  <g class="sym halo"><Sym s={l.R} x={146} y={122} /><Sym s={l.tb} x={266} y={44} /><Sym s={l.Da} x={350} y={198} anchor="middle" /><Sym s={l.t} x={418} y={70} /></g>
+  <g class="sym load halo"><Sym s={l.p} x={70} y={78} anchor="middle" /></g>
+</svg>

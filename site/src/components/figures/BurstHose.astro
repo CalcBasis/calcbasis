@@ -1,0 +1,18 @@
+---
+/** Torn hose that whips, with its jet. Slots: p, d, v, F, d0. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 200" role="img" aria-label="A hose held at one end is torn. The jet pushes the free end back, and it whips.">
+  <Defs />
+  <rect x="30" y="84" width="40" height="40" fill="#8fa0a8" stroke="#14232b" stroke-width="1.8" />
+  <path d="M70 104 C150 104 170 60 230 60 S290 90 330 90" fill="none" stroke="#14232b" stroke-width="23" />
+  <path d="M70 104 C150 104 170 60 230 60 S290 90 330 90" fill="none" stroke="#4d5b62" stroke-width="19.4" />
+  <path d="M340 84 L410 62 M342 90 H420 M340 96 L410 118" fill="none" stroke="#2f6f8f" stroke-width="1.8" stroke-dasharray="6 4" />
+  {l.F && <><line x1="322" y1="120" x2="262" y2="120" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /></>}
+  {l.d && <><path d="M326 82 L306 40" fill="none" stroke="#3a4a52" stroke-width="1" /></>}
+  <g class="sym halo"><Sym s={l.v} x={414} y={54} /><Sym s={l.d} x={304} y={36} anchor="middle" /></g>
+  <g class="sym load halo"><Sym s={l.F} x={252} y={126} anchor="end" /><Sym s={l.p} x={50} y={76} anchor="middle" /></g>
+</svg>

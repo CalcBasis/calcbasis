@@ -1,0 +1,19 @@
+---
+/** Position of an axis that stops a little beside the wanted place. Slots: e, v. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 170" role="img" aria-label="A slide on a rail stands a little beside its wanted place.">
+  <Defs />
+  <rect x="30" y="100" width="380" height="16" fill="#c6d0d4" stroke="#14232b" stroke-width="1.8" />
+  <rect x="150" y="60" width="110" height="40" fill="#8fa0a8" stroke="#14232b" stroke-width="1.8" />
+  <rect x="30" y="72" width="120" height="14" fill="#c6d0d4" stroke="#14232b" stroke-width="1.7" />
+  <path d="M220 26 V136" fill="none" stroke="#3a4a52" stroke-width="1" stroke-dasharray="5 3" />
+  <path d="M205 40 V136" fill="none" stroke="#3a4a52" stroke-width="1" />
+  {l.e && <><line x1="186" y1="150" x2="204" y2="150" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /><line x1="238" y1="150" x2="221" y2="150" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /><path d="M205 130 V158 M220 130 V158" fill="none" stroke="#3a4a52" stroke-width="1" /></>}
+  {l.v && <><line x1="290" y1="80" x2="340" y2="80" stroke="#2f6f8f" stroke-width="2.5" marker-end="url(#ah)" /></>}
+  <g class="sym halo"><Sym s={l.e} x={244} y={156} /><Sym s={l.v} x={348} y={86} /></g>
+  <g class="note"><text x="228" y="34">wanted</text></g>
+</svg>

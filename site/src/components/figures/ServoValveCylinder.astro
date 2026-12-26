@@ -1,0 +1,44 @@
+---
+/** Four-way spool valve that drives a cylinder. Slots: x, ps, pT, pL, p1, p2, QL, D, d, FL, v. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 445 300" role="img" aria-label="A spool valve above a cylinder. The spool is moved to the left, so oil flows into the left side of the cylinder and out of the right side.">
+  <Defs />
+  <rect x="100" y="40" width="240" height="20" fill="url(#hatch)" stroke="#14232b" stroke-width="1.7" />
+  <rect x="100" y="104" width="240" height="20" fill="url(#hatch)" stroke="#14232b" stroke-width="1.7" />
+  <rect x="100" y="60" width="240" height="44" fill="#d6e6ef" stroke="#14232b" stroke-width="0.1" />
+  <rect x="205" y="14" width="30" height="48" fill="#f6d9c9" stroke="#14232b" stroke-width="0.1" />
+  <path d="M205 14 V60 M235 14 V60" fill="none" stroke="#14232b" stroke-width="1.7" />
+  <rect x="172" y="60" width="100" height="44" fill="#f6d9c9" stroke="#14232b" stroke-width="0.1" />
+  <path d="M150 103 H176 V172 H104 V190 H84 V146 H150 Z" fill="#f6d9c9" stroke="#14232b" stroke-width="0.1" />
+  <path d="M264 103 H290 V146 H336 V190 H316 V172 H264 Z" fill="#d6e6ef" stroke="#14232b" stroke-width="0.1" />
+  <path d="M150 104 V146 H84 V190 M176 104 V172 H104 V190 M264 104 V172 H316 V190 M290 104 V146 H336 V190" fill="none" stroke="#14232b" stroke-width="1.7" />
+  <rect x="70" y="74" width="300" height="16" fill="#c6d0d4" stroke="#14232b" stroke-width="1.6" />
+  <rect x="132" y="61" width="30" height="42" fill="#c6d0d4" stroke="#14232b" stroke-width="1.7" />
+  <rect x="246" y="61" width="30" height="42" fill="#c6d0d4" stroke="#14232b" stroke-width="1.7" />
+  {l.x && <><path d="M162 58 V30 M176 58 V30" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="144" y1="34" x2="161" y2="34" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /><line x1="192" y1="34" x2="177" y2="34" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /></>}
+  <line x1="220" y1="16" x2="220" y2="44" stroke="#2f6f8f" stroke-width="2.5" marker-end="url(#ah)" />
+  {l.pT && <></>}
+  <line x1="94" y1="166" x2="94" y2="184" stroke="#2f6f8f" stroke-width="2.5" marker-end="url(#ah)" />
+  <line x1="326" y1="184" x2="326" y2="158" stroke="#2f6f8f" stroke-width="2.5" marker-end="url(#ah)" />
+  <rect x="60" y="190" width="300" height="10" fill="url(#hatch)" stroke="#14232b" stroke-width="1.7" />
+  <rect x="60" y="264" width="300" height="10" fill="url(#hatch)" stroke="#14232b" stroke-width="1.7" />
+  <rect x="60" y="200" width="12" height="64" fill="url(#hatch)" stroke="#14232b" stroke-width="1.7" />
+  <rect x="348" y="200" width="12" height="24" fill="url(#hatch)" stroke="#14232b" stroke-width="1.7" />
+  <rect x="348" y="240" width="12" height="24" fill="url(#hatch)" stroke="#14232b" stroke-width="1.7" />
+  <rect x="72" y="200" width="110" height="64" fill="#f6d9c9" stroke="#14232b" stroke-width="0.1" />
+  <rect x="202" y="200" width="146" height="64" fill="#d6e6ef" stroke="#14232b" stroke-width="0.1" />
+  <rect x="84" y="188" width="20" height="14" fill="#f6d9c9" stroke="#14232b" stroke-width="0.1" />
+  <rect x="316" y="188" width="20" height="14" fill="#d6e6ef" stroke="#14232b" stroke-width="0.1" />
+  <rect x="202" y="224" width="200" height="16" fill="#c6d0d4" stroke="#14232b" stroke-width="1.6" />
+  <rect x="182" y="201" width="20" height="62" fill="#8fa0a8" stroke="#14232b" stroke-width="1.7" />
+  {l.FL && <><line x1="436" y1="232" x2="406" y2="232" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /></>}
+  {l.v && <><line x1="376" y1="206" x2="410" y2="206" stroke="#2f6f8f" stroke-width="2.5" marker-end="url(#ah)" /></>}
+  {l.D && <><line x1="116" y1="201" x2="116" y2="263" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.d && <><path d="M250 232 L268 254" fill="none" stroke="#3a4a52" stroke-width="1" /></>}
+  <g class="sym halo"><Sym s={l.x} x={138} y={40} anchor="end" /><Sym s={l.v} x={380} y={196} /><Sym s={l.D} x={110} y={250} anchor="end" /><Sym s={l.d} x={272} y={260} /><Sym s={l.QL} x={116} y={138} anchor="middle" /></g>
+  <g class="sym load halo"><Sym s={l.ps} x={244} y={24} /><Sym s={l.p1} x={150} y={238} anchor="middle" /><Sym s={l.p2} x={290} y={218} anchor="middle" /><Sym s={l.FL} x={424} y={222} anchor="middle" /></g>
+</svg>

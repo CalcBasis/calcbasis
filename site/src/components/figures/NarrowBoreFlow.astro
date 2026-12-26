@@ -1,0 +1,23 @@
+---
+/** Oil flowing through a narrow bore. Slots: d, L, dp, Q, v. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 200" role="img" aria-label="Oil flows from a wide room through a narrow bore into another wide room. The speed is highest in the middle of the bore.">
+  <Defs />
+  <rect x="20" y="40" width="400" height="110" fill="#d6e6ef" stroke="#14232b" stroke-width="0.1" />
+  <rect x="100" y="40" width="240" height="40" fill="url(#hatch)" stroke="#14232b" stroke-width="1.8" />
+  <rect x="100" y="110" width="240" height="40" fill="url(#hatch)" stroke="#14232b" stroke-width="1.8" />
+  <path d="M20 40 H100 M340 40 H420 M20 150 H100 M340 150 H420" fill="none" stroke="#14232b" stroke-width="1.8" />
+  <line x1="30" y1="95" x2="84" y2="95" stroke="#2f6f8f" stroke-width="2.5" marker-end="url(#ah)" />
+  <path d="M190 81 Q236 95 190 109" fill="none" stroke="#2f6f8f" stroke-width="1.4" />
+  <line x1="190" y1="88" x2="208" y2="88" stroke="#2f6f8f" stroke-width="1.4" marker-end="url(#ah)" />
+  <line x1="190" y1="95" x2="214" y2="95" stroke="#2f6f8f" stroke-width="1.4" marker-end="url(#ah)" />
+  <line x1="190" y1="102" x2="208" y2="102" stroke="#2f6f8f" stroke-width="1.4" marker-end="url(#ah)" />
+  {l.d && <><line x1="140" y1="81" x2="140" y2="109" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.L && <><path d="M100 154 V186 M340 154 V186" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="101" y1="178" x2="339" y2="178" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  <g class="sym halo"><Sym s={l.Q} x={52} y={86} anchor="middle" /><Sym s={l.v} x={226} y={92} /><Sym s={l.d} x={146} y={100} /><Sym s={l.L} x={220} y={172} anchor="middle" /></g>
+  <g class="sym load halo"><Sym s={l.dp} x={378} y={100} anchor="middle" /></g>
+</svg>

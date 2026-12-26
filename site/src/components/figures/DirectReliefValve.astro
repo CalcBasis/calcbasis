@@ -1,0 +1,35 @@
+---
+/** Spring-loaded poppet valve cut open. Slots: ds, h, c, x0, po, pb, Q, ph, m, V. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 220" role="img" aria-label="A cone pressed on its seat by a spring. The pressure from the left lifts the cone and the oil flows out below.">
+  <Defs />
+  <rect x="110" y="30" width="20" height="50" fill="url(#hatch)" stroke="#14232b" stroke-width="1.7" />
+  <rect x="110" y="120" width="20" height="50" fill="url(#hatch)" stroke="#14232b" stroke-width="1.7" />
+  <rect x="20" y="80" width="110" height="40" fill="#f6d9c9" stroke="#14232b" stroke-width="0.1" />
+  <path d="M20 80 H110 M20 120 H110" fill="none" stroke="#14232b" stroke-width="1.8" />
+  <rect x="130" y="30" width="270" height="14" fill="url(#hatch)" stroke="#14232b" stroke-width="1.7" />
+  <rect x="130" y="156" width="60" height="14" fill="url(#hatch)" stroke="#14232b" stroke-width="1.7" />
+  <rect x="232" y="156" width="168" height="14" fill="url(#hatch)" stroke="#14232b" stroke-width="1.7" />
+  <rect x="386" y="44" width="14" height="112" fill="url(#hatch)" stroke="#14232b" stroke-width="1.7" />
+  <rect x="130" y="44" width="116" height="112" fill="#d6e6ef" stroke="#14232b" stroke-width="0.1" />
+  <rect x="190" y="156" width="42" height="44" fill="#d6e6ef" stroke="#14232b" stroke-width="0.1" />
+  <path d="M190 156 V200 M232 156 V200" fill="none" stroke="#14232b" stroke-width="1.7" />
+  <path d="M122 100 L168 72 L200 72 L200 128 L168 128 Z" fill="#c6d0d4" stroke="#14232b" stroke-width="1.8" />
+  <rect x="200" y="60" width="12" height="80" fill="#c6d0d4" stroke="#14232b" stroke-width="1.8" />
+  <path d="M212 100 L217.3 76 L228 124 L238.7 76 L249.3 124 L260 76 L270.7 124 L281.3 76 L292 124 L302.7 76 L313.3 124 L324 76 L334.7 124 L340 100" fill="none" stroke="#14232b" stroke-width="1.8" />
+  <rect x="340" y="64" width="16" height="72" fill="#c6d0d4" stroke="#14232b" stroke-width="1.7" />
+  <rect x="356" y="90" width="56" height="20" fill="#8fa0a8" stroke="#14232b" stroke-width="1.7" />
+  <line x1="44" y1="100" x2="100" y2="100" stroke="#2f6f8f" stroke-width="2.5" marker-end="url(#ah)" />
+  <line x1="211" y1="164" x2="211" y2="212" stroke="#2f6f8f" stroke-width="2.5" marker-end="url(#ah)" />
+  {l.ds && <><line x1="88" y1="81" x2="88" y2="119" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.Q && <></>}
+  {l.pb && <></>}
+  {l.x0 && <></>}
+  {l.h && <></>}
+  <g class="sym halo"><Sym s={l.ds} x={82} y={136} anchor="middle" /><Sym s={l.Q} x={222} y={214} /><Sym s={l.c} x={276} y={68} anchor="middle" /></g>
+  <g class="sym load halo"><Sym s={l.po} x={60} y={64} anchor="middle" /><Sym s={l.pb} x={150} y={150} anchor="middle" /></g>
+</svg>

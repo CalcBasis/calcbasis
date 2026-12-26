@@ -1,0 +1,39 @@
+---
+/** Two vane pumps from the side. Slots: D, e, R, r, s, b, Q, h. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 240" role="img" aria-label="Left, a rotor with vanes that sits off centre in a round ring. Right, a rotor in an oval ring.">
+  <Defs />
+  <circle cx="116" cy="110" r="86" fill="#ffffff" stroke="#14232b" stroke-width="2" />
+  <circle cx="100" cy="110" r="62" fill="#c6d0d4" stroke="#14232b" stroke-width="1.8" />
+  <line x1="137.6" y1="123.7" x2="194.8" y2="144.5" stroke="#14232b" stroke-width="5" />
+  <line x1="116.9" y1="146.3" x2="138.7" y2="193" stroke="#14232b" stroke-width="5" />
+  <line x1="86.3" y1="147.6" x2="72.9" y2="184.4" stroke="#14232b" stroke-width="5" />
+  <line x1="63.7" y1="126.9" x2="35.4" y2="140.1" stroke="#14232b" stroke-width="5" />
+  <line x1="62.4" y1="96.3" x2="33.5" y2="85.8" stroke="#14232b" stroke-width="5" />
+  <line x1="83.1" y1="73.7" x2="67" y2="39.3" stroke="#14232b" stroke-width="5" />
+  <line x1="113.7" y1="72.4" x2="130.8" y2="25.3" stroke="#14232b" stroke-width="5" />
+  <line x1="136.3" y1="93.1" x2="190.8" y2="67.6" stroke="#14232b" stroke-width="5" />
+  <circle cx="100" cy="110" r="10" fill="#ffffff" stroke="#14232b" stroke-width="1.6" />
+  <path d="M10 110 H214 M100 80 V212 M116 90 V212" fill="none" stroke="#3a4a52" stroke-width="1" />
+  {l.e && <><line x1="84" y1="206" x2="99" y2="206" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /><line x1="134" y1="206" x2="117" y2="206" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /></>}
+  {l.D && <><path d="M30 114 V236 M202 114 V236" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="31" y1="230" x2="201" y2="230" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  <ellipse cx="330" cy="110" rx="92" ry="66" fill="#ffffff" stroke="#14232b" stroke-width="2" />
+  <circle cx="330" cy="110" r="62" fill="#c6d0d4" stroke="#14232b" stroke-width="1.8" />
+  <line x1="367.1" y1="125" x2="410.2" y2="142.4" stroke="#14232b" stroke-width="5" />
+  <line x1="345.6" y1="146.8" x2="356.8" y2="173.1" stroke="#14232b" stroke-width="5" />
+  <line x1="315" y1="147.1" x2="304.4" y2="173.4" stroke="#14232b" stroke-width="5" />
+  <line x1="293.2" y1="125.6" x2="250.8" y2="143.6" stroke="#14232b" stroke-width="5" />
+  <line x1="292.9" y1="95" x2="249.8" y2="77.6" stroke="#14232b" stroke-width="5" />
+  <line x1="314.4" y1="73.2" x2="303.2" y2="46.9" stroke="#14232b" stroke-width="5" />
+  <line x1="345" y1="72.9" x2="355.6" y2="46.6" stroke="#14232b" stroke-width="5" />
+  <line x1="366.8" y1="94.4" x2="409.2" y2="76.4" stroke="#14232b" stroke-width="5" />
+  <circle cx="330" cy="110" r="10" fill="#ffffff" stroke="#14232b" stroke-width="1.6" />
+  {l.R && <><line x1="330" y1="110" x2="421" y2="110" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /></>}
+  {l.r && <><line x1="330" y1="110" x2="330" y2="45" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /></>}
+  <path d="M310.9 121 A22 22 0 0 1 326.2 88.3" fill="none" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" />
+  <g class="sym halo"><Sym s={l.e} x={140} y={212} /><Sym s={l.D} x={66} y={224} /><Sym s={l.R} x={408} y={104} anchor="middle" /><Sym s={l.r} x={336} y={74} /></g>
+</svg>

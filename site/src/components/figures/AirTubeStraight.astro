@@ -1,0 +1,19 @@
+---
+/** Straight air tube between two fittings. Slots: d, L, p1, p2, Q, pc. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 170" role="img" aria-label="A straight tube for air or vacuum with a fitting at each end.">
+  <Defs />
+  <rect x="70" y="66" width="300" height="34" fill="#eaf3f7" stroke="#14232b" stroke-width="0.1" />
+  <path d="M70 66 H370 M70 100 H370" fill="none" stroke="#14232b" stroke-width="2.2" />
+  <rect x="44" y="56" width="26" height="54" fill="#8fa0a8" stroke="#14232b" stroke-width="1.8" />
+  <rect x="370" y="56" width="26" height="54" fill="#8fa0a8" stroke="#14232b" stroke-width="1.8" />
+  <line x1="180" y1="83" x2="250" y2="83" stroke="#2f6f8f" stroke-width="2.5" marker-end="url(#ah)" />
+  {l.d && <><line x1="126" y1="67" x2="126" y2="99" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.L && <><path d="M70 114 V148 M370 114 V148" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="71" y1="140" x2="369" y2="140" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  <g class="sym halo"><Sym s={l.Q} x={215} y={56} anchor="middle" /><Sym s={l.d} x={132} y={89} /><Sym s={l.L} x={220} y={134} anchor="middle" /></g>
+  <g class="sym load halo"><Sym s={l.p1} x={56} y={44} anchor="middle" /><Sym s={l.p2} x={384} y={44} anchor="middle" /></g>
+</svg>

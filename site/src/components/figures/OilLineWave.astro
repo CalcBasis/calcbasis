@@ -1,0 +1,22 @@
+---
+/** Long oil line with a pressure wave in it. Slots: L, d, Q, p1, p2, Ve, c. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 200" role="img" aria-label="A long line with a valve at its right end. A pressure wave runs back from the valve.">
+  <Defs />
+  <path d="M30 90 H370" fill="none" stroke="#14232b" stroke-width="34" />
+  <path d="M28 90 H200" fill="none" stroke="#d6e6ef" stroke-width="30" />
+  <path d="M200 90 H372" fill="none" stroke="#f6d9c9" stroke-width="30" />
+  <line x1="200" y1="75" x2="200" y2="105" stroke="#14232b" stroke-width="2" />
+  <path d="M362 68 L362 112 L400 68 L400 112 Z" fill="#ffffff" stroke="#14232b" stroke-width="1.8" />
+  <line x1="381" y1="90" x2="381" y2="54" stroke="#14232b" stroke-width="2" />
+  <line x1="50" y1="90" x2="120" y2="90" stroke="#2f6f8f" stroke-width="2.5" marker-end="url(#ah)" />
+  {l.c && <><line x1="196" y1="48" x2="140" y2="48" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /></>}
+  {l.d && <><line x1="166" y1="76" x2="166" y2="104" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.L && <><path d="M30 112 V152 M362 116 V152" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="31" y1="144" x2="361" y2="144" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  <g class="sym halo"><Sym s={l.Q} x={80} y={64} anchor="middle" /><Sym s={l.d} x={172} y={96} /><Sym s={l.L} x={196} y={138} anchor="middle" /></g>
+  <g class="sym load halo"><Sym s={l.c} x={132} y={54} anchor="end" /><Sym s={l.p1} x={240} y={60} anchor="middle" /><Sym s={l.p2} x={290} y={96} anchor="middle" /></g>
+</svg>

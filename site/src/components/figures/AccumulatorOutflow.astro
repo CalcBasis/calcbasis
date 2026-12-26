@@ -1,0 +1,26 @@
+---
+/** Accumulator that gives off oil through its port. Slots: d, D, Q, va, dV, V0. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 270" role="img" aria-label="A piston accumulator with gas above and oil below. The oil flows out through a port with a valve.">
+  <Defs />
+  <rect x="150" y="20" width="120" height="12" fill="url(#hatch)" stroke="#14232b" stroke-width="1.7" />
+  <rect x="150" y="32" width="12" height="168" fill="url(#hatch)" stroke="#14232b" stroke-width="1.7" />
+  <rect x="258" y="32" width="12" height="168" fill="url(#hatch)" stroke="#14232b" stroke-width="1.7" />
+  <rect x="162" y="32" width="96" height="70" fill="#f3efe2" stroke="#14232b" stroke-width="0.1" />
+  <rect x="162" y="120" width="96" height="80" fill="#f6d9c9" stroke="#14232b" stroke-width="0.1" />
+  <rect x="163" y="102" width="94" height="18" fill="#8fa0a8" stroke="#14232b" stroke-width="1.7" />
+  <rect x="150" y="200" width="42" height="12" fill="url(#hatch)" stroke="#14232b" stroke-width="1.7" />
+  <rect x="228" y="200" width="42" height="12" fill="url(#hatch)" stroke="#14232b" stroke-width="1.7" />
+  <rect x="192" y="199" width="36" height="52" fill="#f6d9c9" stroke="#14232b" stroke-width="0.1" />
+  <path d="M192 212 V252 M228 212 V252" fill="none" stroke="#14232b" stroke-width="1.7" />
+  <line x1="210" y1="214" x2="210" y2="262" stroke="#2f6f8f" stroke-width="2.5" marker-end="url(#ah)" />
+  {l.va && <><line x1="210" y1="72" x2="210" y2="98" stroke="#2f6f8f" stroke-width="2.5" marker-end="url(#ah)" /></>}
+  {l.D && <><line x1="163" y1="150" x2="257" y2="150" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.d && <><line x1="172" y1="232" x2="191" y2="232" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /><line x1="248" y1="232" x2="229" y2="232" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" /></>}
+  <g class="sym halo"><Sym s={l.Q} x={238} y={250} /><Sym s={l.va} x={218} y={86} /><Sym s={l.D} x={210} y={144} anchor="middle" /><Sym s={l.d} x={166} y={238} anchor="end" /></g>
+  <g class="note"><text x="188" y="62" text-anchor="middle">gas</text></g>
+</svg>
