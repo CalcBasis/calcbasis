@@ -1,0 +1,164 @@
+calculation: mechanical/X-3001
+cases:
+- id: X-3001-V1
+  title: Hydrocarbon column
+  kind: cross_check
+  source: The velocity searched with scipy brentq on both equations, the liquid velocity put in with it.
+  inputs:
+    vapor_flow: 10000 m**3/h
+    liquid_flow: 30 m**3/h
+    vapor_density: 3 kg/m**3
+    liquid_density: 700 kg/m**3
+    surface_tension: 20 mN/m
+    downcomer_share: 0.1
+    column_diameter: 1.5 m
+  expect:
+    no_warnings: true
+    results:
+      ultimate_velocity:
+        value: 2.13336829
+        unit: m/s
+        rel_tol: 1.0e-07
+      capacity_factor:
+        value: 0.139961979
+        unit: m/s
+        rel_tol: 1.0e-07
+      least_diameter:
+        value: 1.35721808
+        unit: m
+        rel_tol: 1.0e-07
+      use:
+        value: 81.8684853
+        unit: '%'
+        rel_tol: 1.0e-06
+- id: X-3001-V2
+  title: High pressure, much liquid
+  kind: cross_check
+  source: The velocity searched with scipy brentq on both equations, the liquid velocity put in with it.
+  inputs:
+    vapor_flow: 4000 m**3/h
+    liquid_flow: 150 m**3/h
+    vapor_density: 25 kg/m**3
+    liquid_density: 480 kg/m**3
+    surface_tension: 5 mN/m
+    downcomer_share: 0.2
+    column_diameter: 2.6 m
+  expect:
+    no_warnings: true
+    results:
+      ultimate_velocity:
+        value: 0.421205531
+        unit: m/s
+        rel_tol: 1.0e-07
+      capacity_factor:
+        value: 0.0987320993
+        unit: m/s
+        rel_tol: 1.0e-07
+      least_diameter:
+        value: 2.04899915
+        unit: m
+        rel_tol: 1.0e-07
+      use:
+        value: 62.1064722
+        unit: '%'
+        rel_tol: 1.0e-06
+- id: X-3001-V3
+  title: Vacuum column
+  kind: cross_check
+  source: The velocity searched with scipy brentq on both equations, the liquid velocity put in with it.
+  inputs:
+    vapor_flow: 50000 m**3/h
+    liquid_flow: 5 m**3/h
+    vapor_density: 0.2 kg/m**3
+    liquid_density: 900 kg/m**3
+    surface_tension: 35 mN/m
+  expect:
+    no_warnings: true
+    results:
+      ultimate_velocity:
+        value: 10.4927205
+        unit: m/s
+        rel_tol: 1.0e-07
+      capacity_factor:
+        value: 0.156433624
+        unit: m/s
+        rel_tol: 1.0e-07
+      least_diameter:
+        value: 1.36843289
+        unit: m
+        rel_tol: 1.0e-07
+- id: X-3001-B1
+  title: Column below the least diameter
+  kind: boundary
+  source: The velocity searched with scipy brentq on both equations, the liquid velocity put in with it.
+  inputs:
+    vapor_flow: 10000 m**3/h
+    liquid_flow: 30 m**3/h
+    vapor_density: 3 kg/m**3
+    liquid_density: 700 kg/m**3
+    surface_tension: 20 mN/m
+    downcomer_share: 0.1
+    column_diameter: 1.3 m
+  expect:
+    warnings:
+    - beyond_limit
+    results:
+      ultimate_velocity:
+        value: 2.13336829
+        unit: m/s
+        rel_tol: 1.0e-07
+      capacity_factor:
+        value: 0.139961979
+        unit: m/s
+        rel_tol: 1.0e-07
+      least_diameter:
+        value: 1.35721808
+        unit: m
+        rel_tol: 1.0e-07
+      use:
+        value: 108.996504
+        unit: '%'
+        rel_tol: 1.0e-06
+- id: X-3001-B2
+  title: Close to the limit
+  kind: boundary
+  source: The velocity searched with scipy brentq on both equations, the liquid velocity put in with it.
+  inputs:
+    vapor_flow: 10000 m**3/h
+    liquid_flow: 30 m**3/h
+    vapor_density: 3 kg/m**3
+    liquid_density: 700 kg/m**3
+    surface_tension: 20 mN/m
+    downcomer_share: 0.1
+    column_diameter: 1.4 m
+  expect:
+    warnings:
+    - near_limit
+    results:
+      ultimate_velocity:
+        value: 2.13336829
+        unit: m/s
+        rel_tol: 1.0e-07
+      capacity_factor:
+        value: 0.139961979
+        unit: m/s
+        rel_tol: 1.0e-07
+      least_diameter:
+        value: 1.35721808
+        unit: m
+        rel_tol: 1.0e-07
+      use:
+        value: 93.9816795
+        unit: '%'
+        rel_tol: 1.0e-06
+- id: X-3001-R1
+  title: Vapour denser than the liquid
+  kind: reject
+  source: No separation by gravity.
+  inputs:
+    vapor_flow: 1000 m**3/h
+    liquid_flow: 10 m**3/h
+    vapor_density: 800 kg/m**3
+    liquid_density: 700 kg/m**3
+    surface_tension: 20 mN/m
+  expect_error: invalid_value

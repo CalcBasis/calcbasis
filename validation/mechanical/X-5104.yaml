@@ -1,0 +1,215 @@
+calculation: mechanical/X-5104
+cases:
+- id: X-5104-V1
+  title: Water evaporates in a wetted tube
+  kind: cross_check
+  source: Written with the Stanton number, k_c/u = Sh/(Re·Sc), in a separate script.
+  inputs:
+    shape: tube
+    velocity: 3 m/s
+    size: 25 mm
+    density: 1.19 kg/m**3
+    viscosity: 0.0183 mPa*s
+    diffusivity: 0.25 cm**2/s
+    concentration_difference: 1.2 mol/m**3
+    area: 0.1 m**2
+  expect:
+    no_warnings: true
+    results:
+      coefficient:
+        value: 0.0225192003
+        unit: m/s
+        rel_tol: 1.0e-07
+      sherwood:
+        value: 22.5192003
+        unit: '1'
+        rel_tol: 1.0e-07
+      reynolds:
+        value: 4877.04918
+        unit: '1'
+        rel_tol: 1.0e-07
+      schmidt:
+        value: 0.61512605
+        unit: '1'
+        rel_tol: 1.0e-07
+      flux:
+        value: 0.0270230404
+        unit: mol/(m**2*s)
+        rel_tol: 1.0e-07
+      rate:
+        value: 0.00972829455
+        unit: kmol/h
+        rel_tol: 1.0e-07
+- id: X-5104-V2
+  title: Slow gas in a tube
+  kind: cross_check
+  source: Written with the Stanton number, k_c/u = Sh/(Re·Sc), in a separate script.
+  inputs:
+    shape: tube
+    velocity: 1.6 m/s
+    size: 25 mm
+    density: 1.19 kg/m**3
+    viscosity: 0.0183 mPa*s
+    diffusivity: 0.25 cm**2/s
+  expect:
+    no_warnings: true
+    results:
+      coefficient:
+        value: 0.0126897018
+        unit: m/s
+        rel_tol: 1.0e-07
+      sherwood:
+        value: 12.6897018
+        unit: '1'
+        rel_tol: 1.0e-07
+      reynolds:
+        value: 2601.0929
+        unit: '1'
+        rel_tol: 1.0e-07
+      schmidt:
+        value: 0.61512605
+        unit: '1'
+        rel_tol: 1.0e-07
+- id: X-5104-V3
+  title: Air across a cylinder
+  kind: cross_check
+  source: Written with the Stanton number, k_c/u = Sh/(Re·Sc), in a separate script.
+  inputs:
+    shape: cylinder
+    velocity: 5 m/s
+    size: 20 mm
+    density: 1.19 kg/m**3
+    viscosity: 0.0183 mPa*s
+    diffusivity: 0.1 cm**2/s
+  expect:
+    no_warnings: true
+    results:
+      coefficient:
+        value: 0.0329436461
+        unit: m/s
+        rel_tol: 1.0e-07
+      sherwood:
+        value: 65.8872922
+        unit: '1'
+        rel_tol: 1.0e-07
+      reynolds:
+        value: 6502.73224
+        unit: '1'
+        rel_tol: 1.0e-07
+      schmidt:
+        value: 1.53781513
+        unit: '1'
+        rel_tol: 1.0e-07
+- id: X-5104-V4
+  title: Laminar flow along a plate
+  kind: cross_check
+  source: Boundary layer equations integrated with scipy; the power of 1/3 is an approximation, good to 2 %.
+  inputs:
+    shape: plate
+    velocity: 2 m/s
+    size: 500 mm
+    density: 1.19 kg/m**3
+    viscosity: 0.0183 mPa*s
+    diffusivity: 0.2 cm**2/s
+  expect:
+    no_warnings: true
+    results:
+      sherwood:
+        value: 154.34365
+        unit: '1'
+        rel_tol: 0.02
+- id: X-5104-V5
+  title: Turbulent flow along a plate
+  kind: cross_check
+  source: Written with the Stanton number, k_c/u = Sh/(Re·Sc), in a separate script.
+  inputs:
+    shape: plate
+    velocity: 10 m/s
+    size: 2000 mm
+    density: 1.19 kg/m**3
+    viscosity: 0.0183 mPa*s
+    diffusivity: 0.2 cm**2/s
+    concentration_difference: 0.5 mol/m**3
+    area: 3 m**2
+  expect:
+    no_warnings: true
+    results:
+      coefficient:
+        value: 0.0256780026
+        unit: m/s
+        rel_tol: 1.0e-07
+      sherwood:
+        value: 2567.80026
+        unit: '1'
+        rel_tol: 1.0e-07
+      reynolds:
+        value: 1300546.45
+        unit: '1'
+        rel_tol: 1.0e-07
+      schmidt:
+        value: 0.768907563
+        unit: '1'
+        rel_tol: 1.0e-07
+      flux:
+        value: 0.0128390013
+        unit: mol/(m**2*s)
+        rel_tol: 1.0e-07
+      rate:
+        value: 0.138661214
+        unit: kmol/h
+        rel_tol: 1.0e-07
+- id: X-5104-B1
+  title: Close to the transition
+  kind: boundary
+  source: Written with the Stanton number, k_c/u = Sh/(Re·Sc), in a separate script.
+  inputs:
+    shape: plate
+    velocity: 3 m/s
+    size: 1500 mm
+    density: 1.19 kg/m**3
+    viscosity: 0.0183 mPa*s
+    diffusivity: 0.2 cm**2/s
+  expect:
+    warnings:
+    - transition
+    results:
+      coefficient:
+        value: 0.00438751943
+        unit: m/s
+        rel_tol: 1.0e-07
+      sherwood:
+        value: 329.063957
+        unit: '1'
+        rel_tol: 1.0e-07
+      reynolds:
+        value: 292622.951
+        unit: '1'
+        rel_tol: 1.0e-07
+      schmidt:
+        value: 0.768907563
+        unit: '1'
+        rel_tol: 1.0e-07
+- id: X-5104-R1
+  title: Laminar tube
+  kind: reject
+  source: Re = 813 lies below both equations.
+  inputs:
+    shape: tube
+    velocity: 0.5 m/s
+    size: 25 mm
+    density: 1.19 kg/m**3
+    viscosity: 0.0183 mPa*s
+    diffusivity: 0.25 cm**2/s
+  expect_error: out_of_scope
+- id: X-5104-R2
+  title: Liquid across a cylinder
+  kind: reject
+  source: The equation was measured with gases, up to Sc = 2.6.
+  inputs:
+    shape: cylinder
+    velocity: 0.3 m/s
+    size: 20 mm
+    density: 998 kg/m**3
+    viscosity: 1.0 mPa*s
+    diffusivity: 1e-05 cm**2/s
+  expect_error: out_of_scope

@@ -1,0 +1,278 @@
+calculation: mechanical/X-5009
+cases:
+- id: X-5009-V1
+  title: Three physical solvents at 30 bar
+  kind: cross_check
+  source: Balances in moles per hour, loss from the wet gas.
+  inputs:
+    gas_flow: 1000 kmol/h
+    gas_in: 0.1
+    gas_out: 0.01
+    pressure: 3000 kPa
+    excess: 1.4
+    solvents:
+    - slope: 0.7
+      molar_mass: 280 g/mol
+      density: 1030 kg/m**3
+      vapor_pressure: 0.0001 kPa
+      heat_capacity: 2.05 kJ/(kg*K)
+      warming: 10 K
+      heat_of_absorption: 14 kJ/mol
+    - slope: 1.1
+      molar_mass: 102 g/mol
+      density: 1200 kg/m**3
+      vapor_pressure: 0.004 kPa
+      heat_capacity: 1.5 kJ/(kg*K)
+      warming: 8 K
+      heat_of_absorption: 16 kJ/mol
+    - slope: 0.9
+      molar_mass: 99 g/mol
+      density: 1030 kg/m**3
+      vapor_pressure: 0.03 kPa
+      heat_capacity: 1.7 kJ/(kg*K)
+      warming: 12 K
+      heat_of_absorption: 15 kJ/mol
+  expect:
+    no_warnings: true
+    results:
+      mass_flow_1:
+        value: 213818.182
+        unit: kg/h
+        rel_tol: 1.0e-06
+      volume_flow_1:
+        value: 207.590468
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      loss_1:
+        value: 0.00848484879
+        unit: kg/h
+        rel_tol: 1.0e-06
+      heat_1:
+        value: 1571.11111
+        unit: kW
+        rel_tol: 1.0e-06
+      mass_flow_2:
+        value: 129818.182
+        unit: kg/h
+        rel_tol: 1.0e-06
+      volume_flow_2:
+        value: 108.181818
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      loss_2:
+        value: 0.123636528
+        unit: kg/h
+        rel_tol: 1.0e-06
+      heat_2:
+        value: 836.767677
+        unit: kW
+        rel_tol: 1.0e-06
+      mass_flow_3:
+        value: 100800.0
+        unit: kg/h
+        rel_tol: 1.0e-06
+      volume_flow_3:
+        value: 97.8640777
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      loss_3:
+        value: 0.900009
+        unit: kg/h
+        rel_tol: 1.0e-06
+      heat_3:
+        value: 949.987879
+        unit: kW
+        rel_tol: 1.0e-06
+      least_volume:
+        value: 3.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      least_loss:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      least_heat:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: X-5009-V2
+  title: Water against an oil near atmospheric pressure
+  kind: cross_check
+  source: Balances in moles per hour, loss from the wet gas.
+  inputs:
+    gas_flow: 200 kmol/h
+    gas_in: 0.02
+    gas_out: 0.0005
+    pressure: 105 kPa
+    excess: 1.5
+    solvents:
+    - slope: 0.8
+      molar_mass: 18 g/mol
+      density: 998 kg/m**3
+      vapor_pressure: 2.3 kPa
+      heat_capacity: 4.18 kJ/(kg*K)
+      warming: 60 K
+      heat_of_absorption: 35 kJ/mol
+    - slope: 0.05
+      molar_mass: 250 g/mol
+      density: 900 kg/m**3
+      vapor_pressure: 0.0002 kPa
+      heat_capacity: 2.1 kJ/(kg*K)
+      warming: 90 K
+      heat_of_absorption: 40 kJ/mol
+  expect:
+    warnings:
+    - loaded
+    - volatile
+    results:
+      mass_flow_1:
+        value: 4108.75438
+        unit: kg/h
+        rel_tol: 1.0e-06
+      volume_flow_1:
+        value: 4.11698835
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      loss_1:
+        value: 79.0502359
+        unit: kg/h
+        rel_tol: 1.0e-06
+      heat_1:
+        value: 324.178856
+        unit: kW
+        rel_tol: 1.0e-06
+      mass_flow_2:
+        value: 2194.84742
+        unit: kg/h
+        rel_tol: 1.0e-06
+      volume_flow_2:
+        value: 2.43871936
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      loss_2:
+        value: 0.0933802012
+        unit: kg/h
+        rel_tol: 1.0e-06
+      heat_2:
+        value: 158.584501
+        unit: kW
+        rel_tol: 1.0e-06
+      least_volume:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      least_loss:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      least_heat:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: X-5009-B1
+  title: Volatile solvent
+  kind: boundary
+  source: Balances in moles per hour, loss from the wet gas.
+  inputs:
+    gas_flow: 50 kmol/h
+    gas_in: 0.05
+    gas_out: 0.01
+    pressure: 101.325 kPa
+    excess: 1.3
+    solvents:
+    - slope: 0.6
+      molar_mass: 58 g/mol
+      density: 790 kg/m**3
+      vapor_pressure: 24 kPa
+      heat_capacity: 2.2 kJ/(kg*K)
+      warming: 20 K
+      heat_of_absorption: 30 kJ/mol
+  expect:
+    warnings:
+    - volatile
+    results:
+      mass_flow_1:
+        value: 1675.55556
+        unit: kg/h
+        rel_tol: 1.0e-06
+      volume_flow_1:
+        value: 2.1209564
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      loss_1:
+        value: 863.729438
+        unit: kg/h
+        rel_tol: 1.0e-06
+      heat_1:
+        value: 37.3140292
+        unit: kW
+        rel_tol: 1.0e-06
+      least_volume:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      least_loss:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      least_heat:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: X-5009-R1
+  title: Substance that condenses
+  kind: reject
+  source: y_1/m is above 1.
+  inputs:
+    gas_flow: 50 kmol/h
+    gas_in: 0.05
+    gas_out: 0.01
+    pressure: 101.325 kPa
+    excess: 1.3
+    solvents:
+    - slope: 0.04
+      molar_mass: 58 g/mol
+      density: 790 kg/m**3
+      vapor_pressure: 2 kPa
+      heat_capacity: 2.2 kJ/(kg*K)
+      warming: 20 K
+      heat_of_absorption: 30 kJ/mol
+  expect_error: out_of_scope
+- id: X-5009-R2
+  title: Solvent that boils
+  kind: reject
+  source: Vapour pressure above the pressure of the tower.
+  inputs:
+    gas_flow: 50 kmol/h
+    gas_in: 0.05
+    gas_out: 0.01
+    pressure: 101.325 kPa
+    excess: 1.3
+    solvents:
+    - slope: 0.6
+      molar_mass: 58 g/mol
+      density: 790 kg/m**3
+      vapor_pressure: 120 kPa
+      heat_capacity: 2.2 kJ/(kg*K)
+      warming: 20 K
+      heat_of_absorption: 30 kJ/mol
+  expect_error: out_of_scope
+- id: X-5009-R3
+  title: Excess of 1
+  kind: reject
+  source: The least amount needs endless stages.
+  inputs:
+    gas_flow: 50 kmol/h
+    gas_in: 0.05
+    gas_out: 0.01
+    pressure: 101.325 kPa
+    excess: 1.0
+    solvents:
+    - slope: 0.6
+      molar_mass: 58 g/mol
+      density: 790 kg/m**3
+      vapor_pressure: 2 kPa
+      heat_capacity: 2.2 kJ/(kg*K)
+      warming: 20 K
+      heat_of_absorption: 30 kJ/mol
+  expect_error: invalid_value
