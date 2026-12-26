@@ -1,0 +1,195 @@
+calculation: mechanical/H-5009
+cases:
+- id: H-5009-V1
+  title: Hot water over 3 km
+  kind: cross_check
+  source: Temperature followed along the pipe in small steps, thickness by bracketing.
+  inputs:
+    pipe_diameter: 219.1 mm
+    bore: 203 mm
+    start_temperature: 90 degC
+    end_temperature: 86 degC
+    ambient_temperature: -15 degC
+    sections: &id001
+    - length: 3000 m
+      velocity: 0.8 m/s
+    conductivity: 0.045 W/(m*K)
+    surface_coefficient: 20 W/(m**2*K)
+    liquid_density: 970 kg/m**3
+    liquid_heat: 4200 J/(kg*K)
+    hanger_factor: 1.15
+  expect:
+    no_warnings: true
+    results:
+      first_flow:
+        value: 90416.1851
+        unit: kg/h
+        rel_tol: 0.0002
+      thickness:
+        value: 27.1809865
+        unit: mm
+        rel_tol: 0.001
+      rounded_thickness:
+        value: 30.0
+        unit: mm
+        rel_tol: 1.0e-06
+      actual_end:
+        value: 86.3055033
+        unit: degC
+        rel_tol: 1.0e-06
+      heat_loss:
+        value: 338.88349
+        unit: kW
+        rel_tol: 0.001
+- id: H-5009-V2
+  title: Main with two branches
+  kind: cross_check
+  source: Marching through the three sections; the temperatures at the branches by the straight rule of the code, 4 K shared
+    in proportion to L/q_m.
+  inputs:
+    pipe_diameter: 219.1 mm
+    bore: 203 mm
+    start_temperature: 90 degC
+    end_temperature: 86 degC
+    ambient_temperature: -15 degC
+    sections:
+    - length: 1000 m
+      velocity: 1.2 m/s
+    - length: 800 m
+      velocity: 0.8 m/s
+    - length: 600 m
+      velocity: 0.4 m/s
+    conductivity: 0.045 W/(m*K)
+    surface_coefficient: 20 W/(m**2*K)
+    liquid_density: 970 kg/m**3
+    liquid_heat: 4200 J/(kg*K)
+    hanger_factor: 1.15
+  expect:
+    no_warnings: true
+    results:
+      node_1:
+        value: 89.0
+        unit: degC
+        rel_tol: 1.0e-06
+      node_2:
+        value: 87.8
+        unit: degC
+        rel_tol: 1.0e-06
+      thickness:
+        value: 23.5515314
+        unit: mm
+        rel_tol: 0.001
+      actual_end:
+        value: 86.7094983
+        unit: degC
+        rel_tol: 1.0e-06
+      heat_loss:
+        value: 272.689731
+        unit: kW
+        rel_tol: 0.001
+- id: H-5009-V3
+  title: Chilled water that warms up
+  kind: cross_check
+  source: The same balance for a cold line.
+  inputs:
+    pipe_diameter: 219.1 mm
+    bore: 203 mm
+    start_temperature: 6 degC
+    end_temperature: 7 degC
+    ambient_temperature: 30 degC
+    sections:
+    - length: 2000 m
+      velocity: 1 m/s
+    conductivity: 0.036 W/(m*K)
+    surface_coefficient: 10 W/(m**2*K)
+    liquid_density: 1000 kg/m**3
+    liquid_heat: 4200 J/(kg*K)
+    hanger_factor: 1.1
+  expect:
+    no_warnings: true
+    results:
+      thickness:
+        value: 6.18354381
+        unit: mm
+        rel_tol: 0.001
+- id: H-5009-B1
+  title: Short pipe
+  kind: boundary
+  source: Bare, 20 m lose less than 4 K.
+  inputs:
+    pipe_diameter: 219.1 mm
+    bore: 203 mm
+    start_temperature: 90 degC
+    end_temperature: 86 degC
+    ambient_temperature: -15 degC
+    sections:
+    - length: 20 m
+      velocity: 0.8 m/s
+    conductivity: 0.045 W/(m*K)
+    surface_coefficient: 20 W/(m**2*K)
+    liquid_density: 970 kg/m**3
+    liquid_heat: 4200 J/(kg*K)
+    hanger_factor: 1.15
+  expect:
+    warnings:
+    - none_needed
+    results:
+      thickness:
+        value: 0.0
+        unit: mm
+        abs_tol: 1.0e-09
+      actual_end:
+        value: 89.6853014
+        unit: degC
+        rel_tol: 1.0e-06
+- id: H-5009-R1
+  title: End warmer than the start
+  kind: reject
+  source: In cold air the liquid cools.
+  inputs:
+    pipe_diameter: 219.1 mm
+    bore: 203 mm
+    start_temperature: 90 degC
+    end_temperature: 95 degC
+    ambient_temperature: -15 degC
+    sections: *id001
+    conductivity: 0.045 W/(m*K)
+    surface_coefficient: 20 W/(m**2*K)
+    liquid_density: 970 kg/m**3
+    liquid_heat: 4200 J/(kg*K)
+    hanger_factor: 1.15
+  expect_error: out_of_scope
+- id: H-5009-R2
+  title: Drop too small
+  kind: reject
+  source: 0.05 K over 3 km need more than sensible insulation.
+  inputs:
+    pipe_diameter: 219.1 mm
+    bore: 203 mm
+    start_temperature: 90 degC
+    end_temperature: 89.95 degC
+    ambient_temperature: -15 degC
+    sections: *id001
+    conductivity: 0.045 W/(m*K)
+    surface_coefficient: 20 W/(m**2*K)
+    liquid_density: 970 kg/m**3
+    liquid_heat: 4200 J/(kg*K)
+    hanger_factor: 1.15
+  expect_error: out_of_scope
+- id: H-5009-R3
+  title: No section
+  kind: reject
+  source: One row at least.
+  inputs:
+    pipe_diameter: 219.1 mm
+    bore: 203 mm
+    start_temperature: 90 degC
+    end_temperature: 86 degC
+    ambient_temperature: -15 degC
+    sections: []
+    conductivity: 0.045 W/(m*K)
+    surface_coefficient: 20 W/(m**2*K)
+    liquid_density: 970 kg/m**3
+    liquid_heat: 4200 J/(kg*K)
+    hanger_factor: 1.15
+  expect_error: invalid_value

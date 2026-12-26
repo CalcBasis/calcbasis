@@ -1,4 +1,5 @@
-// The changelog in pages: the newest days that had a change are shown on /changelog/, every month has an archive page.
+// The changelog in pages: every day with a change has a page with all its entries. /changelog/ shows the newest days and
+// each month page all days of the month in short, so that no page grows past what a crawler reads (2 MB for Googlebot).
 // First releases are listed per group in one line, so a batch of new calculations does not fill the page;
 // corrections, changes, verification cases and engine changes keep a row each.
 import { allChanges, engineChanges, groups, domainOf, type Calculation, type Change } from './catalog';
@@ -45,6 +46,7 @@ export const recentDays = (): Day[] => changeDates.slice(0, RECENT_DAYS).map(day
 
 /** "2026-12" for every month with a change, newest first. */
 export const months: string[] = [...new Set(changeDates.map((d) => d.slice(0, 7)))];
+export const dayUrl = (d: string) => `/changelog/${d}/`;
 export const monthUrl = (m: string) => `/changelog/${m}/`;
 export const monthName = (m: string) =>
   new Date(`${m}-01T00:00:00Z`).toLocaleDateString('en-GB', { month: 'long', year: 'numeric', timeZone: 'UTC' });

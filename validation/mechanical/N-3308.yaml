@@ -1,0 +1,211 @@
+calculation: mechanical/N-3308
+cases:
+- id: N-3308-V1
+  title: Class I operating room, supply face of 10.8 m²
+  kind: hand_calculation
+  source: The clean stream covers 10.1/10.8 = 0.935 of the face, the eight velocities mean 0.2205 m/s with an unevenness
+    of 0.059, and the face itself blows 0.244 m/s.
+  inputs:
+    face_area: 10.8 m**2
+    clean_area: 10.1 m**2
+    velocities:
+    - value: 0.215 m/s
+    - value: 0.228 m/s
+    - value: 0.206 m/s
+    - value: 0.241 m/s
+    - value: 0.219 m/s
+    - value: 0.233 m/s
+    - value: 0.198 m/s
+    - value: 0.224 m/s
+    supply_flow: 9500 m**3/h
+    blind_side: 0.2 m
+  expect:
+    no_warnings: true
+    results:
+      coverage_ratio:
+        value: 0.935185185
+        unit: '1'
+        rel_tol: 1.0e-06
+      meets_coverage:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      point_count:
+        value: 8.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      mean_velocity:
+        value: 0.2205
+        unit: m/s
+        rel_tol: 1.0e-06
+      unevenness:
+        value: 0.0598656634
+        unit: '1'
+        rel_tol: 1.0e-06
+      meets_unevenness:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      face_velocity:
+        value: 0.244341564
+        unit: m/s
+        rel_tol: 1.0e-06
+- id: N-3308-V2
+  title: Face that fails on every count
+  kind: hand_calculation
+  source: The coverage, the unevenness and the blind corner are all outside what clause 8.2.3 allows.
+  inputs:
+    face_area: 9 m**2
+    clean_area: 7.6 m**2
+    velocities:
+    - value: 0.14 m/s
+    - value: 0.31 m/s
+    - value: 0.19 m/s
+    - value: 0.27 m/s
+    - value: 0.09 m/s
+    - value: 0.33 m/s
+    supply_flow: 6000 m**3/h
+    blind_side: 0.4 m
+  expect:
+    warnings:
+    - coverage_too_small
+    - unevenness_too_large
+    - blind_corner_large
+    results:
+      coverage_ratio:
+        value: 0.844444444
+        unit: '1'
+        rel_tol: 1.0e-06
+      meets_coverage:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      point_count:
+        value: 6.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      mean_velocity:
+        value: 0.221666667
+        unit: m/s
+        rel_tol: 1.0e-06
+      unevenness:
+        value: 0.398779868
+        unit: '1'
+        rel_tol: 1.0e-06
+      meets_unevenness:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      face_velocity:
+        value: 0.185185185
+        unit: m/s
+        rel_tol: 1.0e-06
+- id: N-3308-V3
+  title: Coverage and face velocity alone
+  kind: hand_calculation
+  source: Without the measured velocities only the coverage and the face velocity are worked out, and 0.0926 m/s is below
+    the 0.13 m/s the standard sets.
+  inputs:
+    face_area: 12 m**2
+    clean_area: 11.5 m**2
+    supply_flow: 4000 m**3/h
+  expect:
+    warnings:
+    - face_velocity_low
+    results:
+      coverage_ratio:
+        value: 0.958333333
+        unit: '1'
+        rel_tol: 1.0e-06
+      meets_coverage:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      face_velocity:
+        value: 0.0925925926
+        unit: m/s
+        rel_tol: 1.0e-06
+- id: N-3308-B1
+  title: Face covered right to its edge, with no spread
+  kind: boundary
+  source: A coverage of 1 and three equal velocities give an unevenness of zero.
+  inputs:
+    face_area: 8 m**2
+    clean_area: 8 m**2
+    velocities:
+    - value: 0.22 m/s
+    - value: 0.22 m/s
+    - value: 0.22 m/s
+  expect:
+    results:
+      coverage_ratio:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      meets_coverage:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      point_count:
+        value: 3.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      mean_velocity:
+        value: 0.22
+        unit: m/s
+        rel_tol: 1.0e-06
+      unevenness:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      meets_unevenness:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: N-3308-B2
+  title: Nothing coming out of the face
+  kind: boundary
+  source: Velocities of zero leave no unevenness to work out.
+  inputs:
+    face_area: 10 m**2
+    clean_area: 9.5 m**2
+    velocities:
+    - value: 0 m/s
+    - value: 0 m/s
+    - value: 0 m/s
+  expect:
+    warnings:
+    - no_velocity
+    results:
+      coverage_ratio:
+        value: 0.95
+        unit: '1'
+        rel_tol: 1.0e-06
+      meets_coverage:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      point_count:
+        value: 3.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      mean_velocity:
+        value: 0.0
+        unit: m/s
+        abs_tol: 1.0e-09
+- id: N-3308-R1
+  title: Clean area larger than the face
+  kind: reject
+  source: The clean part cannot be larger than the whole face.
+  inputs:
+    face_area: 9 m**2
+    clean_area: 9.5 m**2
+  expect_error: out_of_scope
+- id: N-3308-R2
+  title: Face of no area
+  kind: reject
+  source: The share divides by the area of the face.
+  inputs:
+    face_area: 0 m**2
+    clean_area: 0 m**2
+  expect_error: out_of_scope

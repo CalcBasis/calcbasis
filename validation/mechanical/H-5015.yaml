@@ -1,0 +1,194 @@
+calculation: mechanical/H-5015
+cases:
+- id: H-5015-V1
+  title: Polyurethane against condensation
+  kind: hand_calculation
+  source: Upper end of the range, 27.7 + 0.3 °C, 0.9 of the limits.
+  inputs:
+    material: polyurethane
+    purpose: thickness
+    ambient_temperature: 33 degC
+    dew_point: 27.7 degC
+    outer_lower_limit: -65 degC
+    outer_upper_limit: 80 degC
+  expect:
+    no_warnings: true
+    results:
+      lowest_correction:
+        value: 1.2
+        unit: '1'
+        rel_tol: 1.0e-06
+      highest_correction:
+        value: 1.4
+        unit: '1'
+        rel_tol: 1.0e-06
+      correction:
+        value: 1.4
+        unit: '1'
+        rel_tol: 1.0e-06
+      surface_coefficient:
+        value: 8.141
+        unit: W/(m**2*K)
+        rel_tol: 1.0e-06
+      used_dew_point:
+        value: 27.7
+        unit: degC
+        rel_tol: 1.0e-06
+      design_surface:
+        value: 28.0
+        unit: degC
+        rel_tol: 1.0e-06
+      lowest_interface:
+        value: -58.5
+        unit: degC
+        rel_tol: 1.0e-06
+      highest_interface:
+        value: 72.0
+        unit: degC
+        rel_tol: 1.0e-06
+- id: H-5015-V2
+  title: Foam glass, middle of the range
+  kind: hand_calculation
+  source: 1.1 to 1.2.
+  inputs:
+    material: foam_glass
+    purpose: thickness
+    ambient_temperature: 33 degC
+    dew_point: 27.7 degC
+    outer_lower_limit: -65 degC
+    outer_upper_limit: 80 degC
+    severity: 0.5
+  expect:
+    no_warnings: true
+    results:
+      lowest_correction:
+        value: 1.1
+        unit: '1'
+        rel_tol: 1.0e-06
+      highest_correction:
+        value: 1.2
+        unit: '1'
+        rel_tol: 1.0e-06
+      correction:
+        value: 1.15
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: H-5015-V3
+  title: Economic thickness on a rack
+  kind: hand_calculation
+  source: K = 1 and 7 + 3.5·√4.
+  inputs:
+    material: polyisocyanurate
+    purpose: economic
+    ambient_temperature: 15 degC
+    wind_speed: 4 m/s
+  expect:
+    no_warnings: true
+    results:
+      highest_correction:
+        value: 1.35
+        unit: '1'
+        rel_tol: 1.0e-06
+      correction:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      surface_coefficient:
+        value: 14.0
+        unit: W/(m**2*K)
+        rel_tol: 1.0e-06
+- id: H-5015-V4
+  title: Economic thickness, single pipe
+  kind: hand_calculation
+  source: 11.63 + 7·√4.
+  inputs:
+    material: phenolic
+    purpose: economic
+    ambient_temperature: 15 degC
+    wind_speed: 4 m/s
+    arrangement: single
+  expect:
+    no_warnings: true
+    results:
+      surface_coefficient:
+        value: 25.63
+        unit: W/(m**2*K)
+        rel_tol: 1.0e-06
+- id: H-5015-V5
+  title: Dew point from the humidity
+  kind: cross_check
+  source: Magnus equation of the WMO.
+  inputs:
+    material: polyurethane
+    purpose: thickness
+    ambient_temperature: 33 degC
+    outer_lower_limit: -65 degC
+    outer_upper_limit: 80 degC
+    relative_humidity: 0.8
+  expect:
+    no_warnings: true
+    results:
+      used_dew_point:
+        value: 29.0848227
+        unit: degC
+        rel_tol: 0.003
+- id: H-5015-B1
+  title: Lower end of the range
+  kind: boundary
+  source: Severity 0.
+  inputs:
+    material: polyurethane
+    purpose: thickness
+    ambient_temperature: 33 degC
+    dew_point: 27.7 degC
+    outer_lower_limit: -65 degC
+    outer_upper_limit: 80 degC
+    severity: 0
+  expect:
+    results:
+      correction:
+        value: 1.2
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: H-5015-P1
+  title: Nearly saturated air
+  kind: hand_calculation
+  source: Warning.
+  inputs:
+    material: polyurethane
+    purpose: thickness
+    ambient_temperature: 33 degC
+    dew_point: 32.8 degC
+    outer_lower_limit: -65 degC
+    outer_upper_limit: 80 degC
+  expect:
+    warnings:
+    - saturated
+    results:
+      design_surface:
+        value: 33.1
+        unit: degC
+        rel_tol: 1.0e-06
+- id: H-5015-R1
+  title: No humidity
+  kind: reject
+  source: The dew point is not known.
+  inputs:
+    material: polyurethane
+    purpose: thickness
+    ambient_temperature: 33 degC
+    outer_lower_limit: -65 degC
+    outer_upper_limit: 80 degC
+  expect_error: missing_input
+- id: H-5015-R2
+  title: Lower limit above zero
+  kind: reject
+  source: A cold material has a lower limit below 0 °C.
+  inputs:
+    material: polyurethane
+    purpose: thickness
+    ambient_temperature: 33 degC
+    dew_point: 27.7 degC
+    outer_lower_limit: 5 degC
+    outer_upper_limit: 80 degC
+  expect_error: out_of_scope
