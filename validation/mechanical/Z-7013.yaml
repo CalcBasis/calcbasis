@@ -1,0 +1,122 @@
+calculation: mechanical/Z-7013
+cases:
+- id: Z-7013-V1
+  title: Trough of 2.5 m at 1000 rpm
+  kind: cross_check
+  source: The beam equation is solved numerically as a boundary value problem.
+  inputs:
+    span: 2.5 m
+    line_mass: 120 kg/m
+    moment_of_inertia: 900 cm**4
+    section_modulus: 110 cm**3
+    amplitude: 4 mm
+    speed: 1000 rpm
+    allowed_range: 40 MPa
+  expect:
+    warnings:
+    - overstressed
+    results:
+      bending_frequency:
+        value: 1874.37012
+        unit: rpm
+        rel_tol: 1.0e-06
+      frequency_ratio:
+        value: 0.53351256
+        unit: '1'
+        rel_tol: 1.0e-06
+      middle_amplitude:
+        value: 6.02084178
+        unit: mm
+        rel_tol: 1.0e-06
+      dynamic_moment:
+        value: 5.8004887
+        unit: kN*m
+        rel_tol: 1.0e-06
+      stress_amplitude:
+        value: 52.7317154
+        unit: MPa
+        rel_tol: 1.0e-06
+      mean_stress:
+        value: 8.35794034
+        unit: MPa
+        rel_tol: 1.0e-06
+      rigid_stress:
+        value: 37.3848652
+        unit: MPa
+        rel_tol: 1.0e-06
+      magnification:
+        value: 1.41050971
+        unit: '1'
+        rel_tol: 1.0e-06
+      utilization:
+        value: 1.31829289
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Z-7013-B1
+  title: Span of 3.1 m
+  kind: boundary
+  source: Close to its bending frequency the middle swings far more than the supports.
+  inputs:
+    span: 3.1 m
+    line_mass: 120 kg/m
+    moment_of_inertia: 900 cm**4
+    section_modulus: 110 cm**3
+    amplitude: 4 mm
+    speed: 1000 rpm
+    allowed_range: 1000 MPa
+  expect:
+    warnings:
+    - too_soft
+    results:
+      frequency_ratio:
+        value: 0.820328912
+        unit: '1'
+        rel_tol: 1.0e-06
+      middle_amplitude:
+        value: 14.4656725
+        unit: mm
+        rel_tol: 1.0e-05
+      dynamic_moment:
+        value: 19.7481911
+        unit: kN*m
+        rel_tol: 1.0e-05
+- id: Z-7013-B2
+  title: Nearly at rest
+  kind: boundary
+  source: At 10 rpm the trough moves like a rigid body.
+  inputs:
+    span: 2.5 m
+    line_mass: 120 kg/m
+    moment_of_inertia: 900 cm**4
+    section_modulus: 110 cm**3
+    amplitude: 4 mm
+    speed: 10 rpm
+    allowed_range: 40 MPa
+  expect:
+    no_warnings: true
+    results:
+      middle_amplitude:
+        value: 4.0
+        unit: mm
+        rel_tol: 0.0001
+      stress_amplitude:
+        value: 0.00373848652
+        unit: MPa
+        rel_tol: 0.0001
+      magnification:
+        value: 1.0
+        unit: '1'
+        rel_tol: 0.0001
+- id: Z-7013-R1
+  title: Above the bending frequency
+  kind: reject
+  source: A span of 6 m is too soft.
+  inputs:
+    span: 6 m
+    line_mass: 120 kg/m
+    moment_of_inertia: 900 cm**4
+    section_modulus: 110 cm**3
+    amplitude: 4 mm
+    speed: 1000 rpm
+    allowed_range: 40 MPa
+  expect_error: out_of_scope

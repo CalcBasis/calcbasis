@@ -1,0 +1,135 @@
+calculation: mechanical/Z-6509
+cases:
+- id: Z-6509-V1
+  title: 50 rpm, thrown off 40° past the top
+  kind: cross_check
+  source: The flight is integrated over time.
+  inputs:
+    inner_radius: 320 mm
+    outer_radius: 500 mm
+    speed: 50 rpm
+    release_angle: 40 deg
+    lip_depth: 300 mm
+    lip_distance: 620 mm
+  expect:
+    warnings:
+    - back_legging
+    results:
+      inner_reach:
+        value: 515.313803
+        unit: mm
+        rel_tol: 1.0e-07
+      outer_reach:
+        value: 801.080114
+        unit: mm
+        rel_tol: 1.0e-07
+      lip_margin:
+        value: -104.686197
+        unit: mm
+        rel_tol: 1.0e-05
+      bucket_margin:
+        value: 15.3138031
+        unit: mm
+        rel_tol: 1.0e-05
+      impact_speed:
+        value: 4.50002352
+        unit: m/s
+        rel_tol: 1.0e-07
+      fall_time:
+        value: 0.239185435
+        unit: s
+        rel_tol: 1.0e-07
+      force_ratio:
+        value: 0.894595167
+        unit: '1'
+        rel_tol: 1.0e-06
+      free_angle:
+        value: 26.5435225
+        unit: deg
+        rel_tol: 1.0e-06
+- id: Z-6509-V2
+  title: Thrown off at the top
+  kind: hand_calculation
+  source: 'Level throw: the way is ω·r·√(2·(r + H)/g).'
+  inputs:
+    inner_radius: 400 mm
+    outer_radius: 600 mm
+    speed: 60 rpm
+    release_angle: 0 deg
+    lip_depth: 500 mm
+  expect:
+    no_warnings: true
+    results:
+      inner_reach:
+        value: 1076.75222
+        unit: mm
+        rel_tol: 1.0e-06
+      outer_reach:
+        value: 1785.59155
+        unit: mm
+        rel_tol: 1.0e-06
+      fall_time:
+        value: 0.473642868
+        unit: s
+        rel_tol: 1.0e-06
+      free_angle:
+        value: 0.0
+        unit: deg
+        abs_tol: 1.0e-06
+- id: Z-6509-B1
+  title: Slow elevator
+  kind: boundary
+  source: At 20 rpm the material falls onto the descending buckets.
+  inputs:
+    inner_radius: 320 mm
+    outer_radius: 500 mm
+    speed: 20 rpm
+    release_angle: 85 deg
+    lip_depth: 300 mm
+    lip_distance: 620 mm
+  expect:
+    warnings:
+    - hits_buckets
+    - back_legging
+    results:
+      inner_reach:
+        value: 330.425297
+        unit: mm
+        rel_tol: 1.0e-07
+      force_ratio:
+        value: 0.143135227
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Z-6509-B2
+  title: Angle before the inner grain is free
+  kind: boundary
+  source: At 20 rpm it still rests on the floor of the bucket at 60°.
+  inputs:
+    inner_radius: 320 mm
+    outer_radius: 500 mm
+    speed: 20 rpm
+    release_angle: 60 deg
+    lip_depth: 300 mm
+    lip_distance: 620 mm
+  expect:
+    warnings:
+    - not_free_yet
+    - hits_buckets
+    - back_legging
+    results:
+      free_angle:
+        value: 81.7706908
+        unit: deg
+        rel_tol: 1.0e-06
+- id: Z-6509-R1
+  title: Lip above the release
+  kind: reject
+  source: The material cannot rise to it.
+  inputs:
+    inner_radius: 320 mm
+    outer_radius: 500 mm
+    speed: 50 rpm
+    release_angle: 40 deg
+    lip_depth: -400 mm
+    lip_distance: 620 mm
+  expect_error: out_of_scope

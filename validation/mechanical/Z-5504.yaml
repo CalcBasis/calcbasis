@@ -1,0 +1,152 @@
+calculation: mechanical/Z-5504
+cases:
+- id: Z-5504-V1
+  title: Five loads on a span of 4 m
+  kind: cross_check
+  source: The row is moved over the beam in steps; the deflection is integrated.
+  inputs:
+    span: 4 m
+    load: 1.5 kN
+    spacing: 0.8 m
+    line_load: 0.35 kN/m
+    moment_of_inertia: 935 cm**4
+    section_modulus: 117 cm**3
+    allowed_stress: 140 MPa
+    deflection_ratio: 500
+  expect:
+    no_warnings: true
+    results:
+      load_moment:
+        value: 3.9
+        unit: kN*m
+        rel_tol: 1.0e-05
+      moment:
+        value: 4.6
+        unit: kN*m
+        rel_tol: 1.0e-05
+      stress:
+        value: 39.3162393
+        unit: MPa
+        rel_tol: 1.0e-05
+      loads_at_moment:
+        value: 5.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      deflection:
+        value: 3.90357027
+        unit: mm
+        rel_tol: 1.0e-05
+      hanger_load:
+        value: 8.9
+        unit: kN
+        rel_tol: 1.0e-06
+      stress_ratio:
+        value: 0.280830281
+        unit: '1'
+        rel_tol: 1.0e-05
+      deflection_use:
+        value: 0.487946284
+        unit: '1'
+        rel_tol: 1.0e-05
+      longest_span:
+        value: 15.5326445
+        unit: m
+        rel_tol: 1.0e-06
+- id: Z-5504-V2
+  title: Two loads decide
+  kind: cross_check
+  source: At a pitch of 1.6 m on 3 m two loads off the middle give more than one in the middle.
+  inputs:
+    span: 3 m
+    load: 2 kN
+    spacing: 1.6 m
+    line_load: 0 kN/m
+    moment_of_inertia: 500 cm**4
+    section_modulus: 80 cm**3
+  expect:
+    no_warnings: true
+    results:
+      load_moment:
+        value: 1.61333333
+        unit: kN*m
+        rel_tol: 1.0e-05
+      loads_at_moment:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      deflection:
+        value: 1.41812298
+        unit: mm
+        rel_tol: 1.0e-05
+- id: Z-5504-B1
+  title: One load on the span
+  kind: boundary
+  source: P·L/4 and P·L³/(48·E·I).
+  inputs:
+    span: 4 m
+    load: 1.5 kN
+    spacing: 10 m
+    line_load: 0 kN/m
+    moment_of_inertia: 935 cm**4
+    section_modulus: 117 cm**3
+    allowed_stress: 140 MPa
+    deflection_ratio: 500
+  expect:
+    no_warnings: true
+    results:
+      load_moment:
+        value: 1.5
+        unit: kN*m
+        rel_tol: 1.0e-06
+      deflection:
+        value: 1.03836769
+        unit: mm
+        rel_tol: 1.0e-06
+      hanger_load:
+        value: 1.5
+        unit: kN
+        rel_tol: 1.0e-06
+      longest_span:
+        value: 43.68
+        unit: m
+        rel_tol: 1.0e-06
+- id: Z-5504-B2
+  title: Beam too weak and too soft
+  kind: boundary
+  source: A section with a tenth of the values.
+  inputs:
+    span: 4 m
+    load: 1.5 kN
+    spacing: 0.8 m
+    line_load: 0.35 kN/m
+    moment_of_inertia: 93.5 cm**4
+    section_modulus: 11.7 cm**3
+    allowed_stress: 140 MPa
+    deflection_ratio: 500
+  expect:
+    warnings:
+    - overstressed
+    - too_soft
+    results:
+      stress:
+        value: 393.162393
+        unit: MPa
+        rel_tol: 1.0e-05
+      deflection:
+        value: 39.0357027
+        unit: mm
+        rel_tol: 1.0e-05
+- id: Z-5504-R1
+  title: Loads almost without distance
+  kind: reject
+  source: More than 200 loads on the span.
+  inputs:
+    span: 4 m
+    load: 1.5 kN
+    spacing: 10 mm
+    line_load: 0.35 kN/m
+    moment_of_inertia: 935 cm**4
+    section_modulus: 117 cm**3
+    allowed_stress: 140 MPa
+    deflection_ratio: 500
+  expect_error: out_of_scope

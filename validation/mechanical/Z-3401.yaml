@@ -1,0 +1,239 @@
+calculation: mechanical/Z-3401
+cases:
+- id: Z-3401-P1
+  title: Example of the source, side rolls
+  kind: published
+  source: 156.71 N on a belt of 0.8 m with 0.3025 m and 0.1825 m on the side rolls, troughed at 30° and banked by
+    1.46°.
+  inputs:
+    tension: 10 kN
+    idler_spacing: 1 m
+    belt_width: 800 mm
+    center_width: 315 mm
+    belt_shift: 60 mm
+    belt_mass: 15.979972774 kg/m
+    troughing_angle: 30 deg
+    banking_angle: 1.46 deg
+    friction_inside: 0.416183
+    friction_outside: 0.216
+    friction_share: 0.7
+  expect:
+    no_warnings: true
+    results:
+      friction_inside_force:
+        value: 12.75
+        unit: N
+        rel_tol: 0.0005
+      friction_outside_force:
+        value: 4.11
+        unit: N
+        rel_tol: 0.0013
+- id: Z-3401-P2
+  title: Example of the source, middle roll
+  kind: published
+  source: 200 N on a belt of 1 m, troughed at 20° and banked by 2°, friction 0.3.
+  inputs:
+    tension: 10 kN
+    idler_spacing: 1 m
+    belt_width: 1000 mm
+    center_width: 400 mm
+    belt_mass: 20.394324260 kg/m
+    troughing_angle: 20 deg
+    banking_angle: 2 deg
+    friction_center: 0.3
+    friction_share: 1
+  expect:
+    no_warnings: true
+    results:
+      friction_center_force:
+        value: 28.19
+        unit: N
+        rel_tol: 0.0002
+- id: Z-3401-V1
+  title: Loaded belt of 1000 mm in a curve of 800 m
+  kind: cross_check
+  source: The weight is split into vectors along and square to each roll.
+  inputs:
+    tension: 60 kN
+    idler_spacing: 1.2 m
+    belt_width: 1000 mm
+    center_width: 380 mm
+    belt_mass: 18 kg/m
+    material_mass: 150 kg/m
+    troughing_angle: 35 deg
+    banking_angle: 5 deg
+    slope: 3 deg
+    friction_inside: 0.25
+    friction_center: 0.2
+    friction_outside: 0.2
+    radius: 800 m
+    allowed_shift: 50 mm
+  expect:
+    warnings:
+    - shift_too_large
+    results:
+      weight_force:
+        value: 136.974273
+        unit: N
+        rel_tol: 1.0e-06
+      friction_inside_force:
+        value: 67.2099911
+        unit: N
+        rel_tol: 1.0e-06
+      friction_center_force:
+        value: 160.798207
+        unit: N
+        rel_tol: 1.0e-06
+      friction_outside_force:
+        value: 60.7855695
+        unit: N
+        rel_tol: 1.0e-06
+      holding_force:
+        value: 304.196901
+        unit: N
+        rel_tol: 1.0e-06
+      least_radius:
+        value: 236.688801
+        unit: m
+        rel_tol: 1.0e-06
+      inward_force:
+        value: 90.0
+        unit: N
+        rel_tol: 1.0e-06
+      safety:
+        value: 3.37996557
+        unit: '1'
+        rel_tol: 1.0e-06
+      settling_shift:
+        value: -93.7933013
+        unit: mm
+        rel_tol: 1.0e-06
+- id: Z-3401-B1
+  title: No banking, no tilt
+  kind: boundary
+  source: The belt in the middle feels no side force, but shifting inwards it finds a hold.
+  inputs:
+    tension: 60 kN
+    idler_spacing: 1.2 m
+    belt_width: 1000 mm
+    center_width: 380 mm
+    belt_mass: 18 kg/m
+    material_mass: 150 kg/m
+    troughing_angle: 35 deg
+    banking_angle: 0 deg
+    slope: 0 deg
+    friction_inside: 0
+    friction_center: 0
+    friction_outside: 0
+    radius: 800 m
+    allowed_shift: 300 mm
+  expect:
+    warnings:
+    - nothing_holds
+    results:
+      weight_force:
+        value: 0.0
+        unit: N
+        abs_tol: 1.0e-06
+      holding_force:
+        value: 0.0
+        unit: N
+        abs_tol: 1.0e-06
+      settling_shift:
+        value: 48.4446129
+        unit: mm
+        rel_tol: 1.0e-06
+- id: Z-3401-B2
+  title: Empty belt at full pull in a tight curve
+  kind: boundary
+  source: The light belt leaves the outer roll.
+  inputs:
+    tension: 60 kN
+    idler_spacing: 1.2 m
+    belt_width: 1000 mm
+    center_width: 380 mm
+    belt_mass: 18 kg/m
+    material_mass: 0 kg/m
+    troughing_angle: 35 deg
+    banking_angle: 5 deg
+    slope: 3 deg
+    friction_inside: 0.25
+    friction_center: 0.2
+    friction_outside: 0.2
+    radius: 200 m
+    allowed_shift: 50 mm
+  expect:
+    warnings:
+    - belt_runs_off
+    results:
+      inward_force:
+        value: 360.0
+        unit: N
+        rel_tol: 1.0e-06
+- id: Z-3401-B3
+  title: Hardly any pull
+  kind: boundary
+  source: Banking of 20° with a pull of 1 kN pushes the belt outwards.
+  inputs:
+    tension: 1 kN
+    idler_spacing: 1.2 m
+    belt_width: 1000 mm
+    center_width: 380 mm
+    belt_mass: 18 kg/m
+    material_mass: 150 kg/m
+    troughing_angle: 20 deg
+    banking_angle: 20 deg
+    slope: 3 deg
+    friction_inside: 0.25
+    friction_center: 0.2
+    friction_outside: 0.2
+    radius: 800 m
+    allowed_shift: 50 mm
+  expect:
+    warnings:
+    - belt_runs_out
+    results:
+      inward_force:
+        value: 1.5
+        unit: N
+        rel_tol: 1.0e-06
+- id: Z-3401-R1
+  title: Middle roll wider than the belt
+  kind: reject
+  source: The side rolls carry nothing.
+  inputs:
+    tension: 60 kN
+    idler_spacing: 1.2 m
+    belt_width: 1000 mm
+    center_width: 1100 mm
+    belt_mass: 18 kg/m
+    material_mass: 150 kg/m
+    troughing_angle: 35 deg
+    banking_angle: 5 deg
+    slope: 3 deg
+    friction_inside: 0.25
+    friction_center: 0.2
+    friction_outside: 0.2
+    radius: 800 m
+    allowed_shift: 50 mm
+  expect_error: invalid_value
+- id: Z-3401-R2
+  title: Flat belt on level rolls without tilt
+  kind: reject
+  source: No force points outwards.
+  inputs:
+    tension: 60 kN
+    idler_spacing: 1.2 m
+    belt_width: 1000 mm
+    center_width: 380 mm
+    belt_mass: 18 kg/m
+    material_mass: 150 kg/m
+    troughing_angle: 0 deg
+    banking_angle: 0 deg
+    slope: 3 deg
+    friction_inside: 0.25
+    friction_center: 0
+    friction_outside: 0.2
+    radius: 800 m
+    allowed_shift: 50 mm
+  expect_error: out_of_scope

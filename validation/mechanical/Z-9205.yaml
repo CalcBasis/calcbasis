@@ -1,0 +1,146 @@
+calculation: mechanical/Z-9205
+cases:
+- id: Z-9205-V1
+  title: Coal from 4 to 6 % moisture
+  kind: hand_calculation
+  source: 480 t/h of dry coal are 94 % of the wet flow.
+  inputs:
+    mass_flow: 500 t/h
+    moisture: 0.04
+    wanted_moisture: 0.06
+    nozzle_flow: 8 L/min
+    rated_pressure: 3 bar
+    water_pressure: 6 bar
+    bulk_density: 850 kg/m**3
+    hours: 4000
+  expect:
+    no_warnings: true
+    results:
+      water_needed:
+        value: 177.304965
+        unit: L/min
+        rel_tol: 1.0e-06
+      water_share:
+        value: 21.2765957
+        unit: '1'
+        rel_tol: 1.0e-06
+      new_moisture:
+        value: 0.06
+        unit: '1'
+        rel_tol: 1.0e-06
+      wet_flow:
+        value: 510.638298
+        unit: t/h
+        rel_tol: 1.0e-06
+      wet_density:
+        value: 868.085106
+        unit: kg/m**3
+        rel_tol: 1.0e-06
+      flow_per_nozzle:
+        value: 11.3137085
+        unit: L/min
+        rel_tol: 1.0e-06
+      nozzles:
+        value: 16.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      yearly_water:
+        value: 42553.1915
+        unit: m**3
+        rel_tol: 1.0e-06
+- id: Z-9205-V2
+  title: Given water flow
+  kind: hand_calculation
+  source: 100 L/min are 6 t/h on 194 t/h of dry material.
+  inputs:
+    mass_flow: 200 t/h
+    moisture: 0.03
+    water_flow: 100 L/min
+  expect:
+    no_warnings: true
+    results:
+      new_moisture:
+        value: 0.0582524272
+        unit: '1'
+        rel_tol: 1.0e-06
+      wet_flow:
+        value: 206.0
+        unit: t/h
+        rel_tol: 1.0e-06
+      water_share:
+        value: 30.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Z-9205-B1
+  title: Already moist enough
+  kind: boundary
+  source: No water is needed.
+  inputs:
+    mass_flow: 500 t/h
+    moisture: 0.04
+    wanted_moisture: 0.04
+    nozzle_flow: 8 L/min
+    rated_pressure: 3 bar
+    water_pressure: 6 bar
+    bulk_density: 850 kg/m**3
+    hours: 4000
+  expect:
+    no_warnings: true
+    results:
+      water_needed:
+        value: 0.0
+        unit: L/min
+        abs_tol: 1.0e-06
+      nozzles:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-06
+      wet_flow:
+        value: 500.0
+        unit: t/h
+        rel_tol: 1.0e-06
+- id: Z-9205-B2
+  title: Nozzles that just suffice
+  kind: boundary
+  source: Four nozzles of 25 L/min for 100 L/min.
+  inputs:
+    mass_flow: 200 t/h
+    moisture: 0.03
+    water_flow: 100 L/min
+    nozzle_flow: 25 L/min
+    rated_pressure: 3 bar
+    water_pressure: 3 bar
+  expect:
+    no_warnings: true
+    results:
+      nozzles:
+        value: 4.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Z-9205-R1
+  title: Drier than before
+  kind: reject
+  source: A spray cannot dry.
+  inputs:
+    mass_flow: 500 t/h
+    moisture: 0.04
+    wanted_moisture: 0.02
+    nozzle_flow: 8 L/min
+    rated_pressure: 3 bar
+    water_pressure: 6 bar
+    bulk_density: 850 kg/m**3
+    hours: 4000
+  expect_error: out_of_scope
+- id: Z-9205-R2
+  title: Nozzle without its pressure
+  kind: reject
+  source: The flow at another pressure is unknown.
+  inputs:
+    mass_flow: 500 t/h
+    moisture: 0.04
+    wanted_moisture: 0.06
+    nozzle_flow: 8 L/min
+    water_pressure: 6 bar
+    bulk_density: 850 kg/m**3
+    hours: 4000
+  expect_error: missing_input

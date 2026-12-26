@@ -1,0 +1,189 @@
+calculation: mechanical/Z-7012
+cases:
+- id: Z-7012-V1
+  title: Spiral elevator with throw
+  kind: cross_check
+  source: A grain on the track is stepped through time with 40 000 steps per vibration.
+  inputs:
+    rise_per_turn: 80 mm
+    radius: 250 mm
+    amplitude: 4 mm
+    vibration_angle: 35 deg
+    speed: 960 rpm
+    friction: 0.4
+    lift: 3 m
+    layer_section: 20 cm**2
+    bulk_density: 1500 kg/m**3
+  expect:
+    no_warnings: true
+    results:
+      conveying_speed:
+        value: 0.297196942
+        unit: m/s
+        rel_tol: 0.003
+      throw_number:
+        value: 2.3675155
+        unit: '1'
+        rel_tol: 1.0e-06
+      machine_number:
+        value: 4.12229453
+        unit: '1'
+        rel_tol: 1.0e-06
+      flight_share:
+        value: 0.82975
+        unit: '1'
+        rel_tol: 0.002
+      lift_speed:
+        value: 15.1165239
+        unit: mm/s
+        rel_tol: 0.003
+      track_slope:
+        value: 2.91553104
+        unit: deg
+        rel_tol: 1.0e-06
+      lift_time:
+        value: 198.458324
+        unit: s
+        rel_tol: 0.003
+      mass_flow:
+        value: 3.20972698
+        unit: t/h
+        rel_tol: 0.003
+- id: Z-7012-V2
+  title: Sliding only
+  kind: cross_check
+  source: 'A throw number below 1: the grain never leaves the track.'
+  inputs:
+    slope: 3 deg
+    amplitude: 5 mm
+    vibration_angle: 20 deg
+    speed: 600 rpm
+    friction: 0.35
+  expect:
+    no_warnings: true
+    results:
+      conveying_speed:
+        value: 0.0128311497
+        unit: m/s
+        rel_tol: 0.003
+      throw_number:
+        value: 0.689376292
+        unit: '1'
+        rel_tol: 1.0e-06
+      machine_number:
+        value: 2.01283912
+        unit: '1'
+        rel_tol: 1.0e-06
+      lift_speed:
+        value: 0.671530492
+        unit: mm/s
+        rel_tol: 0.003
+- id: Z-7012-V3
+  title: Level trough with strong throw
+  kind: cross_check
+  source: The slope is zero and the throw number near 2.5.
+  inputs:
+    slope: 0 deg
+    amplitude: 3 mm
+    vibration_angle: 30 deg
+    speed: 1220 rpm
+    friction: 0.5
+  expect:
+    no_warnings: true
+    results:
+      conveying_speed:
+        value: 0.323803056
+        unit: m/s
+        rel_tol: 0.003
+      throw_number:
+        value: 2.49659146
+        unit: '1'
+        rel_tol: 1.0e-06
+      machine_number:
+        value: 4.99318292
+        unit: '1'
+        rel_tol: 1.0e-06
+      flight_share:
+        value: 0.856625
+        unit: '1'
+        rel_tol: 0.002
+- id: Z-7012-B1
+  title: Material that sticks to the track
+  kind: boundary
+  source: Weak vibration never overcomes the friction, so nothing moves.
+  inputs:
+    slope: 0 deg
+    amplitude: 1 mm
+    vibration_angle: 20 deg
+    speed: 300 rpm
+    friction: 0.6
+  expect:
+    warnings:
+    - no_climb
+    results:
+      flight_share:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-06
+- id: Z-7012-B2
+  title: Track too steep for its friction
+  kind: boundary
+  source: At 15° and a friction of 0.3 the grain slides back.
+  inputs:
+    slope: 15 deg
+    amplitude: 3 mm
+    vibration_angle: 25 deg
+    speed: 700 rpm
+    friction: 0.3
+  expect:
+    warnings:
+    - no_climb
+    results:
+      conveying_speed:
+        value: -0.159709349
+        unit: m/s
+        rel_tol: 0.003
+      throw_number:
+        value: 0.719214404
+        unit: '1'
+        rel_tol: 1.0e-06
+      machine_number:
+        value: 1.64381862
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Z-7012-R1
+  title: Flight longer than one cycle
+  kind: reject
+  source: The throw number is above 3.3.
+  inputs:
+    rise_per_turn: 80 mm
+    radius: 250 mm
+    amplitude: 4 mm
+    vibration_angle: 35 deg
+    speed: 1500 rpm
+    friction: 0.4
+    lift: 3 m
+    layer_section: 20 cm**2
+    bulk_density: 1500 kg/m**3
+  expect_error: out_of_scope
+- id: Z-7012-R3
+  title: Slope above the friction angle
+  kind: reject
+  source: 'tan 15° is more than 0.2: the material speeds up without end.'
+  inputs:
+    slope: 15 deg
+    amplitude: 3 mm
+    vibration_angle: 25 deg
+    speed: 700 rpm
+    friction: 0.2
+  expect_error: out_of_scope
+- id: Z-7012-R2
+  title: No slope given
+  kind: reject
+  source: Neither slope nor rise per turn.
+  inputs:
+    amplitude: 3 mm
+    vibration_angle: 25 deg
+    speed: 700 rpm
+    friction: 0.2
+  expect_error: missing_input

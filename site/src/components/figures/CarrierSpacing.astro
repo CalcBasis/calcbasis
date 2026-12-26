@@ -1,0 +1,14 @@
+---
+/** Hanging loads on a slope and in a bend. Slots: p2 (spacing on the slope), al (slope), l (length), h (height), p3 (spacing in the bend), Rb (radius), b (width). */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 460 280" role="img" aria-label="Left: two boxes hang from a sloping track. Right: two boxes seen from above in a bend, their inner corners close together.">
+  <Defs />
+  <path d="M40.0 150.0 L213.2 50.0" stroke="#14232b" stroke-width="4" fill="none" stroke-linejoin="round" /><path d="M66.0 135.0 V167.0" stroke="#14232b" stroke-width="2" fill="none" /><circle cx="66.0" cy="135.0" r="3" fill="#14232b" /><rect x="24.0" y="167.0" width="84" height="56" fill="#e3d3b4" stroke="#14232b" stroke-width="2" /><path d="M169.9 75.0 V107.0" stroke="#14232b" stroke-width="2" fill="none" /><circle cx="169.9" cy="75.0" r="3" fill="#14232b" /><rect x="127.9" y="107.0" width="84" height="56" fill="#e3d3b4" stroke="#14232b" stroke-width="2" /><g stroke="#3a4a52" stroke-width="1" fill="none"><line x1="56.98076211353316" y1="120.0" x2="160.9038105676658" y2="60.000000000000014" marker-start="url(#ah)" marker-end="url(#ah)" /><line x1="23.98076211353316" y1="232.0" x2="107.98076211353316" y2="232.0" marker-start="url(#ah)" marker-end="url(#ah)" /><path d="M80 150 A40 40 0 0 0 74.6 130" /></g><g stroke="#9aa7ac" stroke-width="1" stroke-dasharray="4 4" fill="none"><path d="M40 150 H96" /></g>
+  <path d="M233.4 144.1 A100 100 0 0 1 426.6 144.1" stroke="#14232b" stroke-width="4" fill="none" stroke-linejoin="round" /><rect x="235.0" y="67.2" width="84" height="36" transform="rotate(-32.0 277.0 85.2)" fill="#e3d3b4" stroke="#14232b" stroke-width="2" /><rect x="334.9" y="63.7" width="84" height="36" transform="rotate(28.0 376.9 81.7)" fill="#e3d3b4" stroke="#14232b" stroke-width="2" /><circle cx="277.0" cy="85.2" r="3" fill="#14232b" /><circle cx="376.9" cy="81.7" r="3" fill="#14232b" /><circle cx="330.0" cy="170.0" r="3" fill="#14232b" /><g stroke="#3a4a52" stroke-width="1" fill="none"><path d="M330 170 L420.6 127.7" marker-end="url(#ah)" /><path d="M259.0 56.4 A134 134 0 0 1 392.9 51.7" marker-start="url(#ah)" marker-end="url(#ah)" /></g>
+  <g class="sym"><Sym s={l.p2} x={98} y={78} anchor="end" /><Sym s={l.l} x={65.98076211353316} y={248.0} anchor="middle" /><Sym s={l.al} x={84} y={145} /><Sym s={l.p3} x={330} y={28} anchor="middle" /><Sym s={l.Rb} x={376} y={166} anchor="middle" /></g>
+  <g class="note"><text x="120" y="270" text-anchor="middle">on a slope</text><text x="330" y="270" text-anchor="middle">in a bend, from above</text></g>
+</svg>
