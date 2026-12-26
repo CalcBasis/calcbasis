@@ -1,0 +1,303 @@
+calculation: mechanical/J-6302
+cases:
+- id: J-6302-V1
+  title: Double slope, C_h = 1
+  kind: hand_calculation
+  source: Factor read from the table by hand, integration by the unit load method; GB/T 50708-2012, 5.2.5
+  inputs:
+    shape: double
+    width: 200 mm
+    end_depth: 600 mm
+    largest_depth: 1200 mm
+    span: 16 m
+    line_load: 8 kN/m
+    modulus: 9500 MPa
+  expect:
+    no_warnings: true
+    results:
+      deflection:
+        value: 43.6373458
+        unit: mm
+        rel_tol: 0.0001
+      exact_deflection:
+        value: 43.4683343
+        unit: mm
+        rel_tol: 0.0001
+      equivalent_depth:
+        value: 996.0
+        unit: mm
+        rel_tol: 1.0e-06
+      depth_factor:
+        value: 1.66
+        unit: '1'
+        rel_tol: 1.0e-06
+      growth:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      limit:
+        value: 64.0
+        unit: mm
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.681833528
+        unit: '1'
+        rel_tol: 0.0001
+- id: J-6302-single
+  title: Single slope, C_h = 0.8
+  kind: hand_calculation
+  source: Factor read from the table by hand, integration by the unit load method; GB/T 50708-2012, 5.2.5
+  inputs:
+    shape: single
+    width: 170 mm
+    end_depth: 500 mm
+    largest_depth: 900 mm
+    span: 12 m
+    line_load: 6 kN/m
+    modulus: 9500 MPa
+  expect:
+    no_warnings: true
+    results:
+      deflection:
+        value: 37.6145117
+        unit: mm
+        rel_tol: 0.0001
+      exact_deflection:
+        value: 37.7607172
+        unit: mm
+        rel_tol: 0.0001
+      equivalent_depth:
+        value: 684.0
+        unit: mm
+        rel_tol: 1.0e-06
+      depth_factor:
+        value: 1.368
+        unit: '1'
+        rel_tol: 1.0e-06
+      growth:
+        value: 0.8
+        unit: '1'
+        rel_tol: 1.0e-06
+      limit:
+        value: 48.0
+        unit: mm
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.783635661
+        unit: '1'
+        rel_tol: 0.0001
+- id: J-6302-steep
+  title: Double slope, C_h = 2
+  kind: hand_calculation
+  source: Factor read from the table by hand, integration by the unit load method; GB/T 50708-2012, 5.2.5
+  inputs:
+    shape: double
+    width: 170 mm
+    end_depth: 300 mm
+    largest_depth: 900 mm
+    span: 12 m
+    line_load: 4 kN/m
+    modulus: 9500 MPa
+  expect:
+    no_warnings: true
+    results:
+      deflection:
+        value: 26.4438482
+        unit: mm
+        rel_tol: 0.0001
+      exact_deflection:
+        value: 25.8208009
+        unit: mm
+        rel_tol: 0.0001
+      equivalent_depth:
+        value: 672.0
+        unit: mm
+        rel_tol: 1.0e-06
+      depth_factor:
+        value: 2.24
+        unit: '1'
+        rel_tol: 1.0e-06
+      growth:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      limit:
+        value: 48.0
+        unit: mm
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.550913504
+        unit: '1'
+        rel_tol: 0.0001
+- id: J-6302-point
+  title: Even load and a point load
+  kind: hand_calculation
+  source: Factor read from the table by hand, integration by the unit load method; GB/T 50708-2012, 5.2.5
+  inputs:
+    shape: single
+    width: 170 mm
+    end_depth: 500 mm
+    largest_depth: 1100 mm
+    span: 12 m
+    line_load: 3 kN/m
+    point_load: 10 kN
+    load_position: 7 m
+    modulus: 9500 MPa
+    limit_ratio: 200
+  expect:
+    no_warnings: true
+    results:
+      deflection:
+        value: 19.0984619
+        unit: mm
+        rel_tol: 0.0001
+      exact_deflection:
+        value: 18.6367127
+        unit: mm
+        rel_tol: 0.0001
+      equivalent_depth:
+        value: 758.0
+        unit: mm
+        rel_tol: 1.0e-06
+      depth_factor:
+        value: 1.516
+        unit: '1'
+        rel_tol: 1.0e-06
+      growth:
+        value: 1.2
+        unit: '1'
+        rel_tol: 1.0e-06
+      limit:
+        value: 60.0
+        unit: mm
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.318307699
+        unit: '1'
+        rel_tol: 0.0001
+- id: J-6302-edge
+  title: Single slope at the end of the table, C_h = 2
+  kind: boundary
+  source: Factor read from the table by hand, integration by the unit load method; GB/T 50708-2012, 5.2.5
+  inputs:
+    shape: single
+    width: 140 mm
+    end_depth: 300 mm
+    largest_depth: 900 mm
+    span: 10 m
+    line_load: 5 kN/m
+    modulus: 9500 MPa
+  expect:
+    no_warnings: true
+    results:
+      deflection:
+        value: 33.8092699
+        unit: mm
+        rel_tol: 0.0001
+      exact_deflection:
+        value: 34.6661569
+        unit: mm
+        rel_tol: 0.0001
+      equivalent_depth:
+        value: 558.0
+        unit: mm
+        rel_tol: 1.0e-06
+      depth_factor:
+        value: 1.86
+        unit: '1'
+        rel_tol: 1.0e-06
+      growth:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      limit:
+        value: 40.0
+        unit: mm
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.845231748
+        unit: '1'
+        rel_tol: 0.0001
+- id: J-6302-soft
+  title: Above the limit
+  kind: boundary
+  source: Factor read from the table by hand, integration by the unit load method; GB/T 50708-2012, 5.2.5
+  inputs:
+    shape: double
+    width: 120 mm
+    end_depth: 300 mm
+    largest_depth: 390 mm
+    span: 10 m
+    line_load: 6 kN/m
+    modulus: 9500 MPa
+  expect:
+    warnings:
+    - too_flexible
+    results:
+      deflection:
+        value: 177.146349
+        unit: mm
+        rel_tol: 0.0001
+      exact_deflection:
+        value: 172.171846
+        unit: mm
+        rel_tol: 0.0001
+      equivalent_depth:
+        value: 359.4
+        unit: mm
+        rel_tol: 1.0e-06
+      depth_factor:
+        value: 1.198
+        unit: '1'
+        rel_tol: 1.0e-06
+      growth:
+        value: 0.3
+        unit: '1'
+        rel_tol: 1.0e-06
+      limit:
+        value: 40.0
+        unit: mm
+        rel_tol: 1.0e-06
+      utilization:
+        value: 4.42865873
+        unit: '1'
+        rel_tol: 0.0001
+- id: J-6302-table
+  title: C_h above the table
+  kind: reject
+  source: ''
+  inputs:
+    shape: single
+    width: 170 mm
+    end_depth: 300 mm
+    largest_depth: 1000 mm
+    span: 10 m
+    modulus: 9500 MPa
+    line_load: 3 kN/m
+  expect_error: out_of_scope
+- id: J-6302-none
+  title: No load
+  kind: reject
+  source: ''
+  inputs:
+    shape: single
+    width: 170 mm
+    end_depth: 300 mm
+    largest_depth: 600 mm
+    span: 10 m
+    modulus: 9500 MPa
+  expect_error: missing_input
+- id: J-6302-off
+  title: Point load off the beam
+  kind: reject
+  source: ''
+  inputs:
+    shape: single
+    width: 170 mm
+    end_depth: 300 mm
+    largest_depth: 600 mm
+    span: 10 m
+    modulus: 9500 MPa
+    point_load: 5 kN
+    load_position: 11 m
+  expect_error: invalid_value

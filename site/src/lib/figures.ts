@@ -57,6 +57,7 @@ export type FigureName = 'bolted-joint' | 'thread-profile' | 'fillet-section' | 
   | 'timber-slot-plate' | 'timber-steel-side' | 'timber-nail-pull' | 'timber-staple' | 'timber-screw' | 'timber-hanger' | 'timber-block-shear'
   | 'timber-layers' | 'timber-bracing' | 'timber-diaphragm' | 'timber-wall-panels' | 'timber-wall-length' | 'timber-char' | 'timber-floor-point'
   | 'timber-nail-node' | 'timber-disc' | 'timber-plank-beam' | 'timber-roof-truss' | 'timber-floor-joists'
+  | 'timber-laminated' | 'timber-taper-column' | 'timber-built-up' | 'timber-mono-slope' | 'timber-stagger' | 'timber-many-members' | 'timber-bolt-group' | 'timber-shear-plate' | 'timber-net-holes'
   | 'timber-tapered' | 'timber-apex' | 'timber-thin-web' | 'timber-skin-panel' | 'timber-many-plates' | 'timber-moment-joint' | 'timber-truss-plate' | 'timber-connector' | 'timber-lean' | 'timber-concrete-slab' | 'timber-flitch' | 'timber-sheathing-nail'
   | 'timber-curved-beam' | 'timber-i-joist' | 'timber-ring' | 'timber-clt-wall' | 'timber-creep'
   | 'timber-shear-wall'
@@ -8122,6 +8123,81 @@ export const FIGURES: Record<string, FigureSpec> = {
     figure: 'mason-confined', title: 'Wall between tie columns',
     labels: { N: 'N_Ed', V: 'V_Ed', L: 'L', lc: 'l_c', As: 'A_s', y: 'y' },
     caption: 'The bars at one end pull while the other end is pressed.',
+  },
+  'mechanical/J-5007': {
+    figure: 'timber-laminated', title: 'Beam of glued layers',
+    labels: { L: 'L', b: 'b', h: 'h' },
+    caption: 'A longer, wider or deeper beam holds more weak spots, so its bending strength is lower.',
+  },
+  'mechanical/J-6004': {
+    figure: 'timber-taper-column', title: 'Column that grows toward its foot',
+    labels: { bmin: 'b_min', bmax: 'b_max', l: 'l' },
+    caption: 'The check uses one width between the two; where the column is fixed decides how close it is to the large end.',
+  },
+  'mechanical/J-6005': {
+    figure: 'timber-built-up', title: 'Planks nailed into one column',
+    labels: { N: 'N', l: 'l_x', t: 't', h: 'h' },
+    caption: 'The pieces slip a little on each other, so the column carries less than a solid one of the same size.',
+  },
+  'mechanical/J-6006': {
+    figure: 'timber-column', title: 'Glulam column between two held points',
+    labels: { N: 'N', l: 'l_y', b: 'b', h: 'h' },
+    caption: 'The dashed line shows how it would buckle across its width.',
+  },
+  'mechanical/J-6203': {
+    figure: 'timber-section', title: 'Moments about both axes',
+    labels: { b: 'b', h: 'h', My: 'M_x', Mz: 'M_y' },
+    caption: 'The force along the member makes both moments larger.',
+  },
+  'mechanical/J-6301': {
+    figure: 'timber-tapered', title: 'Beam with two slopes',
+    labels: { q: 'q', hs: 'h_a', h1: 'h_b', l: 'l' },
+    caption: 'The bending stress is largest between the support and midspan, not at the deepest section.',
+  },
+  'mechanical/J-6302': {
+    figure: 'timber-mono-slope', title: 'Beam with one slope',
+    labels: { P: 'P_k', c: 'c', ha: 'h_a', hb: 'h_b', l: 'l' },
+    caption: 'The rule replaces it with a beam of even depth that sags as much.',
+  },
+  'mechanical/J-6303': {
+    figure: 'timber-curved-beam', title: 'Pitched beam with a curve below',
+    labels: { w: 'q_k', dc: 'h_b', de: 'h_a', R: 'R', T: 'θ_T', L: 'l' },
+    caption: 'The moment opens the curve and pulls the layers apart near midspan.',
+  },
+  'mechanical/J-6305': {
+    figure: 'timber-top-notch', title: 'Notch on the pressed side at a support',
+    labels: { V: 'V', D: 'h', D2: 'h_c', e: 'y_n' },
+    caption: 'A notch on the stretched side, cut from below, is far worse because the wood can split at its corner.',
+  },
+  'mechanical/J-7006': {
+    figure: 'timber-stagger', title: 'Two staggered rows',
+    labels: { a: 'a', s: 's_b', d: 'd' },
+    caption: 'When the stagger is less than four times the distance of the rows, both rows count as one.',
+  },
+  'mechanical/J-7007': {
+    figure: 'timber-many-members', title: 'One bolt through four members',
+    labels: { F: 'F', t: 't', d: 'd' },
+    caption: 'Four members make three shear planes. Each plane is checked, and the weakest one counts for all.',
+  },
+  'mechanical/J-7011': {
+    figure: 'timber-bolt-group', title: 'Bolts in a row',
+    labels: { F: 'F', Am: 'A_m', As: 'A_s' },
+    caption: 'The first and the last bolt of a row carry the most.',
+  },
+  'mechanical/J-7012': {
+    figure: 'timber-shear-plate', title: 'Shear plate in the face of a member',
+    labels: { a: 'θ', t: 't' },
+    caption: 'The dashed line follows the grain. The plate is weakest when the force acts across it.',
+  },
+  'mechanical/J-7014': {
+    figure: 'timber-net-holes', title: 'Staggered holes in a tension member',
+    labels: { b: 'b', x: 'x', y: 'y', d: 'd_0' },
+    caption: 'Holes that stand close together along the member count as if they lay in one section.',
+  },
+  'mechanical/J-9003': {
+    figure: 'timber-fire-member', title: 'Section that is left after the fire',
+    labels: { b: 'b_t', h: 'h_t', N: 'N', M: 'M' },
+    caption: 'The char keeps the inside cool, so the wood in the middle keeps its strength.',
   },
   'mechanical/K-8006': {
     figure: 'crane-center-pivot', title: 'Upper part on rollers',

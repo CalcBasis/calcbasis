@@ -1,0 +1,16 @@
+---
+/** Column that grows from one end to the other. Slots: bmin (small end), bmax (large end), l (length). */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 460 290" role="img" aria-label="An upright column between two hinges, narrow on top and wide at its foot.">
+  <Defs />
+  <path d="M210 50 H250 L272 220 H188 Z" fill="#ecd3a4" stroke="#14232b" stroke-width="2" /><path d="M218 54 L204 216 M226 54 L219 216 M234 54 V216 M242 54 L252 216" fill="none" stroke="#c39a5b" stroke-width="1" />
+  <rect x="176" y="220" width="108" height="14" fill="#e4e9eb" stroke="#14232b" stroke-width="2" />
+  <g stroke="#b93a0a" stroke-width="1.5" fill="none"><line x1="230" y1="4" x2="230" y2="46" marker-end="url(#ah)" /></g>
+  <g stroke="#3a4a52" stroke-width="1" fill="none"><line x1="150" y1="50" x2="150" y2="220" marker-start="url(#ah)" marker-end="url(#ah)" /><line x1="188" y1="256" x2="272" y2="256" marker-start="url(#ah)" marker-end="url(#ah)" /><line x1="284" y1="60" x2="254" y2="60" marker-end="url(#ah)" /><line x1="178" y1="60" x2="208" y2="60" marker-end="url(#ah)" /><path d="M144 50 H206 M144 220 H172 M188 238 V262 M272 238 V262 M284 60 H300" stroke-width="1" /></g>
+  <g class="sym"><Sym s={l.bmin} x={306} y={65} /><Sym s={l.bmax} x={230} y={276} anchor="middle" /><Sym s={l.l} x={142} y={140} anchor="end" /></g>
+  <g class="note"></g>
+</svg>

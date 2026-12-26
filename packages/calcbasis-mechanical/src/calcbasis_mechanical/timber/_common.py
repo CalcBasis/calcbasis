@@ -808,3 +808,125 @@ def lateral_factor(relative: float) -> float:
     if relative <= 0.75:
         return 1.0
     return 1.56 - 0.75 * relative if relative <= 1.4 else 1.0 / relative**2
+
+
+# ---- Glued laminated timber to GB/T 50708 ----
+gb50708 = _read(
+    "GB/T 50708-2012, Technical code of glued laminated timber structures", _MOHURD, 2012, _LIBRARY + "58efafb548.html"
+)
+GLU_SCOPE = (
+    "Follows GB/T 50708-2012. GB 50005-2017 has its own rules and strength tables for glulam, with other grade "
+    "names; take strengths and rules from one of the two."
+)
+GLU_E = positive("modulus", "Design modulus of elasticity.", "MPa", "E")
+GLU_ENDS = {  # Table 5.4.7, the same as Table 5.1.6 of GB 50005; None: any other support
+    "fixed_at_large_end": 0.7,
+    "fixed_at_small_end": 0.3,
+    "pinned_one_taper": 0.5,
+    "pinned_two_tapers": 0.7,
+    "other": None,
+}
+ENDS = Param(
+    "ends",
+    "fixed_at_large_end or fixed_at_small_end: the other end is pinned or free. pinned_one_taper: pinned ends, "
+    "smaller towards one of them. pinned_two_tapers: pinned ends, smaller towards both. other: anything else.",
+    kind="choice",
+    choices=tuple(GLU_ENDS),
+    required=False,
+    default="other",
+    default_reason="the rule for any support",
+)
+
+
+def effective_side(small: float, large: float, ends: str) -> float:
+    """Side of the even column that stands for a tapered one."""
+    a = GLU_ENDS[ends]
+    share = 1.0 / 3.0 if a is None else a - 0.15 * (1.0 - small / large)
+    return small + (large - small) * share
+
+
+def _glu_curve(ratio: float, c: float) -> float:
+    """Smaller root of the stability curve that beams (c = 0.95) and columns (c = 0.9) share."""
+    middle = (1.0 + ratio) / (2.0 * c)
+    return ratio / c / (middle + math.sqrt(middle**2 - ratio / c))
+
+
+def glu_beam(
+    calc_id: str, length: float, depth: float, width: float, modulus: float, strength: float, gain: float = 1.0
+) -> tuple[float, float, float]:
+    """Slenderness, critical stress and factor φ_l of a beam, 5.1.4. The length is in mm."""
+    slender = math.sqrt(length * depth) / width
+    if slender > 50.0 * (1.0 + 1e-9):
+        raise scope_error(calc_id, "the slenderness of the beam is above 50.", "Hold it closer or make it wider.")
+    critical = gain * 0.67 * modulus / slender**2
+    return slender, critical, _glu_curve(critical / strength, 0.95)
+
+
+def glu_column(calc_id: str, slender: float, modulus: float, strength: float, gain: float = 1.0) -> tuple[float, float]:
+    """Critical stress and factor φ of a column with the ratio l_0/b, 5.4.4 and 5.4.5."""
+    if slender > 50.0 * (1.0 + 1e-9):
+        raise scope_error(calc_id, "l_0/b is above 50.", "Hold the column closer or make it thicker.")
+    critical = gain * 0.47 * modulus / slender**2
+    return critical, _glu_curve(critical / strength, 0.9)
+
+
+GROUP_SIDE = Param(
+    "side_material",
+    "wood or steel side members.",
+    kind="choice",
+    choices=("wood", "steel"),
+    required=False,
+    default="wood",
+    default_reason="timber on timber",
+)
+
+
+def gb_group_factor(count: int, main: float, side: float, steel: bool, plate: bool = False) -> float:
+    """Factor k_g of a row by the equation behind the tables of Annex K (GB 50005) and Annex F (GB/T 50708).
+
+    The areas are in mm². The tables hold for 25 mm bolts 100 mm apart or 102 mm shear plates 230 mm apart, timber
+    with 1.4 million psi and steel with 30 million psi. The equation gives every printed value to 0.01.
+    """
+    if count == 1:
+        return 1.0
+    pound = 4.4482216152605 / 25.4
+    slip = (500000.0 if plate else 270000.0 if steel else 180000.0) * pound
+    first, second = 1.4e6 * PSI * main, (30e6 if steel else 1.4e6) * PSI * side
+    ratio = min(first / second, second / first)
+    excess = slip * (228.6 if plate else 101.6) / 2.0 * (1.0 / first + 1.0 / second)
+    m = 1.0 / (1.0 + excess + math.sqrt(excess * (excess + 2.0)))
+    total = math.fsum(m**k for k in range(2 * count))
+    return m * total * (1.0 + ratio) / (count * ((1.0 + ratio * m**count) * (1.0 + m) - 1.0 + m ** (2 * count)))
+
+
+def group_outside(count: int, main: float, side: float, steel: bool) -> bool:
+    """Whether a row lies outside the printed tables."""
+    ratio = main / side if steel else min(main / side, side / main)
+    low, high = (12.0, 50.0) if steel else (0.5, 1.0)
+    return count > 12 or not low * (1.0 - 1e-9) <= ratio <= high * (1.0 + 1e-9)
+
+
+BOLT_YIELD_PARTIAL = {"bolt": (4.38, 3.63, 2.22, 1.88), "nail": (3.42, 2.83, 2.22, 1.88)}  # Table 6.2.7
+
+
+def gb_dowel_plane(
+    diameter: float, side: tuple, main: tuple, steel_yield: float, fastener: str, double: bool
+) -> tuple[float, int]:
+    """Reference capacity of a shear plane in kN and its yield mode, 6.2.5 to 6.2.7; members as (thickness, embedment)."""
+    ratio, thick = main[1] / side[1], main[0] / side[0]
+    steel = 1.647 * steel_yield / (3.0 * side[1])
+    slender = steel * (diameter / side[0]) ** 2
+    # The standard prints 1 + 2R_e under the root, equilibrium gives 2 + R_e; the smaller one counts, as in J-7004.
+    inner = 2.0 * (1.0 + ratio) + min(1.0 + 2.0 * ratio, 2.0 + ratio) * slender
+    third = ratio / (2.0 + ratio) * (math.sqrt(inner / ratio) - 1.0)
+    factors = {1: min(ratio * thick, 2.0) / 2.0 if double else min(ratio * thick, 1.0)}
+    if not double:
+        root = math.sqrt(ratio + 2.0 * ratio**2 * (1.0 + thick + thick**2) + thick**2 * ratio**3)
+        factors[2] = (root - ratio * (1.0 + thick)) / (1.0 + ratio)
+        inner = 2.0 * (1.0 + ratio) + (1.0 + 2.0 * ratio) * slender / (ratio * thick**2)
+        third = min(third, thick * ratio / (1.0 + 2.0 * ratio) * (math.sqrt(inner) - 1.0))
+    factors[3] = third
+    factors[4] = diameter / side[0] * math.sqrt(steel * ratio / (1.0 + ratio))
+    partial = BOLT_YIELD_PARTIAL[fastener]
+    mode = min(factors, key=lambda number: factors[number] / partial[number - 1])
+    return factors[mode] / partial[mode - 1] * side[0] * diameter * side[1] / 1000.0, mode

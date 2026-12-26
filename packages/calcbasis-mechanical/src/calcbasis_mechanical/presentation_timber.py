@@ -893,6 +893,51 @@ TIMBER_SYMBOLS = {
     "τ_M": r"\tau_{M}",
     "τ_g": r"\tau_{g}",
     "τ_j": r"\tau_{j}",
+    "C_h": r"C_{h}",
+    "F_u": r"F_{u}",
+    "N_θ": r"N_{\theta}",
+    "P_k": r"P_{k}",
+    "Q_90": r"Q_{90}",
+    "R_m": r"R_{m}",
+    "U_A": r"U_{A}",
+    "U_r": r"U_{r}",
+    "U_x": r"U_{x}",
+    "W_t": r"W_{t}",
+    "b_c": r"b_{c}",
+    "b_h": r"b_{h}",
+    "b_max": r"b_{max}",
+    "c_t": r"c_{t}",
+    "d_0": r"d_{0}",
+    "f_c,fi": r"f_{c,fi}",
+    "f_cE": r"f_{cE}",
+    "f_cEx": r"f_{cEx}",
+    "f_cEy": r"f_{cEy}",
+    "f_m'": r"f_m'",
+    "f_m,fi": r"f_{m,fi}",
+    "h_a": r"h_{a}",
+    "h_b": r"h_{b}",
+    "h_eq": r"h_{eq}",
+    "h_lim": r"h_{lim}",
+    "h_z": r"h_{z}",
+    "k_K": r"k_{K}",
+    "k_e": r"k_{e}",
+    "k_i": r"k_{i}",
+    "k_i,p": r"k_{i,p}",
+    "k_u": r"k_{u}",
+    "l_0": r"l_{0}",
+    "l_0/b": r"l_0/b",
+    "n_c": r"n_{c}",
+    "n_k": r"n_{k}",
+    "r_A": r"r_{A}",
+    "s_b": r"s_{b}",
+    "y_n": r"y_{n}",
+    "β_e": r"\beta_{e}",
+    "θ_B": r"\theta_{B}",
+    "θ_T": r"\theta_{T}",
+    "λ_b": r"\lambda_{b}",
+    "λ_h": r"\lambda_{h}",
+    "σ_r": r"\sigma_{r}",
+    "ω_c": r"\omega_{c}",
 }
 
 TIMBER = {
@@ -3137,6 +3182,257 @@ TIMBER = {
             r"\text{joints: } t \ge 10d,\; d \le 12 \text{ mm: } q_0; \quad t \ge 8d: \; q \le 2.5 \text{ (portal frames)}",
             r"\text{nailed sheathing: } t \ge 4d,\; d \le 3.1 \text{ mm: } q_0; \quad t \ge 3d: \; q \le 4",
             r"\text{not regular over the height: } q = \max(0.8q_0,\; 1.5)",
+        ],
+    },
+    "mechanical/J-5007": {
+        "group": "timber-material",
+        "slug": "j-5007-glulam-volume-factor",
+        "featured_case": "J-5007-V1",
+        "guidance": (
+            "A beam of 200 by 1000 mm over 20 m loses about a quarter of its bending strength by its "
+            "volume. Do not combine this factor with the factor for tipping: take the smaller of the two, "
+            "as the check of strength and the check of stability do."
+        ),
+        "formulas_latex": [
+            r"k_v = \left(\frac{130\text{ mm}}{b}\cdot\frac{305\text{ mm}}{h}\cdot\frac{6400\text{ mm}}{L}\right)^{1/c} \le 1 \text{ (wide, } h > 300\text{ mm)}",
+            r"k_v = \left(\frac{300\text{ mm}}{h}\right)^{1/9} \text{ (narrow, } h > 300\text{ mm)}",
+            r"k_r = 1 - 2000\left(\frac{t}{R}\right)^2",
+            r"f_{m,d} = k_v k_r f_m, \quad f_m' = k_r f_m",
+        ],
+    },
+    "mechanical/J-6004": {
+        "group": "timber-members",
+        "slug": "j-6004-tapered-timber-column",
+        "featured_case": "J-6004-V1",
+        "guidance": (
+            "A pinned column that grows from 150 to 250 mm counts as an even one of 194 mm. When the "
+            "supports do not fit the table, a third of the taper counts, which is always safe for a foot "
+            "fixed at the large end. Chinese drawings give the diameter of a log at its thin end."
+        ),
+        "formulas_latex": [
+            r"b_n = b_{min} + (b_{max} - b_{min})\left[a - 0.15\left(1 - \frac{b_{min}}{b_{max}}\right)\right]",
+            r"\begin{aligned} a &= 0.7 \text{ (fixed at large end, or pinned with two tapers)} \\ a &= 0.5 \text{ (pinned, one taper)} \\ a &= 0.3 \text{ (fixed at small end)} \end{aligned}",
+            r"b_n = b_{min} + \frac{b_{max} - b_{min}}{3} \text{ (other supports)}",
+            r"\text{log: } b_n = b_{min} + \frac{c_t\,l}{2}",
+            r"\lambda = \sqrt{12}\,\frac{l_0}{b_n} \text{ (rectangle)}, \quad \frac{4\,l_0}{b_n} \text{ (log)}",
+        ],
+    },
+    "mechanical/J-6005": {
+        "group": "timber-members",
+        "slug": "j-6005-built-up-lumber-column",
+        "featured_case": "J-6005-V1",
+        "guidance": (
+            "Nails slip, so three nailed pieces carry only as much as 1.8 solid ones. Bolts raise that to "
+            "2.25. If a post is just too weak, bolts instead of nails add a quarter at no extra timber."
+        ),
+        "formulas_latex": [
+            r"N_u = k_n\,\varphi\,f_c\,b\,h, \quad b = n\,t",
+            r"k_n = 0.60 \text{ (nails)}, \; 0.75 \text{ (bolts)}",
+            r"\varphi \text{ from J-6002 with } \lambda = \sqrt{12}\,\max\left(\frac{l_x}{h}, \frac{l_y}{b}\right)",
+        ],
+    },
+    "mechanical/J-6006": {
+        "group": "timber-members",
+        "slug": "j-6006-glulam-column",
+        "featured_case": "J-6006-V1",
+        "guidance": (
+            "At l_0/b of 10 a glulam column still has most of its strength, at 20 about half. The ratio "
+            "may reach 50 in use and 75 while the building goes up."
+        ),
+        "formulas_latex": [
+            r"\frac{N}{A_n f_c} \le 1, \quad \frac{N}{\varphi\,b_c h_c f_c} \le 1",
+            r"\varphi = \frac{1 + r}{1.8} - \sqrt{\left(\frac{1 + r}{1.8}\right)^2 - \frac{r}{0.9}}, \quad r = \frac{f_{cE}}{f_c}",
+            r"f_{cE} = \frac{0.47E}{(l_0/b)^2}",
+            r"b_c = b_{min} + (b_{max} - b_{min})\left[a - 0.15\left(1 - \frac{b_{min}}{b_{max}}\right)\right]",
+            r"a = 0.7,\; 0.5 \text{ or } 0.3 \text{ by the supports; else } b_c = b_{min} + \frac{b_{max} - b_{min}}{3}",
+        ],
+    },
+    "mechanical/J-6203": {
+        "group": "timber-members",
+        "slug": "j-6203-glulam-beam-column",
+        "featured_case": "J-6203-V1",
+        "guidance": (
+            "Look at the parts: a large axial part calls for a shorter buckling length, a large part "
+            "along the depth for more depth or closer holds against tipping. The squared axial term makes "
+            "small loads almost free."
+        ),
+        "formulas_latex": [
+            r"\begin{aligned} U &= \left(\frac{N}{A\,\varphi f_c}\right)^2 + \frac{M_x}{W_x f_x\left(1 - \frac{N}{A f_{cEx}}\right)} \\ &\quad + \frac{M_y}{W_y f_{my}\left[1 - \frac{N}{A f_{cEy}} - \left(\frac{M_x}{W_x f_{mE}}\right)^2\right]} \le 1 \end{aligned}",
+            r"f_x = \min(k_v, \varphi_l)\,f_{mx}",
+            r"f_{cEx} = \frac{0.47E}{(l_x/h)^2}, \quad f_{cEy} = \frac{0.47E}{(l_y/b)^2}",
+            r"f_{mE} = \frac{0.67E}{\lambda^2}, \quad \lambda = \sqrt{\frac{l_e h}{b^2}}",
+            r"U_p \text{: the same with } \varphi = \varphi_l = 1",
+        ],
+    },
+    "mechanical/J-6301": {
+        "group": "timber-members",
+        "slug": "j-6301-tapered-glulam-strength",
+        "featured_case": "J-6301-V1",
+        "guidance": (
+            "Slopes above 5° cost much bending strength, because shear and pressure act along the cut "
+            "layers. The worst section lies nearer to the low end the steeper the beam is, so more depth "
+            "at midspan does not help: raise the end."
+        ),
+        "formulas_latex": [
+            r"z = \frac{l\,h_a}{2h_a + l\tan\theta}, \quad h_z = 2h_a\frac{h_a + l\tan\theta}{2h_a + l\tan\theta} \text{ (even load)}",
+            r"\sigma_m = \frac{3ql^2}{4b h_a(h_a + l\tan\theta)} \text{ (even load)}",
+            r"\text{point load: } z = \min\left(c, \frac{h_a}{\tan\theta}\right), \quad \sigma_m = \frac{6M}{b h_z^2}",
+            r"\sigma_m \le \min(\varphi_l k_i, k_v) f_m'",
+            r"k_i = \frac{1}{\sqrt{1 + \left(\frac{f_m'\tan\theta}{f_v}\right)^2 + \left(\frac{f_m'\tan^2\theta}{f_{c,90}}\right)^2}}",
+            r"\sigma_m\tan\theta \le f_v, \quad \sigma_m\tan^2\theta \le f_{c,90}, \quad \frac{3V}{2b h_a} \le f_v",
+        ],
+    },
+    "mechanical/J-6302": {
+        "group": "timber-members",
+        "slug": "j-6302-tapered-glulam-deflection",
+        "featured_case": "J-6302-V1",
+        "guidance": (
+            "The table fits the integration to a few percent. Table 4.2.5 allows l/250 for floor beams "
+            "and purlins above 3.3 m, l/200 for shorter purlins, l/150 for rafters and l/120 to l/240 for "
+            "main roof beams."
+        ),
+        "formulas_latex": [
+            r"h_c = k_c h_a, \quad C_h = \frac{h_b - h_a}{h_a}",
+            r"\text{double: } k_c = 1 + 0.66C_h \; (C_h \le 1), \quad 1 + 0.62C_h \; (C_h \le 3)",
+            r"\text{single: } k_c = 1 + 0.46C_h \; (C_h \le 1.1), \quad 1 + 0.43C_h \; (C_h \le 2)",
+            r"w_q = \frac{5q_k l^4}{32Eb h_c^3}",
+            r"w'' = -\frac{M(x)}{E\,I(x)} \text{ (point load and exact value)}",
+        ],
+    },
+    "mechanical/J-6303": {
+        "group": "timber-members",
+        "slug": "j-6303-curved-glulam-beam",
+        "featured_case": "J-6303-V1",
+        "guidance": (
+            "Tension across the grain usually governs a beam that is bent open: its strength is only a "
+            "third of the shear strength. A larger radius or more width helps; more depth at the ridge "
+            "helps little, because it also raises the radial factor."
+        ),
+        "formulas_latex": [
+            r"\sigma_m = K_\theta\frac{6M}{b h_b^2} \le \min(\varphi_l, k_v)\,k_r f_m'",
+            r"K_\theta = D + H\frac{h_b}{R_m} + F\left(\frac{h_b}{R_m}\right)^2 \text{ (pitched)}, \quad 1 \text{ (even)}",
+            r"k_r = 1 - 2000\left(\frac{t}{R}\right)^2, \quad R_m = R + \frac{h_b}{2}",
+            r"\sigma_r = \frac{3M}{2R_m b h_b} \le f_r \text{ (even)}",
+            r"\sigma_r = K_r C_r\frac{6M}{b h_b^2} \le f_r \text{ (pitched)}, \quad K_r = A + B\frac{h_b}{R_m} + C\left(\frac{h_b}{R_m}\right)^2",
+            r"C_r = \alpha + \beta\frac{h_b}{R_m} \text{ (even load)}",
+            r"f_r = \frac{f_v}{3} \text{ (opens)}, \quad f_{c,90} \text{ (closes)}",
+            r"\omega_c = \frac{5q_k l^4}{32E b h_{eq}^3}, \quad h_{eq} = (h_a + h_b)(0.5 + 0.735\tan\theta_T) - 1.41h_b\tan\theta_B",
+        ],
+    },
+    "mechanical/J-6305": {
+        "group": "timber-members",
+        "slug": "j-6305-glulam-beam-end",
+        "featured_case": "J-6305-V1",
+        "guidance": (
+            "A notch on the stretched side costs the cube of the depth that is left: with a tenth cut "
+            "away the end carries 73 % of the shear. The same notch on the pressed side costs next to "
+            "nothing, so cut there if you can choose. For a beam that hangs on bolts put them near the "
+            "edge away from the force."
+        ),
+        "formulas_latex": [
+            r"\text{tension side, connection within } 5h\text{: } \tau = \frac{3V}{2A_n}\left(\frac{h}{h_n}\right)^2 \le f_v",
+            r"\text{connection farther away: } \tau = \frac{3V}{2b h_n}",
+            r"\text{compression side, } y_n \le h_n\text{: } \tau = \frac{3V}{2b\left[h - \frac{y_n(h - h_n)}{h_n}\right]}",
+            r"\text{compression side, } y_n > h_n\text{: } \tau = \frac{3V}{2b h_n}",
+            r"h_{lim} = \min\left(\frac{h}{10}, 75\text{ mm}\right) \text{ (tension side)}, \quad \frac{2h}{5} \text{ (compression side)}",
+        ],
+    },
+    "mechanical/J-7006": {
+        "group": "timber-joints",
+        "slug": "j-7006-timber-fastener-group-factor",
+        "featured_case": "J-7006-V1",
+        "guidance": (
+            "The first and the last bolts of a long row carry the most. Eight bolts in one row through "
+            "small members work like five; two rows of four do much better. Members of equal stiffness on "
+            "both sides help too."
+        ),
+        "formulas_latex": [
+            r"k_g = \frac{m(1 - m^{2n})}{n\left[(1 + R m^n)(1 + m) - 1 + m^{2n}\right]}\cdot\frac{1 + R}{1 - m}",
+            r"m = u - \sqrt{u^2 - 1}, \quad u = 1 + \frac{\gamma s}{2}\left(\frac{1}{E_m A_m} + \frac{1}{E_s A_s}\right)",
+            r"R = \min\left(\frac{E_m A_m}{E_s A_s}, \frac{E_s A_s}{E_m A_m}\right)",
+            r"s_b > 4a\text{: two neighbouring rows count as one with } 2n",
+        ],
+    },
+    "mechanical/J-7007": {
+        "group": "timber-joints",
+        "slug": "j-7007-multiple-shear-bolts",
+        "featured_case": "J-7007-V1",
+        "guidance": (
+            "More planes help only as long as no member is thin: one thin outer member pulls every plane "
+            "down to its own capacity. Put the thin members inside or make them equal."
+        ),
+        "formulas_latex": [
+            r"F_u = n_v\,n\,Z_d, \quad Z_d = \min_i Z_{d,i}",
+            r"\text{three members: } n_v = 2, \text{ double shear, weaker outer member twice}",
+            r"\text{four or more: } n_v = \text{members} - 1, \text{ every plane as single shear}",
+            r"Z_{d,i} = C_m C_t C_n k_g\,k_{min}\,t_s d f_{es} \text{ from J-7004}",
+        ],
+    },
+    "mechanical/J-7011": {
+        "group": "timber-joints",
+        "slug": "j-7011-glulam-fastener-adjustment",
+        "featured_case": "J-7011-V1",
+        "guidance": (
+            "Dead load alone with its factor of 0.65 often governs roofs with heavy covering: run the "
+            "check twice, once with all loads and once with the dead load. Long rows cost more than a "
+            "second row does."
+        ),
+        "formulas_latex": [
+            r"Z' = k_u k_n k_e k_g Z, \quad F_u = n\,n_r Z'",
+            r"\begin{aligned} k_u\text{: product of } & 0.8 \text{ (moist)}, \; 0.8 \text{ (hot)}, \; 0.9 \text{ (outdoor)}, \\ & 0.65 \text{ (permanent) or } 1.2 \text{ (construction)} \end{aligned}",
+            r"k_n = 1.05 \text{ (25 years)}, \; 1 \text{ (50 years)}, \; 0.9 \text{ (100 years)}",
+            r"k_e = 0.75 \text{ (lag screw pulled out)}, \; 0.67 \text{ (bolt, dowel or lag screw in shear)}",
+            r"k_g \text{ by the equation of J-7006}",
+        ],
+    },
+    "mechanical/J-7012": {
+        "group": "timber-joints",
+        "slug": "j-7012-timber-shear-plate",
+        "featured_case": "J-7012-V1",
+        "guidance": (
+            "Plates in a square end carry only 60 % of the value across the grain, so a slanted cut or a "
+            "steel shoe on the sides is far better. With plates on both faces the thickness of the member "
+            "counts: go to 64 mm with small plates and to 88 mm with large ones."
+        ),
+        "formulas_latex": [
+            r"N_\theta = \frac{P\,Q}{P\sin^2\theta + Q\cos^2\theta}",
+            r"Q_{90} = 0.6\,Q",
+            r"P_\alpha = \frac{P\,Q_{90}}{P\sin^2\alpha + Q_{90}\cos^2\alpha}, \quad Q_\alpha = \frac{Q\,Q_{90}}{Q\sin^2\alpha + Q_{90}\cos^2\alpha}",
+            r"N_\alpha = \frac{P_\alpha Q_\alpha}{P_\alpha\sin^2\varphi + Q_\alpha\cos^2\varphi} \text{ (in the end)}",
+            r"\begin{aligned} & P \text{ includes } k_s = 1.11,\,1.05,\,1.00 \text{ for } J_1, J_2, J_3 \text{ (102 mm on steel)} \\ & F_u = n\,k_g k_u N \end{aligned}",
+        ],
+    },
+    "mechanical/J-7014": {
+        "group": "timber-joints",
+        "slug": "j-7014-timber-net-section",
+        "featured_case": "J-7014-V1",
+        "guidance": (
+            "Put the holes behind each other along the grain: a second bolt in line costs nothing, one "
+            "beside it costs its full width. Staggering helps only from 150 mm on, or from 4 diameters on "
+            "in glulam."
+        ),
+        "formulas_latex": [
+            r"A_n = b\,t - A_h, \quad N \le A_n f_t",
+            r"A_h = b_h t + (b_D - b_h)\,a\,n_f",
+            r"b_h, b_D\text{: width of holes and plates within } s_0, \text{ overlaps once}",
+            r"s_0 = 150\text{ mm (GB 50005)}, \; < 4d_0 \text{ (glulam)}, \; D \text{ (shear plates)}",
+        ],
+    },
+    "mechanical/J-9003": {
+        "group": "timber-fire",
+        "slug": "j-9003-glulam-fire-resistance",
+        "featured_case": "J-9003-V1",
+        "guidance": (
+            "Width decides: one hour takes 91 mm off the width of a beam and 46 mm off its depth. A beam "
+            "of 150 mm keeps only 59 mm and tips over easily; 200 mm and more suit one hour of bare "
+            "exposure."
+        ),
+        "formulas_latex": [
+            r"\beta_e = \frac{1.2\,\beta_n}{t^{0.187}}, \quad T = \beta_e t",
+            r"b_t = b - 2T, \quad h_t = h - T \text{ (three sides)}, \; h - 2T \text{ (four)}",
+            r"f_{m,fi} = \min(k_v, \varphi_l)\cdot 1.36f_{mk}, \quad f_{c,fi} = \varphi\cdot 1.36f_{ck}",
+            r"f_{mE} = 1.22\cdot\frac{0.67\,(1.05E)}{\lambda^2}, \quad f_{cE} = 1.22\cdot\frac{0.47\,(1.05E)}{(l_0/b)^2}",
+            r"U = \left(\frac{\sigma_c}{f_{c,fi}}\right)^2 + \frac{\sigma_m}{f_{m,fi}\left(1 - \frac{\sigma_c}{f_{cEx}}\right)} \text{ (both loads)}",
         ],
     },
 }

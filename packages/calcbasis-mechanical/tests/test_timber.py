@@ -539,3 +539,29 @@ def test_thick_timber_gives_two_hinges_in_every_shear_plane():
     assert (out["outer_mode"], out["inner_mode"]) == (8, 11)
     assert out["dowel_capacity"] == pytest.approx(6 * out["outer_capacity"], rel=1e-12)
     assert out["compatible_capacity"] == pytest.approx(out["dowel_capacity"], rel=1e-12)
+
+
+def test_multiple_shear_repeats_the_joint_with_equal_members():
+    shared = dict(diameter="16 mm", yield_strength="235 MPa")
+    row = dict(thickness="50 mm", embedment="30 MPa")
+    main = dict(side_thickness="50 mm", main_thickness="50 mm", side_embedment="30 MPa", main_embedment="30 MPa")
+    three = _run("J-7007", members=[row] * 3, **shared)
+    four = _run("J-7007", members=[row] * 4, **shared)
+    assert three["capacity"] == pytest.approx(_run("J-7004", joint="double", **main, **shared)["capacity"], rel=1e-12)
+    single = _run("J-7004", joint="single", **main, **shared)["capacity"]
+    assert four["capacity"] == pytest.approx(3.0 * single, rel=1e-12)
+
+
+def test_glulam_beam_column_without_a_moment_is_the_square_of_the_column_check():
+    shared = dict(force="300 kN", width="200 mm", depth="300 mm", compressive_strength="18 MPa", modulus="9500 MPa")
+    shared |= dict(effective_length_depth="4 m", effective_length_width="4 m")
+    column = _run("J-6006", **shared)["utilization"]
+    both = _run("J-6203", bending_strength="21 MPa", bending_strength_width="19 MPa", **shared)
+    assert both["utilization"] == pytest.approx(column**2, rel=1e-12)
+
+
+def test_equivalent_depth_of_a_tapered_glulam_beam_is_close_to_the_integration():
+    shared = dict(width="200 mm", end_depth="600 mm", span="16 m", line_load="8 kN/m", modulus="9500 MPa")
+    for shape, largest in (("double", 1200), ("double", 1800), ("single", 1200), ("single", 1800)):
+        out = _run("J-6302", shape=shape, largest_depth=f"{largest} mm", **shared)
+        assert out["deflection"] == pytest.approx(out["exact_deflection"], rel=0.06)

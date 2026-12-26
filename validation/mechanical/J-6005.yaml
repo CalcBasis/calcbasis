@@ -1,0 +1,285 @@
+calculation: mechanical/J-6005
+cases:
+- id: J-6005-V1
+  title: Three nailed pieces of 38 by 140 mm, 2.8 m
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of GB 50005-2017 9.1.11, 5.1.4
+  inputs:
+    pieces: 3
+    thickness: 38 mm
+    depth: 140 mm
+    fastening: nails
+    effective_length_depth: 2.8 m
+    effective_length_width: 2.8 m
+    compressive_strength: 12 MPa
+    compressive_strength_k: 17 MPa
+    modulus_k: 6000 MPa
+    force: 40 kN
+  expect:
+    no_warnings: true
+    results:
+      capacity:
+        value: 50.1186944
+        unit: kN
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.798105388
+        unit: '1'
+        rel_tol: 1.0e-06
+      reduction:
+        value: 0.6
+        unit: '1'
+        rel_tol: 1.0e-06
+      stability_factor:
+        value: 0.436148482
+        unit: '1'
+        rel_tol: 1.0e-06
+      slenderness:
+        value: 85.0831976
+        unit: '1'
+        rel_tol: 1.0e-06
+      width:
+        value: 114.0
+        unit: mm
+        rel_tol: 1.0e-06
+      solid_capacity:
+        value: 83.5311573
+        unit: kN
+        rel_tol: 1.0e-06
+- id: J-6005-bolted
+  title: The same with bolts
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of GB 50005-2017 9.1.11, 5.1.4
+  inputs:
+    pieces: 3
+    thickness: 38 mm
+    depth: 140 mm
+    fastening: bolts
+    effective_length_depth: 2.8 m
+    effective_length_width: 2.8 m
+    compressive_strength: 12 MPa
+    compressive_strength_k: 17 MPa
+    modulus_k: 6000 MPa
+    force: 40 kN
+  expect:
+    no_warnings: true
+    results:
+      capacity:
+        value: 62.6483679
+        unit: kN
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.63848431
+        unit: '1'
+        rel_tol: 1.0e-06
+      reduction:
+        value: 0.75
+        unit: '1'
+        rel_tol: 1.0e-06
+      stability_factor:
+        value: 0.436148482
+        unit: '1'
+        rel_tol: 1.0e-06
+      slenderness:
+        value: 85.0831976
+        unit: '1'
+        rel_tol: 1.0e-06
+      width:
+        value: 114.0
+        unit: mm
+        rel_tol: 1.0e-06
+      solid_capacity:
+        value: 83.5311573
+        unit: kN
+        rel_tol: 1.0e-06
+- id: J-6005-sawn
+  title: Two sawn pieces, held across the pieces
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of GB 50005-2017 9.1.11, 5.1.4
+  inputs:
+    pieces: 2
+    thickness: 50 mm
+    depth: 150 mm
+    fastening: bolts
+    wood: other_sawn
+    effective_length_depth: 3 m
+    effective_length_width: 1.2 m
+    compressive_strength: 12 MPa
+    force: 30 kN
+  expect:
+    no_warnings: true
+    results:
+      capacity:
+        value: 63.271455
+        unit: kN
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.474147465
+        unit: '1'
+        rel_tol: 1.0e-06
+      reduction:
+        value: 0.75
+        unit: '1'
+        rel_tol: 1.0e-06
+      stability_factor:
+        value: 0.468677444
+        unit: '1'
+        rel_tol: 1.0e-06
+      slenderness:
+        value: 69.2820323
+        unit: '1'
+        rel_tol: 1.0e-06
+      width:
+        value: 100.0
+        unit: mm
+        rel_tol: 1.0e-06
+      solid_capacity:
+        value: 84.36194
+        unit: kN
+        rel_tol: 1.0e-06
+- id: J-6005-two
+  title: Two pieces, slender and overloaded
+  kind: boundary
+  source: Worked out in Python apart from the engine, from the printed equations of GB 50005-2017 9.1.11, 5.1.4
+  inputs:
+    pieces: 2
+    thickness: 38 mm
+    depth: 89 mm
+    fastening: nails
+    wood: strong
+    effective_length_depth: 2.8 m
+    effective_length_width: 2.8 m
+    compressive_strength: 12 MPa
+    force: 30 kN
+  expect:
+    warnings:
+    - overloaded
+    - slender
+    results:
+      capacity:
+        value: 8.95916394
+        unit: kN
+        rel_tol: 1.0e-06
+      utilization:
+        value: 3.34852674
+        unit: '1'
+        rel_tol: 1.0e-06
+      reduction:
+        value: 0.6
+        unit: '1'
+        rel_tol: 1.0e-06
+      stability_factor:
+        value: 0.183963383
+        unit: '1'
+        rel_tol: 1.0e-06
+      slenderness:
+        value: 127.624796
+        unit: '1'
+        rel_tol: 1.0e-06
+      width:
+        value: 76.0
+        unit: mm
+        rel_tol: 1.0e-06
+      solid_capacity:
+        value: 14.9319399
+        unit: kN
+        rel_tol: 1.0e-06
+- id: J-6005-five
+  title: Five pieces
+  kind: boundary
+  source: Worked out in Python apart from the engine, from the printed equations of GB 50005-2017 9.1.11, 5.1.4
+  inputs:
+    pieces: 5
+    thickness: 38 mm
+    depth: 184 mm
+    fastening: nails
+    wood: strong
+    effective_length_depth: 3 m
+    effective_length_width: 3 m
+    compressive_strength: 12 MPa
+  expect:
+    no_warnings: true
+    results:
+      capacity:
+        value: 167.840409
+        unit: kN
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-06
+      reduction:
+        value: 0.6
+        unit: '1'
+        rel_tol: 1.0e-06
+      stability_factor:
+        value: 0.666795421
+        unit: '1'
+        rel_tol: 1.0e-06
+      slenderness:
+        value: 56.4799176
+        unit: '1'
+        rel_tol: 1.0e-06
+      width:
+        value: 190.0
+        unit: mm
+        rel_tol: 1.0e-06
+      solid_capacity:
+        value: 279.734015
+        unit: kN
+        rel_tol: 1.0e-06
+- id: J-6005-six
+  title: Six pieces
+  kind: reject
+  source: ''
+  inputs:
+    thickness: 38 mm
+    depth: 140 mm
+    fastening: nails
+    effective_length_depth: 2.8 m
+    effective_length_width: 2.8 m
+    compressive_strength: 12 MPa
+    pieces: 6
+    wood: strong
+  expect_error: out_of_scope
+- id: J-6005-half
+  title: Two and a half pieces
+  kind: reject
+  source: ''
+  inputs:
+    thickness: 38 mm
+    depth: 140 mm
+    fastening: nails
+    effective_length_depth: 2.8 m
+    effective_length_width: 2.8 m
+    compressive_strength: 12 MPa
+    pieces: 2.5
+    wood: strong
+  expect_error: out_of_scope
+- id: J-6005-modulus
+  title: Dimension lumber without its characteristic values
+  kind: reject
+  source: ''
+  inputs:
+    thickness: 38 mm
+    depth: 140 mm
+    fastening: nails
+    effective_length_depth: 2.8 m
+    effective_length_width: 2.8 m
+    compressive_strength: 12 MPa
+    pieces: 3
+  expect_error: missing_input
+- id: J-6005-long
+  title: Slenderness above 200
+  kind: reject
+  source: ''
+  inputs:
+    thickness: 38 mm
+    depth: 140 mm
+    fastening: nails
+    effective_length_depth: 2.8 m
+    effective_length_width: 5 m
+    compressive_strength: 12 MPa
+    pieces: 2
+    wood: strong
+  expect_error: out_of_scope
