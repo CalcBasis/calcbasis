@@ -80,15 +80,15 @@ Numbers from the catalog on 2026-12-23. New groups are added as they pass their 
 
 | | |
 | --- | --- |
-| **Calculations** | **4,967** in total: 4,292 open source, 675 closed source in the hosted service |
-| **Verification cases** | **30,109**: 2,102 from published literature, 11,806 hand calculations, 2,056 cross-checks, 6,285 boundary and 7,860 reject cases |
+| **Calculations** | **4,987** in total: 4,312 open source, 675 closed source in the hosted service |
+| **Verification cases** | **30,229**: 2,109 from published literature, 11,860 hand calculations, 2,058 cross-checks, 6,317 boundary and 7,885 reject cases |
 | **Codes and methods** | AISC 360, EN 1993 (parts 1-1 to 1-11), EN 1994, GB 50017, GB 50018, GB 50429, GB/T 50010, IS 8147, JGJ 99, JGJ 102, JGJ 386, ASME B31.1 / B31.3, ASME VIII, GB/T 150, GB/T 151, API 520, API 650, ISO 4301 / 4302 / 4304 / 4305, TEMA, VDI 2230, ISO 898, IIW, BS 7608, DNV-RP-C203, NASA-STD-5020, ASCE 7, EN 1991-1-4, GB 50009, GB 50007, and the classic fluid, heat transfer and mechanics literature |
 | **Languages** | Search works in English and Chinese; every calculation has an English and a Chinese name |
 | **Errata** | 21 confirmed errors, all fixed and [logged in public](ERRATA.md) |
 
 ## What it covers
 
-Sixteen areas of mechanical, process-equipment, fluid power and structural engineering. Each group links to its pages on
+Seventeen areas of mechanical, process-equipment, fluid power and structural engineering. Each group links to its pages on
 [calcbasis.com](https://calcbasis.com/calculations/), where every calculation shows its inputs, formulas,
 limits, sources and a worked case.
 
@@ -765,6 +765,26 @@ compression from test data or in small steps with an equation of state, and the 
 
 </details>
 
+<details>
+<summary><b>🧱 Masonry structures</b> · 20 open, more being added</summary>
+
+<br>
+
+| Group | Open |
+| --- | ---: |
+| [Strength and stiffness of masonry](https://calcbasis.com/calculations/mechanical/masonry-material/) | 5 |
+| [Masonry buildings: scheme and slenderness](https://calcbasis.com/calculations/mechanical/masonry-buildings/) | 7 |
+| [Strength checks of plain masonry](https://calcbasis.com/calculations/mechanical/masonry-strength-checks/) | 8 |
+
+To the Chinese code GB 50003, with the general code GB 55007. Design strengths of brick and block masonry with the
+factors for small sections, cement mortar and workmanship, grouted blocks, tension, bending and shear strength, elastic
+modulus, thermal movement and friction. The scheme of a building from its cross walls, wind on outer walls, the
+eccentricity from floor beams, walls with pilasters, the height to thickness check and effective heights. Members under
+central and eccentric load, loads on a small area, beam ends with and without a pad, spreader beams, bending and shear.
+Timber follows.
+
+</details>
+
 The full list, with every input, output, limit, source and verification case, is in the
 [capability catalog](CATALOG.md) ([`catalog.json`](catalog.json) for programs). Closed-source calculations are
 listed there too, with a summary of their methods, and their pages on calcbasis.com show the formulas, sources and a worked case. When run, they return the same audit trail as the open ones.
@@ -897,7 +917,7 @@ access, no account, no metering. Locally, `report_issue` only returns a link to 
 }
 ```
 
-The local server runs the 4,292 open calculations. The closed-source ones are only in the hosted service.
+The local server runs the 4,312 open calculations. The closed-source ones are only in the hosted service.
 
 The packages are not on PyPI in a usable version yet (the names are reserved). Once they are,
 `pip install "calcbasis[mcp]" calcbasis-mechanical` will provide the `calcbasis-mcp` command without a

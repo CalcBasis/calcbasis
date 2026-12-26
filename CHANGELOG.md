@@ -14,6 +14,29 @@ Every change to a calculation is recorded here and in the `changes` list of its 
 
 A calculation's version changes whenever a result or the accepted input range can change. CI compares a fingerprint of each calculation's inputs, outputs, formulas and code with `catalog.lock.json` and fails if it changed without a new version and an entry here.
 
+## 2026-12-26
+
+- `mechanical/J-1001` 1.0.0 · added · First release.
+- `mechanical/J-1002` 1.0.0 · added · First release.
+- `mechanical/J-1003` 1.0.0 · added · First release.
+- `mechanical/J-1005` 1.0.0 · added · First release.
+- `mechanical/J-1006` 1.0.0 · added · First release.
+- `mechanical/J-1301` 1.0.0 · added · First release.
+- `mechanical/J-1303` 1.0.0 · added · First release.
+- `mechanical/J-1304` 1.0.0 · added · First release.
+- `mechanical/J-1305` 1.0.0 · added · First release.
+- `mechanical/J-1401` 1.0.0 · added · First release.
+- `mechanical/J-1402` 1.0.0 · added · First release.
+- `mechanical/J-1403` 1.0.0 · added · First release.
+- `mechanical/J-2001` 1.0.0 · added · First release.
+- `mechanical/J-2003` 1.0.0 · added · First release.
+- `mechanical/J-2101` 1.0.0 · added · First release.
+- `mechanical/J-2102` 1.0.0 · added · First release.
+- `mechanical/J-2103` 1.0.0 · added · First release.
+- `mechanical/J-2104` 1.0.0 · added · First release.
+- `mechanical/J-2202` 1.0.0 · added · First release.
+- `mechanical/J-2203` 1.0.0 · added · First release.
+
 ## 2026-12-25
 
 - **Engine** · search_calculations understands Chinese typed with wrong characters that sound right (焊逢 for 焊缝) and pinyin (luoshuan for 螺栓), and reports what it read in spelling_corrections. The search box on the website does the same and knows the synonyms of the engine. Reason: Most Chinese is typed by sound: such slips led to unrelated calculations, and pinyin found nothing.
