@@ -9846,6 +9846,8 @@ EXTRA_KEYWORDS: dict[str, tuple[str, ...]] = {
         "纯度过高 能耗",
     ),
     "mechanical/X-2009": (
+        "汽化潜热 差别大 理论板数",
+        "两组分 汽化潜热不同 精馏",
         "Ponchon Savarit method",
         "enthalpy composition diagram",
         "non-constant molar overflow stages",
