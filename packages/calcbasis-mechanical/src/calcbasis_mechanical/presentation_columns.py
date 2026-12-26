@@ -3813,4 +3813,49 @@ COLUMNS = {
             r"A_v = \frac{H_d d^2}{1000 \, \Gamma f_w} \, e^{\mu_m \rho_v L_i}, \quad A_m = \frac{A_v}{r_N}",
         ],
     },
+    "mechanical/X-2109": {
+        "group": "distillation-methods",
+        "slug": "x-2109-dividing-wall-column",
+        "guidance": (
+            "Use this for a first look at whether one column with a dividing wall can replace two columns, "
+            "and for the split of liquid and vapour at the wall. For the least vapour of one ordinary column "
+            "use mechanical/X-2102. It is part of the hosted service."
+        ),
+    },
+    "mechanical/X-2305": {
+        "group": "distillation-methods",
+        "slug": "x-2305-extractive-reflux-window",
+        "guidance": (
+            "Use this after the solvent is chosen with mechanical/X-2304 and before a simulation with "
+            "mechanical/X-2107. It tells how much solvent is needed at least and which reflux ratios work. "
+            "It is part of the hosted service."
+        ),
+    },
+    "mechanical/X-3009": {
+        "group": "tray-columns",
+        "slug": "x-3009-valve-tray-diagram",
+        "guidance": (
+            "Use this for the performance diagram of a tray with F1 valves after its layout is fixed, for "
+            "example with mechanical/X-3303. For sieve trays use mechanical/S-4009. It is part of the hosted "
+            "service."
+        ),
+    },
+    "mechanical/X-4005": {
+        "group": "packed-columns",
+        "slug": "x-4005-wallis-plot-flooding",
+        "featured_case": "X-4005-V1",
+        "guidance": (
+            "Use this when only the surface and the angle of a structured packing are known. With the "
+            "constant of the maker mechanical/X-4002 is more accurate; mechanical/X-4009 compares several "
+            "methods."
+        ),
+        "formulas_latex": [
+            r"Y^2 = \frac{u_G}{\varepsilon} \sqrt{\frac{\rho_G}{\rho_L - \rho_G}}, \quad X^2 = \frac{u_L}{\varepsilon} \sqrt{\frac{\rho_L}{\rho_L - \rho_G}}",
+            r"d_h = \frac{4 \varepsilon}{a}, \quad \mathrm{Bo} = \frac{\rho_L g d_h^2}{\sigma_L}",
+            r"\begin{gathered} Y_f = b - m X_f, \quad m = m_1 \mathrm{Bo}^{m_2} \\ b = b_1 \cos \alpha \, (g d_h)^{0.25} \, \mathrm{Bo}^{b_2} \end{gathered}",
+            r"\begin{gathered} \text{structured: } b_1 = 0.967, \ b_2 = -0.044 \\ m_1 = 1.004, \ m_2 = -0.036 \end{gathered}",
+            r"\begin{gathered} \text{sandwich: } b_1 = 1.544, \ b_2 = -0.127 \\ m_1 = 3.396, \ m_2 = -0.185 \end{gathered}",
+            r"x_u = \left( \frac{Y + m X}{b} \right)^2, \quad D = \frac{D_f}{\sqrt{x_f}}",
+        ],
+    },
 }

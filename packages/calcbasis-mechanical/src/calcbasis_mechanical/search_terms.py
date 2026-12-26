@@ -10879,6 +10879,12 @@ EXTRA_KEYWORDS: dict[str, tuple[str, ...]] = {
         "伽马射线 塔 诊断",
         "塔 扫描 放射源 强度",
     ),
+    "mechanical/X-4005": (
+        "sandwich packing flooding point",
+        "capacity factor CG CL packing flooding",
+        "夹层填料 处理能力",
+        "规整填料 泛点 比表面积",
+    ),
     "mechanical/S-1001": ("dust falling in air", "粉尘下落速度", "颗粒下沉多快", "水滴在气体里"),
     "mechanical/S-1003": ("wire mesh mist eliminator", "丝网除沫器", "捕雾器"),
     "mechanical/S-1005": ("mist carried over", "带液粒径", "雾沫夹带"),
