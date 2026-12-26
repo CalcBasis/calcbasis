@@ -78,6 +78,14 @@ MASONRY_GROUPS = {
             "columns."
         ),
     },
+    "masonry-appraisal": {
+        "name": "Testing and appraisal of old masonry",
+        "name_zh": "砌体检测与鉴定",
+        "description": (
+            "Tests on site to GB/T 50315 with jacks, shear tests and the rebound hammer, their "
+            "evaluation, the seismic index of brick buildings to GB 50023 and safety grades to GB 50292."
+        ),
+    },
 }
 
 MASONRY_SYMBOLS = {
@@ -506,6 +514,62 @@ MASONRY_SYMBOLS = {
     "z/H_b": r"z/H_b",
     "e/b": r"e/b",
     "e/h": r"e/h",
+    "k_s": r"k_{s}",
+    "H_1": r"H_{1}",
+    "L_1": r"L_{1}",
+    "C_z": r"C_{z}",
+    "b_s": r"b_{s}",
+    "μ_1": r"\mu_{1}",
+    "μ_2": r"\mu_{2}",
+    "H_0m": r"H_{0m}",
+    "L_max": r"L_{max}",
+    "L_t": r"L_{t}",
+    "s_T": r"s_{T}",
+    "s_s": r"s_{s}",
+    "b_o": r"b_{o}",
+    "a_o": r"a_{o}",
+    "n_b": r"n_{b}",
+    "n_r": r"n_{r}",
+    "n_1": r"n_{1}",
+    "l_t": r"l_{t}",
+    "M_k": r"M_{k}",
+    "M_q": r"M_{q}",
+    "f_d": r"f_{d}",
+    "u_d": r"u_{d}",
+    "u_t": r"u_{t}",
+    "I_0": r"I_{0}",
+    "A_i": r"A_{i}",
+    "A_b": r"A_{b}",
+    "ξ_0": r"\xi_{0}",
+    "ξ_0g": r"\xi_{0g}",
+    "g_E": r"g_{E}",
+    "k_g": r"k_{g}",
+    "ψ_1": r"\psi_{1}",
+    "ψ_2": r"\psi_{2}",
+    "A_ij": r"A_{ij}",
+    "r_K": r"r_{K}",
+    "A_b0": r"A_{b0}",
+    "β_c": r"\beta_{c}",
+    "β_cij": r"\beta_{cij}",
+    "A_bij": r"A_{bij}",
+    "β_s": r"\beta_{s}",
+    "η_req": r"\eta_{req}",
+    "γ_0": r"\gamma_{0}",
+    "r_β": r"r_{\beta}",
+    "G_R": r"G_{R}",
+    "G_o": r"G_{o}",
+    "d_R": r"d_{R}",
+    "E_u": r"E_{u}",
+    "f_min": r"f_{min}",
+    "f_max": r"f_{max}",
+    "ξ_m": r"\xi_{m}",
+    "N_v": r"N_{v}",
+    "A_v": r"A_{v}",
+    "f_vm": r"f_{vm}",
+    "f_i": r"f_{i}",
+    "G_5": r"G_{5}",
+    "G_1": r"G_{1}",
+    "ΔT": r"\Delta T",
 }
 
 MASONRY = {
@@ -2286,6 +2350,209 @@ MASONRY = {
             r"\text{walls: } V_{w1} = V_1 \frac{K_{w1}}{K_{cw} + K_b}",
             r"\text{frames: } V_f = V_1 \frac{K_{cf}}{K_{cf} + 0.30 K_{cw} + 0.20 K_b}, \quad V_{f1} = V_f \frac{K_{f1}}{K_{cf}}",
             r"\lambda_{max} = 2.5 \; (6,\, 7), \; 2.0 \; (8); \quad \text{two frame storeys: } 2.0,\, 1.5",
+        ],
+    },
+    "mechanical/J-1004": {
+        "group": "masonry-material",
+        "slug": "j-1004-stone-masonry-strength",
+        "featured_case": "J-1004-V1",
+        "guidance": (
+            "Rubble carries about a quarter of what squared stones of the same rock carry, because the "
+            "joints are thick and uneven. A better stone helps far less than a better shape: from MU40 to "
+            "MU80 the strength grows by 41 percent only."
+        ),
+        "formulas_latex": [
+            r"f = \gamma_a k_s f_t \frac{1.6}{\gamma_f}",
+            r"f_k = 1.6\, k_s f_t",
+            r"k_s = 1.4 \text{ fine}, \; 1.2 \text{ rough dressed}, \; 1.0 \text{ squared and rubble}, \; 0.8 \text{ dry}",
+            r"\gamma_a = A + 0.7 \quad (A < 0.3\ \text{m}^2)",
+        ],
+    },
+    "mechanical/J-1009": {
+        "group": "masonry-material",
+        "slug": "j-1009-aerated-concrete-masonry-strength",
+        "featured_case": "J-1009-V1",
+        "guidance": (
+            "The mortar hardly counts for the compressive strength because the blocks are high and the "
+            "joints few. The bond is weak: shear and bending strength are a third of those of brickwork, "
+            "so ties to the frame matter more than the strength of the blocks."
+        ),
+        "formulas_latex": [
+            r"f = C_z f_t",
+            r"C_z = 0.01 \frac{H_1^2}{L_1} \le 1 \quad (H_1 < 250\ \text{mm})",
+        ],
+    },
+    "mechanical/J-1406": {
+        "group": "masonry-buildings",
+        "slug": "j-1406-aerated-concrete-wall-slenderness",
+        "featured_case": "J-1406-V1",
+        "guidance": (
+            "A free top doubles the effective height, so the fittings below the beam decide whether an "
+            "infill wall passes. Columns in the wall at most as far apart as the wall is high bring H_0 "
+            "down to 0.6 of their distance."
+        ),
+        "formulas_latex": [
+            r"\beta = \frac{H_0}{h} \le \beta_{lim} = \mu_1 \mu_2 [\beta], \quad [\beta] = 24, \text{ or } 26 \text{ with thin joints}",
+            r"\mu_1 = 1.3 \text{ for self-bearing walls}",
+            r"\mu_2 = 1 - 0.4 \frac{b_s}{S} \ge 0.7",
+            r"\text{held: } H_0 = 0.6 S \;(S \le H), \quad 0.4 S + 0.2 H \;(H < S \le 2H), \quad H \;(S > 2H)",
+            r"\text{free: } H_0 = 2H",
+        ],
+    },
+    "mechanical/J-1408": {
+        "group": "masonry-buildings",
+        "slug": "j-1408-masonry-expansion-joint-spacing",
+        "featured_case": "J-1408-V1",
+        "guidance": (
+            "The table follows the roof, not the wall: a cast concrete roof without insulation moves most "
+            "and halves the distance against a light roof. Blocks shrink twice as much as fired bricks, "
+            "hence the factor 0.8."
+        ),
+        "formulas_latex": [
+            r"L_{max} = k L_t, \quad k = 1.0,\ 0.8 \text{ or } 1.3",
+            r"n = \left\lceil \frac{L}{L_{max}} \right\rceil - 1, \quad L_1 = \frac{L}{n + 1}",
+            r"s_T = \alpha\, \Delta T\, L_1, \quad s_s = \varepsilon_s L_1",
+        ],
+    },
+    "mechanical/J-2307": {
+        "group": "masonry-buildings",
+        "slug": "j-2307-infill-wall-frame-ties",
+        "featured_case": "J-2307-V1",
+        "guidance": (
+            "In earthquake zones the code prefers walls apart from the frame, because a stiff infill "
+            "pushes against the columns and can break them near the joints. Then only clips and small "
+            "columns keep the wall upright, so their number matters."
+        ),
+        "formulas_latex": [
+            r"\text{joined: rows at } 500\ \text{mm}, \; n_1 = 2, \text{ or } 3 \text{ for } t > 240\ \text{mm}, \; l_t \ge 700\ \text{mm}",
+            r"\text{apart: } s_c = \min(20 t,\ 4000\ \text{mm}), \quad n_c = \left\lceil \frac{L}{s_c} \right\rceil + 1",
+            r"n_b = 1 \text{ for } H > 4\ \text{m}; \text{ joined and } H > 6\ \text{m: one for each } 2\ \text{m}",
+        ],
+    },
+    "mechanical/J-2308": {
+        "group": "masonry-reinforced",
+        "slug": "j-2308-reinforced-aerated-concrete-panel",
+        "featured_case": "J-2308-V1",
+        "guidance": (
+            "Aerated concrete is so soft that the deflection often decides, not the strength. A thicker "
+            "panel helps with the third power. Keep the edge tension below f_tk, because the stiffness "
+            "0.85·E_c·I_0 holds for a panel without cracks only."
+        ),
+        "formulas_latex": [
+            r"f_c b x = f_y A_s, \quad x \le 0.5 h_0",
+            r"M_u = 0.75 f_c b x \left(h_0 - \frac{x}{2}\right)",
+            r"V_u = 0.45 f_t b h_0",
+            r"B_s = 0.85 E_c I_0, \quad B = \frac{M_k}{M_q (\theta - 1) + M_k} B_s, \quad \theta = 2",
+            r"f_d = \frac{5 M_k l_0^2}{48 B} \le \frac{l_0}{200}",
+        ],
+    },
+    "mechanical/J-4502": {
+        "group": "masonry-appraisal",
+        "slug": "j-4502-brick-building-seismic-index",
+        "featured_case": "J-4502-V1",
+        "guidance": (
+            "The index compares the wall area that is there with the area that the standard asks for. The "
+            "ground floor is usually lowest in the long direction, where windows cut the walls. Defects "
+            "multiply: two factors of 0.9 and 0.8 need 39 percent more wall."
+        ),
+        "formulas_latex": [
+            r"\beta = \frac{A_i}{A_b \xi_0 \lambda}, \quad \beta_c = \psi_1 \psi_2 \beta \ge 1",
+            r"\xi_0 = \frac{0.16 \lambda_0 g_E}{f_{vk} \sqrt{1 + \sigma_0 / f_{vm}}} \cdot \frac{(n + i)(n - i + 1)}{n + 1}",
+            r"\beta_{cij} = \psi_1 \psi_2 \frac{A_{ij}}{A_{bij} \xi_0 \lambda}",
+            r"A_{bij} = r_K A_b \text{ rigid}, \; A_{b0} \text{ flexible, mean of both for medium}",
+        ],
+    },
+    "mechanical/J-4503": {
+        "group": "masonry-strengthening",
+        "slug": "j-4503-strengthened-seismic-capacity-index",
+        "featured_case": "J-4503-V1",
+        "guidance": (
+            "Bring all storeys above 1.0 without one of them standing out. A strong storey on a weak one "
+            "only moves the damage. The notes give gains of 1.1 to 3.1 for faces, 1.8 to 2.5 for concrete "
+            "walls and 1.1 to 1.3 for added columns."
+        ),
+        "formulas_latex": [
+            r"\beta_s = \eta \psi_1 \psi_2 \beta_0 \ge 1",
+            r"\eta_{req} = \frac{1}{\psi_1 \psi_2 \beta_0}",
+        ],
+    },
+    "mechanical/J-4504": {
+        "group": "masonry-appraisal",
+        "slug": "j-4504-masonry-member-safety-grade",
+        "featured_case": "J-4504-V1",
+        "guidance": (
+            "Any crack from load leads to grade c or worse, even when the calculation looks fine, because "
+            "masonry fails without much warning. Cracks from settlement or temperature count only when "
+            "they are wide."
+        ),
+        "formulas_latex": [
+            r"r = \frac{R}{\gamma_0 S}",
+            r"\begin{aligned} &a: r \ge 1.00, \quad b: r \ge 0.95 \text{ (main) or } 0.90, \\ &c: r \ge 0.90 \text{ (main) or } 0.85, \quad d: \text{below} \end{aligned}",
+            r"\begin{aligned} &c \text{ or } d: r_\beta > 1.1, \; \text{cracks from load}, \\ &w > 5\ \text{mm (wall)}, \; w > 1.5\ \text{mm (column)} \end{aligned}",
+        ],
+    },
+    "mechanical/J-4506": {
+        "group": "masonry-appraisal",
+        "slug": "j-4506-masonry-strength-axial-jack",
+        "featured_case": "J-4506-V1",
+        "guidance": (
+            "The masonry between the slots is held at its sides and carries 25 percent more than a free "
+            "test piece, and more again under a loaded wall. Without this correction the wall looks too "
+            "strong."
+        ),
+        "formulas_latex": [
+            r"f_u = \frac{N_u}{A}",
+            r"\xi = 1.25 + 0.60 \sigma_0 \quad (\sigma_0 \text{ in MPa})",
+            r"f = \frac{f_u}{\xi}, \quad f_m = \frac{1}{n_1} \sum f",
+            r"E = 0.85 E_u",
+        ],
+    },
+    "mechanical/J-4507": {
+        "group": "masonry-appraisal",
+        "slug": "j-4507-masonry-shear-site-test",
+        "featured_case": "J-4507-V1",
+        "guidance": (
+            "Two joints share the load and the upright joint behind the brick helps, so the factor is "
+            "0.32 and not 0.5. If the wall above is left on the brick, a small error of its stress moves "
+            "the result a lot; cutting the joint above free is safer."
+        ),
+        "formulas_latex": [
+            r"\text{single: } f_v = \frac{N_v}{A_v}",
+            r"\text{double, solid: } f_v = \frac{0.32 N_v}{A_v} - 0.70 \sigma_0",
+            r"\text{double, perforated: } f_v = \frac{0.29 N_v}{A_v} - 0.70 \sigma_0",
+        ],
+    },
+    "mechanical/J-4510": {
+        "group": "masonry-appraisal",
+        "slug": "j-4510-mortar-strength-rebound-hammer",
+        "featured_case": "J-4510-V1",
+        "guidance": (
+            "Carbonation makes the surface harder than the core, so the same rebound number means a "
+            "weaker mortar when the depth is larger. Measure the depth at each position; guessing it can "
+            "change the result by a third."
+        ),
+        "formulas_latex": [
+            r"f = 13.97 \times 10^{-5} R^{3.57} \quad (d \le 1.0\ \text{mm})",
+            r"f = 4.85 \times 10^{-4} R^{3.04} \quad (1.0 < d < 3.0\ \text{mm})",
+            r"f = 6.34 \times 10^{-5} R^{3.60} \quad (d \ge 3.0\ \text{mm})",
+            r"f_2 = \frac{1}{n_1} \sum f",
+        ],
+    },
+    "mechanical/J-4512": {
+        "group": "masonry-appraisal",
+        "slug": "j-4512-masonry-test-data-evaluation",
+        "featured_case": "J-4512-V1",
+        "guidance": (
+            "More zones pay off twice: the factor k falls, and from six zones on one weak zone no longer "
+            "decides alone. A coefficient of variation above 0.2 usually means that two kinds of masonry "
+            "were put together."
+        ),
+        "formulas_latex": [
+            r"\delta = \frac{s}{f_m}",
+            r"\text{masonry: } f_k = f_m - k s \; (n \ge 6), \; \text{else the lowest zone}",
+            r"\text{mortar: new } \min(0.91 f_m,\ 1.18 f_{min}), \; \text{old } \min(f_m,\ 1.33 f_{min}), \; n < 6: f_{min}",
+            r"G = \frac{\max |f_i - f_m|}{s}",
+            r"G_p = \frac{n - 1}{\sqrt{n}} \sqrt{\frac{t^2}{n - 2 + t^2}}, \quad t = t_{n-2}\!\left(\frac{p}{n}\right) \text{ or } t_{n-2}\!\left(\frac{p}{2n}\right)",
         ],
     },
 }

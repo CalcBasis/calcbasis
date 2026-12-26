@@ -49,6 +49,7 @@ export type FigureName = 'bolted-joint' | 'thread-profile' | 'fillet-section' | 
   | 'supersonic-ejector' | 'vaned-diffuser' | 'duct-sound-path' | 'rotating-stall'
   | 'impeller-disc-stress' | 'reference-fan'
   | 'mason-grout' | 'mason-plan' | 'mason-wind' | 'mason-beam-end' | 'mason-pilaster' | 'mason-slender' | 'mason-stiffened' | 'mason-stepped' | 'mason-eccentric' | 'mason-patch' | 'mason-beam-bearing' | 'mason-pad' | 'mason-spreader' | 'mason-bending' | 'mason-shear'
+  | 'mason-stone' | 'mason-aac-block' | 'mason-joints' | 'mason-infill-ties' | 'mason-aac-panel' | 'mason-wall-plan' | 'mason-strong-storeys' | 'mason-cracked' | 'mason-jack-test' | 'mason-push-test' | 'mason-rebound' | 'mason-zone-scatter'
   | 'mason-portal' | 'mason-tipping' | 'mason-held-panel' | 'mason-flanged' | 'mason-link-beam' | 'mason-bar-lap' | 'mason-seismic-base' | 'mason-wall-bars' | 'mason-frame-base' | 'mason-frame-shear'
   | 'mason-unit-mortar' | 'mason-grout-wall' | 'mason-cavity-wall' | 'mason-biaxial' | 'mason-round-tank' | 'mason-wall-beam' | 'mason-wall-arch' | 'mason-wall-beam-shear' | 'mason-wall-beam-flange' | 'mason-mesh' | 'mason-composite-brick' | 'mason-tie-eccentric'
   | 'mason-shear-simple' | 'mason-wall-size' | 'mason-unit-press' | 'mason-movement' | 'mason-floor-joint' | 'mason-thrust-arch' | 'mason-load-wind' | 'mason-house-plan' | 'mason-tie-wind' | 'mason-deep-lintel' | 'mason-rc-bending' | 'mason-rc-links' | 'mason-confined'
@@ -8461,6 +8462,71 @@ export const FIGURES: Record<string, FigureSpec> = {
     figure: 'mason-frame-shear', title: 'Shear of the frame storey',
     labels: { up: 'V', wall: 'V_w1', frame: 'V_f1' },
     caption: 'Wall and frame are designed for more than the storey shear together.',
+  },
+  'mechanical/J-1004': {
+    figure: 'mason-stone', title: 'Rubble and squared stones',
+    labels: { f: 'f', ks: 'k_s' },
+    caption: 'Even stones with thin joints carry about four times as much as rubble.',
+  },
+  'mechanical/J-1009': {
+    figure: 'mason-aac-block', title: 'Wall of aerated concrete blocks',
+    labels: { H: 'H_1', L: 'L_1', f: 'f' },
+    caption: 'The higher the blocks, the fewer joints weaken the wall.',
+  },
+  'mechanical/J-1406': {
+    figure: 'mason-slender', title: 'Wall in section and from outside',
+    labels: { H0: 'H_0', h: 'h', s: 'S', bs: 'b_s' },
+    caption: 'Columns close to each other shorten the effective height.',
+  },
+  'mechanical/J-1408': {
+    figure: 'mason-joints', title: 'Building cut into parts',
+    labels: { L: 'L', L1: 'L_1', s: 's_T' },
+    caption: 'Each part moves on its own when it gets warm.',
+  },
+  'mechanical/J-2307': {
+    figure: 'mason-infill-ties', title: 'Wall tied to the columns',
+    labels: { L: 'L', H: 'H', lt: 'l_t', t: 't' },
+    caption: 'The bars end at different places to avoid one long crack.',
+  },
+  'mechanical/J-2308': {
+    figure: 'mason-aac-panel', title: 'Panel and its section',
+    labels: { l: 'l_0', b: 'b', h: 'h', a: 'a', As: 'A_s' },
+    caption: 'The bars lie near the face in tension.',
+  },
+  'mechanical/J-4502': {
+    figure: 'mason-wall-plan', title: 'Plan of a storey',
+    labels: { Ab: 'A_b', A: 'A_i', p: 'A_ij' },
+    caption: 'Only the walls along the shaking count. The dashed field belongs to one of them.',
+  },
+  'mechanical/J-4503': {
+    figure: 'mason-strong-storeys', title: 'Two storeys with new faces',
+    labels: { o: 'β_0', g: 'η', b: 'β_s' },
+    caption: 'The storey without new faces keeps its old index.',
+  },
+  'mechanical/J-4504': {
+    figure: 'mason-cracked', title: 'Wall with two cracks',
+    labels: { S: 'S', R: 'R', w: 'w' },
+    caption: 'The red crack comes from the load and counts however thin it is.',
+  },
+  'mechanical/J-4506': {
+    figure: 'mason-jack-test', title: 'Jacks in two slots',
+    labels: { N: 'N_u', s: 'σ_0', A: 'A' },
+    caption: 'The masonry beside the slots holds the tested piece together.',
+  },
+  'mechanical/J-4507': {
+    figure: 'mason-push-test', title: 'One brick is pushed out',
+    labels: { N: 'N_v', s: 'σ_0', A: 'A_v' },
+    caption: 'The red joints above and below the brick resist.',
+  },
+  'mechanical/J-4510': {
+    figure: 'mason-rebound', title: 'Hammer on a mortar joint',
+    labels: { R: 'R', d: 'd' },
+    caption: 'The dark outer layer is carbonated and harder than the core.',
+  },
+  'mechanical/J-4512': {
+    figure: 'mason-zone-scatter', title: 'Scatter of the test zones',
+    labels: { m: 'f_m', k: 'f_k', s: 's', j: 'j' },
+    caption: 'The red point may be an outlier.',
   },
   'mechanical/K-8006': {
     figure: 'crane-center-pivot', title: 'Upper part on rollers',

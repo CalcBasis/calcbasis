@@ -1,0 +1,158 @@
+calculation: mechanical/J-1009
+cases:
+- id: J-1009-V1
+  title: Load-bearing blocks A5.0, 240 mm high
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of JGJ/T 17-2020, Tables 3.3.2-1
+    to 3.3.2-4 and equation 3.3.3
+  inputs:
+    grade: A5.0
+    mortar: aac
+    product: sand
+    block_height: 240 mm
+    block_length: 625 mm
+  expect:
+    no_warnings: true
+    results:
+      strength:
+        value: 1.19808
+        unit: MPa
+        rel_tol: 1.0e-06
+      table_strength:
+        value: 1.3
+        unit: MPa
+        rel_tol: 1.0e-06
+      height_factor:
+        value: 0.9216
+        unit: '1'
+        rel_tol: 1.0e-06
+      shear_strength:
+        value: 0.06
+        unit: MPa
+        rel_tol: 1.0e-06
+      bending_strength:
+        value: 0.07
+        unit: MPa
+        rel_tol: 1.0e-06
+      elastic_modulus:
+        value: 2300.0
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: J-1009-infill
+  title: Infill of A3.5
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of JGJ/T 17-2020, Tables 3.3.2-1
+    to 3.3.2-4 and equation 3.3.3
+  inputs:
+    grade: A3.5
+  expect:
+    warnings:
+    - weak_blocks
+    results:
+      strength:
+        value: 0.9
+        unit: MPa
+        rel_tol: 1.0e-06
+      table_strength:
+        value: 0.9
+        unit: MPa
+        rel_tol: 1.0e-06
+      height_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      shear_strength:
+        value: 0.05
+        unit: MPa
+        rel_tol: 1.0e-06
+      bending_strength:
+        value: 0.06
+        unit: MPa
+        rel_tol: 1.0e-06
+      elastic_modulus:
+        value: 1700.0
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: J-1009-strong
+  title: Blocks A7.5, 300 mm high
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of JGJ/T 17-2020, Tables 3.3.2-1
+    to 3.3.2-4 and equation 3.3.3
+  inputs:
+    grade: A7.5
+    mortar: aac
+    product: fly_ash
+    block_height: 300 mm
+    block_length: 600 mm
+  expect:
+    no_warnings: true
+    results:
+      strength:
+        value: 1.96
+        unit: MPa
+        rel_tol: 1.0e-06
+      table_strength:
+        value: 1.96
+        unit: MPa
+        rel_tol: 1.0e-06
+      height_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      shear_strength:
+        value: 0.06
+        unit: MPa
+        rel_tol: 1.0e-06
+      bending_strength:
+        value: 0.07
+        unit: MPa
+        rel_tol: 1.0e-06
+      elastic_modulus:
+        value: 2000.0
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: J-1009-low
+  title: Lowest blocks of the clause
+  kind: boundary
+  source: Worked out in Python apart from the engine, from the printed equations of JGJ/T 17-2020, Tables 3.3.2-1
+    to 3.3.2-4 and equation 3.3.3
+  inputs:
+    grade: A5.0
+    block_height: 200 mm
+    block_length: 650 mm
+  expect:
+    warnings:
+    - low_blocks
+    results:
+      strength:
+        value: 0.8
+        unit: MPa
+        rel_tol: 1.0e-06
+      table_strength:
+        value: 1.3
+        unit: MPa
+        rel_tol: 1.0e-06
+      height_factor:
+        value: 0.615384615
+        unit: '1'
+        rel_tol: 1.0e-06
+      shear_strength:
+        value: 0.05
+        unit: MPa
+        rel_tol: 1.0e-06
+      bending_strength:
+        value: 0.06
+        unit: MPa
+        rel_tol: 1.0e-06
+      elastic_modulus:
+        value: 2000.0
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: J-1009-tiny
+  title: Blocks below 200 mm
+  kind: reject
+  source: ''
+  inputs:
+    grade: A5.0
+    block_height: 190 mm
+  expect_error: out_of_scope

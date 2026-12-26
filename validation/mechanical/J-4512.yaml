@@ -1,0 +1,432 @@
+calculation: mechanical/J-4512
+cases:
+- id: J-4512-V1
+  title: Compressive strength from six zones
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of GB/T 50315-2011, 15.0.3 to 15.0.8;
+    limits of the Grubbs test by integrating Student's density
+  inputs:
+    property: compression
+    zones:
+    - strength: 3.1 MPa
+    - strength: 3.4 MPa
+    - strength: 2.9 MPa
+    - strength: 3.3 MPa
+    - strength: 3.6 MPa
+    - strength: 3.0 MPa
+  expect:
+    no_warnings: true
+    results:
+      mean:
+        value: 3.21666667
+        unit: MPa
+        rel_tol: 1.0e-06
+      deviation:
+        value: 0.263944439
+        unit: MPa
+        rel_tol: 1.0e-06
+      variation:
+        value: 0.0820552659
+        unit: '1'
+        rel_tol: 1.0e-06
+      factor:
+        value: 1.947
+        unit: '1'
+        rel_tol: 1.0e-06
+      grubbs:
+        value: 1.45232586
+        unit: '1'
+        rel_tol: 1.0e-06
+      grubbs_detect:
+        value: 1.88714512
+        unit: '1'
+        rel_tol: 1.0e-05
+      grubbs_reject:
+        value: 1.97281672
+        unit: '1'
+        rel_tol: 1.0e-05
+      suspect_zone:
+        value: 5.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      estimate:
+        value: 2.70276684
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: J-4512-shear
+  title: Shear strength from eleven zones
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of GB/T 50315-2011, 15.0.3 to 15.0.8;
+    limits of the Grubbs test by integrating Student's density
+  inputs:
+    property: shear
+    zones:
+    - strength: 0.21 MPa
+    - strength: 0.24 MPa
+    - strength: 0.19 MPa
+    - strength: 0.23 MPa
+    - strength: 0.22 MPa
+    - strength: 0.2 MPa
+    - strength: 0.25 MPa
+    - strength: 0.21 MPa
+    - strength: 0.23 MPa
+    - strength: 0.22 MPa
+    - strength: 0.2 MPa
+  expect:
+    no_warnings: true
+    results:
+      mean:
+        value: 0.218181818
+        unit: MPa
+        rel_tol: 1.0e-06
+      deviation:
+        value: 0.0183402191
+        unit: MPa
+        rel_tol: 1.0e-06
+      variation:
+        value: 0.0840593375
+        unit: '1'
+        rel_tol: 1.0e-06
+      factor:
+        value: 1.8285
+        unit: '1'
+        rel_tol: 1.0e-06
+      grubbs:
+        value: 1.73488559
+        unit: '1'
+        rel_tol: 1.0e-06
+      grubbs_detect:
+        value: 2.35473005
+        unit: '1'
+        rel_tol: 1.0e-05
+      grubbs_reject:
+        value: 2.56412125
+        unit: '1'
+        rel_tol: 1.0e-05
+      suspect_zone:
+        value: 7.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      estimate:
+        value: 0.184646728
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: J-4512-mortar
+  title: Mortar of a new building
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of GB/T 50315-2011, 15.0.3 to 15.0.8;
+    limits of the Grubbs test by integrating Student's density
+  inputs:
+    property: mortar
+    zones:
+    - strength: 6.1 MPa
+    - strength: 5.4 MPa
+    - strength: 6.8 MPa
+    - strength: 5.9 MPa
+    - strength: 6.3 MPa
+    - strength: 5.2 MPa
+  expect:
+    no_warnings: true
+    results:
+      mean:
+        value: 5.95
+        unit: MPa
+        rel_tol: 1.0e-06
+      deviation:
+        value: 0.589067059
+        unit: MPa
+        rel_tol: 1.0e-06
+      variation:
+        value: 0.0990028671
+        unit: '1'
+        rel_tol: 1.0e-06
+      grubbs:
+        value: 1.44295965
+        unit: '1'
+        rel_tol: 1.0e-06
+      grubbs_detect:
+        value: 1.88714512
+        unit: '1'
+        rel_tol: 1.0e-05
+      grubbs_reject:
+        value: 1.97281672
+        unit: '1'
+        rel_tol: 1.0e-05
+      suspect_zone:
+        value: 3.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      estimate:
+        value: 5.4145
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: J-4512-old
+  title: Mortar of an old building, low side only
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of GB/T 50315-2011, 15.0.3 to 15.0.8;
+    limits of the Grubbs test by integrating Student's density
+  inputs:
+    property: mortar
+    zones:
+    - strength: 3.2 MPa
+    - strength: 2.6 MPa
+    - strength: 3.5 MPa
+    - strength: 2.9 MPa
+    - strength: 3.1 MPa
+    - strength: 3.0 MPa
+    - strength: 2.8 MPa
+    built_to: old
+    outlier_side: low
+  expect:
+    no_warnings: true
+    results:
+      mean:
+        value: 3.01428571
+        unit: MPa
+        rel_tol: 1.0e-06
+      deviation:
+        value: 0.291138978
+        unit: MPa
+        rel_tol: 1.0e-06
+      variation:
+        value: 0.0965863909
+        unit: '1'
+        rel_tol: 1.0e-06
+      grubbs:
+        value: 1.42298265
+        unit: '1'
+        rel_tol: 1.0e-06
+      grubbs_detect:
+        value: 1.93813472
+        unit: '1'
+        rel_tol: 1.0e-05
+      grubbs_reject:
+        value: 2.09730394
+        unit: '1'
+        rel_tol: 1.0e-05
+      suspect_zone:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      estimate:
+        value: 3.01428571
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: J-4512-outlier
+  title: One zone far above the others
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of GB/T 50315-2011, 15.0.3 to 15.0.8;
+    limits of the Grubbs test by integrating Student's density
+  inputs:
+    property: compression
+    zones:
+    - strength: 3.1 MPa
+    - strength: 3.2 MPa
+    - strength: 3.0 MPa
+    - strength: 3.15 MPa
+    - strength: 3.05 MPa
+    - strength: 3.1 MPa
+    - strength: 3.2 MPa
+    - strength: 4.4 MPa
+  expect:
+    warnings:
+    - outlier
+    results:
+      mean:
+        value: 3.275
+        unit: MPa
+        rel_tol: 1.0e-06
+      deviation:
+        value: 0.459813627
+        unit: MPa
+        rel_tol: 1.0e-06
+      variation:
+        value: 0.140401107
+        unit: '1'
+        rel_tol: 1.0e-06
+      factor:
+        value: 1.88
+        unit: '1'
+        rel_tol: 1.0e-06
+      grubbs:
+        value: 2.44664345
+        unit: '1'
+        rel_tol: 1.0e-06
+      grubbs_detect:
+        value: 2.12664509
+        unit: '1'
+        rel_tol: 1.0e-05
+      grubbs_reject:
+        value: 2.27436513
+        unit: '1'
+        rel_tol: 1.0e-05
+      suspect_zone:
+        value: 8.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      estimate:
+        value: 2.41055038
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: J-4512-few
+  title: 'Four zones: the lowest counts'
+  kind: boundary
+  source: Worked out in Python apart from the engine, from the printed equations of GB/T 50315-2011, 15.0.3 to 15.0.8;
+    limits of the Grubbs test by integrating Student's density
+  inputs:
+    property: compression
+    zones:
+    - strength: 3.1 MPa
+    - strength: 3.4 MPa
+    - strength: 2.9 MPa
+    - strength: 3.3 MPa
+  expect:
+    warnings:
+    - few_zones
+    results:
+      mean:
+        value: 3.175
+        unit: MPa
+        rel_tol: 1.0e-06
+      deviation:
+        value: 0.221735578
+        unit: MPa
+        rel_tol: 1.0e-06
+      variation:
+        value: 0.0698379774
+        unit: '1'
+        rel_tol: 1.0e-06
+      grubbs:
+        value: 1.24021595
+        unit: '1'
+        rel_tol: 1.0e-06
+      grubbs_detect:
+        value: 1.48125
+        unit: '1'
+        rel_tol: 1.0e-05
+      grubbs_reject:
+        value: 1.49625
+        unit: '1'
+        rel_tol: 1.0e-05
+      suspect_zone:
+        value: 3.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      estimate:
+        value: 2.9
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: J-4512-mixed
+  title: Wide scatter that is real
+  kind: boundary
+  source: Worked out in Python apart from the engine, from the printed equations of GB/T 50315-2011, 15.0.3 to 15.0.8;
+    limits of the Grubbs test by integrating Student's density
+  inputs:
+    property: compression
+    zones:
+    - strength: 2.0 MPa
+    - strength: 3.6 MPa
+    - strength: 2.4 MPa
+    - strength: 3.9 MPa
+    - strength: 2.8 MPa
+    - strength: 4.1 MPa
+    large_scatter: 'yes'
+  expect:
+    warnings:
+    - scatter
+    results:
+      mean:
+        value: 3.13333333
+        unit: MPa
+        rel_tol: 1.0e-06
+      deviation:
+        value: 0.857126984
+        unit: MPa
+        rel_tol: 1.0e-06
+      variation:
+        value: 0.273551165
+        unit: '1'
+        rel_tol: 1.0e-06
+      grubbs:
+        value: 1.32224671
+        unit: '1'
+        rel_tol: 1.0e-06
+      grubbs_detect:
+        value: 1.88714512
+        unit: '1'
+        rel_tol: 1.0e-05
+      grubbs_reject:
+        value: 1.97281672
+        unit: '1'
+        rel_tol: 1.0e-05
+      suspect_zone:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      estimate:
+        value: 2.0
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: J-4512-equal
+  title: Six equal zones
+  kind: boundary
+  source: Worked out in Python apart from the engine, from the printed equations of GB/T 50315-2011, 15.0.3 to 15.0.8;
+    limits of the Grubbs test by integrating Student's density
+  inputs:
+    property: mortar
+    zones:
+    - strength: 8.0 MPa
+    - strength: 8.0 MPa
+    - strength: 8.0 MPa
+    - strength: 8.0 MPa
+    - strength: 8.0 MPa
+    - strength: 8.0 MPa
+  expect:
+    no_warnings: true
+    results:
+      mean:
+        value: 8.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      deviation:
+        value: 0.0
+        unit: MPa
+        abs_tol: 1.0e-06
+      variation:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-06
+      estimate:
+        value: 7.28
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: J-4512-alone
+  title: One zone
+  kind: boundary
+  source: Worked out in Python apart from the engine, from the printed equations of GB/T 50315-2011, 15.0.3 to 15.0.8;
+    limits of the Grubbs test by integrating Student's density
+  inputs:
+    property: shear
+    zones:
+    - strength: 0.2 MPa
+  expect:
+    warnings:
+    - few_zones
+    results:
+      mean:
+        value: 0.2
+        unit: MPa
+        rel_tol: 1.0e-06
+      estimate:
+        value: 0.2
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: J-4512-nothing
+  title: Zone without strength
+  kind: reject
+  source: ''
+  inputs:
+    property: mortar
+    zones:
+    - strength: 0 MPa
+  expect_error: out_of_scope

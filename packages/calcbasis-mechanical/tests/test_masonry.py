@@ -529,3 +529,51 @@ def test_stiffness_of_a_frame_supported_storey_feeds_the_shear():
     )
     assert 1.2 <= shear["increase"] <= 1.5
     assert shear["one_wall_shear"] == pytest.approx(shear["design_shear"] / 2)
+
+
+def test_seismic_index_reference_rate_follows_the_printed_tables():
+    printed = {  # GB 50023-2009, Tables B.0.1-1 and B.0.1-2: M0.4, M1, M2.5, M5, M10
+        ("partition", 1, 1): (0.0219, 0.0148, 0.0095, 0.0069, 0.0050),
+        ("partition", 4, 3): (0.0513, 0.0358, 0.0240, 0.0179, 0.0131),
+        ("cross", 1, 1): (0.0258, 0.0179, 0.0118, 0.0088, 0.0064),
+        ("cross", 3, 3): (0.0387, 0.0268, 0.0178, 0.0132, 0.0095),
+        ("cross", 3, 1): (0.0528, 0.0388, 0.0275, 0.0213, 0.0161),
+        ("cross", 6, 2): (0.0790, 0.0592, 0.0435, 0.0347, 0.0270),
+        ("long_opening", 5, 4): (0.0519, 0.0379, 0.0270, 0.0209, 0.0159),
+    }
+    for (walls, storeys, storey), row in printed.items():
+        for mortar, rate in zip(("M0.4", "M1", "M2.5", "M5", "M10"), row, strict=True):
+            out = _run(
+                "J-4502",
+                wall_area="10 m**2",
+                floor_area="200 m**2",
+                intensity="7",
+                wall_type=walls,
+                mortar=mortar,
+                storeys=storeys,
+                storey=storey,
+            )
+            assert out["reference_rate"] == pytest.approx(rate, rel=0.045), (walls, storeys, storey, mortar)
+
+
+def test_grubbs_limits_follow_the_published_table():
+    published = {5: (1.715, 1.764), 10: (2.290, 2.482), 20: (2.709, 3.001)}  # both sides, 0.05 and 0.01
+    for n, (detect, reject) in published.items():
+        zones = [{"strength": f"{3 + 0.1 * k} MPa"} for k in range(n)]
+        out = _run("J-4512", property="compression", zones=zones)
+        assert out["grubbs_detect"] == pytest.approx(detect, abs=1.5e-3)
+        assert out["grubbs_reject"] == pytest.approx(reject, abs=1.5e-3)
+
+
+def test_one_storey_gives_the_same_index_in_both_seismic_calculations():
+    old = _run(
+        "J-4502",
+        wall_area="14 m**2",
+        floor_area="180 m**2",
+        intensity="8",
+        reference_rate_given=0.0275,
+        system_factor=0.9,
+        local_factor=0.8,
+    )
+    row = dict(original_index=old["mean_index"], system_factor=0.9, local_factor=0.8)
+    assert _run("J-4503", storeys=[row])["lowest_index"] == pytest.approx(old["index"])

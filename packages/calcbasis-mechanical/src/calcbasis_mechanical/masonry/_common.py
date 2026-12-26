@@ -899,3 +899,43 @@ def shear_wall(calc_id: str, v) -> tuple[float, float, float]:
     if deep <= 0.0:
         raise wrong(calc_id, "bar_distance is longer than the wall.", "Check wall_length and bar_distance.")
     return v["wall_thickness"], deep, 1000.0 * v["moment"] / (v["shear_force"] * deep)
+
+
+# ---- tests on site, appraisal ----
+gb50315 = _read(
+    "GB/T 50315-2011, Technical standard for site testing of masonry engineering",
+    _MOHURD,
+    2011,
+    _LIBRARY + "89ea9f2983.html",
+)
+gb50023 = _read(
+    "GB 50023-2009, Standard for seismic appraisal of buildings", _MOHURD, 2009, _LIBRARY + "e514e4c659.html"
+)
+gb50292 = _read(
+    "GB 50292-2015, Standard for appraisal of reliability of civil buildings",
+    _MOHURD,
+    2015,
+    _LIBRARY + "8a10d7bcde.html",
+)
+AERATED = {  # JGJ/T 17-2020: masonry f and, for each lime product, E; then f_c, f_t, f_ck, f_tk of reinforced panels
+    "A2.5": (0.67, {"sand": 1700.0, "fly_ash": 1500.0}, None),
+    "A3.5": (0.90, {"sand": 1900.0, "fly_ash": 1700.0}, (2.02, 0.32, 2.83, 0.45)),
+    "A5.0": (1.30, {"sand": 2300.0, "fly_ash": 2000.0}, (2.89, 0.35, 4.05, 0.49)),
+    "A7.5": (1.96, {"sand": 2300.0, "fly_ash": 2000.0}, (3.91, 0.39, 5.47, 0.55)),
+}
+AERATED_PRODUCT = Param(
+    "product",
+    "sand: concrete of cement, lime and sand. fly_ash: of cement, lime and fly ash. It counts for the modulus.",
+    kind="choice",
+    choices=("sand", "fly_ash"),
+    default="fly_ash",
+    default_reason="the lower modulus",
+)
+
+
+def mean_of_points(ctx, strengths: list[float]) -> dict:
+    """Mean of a test zone and its lowest and highest point."""
+    mean = sum(strengths) / len(strengths)
+    if min(strengths) <= 0.0:
+        ctx.warn("no_strength", "At least one test point gives no strength above zero. Check its readings.")
+    return {"zone_strength": mean, "lowest": min(strengths), "highest": max(strengths), "points": len(strengths)}

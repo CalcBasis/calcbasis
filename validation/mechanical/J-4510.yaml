@@ -1,0 +1,170 @@
+calculation: mechanical/J-4510
+cases:
+- id: J-4510-V1
+  title: Five positions with middling carbonation
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of GB/T 50315-2011, 12.4.3 and
+    12.4.4
+  inputs:
+    positions:
+    - rebound: 24.5
+      carbonation: 2 mm
+    - rebound: 26.1
+      carbonation: 2.5 mm
+    - rebound: 23.8
+      carbonation: 1.5 mm
+    - rebound: 25.2
+      carbonation: 2 mm
+    - rebound: 27
+      carbonation: 2 mm
+  expect:
+    no_warnings: true
+    results:
+      zone_strength:
+        value: 9.01509058
+        unit: MPa
+        rel_tol: 1.0e-06
+      lowest:
+        value: 7.42225187
+        unit: MPa
+        rel_tol: 1.0e-06
+      highest:
+        value: 10.8914971
+        unit: MPa
+        rel_tol: 1.0e-06
+      points:
+        value: 5.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-4510-new
+  title: Young mortar
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of GB/T 50315-2011, 12.4.3 and
+    12.4.4
+  inputs:
+    positions:
+    - rebound: 22.3
+      carbonation: 0.5 mm
+    - rebound: 24.1
+      carbonation: 1 mm
+    - rebound: 20.8
+      carbonation: 0 mm
+  expect:
+    no_warnings: true
+    results:
+      zone_strength:
+        value: 9.39240079
+        unit: MPa
+        rel_tol: 1.0e-06
+      lowest:
+        value: 7.09059225
+        unit: MPa
+        rel_tol: 1.0e-06
+      highest:
+        value: 11.994917
+        unit: MPa
+        rel_tol: 1.0e-06
+      points:
+        value: 3.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-4510-old
+  title: Old mortar with deep carbonation
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of GB/T 50315-2011, 12.4.3 and
+    12.4.4
+  inputs:
+    positions:
+    - rebound: 27.5
+      carbonation: 4 mm
+    - rebound: 29.3
+      carbonation: 6 mm
+    - rebound: 25
+      carbonation: 3 mm
+  expect:
+    no_warnings: true
+    results:
+      zone_strength:
+        value: 9.52202668
+        unit: MPa
+        rel_tol: 1.0e-06
+      lowest:
+        value: 6.83397348
+        unit: MPa
+        rel_tol: 1.0e-06
+      highest:
+        value: 12.1007612
+        unit: MPa
+        rel_tol: 1.0e-06
+      points:
+        value: 3.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-4510-steps
+  title: Depths at both steps of the equations
+  kind: boundary
+  source: Worked out in Python apart from the engine, from the printed equations of GB/T 50315-2011, 12.4.3 and
+    12.4.4
+  inputs:
+    positions:
+    - rebound: 25
+      carbonation: 1 mm
+    - rebound: 25
+      carbonation: 3 mm
+  expect:
+    no_warnings: true
+    results:
+      zone_strength:
+        value: 10.2531471
+        unit: MPa
+        rel_tol: 1.0e-06
+      lowest:
+        value: 6.83397348
+        unit: MPa
+        rel_tol: 1.0e-06
+      highest:
+        value: 13.6723207
+        unit: MPa
+        rel_tol: 1.0e-06
+      points:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-4510-soft
+  title: Mortar below the range
+  kind: boundary
+  source: Worked out in Python apart from the engine, from the printed equations of GB/T 50315-2011, 12.4.3 and
+    12.4.4
+  inputs:
+    positions:
+    - rebound: 14
+      carbonation: 3.5 mm
+  expect:
+    warnings:
+    - outside_range
+    results:
+      zone_strength:
+        value: 0.84752045
+        unit: MPa
+        rel_tol: 1.0e-06
+      lowest:
+        value: 0.84752045
+        unit: MPa
+        rel_tol: 1.0e-06
+      highest:
+        value: 0.84752045
+        unit: MPa
+        rel_tol: 1.0e-06
+      points:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-4510-zero
+  title: No rebound
+  kind: reject
+  source: ''
+  inputs:
+    positions:
+    - rebound: 0
+      carbonation: 1 mm
+  expect_error: out_of_scope

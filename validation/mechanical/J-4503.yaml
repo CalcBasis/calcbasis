@@ -1,0 +1,122 @@
+calculation: mechanical/J-4503
+cases:
+- id: J-4503-V1
+  title: Three storeys, two of them with mortar faces
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of JGJ 116-2009, 5.1.4
+  inputs:
+    storeys:
+    - original_index: 0.72
+      gain: 1.6
+      system_factor: 1
+      local_factor: 1
+    - original_index: 0.85
+      gain: 1.4
+      system_factor: 1
+      local_factor: 0.95
+    - original_index: 1.2
+      gain: 1
+      system_factor: 0.9
+      local_factor: 1
+  expect:
+    no_warnings: true
+    results:
+      lowest_index:
+        value: 1.08
+        unit: '1'
+        rel_tol: 1.0e-06
+      lowest_row:
+        value: 3.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      highest_index:
+        value: 1.152
+        unit: '1'
+        rel_tol: 1.0e-06
+      needed_gain:
+        value: 0.925925926
+        unit: '1'
+        rel_tol: 1.0e-06
+      failing:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-06
+- id: J-4503-short
+  title: The ground floor still fails
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of JGJ 116-2009, 5.1.4
+  inputs:
+    storeys:
+    - original_index: 0.55
+      gain: 1.6
+      system_factor: 0.9
+      local_factor: 1
+    - original_index: 0.8
+      gain: 1.5
+      system_factor: 1
+      local_factor: 1
+  expect:
+    warnings:
+    - below_one
+    results:
+      lowest_index:
+        value: 0.792
+        unit: '1'
+        rel_tol: 1.0e-06
+      lowest_row:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      highest_index:
+        value: 1.2
+        unit: '1'
+        rel_tol: 1.0e-06
+      needed_gain:
+        value: 2.02020202
+        unit: '1'
+        rel_tol: 1.0e-06
+      failing:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-4503-one
+  title: Exactly 1.0
+  kind: boundary
+  source: Worked out in Python apart from the engine, from the printed equations of JGJ 116-2009, 5.1.4
+  inputs:
+    storeys:
+    - original_index: 0.5
+      gain: 2
+      system_factor: 1
+      local_factor: 1
+  expect:
+    no_warnings: true
+    results:
+      lowest_index:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      lowest_row:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      highest_index:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      needed_gain:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      failing:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-06
+- id: J-4503-none
+  title: Index of zero
+  kind: reject
+  source: ''
+  inputs:
+    storeys:
+    - original_index: 0
+  expect_error: out_of_scope

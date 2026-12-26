@@ -1,0 +1,181 @@
+calculation: mechanical/J-4507
+cases:
+- id: J-4507-V1
+  title: One brick between two joints, stress from above
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of GB/T 50315-2011, 7.4.2, 8.4.1
+    and 8.4.2
+  inputs:
+    method: double
+    points:
+    - failure_load: 28 kN
+      area: 27600 mm**2
+      wall_stress: 0.2 MPa
+    - failure_load: 31 kN
+      area: 27600 mm**2
+      wall_stress: 0.2 MPa
+    - failure_load: 25.5 kN
+      area: 27600 mm**2
+      wall_stress: 0.22 MPa
+  expect:
+    no_warnings: true
+    results:
+      zone_strength:
+        value: 0.181903382
+        unit: MPa
+        rel_tol: 1.0e-06
+      lowest:
+        value: 0.141652174
+        unit: MPa
+        rel_tol: 1.0e-06
+      highest:
+        value: 0.21942029
+        unit: MPa
+        rel_tol: 1.0e-06
+      points:
+        value: 3.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-4507-free
+  title: Perforated bricks, joint above cut free
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of GB/T 50315-2011, 7.4.2, 8.4.1
+    and 8.4.2
+  inputs:
+    method: double
+    brick: perforated
+    points:
+    - failure_load: 22 kN
+      area: 27600 mm**2
+      wall_stress: 0 MPa
+    - failure_load: 19 kN
+      area: 27600 mm**2
+      wall_stress: 0 MPa
+  expect:
+    no_warnings: true
+    results:
+      zone_strength:
+        value: 0.215398551
+        unit: MPa
+        rel_tol: 1.0e-06
+      lowest:
+        value: 0.199637681
+        unit: MPa
+        rel_tol: 1.0e-06
+      highest:
+        value: 0.23115942
+        unit: MPa
+        rel_tol: 1.0e-06
+      points:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-4507-single
+  title: Single shear below a window
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of GB/T 50315-2011, 7.4.2, 8.4.1
+    and 8.4.2
+  inputs:
+    method: single
+    points:
+    - failure_load: 24 kN
+      area: 120000 mm**2
+      wall_stress: 0 MPa
+    - failure_load: 30 kN
+      area: 120000 mm**2
+      wall_stress: 0 MPa
+  expect:
+    no_warnings: true
+    results:
+      zone_strength:
+        value: 0.225
+        unit: MPa
+        rel_tol: 1.0e-06
+      lowest:
+        value: 0.2
+        unit: MPa
+        rel_tol: 1.0e-06
+      highest:
+        value: 0.25
+        unit: MPa
+        rel_tol: 1.0e-06
+      points:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-4507-nothing
+  title: Point that gives no strength
+  kind: boundary
+  source: Worked out in Python apart from the engine, from the printed equations of GB/T 50315-2011, 7.4.2, 8.4.1
+    and 8.4.2
+  inputs:
+    method: double
+    points:
+    - failure_load: 10 kN
+      area: 27600 mm**2
+      wall_stress: 0.3 MPa
+    - failure_load: 30 kN
+      area: 27600 mm**2
+      wall_stress: 0.1 MPa
+  expect:
+    warnings:
+    - no_strength
+    results:
+      zone_strength:
+        value: 0.091884058
+        unit: MPa
+        rel_tol: 1.0e-06
+      lowest:
+        value: -0.094057971
+        unit: MPa
+        rel_tol: 1.0e-06
+      highest:
+        value: 0.277826087
+        unit: MPa
+        rel_tol: 1.0e-06
+      points:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-4507-unused
+  title: Stress has no part in single shear
+  kind: boundary
+  source: Worked out in Python apart from the engine, from the printed equations of GB/T 50315-2011, 7.4.2, 8.4.1
+    and 8.4.2
+  inputs:
+    method: single
+    points:
+    - failure_load: 24 kN
+      area: 120000 mm**2
+      wall_stress: 0.3 MPa
+  expect:
+    warnings:
+    - stress_unused
+    results:
+      zone_strength:
+        value: 0.2
+        unit: MPa
+        rel_tol: 1.0e-06
+      lowest:
+        value: 0.2
+        unit: MPa
+        rel_tol: 1.0e-06
+      highest:
+        value: 0.2
+        unit: MPa
+        rel_tol: 1.0e-06
+      points:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-4507-negative
+  title: Tension as wall stress
+  kind: reject
+  source: ''
+  inputs:
+    method: double
+    points:
+    - failure_load: 20 kN
+      area: 27600 mm**2
+      wall_stress: -0.1 MPa
+  expect_error: out_of_scope
