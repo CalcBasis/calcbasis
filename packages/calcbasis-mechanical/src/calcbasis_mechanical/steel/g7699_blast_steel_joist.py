@@ -116,7 +116,7 @@ register(
     Calculation(
         id=CALC_ID,
         name="Open-web steel joist under blast: movement, chords and rebound",
-        version="1.0.0",
+        version="1.0.1",
         summary="Peak movement, ductility and end rotation of an open-web steel joist under a triangular blast pulse, from its table load, with the check of the top chord and of the bottom chord in the rebound.",
         keywords=(
             "open-web steel joist blast design",

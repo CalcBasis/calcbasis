@@ -3496,7 +3496,7 @@ LOADS = {
         ),
         "formulas_latex": [
             r"\mu_3 = 0.2 + 10h/b \le 2.0\ (\beta \le 60^\circ)",
-            r"R = \dfrac{b^2/4 + h^2}{2h}, \quad l_s = 2R\sin(\min(60^\circ, \beta_e))",
+            r"R = \dfrac{b^2/4 + h^2}{2h}, \quad \beta_e = 2\arctan(2h/b), \quad l_s = 2R\sin(\min(60^\circ, \beta_e))",
         ],
     },
     "mechanical/L-5107": {

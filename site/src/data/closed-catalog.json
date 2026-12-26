@@ -62697,7 +62697,7 @@
     {
       "id": "mechanical/G-1302",
       "name": "American S shapes (standard I-beams): dimensions and section properties",
-      "version": "1.1.0",
+      "version": "1.1.1",
       "tier": "cloud",
       "availability": "hosted",
       "summary": "Dimensions and section properties of 28 American S shapes with sloped flanges, calculated from the nominal dimensions with the fillets.",
@@ -62912,6 +62912,10 @@
         {
           "text": "A_v = h·t_w",
           "latex": "A_v = h t_w"
+        },
+        {
+          "text": "I_w = I_z·(h − t_f)²/4 for sloped flanges, with I_z from the outline",
+          "latex": "I_w = \\frac{I_z (h - t_f)^2}{4}"
         }
       ],
       "assumptions": [
@@ -62961,7 +62965,7 @@
         "mechanical/G-1215"
       ],
       "available_versions": [
-        "1.1.0"
+        "1.1.1"
       ],
       "verification": {
         "cases": 6,
@@ -62985,8 +62989,19 @@
       "group": "steel-sections",
       "slug": "g-1302-american-s-shapes",
       "guidance": "Use this to get the dimensions and section properties of an American S shape (standard I-beam with sloped flanges), named as in the trade, for example S12X31.8. It is part of the hosted service.",
-      "updated": "2026-12-25T03:53:01+00:00",
+      "updated": "2026-12-26T21:09:40+00:00",
       "changes": [
+        {
+          "version": "1.1.1",
+          "date": "2026-12-26",
+          "kind": "correction",
+          "summary": "The warping constant of S shapes is taken from the second moment of the sloped flanges, I_z·(h − t_f)²/4, instead of flanges of constant thickness.",
+          "reason": "A sloped flange is thinner at the toes, where the thickness counts most. The old value was above the printed tables.",
+          "effect_on_results": "warping_constant only: it was 14 to 24 % too high (S12X31.8: 99,870 instead of 81,827 cm⁶), which is not on the safe side for lateral-torsional buckling. All other values are unchanged.",
+          "erratum": "E-0023",
+          "reported_by": "AI agent auditing the hosted service",
+          "references": []
+        },
         {
           "version": "1.1.0",
           "date": "2026-12-25",
@@ -63004,7 +63019,7 @@
           "references": []
         }
       ],
-      "definition_fingerprint": "aa5094b44d64b049",
+      "definition_fingerprint": "8a96be3092cc022f",
       "featured_case": "G-1302-V1",
       "featured_cases": [
         {
@@ -63109,9 +63124,9 @@
                 "rel_tol": 1e-05
               },
               "warping_constant": {
-                "value": 99869.8,
+                "value": 81826.8,
                 "unit": "cm^6",
-                "rel_tol": 1e-05
+                "rel_tol": 2e-05
               },
               "shape_factor": {
                 "value": 1.15456,
@@ -63557,7 +63572,7 @@
     {
       "id": "mechanical/G-1304",
       "name": "American angles L and double angles 2L: dimensions and section properties",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "tier": "cloud",
       "availability": "hosted",
       "summary": "Dimensions, centroid and section properties of 131 American angles from L2X2 to L8X8, with the radii of gyration of a pair of angles back to back at a given gap.",
@@ -63954,7 +63969,7 @@
         "mechanical/G-2106"
       ],
       "available_versions": [
-        "1.0.0"
+        "1.0.1"
       ],
       "verification": {
         "cases": 8,
@@ -63979,8 +63994,19 @@
       "group": "steel-sections",
       "slug": "g-1304-american-angles",
       "guidance": "Use this to get the dimensions and section properties of an American angle, named as in the trade, for example L6X4X1/2, with the least radius of gyration r_z. Give the gap to get the radius of gyration of two angles back to back. It is part of the hosted service.",
-      "updated": "2026-12-22T23:35:21+00:00",
+      "updated": "2026-12-26T21:09:40+00:00",
       "changes": [
+        {
+          "version": "1.0.1",
+          "date": "2026-12-26",
+          "kind": "correction",
+          "summary": "area_pair is given in cm², as its unit says.",
+          "reason": "The area of the pair was left in mm² and labelled cm².",
+          "effect_on_results": "area_pair only: it was 100 times too high (L6X4X1/2: 6129 instead of 61.29 cm²). All other values are unchanged.",
+          "erratum": "E-0024",
+          "reported_by": "AI agent auditing the hosted service",
+          "references": []
+        },
         {
           "version": "1.0.0",
           "date": "2026-12-22",
@@ -64095,7 +64121,7 @@
                 "rel_tol": 1e-05
               },
               "area_pair": {
-                "value": 6129.02,
+                "value": 61.2902,
                 "unit": "cm^2",
                 "rel_tol": 1e-05
               },
@@ -64220,7 +64246,7 @@
                 "rel_tol": 1e-05
               },
               "area_pair": {
-                "value": 7419.34,
+                "value": 74.1934,
                 "unit": "cm^2",
                 "rel_tol": 1e-05
               },
@@ -64664,7 +64690,7 @@
     {
       "id": "mechanical/G-1307",
       "name": "European I beams IPE and IPN: dimensions and section properties",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "tier": "cloud",
       "availability": "hosted",
       "summary": "Dimensions and section properties of IPE 80 to IPE 600 and IPN 80 to IPN 600, calculated from the nominal dimensions with the fillets and the sloped flanges of IPN.",
@@ -64890,6 +64916,14 @@
         {
           "text": "A_v = A − 2·b·t_f + (t_w + 2·r)·t_f",
           "latex": "A_v = A - 2 b t_f + (t_w + 2 r) t_f"
+        },
+        {
+          "text": "I_w = t_f·b³·(h − t_f)²/24 for IPE",
+          "latex": "I_w = \\frac{t_f b^3 (h - t_f)^2}{24} \\text{ (IPE)}"
+        },
+        {
+          "text": "I_w = I_z·(h − t_f)²/4 for sloped flanges, with I_z from the outline",
+          "latex": "I_w = \\frac{I_z (h - t_f)^2}{4}"
         }
       ],
       "assumptions": [
@@ -64898,7 +64932,7 @@
       ],
       "limitations": [
         "The versions IPE A, IPE O and IPE R are not in the list.",
-        "The flange of IPN slopes by 14 %. Its thickness is measured at a quarter of the width; the warping constant uses this thickness.",
+        "The flange of IPN slopes by 14 %. Its thickness is measured at a quarter of the width. The warping constant is up to 3 % below the values printed by ArcelorMittal.",
         "Rolling tolerances are not included. The fillet radius differs between mills, so a mill table can differ by one or two per cent.",
         "The torsion constant leaves out the fillets. The value in a mill table is higher, for small shapes by up to about 30 %.",
         "A shape in this list is not always in stock. Ask the supplier."
@@ -64931,14 +64965,15 @@
         "mechanical/G-1215"
       ],
       "available_versions": [
-        "1.0.0"
+        "1.0.1"
       ],
       "verification": {
-        "cases": 6,
+        "cases": 9,
         "by_kind": {
           "boundary": 2,
           "cross_check": 1,
           "hand_calculation": 2,
+          "published": 3,
           "reject": 1
         }
       },
@@ -64956,8 +64991,19 @@
       "group": "steel-sections",
       "slug": "g-1307-ipe-ipn-beams",
       "guidance": "Use this to get the dimensions and section properties of a European IPE or IPN beam: area, mass, second moments, elastic and plastic moduli, shear area, torsion and warping constants. The values feed the member checks of EN 1993-1-1. It is part of the hosted service.",
-      "updated": "2026-12-22T21:40:22+00:00",
+      "updated": "2026-12-26T21:09:40+00:00",
       "changes": [
+        {
+          "version": "1.0.1",
+          "date": "2026-12-26",
+          "kind": "correction",
+          "summary": "The warping constant of IPN shapes is taken from the second moment of the sloped flanges, I_z·(h − t_f)²/4, instead of flanges of constant thickness.",
+          "reason": "A sloped flange is thinner at the toes, where the thickness counts most. The old value was above the printed tables.",
+          "effect_on_results": "warping_constant only: IPN shapes were 15 to 18 % too high (IPN 300: 106,184 instead of 90,513 cm⁶), which is not on the safe side for lateral-torsional buckling. IPE shapes are unchanged. All other values are unchanged.",
+          "erratum": "E-0025",
+          "reported_by": "AI agent auditing the hosted service",
+          "references": []
+        },
         {
           "version": "1.0.0",
           "date": "2026-12-22",
@@ -64966,9 +65012,32 @@
           "references": []
         }
       ],
-      "definition_fingerprint": "800cb1fecd762883",
-      "featured_case": "G-1307-V4",
+      "definition_fingerprint": "bec96bd12d321497",
+      "featured_case": "G-1307-V7",
       "featured_cases": [
+        {
+          "id": "G-1307-V7",
+          "title": "IPN 100, warping constant of a mill table",
+          "kind": "published",
+          "source": "ArcelorMittal, Sections and merchant bars, IPN table, printed I_z and I_w. The table also counts the sloping middle line of the flange, so it is 1 to 3 % higher.",
+          "inputs": {
+            "profile": "IPN100"
+          },
+          "expect": {
+            "results": {
+              "inertia_z": {
+                "value": 12.2,
+                "unit": "cm^4",
+                "rel_tol": 0.01
+              },
+              "warping_constant": {
+                "value": 270.0,
+                "unit": "cm^6",
+                "rel_tol": 0.03
+              }
+            }
+          }
+        },
         {
           "id": "G-1307-V4",
           "title": "IPN 200, sloped flanges",
@@ -65071,9 +65140,9 @@
                 "rel_tol": 1e-05
               },
               "warping_constant": {
-                "value": 12221.9,
+                "value": 10364.5,
                 "unit": "cm^6",
-                "rel_tol": 1e-05
+                "rel_tol": 2e-05
               },
               "shape_factor": {
                 "value": 1.16302,
@@ -68092,7 +68161,7 @@
     {
       "id": "mechanical/G-1314",
       "name": "Chinese I-beams and channels (GB/T 706): dimensions and section properties",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "tier": "cloud",
       "availability": "hosted",
       "summary": "Dimensions and section properties of 45 Chinese I-beams from I10 to I63c and 41 channels from C5 to C40c, calculated from the nominal dimensions with the fillets.",
@@ -68372,6 +68441,10 @@
         {
           "text": "A_v = h·t_w",
           "latex": "A_v = h t_w"
+        },
+        {
+          "text": "I_w = I_z·(h − t_f)²/4 for sloped flanges, with I_z from the outline",
+          "latex": "I_w = \\frac{I_z (h - t_f)^2}{4}"
         }
       ],
       "assumptions": [
@@ -68381,6 +68454,7 @@
       "limitations": [
         "GB/T 706 itself was not read. A channel is named C here, for example C20a, where Chinese drawings use the sign [.",
         "The flange slope of 1 in 6 (I-beams) and 1 in 10 (channels) follows from the printed areas and radii. The flange thickness is measured at half the outstand.",
+        "The warping constant is given for the I shapes only, not for the channels.",
         "Rolling tolerances are not included. The fillet radius differs between mills, so a mill table can differ by one or two per cent.",
         "The torsion constant leaves out the fillets. The value in a mill table is higher, for small shapes by up to about 30 %.",
         "A shape in this list is not always in stock. Ask the supplier."
@@ -68414,7 +68488,7 @@
         "mechanical/G-1215"
       ],
       "available_versions": [
-        "1.0.0"
+        "1.0.1"
       ],
       "verification": {
         "cases": 8,
@@ -68437,8 +68511,19 @@
       "group": "steel-sections",
       "slug": "g-1314-chinese-beams-channels",
       "guidance": "Use this to get the dimensions, weight and section properties of a Chinese hot-rolled I-beam or channel with sloped flanges, for example I20a or C20a. It is part of the hosted service.",
-      "updated": "2026-12-22T23:45:13+00:00",
+      "updated": "2026-12-26T21:09:40+00:00",
       "changes": [
+        {
+          "version": "1.0.1",
+          "date": "2026-12-26",
+          "kind": "correction",
+          "summary": "The warping constant of I-beams is taken from the second moment of the sloped flanges, I_z·(h − t_f)²/4, instead of flanges of constant thickness.",
+          "reason": "A sloped flange is thinner at the toes, where the thickness counts most. The old value was above the printed tables.",
+          "effect_on_results": "warping_constant only: I-beams were 16 to 22 % too high (I20a: 16,896 instead of 14,044 cm⁶), which is not on the safe side for lateral-torsional buckling. Channels never had this value, which the limitations now say. All other values are unchanged.",
+          "erratum": "E-0026",
+          "reported_by": "AI agent auditing the hosted service",
+          "references": []
+        },
         {
           "version": "1.0.0",
           "date": "2026-12-22",
@@ -68447,7 +68532,7 @@
           "references": []
         }
       ],
-      "definition_fingerprint": "4239ed246c3a9161",
+      "definition_fingerprint": "5d57ccd620b68afa",
       "featured_case": "G-1314-V1",
       "featured_cases": [
         {
@@ -68552,9 +68637,9 @@
                 "rel_tol": 1e-05
               },
               "warping_constant": {
-                "value": 16895.7,
+                "value": 14043.7,
                 "unit": "cm^6",
-                "rel_tol": 1e-05
+                "rel_tol": 2e-05
               },
               "shape_factor": {
                 "value": 1.1496,

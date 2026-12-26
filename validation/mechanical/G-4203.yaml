@@ -236,3 +236,34 @@ cases:
       value: 215
       unit: MPa
   expect_error: out_of_scope
+- id: G-4203-B2
+  title: Closed section with a φ_b other than 1.0
+  kind: boundary
+  source: Clause 8.2.1 takes φ_b = 1.0 for closed sections. The value entered is used, with a warning. 0.7·100e6/(0.85·1,100,000·215) = 0.348216.
+  inputs:
+    axial_force:
+      value: 500
+      unit: kN
+    moment_x:
+      value: 100
+      unit: kN*m
+    section: closed
+    area:
+      value: 8000
+      unit: mm**2
+    stability_factor_y: 0.6
+    beam_stability_factor: 0.85
+    section_modulus_1x:
+      value: 1100000
+      unit: mm**3
+    design_strength:
+      value: 215
+      unit: MPa
+  expect:
+    warnings:
+    - closed_section_factor
+    results:
+      bending_term:
+        value: 0.348216
+        unit: '1'
+        rel_tol: 1.0e-05

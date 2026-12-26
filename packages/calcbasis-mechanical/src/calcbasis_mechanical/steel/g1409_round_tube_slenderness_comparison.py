@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import math
 
-from calcbasis import Calculation, Output, Param, Source, register
+from calcbasis import CalcError, Calculation, Output, Param, Source, register
 
 from .g1401_aisc_compression_slenderness import COEFFICIENTS as AISC_COMPRESSION
 from .g1402_aisc_flexure_slenderness import COEFFICIENTS as AISC_FLEXURE
@@ -54,6 +54,12 @@ def _grade(ratio: float, limits: tuple[float, ...]) -> int:
 
 def _formula(v, ctx):
     d, t, fy, e = v["diameter"], v["thickness"], v["yield_strength"], v["elastic_modulus"]
+    if 2.0 * t >= d:
+        raise CalcError(
+            "out_of_scope",
+            f"{CALC_ID}: a wall of {t:g} mm leaves no bore in a tube of {d:g} mm. No result is returned.",
+            hint="Check the outside diameter and the wall thickness.",
+        )
     ratio = d / t
     eps2 = 235.0 / fy
     aisc_comp = AISC_COMPRESSION["round_hss"] * e / fy
@@ -101,7 +107,7 @@ register(
     Calculation(
         id=CALC_ID,
         name="Diameter-to-thickness limits of circular tubes: AISC 360, EN 1993-1-1 and GB 50017 compared",
-        version="1.1.0",
+        version="1.1.1",
         summary=(
             "Puts the diameter-to-thickness limits of a circular hollow section from three codes side by side for "
             "one D/t and yield strength: AISC 360 table B4.1 (0.11·E/F_y for axial compression, 0.07 and "

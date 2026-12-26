@@ -102,7 +102,7 @@ register(
     Calculation(
         id=CALC_ID,
         name="I-beam under an inclined blast load: biaxial bending, ductility and rotation",
-        version="1.0.0",
+        version="1.0.1",
         summary="Inclined neutral axis, section moduli, peak movement, ductility and end rotation of a simply supported I-beam under a triangular blast pulse that acts at an angle to its web.",
         keywords=(
             "inclined blast load steel purlin",

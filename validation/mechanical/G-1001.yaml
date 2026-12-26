@@ -283,3 +283,19 @@ cases:
     wind_effect_reverse: '-90'
     flood_effect: '10'
   expect_error: missing_input
+- id: G-1001-B2
+  title: Wind from one side only
+  kind: boundary
+  source: '4: 1.2·100 + 1.6·50 = 200 governs. The effect of the opposite direction is not given, so a warning appears.'
+  inputs:
+    dead_effect: '100'
+    wind_effect: '50'
+  expect:
+    warnings:
+    - edition_2002
+    - one_wind_direction
+    results:
+      maximum_effect:
+        value: 200.0
+        unit: '1'
+        rel_tol: 1.0e-05

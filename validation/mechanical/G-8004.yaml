@@ -292,3 +292,22 @@ cases:
     span: 0 m
     live_deflection: 10 mm
   expect_error: out_of_scope
+- id: G-8004-V8
+  title: Wall with plaster finish under wind
+  kind: hand_calculation
+  source: W ≤ l/360 = 3600/360 = 10 mm; 9 mm uses 0.9.
+  inputs:
+    member_type: wall_plaster_finish
+    span: 3.6 m
+    snow_wind_deflection: 9 mm
+  expect:
+    no_warnings: true
+    results:
+      snow_wind_limit:
+        value: 10.0
+        unit: mm
+        rel_tol: 1.0e-05
+      snow_wind_ratio:
+        value: 0.9
+        unit: '1'
+        rel_tol: 1.0e-05

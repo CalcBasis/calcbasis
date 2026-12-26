@@ -154,7 +154,7 @@ register(
     Calculation(
         id=CALC_ID,
         name="Elastic critical moment of a monosymmetric I- or T-beam (energy method)",
-        version="1.0.0",
+        version="1.0.1",
         summary=(
             "Elastic critical moment of a fork-supported I-beam with unequal flanges, or a tee, under any mix of end "
             "moments, a uniform load and a point load at the top flange, shear centre, centroid or bottom flange. "
@@ -221,7 +221,7 @@ register(
             ),
             Param(
                 "uniform_load_level",
-                "Where the uniform load acts.",
+                "Where the uniform load acts. top_flange and bottom_flange are the mid-planes of the flanges.",
                 kind="choice",
                 choices=_LEVELS,
                 default="top_flange",
@@ -244,7 +244,7 @@ register(
             ),
             Param(
                 "point_load_level",
-                "Where the point load acts.",
+                "Where the point load acts. top_flange and bottom_flange are the mid-planes of the flanges.",
                 kind="choice",
                 choices=_LEVELS,
                 default="top_flange",

@@ -46,7 +46,7 @@ register(
     Calculation(
         id=CALC_ID,
         name="LRFD load combinations (ASCE 7-02)",
-        version="1.0.0",
+        version="1.0.1",
         summary=(
             "Largest and smallest factored effect on a member and the governing combination, from the seven strength design "
             "combinations of ASCE 7-02 section 2.3 and those with flood or ice. Effects of one kind in any consistent unit."
