@@ -1485,7 +1485,7 @@
   },
   "counts": {
     "available": 5487,
-    "hosted": 688,
+    "hosted": 695,
     "planned": 0
   },
   "engine_changes": [
@@ -1712990,6 +1712990,56 @@
       "featured_case": "Y-9407-V1"
     },
     {
+      "id": "mechanical/Z-1002",
+      "name": "Bulk material data: density, angle of repose and greatest belt inclination",
+      "tier": "cloud",
+      "availability": "hosted",
+      "summary": "Loose bulk density, angle of repose, recommended greatest belt inclination and handling class of about 460 bulk materials after IS 8730:2023, with the volume flow for a given mass flow and a check of the conveyor slope.",
+      "methods": [
+        "IS 8730:2023, tables 1 to 3"
+      ],
+      "related": [
+        "mechanical/Z-1101",
+        "mechanical/Z-2001",
+        "mechanical/Z-2006",
+        "mechanical/L-1103"
+      ],
+      "note": "Available on the hosted service only. Call describe_calculation there for its inputs, outputs, formulas, limits and sources; the implementation is closed-source.",
+      "name_zh": "散料特性表：松散密度、安息角与最大倾角（IS 8730）",
+      "keywords": [
+        "bulk material properties",
+        "bulk density table",
+        "angle of repose",
+        "maximum belt inclination",
+        "material code",
+        "flowability",
+        "abrasiveness",
+        "IS 8730",
+        "散料特性",
+        "松散密度",
+        "堆积密度",
+        "堆积角",
+        "安息角",
+        "最大倾角",
+        "物料特性表",
+        "煤 密度",
+        "矿石 密度"
+      ],
+      "group": "bulk-handling-basics",
+      "slug": "z-1002-bulk-material-data",
+      "guidance": "Use this at the start, before the belt width is chosen with Z-2001 or Z-2007. Size the belt for the volume flow at the lower density and the drive for the mass at the upper one. Pass the name of the material in plain English: when it is not in the table, the reply gives the closest names. Then ask for a sample and measure it. It is part of the hosted service.",
+      "updated": "2026-12-26T08:22:10+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-26",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ]
+    },
+    {
       "id": "mechanical/Z-1101",
       "name": "Flow of bulk material: mass, volume, load per metre and transit time",
       "version": "1.0.0",
@@ -1717880,6 +1717930,57 @@
       "featured_case": "Z-2209-V1"
     },
     {
+      "id": "mechanical/Z-2402",
+      "name": "Belt conveyor with several slopes, loading and unloading points: tensions and power",
+      "tier": "cloud",
+      "availability": "hosted",
+      "summary": "Belt tension at every point of a conveyor with several slopes, feeds and discharges, for the belt as fed, empty, and loaded only where the material hinders or only where it drives, with the take-up tension that prevents slip and sag in all four cases and the greatest pulley power.",
+      "methods": [
+        "Balance of each section of the belt in four load cases"
+      ],
+      "related": [
+        "mechanical/Z-2101",
+        "mechanical/Z-3001",
+        "mechanical/Z-2104",
+        "mechanical/Z-2106",
+        "mechanical/Z-3301",
+        "mechanical/Z-3303",
+        "mechanical/Z-3204"
+      ],
+      "note": "Available on the hosted service only. Call describe_calculation there for its inputs, outputs, formulas, limits and sources; the implementation is closed-source.",
+      "name_zh": "多坡段带式输送机逐点张力与功率",
+      "keywords": [
+        "undulating belt conveyor",
+        "multi-slope conveyor",
+        "point by point tension",
+        "downhill conveyor",
+        "regenerative conveyor",
+        "several loading points",
+        "extendable conveyor",
+        "多坡段",
+        "逐点张力",
+        "起伏线路",
+        "下运输送机",
+        "多点加料",
+        "多点卸料",
+        "可伸缩输送机",
+        "带式输送机整机计算"
+      ],
+      "group": "belt-conveyor-tension",
+      "slug": "z-2402-belt-multi-slope-tensions",
+      "guidance": "Use this for a line with several slopes or loading points, and for conveyors that run downhill. Put each loading or unloading point at the start of a section. Then check the start and stop with Z-3204 and the vertical curves with Z-3301 and Z-3303. For a single slope Z-2101 with Z-3001 is enough. It is part of the hosted service.",
+      "updated": "2026-12-26T08:22:10+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-26",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ]
+    },
+    {
       "id": "mechanical/Z-3001",
       "name": "Belt tensions at the drive: slip, sag and belt strength",
       "version": "1.0.0",
@@ -1721217,6 +1721318,58 @@
       "featured_case": "Z-3201-V1"
     },
     {
+      "id": "mechanical/Z-3204",
+      "name": "Starting and stopping of a long belt conveyor with an elastic belt",
+      "tier": "cloud",
+      "availability": "hosted",
+      "summary": "Tension waves in the belt of a long conveyor during a controlled start, a controlled stop or a coasting stop with or without brake, from the waves that run along the carrying and return side: highest and lowest tension with place and time, peak drive force, movement of the take-up and the time until the belt rests.",
+      "methods": [
+        "Method of characteristics for the elastic belt"
+      ],
+      "related": [
+        "mechanical/Z-3102",
+        "mechanical/Z-3104",
+        "mechanical/Z-3106",
+        "mechanical/Z-3111",
+        "mechanical/Z-3201",
+        "mechanical/Z-2402"
+      ],
+      "note": "Available on the hosted service only. Call describe_calculation there for its inputs, outputs, formulas, limits and sources; the implementation is closed-source.",
+      "name_zh": "长距离输送带起动停机动张力",
+      "keywords": [
+        "belt conveyor dynamics",
+        "dynamic simulation",
+        "elastic belt",
+        "belt start-up",
+        "emergency stop",
+        "coasting stop",
+        "take-up travel",
+        "low tension",
+        "输送带动力学",
+        "动态分析",
+        "动张力",
+        "起动",
+        "紧急停机",
+        "自由停车",
+        "低张力",
+        "拉紧行程",
+        "多质量弹簧模型"
+      ],
+      "group": "belt-conveyor-motion",
+      "slug": "z-3204-belt-conveyor-dynamic-tension",
+      "guidance": "Use this for conveyors longer than about 1 km, or whenever the ramp is not much longer than the time of the wave around the belt. Take the tensions of steady running from Z-2402 first. Run the start, the controlled stop and the power failure, each loaded and empty. If the lowest tension comes near zero, add a flywheel, a longer ramp or a heavier take-up. It is part of the hosted service.",
+      "updated": "2026-12-26T08:22:10+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-26",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ]
+    },
+    {
       "id": "mechanical/Z-3301",
       "name": "Least radius of a concave vertical curve of a belt conveyor",
       "version": "1.0.0",
@@ -1723415,6 +1723568,54 @@
         }
       ],
       "featured_case": "Z-4010-V1"
+    },
+    {
+      "id": "mechanical/Z-4012",
+      "name": "Idler set for a belt width: roller length, mounting and spindle ends",
+      "tier": "cloud",
+      "availability": "hosted",
+      "summary": "Dimensions of a carrying or return idler set after IS 8598:2019: roller length, mounting distances, bolt and slot, clearance under the roller, spindle end, tilt, gap and permissible run-out, with the edge distance of the belt and the speed of the roller.",
+      "methods": [
+        "IS 8598:2019, tables 1 to 9"
+      ],
+      "related": [
+        "mechanical/Z-4001",
+        "mechanical/Z-4008",
+        "mechanical/Z-2007"
+      ],
+      "note": "Available on the hosted service only. Call describe_calculation there for its inputs, outputs, formulas, limits and sources; the implementation is closed-source.",
+      "name_zh": "托辊组尺寸与轴端（IS 8598）",
+      "keywords": [
+        "idler dimensions",
+        "roller length",
+        "idler frame",
+        "spindle end",
+        "mounting dimensions",
+        "run-out",
+        "IS 8598",
+        "roller diameter",
+        "return idler",
+        "托辊尺寸",
+        "托辊长度",
+        "轴端尺寸",
+        "安装尺寸",
+        "托辊径向跳动",
+        "托辊架",
+        "托辊选型"
+      ],
+      "group": "belt-conveyor-parts",
+      "slug": "z-4012-idler-set-dimensions",
+      "guidance": "Use this when a frame is laid out or when a drawing of a maker is checked. Take the belt width from Z-2007 and the load on the rollers from Z-4001. Then choose the diameter so that the speed of the roller stays in the range that Z-4008 allows. It is part of the hosted service.",
+      "updated": "2026-12-26T08:22:10+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-26",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ]
     },
     {
       "id": "mechanical/Z-4103",
@@ -1743004,6 +1743205,54 @@
       "featured_case": "Z-6309-V1"
     },
     {
+      "id": "mechanical/Z-6310",
+      "name": "Twin-strand scraper chain: pretension and uneven load on the strands",
+      "tier": "cloud",
+      "availability": "hosted",
+      "summary": "Pretension that keeps a twin-strand scraper chain with fixed shafts taut under load, chain forces at both sprockets with a head and a tail drive, and the share of the load that the shorter strand carries when the strands differ in length.",
+      "methods": [
+        "Elastic balance of the chain loop between fixed shafts"
+      ],
+      "related": [
+        "mechanical/Z-6301",
+        "mechanical/Z-6304",
+        "mechanical/Z-6303"
+      ],
+      "note": "Available on the hosted service only. Call describe_calculation there for its inputs, outputs, formulas, limits and sources; the implementation is closed-source.",
+      "name_zh": "双链刮板输送机预紧力与双链不均载",
+      "keywords": [
+        "armoured face conveyor",
+        "AFC",
+        "twin inboard chain",
+        "double strand chain",
+        "chain pretension",
+        "slack chain",
+        "uneven chain load",
+        "scraper conveyor",
+        "刮板输送机",
+        "双链",
+        "预紧力",
+        "不均载",
+        "链条松弛",
+        "负荷分配",
+        "中双链",
+        "边双链"
+      ],
+      "group": "chain-conveyors-elevators",
+      "slug": "z-6310-twin-chain-pretension-share",
+      "guidance": "Use this for the first setting of the chain of a face conveyor or a long scraper conveyor. Take the resistances from Z-6301 and the stiffness from the load and stretch in the chain data. Measure both strands: a pair that differs by 0.1 % can already move a tenth of the load to one side. Replace strands in pairs. It is part of the hosted service.",
+      "updated": "2026-12-26T08:22:10+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-26",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ]
+    },
+    {
       "id": "mechanical/Z-6401",
       "name": "Capacity, width and lump size of an apron conveyor",
       "version": "1.0.0",
@@ -1751681,6 +1751930,57 @@
       "featured_case": "Z-8102-V1"
     },
     {
+      "id": "mechanical/Z-8106",
+      "name": "Dilute pneumatic conveying line, section by section, under pressure or vacuum",
+      "tier": "cloud",
+      "availability": "hosted",
+      "summary": "Pressure along a dilute phase conveying line with bends, risers and larger pipes towards the end, with the expansion of the air in every step, for a line that blows into a silo or one that sucks from the open air: pressure at the blower or vacuum pump, air speeds, and flow and power for its selection.",
+      "methods": [
+        "Pressure gradient of dilute phase conveying integrated along the pipe"
+      ],
+      "related": [
+        "mechanical/Z-8001",
+        "mechanical/Z-8004",
+        "mechanical/Z-8102",
+        "mechanical/Z-8108",
+        "mechanical/Z-7105",
+        "mechanical/Z-8303"
+      ],
+      "note": "Available on the hosted service only. Call describe_calculation there for its inputs, outputs, formulas, limits and sources; the implementation is closed-source.",
+      "name_zh": "稀相气力输送管线逐段压降与风机选型",
+      "keywords": [
+        "dilute phase conveying",
+        "pressure conveying",
+        "vacuum conveying",
+        "pressure drop along line",
+        "blower selection",
+        "vacuum pump selection",
+        "stepped pipeline",
+        "气力输送",
+        "稀相",
+        "正压输送",
+        "负压输送",
+        "吸送",
+        "逐段压降",
+        "罗茨风机选型",
+        "真空泵选型",
+        "变径管"
+      ],
+      "group": "pneumatic-conveying",
+      "slug": "z-8106-dilute-line-pressure-sections",
+      "guidance": "Use this for the final layout of a line and for choosing the blower or vacuum pump. Find the least air speed with Z-8004 and give it as least_speed. Vary the air flow: too little air settles, too much raises pressure and wear. For a quick estimate of one short section Z-8102 is enough. It is part of the hosted service.",
+      "updated": "2026-12-26T08:22:10+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-26",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ]
+    },
+    {
       "id": "mechanical/Z-8108",
       "name": "Stepped pipe of a pneumatic conveying line: where to enlarge the bore",
       "version": "1.0.0",
@@ -1754436,6 +1754736,54 @@
         }
       ],
       "featured_case": "Z-9007-V1"
+    },
+    {
+      "id": "mechanical/Z-9011",
+      "name": "Stackers and reclaimers: load combinations and allowable stresses",
+      "tier": "cloud",
+      "availability": "hosted",
+      "summary": "Governing load case at one point of the steel structure of a stacker, reclaimer or ship loader: the stresses of the single loads are combined for load cases I, II and III 1 to III 9 of ISO 5049-1 in the most unfavourable way and compared with the allowable stresses.",
+      "methods": [
+        "ISO 5049-1:1994, table 4 and clause 5.3"
+      ],
+      "related": [
+        "mechanical/Z-9012",
+        "mechanical/Z-9007"
+      ],
+      "note": "Available on the hosted service only. Call describe_calculation there for its inputs, outputs, formulas, limits and sources; the implementation is closed-source.",
+      "name_zh": "堆取料机载荷组合与许用应力（ISO 5049-1）",
+      "keywords": [
+        "ISO 5049-1",
+        "IS 13148",
+        "load combination",
+        "load case",
+        "stacker",
+        "reclaimer",
+        "ship loader",
+        "bucket wheel",
+        "allowable stress",
+        "equivalent stress",
+        "载荷组合",
+        "许用应力",
+        "堆取料机钢结构",
+        "装船机",
+        "斗轮机",
+        "工况组合",
+        "折算应力"
+      ],
+      "group": "stockyard-machines",
+      "slug": "z-9011-yard-machine-load-cases",
+      "guidance": "Use this after the frame has been analysed for each load alone. Read the stresses at one point and enter them with their signs, one row per load. Mark wind and earthquake with acts = -1 and loads that can be missing with 0. Check overturning with Z-9012 and buckling and fatigue on their own. It is part of the hosted service.",
+      "updated": "2026-12-26T08:22:10+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-26",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ]
     },
     {
       "id": "mechanical/Z-9012",
