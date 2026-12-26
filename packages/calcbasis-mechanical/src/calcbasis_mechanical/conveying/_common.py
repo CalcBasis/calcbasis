@@ -676,3 +676,91 @@ def catenary(span: float, extra: float) -> tuple[float, float]:
         high *= 2.0
     x = bisect(lambda u: longer(u) - extra / span, high / 2.0 if high > 0.001 else 0.0, high)
     return span / (2.0 * x), span / x * math.sinh(x / 2.0) ** 2
+
+
+# --- line planning, two drives, belt waves, tubular and sidewall belts, supports and wind ----------------------
+
+
+STRUCTURE_LOADS = belt_code(
+    "Clauses 8.14.2 to 8.14.5",
+    "Read for the load factor of 1.1 on belt and material (1.5 on trippers), incrustation of 10 % of the material, "
+    "spillage of 1 kPa, the walkway load of 2500 Pa, 80 % of it on trestles, and the limits of deflection.",
+)
+FRAME_LOADS = belt_code(
+    "Clause 8.14.8.1", "Read for the factor of 1.25 on belt tension and pulley weight in the design of head frames."
+)
+STATES = _own(
+    "Machines that fail independently",
+    "Each station has a binomial number of running machines; the line without buffers runs at its slowest station.",
+)
+BUFFER = _own("Balance of a surge bin", "Stock changes with the difference of inflow and outflow.")
+BACK_FRICTION = _own(
+    "Friction coefficient from measured power",
+    "The resistance equation of ISO 5048 as given in IS 11592:2000, clause 8.5.1, solved for the friction coefficient.",
+)
+TWO_DRIVES = _own(
+    "Two drive pulleys in series",
+    "On each pulley the ratio of the tensions may not exceed exp(friction times wrap); the tight side of the second "
+    "pulley is the slack side of the first.",
+)
+SLIP_LINES = _own(
+    "Two induction motors on one belt",
+    "The torque of each motor rises in proportion to its slip; both pulleys move at the speed of the belt.",
+)
+RAMPS = _own("Shape of a start ramp", "Acceleration and jerk are the derivatives of the speed over time.")
+WAVES = _own(
+    "Longitudinal wave in a belt",
+    "Momentum and stretch at the front of the wave give its speed and the step of the tension.",
+)
+TUBE_BELT = _own(
+    "Belt closed to a tube", "Circular section filled to a level; the belt is the circumference plus the lap."
+)
+POCKETS = _own(
+    "Material held by a cleat",
+    "The free surface starts at the edge of the cleat and rises at the surcharge angle against the horizontal.",
+)
+POINT_LOADS = _own(
+    "Simply supported beam with point loads and even load", "Superposition of the loads at their worst position."
+)
+FRAME_BALANCE = _own("Balance of a frame on two feet", "Sum of the forces and moments about the feet.")
+GALLERY_BEAM = _own("Simply supported beam with even load", "Moment, shear and deflection of a uniform beam.")
+WIND_FORCE = _own(
+    "Wind on a belt", "Dynamic pressure times coefficient and area against the weight of the belt across the slope."
+)
+CORD = _own(
+    "Pull cord between two eyes",
+    "The cord pulled aside forms a triangle: its extra length is the switch travel, and the tension balances the hand.",
+)
+STOPPING = _own("Stopping distance", "Distance during the response time and with constant deceleration after it.")
+
+
+def idler_loads(span: float, pitch: float, load: float) -> tuple[float, float, float]:
+    """Greatest reaction, greatest moment and E*I times midspan deflection for equal loads at a pitch, worst position."""
+
+    def moment_at(first: float, count: int, at: float) -> float:
+        places = [first + k * pitch for k in range(count)]
+        left = sum(load * (span - x) for x in places) / span
+        return left * at - sum(load * (at - x) for x in places if x < at)
+
+    most = int(span / pitch + 1e-9) + 1  # loads on the span with the first one at the support
+    reaction = sum(load * (span - k * pitch) / span for k in range(most))
+    moment = max(moment_at(0.0, most, k * pitch) for k in range(most))
+    for count in range(1, most + 1):
+        for k in range(count):
+            at = span / 2.0 + (k - (count - 1) / 2.0) * pitch / 2.0  # load and resultant equally far from the middle
+            first = at - k * pitch
+            if first >= 0.0 and first + (count - 1) * pitch <= span:
+                moment = max(moment, moment_at(first, count, at))
+    sag = 0.0
+    for shift in (0.0, 0.5):
+        places = [span / 2.0 + (k + shift) * pitch for k in range(-most - 1, most + 1)]
+        near = [min(x, span - x) for x in places if 0.0 < x < span]
+        sag = max(sag, sum(load * b * (3.0 * span**2 - 4.0 * b**2) / 48.0 for b in near))
+    return reaction, moment, sag
+
+
+STATION = (
+    Param("rate", "Flow that one machine of the station can pass.", unit="t/h", symbol="Q_i", hard_min=0.0),
+    Param("machines", "Equal machines side by side.", symbol="n_i", hard_min=1.0, hard_max=20.0, whole=True),
+    Param("availability", "Share of the time in which one machine runs.", symbol="A_i", hard_min=0.0, hard_max=1.0),
+)

@@ -1,0 +1,153 @@
+calculation: mechanical/Z-9101
+cases:
+- id: Z-9101-V1
+  title: Stands every 3 m, idlers every 1.2 m
+  kind: cross_check
+  source: The idlers are moved over the span in many small steps, and the greatest moment, reaction and deflection
+    are kept.
+  inputs:
+    belt_line_mass: 12 kg/m
+    load_line_mass: 90 kg/m
+    carry_idler_mass: 25 kg
+    return_idler_mass: 15 kg
+    dead_line_mass: 15 kg/m
+    section_modulus: 40 cm**3
+    inertia: 200 cm**4
+    span: 3 m
+    idler_spacing: 1.2 m
+    return_spacing: 3 m
+  expect:
+    no_warnings: true
+    results:
+      carry_point_load:
+        value: 835.722713
+        unit: N
+        rel_tol: 1.0e-06
+      return_point_load:
+        value: 267.721545
+        unit: N
+        rel_tol: 1.0e-06
+      moment:
+        value: 1.24378723
+        unit: kN*m
+        rel_tol: 1.0e-05
+      bending_stress:
+        value: 31.0946807
+        unit: MPa
+        rel_tol: 1.0e-05
+      support_force:
+        value: 1.99267205
+        unit: kN
+        rel_tol: 1.0e-06
+      deflection:
+        value: 2.50982697
+        unit: mm
+        rel_tol: 1.0e-05
+      span_ratio:
+        value: 1195.30152
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: Z-9101-V2
+  title: One idler in the middle of 2 m
+  kind: hand_calculation
+  source: 'Idlers 1.8 m apart: the next ones are beyond the supports. M = P·L/4, f = P·L³/48EI, both sets.'
+  inputs:
+    belt_line_mass: 12 kg/m
+    load_line_mass: 90 kg/m
+    carry_idler_mass: 25 kg
+    return_idler_mass: 15 kg
+    dead_line_mass: 15 kg/m
+    section_modulus: 40 cm**3
+    inertia: 200 cm**4
+    span: 2 m
+    idler_spacing: 1.8 m
+    return_spacing: 3 m
+    allowed_stress: 160 MPa
+  expect:
+    no_warnings: true
+    results:
+      moment:
+        value: 0.803556901
+        unit: kN*m
+        rel_tol: 1.0e-06
+      stress_ratio:
+        value: 0.125555766
+        unit: '1'
+        rel_tol: 1.0e-06
+      deflection:
+        value: 0.652336801
+        unit: mm
+        rel_tol: 1.0e-06
+- id: Z-9101-B1
+  title: Long span under a tripper
+  kind: boundary
+  source: 'Factor 1.5 and span/900: the stringer is too weak and too soft.'
+  inputs:
+    belt_line_mass: 12 kg/m
+    load_line_mass: 90 kg/m
+    carry_idler_mass: 25 kg
+    return_idler_mass: 15 kg
+    dead_line_mass: 15 kg/m
+    section_modulus: 40 cm**3
+    inertia: 200 cm**4
+    span: 6 m
+    idler_spacing: 1.5 m
+    return_spacing: 3 m
+    load_factor: 1.5
+    allowed_stress: 100 MPa
+    deflection_ratio: 900
+  expect:
+    warnings:
+    - overstressed
+    - bends_too_far
+    results:
+      stress_ratio:
+        value: 1.32458728
+        unit: '1'
+        rel_tol: 1.0e-05
+      deflection_use:
+        value: 7.04601236
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: Z-9101-B2
+  title: Idlers further apart than the stands
+  kind: boundary
+  source: Only one idler is on the span at a time.
+  inputs:
+    belt_line_mass: 12 kg/m
+    load_line_mass: 90 kg/m
+    carry_idler_mass: 25 kg
+    return_idler_mass: 15 kg
+    dead_line_mass: 15 kg/m
+    section_modulus: 40 cm**3
+    inertia: 200 cm**4
+    span: 3 m
+    idler_spacing: 4 m
+    return_spacing: 4 m
+  expect:
+    no_warnings: true
+    results:
+      moment:
+        value: 2.28960761
+        unit: kN*m
+        rel_tol: 1.0e-06
+      support_force:
+        value: 3.05281015
+        unit: kN
+        rel_tol: 1.0e-06
+- id: Z-9101-R1
+  title: Idlers every millimetre
+  kind: reject
+  source: A mistake in the unit.
+  inputs:
+    belt_line_mass: 12 kg/m
+    load_line_mass: 90 kg/m
+    carry_idler_mass: 25 kg
+    return_idler_mass: 15 kg
+    dead_line_mass: 15 kg/m
+    section_modulus: 40 cm**3
+    inertia: 200 cm**4
+    span: 3 m
+    idler_spacing: 1.2 mm
+    return_spacing: 3 m
+  expect_error: invalid_value

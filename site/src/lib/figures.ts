@@ -52,6 +52,7 @@ export type FigureName = 'bolted-joint' | 'thread-profile' | 'fillet-section' | 
   | 'roller-pitch' | 'bend-guard' | 'taper-roller' | 'load-incline' | 'gap-pull' | 'roller-section'
   | 'pile-section' | 'windrow' | 'chute-flow' | 'shaker-trough' | 'rotary-feeder' | 'belt-feeder'
   | 'conveying-line' | 'stepped-pipe' | 'blow-tank' | 'hopper-feeder'
+  | 'stringer-beam' | 'pulley-foot-frame' | 'tandem-drive' | 'tube-belt' | 'cleat-pockets' | 'pull-cord' | 'ramp-shapes' | 'belt-wind'
   | 'sprocket-shaft' | 'belt-sag' | 'curved-belt' | 'belt-flap' | 'lump-impact' | 'pulley-face' | 'wrap-pressure' | 'belt-splice' | 'belt-roll' | 'conveyor-loop'
   | 'belt-concave' | 'belt-convex' | 'belt-transition' | 'belt-take-up' | 'idler-load' | 'belt-grip'
   | 'rotary-dryer' | 'rotary-flights' | 'drum-pair' | 'calandria' | 'sorption-curve' | 'cost-curves'
@@ -13692,5 +13693,45 @@ export const FIGURES: Record<string, FigureSpec> = {
     figure: 'conveyor-loop', title: 'Closed belt with take-up',
     labels: { C: 'C', D1: 'D_1', D2: 'D_2', h: 'h', Db: 'D_b', Dt: 'D_t' },
     caption: 'The take-up loop adds two drops and the arcs on three pulleys.',
+  },
+  'mechanical/Z-9101': {
+    figure: 'stringer-beam', title: 'Stringer between two stands',
+    labels: { L: 'L', ao: 'a_o', Po: 'P_o', f: 'f', R: 'R' },
+    caption: 'The return idlers and the weight of the stringer act in the same way and are added.',
+  },
+  'mechanical/Z-9103': {
+    figure: 'pulley-foot-frame', title: 'Head frame from the side',
+    labels: { T1: 'T_1', T2: 'T_2', h: 'h', a: 'a', x: 'x', Nr: 'N_r', Nf: 'N_f' },
+    caption: 'Both strands pull towards the tail and try to lift the front feet.',
+  },
+  'mechanical/Z-3006': {
+    figure: 'tandem-drive', title: 'Belt over two drive pulleys',
+    labels: { T1: 'T_1', Tm: 'T_m', T2: 'T_2', F1: 'F_1', F2: 'F_2', a1: 'α_1', a2: 'α_2' },
+    caption: 'The tight side of the second pulley is the slack side of the first.',
+  },
+  'mechanical/Z-5002': {
+    figure: 'tube-belt', title: 'Closed belt and its flat width',
+    labels: { d: 'd', h: 'h', lo: 'l_o', B: 'B' },
+    caption: 'The flat belt on the right is drawn smaller.',
+  },
+  'mechanical/Z-5006': {
+    figure: 'cleat-pockets', title: 'Material in front of the cleats',
+    labels: { dl: 'δ', hc: 'h_c', ac: 'a_c', be: 'β', v: 'v' },
+    caption: 'The surface starts at the edge of the cleat and rises at the surcharge angle.',
+  },
+  'mechanical/Z-9201': {
+    figure: 'pull-cord', title: 'Cord pulled aside between two eyes',
+    labels: { se: 's_e', y: 'y', F: 'F_h', T: 'T_c', xs: 'x_s' },
+    caption: 'The extra length of the triangle is the travel of the switch.',
+  },
+  'mechanical/Z-3111': {
+    figure: 'ramp-shapes', title: 'Acceleration over time',
+    labels: { T: 'T', a0: 'a_m' },
+    caption: 'All four shapes give the same change of speed, so their areas are equal.',
+  },
+  'mechanical/Z-9106': {
+    figure: 'belt-wind', title: 'Empty belt in the wind',
+    labels: { v: 'v_w', fL: 'f_L', fG: 'f_G', B: 'B' },
+    caption: 'The lift may act nearer to the windward edge and then turns the belt over about the other one.',
   },
 };

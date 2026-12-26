@@ -1,0 +1,180 @@
+calculation: mechanical/Z-3006
+cases:
+- id: Z-3006-V1
+  title: Equal shares on equal pulleys
+  kind: cross_check
+  source: The least tension is found by trial; the pulley at the slack side decides.
+  inputs:
+    drive_force: 100 kN
+    first_share: 0.5
+    first_wrap: 180 deg
+    second_wrap: 180 deg
+    first_friction: 0.3
+    second_friction: 0.3
+  expect:
+    no_warnings: true
+    results:
+      needed_slack:
+        value: 31.9217046
+        unit: kN
+        rel_tol: 1.0e-06
+      middle_tension:
+        value: 81.9217046
+        unit: kN
+        rel_tol: 1.0e-06
+      tight_tension:
+        value: 131.921705
+        unit: kN
+        rel_tol: 1.0e-06
+      second_reserve:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      first_reserve:
+        value: 2.5663324
+        unit: '1'
+        rel_tol: 1.0e-06
+      best_share:
+        value: 0.719599889
+        unit: '1'
+        rel_tol: 1.0e-06
+      best_slack:
+        value: 17.901699
+        unit: kN
+        rel_tol: 1.0e-06
+- id: Z-3006-V2
+  title: Shares 3:1, starting with 1.3 times the force
+  kind: cross_check
+  source: Tension by trial, best share by equating the two limits.
+  inputs:
+    drive_force: 100 kN
+    first_share: 0.75
+    first_wrap: 200 deg
+    second_wrap: 170 deg
+    first_friction: 0.35
+    second_friction: 0.25
+    starting_factor: 1.3
+    slack_tension: 40 kN
+  expect:
+    no_warnings: true
+    results:
+      needed_slack:
+        value: 29.5551818
+        unit: kN
+        rel_tol: 1.0e-06
+      tight_tension:
+        value: 170.0
+        unit: kN
+        rel_tol: 1.0e-06
+      middle_tension:
+        value: 72.5
+        unit: kN
+        rel_tol: 1.0e-06
+      first_force:
+        value: 97.5
+        unit: kN
+        rel_tol: 1.0e-06
+      second_force:
+        value: 32.5
+        unit: kN
+        rel_tol: 1.0e-06
+      first_reserve:
+        value: 1.7794506
+        unit: '1'
+        rel_tol: 1.0e-06
+      second_reserve:
+        value: 1.35340057
+        unit: '1'
+        rel_tol: 1.0e-06
+      best_share:
+        value: 0.820443395
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Z-3006-B1
+  title: All the force on the first pulley
+  kind: boundary
+  source: 'This is a single drive: T2 = F/(e^(μα) − 1).'
+  inputs:
+    drive_force: 100 kN
+    first_share: 1
+    first_wrap: 180 deg
+    second_wrap: 180 deg
+    first_friction: 0.3
+    second_friction: 0.3
+  expect:
+    no_warnings: true
+    results:
+      needed_slack:
+        value: 63.8434092
+        unit: kN
+        rel_tol: 1.0e-06
+      second_force:
+        value: 0.0
+        unit: kN
+        abs_tol: 1.0e-06
+      first_reserve:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Z-3006-B2
+  title: At the best share both pulleys slip together
+  kind: boundary
+  source: The tension equals that of one pulley with the sum of the wraps.
+  inputs:
+    drive_force: 100 kN
+    first_share: 0.719599888853984
+    first_wrap: 180 deg
+    second_wrap: 180 deg
+    first_friction: 0.3
+    second_friction: 0.3
+  expect:
+    no_warnings: true
+    results:
+      needed_slack:
+        value: 17.901699
+        unit: kN
+        rel_tol: 1.0e-06
+      first_reserve:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      second_reserve:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Z-3006-B3
+  title: Take-up too light
+  kind: boundary
+  source: 20 kN of slack side tension.
+  inputs:
+    drive_force: 100 kN
+    first_share: 0.5
+    first_wrap: 180 deg
+    second_wrap: 180 deg
+    first_friction: 0.3
+    second_friction: 0.3
+    slack_tension: 20 kN
+  expect:
+    warnings:
+    - slips
+    results:
+      second_reserve:
+        value: 0.626532958
+        unit: '1'
+        rel_tol: 1.0e-06
+      tight_tension:
+        value: 120.0
+        unit: kN
+        rel_tol: 1.0e-06
+- id: Z-3006-R1
+  title: Share above one
+  kind: reject
+  source: The first pulley cannot take 120 %.
+  inputs:
+    drive_force: 100 kN
+    first_share: 1.2
+    first_wrap: 180 deg
+    second_wrap: 180 deg
+    first_friction: 0.3
+    second_friction: 0.3
+  expect_error: out_of_scope

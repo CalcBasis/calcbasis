@@ -104,6 +104,13 @@ CONVEYING_GROUPS = {
             "top chains, also through curves."
         ),
     },
+    "conveyor-structures": {
+        "name": "Conveyor supports, galleries and safety",
+        "name_zh": "输送机机架、栈桥与安全",
+        "description": (
+            "Stringers, head frames, gallery loads, wind on the belt, and pull cords and stopping distance."
+        ),
+    },
 }
 
 CONVEYING_SYMBOLS = {
@@ -151,6 +158,35 @@ CONVEYING = {
             r"P_H = \frac{Q\, g\, H}{3600}, \quad P_F = \frac{f_t\, Q\, g\, L_h}{3600}",
             r"P_t = P_H + P_F, \quad e_t = \frac{P_t}{Q}, \quad e_{tk} = \frac{e_t}{L_h}",
             r"\eta = \frac{P_t}{P_m}",
+        ],
+    },
+    "mechanical/Z-1106": {
+        "group": "bulk-handling-basics",
+        "slug": "z-1106-conveying-line-availability",
+        "featured_case": "Z-1106-V1",
+        "guidance": (
+            "Use this to compare a spare line, a stronger machine or a surge bin. Ten machines of 98 % in "
+            "series run together only 82 % of the time. The gap between the two mean flows is what "
+            "buffers can win at most."
+        ),
+        "formulas_latex": [
+            r"P(q) = \prod_i P(k_i\, Q_i \ge q)",
+            r"Q_m = \sum_j (q_j - q_{j-1})\, P(q_j)",
+            r"Q_b = \min_i (n_i\, A_i\, Q_i)",
+        ],
+    },
+    "mechanical/Z-1107": {
+        "group": "bulk-handling-basics",
+        "slug": "z-1107-surge-bin-volume",
+        "featured_case": "Z-1107-V1",
+        "guidance": (
+            "Take stops that occur often, not the longest one ever. Give the greatest flows of both "
+            "lines: without spare capacity a bin helps only once."
+        ),
+        "formulas_latex": [
+            r"V_1 = \frac{Q_2\, t_1}{\rho}, \quad V_2 = \frac{Q_1\, t_2}{\rho}",
+            r"V = \frac{V_1 + V_2}{\varphi}, \quad z = \frac{V_1}{V_1 + V_2}",
+            r"t_r = \frac{Q_2\, t_1}{Q_{1max} - Q_2}, \quad t_d = \frac{Q_1\, t_2}{Q_{2max} - Q_1}",
         ],
     },
     "mechanical/Z-2001": {
@@ -291,6 +327,21 @@ CONVEYING = {
             r"P_N = k\, |P_M|, \quad E_a = \frac{P_M\, t_a}{\eta_m}, \quad e = \frac{P_M}{\eta_m\, Q\, L}",
         ],
     },
+    "mechanical/Z-2209": {
+        "group": "belt-conveyor-power",
+        "slug": "z-2209-belt-friction-from-power",
+        "featured_case": "Z-2209-V1",
+        "guidance": (
+            "Measure once empty and once loaded. The friction of a healthy conveyor stays the same over "
+            "the years; a slow rise points to rollers and alignment. Use the value for the next design "
+            "instead of a book value."
+        ),
+        "formulas_latex": [
+            r"F_U = \frac{P_e\, \eta}{v}",
+            r"f = \frac{F_U - q_G\, H\, g - F_S}{C\, L\, g\, [q_{RO} + q_{RU} + (2\, q_B + q_G) \cos\delta]}",
+            r"w_t = \frac{P_e}{Q}, \quad W_a = P_e\, t_a",
+        ],
+    },
     "mechanical/Z-3001": {
         "group": "belt-conveyor-tension",
         "slug": "z-3001-belt-tension-slip-sag",
@@ -305,6 +356,36 @@ CONVEYING = {
             r"T_1 = T_E + T_2, \quad T_{1s} = \xi\, T_E + T_2",
             r"T_c = \frac{P_c (m_B + m_G) g}{8 S}, \quad T_r = \frac{P_r\, m_B\, g}{8 S}",
             r"r_s = \frac{T_{2u} (e^{\mu \varphi} - 1)}{\xi\, T_E}, \quad k_N = \frac{S_F\, T_1}{B}",
+        ],
+    },
+    "mechanical/Z-3006": {
+        "group": "belt-conveyor-tension",
+        "slug": "z-3006-two-drive-pulley-tensions",
+        "featured_case": "Z-3006-V1",
+        "guidance": (
+            "Use this when one drive pulley would need too much take-up tension. Real drives come in "
+            "steps such as 1:1 or 2:1. Compare the needed tension at that share with the one at the best "
+            "share."
+        ),
+        "formulas_latex": [
+            r"T_2 \ge \frac{F_2}{e^{\mu_2 \alpha_2} - 1}",
+            r"T_m = T_2 + F_2 \ge \frac{F_1}{e^{\mu_1 \alpha_1} - 1}",
+            r"k_{opt} = \frac{e_2 (e_1 - 1)}{e_1 e_2 - 1}, \quad T_{2opt} = \frac{p\, F_U}{e_1 e_2 - 1}, \quad e_i = e^{\mu_i \alpha_i}",
+        ],
+    },
+    "mechanical/Z-3009": {
+        "group": "belt-conveyor-tension",
+        "slug": "z-3009-two-motor-load-sharing",
+        "featured_case": "Z-3009-V1",
+        "guidance": (
+            "Use this to judge worn lagging on one of two pulleys. Motors with little slip react "
+            "strongly: with 1 % slip, 0.5 % of diameter shifts about half the rated load. More slip evens "
+            "the loads out."
+        ),
+        "formulas_latex": [
+            r"v_{0i} = \frac{\pi\, D_i\, n_0}{60\, i}",
+            r"F_i = \frac{F_{Ni}}{s_i} \left( 1 - \frac{v}{v_{0i}} \right), \quad F_{Ni} = \frac{\eta\, P_i}{v_{0i} (1 - s_i)}",
+            r"F_1 + F_2 = F_U",
         ],
     },
     "mechanical/Z-3101": {
@@ -393,6 +474,36 @@ CONVEYING = {
             r"R_{SL} = m_G\, g\, H, \quad F_r = R_{SL} - k_f R_f \ge 0",
             r"M_r = \frac{60\, F_r\, V}{2\pi\, n_h}, \quad M_h = S_h \max(M_r, M_k)",
             r"r_r = \frac{R_{SL}}{k_f R_f}",
+        ],
+    },
+    "mechanical/Z-3111": {
+        "group": "belt-conveyor-motion",
+        "slug": "z-3111-soft-start-ramp",
+        "featured_case": "Z-3111-V1",
+        "guidance": (
+            "Use this to set a converter or controlled coupling. Smooth ramps have a higher peak than a "
+            "straight one of the same time, so they must be longer. A trapezoid with a rounding share of "
+            "0.2 is a fair middle."
+        ),
+        "formulas_latex": [
+            r"a_{max} = k_a \frac{V}{T}, \quad s = \frac{V\, T}{2}",
+            r"k_a = 1,\ 2,\ \frac{\pi}{2},\ \frac{1}{1 - r}",
+            r"j_{max} = \frac{4\, V}{T^2},\ \frac{\pi^2\, V}{2\, T^2},\ \frac{V}{r (1 - r)\, T^2}",
+        ],
+    },
+    "mechanical/Z-3201": {
+        "group": "belt-conveyor-motion",
+        "slug": "z-3201-belt-stress-wave",
+        "featured_case": "Z-3201-V1",
+        "guidance": (
+            "Use this to see if a long conveyor starts as a rigid body or as a spring. Make the ramp "
+            "several times longer than the time once around. The jump in tension shows what a sudden stop "
+            "or a slipping brake can do."
+        ),
+        "formulas_latex": [
+            r"c = \sqrt{\frac{E\, B}{q}}, \quad q_o = q_B + q_G + q_{RO}, \quad q_u = q_B + q_{RU}",
+            r"t = \frac{L}{c}, \quad t_w = t_o + t_u",
+            r"dT = q\, c\, dv",
         ],
     },
     "mechanical/Z-3301": {
@@ -635,6 +746,37 @@ CONVEYING = {
             r"A_s = \frac{Q}{\rho\, v}, \quad \varphi = \frac{A_s}{b\, d}",
             r"A_n = \frac{A_s}{\varphi_a}, \quad d_n = \frac{A_n}{b}",
             r"Q_b = \frac{Q}{\varphi}, \quad b_{min} = k\, a",
+        ],
+    },
+    "mechanical/Z-5002": {
+        "group": "belt-conveyor-parts",
+        "slug": "z-5002-pipe-conveyor-capacity",
+        "featured_case": "Z-5002-V1",
+        "guidance": (
+            "Use this for a first size of an enclosed belt. Too much filling presses the lap open. "
+            "Compare the width with a normal trough conveyor of the same flow: the tube needs a much "
+            "wider belt."
+        ),
+        "formulas_latex": [
+            r"A = \varphi \frac{\pi d^2}{4}, \quad Q = 3.6\, A\, v\, \rho",
+            r"B = \pi (d + t) + l_o",
+            r"\varphi = \frac{\theta - \sin\theta}{2 \pi}, \quad h = \frac{d}{2} \left( 1 - \cos \frac{\theta}{2} \right)",
+        ],
+    },
+    "mechanical/Z-5006": {
+        "group": "belt-conveyor-parts",
+        "slug": "z-5006-cleated-sidewall-belt-capacity",
+        "featured_case": "Z-5006-V1",
+        "guidance": (
+            "Use this to compare cleat height and spacing for steep lifts. At steep slopes the material "
+            "lies only near the cleat, so closer cleats carry more. Take the surcharge angle of the "
+            "moving material, which is below the angle of repose."
+        ),
+        "formulas_latex": [
+            r"\varepsilon = \delta - \beta",
+            r"V_p = \frac{b_u\, h_c^2}{2 \tan\varepsilon} \quad (h_c / \tan\varepsilon \le a_c)",
+            r"V_p = b_u\, a_c \left( h_c - \frac{a_c \tan\varepsilon}{2} \right)",
+            r"Q = 3.6\, \varphi\, V_p\, \rho\, \frac{v}{a_c}",
         ],
     },
     "mechanical/Z-5111": {
@@ -1396,6 +1538,82 @@ CONVEYING = {
             r"V_l = \int \max\left( 0,\; H - \rho_0 \tan\alpha - \tan\beta\, \min_i \rho_i \right) dA",
             r"n = 1: \quad \lambda = \left( \frac{\tan\alpha}{\tan\alpha + \tan\beta} \right)^2",
             r"D_c = \frac{2 H}{\tan\alpha + \tan\beta}, \quad M = \rho\, \frac{\pi H^3}{3 \tan^2\alpha}",
+        ],
+    },
+    "mechanical/Z-9101": {
+        "group": "conveyor-structures",
+        "slug": "z-9101-conveyor-stringer-bending",
+        "featured_case": "Z-9101-V1",
+        "guidance": (
+            "Use this for the stand spacing of a floor mounted conveyor. The stress is mostly low and the "
+            "deflection decides, because a bent stringer lets the belt wander. For a bridge between "
+            "trestles use the gallery loads instead."
+        ),
+        "formulas_latex": [
+            r"P_o = \frac{g}{2} \{ [\gamma (q_B + q_G) + k_i\, q_G]\, a_o + m_o \}, \quad P_u = \frac{g}{2} (\gamma\, q_B\, a_u + m_u)",
+            r"M = M(P_o) + M(P_u) + \frac{q_s\, g\, L^2}{8}, \quad \sigma_b = \frac{M}{W}",
+            r"f = \sum \frac{P\, b\, (3 L^2 - 4 b^2)}{48\, E I} + \frac{5\, q_s\, g\, L^4}{384\, E I}",
+        ],
+    },
+    "mechanical/Z-9103": {
+        "group": "conveyor-structures",
+        "slug": "z-9103-conveyor-head-frame-forces",
+        "featured_case": "Z-9103-V1",
+        "guidance": (
+            "Use this for foundations and anchor bolts. The long rear leg of a common head frame slopes "
+            "towards the tail so that the resultant falls between the feet. Uplift at the front feet "
+            "shows that it does not."
+        ),
+        "formulas_latex": [
+            r"H = \varphi_d (T_1 \cos\delta_1 + T_2 \cos\delta_2), \quad V = \varphi_d (T_1 \sin\delta_1 + T_2 \sin\delta_2 + m_p\, g)",
+            r"N_f = \frac{1}{2} \left( \frac{V x}{a} - \frac{H h}{a} + \frac{m_f\, g}{2} \right)",
+            r"N_r = \frac{1}{2} \left( \frac{V (a - x)}{a} + \frac{H h}{a} + \frac{m_f\, g}{2} \right)",
+        ],
+    },
+    "mechanical/Z-9104": {
+        "group": "conveyor-structures",
+        "slug": "z-9104-conveyor-gallery-loads",
+        "featured_case": "Z-9104-V1",
+        "guidance": (
+            "Use this for a first size of a conveyor bridge. For a truss, the moment over its depth gives "
+            "the chord force. National load codes may ask for other walkway and roof loads: put them in "
+            "place of the defaults."
+        ),
+        "formulas_latex": [
+            r"q_c = \gamma\, g\, (q_B + q_G), \quad q_i = k_i\, g\, q_G",
+            r"q = g_d + q_c + q_i + p_s\, b_s + p_w\, b_w + p_r",
+            r"M = \frac{q L^2}{8}, \quad V = \frac{q L}{2}, \quad R_t = [q - (1 - k_t)\, q_w]\, L",
+            r"I_n = \frac{5\, q\, n_f\, L^3}{384\, E}",
+        ],
+    },
+    "mechanical/Z-9106": {
+        "group": "conveyor-structures",
+        "slug": "z-9106-belt-wind-lift",
+        "featured_case": "Z-9106-V1",
+        "guidance": (
+            "Use this for open conveyors on bridges and in ports. Light textile belts lift at winds that "
+            "occur every year. A belt left loaded in a storm is much safer than an empty one."
+        ),
+        "formulas_latex": [
+            r"p_w = \frac{\rho_a v_w^2}{2}, \quad f_L = c_L\, p_w\, B, \quad f_G = (q_B + q_G)\, g \cos\delta",
+            r"v_L = \sqrt{\frac{2\, f_G}{\rho_a\, c_L\, B}}, \quad v_T = \frac{v_L}{\sqrt{1 + 2 e}}",
+            r"f_H = f_L \left( \frac{1}{2} + e \right) - \frac{f_G}{2} \ge 0, \quad f_W = c_f\, p_w\, h_g",
+        ],
+    },
+    "mechanical/Z-9201": {
+        "group": "conveyor-structures",
+        "slug": "z-9201-emergency-pull-cord",
+        "featured_case": "Z-9201-V1",
+        "guidance": (
+            "Use this to plan the spacing of switches and eyes along a belt. A wide eye spacing needs a "
+            "long pull but a small force. The stopping distance shows whether a person near a nip point "
+            "is safe after the trip."
+        ),
+        "formulas_latex": [
+            r"y = \frac{1}{2} \sqrt{(s_e + x_s)^2 - s_e^2}",
+            r"F_h = \frac{4\, T_c\, y}{s_e + x_s}",
+            r"L_{max} = \frac{x_s}{a\, dT}",
+            r"s_b = v\, t_r + \frac{v^2}{2\, a_b}",
         ],
     },
 }
