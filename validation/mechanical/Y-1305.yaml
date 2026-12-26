@@ -1,0 +1,143 @@
+calculation: mechanical/Y-1305
+cases:
+- id: Y-1305-V1
+  title: Feed doubled
+  kind: hand_calculation
+  source: 2² = 4 times shorter life at twice the removal rate; the speed must fall by 4^(1/4) = √2 to keep the life.
+  inputs:
+    known_life: 60 min
+    known_speed: 100 m/min
+    known_feed: 0.2 mm
+    known_depth: 2 mm
+    speed_exponent: 4
+    feed_exponent: 2
+    depth_exponent: 1
+    new_speed: 100 m/min
+    new_feed: 0.4 mm
+    new_depth: 2 mm
+  expect:
+    no_warnings: true
+    results:
+      tool_life:
+        value: 15.0
+        unit: min
+        rel_tol: 1.0e-06
+      life_ratio:
+        value: 0.25
+        unit: '1'
+        rel_tol: 1.0e-06
+      removal_ratio:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      volume_ratio:
+        value: 0.5
+        unit: '1'
+        rel_tol: 1.0e-06
+      speed_for_same_life:
+        value: 70.7106781
+        unit: m/min
+        rel_tol: 1.0e-06
+- id: Y-1305-V2
+  title: All three changed
+  kind: cross_check
+  source: C_T is worked out from the known point first, then T = C_T/(v^x·f^y·a^z).
+  inputs:
+    known_life: 60 min
+    known_speed: 100 m/min
+    known_feed: 0.2 mm
+    known_depth: 2 mm
+    speed_exponent: 4
+    feed_exponent: 1.6
+    depth_exponent: 0.8
+    new_speed: 130 m/min
+    new_feed: 0.25 mm
+    new_depth: 3 mm
+  expect:
+    no_warnings: true
+    results:
+      tool_life:
+        value: 10.6279331
+        unit: min
+        rel_tol: 1.0e-06
+      removal_ratio:
+        value: 2.4375
+        unit: '1'
+        rel_tol: 1.0e-06
+      speed_for_same_life:
+        value: 84.3369213
+        unit: m/min
+        rel_tol: 1.0e-06
+- id: Y-1305-B1
+  title: Nothing changed
+  kind: boundary
+  source: Life stays the same.
+  inputs:
+    known_life: 60 min
+    known_speed: 100 m/min
+    known_feed: 0.2 mm
+    known_depth: 2 mm
+    speed_exponent: 4
+    feed_exponent: 2
+    depth_exponent: 1
+    new_speed: 100 m/min
+    new_feed: 0.2 mm
+    new_depth: 2 mm
+  expect:
+    no_warnings: true
+    results:
+      tool_life:
+        value: 60.0
+        unit: min
+        rel_tol: 1.0e-06
+      life_ratio:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      volume_ratio:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      speed_for_same_life:
+        value: 100.0
+        unit: m/min
+        rel_tol: 1.0e-06
+- id: Y-1305-B2
+  title: Exponents in an unusual order
+  kind: boundary
+  source: Depth acts more than feed.
+  inputs:
+    known_life: 60 min
+    known_speed: 100 m/min
+    known_feed: 0.2 mm
+    known_depth: 2 mm
+    speed_exponent: 4
+    feed_exponent: 2
+    depth_exponent: 3
+    new_speed: 100 m/min
+    new_feed: 0.2 mm
+    new_depth: 1 mm
+  expect:
+    warnings:
+    - unusual_exponents
+    results:
+      tool_life:
+        value: 480.0
+        unit: min
+        rel_tol: 1.0e-06
+- id: Y-1305-R1
+  title: No speed
+  kind: reject
+  source: The new speed must be positive.
+  inputs:
+    known_life: 60 min
+    known_speed: 100 m/min
+    known_feed: 0.2 mm
+    known_depth: 2 mm
+    speed_exponent: 4
+    feed_exponent: 2
+    depth_exponent: 1
+    new_speed: 0 m/min
+    new_feed: 0.2 mm
+    new_depth: 1 mm
+  expect_error: out_of_scope

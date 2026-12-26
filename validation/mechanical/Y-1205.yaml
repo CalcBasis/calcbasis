@@ -1,0 +1,102 @@
+calculation: mechanical/Y-1205
+cases:
+- id: Y-1205-V1
+  title: Milling at 413 cm³/min
+  kind: hand_calculation
+  source: 413.1e-6 m³ per 60 s at 2.5e9 J/m³ is 17.2 kW.
+  inputs:
+    removal_rate: 413.1 cm**3/min
+    specific_force: 2500 MPa
+    efficiency: 0.85
+    idle_power: 1.5 kW
+    motor_power: 30 kW
+  expect:
+    no_warnings: true
+    results:
+      cutting_power:
+        value: 17.2125
+        unit: kW
+        rel_tol: 1.0e-06
+      required_motor_power:
+        value: 21.75
+        unit: kW
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.725
+        unit: '1'
+        rel_tol: 1.0e-06
+      largest_removal_rate:
+        value: 581.4
+        unit: cm**3/min
+        rel_tol: 1.0e-06
+- id: Y-1205-V2
+  title: Specific energy in J/mm³
+  kind: hand_calculation
+  source: 60 cm³/min is 1000 mm³/s; 2 J/mm³ give 2 kW, at an efficiency of 0.8 the motor gives 2.5 J/mm³.
+  inputs:
+    removal_rate: 60 cm**3/min
+    specific_force: 2 J/mm**3
+    efficiency: 0.8
+  expect:
+    no_warnings: true
+    results:
+      cutting_power:
+        value: 2.0
+        unit: kW
+        rel_tol: 1.0e-06
+      required_motor_power:
+        value: 2.5
+        unit: kW
+        rel_tol: 1.0e-06
+      energy_per_volume:
+        value: 2.5
+        unit: J/mm**3
+        rel_tol: 1.0e-06
+- id: Y-1205-B1
+  title: Motor exactly used
+  kind: boundary
+  source: 5 kW at the edge, all of a 5 kW motor.
+  inputs:
+    removal_rate: 100 cm**3/min
+    specific_force: 3000 MPa
+    efficiency: 1
+    motor_power: 5 kW
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      largest_removal_rate:
+        value: 100.0
+        unit: cm**3/min
+        rel_tol: 1.0e-06
+- id: Y-1205-B2
+  title: Motor too small
+  kind: boundary
+  source: 10 kW wanted of 7.5 kW.
+  inputs:
+    removal_rate: 200 cm**3/min
+    specific_force: 3000 MPa
+    efficiency: 1
+    motor_power: 7.5 kW
+  expect:
+    warnings:
+    - motor_overloaded
+    results:
+      utilization:
+        value: 1.33333333
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Y-1205-R1
+  title: Idle power above the motor power
+  kind: reject
+  source: Nothing is left for the cut.
+  inputs:
+    removal_rate: 200 cm**3/min
+    specific_force: 3000 MPa
+    efficiency: 0.8
+    idle_power: 8 kW
+    motor_power: 7.5 kW
+  expect_error: out_of_scope

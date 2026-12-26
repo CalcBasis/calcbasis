@@ -1,0 +1,173 @@
+calculation: mechanical/Y-1401
+cases:
+- id: Y-1401-V1
+  title: Shaft of 80 mm
+  kind: cross_check
+  source: 'Cost and time per piece are minimised numerically over the speed. By hand: T_c = 3·(2 + 3) = 15 min and
+    T_t = 3·2 = 6 min.'
+  inputs:
+    exponent: 0.25
+    speed_for_one_minute: 300 m/min
+    change_time: 2 min
+    edge_cost: 3
+    hourly_rate: 60
+    diameter: 80 mm
+    length: 200 mm
+    feed_per_turn: 0.25 mm/rev
+    idle_time: 1.5 min
+    cutting_speed: 180 m/min
+  expect:
+    no_warnings: true
+    results:
+      life_lowest_cost:
+        value: 15.0
+        unit: min
+        rel_tol: 1.0e-06
+      life_shortest_time:
+        value: 6.0
+        unit: min
+        rel_tol: 1.0e-06
+      speed_lowest_cost:
+        value: 152.439823
+        unit: m/min
+        rel_tol: 1.0e-05
+      speed_shortest_time:
+        value: 191.682934
+        unit: m/min
+        rel_tol: 1.0e-05
+      cost_lowest:
+        value: 3.25861245
+        unit: '1'
+        rel_tol: 1.0e-06
+      time_shortest:
+        value: 2.898573
+        unit: min
+        rel_tol: 1.0e-06
+      time_at_lowest_cost:
+        value: 2.99482058
+        unit: min
+        rel_tol: 1.0e-06
+      cost_at_shortest_time:
+        value: 3.42303788
+        unit: '1'
+        rel_tol: 1.0e-06
+      cost_at_speed:
+        value: 3.34083367
+        unit: '1'
+        rel_tol: 1.0e-06
+      time_at_speed:
+        value: 2.9065399
+        unit: min
+        rel_tol: 1.0e-06
+- id: Y-1401-V2
+  title: Speeds alone
+  kind: hand_calculation
+  source: 'n = 0.5, C = 100: T_c = 1 + 60·0.5/10 = 4 min, v = 100/2.'
+  inputs:
+    exponent: 0.5
+    speed_for_one_minute: 100 m/min
+    change_time: 1 min
+    edge_cost: 0.5
+    hourly_rate: 10
+  expect:
+    no_warnings: true
+    results:
+      life_lowest_cost:
+        value: 4.0
+        unit: min
+        rel_tol: 1.0e-06
+      speed_lowest_cost:
+        value: 50.0
+        unit: m/min
+        rel_tol: 1.0e-06
+      life_shortest_time:
+        value: 1.0
+        unit: min
+        rel_tol: 1.0e-06
+      speed_shortest_time:
+        value: 100.0
+        unit: m/min
+        rel_tol: 1.0e-06
+- id: Y-1401-B1
+  title: Free edges
+  kind: boundary
+  source: Without a cost of the edge both speeds are the same.
+  inputs:
+    exponent: 0.25
+    speed_for_one_minute: 300 m/min
+    change_time: 2 min
+    edge_cost: 0
+    hourly_rate: 60
+    diameter: 80 mm
+    length: 200 mm
+    feed_per_turn: 0.25 mm/rev
+    idle_time: 1.5 min
+  expect:
+    no_warnings: true
+    results:
+      speed_lowest_cost:
+        value: 191.682931
+        unit: m/min
+        rel_tol: 1.0e-06
+      speed_shortest_time:
+        value: 191.682931
+        unit: m/min
+        rel_tol: 1.0e-06
+      life_lowest_cost:
+        value: 6.0
+        unit: min
+        rel_tol: 1.0e-06
+- id: Y-1401-B2
+  title: No time for the change
+  kind: boundary
+  source: 'Only the lowest cost exists: T_c = 3·3 = 9 min.'
+  inputs:
+    exponent: 0.25
+    speed_for_one_minute: 300 m/min
+    change_time: 0 min
+    edge_cost: 3
+    hourly_rate: 60
+    diameter: 80 mm
+    length: 200 mm
+    feed_per_turn: 0.25 mm/rev
+    idle_time: 1.5 min
+  expect:
+    no_warnings: true
+    results:
+      life_lowest_cost:
+        value: 9.0
+        unit: min
+        rel_tol: 1.0e-06
+      speed_lowest_cost:
+        value: 173.205081
+        unit: m/min
+        rel_tol: 1.0e-06
+- id: Y-1401-R1
+  title: Nothing speaks for a lower speed
+  kind: reject
+  source: Neither edge cost nor change time.
+  inputs:
+    exponent: 0.25
+    speed_for_one_minute: 300 m/min
+    change_time: 0 min
+    edge_cost: 0
+    hourly_rate: 60
+    diameter: 80 mm
+    length: 200 mm
+    feed_per_turn: 0.25 mm/rev
+    idle_time: 1.5 min
+  expect_error: out_of_scope
+- id: Y-1401-R2
+  title: Diameter without length
+  kind: reject
+  source: The piece is not fully given.
+  inputs:
+    exponent: 0.25
+    speed_for_one_minute: 300 m/min
+    change_time: 2 min
+    edge_cost: 3
+    hourly_rate: 60
+    diameter: 80 mm
+    feed_per_turn: 0.25 mm/rev
+    idle_time: 1.5 min
+  expect_error: missing_input
