@@ -1,0 +1,226 @@
+calculation: mechanical/J-4511
+cases:
+- id: J-4511-V1
+  title: Five mortar pieces
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed text of GB/T 50315-2011, 13.4.1
+  inputs:
+    method: point_load
+    pieces:
+    - force: 0.45 kN
+      radius: 20 mm
+      thickness: 10 mm
+    - force: 0.5 kN
+      radius: 22 mm
+      thickness: 11 mm
+    - force: 0.4 kN
+      radius: 18 mm
+      thickness: 9 mm
+    - force: 0.55 kN
+      radius: 24 mm
+      thickness: 12 mm
+    - force: 0.42 kN
+      radius: 19 mm
+      thickness: 10 mm
+  expect:
+    no_warnings: true
+    results:
+      zone_strength:
+        value: 7.32792097
+        unit: MPa
+        rel_tol: 1.0e-06
+      lowest:
+        value: 6.90157264
+        unit: MPa
+        rel_tol: 1.0e-06
+      highest:
+        value: 7.7940412
+        unit: MPa
+        rel_tol: 1.0e-06
+      points:
+        value: 5.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-4511-solid
+  title: Ten solid bricks
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed text of GB/T 50315-2011, 14.4.2, 14.4.3
+  inputs:
+    method: solid_brick
+    bricks:
+    - rebound: 36
+    - rebound: 38
+    - rebound: 35
+    - rebound: 40
+    - rebound: 37
+    - rebound: 39
+    - rebound: 36
+    - rebound: 38
+    - rebound: 41
+    - rebound: 37
+  expect:
+    no_warnings: true
+    results:
+      zone_strength:
+        value: 12.775
+        unit: MPa
+        rel_tol: 1.0e-06
+      lowest:
+        value: 10.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      highest:
+        value: 16.42
+        unit: MPa
+        rel_tol: 1.0e-06
+      points:
+        value: 10.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-4511-holes
+  title: Ten perforated bricks
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed text of GB/T 50315-2011, 14.4.2, 14.4.3
+  inputs:
+    method: perforated_brick
+    bricks:
+    - rebound: 34
+    - rebound: 36
+    - rebound: 33
+    - rebound: 38
+    - rebound: 35
+    - rebound: 37
+    - rebound: 34
+    - rebound: 36
+    - rebound: 39
+    - rebound: 35
+  expect:
+    no_warnings: true
+    results:
+      zone_strength:
+        value: 12.1080523
+        unit: MPa
+        rel_tol: 1.0e-06
+      lowest:
+        value: 9.91661591
+        unit: MPa
+        rel_tol: 1.0e-06
+      highest:
+        value: 15.0068364
+        unit: MPa
+        rel_tol: 1.0e-06
+      points:
+        value: 10.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-4511-few
+  title: Two soft bricks
+  kind: boundary
+  source: Worked out in Python apart from the engine, from the printed text of GB/T 50315-2011, 14.4.2, 14.4.3
+  inputs:
+    method: solid_brick
+    bricks:
+    - rebound: 24
+    - rebound: 25
+  expect:
+    warnings:
+    - outside_range
+    - few_points
+    results:
+      zone_strength:
+        value: 2.235
+        unit: MPa
+        rel_tol: 1.0e-06
+      lowest:
+        value: 1.97
+        unit: MPa
+        rel_tol: 1.0e-06
+      highest:
+        value: 2.5
+        unit: MPa
+        rel_tol: 1.0e-06
+      points:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-4511-size
+  title: Piece too thin, only one, no strength left
+  kind: boundary
+  source: Worked out in Python apart from the engine, from the printed text of GB/T 50315-2011, 13.4.1
+  inputs:
+    method: point_load
+    pieces:
+    - force: 0.02 kN
+      radius: 14 mm
+      thickness: 4 mm
+  expect:
+    warnings:
+    - piece_size
+    - no_strength
+    - outside_range
+    - few_points
+    results:
+      zone_strength:
+        value: 0.0
+        unit: MPa
+        abs_tol: 1.0e-06
+      lowest:
+        value: 0.0
+        unit: MPa
+        abs_tol: 1.0e-06
+      highest:
+        value: 0.0
+        unit: MPa
+        abs_tol: 1.0e-06
+      points:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-4511-edge
+  title: Pieces right at the limits of size
+  kind: boundary
+  source: Worked out in Python apart from the engine, from the printed text of GB/T 50315-2011, 13.4.1
+  inputs:
+    method: point_load
+    pieces:
+    - force: 0.3 kN
+      radius: 15 mm
+      thickness: 5 mm
+    - force: 0.6 kN
+      radius: 25 mm
+      thickness: 12 mm
+    - force: 0.3 kN
+      radius: 15 mm
+      thickness: 5 mm
+    - force: 0.6 kN
+      radius: 25 mm
+      thickness: 12 mm
+    - force: 0.3 kN
+      radius: 15 mm
+      thickness: 5 mm
+  expect:
+    no_warnings: true
+    results:
+      zone_strength:
+        value: 8.81403504
+        unit: MPa
+        rel_tol: 1.0e-06
+      lowest:
+        value: 7.49891349
+        unit: MPa
+        rel_tol: 1.0e-06
+      highest:
+        value: 9.69078273
+        unit: MPa
+        rel_tol: 1.0e-06
+      points:
+        value: 5.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-4511-table
+  title: Hammer without its table
+  kind: reject
+  source: Worked out in Python apart from the engine, from the printed text of GB/T 50315-2011, 14.4
+  inputs:
+    method: solid_brick
+  expect_error: missing_input

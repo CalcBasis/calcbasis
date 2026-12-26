@@ -839,3 +839,265 @@ def overloaded(v, ctx, resistance: float) -> float:
     if v["force"] > resistance * (1.0 + 1e-9):
         ctx.warn("overloaded", "The force is larger than the resistance.")
     return v["force"] / resistance
+
+
+# ---- autoclaved aerated concrete, confined walls, seismic walls of reinforced blocks, frame-supported buildings ----
+jgj13 = _read(
+    "JGJ 13-2014, Technical specification for confined masonry and reinforced masonry structures",
+    _MOHURD,
+    2014,
+    _LIBRARY + "af25630a5c.html",
+)
+jgj17 = _read(
+    "JGJ/T 17-2020, Technical standard for application of autoclaved aerated concrete products",
+    _MOHURD,
+    2020,
+    _LIBRARY + "9644b003a7.html",
+)
+jgj248 = _read(
+    "JGJ 248-2012, Technical specification for earthquake-resistance of masonry buildings with frame and seismic-wall "
+    "in the lower stories",
+    _MOHURD,
+    2012,
+    _LIBRARY + "c1d7e96362.html",
+)
+gb55001 = _read("GB 55001-2021, General code for engineering structures", _MOHURD, 2021, _LIBRARY + "0b5f131e2e.html")
+CORE_CONCRETE = {name: CONCRETE[name][1] for name in ("C20", "C25", "C30", "C35", "C40")}  # f_t in MPa
+CORE_GRADE = Param(
+    "concrete",
+    "Concrete of the columns, C20 to C40 (Cb20 to Cb40 for grout).",
+    kind="choice",
+    choices=tuple(CORE_CONCRETE),
+    default="C20",
+    default_reason="lowest grade in common use",
+)
+SEISMIC_REDUCTION = Param(
+    "seismic_factor",
+    "Factor of the earthquake for the resistance, GB 50003, Table 10.1.5.",
+    symbol="γ_RE",
+    default=0.85,
+    default_reason="walls of reinforced blocks",
+    hard_min=0.0,
+    hard_min_exclusive=True,
+    hard_max=1.0,
+)
+
+
+def on_line(points, x: float) -> float:
+    """Straight lines between points (x, y) in rising order, constant beyond the ends."""
+    if x <= points[0][0]:
+        return points[0][1]
+    for (x0, y0), (x1, y1) in zip(points, points[1:], strict=False):
+        if x <= x1:
+            return y0 + (y1 - y0) * (x - x0) / (x1 - x0)
+    return points[-1][1]
+
+
+def shear_wall(calc_id: str, v) -> tuple[float, float, float]:
+    """Width and effective depth of a wall in mm, and its shear span ratio M/(V·h_0)."""
+    deep = v["wall_length"] - v["bar_distance"]
+    if deep <= 0.0:
+        raise wrong(calc_id, "bar_distance is longer than the wall.", "Check wall_length and bar_distance.")
+    return v["wall_thickness"], deep, 1000.0 * v["moment"] / (v["shear_force"] * deep)
+
+
+# ---- tests on site, appraisal ----
+gb50315 = _read(
+    "GB/T 50315-2011, Technical standard for site testing of masonry engineering",
+    _MOHURD,
+    2011,
+    _LIBRARY + "89ea9f2983.html",
+)
+gb50023 = _read(
+    "GB 50023-2009, Standard for seismic appraisal of buildings", _MOHURD, 2009, _LIBRARY + "e514e4c659.html"
+)
+gb50292 = _read(
+    "GB 50292-2015, Standard for appraisal of reliability of civil buildings",
+    _MOHURD,
+    2015,
+    _LIBRARY + "8a10d7bcde.html",
+)
+AERATED = {  # JGJ/T 17-2020: masonry f and, for each lime product, E; then f_c, f_t, f_ck, f_tk of reinforced panels
+    "A2.5": (0.67, {"sand": 1700.0, "fly_ash": 1500.0}, None),
+    "A3.5": (0.90, {"sand": 1900.0, "fly_ash": 1700.0}, (2.02, 0.32, 2.83, 0.45)),
+    "A5.0": (1.30, {"sand": 2300.0, "fly_ash": 2000.0}, (2.89, 0.35, 4.05, 0.49)),
+    "A7.5": (1.96, {"sand": 2300.0, "fly_ash": 2000.0}, (3.91, 0.39, 5.47, 0.55)),
+}
+AERATED_PRODUCT = Param(
+    "product",
+    "sand: concrete of cement, lime and sand. fly_ash: of cement, lime and fly ash. It counts for the modulus.",
+    kind="choice",
+    choices=("sand", "fly_ash"),
+    default="fly_ash",
+    default_reason="the lower modulus",
+)
+
+
+def mean_of_points(ctx, strengths: list[float]) -> dict:
+    """Mean of a test zone and its lowest and highest point."""
+    mean = sum(strengths) / len(strengths)
+    if min(strengths) <= 0.0:
+        ctx.warn("no_strength", "At least one test point gives no strength above zero. Check its readings.")
+    return {"zone_strength": mean, "lowest": min(strengths), "highest": max(strengths), "points": len(strengths)}
+
+
+# ---- mortar mixes, light walls, Indian confined masonry and arches ----
+jgj98 = _read(
+    "JGJ/T 98-2010, Specification for mix proportion design of masonry mortar",
+    _MOHURD,
+    2010,
+    _LIBRARY + "db9263d6be.html",
+)
+cecs281 = _read(
+    "CECS 281:2010, Technical specification for self-bearing masonry walls",
+    "China Association for Engineering Construction Standardization",
+    2010,
+    _LIBRARY + "ccfa1b7a.html",
+)
+is17848 = _read(
+    "IS 17848:2022, Confined masonry for earthquake resistance, Code of practice",
+    _BIS,
+    2022,
+    "https://archive.org/details/gov.in.is.17848.2022",
+)
+is4326 = _read(
+    "IS 4326:2013, Earthquake resistant design and construction of buildings, Code of practice (third revision)",
+    _BIS,
+    2013,
+    "https://archive.org/details/gov.in.is.4326.2013",
+)
+MORTAR_CLASS = Param(
+    "control",
+    "How evenly the site makes its mortar, Table 5.1.1.",
+    kind="choice",
+    choices=("good", "ordinary", "poor"),
+    default="ordinary",
+    default_reason="the middle class",
+    required=False,
+)
+MORTAR_MARGIN = {"good": 1.15, "ordinary": 1.20, "poor": 1.25}  # JGJ/T 98, Table 5.1.1
+SAND_DENSITY = positive("sand_density", "Loose bulk density of the dry sand.", "kg/m**3", "ρ_s")
+MORTAR_VOLUME = Param(
+    "volume",
+    "Volume of mortar to mix.",
+    unit="m**3",
+    symbol="V_m",
+    default=1.0,
+    default_reason="masses for one cubic metre",
+    required=False,
+    hard_min=0.0,
+    hard_min_exclusive=True,
+)
+POISSON = Param(
+    "poisson",
+    "Poisson's ratio of the masonry.",
+    symbol="ν",
+    default=0.15,
+    default_reason="fired bricks, GB 50003, 3.2.5",
+    required=False,
+    hard_min=0.0,
+    hard_max=0.4,
+)
+
+
+def plate_moments(length: float, height: float, poisson: float) -> tuple[float, float]:
+    """Moments in the middle of a plate held on four edges, under a load of 1: along the length and along the height."""
+    along = upright = 0.0
+    for i in range(20):
+        k = (2 * i + 1) * math.pi / length
+        u = min(k * height / 2.0, 300.0)
+        flat = 1.0 - (u * math.tanh(u) + 2.0) / (2.0 * math.cosh(u))
+        curved = flat - 1.0 + 1.0 / math.cosh(u)
+        term = 4.0 * (-1) ** i / (length * k**3)
+        along += term * (flat - poisson * curved)
+        upright += term * (poisson * flat - curved)
+    return along, upright
+
+
+def panel_check(v, load: float, gain: float) -> dict:
+    """Bending of a wall held on four edges against its strengths across and along the bed joints."""
+    along, upright = plate_moments(v["length"], v["height"], v["poisson"])
+    modulus = v["thickness"] ** 2 / 6.0 / 1000.0
+    ratio = v["height"] / v["length"]
+    across_use = load * upright / (gain * v["bed_strength"] * modulus)
+    along_use = load * along / (gain * v["toothed_strength"] * modulus)
+    return {
+        "utilization": max(across_use, along_use),
+        "upright_utilization": across_use,
+        "sideways_utilization": along_use,
+        "upright_moment": load * upright,
+        "sideways_moment": load * along,
+        "height_ratio": ratio,
+    }
+
+
+BED_STRENGTH = positive(
+    "bed_strength", "Design bending tensile strength across the bed joints, from mechanical/J-1005.", "MPa", "f_tm1"
+)
+TOOTHED_STRENGTH = positive(
+    "toothed_strength", "Design bending tensile strength along the toothed joints, from J-1005.", "MPa", "f_tm2"
+)
+
+
+# ---- fire, and Indian rules for low strength, earthen and existing masonry ----
+en1996_fire = _read(
+    "EN 1996-1-2:2005, Design of masonry structures, Part 1-2: Structural fire design",
+    _CEN,
+    2005,
+    _EC_COPY + "1.2.2005.pdf",
+)
+is13828 = _read(
+    "IS 13828:1993, Improving earthquake resistance of low strength masonry buildings, Guidelines, with Amendments 1 to 3",
+    _BIS,
+    1993,
+    _IS_COPY + "is.13828.1993.pdf",
+)
+is13827 = _read(
+    "IS 13827:1993, Improving earthquake resistance of earthen buildings, Guidelines, with Amendments 1 and 2",
+    _BIS,
+    1993,
+    "https://archive.org/details/gov.in.is.13827.1993",
+)
+is13935 = _read(
+    "IS 13935:2009, Seismic evaluation, repair and strengthening of masonry buildings, Guidelines",
+    _BIS,
+    2009,
+    _IS_COPY + "is.13935.2009.pdf",
+)
+is14142 = _read(
+    "IS 14142:1994, Design and construction of floors and roofs with prefabricated brick panel, Code of practice",
+    _BIS,
+    1994,
+    "https://archive.org/details/gov.in.is.14142.1994",
+)
+IS_ZONE = Param(
+    "zone",
+    "Seismic zone in the map of IS 1893 (Part 1).",
+    kind="choice",
+    choices=("II", "III", "IV", "V"),
+)
+IS_IMPORTANCE = Param(
+    "importance",
+    "Importance factor of the building: 1.5 for schools, hospitals, halls and other vital buildings.",
+    kind="choice",
+    choices=("1.0", "1.5"),
+    required=False,
+    default="1.0",
+    default_reason="ordinary building",
+)
+IS_CATEGORY = {"1.0": {"II": "B", "III": "C", "IV": "D", "V": "E"}, "1.5": {"II": "C", "III": "D", "IV": "E", "V": "E"}}
+
+
+# ---- concrete modules, gypsum panels ----
+cjj230 = _read(
+    "CJJ/T 230-2015, Technical specification for concrete module masonry structure of drainage works",
+    _MOHURD,
+    2015,
+    _LIBRARY + "d371337952.html",
+)
+jgj217 = _read(
+    "JGJ 217-2010, Technical specification for composite wall structure of hollow fibre-reinforced gypsum panels",
+    _MOHURD,
+    2010,
+    _LIBRARY + "140466b1c8.html",
+)

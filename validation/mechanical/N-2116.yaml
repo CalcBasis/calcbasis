@@ -1,0 +1,208 @@
+calculation: mechanical/N-2116
+cases:
+- id: N-2116-V1
+  title: Data room of 100 kW of equipment
+  kind: hand_calculation
+  source: The supply loses 100·(1/0.95 − 1) = 5.26 kW, so the heat is 107.26 kW and the air flow 3600·107.26/(1.02·12·1.2)
+    = 26 290 m³/h.
+  inputs:
+    equipment_power: 100 kW
+    supply_efficiency: 0.95
+    lighting: 2 kW
+    supply_temperature: 22 degC
+    return_temperature: 34 degC
+    redundancy: 1.2
+    room_area: 300 m**2
+    racks: 20
+  expect:
+    no_warnings: true
+    results:
+      heat:
+        value: 107.263158
+        unit: kW
+        rel_tol: 1.0e-06
+      supply_loss:
+        value: 5.26315789
+        unit: kW
+        rel_tol: 1.0e-06
+      people_heat:
+        value: 0.0
+        unit: kW
+        abs_tol: 1.0e-09
+      capacity:
+        value: 128.715789
+        unit: kW
+        rel_tol: 1.0e-06
+      air_flow:
+        value: 26289.9897
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      mass_flow:
+        value: 8.76332989
+        unit: kg/s
+        rel_tol: 1.0e-06
+      flow_per_kw:
+        value: 245.098039
+        unit: m**3/(h*kW)
+        rel_tol: 1.0e-06
+      rise:
+        value: 12.0
+        unit: delta_degC
+        rel_tol: 1.0e-06
+      area_density:
+        value: 357.54386
+        unit: W/m**2
+        rel_tol: 1.0e-06
+      rack_power:
+        value: 5.36315789
+        unit: kW
+        rel_tol: 1.0e-06
+- id: N-2116-V2
+  title: Smaller room with people and an envelope gain
+  kind: hand_calculation
+  source: Three people at 150 W add 0.45 kW.
+  inputs:
+    equipment_power: 40 kW
+    lighting: 1 kW
+    people: 3
+    envelope: 4 kW
+    supply_temperature: 20 degC
+    return_temperature: 30 degC
+  expect:
+    no_warnings: true
+    results:
+      heat:
+        value: 45.45
+        unit: kW
+        rel_tol: 1.0e-06
+      supply_loss:
+        value: 0.0
+        unit: kW
+        abs_tol: 1.0e-09
+      people_heat:
+        value: 0.45
+        unit: kW
+        rel_tol: 1.0e-06
+      capacity:
+        value: 45.45
+        unit: kW
+        rel_tol: 1.0e-06
+      air_flow:
+        value: 13367.6471
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      mass_flow:
+        value: 4.45588235
+        unit: kg/s
+        rel_tol: 1.0e-06
+      flow_per_kw:
+        value: 294.117647
+        unit: m**3/(h*kW)
+        rel_tol: 1.0e-06
+      rise:
+        value: 10.0
+        unit: delta_degC
+        rel_tol: 1.0e-06
+- id: N-2116-P1
+  title: Dense racks and a large rise
+  kind: cross_check
+  source: 'Over 3 kW per m² of room and a rise of 27 K: both warnings.'
+  inputs:
+    equipment_power: 150 kW
+    supply_efficiency: 0.92
+    supply_temperature: 18 degC
+    return_temperature: 45 degC
+    room_area: 40 m**2
+  expect:
+    warnings:
+    - large_rise
+    - dense
+    results:
+      heat:
+        value: 163.043478
+        unit: kW
+        rel_tol: 1.0e-06
+      supply_loss:
+        value: 13.0434783
+        unit: kW
+        rel_tol: 1.0e-06
+      people_heat:
+        value: 0.0
+        unit: kW
+        abs_tol: 1.0e-09
+      capacity:
+        value: 163.043478
+        unit: kW
+        rel_tol: 1.0e-06
+      air_flow:
+        value: 17760.7275
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      mass_flow:
+        value: 5.92024249
+        unit: kg/s
+        rel_tol: 1.0e-06
+      flow_per_kw:
+        value: 108.932462
+        unit: m**3/(h*kW)
+        rel_tol: 1.0e-06
+      rise:
+        value: 27.0
+        unit: delta_degC
+        rel_tol: 1.0e-06
+      area_density:
+        value: 4076.08696
+        unit: W/m**2
+        rel_tol: 1.0e-06
+- id: N-2116-B1
+  title: Supply without any loss
+  kind: boundary
+  source: An efficiency of 1 leaves no loss at all.
+  inputs:
+    equipment_power: 50 kW
+    supply_efficiency: 1.0
+    supply_temperature: 24 degC
+    return_temperature: 34 degC
+  expect:
+    results:
+      heat:
+        value: 50.0
+        unit: kW
+        rel_tol: 1.0e-06
+      supply_loss:
+        value: 0.0
+        unit: kW
+        abs_tol: 1.0e-09
+      people_heat:
+        value: 0.0
+        unit: kW
+        abs_tol: 1.0e-09
+      capacity:
+        value: 50.0
+        unit: kW
+        rel_tol: 1.0e-06
+      air_flow:
+        value: 14705.8824
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      mass_flow:
+        value: 4.90196078
+        unit: kg/s
+        rel_tol: 1.0e-06
+      flow_per_kw:
+        value: 294.117647
+        unit: m**3/(h*kW)
+        rel_tol: 1.0e-06
+      rise:
+        value: 10.0
+        unit: delta_degC
+        rel_tol: 1.0e-06
+- id: N-2116-R1
+  title: Return colder than the supply
+  kind: reject
+  source: The air does not warm up in the room.
+  inputs:
+    equipment_power: 50 kW
+    supply_temperature: 24 degC
+    return_temperature: 20 degC
+  expect_error: out_of_scope

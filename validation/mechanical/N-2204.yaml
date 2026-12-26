@@ -1,0 +1,248 @@
+calculation: mechanical/N-2204
+cases:
+- id: N-2204-V1
+  title: Worked example of the lecture, 21 June at 23° N
+  kind: published
+  source: 'Example of lecture 32: I_DN 875.4, direct 7.18, diffuse 59.1, reflected 280.36 and 346.64 W/m² in all on a south
+    wall at noon.'
+  inputs:
+    apparent_irradiation: 1085 W/m**2
+    extinction: 0.207
+    diffuse_factor: 0.136
+    ground_reflectivity: 0.6
+    altitude_angle: 79.68 deg
+    incidence_angle: 89.53 deg
+  expect:
+    no_warnings: true
+    results:
+      direct_normal:
+        value: 875.4
+        unit: W/m**2
+        rel_tol: 0.1
+      direct:
+        value: 7.18
+        unit: W/m**2
+        rel_tol: 0.02
+      diffuse:
+        value: 59.1
+        unit: W/m**2
+        rel_tol: 0.1
+      reflected:
+        value: 280.36
+        unit: W/m**2
+        rel_tol: 0.1
+      total:
+        value: 346.64
+        unit: W/m**2
+        rel_tol: 0.1
+      sky_view:
+        value: 0.5
+        unit: '1'
+        rel_tol: 1.0e-06
+      ground_view:
+        value: 0.5
+        unit: '1'
+        rel_tol: 1.0e-06
+      air_mass:
+        value: 1.01644345
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: N-2204-V2
+  title: The same wall on 21 December
+  kind: published
+  source: 'Example of lecture 32: I_DN 1003.8, direct 727.7, diffuse 29.1, reflected 309.9 and 1066.7 W/m² in all.'
+  inputs:
+    apparent_irradiation: 1233 W/m**2
+    extinction: 0.142
+    diffuse_factor: 0.057
+    ground_reflectivity: 0.6
+    altitude_angle: 43.32 deg
+    incidence_angle: 43.44 deg
+  expect:
+    no_warnings: true
+    results:
+      direct_normal:
+        value: 1003.8
+        unit: W/m**2
+        rel_tol: 0.1
+      direct:
+        value: 727.7
+        unit: W/m**2
+        rel_tol: 0.1
+      diffuse:
+        value: 29.1
+        unit: W/m**2
+        rel_tol: 0.1
+      reflected:
+        value: 309.314598
+        unit: W/m**2
+        rel_tol: 1.0e-06
+      total:
+        value: 1066.7
+        unit: W/m**2
+        rel_tol: 0.2
+      sky_view:
+        value: 0.5
+        unit: '1'
+        rel_tol: 1.0e-06
+      ground_view:
+        value: 0.5
+        unit: '1'
+        rel_tol: 1.0e-06
+      air_mass:
+        value: 1.45757222
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: N-2204-V3
+  title: Flat roof
+  kind: hand_calculation
+  source: A tilt of zero sees the whole sky and no ground.
+  inputs:
+    apparent_irradiation: 1085 W/m**2
+    extinction: 0.207
+    diffuse_factor: 0.136
+    ground_reflectivity: 0.2
+    altitude_angle: 60 deg
+    incidence_angle: 30 deg
+    tilt: 0 deg
+  expect:
+    no_warnings: true
+    results:
+      direct_normal:
+        value: 854.325488
+        unit: W/m**2
+        rel_tol: 1.0e-06
+      direct:
+        value: 739.867576
+        unit: W/m**2
+        rel_tol: 1.0e-06
+      diffuse:
+        value: 116.188266
+        unit: W/m**2
+        rel_tol: 1.0e-06
+      reflected:
+        value: 0.0
+        unit: W/m**2
+        abs_tol: 1.0e-09
+      total:
+        value: 856.055842
+        unit: W/m**2
+        rel_tol: 1.0e-06
+      sky_view:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      ground_view:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      air_mass:
+        value: 1.15470054
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: N-2204-B1
+  title: Sun behind the wall
+  kind: boundary
+  source: Beyond 90° only the diffuse and the reflected radiation are left.
+  inputs:
+    apparent_irradiation: 1085 W/m**2
+    extinction: 0.207
+    diffuse_factor: 0.136
+    ground_reflectivity: 0.2
+    altitude_angle: 45 deg
+    incidence_angle: 100 deg
+  expect:
+    warnings:
+    - shaded
+    results:
+      direct_normal:
+        value: 809.642716
+        unit: W/m**2
+        rel_tol: 1.0e-06
+      direct:
+        value: 0.0
+        unit: W/m**2
+        abs_tol: 1.0e-09
+      diffuse:
+        value: 55.0557047
+        unit: W/m**2
+        rel_tol: 1.0e-06
+      reflected:
+        value: 86.469842
+        unit: W/m**2
+        rel_tol: 1.0e-06
+      total:
+        value: 141.525547
+        unit: W/m**2
+        rel_tol: 1.0e-06
+      sky_view:
+        value: 0.5
+        unit: '1'
+        rel_tol: 1.0e-06
+      ground_view:
+        value: 0.5
+        unit: '1'
+        rel_tol: 1.0e-06
+      air_mass:
+        value: 1.41421356
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: N-2204-P1
+  title: Sun just over the horizon
+  kind: cross_check
+  source: At 3° the air mass is 19 and the model is no longer accurate.
+  inputs:
+    apparent_irradiation: 1085 W/m**2
+    extinction: 0.207
+    diffuse_factor: 0.136
+    ground_reflectivity: 0.2
+    altitude_angle: 3 deg
+    incidence_angle: 80 deg
+  expect:
+    warnings:
+    - low_sun
+    results:
+      direct_normal:
+        value: 20.7826704
+        unit: W/m**2
+        rel_tol: 1.0e-06
+      direct:
+        value: 3.60887284
+        unit: W/m**2
+        rel_tol: 1.0e-06
+      diffuse:
+        value: 1.41322159
+        unit: W/m**2
+        rel_tol: 1.0e-06
+      reflected:
+        value: 2.2195892
+        unit: W/m**2
+        rel_tol: 1.0e-06
+      total:
+        value: 7.24168363
+        unit: W/m**2
+        rel_tol: 1.0e-06
+      sky_view:
+        value: 0.5
+        unit: '1'
+        rel_tol: 1.0e-06
+      ground_view:
+        value: 0.5
+        unit: '1'
+        rel_tol: 1.0e-06
+      air_mass:
+        value: 19.1073226
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: N-2204-R1
+  title: Sun on the horizon
+  kind: reject
+  source: The air mass would be infinite.
+  inputs:
+    apparent_irradiation: 1085 W/m**2
+    extinction: 0.207
+    diffuse_factor: 0.136
+    ground_reflectivity: 0.6
+    altitude_angle: 0 deg
+    incidence_angle: 80 deg
+  expect_error: out_of_scope

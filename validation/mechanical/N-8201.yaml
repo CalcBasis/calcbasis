@@ -1,0 +1,332 @@
+calculation: mechanical/N-8201
+cases:
+- id: N-8201-V1
+  title: Single-effect cycle with a degassing range of 0.06
+  kind: hand_calculation
+  source: The balance of the solute gives a circulation ratio of 10.33, and every vessel is then closed by its energy balance.
+  inputs:
+    cooling_load: 100.0 kW
+    dilute_concentration: 0.56
+    strong_concentration: 0.62
+    evaporator_vapour: 2600.0 kJ/kg
+    condensate: 120.0 kJ/kg
+    generator_vapour: 2650.0 kJ/kg
+    dilute_enthalpy: 80.0 kJ/kg
+    strong_enthalpy: 200.0 kJ/kg
+  expect:
+    no_warnings: true
+    results:
+      refrigerant_flow:
+        value: 0.0403225806
+        unit: kg/s
+        rel_tol: 1.0e-06
+      dilute_flow:
+        value: 0.416666667
+        unit: kg/s
+        rel_tol: 1.0e-06
+      strong_flow:
+        value: 0.376344086
+        unit: kg/s
+        rel_tol: 1.0e-06
+      circulation_ratio:
+        value: 10.3333333
+        unit: '1'
+        rel_tol: 1.0e-06
+      degassing_range:
+        value: 0.06
+        unit: '1'
+        rel_tol: 1.0e-06
+      generator_heat:
+        value: 148.790323
+        unit: kW
+        rel_tol: 1.0e-06
+      absorber_heat:
+        value: 146.774194
+        unit: kW
+        rel_tol: 1.0e-06
+      condenser_heat:
+        value: 102.016129
+        unit: kW
+        rel_tol: 1.0e-06
+      cop:
+        value: 0.672086721
+        unit: '1'
+        rel_tol: 1.0e-06
+      rejected_heat:
+        value: 248.790323
+        unit: kW
+        rel_tol: 1.0e-06
+      balance_error:
+        value: -9.55092675e-17
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: N-8201-V2
+  title: With a solution heat exchanger of 30 kW
+  kind: hand_calculation
+  source: The exchanger raises the dilute solution and cools the strong one, so the generator needs less heat and the absorber
+    gives off less.
+  inputs:
+    cooling_load: 100.0 kW
+    dilute_concentration: 0.56
+    strong_concentration: 0.62
+    evaporator_vapour: 2600.0 kJ/kg
+    condensate: 120.0 kJ/kg
+    generator_vapour: 2650.0 kJ/kg
+    dilute_enthalpy: 80.0 kJ/kg
+    strong_enthalpy: 200.0 kJ/kg
+    exchanger_duty: 30.0 kW
+  expect:
+    no_warnings: true
+    results:
+      refrigerant_flow:
+        value: 0.0403225806
+        unit: kg/s
+        rel_tol: 1.0e-06
+      dilute_flow:
+        value: 0.416666667
+        unit: kg/s
+        rel_tol: 1.0e-06
+      strong_flow:
+        value: 0.376344086
+        unit: kg/s
+        rel_tol: 1.0e-06
+      circulation_ratio:
+        value: 10.3333333
+        unit: '1'
+        rel_tol: 1.0e-06
+      degassing_range:
+        value: 0.06
+        unit: '1'
+        rel_tol: 1.0e-06
+      generator_heat:
+        value: 118.790323
+        unit: kW
+        rel_tol: 1.0e-06
+      absorber_heat:
+        value: 116.774194
+        unit: kW
+        rel_tol: 1.0e-06
+      condenser_heat:
+        value: 102.016129
+        unit: kW
+        rel_tol: 1.0e-06
+      cop:
+        value: 0.841819416
+        unit: '1'
+        rel_tol: 1.0e-06
+      rejected_heat:
+        value: 218.790323
+        unit: kW
+        rel_tol: 1.0e-06
+      balance_error:
+        value: -1.19629734e-16
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: N-8201-V3
+  title: Narrow degassing range
+  kind: hand_calculation
+  source: From 0.58 to 0.61 the circulation ratio rises to 20.33 and the pump has to carry twice as much.
+  inputs:
+    cooling_load: 100.0 kW
+    dilute_concentration: 0.58
+    strong_concentration: 0.61
+    evaporator_vapour: 2600.0 kJ/kg
+    condensate: 120.0 kJ/kg
+    generator_vapour: 2650.0 kJ/kg
+    dilute_enthalpy: 80.0 kJ/kg
+    strong_enthalpy: 200.0 kJ/kg
+  expect:
+    no_warnings: true
+    results:
+      refrigerant_flow:
+        value: 0.0403225806
+        unit: kg/s
+        rel_tol: 1.0e-06
+      dilute_flow:
+        value: 0.819892473
+        unit: kg/s
+        rel_tol: 1.0e-06
+      strong_flow:
+        value: 0.779569892
+        unit: kg/s
+        rel_tol: 1.0e-06
+      circulation_ratio:
+        value: 20.3333333
+        unit: '1'
+        rel_tol: 1.0e-06
+      degassing_range:
+        value: 0.03
+        unit: '1'
+        rel_tol: 1.0e-06
+      generator_heat:
+        value: 197.177419
+        unit: kW
+        rel_tol: 1.0e-06
+      absorber_heat:
+        value: 195.16129
+        unit: kW
+        rel_tol: 1.0e-06
+      condenser_heat:
+        value: 102.016129
+        unit: kW
+        rel_tol: 1.0e-06
+      cop:
+        value: 0.507157464
+        unit: '1'
+        rel_tol: 1.0e-06
+      rejected_heat:
+        value: 297.177419
+        unit: kW
+        rel_tol: 1.0e-06
+      balance_error:
+        value: 2.16214231e-16
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: N-8201-V4
+  title: With the pump counted
+  kind: hand_calculation
+  source: A pump of 0.5 kW shows in the error of the balance.
+  inputs:
+    cooling_load: 100.0 kW
+    dilute_concentration: 0.56
+    strong_concentration: 0.62
+    evaporator_vapour: 2600.0 kJ/kg
+    condensate: 120.0 kJ/kg
+    generator_vapour: 2650.0 kJ/kg
+    dilute_enthalpy: 80.0 kJ/kg
+    strong_enthalpy: 200.0 kJ/kg
+    pump_power: 0.5 kW
+  expect:
+    no_warnings: true
+    results:
+      refrigerant_flow:
+        value: 0.0403225806
+        unit: kg/s
+        rel_tol: 1.0e-06
+      dilute_flow:
+        value: 0.416666667
+        unit: kg/s
+        rel_tol: 1.0e-06
+      strong_flow:
+        value: 0.376344086
+        unit: kg/s
+        rel_tol: 1.0e-06
+      circulation_ratio:
+        value: 10.3333333
+        unit: '1'
+        rel_tol: 1.0e-06
+      degassing_range:
+        value: 0.06
+        unit: '1'
+        rel_tol: 1.0e-06
+      generator_heat:
+        value: 148.790323
+        unit: kW
+        rel_tol: 1.0e-06
+      absorber_heat:
+        value: 146.774194
+        unit: kW
+        rel_tol: 1.0e-06
+      condenser_heat:
+        value: 102.016129
+        unit: kW
+        rel_tol: 1.0e-06
+      cop:
+        value: 0.672086721
+        unit: '1'
+        rel_tol: 1.0e-06
+      rejected_heat:
+        value: 248.790323
+        unit: kW
+        rel_tol: 1.0e-06
+      balance_error:
+        value: 0.0033604336
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: N-8201-B1
+  title: Dilute and strong solution 0.01 apart
+  kind: boundary
+  source: A range of 0.01 gives a circulation ratio of 62.
+  inputs:
+    cooling_load: 100.0 kW
+    dilute_concentration: 0.61
+    strong_concentration: 0.62
+    evaporator_vapour: 2600.0 kJ/kg
+    condensate: 120.0 kJ/kg
+    generator_vapour: 2650.0 kJ/kg
+    dilute_enthalpy: 80.0 kJ/kg
+    strong_enthalpy: 200.0 kJ/kg
+  expect:
+    results:
+      refrigerant_flow:
+        value: 0.0403225806
+        unit: kg/s
+        rel_tol: 1.0e-06
+      dilute_flow:
+        value: 2.5
+        unit: kg/s
+        rel_tol: 1.0e-06
+      strong_flow:
+        value: 2.45967742
+        unit: kg/s
+        rel_tol: 1.0e-06
+      circulation_ratio:
+        value: 62.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      degassing_range:
+        value: 0.01
+        unit: '1'
+        rel_tol: 1.0e-06
+      generator_heat:
+        value: 398.790323
+        unit: kW
+        rel_tol: 1.0e-06
+      absorber_heat:
+        value: 396.774194
+        unit: kW
+        rel_tol: 1.0e-06
+      condenser_heat:
+        value: 102.016129
+        unit: kW
+        rel_tol: 1.0e-06
+      cop:
+        value: 0.250758342
+        unit: '1'
+        rel_tol: 1.0e-06
+      rejected_heat:
+        value: 498.790323
+        unit: kW
+        rel_tol: 1.0e-06
+      balance_error:
+        value: -3.56349036e-17
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: N-8201-R1
+  title: Generator that does not concentrate
+  kind: reject
+  source: The strong solution is weaker than the dilute one.
+  inputs:
+    cooling_load: 100.0 kW
+    dilute_concentration: 0.56
+    strong_concentration: 0.5
+    evaporator_vapour: 2600.0 kJ/kg
+    condensate: 120.0 kJ/kg
+    generator_vapour: 2650.0 kJ/kg
+    dilute_enthalpy: 80.0 kJ/kg
+    strong_enthalpy: 200.0 kJ/kg
+  expect_error: out_of_scope
+- id: N-8201-R2
+  title: Evaporator that takes up nothing
+  kind: reject
+  source: The vapour has the enthalpy of the condensate.
+  inputs:
+    cooling_load: 100.0 kW
+    dilute_concentration: 0.56
+    strong_concentration: 0.62
+    evaporator_vapour: 120.0 kJ/kg
+    condensate: 120.0 kJ/kg
+    generator_vapour: 2650.0 kJ/kg
+    dilute_enthalpy: 80.0 kJ/kg
+    strong_enthalpy: 200.0 kJ/kg
+  expect_error: out_of_scope

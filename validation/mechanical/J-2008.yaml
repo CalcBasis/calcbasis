@@ -1,0 +1,343 @@
+calculation: mechanical/J-2008
+cases:
+- id: J-2008-V1
+  title: Side wall of a channel
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed text of CJJ/T 230-2015, 5.3.1, 5.3.2, C.0.1
+  inputs:
+    force: 120 kN
+    moment: 12 kN*m
+    thickness: 300 mm
+    height: 2.4 m
+    strength: 4.67 MPa
+  expect:
+    no_warnings: true
+    results:
+      factor:
+        value: 0.26904562
+        unit: '1'
+        rel_tol: 1.0e-06
+      axial_factor:
+        value: 0.912408759
+        unit: '1'
+        rel_tol: 1.0e-06
+      slenderness:
+        value: 8.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      eccentricity:
+        value: 100.0
+        unit: mm
+        rel_tol: 1.0e-06
+      edge_ratio:
+        value: 0.666666667
+        unit: '1'
+        rel_tol: 1.0e-06
+      capacity:
+        value: 376.932914
+        unit: kN
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.318359039
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-2008-axial
+  title: Axial load on a pier
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed text of CJJ/T 230-2015, 5.3.1, 5.3.2, C.0.1
+  inputs:
+    force: 1500 kN
+    thickness: 400 mm
+    width: 1200 mm
+    height: 3.6 m
+    strength: 5.2 MPa
+  expect:
+    no_warnings: true
+    results:
+      factor:
+        value: 0.891662951
+        unit: '1'
+        rel_tol: 1.0e-06
+      axial_factor:
+        value: 0.891662951
+        unit: '1'
+        rel_tol: 1.0e-06
+      slenderness:
+        value: 9.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      eccentricity:
+        value: 0.0
+        unit: mm
+        abs_tol: 1.0e-06
+      edge_ratio:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-06
+      capacity:
+        value: 2225.59073
+        unit: kN
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.673978365
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-2008-soil
+  title: 'Much soil, little cover: tension at the edge'
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed text of CJJ/T 230-2015, 5.3.1, 5.3.2, C.0.1
+  inputs:
+    force: 60 kN
+    moment: 11 kN*m
+    thickness: 400 mm
+    height: 2 m
+    strength: 6.2 MPa
+    bed_flexure: 0.54 MPa
+  expect:
+    no_warnings: true
+    results:
+      factor:
+        value: 0.155579473
+        unit: '1'
+        rel_tol: 1.0e-06
+      axial_factor:
+        value: 0.963855422
+        unit: '1'
+        rel_tol: 1.0e-06
+      slenderness:
+        value: 5.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      eccentricity:
+        value: 183.333333
+        unit: mm
+        rel_tol: 1.0e-06
+      edge_ratio:
+        value: 0.916666667
+        unit: '1'
+        rel_tol: 1.0e-06
+      tension_capacity:
+        value: 123.428571
+        unit: kN
+        rel_tol: 1.0e-06
+      capacity:
+        value: 123.428571
+        unit: kN
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.486111111
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-2008-stocky
+  title: Slenderness right at 3
+  kind: boundary
+  source: Worked out in Python apart from the engine, from the printed text of CJJ/T 230-2015, 5.3.1, 5.3.2, C.0.1
+  inputs:
+    force: 200 kN
+    moment: 10 kN*m
+    thickness: 400 mm
+    height: 1.2 m
+    strength: 6.2 MPa
+  expect:
+    no_warnings: true
+    results:
+      factor:
+        value: 0.842105263
+        unit: '1'
+        rel_tol: 1.0e-06
+      axial_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      slenderness:
+        value: 3.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      eccentricity:
+        value: 50.0
+        unit: mm
+        rel_tol: 1.0e-06
+      edge_ratio:
+        value: 0.25
+        unit: '1'
+        rel_tol: 1.0e-06
+      capacity:
+        value: 2088.42105
+        unit: kN
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.095766129
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-2008-edge
+  title: Eccentricity right at 0.95·y
+  kind: boundary
+  source: Worked out in Python apart from the engine, from the printed text of CJJ/T 230-2015, 5.3.1, 5.3.2, C.0.1
+  inputs:
+    force: 40 kN
+    moment: 7.6 kN*m
+    thickness: 400 mm
+    height: 2 m
+    strength: 6.2 MPa
+    bed_flexure: 0.54 MPa
+  expect:
+    no_warnings: true
+    results:
+      factor:
+        value: 0.142183986
+        unit: '1'
+        rel_tol: 1.0e-06
+      axial_factor:
+        value: 0.963855422
+        unit: '1'
+        rel_tol: 1.0e-06
+      slenderness:
+        value: 5.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      eccentricity:
+        value: 190.0
+        unit: mm
+        rel_tol: 1.0e-06
+      edge_ratio:
+        value: 0.95
+        unit: '1'
+        rel_tol: 1.0e-06
+      tension_capacity:
+        value: 116.756757
+        unit: kN
+        rel_tol: 1.0e-06
+      capacity:
+        value: 116.756757
+        unit: kN
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.342592593
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-2008-over
+  title: Too much load
+  kind: boundary
+  source: Worked out in Python apart from the engine, from the printed text of CJJ/T 230-2015, 5.3.1, 5.3.2, C.0.1
+  inputs:
+    force: 2000 kN
+    moment: 40 kN*m
+    thickness: 300 mm
+    height: 3 m
+    strength: 4.67 MPa
+  expect:
+    warnings:
+    - overloaded
+    results:
+      factor:
+        value: 0.734304011
+        unit: '1'
+        rel_tol: 1.0e-06
+      axial_factor:
+        value: 0.869565217
+        unit: '1'
+        rel_tol: 1.0e-06
+      slenderness:
+        value: 10.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      eccentricity:
+        value: 20.0
+        unit: mm
+        rel_tol: 1.0e-06
+      edge_ratio:
+        value: 0.133333333
+        unit: '1'
+        rel_tol: 1.0e-06
+      capacity:
+        value: 1028.75992
+        unit: kN
+        rel_tol: 1.0e-06
+      utilization:
+        value: 1.94408818
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-2008-t1
+  title: Factor of the table for β = 10, e/h = 0.2
+  kind: cross_check
+  source: 'CJJ/T 230-2015, Table C.0.1: 0.46.'
+  inputs:
+    force: 100 kN
+    moment: 6.0 kN*m
+    thickness: 300 mm
+    height: 3.0 m
+    strength: 5 MPa
+  expect:
+    no_warnings: true
+    results:
+      factor:
+        value: 0.46
+        unit: '1'
+        rel_tol: 0.011086956521739131
+- id: J-2008-t2
+  title: Factor of the table for β = 16, e/h = 0.1
+  kind: cross_check
+  source: 'CJJ/T 230-2015, Table C.0.1: 0.53.'
+  inputs:
+    force: 100 kN
+    moment: 3.0 kN*m
+    thickness: 300 mm
+    height: 4.8 m
+    strength: 5 MPa
+  expect:
+    no_warnings: true
+    results:
+      factor:
+        value: 0.53
+        unit: '1'
+        rel_tol: 0.009622641509433963
+- id: J-2008-t3
+  title: Factor of the table for β = 8, e/h = 0.3
+  kind: cross_check
+  source: 'CJJ/T 230-2015, Table C.0.1: 0.32.'
+  inputs:
+    force: 100 kN
+    moment: 9.0 kN*m
+    thickness: 300 mm
+    height: 2.4 m
+    strength: 5 MPa
+  expect:
+    no_warnings: true
+    results:
+      factor:
+        value: 0.32
+        unit: '1'
+        rel_tol: 0.0159375
+- id: J-2008-far
+  title: Load outside 0.95·y
+  kind: reject
+  source: Worked out in Python apart from the engine, from the printed text of CJJ/T 230-2015, 5.3.2
+  inputs:
+    force: 40 kN
+    moment: 9 kN*m
+    thickness: 400 mm
+    height: 2 m
+    strength: 6 MPa
+    bed_flexure: 0.5 MPa
+  expect_error: out_of_scope
+- id: J-2008-no_ft
+  title: Large eccentricity without the tensile strength
+  kind: reject
+  source: Worked out in Python apart from the engine, from the printed text of CJJ/T 230-2015, 5.3.2
+  inputs:
+    force: 60 kN
+    moment: 10 kN*m
+    thickness: 400 mm
+    height: 2 m
+    strength: 6 MPa
+  expect_error: missing_input
+- id: J-2008-slender
+  title: Slenderness above the table
+  kind: reject
+  source: Worked out in Python apart from the engine, from the printed text of CJJ/T 230-2015, C.0.1
+  inputs:
+    force: 60 kN
+    thickness: 180 mm
+    height: 4.2 m
+    strength: 6 MPa
+  expect_error: out_of_scope

@@ -1,0 +1,15 @@
+---
+/** Stressed deck. Slots: h (depth), t (thickness of a lamination), s (compression), F (shear between laminations). */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 460 210" role="img" aria-label="A deck of upright laminations squeezed by a steel bar with plates at both edges. Arrows show the compression and the shear between two laminations.">
+  <Defs />
+  <rect x="80" y="70" width="300" height="90" fill="#ecd3a4" stroke="#14232b" stroke-width="2" /><path d="M110 70 V160 M140 70 V160 M170 70 V160 M200 70 V160 M230 70 V160 M260 70 V160 M290 70 V160 M320 70 V160 M350 70 V160" stroke="#14232b" stroke-width="1" /><rect x="52" y="111" width="356" height="8" fill="#c3ccd1" stroke="#14232b" stroke-width="2" /><rect x="68" y="88" width="12" height="54" fill="#c3ccd1" stroke="#14232b" stroke-width="2" /><rect x="380" y="88" width="12" height="54" fill="#c3ccd1" stroke="#14232b" stroke-width="2" />
+  <g stroke="#2f6f8f" stroke-width="1.5" fill="none"><line x1="20" y1="115" x2="48" y2="115" marker-end="url(#ah)" /><line x1="440" y1="115" x2="412" y2="115" marker-end="url(#ah)" /></g><g stroke="#b93a0a" stroke-width="1.5" fill="none"><line x1="224" y1="30" x2="224" y2="66" marker-end="url(#ah)" /><line x1="236" y1="200" x2="236" y2="164" marker-end="url(#ah)" /></g>
+  <g stroke="#3a4a52" stroke-width="1" fill="none"><line x1="110" y1="56" x2="140" y2="56" marker-start="url(#ah)" marker-end="url(#ah)" /><line x1="424" y1="70" x2="424" y2="160" marker-start="url(#ah)" marker-end="url(#ah)" /><path d="M110 50 V68 M140 50 V68 M384 70 H430 M384 160 H430" stroke-width="1" /></g>
+  <g class="sym"><Sym s={l.s} x={28} y={102} anchor="middle" /><Sym s={l.F} x={232} y={42} /><Sym s={l.t} x={125} y={46} anchor="middle" /><Sym s={l.h} x={432} y={142} /></g>
+  <g class="note"></g>
+</svg>

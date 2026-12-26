@@ -8,6 +8,7 @@ from ._common import (
     EC_DESIGN_STRENGTH,
     EC_MATERIAL_FACTOR,
     EC_PERPENDS,
+    EC_SCOPE,
     ec_shear_strength,
     en1996,
     scope_error,
@@ -188,7 +189,7 @@ register(
             "The vertical force spreads evenly over the wall for the shear strength.",
         ),
         limitations=(
-            "EC_SCOPE",
+            EC_SCOPE,
             "The tie columns are cast after the masonry and tied to it, with columns and beams at most 4 m apart and at both sides of openings above 1.5 m².",
             "The horizontal bars of the wall are not counted.",
             "Buckling under the vertical load needs its own check (mechanical/J-2401).",

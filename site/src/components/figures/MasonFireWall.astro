@@ -1,0 +1,16 @@
+---
+/** Wall with fire on one side. Slots: t (thickness), a2 (dead layer), a1 (depth of the warm layer), tFr (thickness that is left), N (load), h (height), e (bowing). */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 460 280" role="img" aria-label="Section of a wall. The layer near the fire has lost its strength, the next one is warm, the rest is cold. Beside it the wall bows towards the fire.">
+  <Defs />
+  <rect x="70" y="70" width="80" height="130" fill="#f3e3d8" stroke="#14232b" stroke-width="2" /><rect x="150" y="70" width="40" height="130" fill="#e8a27e" stroke="#14232b" stroke-width="2" /><rect x="190" y="70" width="22" height="130" fill="#8c8580" stroke="#14232b" stroke-width="2" />
+  <g stroke="#b93a0a" stroke-width="1.5" fill="none"><path d="M250 90 q-10 -8 -22 -2" marker-end="url(#ah)" /><path d="M250 115 q-10 -8 -22 -2" marker-end="url(#ah)" /><path d="M250 140 q-10 -8 -22 -2" marker-end="url(#ah)" /><path d="M250 165 q-10 -8 -22 -2" marker-end="url(#ah)" /><path d="M250 190 q-10 -8 -22 -2" marker-end="url(#ah)" /><line x1="130" y1="26" x2="130" y2="66" marker-end="url(#ah)" /><line x1="352" y1="8" x2="352" y2="34" marker-end="url(#ah)" /></g>
+  <path d="M340 40 Q376 125 340 210 H364 Q400 125 364 40 Z" fill="#f3e3d8" stroke="#14232b" stroke-width="2" /><path d="M326 210 H378 M334 210 l-7 8 M342 210 l-7 8 M350 210 l-7 8 M358 210 l-7 8 M366 210 l-7 8 M374 210 l-7 8" fill="none" stroke="#14232b" stroke-width="1.5" /><g stroke="#9aa7ac" stroke-width="1" stroke-dasharray="4 4" fill="none"><path d="M352 40 V210" /></g>
+  <g stroke="#3a4a52" stroke-width="1" fill="none"><line x1="70" y1="250" x2="212" y2="250" marker-start="url(#ah)" marker-end="url(#ah)" /><line x1="70" y1="224" x2="190" y2="224" marker-start="url(#ah)" marker-end="url(#ah)" /><line x1="190" y1="56" x2="212" y2="56" marker-start="url(#ah)" marker-end="url(#ah)" /><line x1="150" y1="40" x2="212" y2="40" marker-start="url(#ah)" marker-end="url(#ah)" /><line x1="352" y1="125" x2="370" y2="125" marker-start="url(#ah)" marker-end="url(#ah)" /><line x1="424" y1="40" x2="424" y2="210" marker-start="url(#ah)" marker-end="url(#ah)" /><path d="M70 204 V256 M212 34 V66 M212 204 V256 M190 204 V230 M190 50 V66 M150 34 V66 M370 40 H430 M382 210 H430" stroke-width="1" /></g>
+  <g class="sym"><Sym s={l.t} x={141} y={268} anchor="middle" /><Sym s={l.a2} x={218} y={60} /><Sym s={l.a1} x={181} y={32} anchor="middle" /><Sym s={l.tFr} x={130} y={218} anchor="middle" /><Sym s={l.N} x={122} y={40} anchor="end" /><Sym s={l.h} x={432} y={130} /><Sym s={l.e} x={346} y={130} anchor="end" /></g>
+  <g class="note"><text x="260" y="132">fire</text></g>
+</svg>

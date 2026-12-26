@@ -1,0 +1,172 @@
+calculation: mechanical/N-8408
+cases:
+- id: N-8408-V1
+  title: Single effect absorption machine on a hall of 120 kW
+  kind: hand_calculation
+  source: Q_YR = 120000·0.7/0.7 W, each m² gives 800·0.4·(1 − 0.15) W, so the area is their ratio.
+  inputs:
+    cooling_load: 120000 W
+    irradiance: 800 W/m**2
+  expect:
+    no_warnings: true
+    results:
+      collected_heat:
+        value: 120000.0
+        unit: W
+        rel_tol: 1.0e-06
+      direct_area:
+        value: 441.176471
+        unit: m**2
+        rel_tol: 1.0e-06
+      useful_irradiance:
+        value: 272.0
+        unit: W/m**2
+        rel_tol: 1.0e-06
+      area:
+        value: 441.176471
+        unit: m**2
+        rel_tol: 1.0e-06
+      flow:
+        value: 9.26470588
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      heat_per_area:
+        value: 272.0
+        unit: W/m**2
+        rel_tol: 1.0e-06
+- id: N-8408-V2
+  title: Adsorption machine with a better collector
+  kind: hand_calculation
+  source: An adsorption machine at 0.4 needs more heat for the same cold, which a collector of 0.45 partly makes up.
+  inputs:
+    cooling_load: 200000 W
+    irradiance: 900 W/m**2
+    load_share: 0.5
+    cop: 0.4
+    collector_efficiency: 0.45
+    loss_share: 0.1
+  expect:
+    no_warnings: true
+    results:
+      collected_heat:
+        value: 250000.0
+        unit: W
+        rel_tol: 1.0e-06
+      direct_area:
+        value: 685.871056
+        unit: m**2
+        rel_tol: 1.0e-06
+      useful_irradiance:
+        value: 364.5
+        unit: W/m**2
+        rel_tol: 1.0e-06
+      area:
+        value: 685.871056
+        unit: m**2
+        rel_tol: 1.0e-06
+      flow:
+        value: 14.4032922
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      heat_per_area:
+        value: 364.5
+        unit: W/m**2
+        rel_tol: 1.0e-06
+- id: N-8408-V3
+  title: The same hall with an exchanger between collectors and store
+  kind: hand_calculation
+  source: A_IN = A_c·(1 + U_L·A_c/(U_hx·A_hx)) makes the field larger.
+  inputs:
+    cooling_load: 120000 W
+    irradiance: 800 W/m**2
+    system: indirect
+    loss_coefficient: 5 W/(m**2*K)
+    exchanger_coefficient: 1500 W/(m**2*K)
+    exchanger_area: 20 m**2
+  expect:
+    no_warnings: true
+    results:
+      collected_heat:
+        value: 120000.0
+        unit: W
+        rel_tol: 1.0e-06
+      direct_area:
+        value: 441.176471
+        unit: m**2
+        rel_tol: 1.0e-06
+      useful_irradiance:
+        value: 272.0
+        unit: W/m**2
+        rel_tol: 1.0e-06
+      indirect_area:
+        value: 473.615917
+        unit: m**2
+        rel_tol: 1.0e-06
+      area_increase:
+        value: 1.07352941
+        unit: '1'
+        rel_tol: 1.0e-06
+      area:
+        value: 473.615917
+        unit: m**2
+        rel_tol: 1.0e-06
+      flow:
+        value: 9.94593426
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      heat_per_area:
+        value: 253.369863
+        unit: W/m**2
+        rel_tol: 1.0e-06
+- id: N-8408-B1
+  title: No losses in store and pipes
+  kind: boundary
+  source: With η_L = 0 the useful irradiance is the full J·η_cd.
+  inputs:
+    cooling_load: 120000 W
+    irradiance: 800 W/m**2
+    loss_share: 0.0
+  expect:
+    warnings:
+    - outside_recommended_range
+    results:
+      collected_heat:
+        value: 120000.0
+        unit: W
+        rel_tol: 1.0e-06
+      direct_area:
+        value: 375.0
+        unit: m**2
+        rel_tol: 1.0e-06
+      useful_irradiance:
+        value: 320.0
+        unit: W/m**2
+        rel_tol: 1.0e-06
+      area:
+        value: 375.0
+        unit: m**2
+        rel_tol: 1.0e-06
+      flow:
+        value: 7.875
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      heat_per_area:
+        value: 320.0
+        unit: W/m**2
+        rel_tol: 1.0e-06
+- id: N-8408-R1
+  title: Irradiance left out
+  kind: reject
+  source: The area follows the irradiance on the plane of the collectors.
+  inputs:
+    cooling_load: 120000 W
+  expect_error: missing_input
+- id: N-8408-R2
+  title: Indirect system without the exchanger
+  kind: reject
+  source: The exchanger needs its coefficient and its area.
+  inputs:
+    cooling_load: 120000 W
+    irradiance: 800 W/m**2
+    system: indirect
+  expect_error: missing_input

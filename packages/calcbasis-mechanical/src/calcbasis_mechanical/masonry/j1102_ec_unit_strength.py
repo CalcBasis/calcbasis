@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from calcbasis import Calculation, Output, Param, register
 
-from ._common import en1996, wrong
+from ._common import EC_SCOPE, en1996, wrong
 
 CALC_ID = "mechanical/J-1102"
 
@@ -99,7 +99,7 @@ register(
             "The load in the test acts as it does in the wall, normal to the bed joints.",
         ),
         limitations=(
-            "EC_SCOPE",
+            EC_SCOPE,
             "The tables of shape and conditioning factors are in EN 772-1 and are not part of this calculation; the two factors are inputs.",
             "If the maker already declares a normalised mean strength, use it as it is.",
         ),

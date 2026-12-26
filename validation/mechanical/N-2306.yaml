@@ -1,0 +1,270 @@
+calculation: mechanical/N-2306
+cases:
+- id: N-2306-V1
+  title: Kitchen of a canteen with one island hood
+  kind: hand_calculation
+  source: Clause 4.2.3 gives 1000·9·0.9 = 8100 m³/h, the face velocity 3600·6·0.5 = 10 800 m³/h, and 40 air changes of 300
+    m³ are 12 000 m³/h, so the air changes decide.
+  inputs:
+    equipment_heat: 45 kW
+    people_heat: 2 kW
+    lighting_heat: 1.5 kW
+    exhaust_temperature: 35 degC
+    supply_temperature: 30 degC
+    hood_perimeter: 9 m
+    hood_height: 0.9 m
+    hood_opening: 6 m**2
+    volume: 300 m**3
+    air_change_rate: 40 1/h
+  expect:
+    no_warnings: true
+    results:
+      heat:
+        value: 48.5
+        unit: kW
+        rel_tol: 1.0e-06
+      rise:
+        value: 5.0
+        unit: delta_degC
+        rel_tol: 1.0e-06
+      balance_exhaust:
+        value: 28529.4118
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      hood_formula:
+        value: 8100.0
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      hood_velocity:
+        value: 10800.0
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      hood_exhaust:
+        value: 10800.0
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      estimate:
+        value: 12000.0
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      exhaust:
+        value: 28529.4118
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      makeup:
+        value: 24250.0
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      shortfall:
+        value: 4279.41176
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      air_changes:
+        value: 95.0980392
+        unit: 1/h
+        rel_tol: 1.0e-06
+- id: N-2306-V2
+  title: Heat balance against the hood
+  kind: hand_calculation
+  source: The balance asks for 3600·69/(1.2·1.02·10) = 20 294 m³/h, more than the 7500 m³/h of the hood.
+  inputs:
+    equipment_heat: 60 kW
+    people_heat: 3 kW
+    lighting_heat: 2 kW
+    envelope_heat: 4 kW
+    supply_temperature: 25 degC
+    hood_perimeter: 7.5 m
+    hood_height: 1.0 m
+    makeup_share: 0.9
+  expect:
+    no_warnings: true
+    results:
+      heat:
+        value: 69.0
+        unit: kW
+        rel_tol: 1.0e-06
+      rise:
+        value: 10.0
+        unit: delta_degC
+        rel_tol: 1.0e-06
+      balance_exhaust:
+        value: 20294.1176
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      hood_formula:
+        value: 7500.0
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      hood_exhaust:
+        value: 7500.0
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      exhaust:
+        value: 20294.1176
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      makeup:
+        value: 18264.7059
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      shortfall:
+        value: 2029.41176
+        unit: m**3/h
+        rel_tol: 1.0e-06
+- id: N-2306-P1
+  title: Supply air as warm as the exhaust
+  kind: cross_check
+  source: The air does not warm up, so only the air changes are left.
+  inputs:
+    equipment_heat: 30 kW
+    supply_temperature: 35 degC
+    volume: 200 m**3
+    air_change_rate: 30 1/h
+  expect:
+    warnings:
+    - no_rise
+    results:
+      heat:
+        value: 30.0
+        unit: kW
+        rel_tol: 1.0e-06
+      rise:
+        value: 0.0
+        unit: delta_degC
+        abs_tol: 1.0e-09
+      estimate:
+        value: 6000.0
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      exhaust:
+        value: 6000.0
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      makeup:
+        value: 5100.0
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      shortfall:
+        value: 900.0
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      air_changes:
+        value: 30.0
+        unit: 1/h
+        rel_tol: 1.0e-06
+- id: N-2306-P2
+  title: Hood hung too high
+  kind: cross_check
+  source: A hood more than 1.0 m over the range is outside clause 4.2.3.
+  inputs:
+    equipment_heat: 40 kW
+    supply_temperature: 28 degC
+    hood_perimeter: 6 m
+    hood_height: 1.4 m
+    volume: 250 m**3
+    air_change_rate: 25 1/h
+  expect:
+    warnings:
+    - hood_high
+    results:
+      heat:
+        value: 40.0
+        unit: kW
+        rel_tol: 1.0e-06
+      rise:
+        value: 7.0
+        unit: delta_degC
+        rel_tol: 1.0e-06
+      balance_exhaust:
+        value: 16806.7227
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      hood_formula:
+        value: 8400.0
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      hood_exhaust:
+        value: 8400.0
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      estimate:
+        value: 6250.0
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      exhaust:
+        value: 16806.7227
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      makeup:
+        value: 14285.7143
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      shortfall:
+        value: 2521.0084
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      air_changes:
+        value: 67.2268908
+        unit: 1/h
+        rel_tol: 1.0e-06
+- id: N-2306-B1
+  title: Make-up air that covers the whole exhaust
+  kind: boundary
+  source: A share of 1 leaves nothing for the doors.
+  inputs:
+    equipment_heat: 40 kW
+    supply_temperature: 30 degC
+    makeup_share: 1.0
+    volume: 250 m**3
+    air_change_rate: 25 1/h
+  expect:
+    results:
+      heat:
+        value: 40.0
+        unit: kW
+        rel_tol: 1.0e-06
+      rise:
+        value: 5.0
+        unit: delta_degC
+        rel_tol: 1.0e-06
+      balance_exhaust:
+        value: 23529.4118
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      estimate:
+        value: 6250.0
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      exhaust:
+        value: 23529.4118
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      makeup:
+        value: 23529.4118
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      shortfall:
+        value: 0.0
+        unit: m**3/h
+        abs_tol: 1.0e-09
+      air_changes:
+        value: 94.1176471
+        unit: 1/h
+        rel_tol: 1.0e-06
+- id: N-2306-R1
+  title: Nothing to work out the exhaust from
+  kind: reject
+  source: No hood, no volume and no rise.
+  inputs:
+    equipment_heat: 40 kW
+    supply_temperature: 35 degC
+  expect_error: missing_input
+- id: N-2306-R2
+  title: Half a hood
+  kind: reject
+  source: The perimeter without the height.
+  inputs:
+    equipment_heat: 40 kW
+    supply_temperature: 25 degC
+    hood_perimeter: 6 m
+  expect_error: missing_input

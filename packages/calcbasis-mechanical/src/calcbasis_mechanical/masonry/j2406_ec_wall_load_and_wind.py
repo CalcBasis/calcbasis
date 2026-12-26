@@ -6,7 +6,7 @@ import math
 
 from calcbasis import Calculation, Output, Param, register
 
-from ._common import EC_DESIGN_STRENGTH, en1996, scope_error
+from ._common import EC_DESIGN_STRENGTH, EC_SCOPE, en1996, scope_error
 
 CALC_ID = "mechanical/J-2406"
 
@@ -167,7 +167,7 @@ register(
             "Wind and vertical moments act to the same side, which is the safe choice.",
         ),
         limitations=(
-            "EC_SCOPE",
+            EC_SCOPE,
             "Check the ends of the wall with mechanical/J-2401.",
             "The load above an opening goes to the walls beside it; add it there.",
             "Annexes G and I are informative; your National Annex may replace them.",

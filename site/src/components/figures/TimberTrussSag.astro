@@ -1,0 +1,15 @@
+---
+/** Truss that bends. Slots: l (length that counts), w (deflection), N (force of a member). */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 460 234" role="img" aria-label="A triangular truss with posts and diagonals. A dashed line shows its bottom chord after bending.">
+  <Defs />
+  <g stroke="#c39a5b" stroke-width="11" fill="none" stroke-linejoin="round"><path d="M50 150 L230 50 L410 150 Z M140 100 L170 150 L230 50 L290 150 L320 100" /></g>
+  <g stroke="#9aa7ac" stroke-width="1" stroke-dasharray="4 4" fill="none"><path d="M50 150 Q230 206 410 150" stroke="#b3402a" stroke-width="2" /></g><path d="M50 156 l-10.0 18 h20 Z" fill="#fff" stroke="#14232b" stroke-width="2" /><path d="M410 156 l-10.0 18 h20 Z" fill="#fff" stroke="#14232b" stroke-width="2" />
+  <g stroke="#3a4a52" stroke-width="1" fill="none"><line x1="230" y1="152" x2="230" y2="178" marker-start="url(#ah)" marker-end="url(#ah)" /><line x1="50" y1="206" x2="410" y2="206" marker-start="url(#ah)" marker-end="url(#ah)" /><path d="M50 180 V212 M410 180 V212" stroke-width="1" /></g>
+  <g class="sym"><Sym s={l.w} x={238} y={172} /><Sym s={l.l} x={230} y={224} anchor="middle" /><Sym s={l.N} x={136} y={84} anchor="end" /></g>
+  <g class="note"></g>
+</svg>

@@ -1,0 +1,17 @@
+---
+/** Anchorage and lap of a bar in infill. Slots: lb (anchorage length), phi (diameter), ll (lap), c (cover), F (force). */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 460 292" role="img" aria-label="A bar in concrete infill between two leaves, pulled out at one end, and below it two bars that lap.">
+  <Defs />
+  <rect x="60" y="30" width="300" height="24" fill="#f3e3d8" stroke="#14232b" stroke-width="2" /><rect x="60" y="54" width="300" height="44" fill="#e4e9eb" stroke="#14232b" stroke-width="2" /><rect x="60" y="98" width="300" height="24" fill="#f3e3d8" stroke="#14232b" stroke-width="2" /><path d="M120 76 H400" stroke="#14232b" stroke-width="7" />
+  <path d="M120 66 H360 M120 86 H360" stroke="#b93a0a" stroke-width="2" stroke-dasharray="3 5" />
+  <rect x="60" y="162" width="300" height="20" fill="#f3e3d8" stroke="#14232b" stroke-width="2" /><rect x="60" y="182" width="300" height="44" fill="#e4e9eb" stroke="#14232b" stroke-width="2" /><rect x="60" y="226" width="300" height="20" fill="#f3e3d8" stroke="#14232b" stroke-width="2" /><path d="M20 198 H270 M150 211 H400" stroke="#14232b" stroke-width="6" />
+  <g stroke="#b93a0a" stroke-width="1.5" fill="none"><line x1="404" y1="76" x2="440" y2="76" marker-end="url(#ah)" /><line x1="404" y1="211" x2="440" y2="211" marker-end="url(#ah)" /></g>
+  <g stroke="#3a4a52" stroke-width="1" fill="none"><line x1="120" y1="138" x2="360" y2="138" marker-start="url(#ah)" marker-end="url(#ah)" /><line x1="150" y1="264" x2="270" y2="264" marker-start="url(#ah)" marker-end="url(#ah)" /><line x1="94" y1="56" x2="94" y2="72" marker-start="url(#ah)" marker-end="url(#ah)" /><path d="M120 82 V144 M360 126 V144 M150 216 V270 M270 202 V270 M380 80 L396 104 M94 73 H118" stroke-width="1" /></g>
+  <g class="sym"><Sym s={l.lb} x={240} y={155} anchor="middle" /><Sym s={l.phi} x={398} y={116} /><Sym s={l.ll} x={210} y={280} anchor="middle" /><Sym s={l.c} x={86} y={70} anchor="end" /><Sym s={l.F} x={424} y={68} anchor="middle" /></g>
+  <g class="note"></g>
+</svg>

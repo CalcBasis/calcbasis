@@ -1,0 +1,15 @@
+---
+/** Factors for old timber over the age of the building. Slots: a (factor for compression), b (factor for bending), t (age). */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 460 230" role="img" aria-label="Two falling lines from 100 to 500 years, level after that. The line for bending lies below that for compression.">
+  <Defs />
+  <path d="M60 20 V200 H430" fill="none" stroke="#3a4a52" stroke-width="1.5" />
+  <path d="M60 38 H115.0 L225.0 92 L335.0 146 H420" fill="none" stroke="#2f6f8f" stroke-width="2" /><path d="M60 65 H115.0 L225.0 119 L335.0 173 H420" fill="none" stroke="#b3402a" stroke-width="2" />
+  <g stroke="#9aa7ac" stroke-width="1" stroke-dasharray="4 4" fill="none"><path d="M115.0 30 V200 M225.0 80 V200 M335.0 134 V200" /></g>
+  <g class="sym"><Sym s={l.a} x={240} y={72} /><Sym s={l.b} x={180} y={138} anchor="middle" /><Sym s={l.t} x={432} y={216} anchor="end" /></g>
+  <g class="note"><text x="115.0" y="216" text-anchor="middle">100</text><text x="225.0" y="216" text-anchor="middle">300</text><text x="335.0" y="216" text-anchor="middle">500</text></g>
+</svg>

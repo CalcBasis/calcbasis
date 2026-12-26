@@ -1,0 +1,210 @@
+calculation: mechanical/J-2412
+cases:
+- id: J-2412-V1
+  title: Upright slot of 25 by 100 mm in a 175 mm wall
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed text of EN 1996-1-1:2005, 8.6.2 and 8.6.3
+  inputs:
+    chase: vertical_cut
+    wall_thickness: 175 mm
+    depth: 25 mm
+    width: 100 mm
+    opening_distance: 300 mm
+  expect:
+    no_warnings: true
+    results:
+      allowed:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      max_depth:
+        value: 30.0
+        unit: mm
+        rel_tol: 1.0e-06
+      max_width:
+        value: 125.0
+        unit: mm
+        rel_tol: 1.0e-06
+      remaining:
+        value: 150.0
+        unit: mm
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.833333333
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-2412-built
+  title: Recess left open in a 240 mm wall
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed text of EN 1996-1-1:2005, 8.6.2 and 8.6.3
+  inputs:
+    chase: vertical_built
+    wall_thickness: 240 mm
+    depth: 60 mm
+    width: 250 mm
+    total_width: 500 mm
+    wall_length: 4.5 m
+  expect:
+    no_warnings: true
+    results:
+      allowed:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      max_depth:
+        value: 65.0
+        unit: mm
+        rel_tol: 1.0e-06
+      max_width:
+        value: 300.0
+        unit: mm
+        rel_tol: 1.0e-06
+      remaining:
+        value: 180.0
+        unit: mm
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.923076923
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-2412-short
+  title: Short level slot cut by machine
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed text of EN 1996-1-1:2005, 8.6.2 and 8.6.3
+  inputs:
+    chase: horizontal
+    wall_thickness: 240 mm
+    depth: 30 mm
+    width: 40 mm
+    length: 1.2 m
+    machine_cut: 'yes'
+  expect:
+    no_warnings: true
+    results:
+      allowed:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      max_depth:
+        value: 35.0
+        unit: mm
+        rel_tol: 1.0e-06
+      max_width:
+        value: 105.0
+        unit: mm
+        rel_tol: 1.0e-06
+      remaining:
+        value: 210.0
+        unit: mm
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.857142857
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-2412-low
+  title: Low chase of 80 by 120 mm in a 225 mm wall
+  kind: boundary
+  source: Worked out in Python apart from the engine, from the printed text of EN 1996-1-1:2005, 8.6.2 and 8.6.3
+  inputs:
+    chase: vertical_cut
+    wall_thickness: 225 mm
+    depth: 80 mm
+    width: 120 mm
+    low: 'yes'
+  expect:
+    no_warnings: true
+    results:
+      allowed:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      max_depth:
+        value: 80.0
+        unit: mm
+        rel_tol: 1.0e-06
+      max_width:
+        value: 120.0
+        unit: mm
+        rel_tol: 1.0e-06
+      remaining:
+        value: 145.0
+        unit: mm
+        rel_tol: 1.0e-06
+      utilization:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-2412-level
+  title: Long level slot in a 150 mm wall is never free
+  kind: cross_check
+  source: Worked out in Python apart from the engine, from the printed text of EN 1996-1-1:2005, 8.6.2 and 8.6.3
+  inputs:
+    chase: horizontal
+    wall_thickness: 150 mm
+    depth: 10 mm
+    width: 30 mm
+  expect:
+    warnings:
+    - calculate
+    results:
+      allowed:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-06
+      max_depth:
+        value: 0.0
+        unit: mm
+        abs_tol: 1.0e-06
+      max_width:
+        value: 70.0
+        unit: mm
+        rel_tol: 1.0e-06
+      remaining:
+        value: 140.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: J-2412-wide
+  title: Too many upright slots in a short wall
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed text of EN 1996-1-1:2005, 8.6.2 and 8.6.3
+  inputs:
+    chase: vertical_cut
+    wall_thickness: 300 mm
+    depth: 30 mm
+    width: 150 mm
+    total_width: 450 mm
+    wall_length: 3 m
+  expect:
+    warnings:
+    - calculate
+    results:
+      allowed:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-06
+      max_depth:
+        value: 30.0
+        unit: mm
+        rel_tol: 1.0e-06
+      max_width:
+        value: 175.0
+        unit: mm
+        rel_tol: 1.0e-06
+      remaining:
+        value: 270.0
+        unit: mm
+        rel_tol: 1.0e-06
+      utilization:
+        value: 1.15384615
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-2412-thin
+  title: Wall of 80 mm
+  kind: reject
+  source: ''
+  inputs:
+    chase: vertical_cut
+    wall_thickness: 80 mm
+    depth: 10 mm
+    width: 50 mm
+  expect_error: out_of_scope

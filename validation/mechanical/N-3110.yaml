@@ -1,0 +1,181 @@
+calculation: mechanical/N-3110
+cases:
+- id: N-3110-V1
+  title: Solvent vapour leaking into a workshop
+  kind: hand_calculation
+  source: A quarter of a lower limit of 5 % is 1.25 %, so 1.5·(1 − 0.0125)/0.0125 = 118.5 m³/h of air are needed and three
+    times that is used.
+  inputs:
+    leak: 1.5 m**3/h
+    lower_limit: 0.05
+    volume: 400 m**3
+  expect:
+    no_warnings: true
+    results:
+      allowed_concentration:
+        value: 0.0125
+        unit: '1'
+        rel_tol: 1.0e-06
+      gas_flow:
+        value: 1.5
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      ideal_flow:
+        value: 118.5
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      flow:
+        value: 355.5
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      air_changes:
+        value: 0.88875
+        unit: 1/h
+        rel_tol: 1.0e-06
+      time_to_limit:
+        value: 3.33333333
+        unit: h
+        rel_tol: 1.0e-06
+      time_to_lel:
+        value: 13.3333333
+        unit: h
+        rel_tol: 1.0e-06
+- id: N-3110-V2
+  title: Methane given as a mass flow
+  kind: hand_calculation
+  source: 2 kg/h of methane at 25 °C are 2·8.3145·298.15/(16.04·101.325) = 3.05 m³/h.
+  inputs:
+    mass_leak: 2 kg/h
+    molar_mass: 16.04 kg/kmol
+    temperature: 25 degC
+    lower_limit: 0.041
+    allowed_share: 0.2
+    mixing: 4.0
+    volume: 600 m**3
+  expect:
+    no_warnings: true
+    results:
+      allowed_concentration:
+        value: 0.0082
+        unit: '1'
+        rel_tol: 1.0e-06
+      gas_flow:
+        value: 3.05054909
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      ideal_flow:
+        value: 368.967633
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      flow:
+        value: 1475.87053
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      mass_rate:
+        value: 2.0
+        unit: kg/h
+        rel_tol: 1.0e-06
+      air_changes:
+        value: 2.45978422
+        unit: 1/h
+        rel_tol: 1.0e-06
+      time_to_limit:
+        value: 1.6128244
+        unit: h
+        rel_tol: 1.0e-06
+      time_to_lel:
+        value: 8.06412199
+        unit: h
+        rel_tol: 1.0e-06
+- id: N-3110-P1
+  title: Large leak in a small room
+  kind: cross_check
+  source: The room reaches the allowed share quickly and the air changes run high.
+  inputs:
+    leak: 8 m**3/h
+    molar_mass: 58.12 kg/kmol
+    lower_limit: 0.019
+    mixing: 5.0
+    volume: 120 m**3
+  expect:
+    warnings:
+    - fast
+    - many_changes
+    results:
+      allowed_concentration:
+        value: 0.00475
+        unit: '1'
+        rel_tol: 1.0e-06
+      gas_flow:
+        value: 8.0
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      ideal_flow:
+        value: 1676.21053
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      flow:
+        value: 8381.05263
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      mass_rate:
+        value: 19.3289437
+        unit: kg/h
+        rel_tol: 1.0e-06
+      air_changes:
+        value: 69.8421053
+        unit: 1/h
+        rel_tol: 1.0e-06
+      time_to_limit:
+        value: 0.07125
+        unit: h
+        rel_tol: 1.0e-06
+      time_to_lel:
+        value: 0.285
+        unit: h
+        rel_tol: 1.0e-06
+- id: N-3110-B1
+  title: Half of the lower limit with perfect mixing
+  kind: boundary
+  source: A mixing factor of 1 is the ideal flow itself.
+  inputs:
+    leak: 1.5 m**3/h
+    lower_limit: 0.05
+    allowed_share: 0.5
+    mixing: 1.0
+  expect:
+    results:
+      allowed_concentration:
+        value: 0.025
+        unit: '1'
+        rel_tol: 1.0e-06
+      gas_flow:
+        value: 1.5
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      ideal_flow:
+        value: 58.5
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      flow:
+        value: 58.5
+        unit: m**3/h
+        rel_tol: 1.0e-06
+- id: N-3110-R1
+  title: Leak given twice
+  kind: reject
+  source: A volume flow and a mass flow together.
+  inputs:
+    leak: 1.5 m**3/h
+    mass_leak: 2 kg/h
+    molar_mass: 16 kg/kmol
+    lower_limit: 0.05
+  expect_error: missing_input
+- id: N-3110-R2
+  title: Mass flow without the molar mass
+  kind: reject
+  source: It cannot be turned into a volume.
+  inputs:
+    mass_leak: 2 kg/h
+    lower_limit: 0.05
+  expect_error: missing_input

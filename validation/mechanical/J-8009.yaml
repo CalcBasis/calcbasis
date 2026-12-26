@@ -1,0 +1,211 @@
+calculation: mechanical/J-8009
+cases:
+- id: J-8009-V1
+  title: Wall 200 mm from the support of a joist of 235 mm
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of GB 50005-2017, 9.2.2 and 9.6.11
+  inputs:
+    width: 40 mm
+    depth: 235 mm
+    span: 3.6 m
+    load: 1.5 kN/m
+    wall_force: 4 kN
+    wall_distance: 0.2 m
+    shear_strength: 1.4 MPa
+    overhang: 0.6 m
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.30775076
+        unit: '1'
+        rel_tol: 1.0e-06
+      shear:
+        value: 2.7
+        unit: kN
+        rel_tol: 1.0e-06
+      stress:
+        value: 0.430851064
+        unit: MPa
+        rel_tol: 1.0e-06
+      counted_force:
+        value: 0.0
+        unit: kN
+        abs_tol: 1.0e-06
+      largest_overhang:
+        value: 0.61
+        unit: m
+        rel_tol: 1.0e-06
+- id: J-8009-away
+  title: Wall 500 mm from the support
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of GB 50005-2017, 9.2.2 and 9.6.11
+  inputs:
+    width: 40 mm
+    depth: 235 mm
+    span: 3.6 m
+    load: 1.5 kN/m
+    wall_force: 4 kN
+    wall_distance: 0.5 m
+    shear_strength: 1.4 MPa
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.70035461
+        unit: '1'
+        rel_tol: 1.0e-06
+      shear:
+        value: 6.14444444
+        unit: kN
+        rel_tol: 1.0e-06
+      stress:
+        value: 0.980496454
+        unit: MPa
+        rel_tol: 1.0e-06
+      counted_force:
+        value: 4.0
+        unit: kN
+        rel_tol: 1.0e-06
+      largest_overhang:
+        value: 0.61
+        unit: m
+        rel_tol: 1.0e-06
+- id: J-8009-depth
+  title: Wall exactly one depth from the support
+  kind: boundary
+  source: Worked out in Python apart from the engine, from the printed equations of GB 50005-2017, 9.2.2 and 9.6.11
+  inputs:
+    width: 40 mm
+    depth: 185 mm
+    span: 3 m
+    load: 1.2 kN/m
+    wall_force: 2 kN
+    wall_distance: 0.185 m
+    shear_strength: 1.4 MPa
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.532335907
+        unit: '1'
+        rel_tol: 1.0e-06
+      shear:
+        value: 3.67666667
+        unit: kN
+        rel_tol: 1.0e-06
+      stress:
+        value: 0.74527027
+        unit: MPa
+        rel_tol: 1.0e-06
+      counted_force:
+        value: 2.0
+        unit: kN
+        rel_tol: 1.0e-06
+      largest_overhang:
+        value: 0.4
+        unit: m
+        rel_tol: 1.0e-06
+- id: J-8009-across
+  title: Short joists across the main ones
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of GB 50005-2017, 9.2.2 and 9.6.11
+  inputs:
+    width: 40 mm
+    depth: 185 mm
+    span: 3 m
+    load: 1.2 kN/m
+    shear_strength: 1.4 MPa
+    overhang: 0.35 m
+    overhang_direction: across
+    back_length: 2.1 m
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.260617761
+        unit: '1'
+        rel_tol: 1.0e-06
+      shear:
+        value: 1.8
+        unit: kN
+        rel_tol: 1.0e-06
+      stress:
+        value: 0.364864865
+        unit: MPa
+        rel_tol: 1.0e-06
+      counted_force:
+        value: 0.0
+        unit: kN
+        abs_tol: 1.0e-06
+      largest_overhang:
+        value: 0.4
+        unit: m
+        rel_tol: 1.0e-06
+- id: J-8009-bad
+  title: Overhang too long, back too short, joist too weak
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of GB 50005-2017, 9.2.2 and 9.6.11
+  inputs:
+    width: 38 mm
+    depth: 140 mm
+    span: 3 m
+    load: 3.5 kN/m
+    wall_force: 3 kN
+    wall_distance: 0.5 m
+    shear_strength: 1.2 MPa
+    overhang: 0.5 m
+    overhang_direction: across
+    back_length: 2 m
+  expect:
+    warnings:
+    - long_overhang
+    - short_back_length
+    - overloaded
+    results:
+      utilization:
+        value: 1.82095865
+        unit: '1'
+        rel_tol: 1.0e-06
+      shear:
+        value: 7.75
+        unit: kN
+        rel_tol: 1.0e-06
+      stress:
+        value: 2.18515038
+        unit: MPa
+        rel_tol: 1.0e-06
+      counted_force:
+        value: 3.0
+        unit: kN
+        rel_tol: 1.0e-06
+      largest_overhang:
+        value: 0.0
+        unit: m
+        abs_tol: 1.0e-06
+- id: J-8009-half
+  title: Wall beyond the middle
+  kind: reject
+  source: ''
+  inputs:
+    width: 40 mm
+    depth: 235 mm
+    span: 3.6 m
+    load: 1.5 kN/m
+    shear_strength: 1.4 MPa
+    wall_force: 2 kN
+    wall_distance: 2 m
+  expect_error: invalid_value
+- id: J-8009-no_back
+  title: Overhang across without its inner length
+  kind: reject
+  source: ''
+  inputs:
+    width: 40 mm
+    depth: 235 mm
+    span: 3.6 m
+    load: 1.5 kN/m
+    shear_strength: 1.4 MPa
+    overhang: 0.4 m
+    overhang_direction: across
+  expect_error: invalid_value

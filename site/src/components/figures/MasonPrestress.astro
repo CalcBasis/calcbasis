@@ -1,0 +1,16 @@
+---
+/** Prestressed masonry section and its forces at failure. Slots: h (full depth), d (depth of the tendon), x (compression zone), Ap (tendon), M (moment), fd (strength), P (force of the tendon). */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 460 286" role="img" aria-label="A wall with a tendon in its cavity between two anchor plates, and its section with the even stress of the compression zone.">
+  <Defs />
+  <rect x="70" y="50" width="80" height="170" fill="#f3e3d8" stroke="#14232b" stroke-width="2" /><path d="M70 66 H150 M70 82 H150 M70 98 H150 M70 114 H150 M70 130 H150 M70 146 H150 M70 162 H150 M70 178 H150 M70 194 H150 M70 210 H150" fill="none" stroke="#c9a48e" stroke-width="1" /><rect x="108" y="50" width="10" height="170" fill="#fff" stroke="#14232b" stroke-width="2" /><path d="M113 34 V232" stroke="#b3402a" stroke-width="3" /><rect x="94" y="40" width="38" height="10" fill="#c3ccd1" stroke="#14232b" stroke-width="2" /><rect x="94" y="220" width="38" height="10" fill="#c3ccd1" stroke="#14232b" stroke-width="2" />
+  <rect x="230" y="110" width="140" height="70" fill="#f3e3d8" stroke="#14232b" stroke-width="2" /><rect x="230" y="110" width="140" height="18" fill="#b93a0a" fill-opacity="0.25" stroke="#b93a0a" /><circle cx="270" cy="150" r="6" fill="#ffffff" stroke="#14232b" stroke-width="2" /><circle cx="330" cy="150" r="6" fill="#ffffff" stroke="#14232b" stroke-width="2" /><path d="M270 150 h.1" stroke="#14232b" stroke-width="5" stroke-linecap="round" /><path d="M330 150 h.1" stroke="#14232b" stroke-width="5" stroke-linecap="round" />
+  <g stroke="#b93a0a" stroke-width="1.5" fill="none"><line x1="420" y1="119" x2="384" y2="119" marker-end="url(#ah)" /><line x1="384" y1="150" x2="420" y2="150" marker-end="url(#ah)" /><line x1="113" y1="6" x2="113" y2="30" marker-end="url(#ah)" /><path d="M58 160 A44 44 0 0 1 58 100" marker-end="url(#ah)" /></g>
+  <g stroke="#3a4a52" stroke-width="1" fill="none"><line x1="70" y1="254" x2="150" y2="254" marker-start="url(#ah)" marker-end="url(#ah)" /><line x1="212" y1="110" x2="212" y2="180" marker-start="url(#ah)" marker-end="url(#ah)" /><line x1="300" y1="112" x2="300" y2="149" marker-start="url(#ah)" marker-end="url(#ah)" /><path d="M206 110 H226 M206 180 H226 M334 154 L356 200 M264 150 H376 M70 224 V260 M150 224 V260" stroke-width="1" /><line x1="248" y1="94" x2="248" y2="109" marker-start="url(#ah)" marker-end="url(#ah)" /><line x1="248" y1="144" x2="248" y2="129" marker-start="url(#ah)" marker-end="url(#ah)" /></g>
+  <g class="sym"><Sym s={l.h} x={204} y={150} anchor="end" /><Sym s={l.d} x={306} y={138} /><Sym s={l.x} x={256} y={102} /><Sym s={l.Ap} x={360} y={212} /><Sym s={l.M} x={2} y={134} /><Sym s={l.fd} x={426} y={112} /><Sym s={l.P} x={121} y={18} /></g>
+  <g class="note"><text x="110" y="276" text-anchor="middle">wall in section</text><text x="300" y="232" text-anchor="middle">the same wall from above</text></g>
+</svg>

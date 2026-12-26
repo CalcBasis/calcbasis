@@ -246,6 +246,106 @@ PNL_COIL = Source(
     note="Read for the enthalpy potential of a wet surface and for the transformation of the resistance on the water "
     "side with the slope of the saturation line, which is the saturation specific heat used here.",
 )
+NPTEL_EVAPORATOR = Source(
+    title="NPTEL course 112105129, Refrigeration and Air Conditioning, lecture 23: evaporators",
+    publisher="NPTEL (Indian Institutes of Technology)",
+    license_status="method_cited",
+    section="Equations 23.7 to 23.13",
+    url="https://archive.nptel.ac.in/content/storage2/courses/112105129/pdf/R&AC%20Lecture%2023.pdf",
+    note="Read for the heat transfer of a flooded and a dry evaporator, the correlations of flow boiling and the "
+    "balance of the evaporator with the fluid that is cooled.",
+)
+NPTEL_EXPANSION = Source(
+    title="NPTEL course 112105129, Refrigeration and Air Conditioning, lecture 24: expansion devices",
+    publisher="NPTEL (Indian Institutes of Technology)",
+    license_status="method_cited",
+    section="Equations 24.7 to 24.14 and 24.19 to 24.30",
+    url="https://archive.nptel.ac.in/content/storage2/courses/112105129/pdf/R&AC%20Lecture%2024.pdf",
+    note="Read for the stepwise length of a capillary tube with its choked flow, for the flow through an orifice "
+    "with its coefficients and for the force balance of a thermostatic expansion valve.",
+)
+NPTEL_BALANCE = Source(
+    title="NPTEL course 112105129, Refrigeration and Air Conditioning, lecture 25: analysis of complete "
+    "vapour compression refrigeration systems",
+    publisher="NPTEL (Indian Institutes of Technology)",
+    license_status="method_cited",
+    section="Equations 25.1 to 25.13, figures 25.1 to 25.7",
+    url="https://archive.nptel.ac.in/content/storage2/courses/112105129/pdf/R&AC%20Lecture%2025.pdf",
+    note="Read for the characteristics of compressor, condenser and evaporator as polynomials of the saturation "
+    "temperatures and for the balance point of the three.",
+)
+AHRI_MAP = Source(
+    title="AHRI Low-GWP Alternative Refrigerants Evaluation Program, test report 21: compressor calorimeter test of "
+    "R-404A alternatives ARM-31a, D2Y-65, L-40 and R-32/R-134a (50/50)",
+    publisher="Oak Ridge National Laboratory for the Air-Conditioning, Heating, and Refrigeration Institute",
+    year=2013,
+    license_status="method_cited",
+    section="Appendix A tables A1 to A5, appendix B with the ten coefficients",
+    url="https://info.ornl.gov/sites/publications/files/Pub42278.pdf",
+    note="Read for the standard form of the ten-coefficient polynomial of ANSI/AHRI 540 and for measured compressor "
+    "data with the coefficients fitted to them, which are used as verification cases. ANSI/AHRI 540 itself was not "
+    "read.",
+)
+MEASURES_LOOP = _chinese(
+    "National technical measures for design of civil construction 2009: heating, ventilation, air conditioning (全国民用建筑工程设计技术措施 暖通空调·动力)",
+    2009,
+    "Clauses 5.13.1 and 5.13.6 with formulas 5.13.6-1 to 5.13.6-4",
+    "nuantong/ae16f016.html",
+    "Read for the heating of the loop of a water loop heat pump system in winter, with and without interior zones, and for the shares that the clause gives for an estimate.",
+)
+MEASURES_KITCHEN = _chinese(
+    "National technical measures for design of civil construction 2009: heating, ventilation, air conditioning "
+    "(全国民用建筑工程设计技术措施 暖通空调·动力)",
+    2009,
+    "Clauses 4.2.3 to 4.2.8, formula 4.2.3",
+    "nuantong/ae16f016.html",
+    "Read for the exhaust of a kitchen hood, the exhaust by the heat balance with the exhaust temperatures of the "
+    "clause, the share of make-up air and the air changes for an estimate. The heat balance of clause 4.2.5 is "
+    "written out there only as the sum of its four heats; the balance itself is the usual one.",
+)
+NPTEL_METABOLIC = Source(
+    title="NPTEL course 112105129, Refrigeration and Air Conditioning, lecture 29: inside and outside design conditions",
+    publisher="NPTEL (IIT Kharagpur)",
+    license_status="method_cited",
+    section="Section 29.4, equations 29.1 to 29.6 and table 29.1",
+    url="https://archive.nptel.ac.in/content/storage2/courses/112105129/pdf/R&AC%20Lecture%2029.pdf",
+    note="Read for the heat balance of a human being, the Du Bois area, the met unit with its table of activities "
+    "and the expressions of Belding and Hatch for convection, radiation and evaporation. The lecture prints the "
+    "number (29.5) twice, on the skin equations and on the respiration equation.",
+)
+NPTEL_SOLAR = Source(
+    title="NPTEL course 112105129, Refrigeration and Air Conditioning, lecture 32: cooling and heating load "
+    "calculations, estimation of solar radiation",
+    publisher="NPTEL (IIT Kharagpur)",
+    license_status="method_cited",
+    section="Sections 32.2.3 and 32.3, equations 32.2 and 32.15 to 32.19, with the worked example",
+    url="https://archive.nptel.ac.in/content/storage2/courses/112105129/pdf/R&AC%20Lecture%2032.pdf",
+    note="Read for the clear sky model of ASHRAE: the direct normal radiation with its constants A and B, the "
+    "diffuse radiation with its constant C, the view factors of a tilted surface and the worked example of a south "
+    "facing wall, which is used as a verification case.",
+)
+NPTEL_FENESTRATION = Source(
+    title="NPTEL course 112105129, Refrigeration and Air Conditioning, lecture 33: cooling and heating load "
+    "calculations, solar radiation through fenestration",
+    publisher="NPTEL (IIT Kharagpur)",
+    license_status="method_cited",
+    section="Sections 33.1 and 33.2, equations 33.1 to 33.5, with the worked example",
+    url="https://archive.nptel.ac.in/content/storage2/courses/112105129/pdf/R&AC%20Lecture%2033.pdf",
+    note="Read for the solar heat gain of glass from its transmittance and absorptance, the share of the absorbed "
+    "heat that reaches the room, the solar heat gain factor and the shading coefficient. The tables of maximum "
+    "solar heat gain factors and of shading coefficients are not included; they are inputs.",
+)
+NPTEL_CLTD = Source(
+    title="NPTEL course 112105129, Refrigeration and Air Conditioning, lecture 35: cooling and heating load "
+    "calculations, estimation of the cooling and heating load of a building",
+    publisher="NPTEL (IIT Kharagpur)",
+    license_status="method_cited",
+    section="Sections 35.4 to 35.6, equations 35.3, 35.4 and 35.10 to 35.16",
+    url="https://archive.nptel.ac.in/content/storage2/courses/112105129/pdf/R&AC%20Lecture%2035.pdf",
+    note="Read for the cooling load of opaque walls with the cooling load temperature difference, of glass with the "
+    "solar heat gain factor and the cooling load factor, of people, lights and appliances, and for the heating "
+    "load of section 35.6, where the temperature difference of the design day takes the place of that difference.",
+)
 NPTEL_VENTILATION = Source(
     title="NPTEL course 112105129, Refrigeration and Air Conditioning, lecture 40: ventilation for cooling",
     publisher="NPTEL (IIT Kharagpur)",
@@ -481,6 +581,14 @@ NPTEL_COMPRESSOR_ACTUAL = Source(
     url="https://archive.nptel.ac.in/content/storage2/courses/112105129/pdf/R&AC%20Lecture%2019.pdf",
     note="Read for the isentropic efficiency, the actual volumetric efficiency with superheat and leakage, and the example.",
 )
+NPTEL_COMPRESSOR_L19 = Source(
+    title="NPTEL course 112105129, Refrigeration and Air Conditioning, lecture 19: performance of reciprocating compressors",
+    publisher="NPTEL (Indian Institutes of Technology)",
+    license_status="method_cited",
+    section="Equations 19.1 to 19.10, question 3",
+    url="https://archive.nptel.ac.in/content/storage2/courses/112105129/pdf/R&AC%20Lecture%2019.pdf",
+    note="Read for the compression index, the pressure ratio and the discharge temperature of equation 19.8.",
+)
 NPTEL_CONDENSER = Source(
     title="NPTEL course 112105129, Refrigeration and Air Conditioning, lecture 22: condensers",
     publisher="NPTEL (Indian Institutes of Technology)",
@@ -488,6 +596,14 @@ NPTEL_CONDENSER = Source(
     section="Equations 22.1 to 22.10, question 8",
     url="https://archive.nptel.ac.in/content/storage2/courses/112105129/pdf/R&AC%20Lecture%2022.pdf",
     note="Read for the heat rejection ratio, the mean temperature difference and the example, which is used as a verification case.",
+)
+NPTEL_CONDENSER_COIL = Source(
+    title="NPTEL course 112105129, Refrigeration and Air Conditioning, lecture 22: condensers",
+    publisher="NPTEL (Indian Institutes of Technology)",
+    license_status="method_cited",
+    section="Equations 22.11 to 22.24 and 22.30, tables 22.2 and 22.3",
+    url="https://archive.nptel.ac.in/content/storage2/courses/112105129/pdf/R&AC%20Lecture%2022.pdf",
+    note="Read for the areas and the heat transfer coefficient of a finned coil and of a tube bank, the pressure drop of each, and the Nusselt number of film condensation.",
 )
 GB_50736_COLD = _chinese(
     "GB 50736-2012 Design code for heating, ventilation and air conditioning of civil buildings (民用建筑供暖通风与空气调节设计规范)",
@@ -562,6 +678,76 @@ EGG_TOWER = Source(
     url="https://www.osti.gov/servlets/purl/5281927",
     note="Read for the energy balance, the tower characteristic, how it changes with the ratio of water to air, and "
     "the examples, which are used as verification cases.",
+)
+
+
+NIST_CONTAM = Source(
+    title="CONTAM User Guide and Program Documentation, version 3.4, NIST Technical Note 1887r1",
+    publisher="National Institute of Standards and Technology (NIST)",
+    year=2020,
+    license_status="method_cited",
+    section="Section 3.15 on wind, and section 8.3.3 on airflow elements: equations 18 to 21, 26 to 36 and 64 to 79",
+    url="https://nvlpubs.nist.gov/nistpubs/TechnicalNotes/NIST.TN.1887r1.pdf",
+    note="Read for the power law of a crack or an opening, the orifice form, the effective leakage area and its "
+    "conversion into a flow coefficient, the cracks of Clarke, the stairwell of Achakji and Tamura, the two way "
+    "flow through a large opening and the wind pressure on a wall with the terrain coefficients. The table of "
+    "flows of the single opening model prints the heading Δρ < 0 over both columns; the second one is Δρ > 0.",
+)
+LBNL_LEAKAGE = Source(
+    title="Analysis of U.S. Residential Air Leakage Database, LBNL-53367",
+    publisher="Lawrence Berkeley National Laboratory",
+    year=2003,
+    license_status="method_cited",
+    section="Section 2, equations 1 to 6",
+    url="https://www.osti.gov/servlets/purl/816784",
+    note="Read for the power law of a pressurisation test, the effective leakage area at a reference pressure, the "
+    "flow exponent of 0.65 that the report assumes when none is measured, and the normalised leakage.",
+)
+LBNL_INFILTRATION = Source(
+    title="Infiltration in ASHRAE's Residential Ventilation Standards, LBNL-1419E",
+    publisher="Lawrence Berkeley National Laboratory",
+    year=2008,
+    license_status="method_cited",
+    section="Sections on air tightness and the infiltration model, equations 1 to 5",
+    url="https://www.osti.gov/servlets/purl/943513",
+    note="Read for the infiltration model of Lawrence Berkeley: the specific infiltration from the stack and wind "
+    "factors, the factors of ASHRAE Standard 119 for usual houses, and the air changes from the normalised leakage.",
+)
+EGG_TOWER_SIZING = Source(
+    title="Cooling Tower Design and Optimization, EGG-GTH-5775",
+    publisher="EG&G Idaho for the U.S. Department of Energy",
+    year=1981,
+    license_status="method_cited",
+    section="Sections II.B, II.D to II.G and III, with examples 1 to 3",
+    url="https://www.osti.gov/servlets/purl/5281927",
+    note="Read for the outlet air temperature and the ratio of water to air, the loading factor with the base area "
+    "and the fill height, the water that is lost, the power of the pump and of the fan with one horsepower for "
+    "each 8000 actual cubic feet per minute, and the characteristic curve against the ratio of water to air.",
+)
+JGJ_158_SYSTEM = _chinese(
+    "JGJ 158-2018 Technical standard for cool storage air conditioning (蓄能空调工程技术标准)",
+    2018,
+    "Clauses 3.1.8, 3.3.5, 3.3.27 and 3.4.2 with their explanations",
+    "nuantong/b33c4226.html",
+    "Read for the storage rate, the electricity the secondary refrigerant pumps take for the cold they carry with "
+    "its limit, the expansion volume of the solution of an ice system and the power of an electric heat storage "
+    "boiler.",
+)
+GB_50787 = _chinese(
+    "GB 50787-2012 Code for design of renewable energy applications in civil buildings (民用建筑太阳能空调工程技术规范)",
+    2012,
+    "Clauses 4.2.1 and 4.2.2",
+    "jianzhu/9b6a6260dd.html",
+    "Read for the heat a solar cooling system has to collect, the area of the collectors with the loss of the pipes "
+    "and the tank, and the flow of the collector loop.",
+)
+GB_50495_OLD = _chinese(
+    "GB 50495-2009 Technical code for solar heating system (太阳能供热采暖工程技术规范)",
+    2009,
+    "Clause 3.4.3",
+    "nuantong/c9247024.html",
+    "Read for the area of the collectors of a short term heating system from the solar fraction. The edition of "
+    "2019 replaces it and was not read.",
 )
 
 

@@ -1,0 +1,156 @@
+calculation: mechanical/J-4508
+cases:
+- id: J-4508-V1
+  title: Three bricks with full beds
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed text of GB/T 50315-2011, 9.4.1 to 9.4.3
+  inputs:
+    bricks:
+    - force: 16.2 kN
+      fullness: 0.85
+    - force: 14.8 kN
+      fullness: 0.8
+    - force: 17.5 kN
+      fullness: 0.9
+  expect:
+    no_warnings: true
+    results:
+      mean_force:
+        value: 16.1666667
+        unit: kN
+        rel_tol: 1.0e-06
+      mean_fullness:
+        value: 0.85
+        unit: '1'
+        rel_tol: 1.0e-06
+      fullness_factor:
+        value: 1.090125
+        unit: '1'
+        rel_tol: 1.0e-06
+      zone_strength:
+        value: 7.42647689
+        unit: MPa
+        rel_tol: 1.0e-06
+      points:
+        value: 3.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-4508-lime
+  title: Autoclaved bricks
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed text of GB/T 50315-2011, 9.4.1 to 9.4.3
+  inputs:
+    bricks:
+    - force: 9.5 kN
+      fullness: 0.75
+    - force: 11.2 kN
+      fullness: 0.8
+    - force: 10.1 kN
+      fullness: 0.82
+    - force: 8.9 kN
+      fullness: 0.78
+    brick: autoclaved
+  expect:
+    no_warnings: true
+    results:
+      mean_force:
+        value: 11.3145
+        unit: kN
+        rel_tol: 1.0e-06
+      mean_fullness:
+        value: 0.7875
+        unit: '1'
+        rel_tol: 1.0e-06
+      fullness_factor:
+        value: 0.987820313
+        unit: '1'
+        rel_tol: 1.0e-06
+      zone_strength:
+        value: 5.46110564
+        unit: MPa
+        rel_tol: 1.0e-06
+      points:
+        value: 4.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-4508-least
+  title: Mortar share right at 0.65
+  kind: boundary
+  source: Worked out in Python apart from the engine, from the printed text of GB/T 50315-2011, 9.4.1 to 9.4.3
+  inputs:
+    bricks:
+    - force: 7 kN
+      fullness: 0.6
+    - force: 7.5 kN
+      fullness: 0.65
+    - force: 8 kN
+      fullness: 0.7
+  expect:
+    no_warnings: true
+    results:
+      mean_force:
+        value: 7.5
+        unit: kN
+        rel_tol: 1.0e-06
+      mean_fullness:
+        value: 0.65
+        unit: '1'
+        rel_tol: 1.0e-06
+      fullness_factor:
+        value: 0.775125
+        unit: '1'
+        rel_tol: 1.0e-06
+      zone_strength:
+        value: 4.46778003
+        unit: MPa
+        rel_tol: 1.0e-06
+      points:
+        value: 3.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-4508-strong
+  title: Beyond the range of the method
+  kind: boundary
+  source: Worked out in Python apart from the engine, from the printed text of GB/T 50315-2011, 9.4.1 to 9.4.3
+  inputs:
+    bricks:
+    - force: 40 kN
+      fullness: 0.9
+    - force: 42 kN
+      fullness: 0.9
+  expect:
+    warnings:
+    - outside_range
+    - few_bricks
+    results:
+      mean_force:
+        value: 41.0
+        unit: kN
+        rel_tol: 1.0e-06
+      mean_fullness:
+        value: 0.9
+        unit: '1'
+        rel_tol: 1.0e-06
+      fullness_factor:
+        value: 1.1745
+        unit: '1'
+        rel_tol: 1.0e-06
+      zone_strength:
+        value: 20.5687997
+        unit: MPa
+        rel_tol: 1.0e-06
+      points:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-4508-empty
+  title: Beds half empty
+  kind: reject
+  source: Worked out in Python apart from the engine, from the printed text of GB/T 50315-2011, 9.4.4
+  inputs:
+    bricks:
+    - force: 8 kN
+      fullness: 0.6
+    - force: 9 kN
+      fullness: 0.55
+  expect_error: out_of_scope

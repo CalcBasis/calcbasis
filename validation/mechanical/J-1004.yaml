@@ -1,0 +1,239 @@
+calculation: mechanical/J-1004
+cases:
+- id: J-1004-V1
+  title: Rubble wall of MU50 with M5
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of GB 50003-2011, 3.2.1 and 3.2.3,
+    Tables 3.2.1-6 and 3.2.1-7
+  inputs:
+    stone: rubble
+    stone_grade: MU50
+    mortar: M5
+    workmanship: B
+  expect:
+    no_warnings: true
+    results:
+      strength:
+        value: 0.8
+        unit: MPa
+        rel_tol: 1.0e-06
+      table_strength:
+        value: 0.8
+        unit: MPa
+        rel_tol: 1.0e-06
+      characteristic_strength:
+        value: 1.28
+        unit: MPa
+        rel_tol: 1.0e-06
+      finish_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      adjustment:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      material_factor:
+        value: 1.6
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-1004-fine
+  title: Dressed stones, class C
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of GB 50003-2011, 3.2.1 and 3.2.3,
+    Tables 3.2.1-6 and 3.2.1-7
+  inputs:
+    stone: fine_dressed
+    stone_grade: MU40
+    mortar: M7.5
+    workmanship: C
+  expect:
+    warnings:
+    - workmanship_c
+    results:
+      strength:
+        value: 4.26844444
+        unit: MPa
+        rel_tol: 1.0e-06
+      table_strength:
+        value: 3.43
+        unit: MPa
+        rel_tol: 1.0e-06
+      characteristic_strength:
+        value: 7.6832
+        unit: MPa
+        rel_tol: 1.0e-06
+      finish_factor:
+        value: 1.4
+        unit: '1'
+        rel_tol: 1.0e-06
+      adjustment:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      material_factor:
+        value: 1.8
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-1004-dry
+  title: Dry stones, small pier while building
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of GB 50003-2011, 3.2.1 and 3.2.3,
+    Tables 3.2.1-6 and 3.2.1-7
+  inputs:
+    stone: dry
+    stone_grade: MU60
+    mortar: fresh
+    workmanship: B
+    section_area: 0.24 m**2
+    stage: construction
+  expect:
+    no_warnings: true
+    results:
+      strength:
+        value: 1.36488
+        unit: MPa
+        rel_tol: 1.0e-06
+      table_strength:
+        value: 1.65
+        unit: MPa
+        rel_tol: 1.0e-06
+      characteristic_strength:
+        value: 2.112
+        unit: MPa
+        rel_tol: 1.0e-06
+      finish_factor:
+        value: 0.8
+        unit: '1'
+        rel_tol: 1.0e-06
+      adjustment:
+        value: 1.034
+        unit: '1'
+        rel_tol: 1.0e-06
+      material_factor:
+        value: 1.6
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-1004-rough
+  title: Rough dressed stones, class A
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of GB 50003-2011, 3.2.1 and 3.2.3,
+    Tables 3.2.1-6 and 3.2.1-7
+  inputs:
+    stone: rough_dressed
+    stone_grade: MU30
+    mortar: M5
+    workmanship: A
+  expect:
+    no_warnings: true
+    results:
+      strength:
+        value: 3.3664
+        unit: MPa
+        rel_tol: 1.0e-06
+      table_strength:
+        value: 2.63
+        unit: MPa
+        rel_tol: 1.0e-06
+      characteristic_strength:
+        value: 5.0496
+        unit: MPa
+        rel_tol: 1.0e-06
+      finish_factor:
+        value: 1.2
+        unit: '1'
+        rel_tol: 1.0e-06
+      adjustment:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      material_factor:
+        value: 1.5
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-1004-weak
+  title: Lowest grades with cement mortar
+  kind: boundary
+  source: Worked out in Python apart from the engine, from the printed equations of GB 50003-2011, 3.2.1 and 3.2.3,
+    Tables 3.2.1-6 and 3.2.1-7
+  inputs:
+    stone: rubble
+    stone_grade: MU20
+    mortar: M2.5
+    workmanship: B
+    cement_mortar: 'yes'
+  expect:
+    warnings:
+    - weak_mortar
+    results:
+      strength:
+        value: 0.396
+        unit: MPa
+        rel_tol: 1.0e-06
+      table_strength:
+        value: 0.44
+        unit: MPa
+        rel_tol: 1.0e-06
+      characteristic_strength:
+        value: 0.704
+        unit: MPa
+        rel_tol: 1.0e-06
+      finish_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      adjustment:
+        value: 0.9
+        unit: '1'
+        rel_tol: 1.0e-06
+      material_factor:
+        value: 1.6
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-1004-area
+  title: Section of exactly 0.3 m²
+  kind: boundary
+  source: Worked out in Python apart from the engine, from the printed equations of GB 50003-2011, 3.2.1 and 3.2.3,
+    Tables 3.2.1-6 and 3.2.1-7
+  inputs:
+    stone: squared
+    stone_grade: MU100
+    mortar: M7.5
+    workmanship: B
+    section_area: 0.3 m**2
+  expect:
+    no_warnings: true
+    results:
+      strength:
+        value: 5.42
+        unit: MPa
+        rel_tol: 1.0e-06
+      table_strength:
+        value: 5.42
+        unit: MPa
+        rel_tol: 1.0e-06
+      characteristic_strength:
+        value: 8.672
+        unit: MPa
+        rel_tol: 1.0e-06
+      finish_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      adjustment:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      material_factor:
+        value: 1.6
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-1004-grade
+  title: Mortar that the table lacks
+  kind: reject
+  source: ''
+  inputs:
+    stone: rubble
+    stone_grade: MU50
+    mortar: M10
+  expect_error: invalid_value

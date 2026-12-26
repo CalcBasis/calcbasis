@@ -1,0 +1,16 @@
+---
+/** Beam on a wall in section and plan. Slots: Nl (reaction), hc (beam height), h (wall), a0 (effective length), b (width of the beam), A0 (area that helps), c1 (distance beside the beam). */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 460 390" role="img" aria-label="A beam ends on a wall. The plan below shows the loaded area and the larger area around it.">
+  <Defs />
+  <rect x="60" y="80" width="130" height="84" fill="#f3e3d8" stroke="#14232b" stroke-width="2" /><path d="M60 96 H190 M60 112 H190 M60 128 H190 M60 144 H190 M60 160 H190" fill="none" stroke="#c9a48e" stroke-width="1" /><rect x="110" y="40" width="300" height="40" fill="#e4e9eb" stroke="#14232b" stroke-width="2" /><rect x="110" y="80" width="80" height="26" fill="#b93a0a" fill-opacity="0.25" stroke="none" />
+  <rect x="60" y="196" width="130" height="150" fill="#f3e3d8" stroke="#14232b" stroke-width="2" /><rect x="60" y="216" width="130" height="110" fill="#2f6f8f" fill-opacity="0.22" stroke="none" /><rect x="110" y="250" width="300" height="42" fill="#e4e9eb" stroke="#14232b" stroke-width="2" /><rect x="134" y="250" width="56" height="42" fill="#b93a0a" fill-opacity="0.35" stroke="#b93a0a" />
+  <g stroke="#b93a0a" stroke-width="1.5" fill="none"><line x1="158" y1="8" x2="158" y2="36" marker-end="url(#ah)" /></g>
+  <g stroke="#3a4a52" stroke-width="1" fill="none"><line x1="60" y1="362" x2="190" y2="362" marker-start="url(#ah)" marker-end="url(#ah)" /><line x1="134" y1="180" x2="190" y2="180" marker-start="url(#ah)" marker-end="url(#ah)" /><line x1="424" y1="40" x2="424" y2="80" marker-start="url(#ah)" marker-end="url(#ah)" /><line x1="424" y1="250" x2="424" y2="292" marker-start="url(#ah)" marker-end="url(#ah)" /><line x1="204" y1="292" x2="204" y2="326" marker-start="url(#ah)" marker-end="url(#ah)" /><path d="M60 350 V368 M190 350 V368 M134 174 V246 M190 168 V246 M414 40 H430 M414 80 H430 M414 250 H430 M414 292 H430 M192 326 H210 M80 310 L44 316" stroke-width="1" /></g>
+  <g class="sym"><Sym s={l.Nl} x={166} y={22} /><Sym s={l.hc} x={430} y={65} /><Sym s={l.h} x={125} y={380} anchor="middle" /><Sym s={l.a0} x={198} y={185} /><Sym s={l.b} x={430} y={276} /><Sym s={l.A0} x={40} y={321} anchor="end" /><Sym s={l.c1} x={212} y={314} /></g>
+  <g class="note"></g>
+</svg>

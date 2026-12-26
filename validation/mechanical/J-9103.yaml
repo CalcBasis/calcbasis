@@ -1,0 +1,173 @@
+calculation: mechanical/J-9103
+cases:
+- id: J-9103-V1
+  title: Two timber storeys on a concrete ground floor
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of GB 50005-2017, 9.5.1 and 9.5.2
+  inputs:
+    lower_stiffness: 400000 kN/m
+    upper_stiffness: 20000 kN/m
+    whole_period: 0.42 s
+    upper_period: 0.4 s
+  expect:
+    no_warnings: true
+    results:
+      method:
+        value: 3.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      stiffness_ratio:
+        value: 20.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      period_ratio:
+        value: 1.05
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-9103-both
+  title: Stiff base, but the whole swings much slower
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of GB 50005-2017, 9.5.1 and 9.5.2
+  inputs:
+    lower_stiffness: 300000 kN/m
+    upper_stiffness: 25000 kN/m
+    whole_period: 0.5 s
+    upper_period: 0.4 s
+    roof_weight: 300 kN
+    wall_weight: 500 kN
+    top_force: 90 kN
+  expect:
+    no_warnings: true
+    results:
+      method:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      stiffness_ratio:
+        value: 12.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      period_ratio:
+        value: 1.25
+        unit: '1'
+        rel_tol: 1.0e-06
+      top_weight:
+        value: 550.0
+        unit: kN
+        rel_tol: 1.0e-06
+      roof_force:
+        value: 49.0909091
+        unit: kN
+        rel_tol: 1.0e-06
+- id: J-9103-alike
+  title: Base little stiffer than the timber
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of GB 50005-2017, 9.5.1 and 9.5.2
+  inputs:
+    lower_stiffness: 60000 kN/m
+    upper_stiffness: 20000 kN/m
+  expect:
+    no_warnings: true
+    results:
+      method:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      stiffness_ratio:
+        value: 3.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-9103-between
+  title: Base seven times as stiff
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of GB 50005-2017, 9.5.1 and 9.5.2
+  inputs:
+    lower_stiffness: 140000 kN/m
+    upper_stiffness: 20000 kN/m
+  expect:
+    no_warnings: true
+    results:
+      method:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      stiffness_ratio:
+        value: 7.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-9103-roof
+  title: Light roof on a masonry building
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of GB 50005-2017, 9.5.1 and 9.5.2
+  inputs:
+    roof_weight: 200 kN
+    wall_weight: 600 kN
+    top_force: 120 kN
+  expect:
+    no_warnings: true
+    results:
+      top_weight:
+        value: 500.0
+        unit: kN
+        rel_tol: 1.0e-06
+      roof_force:
+        value: 48.0
+        unit: kN
+        rel_tol: 1.0e-06
+- id: J-9103-ten
+  title: Ratio of exactly 10
+  kind: boundary
+  source: Worked out in Python apart from the engine, from the printed equations of GB 50005-2017, 9.5.1 and 9.5.2
+  inputs:
+    lower_stiffness: 200000 kN/m
+    upper_stiffness: 20000 kN/m
+  expect:
+    no_warnings: true
+    results:
+      method:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      stiffness_ratio:
+        value: 10.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-9103-none
+  title: Nothing given
+  kind: reject
+  source: ''
+  inputs: {}
+  expect_error: missing_input
+- id: J-9103-no_periods
+  title: Stiff base without periods
+  kind: reject
+  source: ''
+  inputs:
+    lower_stiffness: 400000 kN/m
+    upper_stiffness: 20000 kN/m
+  expect_error: missing_input
+- id: J-9103-one_stiffness
+  title: One stiffness only
+  kind: reject
+  source: ''
+  inputs:
+    lower_stiffness: 400000 kN/m
+  expect_error: missing_input
+- id: J-9103-half_roof
+  title: Roof without the force
+  kind: reject
+  source: ''
+  inputs:
+    roof_weight: 200 kN
+    wall_weight: 300 kN
+  expect_error: missing_input
+- id: J-9103-fast
+  title: Whole building faster than its upper part
+  kind: reject
+  source: ''
+  inputs:
+    lower_stiffness: 400000 kN/m
+    upper_stiffness: 20000 kN/m
+    whole_period: 0.3 s
+    upper_period: 0.4 s
+  expect_error: invalid_value

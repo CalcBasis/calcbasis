@@ -1,0 +1,239 @@
+calculation: mechanical/J-1202
+cases:
+- id: J-1202-V1
+  title: M10 with cement only
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of JGJ/T 98-2010, 5.1.2, Tables
+    5.1.1, 5.1.2-1 and 5.1.2-2
+  inputs:
+    grade: M10
+    sand_density: 1450 kg/m**3
+  expect:
+    no_warnings: true
+    results:
+      cement:
+        value: 275.0
+        unit: kg
+        rel_tol: 1.0e-06
+      fly_ash:
+        value: 0.0
+        unit: kg
+        abs_tol: 1.0e-06
+      sand:
+        value: 1450.0
+        unit: kg
+        rel_tol: 1.0e-06
+      water_mass:
+        value: 300.0
+        unit: kg
+        rel_tol: 1.0e-06
+      trial_strength:
+        value: 12.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      binder_low:
+        value: 260.0
+        unit: kg/m**3
+        rel_tol: 1.0e-06
+      binder_high:
+        value: 290.0
+        unit: kg/m**3
+        rel_tol: 1.0e-06
+      cement_grade:
+        value: 32.5
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: J-1202-ash
+  title: M7.5 with 25 percent of fly ash, 3 cubic metres
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of JGJ/T 98-2010, 5.1.2, Tables
+    5.1.1, 5.1.2-1 and 5.1.2-2
+  inputs:
+    grade: M7.5
+    binder: fly_ash
+    control: good
+    sand_density: 1500 kg/m**3
+    place: 0.8
+    ash_share: 0.25
+    water: 310 kg/m**3
+    volume: 3 m**3
+  expect:
+    no_warnings: true
+    results:
+      cement:
+        value: 594.0
+        unit: kg
+        rel_tol: 1.0e-06
+      fly_ash:
+        value: 198.0
+        unit: kg
+        rel_tol: 1.0e-06
+      sand:
+        value: 4500.0
+        unit: kg
+        rel_tol: 1.0e-06
+      water_mass:
+        value: 930.0
+        unit: kg
+        rel_tol: 1.0e-06
+      trial_strength:
+        value: 8.625
+        unit: MPa
+        rel_tol: 1.0e-06
+      binder_low:
+        value: 240.0
+        unit: kg/m**3
+        rel_tol: 1.0e-06
+      binder_high:
+        value: 270.0
+        unit: kg/m**3
+        rel_tol: 1.0e-06
+      cement_grade:
+        value: 32.5
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: J-1202-m25
+  title: M25 needs cement 42.5
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of JGJ/T 98-2010, 5.1.2, Tables
+    5.1.1, 5.1.2-1 and 5.1.2-2
+  inputs:
+    grade: M25
+    control: poor
+    sand_density: 1450 kg/m**3
+    water: 340 kg/m**3
+  expect:
+    warnings:
+    - water_range
+    results:
+      cement:
+        value: 385.0
+        unit: kg
+        rel_tol: 1.0e-06
+      fly_ash:
+        value: 0.0
+        unit: kg
+        abs_tol: 1.0e-06
+      sand:
+        value: 1450.0
+        unit: kg
+        rel_tol: 1.0e-06
+      water_mass:
+        value: 340.0
+        unit: kg
+        rel_tol: 1.0e-06
+      trial_strength:
+        value: 31.25
+        unit: MPa
+        rel_tol: 1.0e-06
+      binder_low:
+        value: 360.0
+        unit: kg/m**3
+        rel_tol: 1.0e-06
+      binder_high:
+        value: 410.0
+        unit: kg/m**3
+        rel_tol: 1.0e-06
+      cement_grade:
+        value: 42.5
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: J-1202-end
+  title: Upper end of the row for M15
+  kind: boundary
+  source: Worked out in Python apart from the engine, from the printed equations of JGJ/T 98-2010, 5.1.2, Tables
+    5.1.1, 5.1.2-1 and 5.1.2-2
+  inputs:
+    grade: M15
+    sand_density: 1450 kg/m**3
+    place: 1.0
+  expect:
+    no_warnings: true
+    results:
+      cement:
+        value: 330.0
+        unit: kg
+        rel_tol: 1.0e-06
+      fly_ash:
+        value: 0.0
+        unit: kg
+        abs_tol: 1.0e-06
+      sand:
+        value: 1450.0
+        unit: kg
+        rel_tol: 1.0e-06
+      water_mass:
+        value: 300.0
+        unit: kg
+        rel_tol: 1.0e-06
+      trial_strength:
+        value: 18.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      binder_low:
+        value: 290.0
+        unit: kg/m**3
+        rel_tol: 1.0e-06
+      binder_high:
+        value: 330.0
+        unit: kg/m**3
+        rel_tol: 1.0e-06
+      cement_grade:
+        value: 32.5
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: J-1202-little
+  title: Too little fly ash
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of JGJ/T 98-2010, 5.1.2, Tables
+    5.1.1, 5.1.2-1 and 5.1.2-2
+  inputs:
+    grade: M5
+    binder: fly_ash
+    sand_density: 1450 kg/m**3
+    ash_share: 0.1
+  expect:
+    warnings:
+    - little_ash
+    results:
+      cement:
+        value: 202.5
+        unit: kg
+        rel_tol: 1.0e-06
+      fly_ash:
+        value: 22.5
+        unit: kg
+        rel_tol: 1.0e-06
+      sand:
+        value: 1450.0
+        unit: kg
+        rel_tol: 1.0e-06
+      water_mass:
+        value: 300.0
+        unit: kg
+        rel_tol: 1.0e-06
+      trial_strength:
+        value: 6.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      binder_low:
+        value: 210.0
+        unit: kg/m**3
+        rel_tol: 1.0e-06
+      binder_high:
+        value: 240.0
+        unit: kg/m**3
+        rel_tol: 1.0e-06
+      cement_grade:
+        value: 32.5
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: J-1202-ash20
+  title: Fly ash above M15
+  kind: reject
+  source: ''
+  inputs:
+    grade: M20
+    binder: fly_ash
+    sand_density: 1450 kg/m**3
+  expect_error: out_of_scope

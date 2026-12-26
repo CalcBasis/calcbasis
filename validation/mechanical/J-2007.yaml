@@ -1,0 +1,226 @@
+calculation: mechanical/J-2007
+cases:
+- id: J-2007-V1
+  title: Wall of 250 mm with ordinary joints
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of JGJ/T 17-2020, 5.3.7 and 5.3.8
+  inputs:
+    force: 100 kN
+    depth: 250 mm
+    width: 1000 mm
+    eccentricity: 30 mm
+    effective_height: 3.0 m
+    strength: 1.07 MPa
+    joints: thick
+  expect:
+    no_warnings: true
+    results:
+      capacity:
+        value: 107.909792
+        unit: kN
+        rel_tol: 1.0e-06
+      factor:
+        value: 0.537868121
+        unit: '1'
+        rel_tol: 1.0e-06
+      thin_wall_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      slenderness:
+        value: 13.2
+        unit: '1'
+        rel_tol: 1.0e-06
+      eccentricity_ratio:
+        value: 0.12
+        unit: '1'
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.926699963
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-2007-thin
+  title: 'Wall of 190 mm with thin joints and a large eccentricity: factor for thin walls'
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of JGJ/T 17-2020, 5.3.7 and 5.3.8
+  inputs:
+    force: 35 kN
+    depth: 190 mm
+    width: 1000 mm
+    eccentricity: 42 mm
+    effective_height: 2.8 m
+    strength: 1.07 MPa
+    joints: thin
+  expect:
+    no_warnings: true
+    results:
+      capacity:
+        value: 52.6504588
+        unit: kN
+        rel_tol: 1.0e-06
+      factor:
+        value: 0.358906173
+        unit: '1'
+        rel_tol: 1.0e-06
+      thin_wall_factor:
+        value: 0.962105263
+        unit: '1'
+        rel_tol: 1.0e-06
+      slenderness:
+        value: 14.7368421
+        unit: '1'
+        rel_tol: 1.0e-06
+      eccentricity_ratio:
+        value: 0.221052632
+        unit: '1'
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.664761539
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-2007-pier
+  title: Pier that buckles across its smaller side
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of JGJ/T 17-2020, 5.3.7 and 5.3.8
+  inputs:
+    force: 90 kN
+    depth: 600 mm
+    width: 250 mm
+    eccentricity: 40 mm
+    effective_height: 3.0 m
+    strength: 1.4 MPa
+    joints: thick
+  expect:
+    no_warnings: true
+    results:
+      capacity:
+        value: 131.56847
+        unit: kN
+        rel_tol: 1.0e-06
+      factor:
+        value: 0.835355364
+        unit: '1'
+        rel_tol: 1.0e-06
+      thin_wall_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      slenderness:
+        value: 5.5
+        unit: '1'
+        rel_tol: 1.0e-06
+      eccentricity_ratio:
+        value: 0.0666666667
+        unit: '1'
+        rel_tol: 1.0e-06
+      other_capacity:
+        value: 124.865225
+        unit: kN
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.720777143
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-2007-over
+  title: Overloaded, eccentricity at the limit
+  kind: boundary
+  source: Worked out in Python apart from the engine, from the printed equations of JGJ/T 17-2020, 5.3.7 and 5.3.8
+  inputs:
+    force: 300 kN
+    depth: 200 mm
+    width: 1000 mm
+    eccentricity: 50 mm
+    effective_height: 3.0 m
+    strength: 1.07 MPa
+    joints: thick
+  expect:
+    warnings:
+    - overloaded
+    results:
+      capacity:
+        value: 49.1542912
+        unit: kN
+        rel_tol: 1.0e-06
+      factor:
+        value: 0.306257266
+        unit: '1'
+        rel_tol: 1.0e-06
+      thin_wall_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      slenderness:
+        value: 16.5
+        unit: '1'
+        rel_tol: 1.0e-06
+      eccentricity_ratio:
+        value: 0.25
+        unit: '1'
+        rel_tol: 1.0e-06
+      utilization:
+        value: 6.10323112
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-2007-stub
+  title: Slenderness below 3
+  kind: boundary
+  source: Worked out in Python apart from the engine, from the printed equations of JGJ/T 17-2020, 5.3.7 and 5.3.8
+  inputs:
+    force: 100 kN
+    depth: 300 mm
+    width: 1000 mm
+    eccentricity: 20 mm
+    effective_height: 0.75 m
+    strength: 1.07 MPa
+    joints: thick
+  expect:
+    no_warnings: true
+    results:
+      capacity:
+        value: 228.560127
+        unit: kN
+        rel_tol: 1.0e-06
+      factor:
+        value: 0.949367089
+        unit: '1'
+        rel_tol: 1.0e-06
+      thin_wall_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      slenderness:
+        value: 2.75
+        unit: '1'
+        rel_tol: 1.0e-06
+      eccentricity_ratio:
+        value: 0.0666666667
+        unit: '1'
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.437521634
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-2007-outside
+  title: Load too far off
+  kind: reject
+  source: ''
+  inputs:
+    force: 50 kN
+    depth: 200 mm
+    width: 1000 mm
+    eccentricity: 60 mm
+    effective_height: 3 m
+    strength: 1.07 MPa
+  expect_error: out_of_scope
+- id: J-2007-slender
+  title: Too slender
+  kind: reject
+  source: ''
+  inputs:
+    force: 50 kN
+    depth: 200 mm
+    width: 1000 mm
+    eccentricity: 0 mm
+    effective_height: 5 m
+    strength: 1.07 MPa
+  expect_error: out_of_scope

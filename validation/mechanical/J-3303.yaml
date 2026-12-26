@@ -1,0 +1,358 @@
+calculation: mechanical/J-3303
+cases:
+- id: J-3303-V1
+  title: T section, little depth in compression
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of GB 50003-2011, 9.2.4 and 9.2.5,
+    with the section cut into thin strips
+  inputs:
+    force: 1200 kN
+    moment: 1500 kN*m
+    shape: T
+    wall_length: 3000 mm
+    wall_thickness: 190 mm
+    flange_width: 1500 mm
+    flange_thickness: 190 mm
+    strength: 6.0 MPa
+    height: 3.0 m
+    grade: HRB400
+    tension_bars: 603 mm**2
+    compression_bars: 603 mm**2
+    distributed_ratio: 0.0015
+    tension_distance: 300 mm
+    compression_distance: 300 mm
+  expect:
+    no_warnings: true
+    results:
+      moment_capacity:
+        value: 1600.9439
+        unit: kN*m
+        rel_tol: 0.0003
+      utilization:
+        value: 0.806246733
+        unit: '1'
+        rel_tol: 0.0003
+      effective_width:
+        value: 1000.0
+        unit: mm
+        rel_tol: 1.0e-06
+      mode:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      compression_depth:
+        value: 427.86
+        unit: mm
+        rel_tol: 0.001
+      limit_depth:
+        value: 1404.0
+        unit: mm
+        rel_tol: 1.0e-06
+      bar_stress:
+        value: 360.0
+        unit: MPa
+        rel_tol: 0.001
+      centroid:
+        value: 1201.29355
+        unit: mm
+        rel_tol: 0.0001
+      bar_eccentricity:
+        value: 2750.04008
+        unit: mm
+        rel_tol: 0.0001
+      added_eccentricity:
+        value: 1.33363636
+        unit: mm
+        rel_tol: 1.0e-06
+- id: J-3303-web
+  title: T section with the web in compression too
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of GB 50003-2011, 9.2.4 and 9.2.5,
+    with the section cut into thin strips
+  inputs:
+    force: 3500 kN
+    moment: 1400 kN*m
+    shape: T
+    wall_length: 3000 mm
+    wall_thickness: 190 mm
+    flange_width: 1200 mm
+    flange_thickness: 190 mm
+    strength: 6.0 MPa
+    height: 3.3 m
+    grade: HRB400
+    tension_bars: 603 mm**2
+    compression_bars: 603 mm**2
+    distributed_ratio: 0.0015
+    tension_distance: 300 mm
+    compression_distance: 300 mm
+  expect:
+    no_warnings: true
+    results:
+      moment_capacity:
+        value: 1755.71241
+        unit: kN*m
+        rel_tol: 0.0003
+      utilization:
+        value: 0.949940913
+        unit: '1'
+        rel_tol: 0.0003
+      effective_width:
+        value: 1100.0
+        unit: mm
+        rel_tol: 1.0e-06
+      mode:
+        value: 3.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      compression_depth:
+        value: 2008.02
+        unit: mm
+        rel_tol: 0.001
+      limit_depth:
+        value: 1404.0
+        unit: mm
+        rel_tol: 1.0e-06
+      bar_stress:
+        value: 72.3714286
+        unit: MPa
+        rel_tol: 0.001
+      centroid:
+        value: 1172.99909
+        unit: mm
+        rel_tol: 0.0001
+      bar_eccentricity:
+        value: 1928.61098
+        unit: mm
+        rel_tol: 0.0001
+      added_eccentricity:
+        value: 1.61007
+        unit: mm
+        rel_tol: 1.0e-06
+- id: J-3303-ell
+  title: L section whose storey height limits the flange
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of GB 50003-2011, 9.2.4 and 9.2.5,
+    with the section cut into thin strips
+  inputs:
+    force: 2600 kN
+    moment: 1300 kN*m
+    shape: L
+    wall_length: 2800 mm
+    wall_thickness: 190 mm
+    flange_width: 1400 mm
+    flange_thickness: 190 mm
+    strength: 6.0 MPa
+    height: 3.0 m
+    grade: HRB400
+    tension_bars: 603 mm**2
+    compression_bars: 603 mm**2
+    distributed_ratio: 0
+    tension_distance: 300 mm
+    compression_distance: 300 mm
+  expect:
+    no_warnings: true
+    results:
+      moment_capacity:
+        value: 1430.11314
+        unit: kN*m
+        rel_tol: 0.0003
+      utilization:
+        value: 0.97191008
+        unit: '1'
+        rel_tol: 0.0003
+      effective_width:
+        value: 500.0
+        unit: mm
+        rel_tol: 1.0e-06
+      mode:
+        value: 3.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      compression_depth:
+        value: 1827.28
+        unit: mm
+        rel_tol: 0.001
+      limit_depth:
+        value: 1300.0
+        unit: mm
+        rel_tol: 1.0e-06
+      bar_stress:
+        value: 88.8274286
+        unit: MPa
+        rel_tol: 0.001
+      centroid:
+        value: 1269.92301
+        unit: mm
+        rel_tol: 0.0001
+      bar_eccentricity:
+        value: 1731.50359
+        unit: mm
+        rel_tol: 0.0001
+      added_eccentricity:
+        value: 1.42660019
+        unit: mm
+        rel_tol: 1.0e-06
+- id: J-3303-eye
+  title: I section where the masonry fails first
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of GB 50003-2011, 9.2.4 and 9.2.5,
+    with the section cut into thin strips
+  inputs:
+    force: 3700 kN
+    moment: 900 kN*m
+    shape: I
+    wall_length: 3000 mm
+    wall_thickness: 190 mm
+    flange_width: 1200 mm
+    flange_thickness: 190 mm
+    web_spacing: 2800 mm
+    strength: 6.0 MPa
+    height: 3.0 m
+    grade: HPB300
+    tension_bars: 603 mm**2
+    compression_bars: 603 mm**2
+    distributed_ratio: 0.0015
+    tension_distance: 300 mm
+    compression_distance: 300 mm
+  expect:
+    no_warnings: true
+    results:
+      moment_capacity:
+        value: 2400.2297
+        unit: kN*m
+        rel_tol: 0.0003
+      utilization:
+        value: 0.780833642
+        unit: '1'
+        rel_tol: 0.0003
+      effective_width:
+        value: 1000.0
+        unit: mm
+        rel_tol: 1.0e-06
+      mode:
+        value: 3.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      compression_depth:
+        value: 2267.955
+        unit: mm
+        rel_tol: 0.001
+      limit_depth:
+        value: 1539.0
+        unit: mm
+        rel_tol: 1.0e-06
+      bar_stress:
+        value: -46.9369565
+        unit: MPa
+        rel_tol: 0.001
+      centroid:
+        value: 1500.0
+        unit: mm
+        rel_tol: 0.0001
+      bar_eccentricity:
+        value: 1444.57688
+        unit: mm
+        rel_tol: 0.0001
+      added_eccentricity:
+        value: 1.33363636
+        unit: mm
+        rel_tol: 1.0e-06
+- id: J-3303-over
+  title: Overloaded T section, web alone counts more than the flange
+  kind: boundary
+  source: Worked out in Python apart from the engine, from the printed equations of GB 50003-2011, 9.2.4 and 9.2.5,
+    with the section cut into thin strips
+  inputs:
+    force: 3000 kN
+    moment: 6000 kN*m
+    shape: T
+    wall_length: 3000 mm
+    wall_thickness: 190 mm
+    flange_width: 800 mm
+    flange_thickness: 190 mm
+    strength: 6.0 MPa
+    height: 3.0 m
+    grade: HRB400
+    tension_bars: 603 mm**2
+    compression_bars: 0 mm**2
+    distributed_ratio: 0
+    tension_distance: 300 mm
+    compression_distance: 300 mm
+  expect:
+    warnings:
+    - overloaded
+    results:
+      moment_capacity:
+        value: 1409.36283
+        unit: kN*m
+        rel_tol: 0.0003
+      utilization:
+        value: 1.80177288
+        unit: '1'
+        rel_tol: 0.0003
+      effective_width:
+        value: 800.0
+        unit: mm
+        rel_tol: 1.0e-06
+      mode:
+        value: 3.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      compression_depth:
+        value: 2049.42
+        unit: mm
+        rel_tol: 0.001
+      limit_depth:
+        value: 1404.0
+        unit: mm
+        rel_tol: 1.0e-06
+      bar_stress:
+        value: 52.6571429
+        unit: MPa
+        rel_tol: 0.001
+      centroid:
+        value: 1262.58526
+        unit: mm
+        rel_tol: 0.0001
+      bar_eccentricity:
+        value: 3438.74838
+        unit: mm
+        rel_tol: 0.0001
+      added_eccentricity:
+        value: 1.33363636
+        unit: mm
+        rel_tol: 1.0e-06
+- id: J-3303-crushed
+  title: More axial force than the section carries
+  kind: reject
+  source: ''
+  inputs:
+    force: 9000 kN
+    moment: 500 kN*m
+    shape: T
+    wall_length: 3000 mm
+    wall_thickness: 190 mm
+    flange_width: 1000 mm
+    flange_thickness: 190 mm
+    strength: 6 MPa
+    height: 3 m
+    tension_bars: 603 mm**2
+    compression_bars: 603 mm**2
+  expect_error: out_of_scope
+- id: J-3303-narrow
+  title: Flange narrower than the web
+  kind: reject
+  source: ''
+  inputs:
+    force: 1000 kN
+    moment: 500 kN*m
+    shape: T
+    wall_length: 3000 mm
+    wall_thickness: 190 mm
+    flange_width: 150 mm
+    flange_thickness: 190 mm
+    strength: 6 MPa
+    height: 3 m
+    tension_bars: 603 mm**2
+    compression_bars: 603 mm**2
+  expect_error: invalid_value

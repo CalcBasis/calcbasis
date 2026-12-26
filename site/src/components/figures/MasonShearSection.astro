@@ -1,0 +1,16 @@
+---
+/** Shear wall with flanges and its stresses. Slots: L (length of the web), t (thickness), b (width of the flange), M (moment), f1 (largest stress), f2 (smallest stress). */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 460 250" role="img" aria-label="Plan of a cross wall whose ends join two long walls, and below it the stress along the wall, larger at one end.">
+  <Defs />
+  <rect x="60" y="40" width="24" height="100" fill="#f3e3d8" stroke="#14232b" stroke-width="2" /><rect x="340" y="40" width="24" height="100" fill="#f3e3d8" stroke="#14232b" stroke-width="2" /><rect x="84" y="79" width="256" height="22" fill="#f3e3d8" stroke="#14232b" stroke-width="2" />
+  <path d="M60 220 V170 L364 196 V220 Z" fill="#2f6f8f" fill-opacity="0.18" stroke="#2f6f8f" stroke-width="2" />
+  <g stroke="#b93a0a" stroke-width="1.5" fill="none"><path d="M180 66 A60 60 0 0 1 244 66" marker-end="url(#ah)" /></g>
+  <g stroke="#3a4a52" stroke-width="1" fill="none"><line x1="84" y1="124" x2="340" y2="124" marker-start="url(#ah)" marker-end="url(#ah)" /><line x1="42" y1="40" x2="42" y2="140" marker-start="url(#ah)" marker-end="url(#ah)" /><line x1="280" y1="60" x2="280" y2="78" marker-start="url(#ah)" marker-end="url(#ah)" /><path d="M280 101 V120 M36 40 H56 M36 140 H56" stroke-width="1" /></g>
+  <g class="sym"><Sym s={l.L} x={212} y={142} anchor="middle" /><Sym s={l.t} x={288} y={72} /><Sym s={l.b} x={34} y={95} anchor="end" /><Sym s={l.M} x={212} y={40} anchor="middle" /><Sym s={l.f1} x={54} y={190} anchor="end" /><Sym s={l.f2} x={372} y={210} /></g>
+  <g class="note"><text x="212" y="240" text-anchor="middle">compression along the wall</text></g>
+</svg>

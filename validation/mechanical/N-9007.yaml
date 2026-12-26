@@ -1,0 +1,207 @@
+calculation: mechanical/N-9007
+cases:
+- id: N-9007-V1
+  title: Tower run at a lower ratio of water to air
+  kind: hand_calculation
+  source: C = 1.4/1.36^(−0.6), and at λ = 1 the characteristic is C·1^(−0.6) = C.
+  inputs:
+    design_characteristic: 1.4
+    design_ratio: 1.36
+    ratio: 1.0
+  expect:
+    no_warnings: true
+    results:
+      characteristic:
+        value: 1.68364832
+        unit: '1'
+        rel_tol: 1.0e-06
+      coefficient:
+        value: 1.68364832
+        unit: '1'
+        rel_tol: 1.0e-06
+      ratio_result:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      characteristic_change:
+        value: 1.20260594
+        unit: '1'
+        rel_tol: 1.0e-06
+      ratio_change:
+        value: 0.735294118
+        unit: '1'
+        rel_tol: 1.0e-06
+      in_range:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      air_change:
+        value: 1.36
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: N-9007-V2
+  title: Ratio worked out from the two flows
+  kind: hand_calculation
+  source: 90/60 = 1.5 against a design ratio of 1.2, which is still inside the band of the fit.
+  inputs:
+    design_characteristic: 1.8
+    design_ratio: 1.2
+    water_flow: 90 kg/s
+    air_flow: 60 kg/s
+  expect:
+    no_warnings: true
+    results:
+      characteristic:
+        value: 1.57444139
+        unit: '1'
+        rel_tol: 1.0e-06
+      coefficient:
+        value: 2.00808112
+        unit: '1'
+        rel_tol: 1.0e-06
+      ratio_result:
+        value: 1.5
+        unit: '1'
+        rel_tol: 1.0e-06
+      characteristic_change:
+        value: 0.874689659
+        unit: '1'
+        rel_tol: 1.0e-06
+      ratio_change:
+        value: 1.25
+        unit: '1'
+        rel_tol: 1.0e-06
+      in_range:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      air_change:
+        value: 0.8
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: N-9007-V3
+  title: Ratio far above the design point
+  kind: cross_check
+  source: 2.5 is past one and a half times 1.36, where the report says the straight line no longer holds.
+  inputs:
+    design_characteristic: 1.4
+    design_ratio: 1.36
+    ratio: 2.5
+  expect:
+    warnings:
+    - out_of_fit
+    results:
+      characteristic:
+        value: 0.971599708
+        unit: '1'
+        rel_tol: 1.0e-06
+      coefficient:
+        value: 1.68364832
+        unit: '1'
+        rel_tol: 1.0e-06
+      ratio_result:
+        value: 2.5
+        unit: '1'
+        rel_tol: 1.0e-06
+      characteristic_change:
+        value: 0.693999791
+        unit: '1'
+        rel_tol: 1.0e-06
+      ratio_change:
+        value: 1.83823529
+        unit: '1'
+        rel_tol: 1.0e-06
+      in_range:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      air_change:
+        value: 0.544
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: N-9007-B1
+  title: Tower at its design point
+  kind: boundary
+  source: At the design ratio the characteristic is the design one and both changes are 1.
+  inputs:
+    design_characteristic: 1.4
+    design_ratio: 1.36
+    ratio: 1.36
+  expect:
+    results:
+      characteristic:
+        value: 1.4
+        unit: '1'
+        rel_tol: 1.0e-06
+      coefficient:
+        value: 1.68364832
+        unit: '1'
+        rel_tol: 1.0e-06
+      ratio_result:
+        value: 1.36
+        unit: '1'
+        rel_tol: 1.0e-06
+      characteristic_change:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      ratio_change:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      in_range:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      air_change:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: N-9007-V4
+  title: Slope from a test of the tower
+  kind: hand_calculation
+  source: A test that gives −0.75 makes the characteristic change faster with the ratio.
+  inputs:
+    design_characteristic: 1.4
+    design_ratio: 1.36
+    ratio: 1.0
+    slope: -0.75
+  expect:
+    no_warnings: true
+    results:
+      characteristic:
+        value: 1.7631214
+        unit: '1'
+        rel_tol: 1.0e-06
+      coefficient:
+        value: 1.7631214
+        unit: '1'
+        rel_tol: 1.0e-06
+      ratio_result:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      characteristic_change:
+        value: 1.25937243
+        unit: '1'
+        rel_tol: 1.0e-06
+      ratio_change:
+        value: 0.735294118
+        unit: '1'
+        rel_tol: 1.0e-06
+      in_range:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      air_change:
+        value: 1.36
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: N-9007-R1
+  title: Neither a ratio nor the two flows
+  kind: reject
+  source: The new ratio of water to air is missing.
+  inputs:
+    design_characteristic: 1.4
+    design_ratio: 1.36
+  expect_error: missing_input

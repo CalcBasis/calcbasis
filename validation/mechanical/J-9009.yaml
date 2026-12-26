@@ -1,0 +1,331 @@
+calculation: mechanical/J-9009
+cases:
+- id: J-9009-V1
+  title: Glulam beam after the fire
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of EN 1995-1-2:2004, Annex A
+  inputs:
+    opening_factor: 0.06 m**0.5
+    absorptivity: 1160 J/(m**2*s**0.5*K)
+    fire_load: 100 MJ/m**2
+    notional_rate: 0.7 mm/min
+    width: 215 mm
+    depth: 600 mm
+  expect:
+    no_warnings: true
+    results:
+      char_depth:
+        value: 25.59375
+        unit: mm
+        rel_tol: 1.0e-06
+      final_char_depth:
+        value: 25.59375
+        unit: mm
+        rel_tol: 1.0e-06
+      charring_rate:
+        value: 0.853125
+        unit: mm/min
+        rel_tol: 1.0e-06
+      heating_time:
+        value: 15.0
+        unit: min
+        rel_tol: 1.0e-06
+      wall_factor:
+        value: 2.25
+        unit: '1'
+        rel_tol: 1.0e-06
+      residual_width:
+        value: 163.8125
+        unit: mm
+        rel_tol: 1.0e-06
+      residual_depth:
+        value: 574.40625
+        unit: mm
+        rel_tol: 1.0e-06
+      strength_factor:
+        value: 0.619069767
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-9009-heating
+  title: Beam while the fire grows
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of EN 1995-1-2:2004, Annex A
+  inputs:
+    opening_factor: 0.05 m**0.5
+    absorptivity: 1500 J/(m**2*s**0.5*K)
+    fire_load: 120 MJ/m**2
+    time: 15 min
+    width: 190 mm
+    depth: 500 mm
+  expect:
+    no_warnings: true
+    results:
+      char_depth:
+        value: 11.7613636
+        unit: mm
+        rel_tol: 1.0e-06
+      final_char_depth:
+        value: 33.8727273
+        unit: mm
+        rel_tol: 1.0e-06
+      charring_rate:
+        value: 0.784090909
+        unit: mm/min
+        rel_tol: 1.0e-06
+      heating_time:
+        value: 21.6
+        unit: min
+        rel_tol: 1.0e-06
+      wall_factor:
+        value: 0.934444444
+        unit: '1'
+        rel_tol: 1.0e-06
+      residual_width:
+        value: 166.477273
+        unit: mm
+        rel_tol: 1.0e-06
+      residual_depth:
+        value: 488.238636
+        unit: mm
+        rel_tol: 1.0e-06
+      strength_factor:
+        value: 0.929690847
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-9009-cooling
+  title: Beam in the cooling phase
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of EN 1995-1-2:2004, Annex A
+  inputs:
+    opening_factor: 0.08 m**0.5
+    absorptivity: 1160 J/(m**2*s**0.5*K)
+    fire_load: 150 MJ/m**2
+    time: 40 min
+    width: 240 mm
+    depth: 700 mm
+  expect:
+    no_warnings: true
+    results:
+      char_depth:
+        value: 34.64375
+        unit: mm
+        rel_tol: 1.0e-06
+      final_char_depth:
+        value: 36.45
+        unit: mm
+        rel_tol: 1.0e-06
+      charring_rate:
+        value: 1.08
+        unit: mm/min
+        rel_tol: 1.0e-06
+      heating_time:
+        value: 16.875
+        unit: min
+        rel_tol: 1.0e-06
+      wall_factor:
+        value: 4.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      residual_width:
+        value: 170.7125
+        unit: mm
+        rel_tol: 1.0e-06
+      residual_depth:
+        value: 665.35625
+        unit: mm
+        rel_tol: 1.0e-06
+      strength_factor:
+        value: 0.93390721
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-9009-late
+  title: Between three and five times the heating time
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of EN 1995-1-2:2004, Annex A
+  inputs:
+    opening_factor: 0.06 m**0.5
+    absorptivity: 1300 J/(m**2*s**0.5*K)
+    fire_load: 110 MJ/m**2
+    notional_rate: 0.7 mm/min
+    time: 65 min
+    width: 240 mm
+    depth: 600 mm
+  expect:
+    no_warnings: true
+    results:
+      char_depth:
+        value: 26.8211297
+        unit: mm
+        rel_tol: 1.0e-06
+      final_char_depth:
+        value: 26.8211297
+        unit: mm
+        rel_tol: 1.0e-06
+      charring_rate:
+        value: 0.812761506
+        unit: mm/min
+        rel_tol: 1.0e-06
+      heating_time:
+        value: 16.5
+        unit: min
+        rel_tol: 1.0e-06
+      wall_factor:
+        value: 1.79147929
+        unit: '1'
+        rel_tol: 1.0e-06
+      residual_width:
+        value: 186.357741
+        unit: mm
+        rel_tol: 1.0e-06
+      residual_depth:
+        value: 573.17887
+        unit: mm
+        rel_tol: 1.0e-06
+      strength_factor:
+        value: 0.798947122
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-9009-three
+  title: Exactly three times the heating time
+  kind: boundary
+  source: Worked out in Python apart from the engine, from the printed equations of EN 1995-1-2:2004, Annex A
+  inputs:
+    opening_factor: 0.09 m**0.5
+    absorptivity: 1160 J/(m**2*s**0.5*K)
+    fire_load: 100 MJ/m**2
+    time: 30 min
+    width: 200 mm
+    depth: 500 mm
+  expect:
+    no_warnings: true
+    results:
+      char_depth:
+        value: 22.3636364
+        unit: mm
+        rel_tol: 1.0e-06
+      final_char_depth:
+        value: 22.3636364
+        unit: mm
+        rel_tol: 1.0e-06
+      charring_rate:
+        value: 1.11818182
+        unit: mm/min
+        rel_tol: 1.0e-06
+      heating_time:
+        value: 10.0
+        unit: min
+        rel_tol: 1.0e-06
+      wall_factor:
+        value: 5.0625
+        unit: '1'
+        rel_tol: 1.0e-06
+      residual_width:
+        value: 155.272727
+        unit: mm
+        rel_tol: 1.0e-06
+      residual_depth:
+        value: 477.636364
+        unit: mm
+        rel_tol: 1.0e-06
+      strength_factor:
+        value: 0.925128975
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-9009-narrow
+  title: Narrow joist chars too deep
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of EN 1995-1-2:2004, Annex A
+  inputs:
+    opening_factor: 0.06 m**0.5
+    absorptivity: 1160 J/(m**2*s**0.5*K)
+    fire_load: 100 MJ/m**2
+    width: 100 mm
+    depth: 300 mm
+  expect:
+    warnings:
+    - deep_char
+    - narrow_member
+    results:
+      char_depth:
+        value: 29.25
+        unit: mm
+        rel_tol: 1.0e-06
+      final_char_depth:
+        value: 29.25
+        unit: mm
+        rel_tol: 1.0e-06
+      charring_rate:
+        value: 0.975
+        unit: mm/min
+        rel_tol: 1.0e-06
+      heating_time:
+        value: 15.0
+        unit: min
+        rel_tol: 1.0e-06
+      wall_factor:
+        value: 2.25
+        unit: '1'
+        rel_tol: 1.0e-06
+      residual_width:
+        value: 41.5
+        unit: mm
+        rel_tol: 1.0e-06
+      residual_depth:
+        value: 270.75
+        unit: mm
+        rel_tol: 1.0e-06
+- id: J-9009-gone
+  title: Long fire eats a thin beam
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of EN 1995-1-2:2004, Annex A
+  inputs:
+    opening_factor: 0.03 m**0.5
+    absorptivity: 800 J/(m**2*s**0.5*K)
+    fire_load: 200 MJ/m**2
+    width: 120 mm
+    depth: 300 mm
+  expect:
+    warnings:
+    - long_heating
+    - deep_char
+    - burnt_through
+    results:
+      char_depth:
+        value: 100.629921
+        unit: mm
+        rel_tol: 1.0e-06
+      final_char_depth:
+        value: 100.629921
+        unit: mm
+        rel_tol: 1.0e-06
+      charring_rate:
+        value: 0.838582677
+        unit: mm/min
+        rel_tol: 1.0e-06
+      heating_time:
+        value: 60.0
+        unit: min
+        rel_tol: 1.0e-06
+      wall_factor:
+        value: 1.18265625
+        unit: '1'
+        rel_tol: 1.0e-06
+      residual_width:
+        value: 0.0
+        unit: mm
+        abs_tol: 1.0e-06
+      residual_depth:
+        value: 199.370079
+        unit: mm
+        rel_tol: 1.0e-06
+- id: J-9009-cold
+  title: Opening factor below the range
+  kind: reject
+  source: ''
+  inputs:
+    opening_factor: 0.01 m**0.5
+    absorptivity: 2200 J/(m**2*s**0.5*K)
+    fire_load: 100 MJ/m**2
+    width: 200 mm
+    depth: 500 mm
+  expect_error: out_of_scope

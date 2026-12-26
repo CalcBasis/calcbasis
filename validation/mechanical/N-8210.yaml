@@ -1,0 +1,279 @@
+calculation: mechanical/N-8210
+cases:
+- id: N-8210-V1
+  title: Chiller of 300 kW with full recovery
+  kind: hand_calculation
+  source: 366.7 kW of condenser heat, of which the building uses 200 kW and heats 17.2 m³/h of water by 10 K.
+  inputs:
+    cooling_load: 300.0 kW
+    eer: 4.5
+    heat_demand: 200.0 kW
+    water_inlet: 40.0 degC
+    water_outlet: 50.0 degC
+  expect:
+    no_warnings: true
+    results:
+      condenser_heat:
+        value: 366.666667
+        unit: kW
+        rel_tol: 1.0e-06
+      recoverable:
+        value: 366.666667
+        unit: kW
+        rel_tol: 1.0e-06
+      used:
+        value: 200.0
+        unit: kW
+        rel_tol: 1.0e-06
+      to_tower:
+        value: 166.666667
+        unit: kW
+        rel_tol: 1.0e-06
+      power:
+        value: 66.6666667
+        unit: kW
+        rel_tol: 1.0e-06
+      combined_cop:
+        value: 7.5
+        unit: '1'
+        rel_tol: 1.0e-06
+      heat_cop:
+        value: 3.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      fuel_saved:
+        value: 222.222222
+        unit: kW
+        rel_tol: 1.0e-06
+      recovery_share:
+        value: 0.545454545
+        unit: '1'
+        rel_tol: 1.0e-06
+      water_flow:
+        value: 17.1960831
+        unit: m**3/h
+        rel_tol: 1.0e-06
+- id: N-8210-V2
+  title: Desuperheater of 15 %
+  kind: hand_calculation
+  source: Only 55 kW of the condenser heat reach the water, which is less than the building asks for.
+  inputs:
+    cooling_load: 300.0 kW
+    eer: 4.5
+    heat_demand: 200.0 kW
+    water_inlet: 40.0 degC
+    water_outlet: 50.0 degC
+    recovery: desuperheat
+  expect:
+    warnings:
+    - demand_above
+    results:
+      condenser_heat:
+        value: 366.666667
+        unit: kW
+        rel_tol: 1.0e-06
+      recoverable:
+        value: 55.0
+        unit: kW
+        rel_tol: 1.0e-06
+      used:
+        value: 55.0
+        unit: kW
+        rel_tol: 1.0e-06
+      to_tower:
+        value: 311.666667
+        unit: kW
+        rel_tol: 1.0e-06
+      power:
+        value: 66.6666667
+        unit: kW
+        rel_tol: 1.0e-06
+      combined_cop:
+        value: 5.325
+        unit: '1'
+        rel_tol: 1.0e-06
+      heat_cop:
+        value: 0.825
+        unit: '1'
+        rel_tol: 1.0e-06
+      fuel_saved:
+        value: 61.1111111
+        unit: kW
+        rel_tol: 1.0e-06
+      recovery_share:
+        value: 0.15
+        unit: '1'
+        rel_tol: 1.0e-06
+      water_flow:
+        value: 4.72892286
+        unit: m**3/h
+        rel_tol: 1.0e-06
+- id: N-8210-V3
+  title: Power given instead of the ratio
+  kind: hand_calculation
+  source: A compressor of 80 kW gives 380 kW of condenser heat.
+  inputs:
+    cooling_load: 300.0 kW
+    compressor_power: 80.0 kW
+    heat_demand: 500.0 kW
+  expect:
+    warnings:
+    - demand_above
+    results:
+      condenser_heat:
+        value: 380.0
+        unit: kW
+        rel_tol: 1.0e-06
+      recoverable:
+        value: 380.0
+        unit: kW
+        rel_tol: 1.0e-06
+      used:
+        value: 380.0
+        unit: kW
+        rel_tol: 1.0e-06
+      to_tower:
+        value: 0.0
+        unit: kW
+        abs_tol: 1.0e-09
+      power:
+        value: 80.0
+        unit: kW
+        rel_tol: 1.0e-06
+      combined_cop:
+        value: 8.5
+        unit: '1'
+        rel_tol: 1.0e-06
+      heat_cop:
+        value: 4.75
+        unit: '1'
+        rel_tol: 1.0e-06
+      fuel_saved:
+        value: 422.222222
+        unit: kW
+        rel_tol: 1.0e-06
+      recovery_share:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: N-8210-V4
+  title: Without a demand
+  kind: hand_calculation
+  source: Everything that the condenser gives off is counted as used.
+  inputs:
+    cooling_load: 300.0 kW
+    eer: 4.5
+  expect:
+    no_warnings: true
+    results:
+      condenser_heat:
+        value: 366.666667
+        unit: kW
+        rel_tol: 1.0e-06
+      recoverable:
+        value: 366.666667
+        unit: kW
+        rel_tol: 1.0e-06
+      used:
+        value: 366.666667
+        unit: kW
+        rel_tol: 1.0e-06
+      to_tower:
+        value: 0.0
+        unit: kW
+        abs_tol: 1.0e-09
+      power:
+        value: 66.6666667
+        unit: kW
+        rel_tol: 1.0e-06
+      combined_cop:
+        value: 10.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      heat_cop:
+        value: 5.5
+        unit: '1'
+        rel_tol: 1.0e-06
+      fuel_saved:
+        value: 407.407407
+        unit: kW
+        rel_tol: 1.0e-06
+      recovery_share:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: N-8210-B1
+  title: Demand exactly equal to the heat that can be recovered
+  kind: boundary
+  source: 366.67 kW asked for and 366.67 kW available.
+  inputs:
+    cooling_load: 300.0 kW
+    eer: 4.5
+    heat_demand: 366.6666666666667 kW
+    water_inlet: 40.0 degC
+    water_outlet: 50.0 degC
+  expect:
+    results:
+      condenser_heat:
+        value: 366.666667
+        unit: kW
+        rel_tol: 1.0e-06
+      recoverable:
+        value: 366.666667
+        unit: kW
+        rel_tol: 1.0e-06
+      used:
+        value: 366.666667
+        unit: kW
+        rel_tol: 1.0e-06
+      to_tower:
+        value: 0.0
+        unit: kW
+        abs_tol: 1.0e-09
+      power:
+        value: 66.6666667
+        unit: kW
+        rel_tol: 1.0e-06
+      combined_cop:
+        value: 10.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      heat_cop:
+        value: 5.5
+        unit: '1'
+        rel_tol: 1.0e-06
+      fuel_saved:
+        value: 407.407407
+        unit: kW
+        rel_tol: 1.0e-06
+      recovery_share:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      water_flow:
+        value: 31.5261524
+        unit: m**3/h
+        rel_tol: 1.0e-06
+- id: N-8210-R1
+  title: Ratio and power both given
+  kind: reject
+  source: Only one of the two is allowed.
+  inputs:
+    cooling_load: 300.0 kW
+    eer: 4.5
+    heat_demand: 200.0 kW
+    water_inlet: 40.0 degC
+    water_outlet: 50.0 degC
+    compressor_power: 70.0 kW
+  expect_error: missing_input
+- id: N-8210-R2
+  title: Water that does not get warmer
+  kind: reject
+  source: The same temperature in and out.
+  inputs:
+    cooling_load: 300.0 kW
+    eer: 4.5
+    heat_demand: 200.0 kW
+    water_inlet: 40.0 degC
+    water_outlet: 40.0 degC
+  expect_error: out_of_scope

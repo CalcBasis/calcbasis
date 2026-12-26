@@ -1,0 +1,295 @@
+calculation: mechanical/J-8001
+cases:
+- id: J-8001-V1
+  title: Two storeys, intensity 7, 0.35 kPa in the country
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from Tables 9.1.7-1 and 9.1.7-2 of GB 50005-2017
+  inputs:
+    storeys: 2
+    storey: 1
+    floor_area: 120 m**2
+    facing_length: 12 m
+    intensity: 7_010g
+    wind_pressure: 0.35 kPa
+    wall_length: 12 m
+    wall_distance: 8 m
+  expect:
+    no_warnings: true
+    results:
+      required_length:
+        value: 10.8
+        unit: m
+        rel_tol: 1.0e-06
+      seismic_length:
+        value: 10.8
+        unit: m
+        rel_tol: 1.0e-06
+      wind_length:
+        value: 9.6
+        unit: m
+        rel_tol: 1.0e-06
+      largest_distance:
+        value: 10.6
+        unit: m
+        rel_tol: 1.0e-06
+      sheathing_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.9
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-8001-quake
+  title: Ground floor of three storeys, 0.15 g, with a concrete topping
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from Tables 9.1.7-1 and 9.1.7-2 of GB 50005-2017
+  inputs:
+    storeys: 3
+    storey: 1
+    floor_area: 200 m**2
+    facing_length: 10 m
+    intensity: 7_015g
+    wind_pressure: 0.4 kPa
+    terrain: B
+    concrete_topping: 'yes'
+    wall_length: 60 m
+  expect:
+    no_warnings: true
+    results:
+      required_length:
+        value: 55.2
+        unit: m
+        rel_tol: 1.0e-06
+      seismic_length:
+        value: 55.2
+        unit: m
+        rel_tol: 1.0e-06
+      wind_length:
+        value: 15.4
+        unit: m
+        rel_tol: 1.0e-06
+      largest_distance:
+        value: 7.6
+        unit: m
+        rel_tol: 1.0e-06
+      sheathing_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.92
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-8001-both
+  title: Panels on both faces in town
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from Tables 9.1.7-1 and 9.1.7-2 of GB 50005-2017
+  inputs:
+    storeys: 2
+    storey: 1
+    floor_area: 150 m**2
+    facing_length: 14 m
+    intensity: 8_020g
+    wind_pressure: 0.7 kPa
+    terrain: C
+    sheathing: both_sides
+  expect:
+    no_warnings: true
+    results:
+      required_length:
+        value: 15.0
+        unit: m
+        rel_tol: 1.0e-06
+      seismic_length:
+        value: 15.0
+        unit: m
+        rel_tol: 1.0e-06
+      wind_length:
+        value: 8.75
+        unit: m
+        rel_tol: 1.0e-06
+      largest_distance:
+        value: 7.6
+        unit: m
+        rel_tol: 1.0e-06
+      sheathing_factor:
+        value: 0.5
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-8001-other
+  title: Wall of 5 kN/m by the coast
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from Tables 9.1.7-1 and 9.1.7-2 of GB 50005-2017
+  inputs:
+    storeys: 1
+    storey: 1
+    floor_area: 90 m**2
+    facing_length: 10 m
+    intensity: '6'
+    wind_pressure: 0.38 kPa
+    terrain: A
+    sheathing: other
+    panel_strength: 5 kN/m
+  expect:
+    no_warnings: true
+    results:
+      required_length:
+        value: 4.34
+        unit: m
+        rel_tol: 1.0e-06
+      seismic_length:
+        value: 1.26
+        unit: m
+        rel_tol: 1.0e-06
+      wind_length:
+        value: 4.34
+        unit: m
+        rel_tol: 1.0e-06
+      largest_distance:
+        value: 7.6
+        unit: m
+        rel_tol: 1.0e-06
+      sheathing_factor:
+        value: 0.7
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-8001-gypsum
+  title: Gypsum walls that are too short and too far apart
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from Tables 9.1.7-1 and 9.1.7-2 of GB 50005-2017
+  inputs:
+    storeys: 2
+    storey: 2
+    floor_area: 100 m**2
+    facing_length: 10 m
+    intensity: 7_010g
+    wind_pressure: 0.2 kPa
+    sheathing: gypsum
+    wall_length: 8 m
+    wall_distance: 11 m
+  expect:
+    warnings:
+    - short_walls
+    - walls_far_apart
+    results:
+      required_length:
+        value: 10.0
+        unit: m
+        rel_tol: 1.0e-06
+      seismic_length:
+        value: 10.0
+        unit: m
+        rel_tol: 1.0e-06
+      wind_length:
+        value: 6.8
+        unit: m
+        rel_tol: 1.0e-06
+      largest_distance:
+        value: 10.6
+        unit: m
+        rel_tol: 1.0e-06
+      sheathing_factor:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      utilization:
+        value: 1.25
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-8001-limits
+  title: Every condition of 9.1.6 at its limit
+  kind: boundary
+  source: Worked out in Python apart from the engine, from Tables 9.1.7-1 and 9.1.7-2 of GB 50005-2017
+  inputs:
+    storeys: 3
+    storey: 1
+    floor_area: 600 m**2
+    facing_length: 30 m
+    intensity: '6'
+    wind_pressure: 0.3 kPa
+    storey_height: 3.6 m
+    floor_load: 2.5 kPa
+    clear_span: 12 m
+    roof_slope: 1.0
+  expect:
+    no_warnings: true
+    results:
+      required_length:
+        value: 30.9
+        unit: m
+        rel_tol: 1.0e-06
+      seismic_length:
+        value: 24.0
+        unit: m
+        rel_tol: 1.0e-06
+      wind_length:
+        value: 30.9
+        unit: m
+        rel_tol: 1.0e-06
+      largest_distance:
+        value: 10.6
+        unit: m
+        rel_tol: 1.0e-06
+      sheathing_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-8001-wide
+  title: Span above 12 m
+  kind: reject
+  source: ''
+  inputs:
+    storeys: 2
+    floor_area: 120 m**2
+    facing_length: 12 m
+    intensity: 7_010g
+    wind_pressure: 0.35 kPa
+    clear_span: 12.5 m
+  expect_error: out_of_scope
+- id: J-8001-three_8
+  title: Three storeys at intensity 8
+  kind: reject
+  source: ''
+  inputs:
+    storeys: 3
+    floor_area: 120 m**2
+    facing_length: 12 m
+    intensity: 8_020g
+    wind_pressure: 0.35 kPa
+  expect_error: out_of_scope
+- id: J-8001-windy
+  title: Wind above the table
+  kind: reject
+  source: ''
+  inputs:
+    storeys: 2
+    floor_area: 120 m**2
+    facing_length: 12 m
+    intensity: 7_010g
+    wind_pressure: 0.6 kPa
+  expect_error: out_of_scope
+- id: J-8001-storey
+  title: Storey above the building
+  kind: reject
+  source: ''
+  inputs:
+    storeys: 2
+    floor_area: 120 m**2
+    facing_length: 12 m
+    intensity: 7_010g
+    wind_pressure: 0.35 kPa
+    storey: 3
+  expect_error: invalid_value
+- id: J-8001-no_strength
+  title: Other walls without their strength
+  kind: reject
+  source: ''
+  inputs:
+    storeys: 2
+    floor_area: 120 m**2
+    facing_length: 12 m
+    intensity: 7_010g
+    wind_pressure: 0.35 kPa
+    sheathing: other
+  expect_error: missing_input

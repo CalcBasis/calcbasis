@@ -1,0 +1,317 @@
+calculation: mechanical/J-1310
+cases:
+- id: J-1310-V1
+  title: 'SP 20, Example 2: wall of 200 mm with 27 and 16 kN/m'
+  kind: published
+  source: 'SP 20(S&T):1991, Part 1, Example 2 on resultant eccentricity: 1.77 cm'
+  inputs:
+    support: given
+    thickness: 200 mm
+    load: 16 kN/m
+    axial_load: 27 kN/m
+    given_eccentricity: 4.75 cm
+  expect:
+    no_warnings: true
+    results:
+      eccentricity:
+        value: 17.7
+        unit: mm
+        rel_tol: 0.003
+- id: J-1310-outer
+  title: Slab with full bearing less cover on an outer wall
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of IS 1905:1987, Appendix A
+  inputs:
+    support: outer
+    thickness: 230 mm
+    load: 18 kN/m
+    axial_load: 40 kN/m
+    span: 4 m
+    bearing: 100 mm
+  expect:
+    no_warnings: true
+    results:
+      eccentricity:
+        value: 20.1724138
+        unit: mm
+        rel_tol: 1.0e-06
+      ratio:
+        value: 0.0877061469
+        unit: '1'
+        rel_tol: 1.0e-06
+      floor_eccentricity:
+        value: 65.0
+        unit: mm
+        rel_tol: 1.0e-06
+      moment:
+        value: 1.17
+        unit: kN*m/m
+        rel_tol: 1.0e-06
+      total_load:
+        value: 58.0
+        unit: kN/m
+        rel_tol: 1.0e-06
+- id: J-1310-long
+  title: Slab with a span above 30 thicknesses
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of IS 1905:1987, Appendix A
+  inputs:
+    support: outer
+    thickness: 190 mm
+    load: 22 kN/m
+    axial_load: 30 kN/m
+    span: 6 m
+    bearing: 100 mm
+  expect:
+    no_warnings: true
+    results:
+      eccentricity:
+        value: 26.0897436
+        unit: mm
+        rel_tol: 1.0e-06
+      ratio:
+        value: 0.13731444
+        unit: '1'
+        rel_tol: 1.0e-06
+      floor_eccentricity:
+        value: 61.6666667
+        unit: mm
+        rel_tol: 1.0e-06
+      moment:
+        value: 1.35666667
+        unit: kN*m/m
+        rel_tol: 1.0e-06
+      total_load:
+        value: 52.0
+        unit: kN/m
+        rel_tol: 1.0e-06
+- id: J-1310-faced
+  title: Slab with cover bricks
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of IS 1905:1987, Appendix A
+  inputs:
+    support: faced
+    thickness: 230 mm
+    load: 20 kN/m
+    span: 4 m
+  expect:
+    no_warnings: true
+    results:
+      eccentricity:
+        value: 19.1666667
+        unit: mm
+        rel_tol: 1.0e-06
+      ratio:
+        value: 0.0833333333
+        unit: '1'
+        rel_tol: 1.0e-06
+      floor_eccentricity:
+        value: 19.1666667
+        unit: mm
+        rel_tol: 1.0e-06
+      moment:
+        value: 0.383333333
+        unit: kN*m/m
+        rel_tol: 1.0e-06
+      total_load:
+        value: 20.0
+        unit: kN/m
+        rel_tol: 1.0e-06
+- id: J-1310-even
+  title: 'Inner wall: spans that differ by exactly 15 percent'
+  kind: boundary
+  source: Worked out in Python apart from the engine, from the printed equations of IS 1905:1987, Appendix A
+  inputs:
+    support: inner
+    thickness: 230 mm
+    load: 20 kN/m
+    axial_load: 50 kN/m
+    second_load: 23 kN/m
+    span: 4 m
+    second_span: 4.6 m
+    bearing: 110 mm
+    second_bearing: 110 mm
+  expect:
+    no_warnings: true
+    results:
+      eccentricity:
+        value: 0.0
+        unit: mm
+        abs_tol: 1.0e-06
+      ratio:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-06
+      floor_eccentricity:
+        value: 0.0
+        unit: mm
+        abs_tol: 1.0e-06
+      moment:
+        value: 0.0
+        unit: kN*m/m
+        abs_tol: 1.0e-06
+      total_load:
+        value: 93.0
+        unit: kN/m
+        rel_tol: 1.0e-06
+- id: J-1310-uneven
+  title: Inner wall between spans of 3 and 5 m
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of IS 1905:1987, Appendix A
+  inputs:
+    support: inner
+    thickness: 230 mm
+    load: 15 kN/m
+    axial_load: 60 kN/m
+    second_load: 25 kN/m
+    span: 3 m
+    second_span: 5 m
+    bearing: 110 mm
+    second_bearing: 110 mm
+  expect:
+    no_warnings: true
+    results:
+      eccentricity:
+        value: 7.83333333
+        unit: mm
+        rel_tol: 1.0e-06
+      ratio:
+        value: 0.034057971
+        unit: '1'
+        rel_tol: 1.0e-06
+      floor_eccentricity:
+        value: 78.3333333
+        unit: mm
+        rel_tol: 1.0e-06
+      moment:
+        value: 0.783333333
+        unit: kN*m/m
+        rel_tol: 1.0e-06
+      total_load:
+        value: 100.0
+        unit: kN/m
+        rel_tol: 1.0e-06
+- id: J-1310-timber
+  title: Timber floor at exactly 30 thicknesses
+  kind: boundary
+  source: Worked out in Python apart from the engine, from the printed equations of IS 1905:1987, Appendix A
+  inputs:
+    support: timber
+    thickness: 200 mm
+    load: 8 kN/m
+    axial_load: 10 kN/m
+    span: 6 m
+  expect:
+    no_warnings: true
+    results:
+      eccentricity:
+        value: 14.8148148
+        unit: mm
+        rel_tol: 1.0e-06
+      ratio:
+        value: 0.0740740741
+        unit: '1'
+        rel_tol: 1.0e-06
+      floor_eccentricity:
+        value: 33.3333333
+        unit: mm
+        rel_tol: 1.0e-06
+      moment:
+        value: 0.266666667
+        unit: kN*m/m
+        rel_tol: 1.0e-06
+      total_load:
+        value: 18.0
+        unit: kN/m
+        rel_tol: 1.0e-06
+- id: J-1310-timber_long
+  title: Long timber floor without load from above
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of IS 1905:1987, Appendix A
+  inputs:
+    support: timber
+    thickness: 150 mm
+    load: 6 kN/m
+    span: 5 m
+  expect:
+    warnings:
+    - tension_side
+    results:
+      eccentricity:
+        value: 50.0
+        unit: mm
+        rel_tol: 1.0e-06
+      ratio:
+        value: 0.333333333
+        unit: '1'
+        rel_tol: 1.0e-06
+      floor_eccentricity:
+        value: 50.0
+        unit: mm
+        rel_tol: 1.0e-06
+      moment:
+        value: 0.3
+        unit: kN*m/m
+        rel_tol: 1.0e-06
+      total_load:
+        value: 6.0
+        unit: kN/m
+        rel_tol: 1.0e-06
+- id: J-1310-corbel
+  title: Load on a corbel
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of IS 1905:1987, Appendix A
+  inputs:
+    support: corbel
+    thickness: 230 mm
+    load: 10 kN/m
+    axial_load: 5 kN/m
+    bearing: 100 mm
+  expect:
+    warnings:
+    - off_centre
+    results:
+      eccentricity:
+        value: 110.0
+        unit: mm
+        rel_tol: 1.0e-06
+      ratio:
+        value: 0.47826087
+        unit: '1'
+        rel_tol: 1.0e-06
+      floor_eccentricity:
+        value: 165.0
+        unit: mm
+        rel_tol: 1.0e-06
+      moment:
+        value: 1.65
+        unit: kN*m/m
+        rel_tol: 1.0e-06
+      total_load:
+        value: 15.0
+        unit: kN/m
+        rel_tol: 1.0e-06
+- id: J-1310-faced_long
+  title: Cover bricks with a long span
+  kind: reject
+  source: ''
+  inputs:
+    support: faced
+    thickness: 190 mm
+    load: 20 kN/m
+    span: 6 m
+  expect_error: out_of_scope
+- id: J-1310-wide
+  title: Bearings wider than the wall
+  kind: reject
+  source: ''
+  inputs:
+    support: inner
+    thickness: 200 mm
+    load: 20 kN/m
+    span: 4 m
+    bearing: 110 mm
+    second_load: 20 kN/m
+    second_span: 4 m
+    second_bearing: 110 mm
+  expect_error: invalid_value

@@ -1,0 +1,249 @@
+calculation: mechanical/J-9302
+cases:
+- id: J-9302-V1
+  title: Beam of 300 mm on a beam of 400 mm
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of GB/T 50165-2020, F.0.8
+  inputs:
+    beams:
+    - depth: 300 mm
+      width: 200 mm
+    - depth: 400 mm
+      width: 250 mm
+    moment: 60 kN*m
+    shear: 40 kN
+    bending_strength: 11 MPa
+    shear_strength: 1.2 MPa
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.611724724
+        unit: '1'
+        rel_tol: 1.0e-06
+      critical_beam:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      critical_share:
+        value: 0.747663551
+        unit: '1'
+        rel_tol: 1.0e-06
+      bending_stress:
+        value: 6.72897196
+        unit: MPa
+        rel_tol: 1.0e-06
+      shear_stress:
+        value: 0.448598131
+        unit: MPa
+        rel_tol: 1.0e-06
+      lowest_share:
+        value: 0.747663551
+        unit: '1'
+        rel_tol: 1.0e-06
+      total_inertia:
+        value: 1783333330.0
+        unit: mm**4
+        rel_tol: 1.0e-06
+- id: J-9302-round
+  title: Two logs and a squared beam
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of GB/T 50165-2020, F.0.8
+  inputs:
+    beams:
+    - depth: 260 mm
+    - depth: 300 mm
+    - depth: 320 mm
+      width: 220 mm
+    moment: 45 kN*m
+    shear: 30 kN
+    bending_strength: 11 MPa
+    shear_strength: 1.2 MPa
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.53534016
+        unit: '1'
+        rel_tol: 1.0e-06
+      critical_beam:
+        value: 3.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      critical_share:
+        value: 0.491339165
+        unit: '1'
+        rel_tol: 1.0e-06
+      bending_stress:
+        value: 5.88874176
+        unit: MPa
+        rel_tol: 1.0e-06
+      shear_stress:
+        value: 0.314066227
+        unit: MPa
+        rel_tol: 1.0e-06
+      lowest_share:
+        value: 0.491339165
+        unit: '1'
+        rel_tol: 1.0e-06
+      total_inertia:
+        value: 1222672060.0
+        unit: mm**4
+        rel_tol: 1.0e-06
+- id: J-9302-short
+  title: 'Short upper beam: the lower one takes all'
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of GB/T 50165-2020, F.0.8
+  inputs:
+    beams:
+    - depth: 300 mm
+      width: 200 mm
+    - depth: 400 mm
+      width: 250 mm
+    lengths: short_top
+    moment: 60 kN*m
+    shear: 40 kN
+    bending_strength: 11 MPa
+    shear_strength: 1.2 MPa
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.818181818
+        unit: '1'
+        rel_tol: 1.0e-06
+      critical_beam:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      critical_share:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      bending_stress:
+        value: 9.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      shear_stress:
+        value: 0.6
+        unit: MPa
+        rel_tol: 1.0e-06
+      lowest_share:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      total_inertia:
+        value: 1783333330.0
+        unit: mm**4
+        rel_tol: 1.0e-06
+- id: J-9302-equal
+  title: Two equal beams share evenly
+  kind: boundary
+  source: Worked out in Python apart from the engine, from the printed equations of GB/T 50165-2020, F.0.8
+  inputs:
+    beams:
+    - depth: 300 mm
+      width: 200 mm
+    - depth: 300 mm
+      width: 200 mm
+    moment: 50 kN*m
+    bending_strength: 11 MPa
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.757575758
+        unit: '1'
+        rel_tol: 1.0e-06
+      critical_beam:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      critical_share:
+        value: 0.5
+        unit: '1'
+        rel_tol: 1.0e-06
+      bending_stress:
+        value: 8.33333333
+        unit: MPa
+        rel_tol: 1.0e-06
+      shear_stress:
+        value: 0.0
+        unit: MPa
+        abs_tol: 1.0e-06
+      lowest_share:
+        value: 0.5
+        unit: '1'
+        rel_tol: 1.0e-06
+      total_inertia:
+        value: 900000000.0
+        unit: mm**4
+        rel_tol: 1.0e-06
+- id: J-9302-weak
+  title: Overstressed stack
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of GB/T 50165-2020, F.0.8
+  inputs:
+    beams:
+    - depth: 200 mm
+      width: 150 mm
+    - depth: 240 mm
+      width: 180 mm
+    moment: 40 kN*m
+    bending_strength: 9 MPa
+  expect:
+    warnings:
+    - overloaded
+    results:
+      utilization:
+        value: 1.73520736
+        unit: '1'
+        rel_tol: 1.0e-06
+      critical_beam:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      critical_share:
+        value: 0.674648621
+        unit: '1'
+        rel_tol: 1.0e-06
+      bending_stress:
+        value: 15.6168662
+        unit: MPa
+        rel_tol: 1.0e-06
+      shear_stress:
+        value: 0.0
+        unit: MPa
+        abs_tol: 1.0e-06
+      lowest_share:
+        value: 0.674648621
+        unit: '1'
+        rel_tol: 1.0e-06
+      total_inertia:
+        value: 307360000.0
+        unit: mm**4
+        rel_tol: 1.0e-06
+- id: J-9302-no_shear
+  title: Shear force without a strength
+  kind: reject
+  source: ''
+  inputs:
+    beams:
+    - &id001
+      depth: 300 mm
+      width: 200 mm
+    - *id001
+    moment: 50 kN*m
+    shear: 30 kN
+    bending_strength: 11 MPa
+  expect_error: missing_input
+- id: J-9302-single
+  title: A single beam
+  kind: reject
+  source: ''
+  inputs:
+    beams:
+    - depth: 300 mm
+    moment: 50 kN*m
+    bending_strength: 11 MPa
+  expect_error: invalid_value

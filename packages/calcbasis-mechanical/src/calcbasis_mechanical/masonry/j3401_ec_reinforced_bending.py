@@ -6,7 +6,7 @@ import math
 
 from calcbasis import Calculation, Output, Param, register
 
-from ._common import EC_DESIGN_STRENGTH, en1996, missing, scope_error
+from ._common import EC_DESIGN_STRENGTH, EC_SCOPE, en1996, missing, scope_error
 
 CALC_ID = "mechanical/J-3401"
 
@@ -235,7 +235,7 @@ register(
             "The strength of the masonry holds in the direction of the compression: along the bed joints for a beam.",
         ),
         limitations=(
-            "EC_SCOPE",
+            EC_SCOPE,
             "Bars in pockets that are too far apart to count as a flanged section: use a width of at most three thicknesses.",
             "With an axial stress up to 0.3·f_d the force is left out of the resistance, on the safe side.",
             "Anchorage, cover against corrosion and the span to depth ratio need their own checks.",

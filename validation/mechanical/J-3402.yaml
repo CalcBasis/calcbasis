@@ -1,0 +1,242 @@
+calculation: mechanical/J-3402
+cases:
+- id: J-3402-V1
+  title: Simple beam with sideways supports
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed text of EN 1996-1-1:2005, 5.5.2.5, Table
+    5.2 and 6.6.3
+  inputs:
+    member: beam
+    support: simple
+    span: 4 m
+    effective_depth: 300 mm
+    compressed_width: 200 mm
+    restraint_distance: 4 m
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.666666667
+        unit: '1'
+        rel_tol: 1.0e-06
+      ratio:
+        value: 13.3333333
+        unit: '1'
+        rel_tol: 1.0e-06
+      ratio_limit:
+        value: 20.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      largest_span:
+        value: 6.0
+        unit: m
+        rel_tol: 1.0e-06
+      least_depth:
+        value: 200.0
+        unit: mm
+        rel_tol: 1.0e-06
+      restraint_limit:
+        value: 12.0
+        unit: m
+        rel_tol: 1.0e-06
+- id: J-3402-wall
+  title: Free-standing cantilever wall
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed text of EN 1996-1-1:2005, 5.5.2.5, Table
+    5.2 and 6.6.3
+  inputs:
+    member: wall
+    support: cantilever
+    span: 3 m
+    effective_depth: 140 mm
+    free_standing: 'yes'
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.915750916
+        unit: '1'
+        rel_tol: 1.0e-06
+      ratio:
+        value: 21.4285714
+        unit: '1'
+        rel_tol: 1.0e-06
+      ratio_limit:
+        value: 23.4
+        unit: '1'
+        rel_tol: 1.0e-06
+      largest_span:
+        value: 3.276
+        unit: m
+        rel_tol: 1.0e-06
+      least_depth:
+        value: 128.205128
+        unit: mm
+        rel_tol: 1.0e-06
+- id: J-3402-cantilever
+  title: Cantilever beam, narrow
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed text of EN 1996-1-1:2005, 5.5.2.5, Table
+    5.2 and 6.6.3
+  inputs:
+    member: beam
+    support: cantilever
+    span: 2 m
+    effective_depth: 400 mm
+    compressed_width: 150 mm
+    restraint_distance: 4 m
+  expect:
+    warnings:
+    - too_long
+    results:
+      utilization:
+        value: 1.06666667
+        unit: '1'
+        rel_tol: 1.0e-06
+      ratio:
+        value: 5.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      ratio_limit:
+        value: 7.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      largest_span:
+        value: 2.8
+        unit: m
+        rel_tol: 1.0e-06
+      least_depth:
+        value: 285.714286
+        unit: mm
+        rel_tol: 1.0e-06
+      restraint_limit:
+        value: 3.75
+        unit: m
+        rel_tol: 1.0e-06
+- id: J-3402-pocket
+  title: Pocket wall with a T flange
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed text of EN 1996-1-1:2005, 5.5.2.5, Table
+    5.2 and 6.6.3
+  inputs:
+    member: wall
+    support: simple
+    span: 3 m
+    effective_depth: 200 mm
+    flange: t_shaped
+    rib_width: 300 mm
+    flange_thickness: 102 mm
+    clear_height: 3.6 m
+    rib_spacing: 1.5 m
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.428571429
+        unit: '1'
+        rel_tol: 1.0e-06
+      ratio:
+        value: 15.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      ratio_limit:
+        value: 35.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      largest_span:
+        value: 7.0
+        unit: m
+        rel_tol: 1.0e-06
+      least_depth:
+        value: 85.7142857
+        unit: mm
+        rel_tol: 1.0e-06
+      flange_width:
+        value: 1200.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: J-3402-corner
+  title: L flange has half the parts of a T flange
+  kind: cross_check
+  source: Worked out in Python apart from the engine, from the printed text of EN 1996-1-1:2005, 5.5.2.5, Table
+    5.2 and 6.6.3
+  inputs:
+    member: wall
+    support: simple
+    span: 3 m
+    effective_depth: 200 mm
+    flange: l_shaped
+    rib_width: 300 mm
+    flange_thickness: 102 mm
+    clear_height: 7.8 m
+    rib_spacing: 1.5 m
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.428571429
+        unit: '1'
+        rel_tol: 1.0e-06
+      ratio:
+        value: 15.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      ratio_limit:
+        value: 35.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      largest_span:
+        value: 7.0
+        unit: m
+        rel_tol: 1.0e-06
+      least_depth:
+        value: 85.7142857
+        unit: mm
+        rel_tol: 1.0e-06
+      flange_width:
+        value: 750.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: J-3402-edge
+  title: Continuous wall at 45 times its depth
+  kind: boundary
+  source: Worked out in Python apart from the engine, from the printed text of EN 1996-1-1:2005, 5.5.2.5, Table
+    5.2 and 6.6.3
+  inputs:
+    member: wall
+    support: continuous
+    span: 4.5 m
+    effective_depth: 100 mm
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      ratio:
+        value: 45.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      ratio_limit:
+        value: 45.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      largest_span:
+        value: 4.5
+        unit: m
+        rel_tol: 1.0e-06
+      least_depth:
+        value: 100.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: J-3402-two_way
+  title: Beam that spans in two directions
+  kind: reject
+  source: ''
+  inputs:
+    member: beam
+    support: two_way
+    span: 4 m
+    effective_depth: 300 mm
+  expect_error: out_of_scope

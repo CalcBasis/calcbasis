@@ -1,0 +1,221 @@
+calculation: mechanical/J-4010
+cases:
+- id: J-4010-V1
+  title: Bottom zone of a slender wall, class 2
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of GB 50003-2011, 10.5.2 and 10.5.3
+  inputs:
+    shear_force: 300 kN
+    moment: 2200 kN*m
+    wall_class: '2'
+    zone: strengthened
+    wall_length: 3000 mm
+    wall_thickness: 190 mm
+    bar_distance: 300 mm
+    strength: 6.0 MPa
+    seismic_factor: 0.85
+  expect:
+    no_warnings: true
+    results:
+      design_shear:
+        value: 420.0
+        unit: kN
+        rel_tol: 1.0e-06
+      section_limit:
+        value: 724.235294
+        unit: kN
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.579922027
+        unit: '1'
+        rel_tol: 1.0e-06
+      increase:
+        value: 1.4
+        unit: '1'
+        rel_tol: 1.0e-06
+      shear_span_ratio:
+        value: 2.71604938
+        unit: '1'
+        rel_tol: 1.0e-06
+      least_thickness:
+        value: 110.185185
+        unit: mm
+        rel_tol: 1.0e-06
+- id: J-4010-stocky
+  title: Stocky wall of class 1
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of GB 50003-2011, 10.5.2 and 10.5.3
+  inputs:
+    shear_force: 250 kN
+    moment: 1000 kN*m
+    wall_class: '1'
+    zone: strengthened
+    wall_length: 3000 mm
+    wall_thickness: 190 mm
+    bar_distance: 300 mm
+    strength: 6.0 MPa
+    seismic_factor: 0.85
+  expect:
+    no_warnings: true
+    results:
+      design_shear:
+        value: 400.0
+        unit: kN
+        rel_tol: 1.0e-06
+      section_limit:
+        value: 543.176471
+        unit: kN
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.736408924
+        unit: '1'
+        rel_tol: 1.0e-06
+      increase:
+        value: 1.6
+        unit: '1'
+        rel_tol: 1.0e-06
+      shear_span_ratio:
+        value: 1.48148148
+        unit: '1'
+        rel_tol: 1.0e-06
+      least_thickness:
+        value: 139.917695
+        unit: mm
+        rel_tol: 1.0e-06
+- id: J-4010-upper
+  title: Above the bottom zone
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of GB 50003-2011, 10.5.2 and 10.5.3
+  inputs:
+    shear_force: 250 kN
+    moment: 1600 kN*m
+    wall_class: '1'
+    zone: general
+    wall_length: 3000 mm
+    wall_thickness: 190 mm
+    bar_distance: 300 mm
+    strength: 6.0 MPa
+    seismic_factor: 0.85
+  expect:
+    no_warnings: true
+    results:
+      design_shear:
+        value: 250.0
+        unit: kN
+        rel_tol: 1.0e-06
+      section_limit:
+        value: 724.235294
+        unit: kN
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.345191683
+        unit: '1'
+        rel_tol: 1.0e-06
+      increase:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      shear_span_ratio:
+        value: 2.37037037
+        unit: '1'
+        rel_tol: 1.0e-06
+      least_thickness:
+        value: 65.5864198
+        unit: mm
+        rel_tol: 1.0e-06
+- id: J-4010-two
+  title: Shear span ratio of exactly 2
+  kind: boundary
+  source: Worked out in Python apart from the engine, from the printed equations of GB 50003-2011, 10.5.2 and 10.5.3
+  inputs:
+    shear_force: 200 kN
+    moment: 1080 kN*m
+    wall_class: '3'
+    zone: strengthened
+    wall_length: 3000 mm
+    wall_thickness: 190 mm
+    bar_distance: 300 mm
+    strength: 6.0 MPa
+    seismic_factor: 0.85
+  expect:
+    no_warnings: true
+    results:
+      design_shear:
+        value: 240.0
+        unit: kN
+        rel_tol: 1.0e-06
+      section_limit:
+        value: 543.176471
+        unit: kN
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.441845354
+        unit: '1'
+        rel_tol: 1.0e-06
+      increase:
+        value: 1.2
+        unit: '1'
+        rel_tol: 1.0e-06
+      shear_span_ratio:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      least_thickness:
+        value: 83.9506173
+        unit: mm
+        rel_tol: 1.0e-06
+- id: J-4010-over
+  title: Section too small
+  kind: boundary
+  source: Worked out in Python apart from the engine, from the printed equations of GB 50003-2011, 10.5.2 and 10.5.3
+  inputs:
+    shear_force: 700 kN
+    moment: 2500 kN*m
+    wall_class: '3'
+    zone: strengthened
+    wall_length: 3000 mm
+    wall_thickness: 190 mm
+    bar_distance: 300 mm
+    strength: 6.0 MPa
+    seismic_factor: 0.85
+  expect:
+    warnings:
+    - overloaded
+    results:
+      design_shear:
+        value: 840.0
+        unit: kN
+        rel_tol: 1.0e-06
+      section_limit:
+        value: 543.176471
+        unit: kN
+        rel_tol: 1.0e-06
+      utilization:
+        value: 1.54645874
+        unit: '1'
+        rel_tol: 1.0e-06
+      increase:
+        value: 1.2
+        unit: '1'
+        rel_tol: 1.0e-06
+      shear_span_ratio:
+        value: 1.32275132
+        unit: '1'
+        rel_tol: 1.0e-06
+      least_thickness:
+        value: 293.82716
+        unit: mm
+        rel_tol: 1.0e-06
+- id: J-4010-short
+  title: Bars beyond the end of the wall
+  kind: reject
+  source: ''
+  inputs:
+    shear_force: 300 kN
+    moment: 900 kN*m
+    wall_class: '2'
+    zone: general
+    wall_length: 250 mm
+    wall_thickness: 190 mm
+    strength: 6 MPa
+  expect_error: invalid_value

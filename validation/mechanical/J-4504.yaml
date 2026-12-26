@@ -1,0 +1,226 @@
+calculation: mechanical/J-4504
+cases:
+- id: J-4504-V1
+  title: Main wall with 96 percent of the resistance
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of GB 50292-2015, Tables 5.4.2
+    and 5.4.3, 5.4.4 to 5.4.6
+  inputs:
+    member: main
+    kind: wall
+    resistance: 240
+    effect: 250
+    importance: 1.0
+    slenderness_ratio: 0.8
+  expect:
+    no_warnings: true
+    results:
+      grade:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      strength_grade:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      ratio:
+        value: 0.96
+        unit: '1'
+        rel_tol: 1.0e-06
+      other_grade:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      missing_resistance:
+        value: 0.04
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-4504-c
+  title: Main column, class 1
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of GB 50292-2015, Tables 5.4.2
+    and 5.4.3, 5.4.4 to 5.4.6
+  inputs:
+    member: main
+    kind: column
+    resistance: 310
+    effect: 310
+    importance: 1.1
+  expect:
+    no_warnings: true
+    results:
+      grade:
+        value: 3.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      strength_grade:
+        value: 3.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      ratio:
+        value: 0.909090909
+        unit: '1'
+        rel_tol: 1.0e-06
+      other_grade:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      missing_resistance:
+        value: 0.0909090909
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-4504-cracks
+  title: Strong enough, but cracked by load
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of GB 50292-2015, Tables 5.4.2
+    and 5.4.3, 5.4.4 to 5.4.6
+  inputs:
+    member: main
+    kind: wall
+    resistance: 300
+    effect: 250
+    importance: 1.0
+    load_crack: 'yes'
+  expect:
+    warnings:
+    - c_or_d
+    results:
+      grade:
+        value: 3.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      strength_grade:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      ratio:
+        value: 1.2
+        unit: '1'
+        rel_tol: 1.0e-06
+      other_grade:
+        value: 3.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      missing_resistance:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-06
+- id: J-4504-bow
+  title: Bowed column with a wide crack
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of GB 50292-2015, Tables 5.4.2
+    and 5.4.3, 5.4.4 to 5.4.6
+  inputs:
+    member: general
+    kind: column
+    resistance: 500
+    effect: 400
+    importance: 1.0
+    settlement_crack: 2 mm
+    bow: 18 mm
+    free_height: 4500 mm
+  expect:
+    warnings:
+    - c_or_d
+    - bow
+    results:
+      grade:
+        value: 3.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      strength_grade:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      ratio:
+        value: 1.25
+        unit: '1'
+        rel_tol: 1.0e-06
+      other_grade:
+        value: 3.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      missing_resistance:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-06
+- id: J-4504-d
+  title: Lintel with 80 percent of the resistance
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of GB 50292-2015, Tables 5.4.2
+    and 5.4.3, 5.4.4 to 5.4.6
+  inputs:
+    member: general
+    kind: wall
+    resistance: 80
+    effect: 100
+    importance: 1.0
+  expect:
+    no_warnings: true
+    results:
+      grade:
+        value: 4.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      strength_grade:
+        value: 4.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      ratio:
+        value: 0.8
+        unit: '1'
+        rel_tol: 1.0e-06
+      other_grade:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      missing_resistance:
+        value: 0.2
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-4504-limit
+  title: Exactly 0.90 for a general member
+  kind: boundary
+  source: Worked out in Python apart from the engine, from the printed equations of GB 50292-2015, Tables 5.4.2
+    and 5.4.3, 5.4.4 to 5.4.6
+  inputs:
+    member: general
+    kind: wall
+    resistance: 90
+    effect: 100
+    importance: 1.0
+    settlement_crack: 5 mm
+    slenderness_ratio: 1.1
+  expect:
+    no_warnings: true
+    results:
+      grade:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      strength_grade:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      ratio:
+        value: 0.9
+        unit: '1'
+        rel_tol: 1.0e-06
+      other_grade:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      missing_resistance:
+        value: 0.1
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: J-4504-zero
+  title: No load
+  kind: reject
+  source: ''
+  inputs:
+    member: main
+    kind: wall
+    resistance: 100
+    effect: 0
+  expect_error: out_of_scope

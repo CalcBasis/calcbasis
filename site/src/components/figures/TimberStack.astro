@@ -1,0 +1,15 @@
+---
+/** Two beams that lie on each other without joints. Slots: M (moment), V (shear force), h (depth of a beam), b (its width). */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 460 214" role="img" aria-label="Two loose beams on two supports bend alike under a load; their ends slide a little. Beside them the section.">
+  <Defs />
+  <path d="M40 70 Q165 92 290 70 V100 Q165 122 40 100 Z" fill="#ecd3a4" stroke="#14232b" stroke-width="2" /><path d="M40 100 Q165 122 290 100 V144 Q165 166 40 144 Z" fill="#ecd3a4" stroke="#14232b" stroke-width="2" /><path d="M58 148 l-10.0 18 h20 Z" fill="#fff" stroke="#14232b" stroke-width="2" /><path d="M272 148 l-10.0 18 h20 Z" fill="#fff" stroke="#14232b" stroke-width="2" />
+  <g stroke="#b93a0a" stroke-width="1.5" fill="none"><line x1="165" y1="30" x2="165" y2="78" marker-end="url(#ah)" /><line x1="58" y1="206" x2="58" y2="172" marker-end="url(#ah)" /><line x1="272" y1="206" x2="272" y2="172" marker-end="url(#ah)" /></g><rect x="350" y="72" width="50" height="30" fill="#ecd3a4" stroke="#14232b" stroke-width="2" /><path d="M354 86 H396" fill="none" stroke="#c39a5b" stroke-width="1" /><rect x="345" y="102" width="60" height="44" fill="#ecd3a4" stroke="#14232b" stroke-width="2" /><path d="M349 116 H401 M349 130 H401" fill="none" stroke="#c39a5b" stroke-width="1" />
+  <g stroke="#3a4a52" stroke-width="1" fill="none"><line x1="424" y1="102" x2="424" y2="146" marker-start="url(#ah)" marker-end="url(#ah)" /><line x1="345" y1="168" x2="405" y2="168" marker-start="url(#ah)" marker-end="url(#ah)" /><path d="M408 102 H430 M408 146 H430 M345 150 V174 M405 150 V174" stroke-width="1" /></g>
+  <g class="sym"><Sym s={l.V} x={66} y={202} /><Sym s={l.M} x={165} y={186} anchor="middle" /><Sym s={l.h} x={432} y={128} /><Sym s={l.b} x={375} y={186} anchor="middle" /></g>
+  <g class="note"></g>
+</svg>

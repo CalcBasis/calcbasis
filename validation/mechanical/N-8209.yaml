@@ -1,0 +1,220 @@
+calculation: mechanical/N-8209
+cases:
+- id: N-8209-V1
+  title: Office in a warm climate
+  kind: hand_calculation
+  source: 360 000 kW·h into the ground against 150 000 kW·h out of it, so 210 000 kW·h stay there.
+  inputs:
+    cooling_energy: 300000 kW*h
+    heating_energy: 200000 kW*h
+    borehole_length: 12000 m
+  expect:
+    warnings:
+    - imbalance_large
+    results:
+      rejected:
+        value: 360000.0
+        unit: kW*h
+        rel_tol: 1.0e-06
+      extracted:
+        value: 150000.0
+        unit: kW*h
+        rel_tol: 1.0e-06
+      imbalance:
+        value: 210000.0
+        unit: kW*h
+        rel_tol: 1.0e-06
+      imbalance_ratio:
+        value: 0.583333333
+        unit: '1'
+        rel_tol: 1.0e-06
+      needed_cooling:
+        value: 175000.0
+        unit: kW*h
+        rel_tol: 1.0e-06
+      per_metre:
+        value: 17.5
+        unit: kW*h/m
+        rel_tol: 1.0e-06
+      mean_flux:
+        value: 1.99771689
+        unit: W/m
+        rel_tol: 1.0e-06
+      in_per_metre:
+        value: 30.0
+        unit: kW*h/m
+        rel_tol: 1.0e-06
+      out_per_metre:
+        value: 12.5
+        unit: kW*h/m
+        rel_tol: 1.0e-06
+- id: N-8209-V2
+  title: With hot water all year
+  kind: hand_calculation
+  source: Hot water takes another 66 667 kW·h out of the ground.
+  inputs:
+    cooling_energy: 300000 kW*h
+    heating_energy: 200000 kW*h
+    borehole_length: 12000 m
+    hot_water_energy: 100000 kW*h
+  expect:
+    warnings:
+    - imbalance_large
+    results:
+      rejected:
+        value: 360000.0
+        unit: kW*h
+        rel_tol: 1.0e-06
+      extracted:
+        value: 216666.667
+        unit: kW*h
+        rel_tol: 1.0e-06
+      imbalance:
+        value: 143333.333
+        unit: kW*h
+        rel_tol: 1.0e-06
+      imbalance_ratio:
+        value: 0.398148148
+        unit: '1'
+        rel_tol: 1.0e-06
+      needed_cooling:
+        value: 119444.444
+        unit: kW*h
+        rel_tol: 1.0e-06
+      per_metre:
+        value: 11.9444444
+        unit: kW*h/m
+        rel_tol: 1.0e-06
+      mean_flux:
+        value: 1.36352106
+        unit: W/m
+        rel_tol: 1.0e-06
+      in_per_metre:
+        value: 30.0
+        unit: kW*h/m
+        rel_tol: 1.0e-06
+      out_per_metre:
+        value: 18.0555556
+        unit: kW*h/m
+        rel_tol: 1.0e-06
+- id: N-8209-V3
+  title: A tower that takes part of the heat
+  kind: hand_calculation
+  source: A tower that gives off 180 000 kW·h brings the year close to balance.
+  inputs:
+    cooling_energy: 300000 kW*h
+    heating_energy: 200000 kW*h
+    borehole_length: 12000 m
+    other_rejection: 180000 kW*h
+  expect:
+    no_warnings: true
+    results:
+      rejected:
+        value: 180000.0
+        unit: kW*h
+        rel_tol: 1.0e-06
+      extracted:
+        value: 150000.0
+        unit: kW*h
+        rel_tol: 1.0e-06
+      imbalance:
+        value: 30000.0
+        unit: kW*h
+        rel_tol: 1.0e-06
+      imbalance_ratio:
+        value: 0.166666667
+        unit: '1'
+        rel_tol: 1.0e-06
+      needed_cooling:
+        value: 25000.0
+        unit: kW*h
+        rel_tol: 1.0e-06
+      per_metre:
+        value: 2.5
+        unit: kW*h/m
+        rel_tol: 1.0e-06
+      mean_flux:
+        value: 0.285388128
+        unit: W/m
+        rel_tol: 1.0e-06
+      in_per_metre:
+        value: 15.0
+        unit: kW*h/m
+        rel_tol: 1.0e-06
+      out_per_metre:
+        value: 12.5
+        unit: kW*h/m
+        rel_tol: 1.0e-06
+- id: N-8209-V4
+  title: Heating dominated building
+  kind: hand_calculation
+  source: The ground gives more than it gets, so the imbalance is negative.
+  inputs:
+    cooling_energy: 80000 kW*h
+    heating_energy: 300000 kW*h
+    borehole_length: 10000 m
+  expect:
+    warnings:
+    - imbalance_large
+    results:
+      rejected:
+        value: 96000.0
+        unit: kW*h
+        rel_tol: 1.0e-06
+      extracted:
+        value: 225000.0
+        unit: kW*h
+        rel_tol: 1.0e-06
+      imbalance:
+        value: -129000.0
+        unit: kW*h
+        rel_tol: 1.0e-06
+      imbalance_ratio:
+        value: -0.573333333
+        unit: '1'
+        rel_tol: 1.0e-06
+      needed_heating:
+        value: 172000.0
+        unit: kW*h
+        rel_tol: 1.0e-06
+      per_metre:
+        value: -12.9
+        unit: kW*h/m
+        rel_tol: 1.0e-06
+      mean_flux:
+        value: -1.47260274
+        unit: W/m
+        rel_tol: 1.0e-06
+      in_per_metre:
+        value: 9.6
+        unit: kW*h/m
+        rel_tol: 1.0e-06
+      out_per_metre:
+        value: 22.5
+        unit: kW*h/m
+        rel_tol: 1.0e-06
+- id: N-8209-B1
+  title: Year exactly in balance
+  kind: boundary
+  source: 96 000 kW·h of cooling give what 153 600 kW·h of heating take.
+  inputs:
+    cooling_energy: 96000 kW*h
+    heating_energy: 153600 kW*h
+  expect:
+    results:
+      imbalance:
+        value: 0.0
+        unit: kW*h
+        abs_tol: 1.0e-09
+      imbalance_ratio:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+- id: N-8209-R1
+  title: Nothing for the ground to carry
+  kind: reject
+  source: No cooling and no heating.
+  inputs:
+    cooling_energy: 0 kW*h
+    heating_energy: 0 kW*h
+  expect_error: out_of_scope

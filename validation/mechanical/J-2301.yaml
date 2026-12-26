@@ -1,0 +1,191 @@
+calculation: mechanical/J-2301
+cases:
+- id: J-2301-V1
+  title: Wall of 4.5 by 3 m, 240 mm thick
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine from CECS 281:2010, A.1 and A.3, with plate moments from Navier's
+    double series
+  inputs:
+    wind_load: 0.8 kPa
+    length: 4.5 m
+    height: 3 m
+    thickness: 240 mm
+    bed_strength: 0.14 MPa
+    toothed_strength: 0.28 MPa
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.556568884
+        unit: '1'
+        rel_tol: 0.0001
+      upright_utilization:
+        value: 0.556568884
+        unit: '1'
+        rel_tol: 0.0001
+      sideways_utilization:
+        value: 0.140771561
+        unit: '1'
+        rel_tol: 0.0001
+      upright_moment:
+        value: 0.748028581
+        unit: kN*m/m
+        rel_tol: 0.0001
+      sideways_moment:
+        value: 0.378393957
+        unit: kN*m/m
+        rel_tol: 0.0001
+      height_ratio:
+        value: 0.666666667
+        unit: '1'
+        rel_tol: 1.0e-06
+      design_load:
+        value: 1.08
+        unit: kPa
+        rel_tol: 1.0e-06
+- id: J-2301-tall
+  title: Tall narrow wall of blocks
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine from CECS 281:2010, A.1 and A.3, with plate moments from Navier's
+    double series
+  inputs:
+    wind_load: 1.2 kPa
+    length: 2.5 m
+    height: 4.5 m
+    thickness: 190 mm
+    bed_strength: 0.06 MPa
+    toothed_strength: 0.09 MPa
+  expect:
+    warnings:
+    - overloaded
+    results:
+      utilization:
+        value: 1.71358683
+        unit: '1'
+        rel_tol: 0.0001
+      upright_utilization:
+        value: 0.970805246
+        unit: '1'
+        rel_tol: 0.0001
+      sideways_utilization:
+        value: 1.71358683
+        unit: '1'
+        rel_tol: 0.0001
+      upright_moment:
+        value: 0.350460694
+        unit: kN*m/m
+        rel_tol: 0.0001
+      sideways_moment:
+        value: 0.927907267
+        unit: kN*m/m
+        rel_tol: 0.0001
+      height_ratio:
+        value: 1.8
+        unit: '1'
+        rel_tol: 1.0e-06
+      design_load:
+        value: 1.62
+        unit: kPa
+        rel_tol: 1.0e-06
+- id: J-2301-thin
+  title: Thin wall in strong wind
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine from CECS 281:2010, A.1 and A.3, with plate moments from Navier's
+    double series
+  inputs:
+    wind_load: 1.5 kPa
+    length: 4 m
+    height: 3.2 m
+    thickness: 120 mm
+    bed_strength: 0.11 MPa
+    toothed_strength: 0.22 MPa
+    poisson: 0.2
+    wind_factor: 1.4
+  expect:
+    warnings:
+    - overloaded
+    results:
+      utilization:
+        value: 4.60049952
+        unit: '1'
+        rel_tol: 0.0001
+      upright_utilization:
+        value: 4.60049952
+        unit: '1'
+        rel_tol: 0.0001
+      sideways_utilization:
+        value: 1.63687537
+        unit: '1'
+        rel_tol: 0.0001
+      upright_moment:
+        value: 1.21453187
+        unit: kN*m/m
+        rel_tol: 0.0001
+      sideways_moment:
+        value: 0.864270196
+        unit: kN*m/m
+        rel_tol: 0.0001
+      height_ratio:
+        value: 0.8
+        unit: '1'
+        rel_tol: 1.0e-06
+      design_load:
+        value: 1.89
+        unit: kPa
+        rel_tol: 1.0e-06
+- id: J-2301-square
+  title: 'Square wall: the same moment both ways'
+  kind: boundary
+  source: Worked out in Python apart from the engine from CECS 281:2010, A.1 and A.3, with plate moments from Navier's
+    double series
+  inputs:
+    wind_load: 0.6 kPa
+    length: 3 m
+    height: 3 m
+    thickness: 240 mm
+    bed_strength: 0.17 MPa
+    toothed_strength: 0.33 MPa
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.189222975
+        unit: '1'
+        rel_tol: 0.0001
+      upright_utilization:
+        value: 0.189222975
+        unit: '1'
+        rel_tol: 0.0001
+      sideways_utilization:
+        value: 0.0974785021
+        unit: '1'
+        rel_tol: 0.0001
+      upright_moment:
+        value: 0.308811895
+        unit: kN*m/m
+        rel_tol: 0.0001
+      sideways_moment:
+        value: 0.308811895
+        unit: kN*m/m
+        rel_tol: 0.0001
+      height_ratio:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      design_load:
+        value: 0.81
+        unit: kPa
+        rel_tol: 1.0e-06
+- id: J-2301-nu
+  title: Poisson's ratio that no masonry has
+  kind: reject
+  source: ''
+  inputs:
+    wind_load: 0.8 kPa
+    length: 4 m
+    height: 3 m
+    thickness: 240 mm
+    bed_strength: 0.14 MPa
+    toothed_strength: 0.28 MPa
+    poisson: 0.6
+  expect_error: out_of_scope

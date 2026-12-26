@@ -1,0 +1,15 @@
+---
+/** Parts of a mortar mix. Slots: a, b, c, d (masses of cement, second binder, sand and water). */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 460 242" role="img" aria-label="Four bars of different height stand for the masses of cement, a second binder, sand and water in one mix, beside a mixing tub.">
+  <Defs />
+  <rect x="70" y="150" width="46" height="60" fill="#9aa7ac" stroke="#14232b" stroke-width="2" /><rect x="140" y="170" width="46" height="40" fill="#ece7dc" stroke="#14232b" stroke-width="2" /><rect x="210" y="50" width="46" height="160" fill="#dcc48f" stroke="#14232b" stroke-width="2" /><rect x="280" y="160" width="46" height="50" fill="#b7d3e0" stroke="#14232b" stroke-width="2" />
+  <path d="M50 210 H346" stroke="#14232b" stroke-width="2" /><path d="M366 150 h70 l-10 60 h-50 Z" fill="#d9d4c8" stroke="#14232b" stroke-width="2" />
+  <g stroke="#b93a0a" stroke-width="1.5" fill="none"><line x1="334" y1="120" x2="362" y2="140" marker-end="url(#ah)" /></g>
+  <g class="sym"><Sym s={l.a} x={93} y={142} anchor="middle" /><Sym s={l.b} x={163} y={162} anchor="middle" /><Sym s={l.c} x={233} y={42} anchor="middle" /><Sym s={l.d} x={303} y={152} anchor="middle" /></g>
+  <g class="note"><text x="93" y="230" text-anchor="middle">cement</text><text x="163" y="230" text-anchor="middle">lime or ash</text><text x="233" y="230" text-anchor="middle">sand</text><text x="303" y="230" text-anchor="middle">water</text><text x="401" y="230" text-anchor="middle">mortar</text></g>
+</svg>

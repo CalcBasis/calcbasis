@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from calcbasis import Calculation, Output, Param, register
 
-from ._common import EC_DESIGN_STRENGTH, en1996_3, missing, scope_error
+from ._common import EC_DESIGN_STRENGTH, EC_SCOPE, en1996_3, missing, scope_error
 
 CALC_ID = "mechanical/J-2408"
 
@@ -275,7 +275,7 @@ register(
             "At least two shear walls stand in each direction, about symmetrical in plan, and their centre lines do not meet in one point.",
         ),
         limitations=(
-            "EC_SCOPE",
+            EC_SCOPE,
             "For the shear wall rule the walls must carry load, and their vertical check is done with 0.8 of the characteristic strength: enter 0.8·f_d for that run.",
             "Check both directions of the building.",
             "Annex A is informative; your National Annex may replace it.",

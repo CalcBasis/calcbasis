@@ -1,0 +1,191 @@
+calculation: mechanical/J-4205
+cases:
+- id: J-4205-V1
+  title: Adobe wall of 400 mm in zone IV
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed text of IS 13827:1993 with Amendments 1 and
+    2, 10.1 and 10.3
+  inputs:
+    zone: IV
+    storeys: 1
+    thickness: 400 mm
+    height: 2.7 m
+    length: 3.6 m
+    opening_sum: 1.1 m
+    widest_opening: 1.0 m
+    corner_distance: 1.25 m
+    lintel_bearing: 350 mm
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      largest_length:
+        value: 3.79259259
+        unit: m
+        rel_tol: 1.0e-06
+      largest_height:
+        value: 3.2
+        unit: m
+        rel_tol: 1.0e-06
+      opening_ratio:
+        value: 0.305555556
+        unit: '1'
+        rel_tol: 1.0e-06
+      opening_limit:
+        value: 0.4
+        unit: '1'
+        rel_tol: 1.0e-06
+      most_storeys:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      footing_width:
+        value: 400.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: J-4205-two
+  title: Two storeys in zone III on soft ground
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed text of IS 13827:1993 with Amendments 1 and
+    2, 10.1 and 10.3
+  inputs:
+    zone: III
+    storeys: 2
+    thickness: 450 mm
+    height: 2.8 m
+    length: 4.2 m
+    opening_sum: 1.2 m
+    soil: soft
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      largest_length:
+        value: 4.5
+        unit: m
+        rel_tol: 1.0e-06
+      largest_height:
+        value: 3.6
+        unit: m
+        rel_tol: 1.0e-06
+      opening_ratio:
+        value: 0.285714286
+        unit: '1'
+        rel_tol: 1.0e-06
+      opening_limit:
+        value: 0.4
+        unit: '1'
+        rel_tol: 1.0e-06
+      most_storeys:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      footing_width:
+        value: 900.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: J-4205-long
+  title: Wall too long and too thin in zone V
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed text of IS 13827:1993 with Amendments 1 and
+    2, 10.1 and 10.3
+  inputs:
+    zone: V
+    storeys: 1
+    thickness: 300 mm
+    height: 2.6 m
+    length: 4 m
+    opening_sum: 1.5 m
+  expect:
+    warnings:
+    - breaks_rule
+    results:
+      utilization:
+        value: 1.80555556
+        unit: '1'
+        rel_tol: 1.0e-06
+      largest_length:
+        value: 2.21538462
+        unit: m
+        rel_tol: 1.0e-06
+      largest_height:
+        value: 2.4
+        unit: m
+        rel_tol: 1.0e-06
+      opening_ratio:
+        value: 0.375
+        unit: '1'
+        rel_tol: 1.0e-06
+      opening_limit:
+        value: 0.333333333
+        unit: '1'
+        rel_tol: 1.0e-06
+      most_storeys:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      footing_width:
+        value: 300.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: J-4205-corner
+  title: Both length rules meet at h = 6.4 t
+  kind: boundary
+  source: Worked out in Python apart from the engine, from the printed text of IS 13827:1993 with Amendments 1 and
+    2, 10.1 and 10.3
+  inputs:
+    zone: II
+    storeys: 1
+    thickness: 375 mm
+    height: 2.4 m
+    length: 3.75 m
+    opening_sum: 1.0 m
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      largest_length:
+        value: 3.75
+        unit: m
+        rel_tol: 1.0e-06
+      largest_height:
+        value: 3.0
+        unit: m
+        rel_tol: 1.0e-06
+      opening_ratio:
+        value: 0.266666667
+        unit: '1'
+        rel_tol: 1.0e-06
+      opening_limit:
+        value: 0.5
+        unit: '1'
+        rel_tol: 1.0e-06
+      most_storeys:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      footing_width:
+        value: 375.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: J-4205-school
+  title: School of earth in zone IV
+  kind: reject
+  source: ''
+  inputs:
+    zone: IV
+    importance: '1.5'
+    storeys: 1
+    thickness: 400 mm
+    height: 2.7 m
+    length: 3 m
+  expect_error: out_of_scope

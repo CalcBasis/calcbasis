@@ -1,0 +1,199 @@
+calculation: mechanical/J-1408
+cases:
+- id: J-1408-V1
+  title: Flats of fired bricks, 120 m long, insulated cast roof
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of GB 50003-2011, Table 6.5.1 with
+    its notes and Table 3.2.5-2
+  inputs:
+    roof: cast
+    insulated: 'yes'
+    masonry: fired_brick
+    length: 120 m
+  expect:
+    no_warnings: true
+    results:
+      spacing:
+        value: 50.0
+        unit: m
+        rel_tol: 1.0e-06
+      joints:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      part_length:
+        value: 40.0
+        unit: m
+        rel_tol: 1.0e-06
+      thermal_movement:
+        value: 6.0
+        unit: mm
+        rel_tol: 1.0e-06
+      table_spacing:
+        value: 50.0
+        unit: m
+        rel_tol: 1.0e-06
+      shrinkage_movement:
+        value: 4.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: J-1408-blocks
+  title: Block walls under a roof without insulation
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of GB 50003-2011, Table 6.5.1 with
+    its notes and Table 3.2.5-2
+  inputs:
+    roof: precast
+    insulated: 'no'
+    masonry: concrete_block
+    length: 90 m
+    temperature_change: 25 delta_degC
+  expect:
+    no_warnings: true
+    results:
+      spacing:
+        value: 40.0
+        unit: m
+        rel_tol: 1.0e-06
+      joints:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      part_length:
+        value: 30.0
+        unit: m
+        rel_tol: 1.0e-06
+      thermal_movement:
+        value: 7.5
+        unit: mm
+        rel_tol: 1.0e-06
+      table_spacing:
+        value: 50.0
+        unit: m
+        rel_tol: 1.0e-06
+      shrinkage_movement:
+        value: 6.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: J-1408-hall
+  title: Single-storey hall with purlins
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of GB 50003-2011, Table 6.5.1 with
+    its notes and Table 3.2.5-2
+  inputs:
+    roof: purlins
+    insulated: 'yes'
+    masonry: reinforced_block
+    tall_storey: 'yes'
+    length: 150 m
+    temperature_change: 40 delta_degC
+  expect:
+    no_warnings: true
+    results:
+      spacing:
+        value: 97.5
+        unit: m
+        rel_tol: 1.0e-06
+      joints:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      part_length:
+        value: 75.0
+        unit: m
+        rel_tol: 1.0e-06
+      thermal_movement:
+        value: 30.0
+        unit: mm
+        rel_tol: 1.0e-06
+      table_spacing:
+        value: 75.0
+        unit: m
+        rel_tol: 1.0e-06
+      shrinkage_movement:
+        value: 15.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: J-1408-stone
+  title: Stone walls insulated outside
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of GB 50003-2011, Table 6.5.1 with
+    its notes and Table 3.2.5-2
+  inputs:
+    roof: light
+    insulated: 'no'
+    masonry: stone
+    outside_insulation: 'yes'
+    length: 130 m
+    temperature_change: 20 delta_degC
+  expect:
+    no_warnings: true
+    results:
+      spacing:
+        value: 100.0
+        unit: m
+        rel_tol: 1.0e-06
+      joints:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      part_length:
+        value: 65.0
+        unit: m
+        rel_tol: 1.0e-06
+      thermal_movement:
+        value: 10.4
+        unit: mm
+        rel_tol: 1.0e-06
+      table_spacing:
+        value: 100.0
+        unit: m
+        rel_tol: 1.0e-06
+- id: J-1408-exact
+  title: Building exactly as long as the table allows
+  kind: boundary
+  source: Worked out in Python apart from the engine, from the printed equations of GB 50003-2011, Table 6.5.1 with
+    its notes and Table 3.2.5-2
+  inputs:
+    roof: cast
+    insulated: 'no'
+    masonry: fired_brick
+    length: 40 m
+  expect:
+    no_warnings: true
+    results:
+      spacing:
+        value: 40.0
+        unit: m
+        rel_tol: 1.0e-06
+      joints:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-06
+      part_length:
+        value: 40.0
+        unit: m
+        rel_tol: 1.0e-06
+      thermal_movement:
+        value: 6.0
+        unit: mm
+        rel_tol: 1.0e-06
+      table_spacing:
+        value: 40.0
+        unit: m
+        rel_tol: 1.0e-06
+      shrinkage_movement:
+        value: 4.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: J-1408-tall
+  title: Longer distance for sand lime bricks
+  kind: reject
+  source: ''
+  inputs:
+    roof: cast
+    insulated: 'yes'
+    masonry: autoclaved_brick
+    tall_storey: 'yes'
+    length: 60 m
+  expect_error: invalid_value

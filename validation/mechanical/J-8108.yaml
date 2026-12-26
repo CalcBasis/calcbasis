@@ -1,0 +1,126 @@
+calculation: mechanical/J-8108
+cases:
+- id: J-8108-V1
+  title: Two plies with one row of nails
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of GB 50005-2017, 9.4.9
+  inputs:
+    plies: 2
+    load: 6 kN/m
+    nail_spacing: 150 mm
+    nail_capacity: 0.6 kN
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.75
+        unit: '1'
+        rel_tol: 1.0e-06
+      ply_load:
+        value: 3.0
+        unit: kN/m
+        rel_tol: 1.0e-06
+      nail_force:
+        value: 0.45
+        unit: kN
+        rel_tol: 1.0e-06
+      largest_spacing:
+        value: 200.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: J-8108-three
+  title: Three plies with two rows of nails
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of GB 50005-2017, 9.4.9
+  inputs:
+    plies: 3
+    load: 12 kN/m
+    nail_spacing: 120 mm
+    nail_rows: 2
+    nail_capacity: 0.6 kN
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.8
+        unit: '1'
+        rel_tol: 1.0e-06
+      ply_load:
+        value: 4.0
+        unit: kN/m
+        rel_tol: 1.0e-06
+      nail_force:
+        value: 0.48
+        unit: kN
+        rel_tol: 1.0e-06
+      largest_spacing:
+        value: 150.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: J-8108-limit
+  title: Nails exactly at their capacity
+  kind: boundary
+  source: Worked out in Python apart from the engine, from the printed equations of GB 50005-2017, 9.4.9
+  inputs:
+    plies: 2
+    load: 8 kN/m
+    nail_spacing: 150 mm
+    nail_capacity: 0.6 kN
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      ply_load:
+        value: 4.0
+        unit: kN/m
+        rel_tol: 1.0e-06
+      nail_force:
+        value: 0.6
+        unit: kN
+        rel_tol: 1.0e-06
+      largest_spacing:
+        value: 150.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: J-8108-weak
+  title: Nails too far apart
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of GB 50005-2017, 9.4.9
+  inputs:
+    plies: 3
+    load: 15 kN/m
+    nail_spacing: 300 mm
+    nail_capacity: 0.6 kN
+  expect:
+    warnings:
+    - overloaded
+    results:
+      utilization:
+        value: 5.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      ply_load:
+        value: 5.0
+        unit: kN/m
+        rel_tol: 1.0e-06
+      nail_force:
+        value: 3.0
+        unit: kN
+        rel_tol: 1.0e-06
+      largest_spacing:
+        value: 60.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: J-8108-one
+  title: A single truss
+  kind: reject
+  source: ''
+  inputs:
+    plies: 1
+    load: 6 kN/m
+    nail_spacing: 150 mm
+    nail_capacity: 0.6 kN
+  expect_error: out_of_scope

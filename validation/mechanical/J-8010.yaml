@@ -1,0 +1,164 @@
+calculation: mechanical/J-8010
+cases:
+- id: J-8010-V1
+  title: Roof of 9 m with ties at every truss
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of GB 50005-2017, 9.1.4 and 9.4.10
+  inputs:
+    wind_uplift: 1.2 kPa
+    dead_load: 0.5 kPa
+    span: 9 m
+    tie_spacing: 0.6 m
+    tie_capacity: 4 kN
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.6345
+        unit: '1'
+        rel_tol: 1.0e-06
+      line_uplift:
+        value: 4.23
+        unit: kN/m
+        rel_tol: 1.0e-06
+      tie_force:
+        value: 2.538
+        unit: kN
+        rel_tol: 1.0e-06
+      largest_spacing:
+        value: 0.945626478
+        unit: m
+        rel_tol: 1.0e-06
+- id: J-8010-eaves
+  title: Wide eaves with pressure from below
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of GB 50005-2017, 9.1.4 and 9.4.10
+  inputs:
+    wind_uplift: 1.0 kPa
+    dead_load: 0.6 kPa
+    span: 8 m
+    overhang: 0.6 m
+    overhang_uplift: 2.2 kPa
+    tie_spacing: 1.2 m
+    tie_capacity: 8 kN
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.5436
+        unit: '1'
+        rel_tol: 1.0e-06
+      line_uplift:
+        value: 3.624
+        unit: kN/m
+        rel_tol: 1.0e-06
+      tie_force:
+        value: 4.3488
+        unit: kN
+        rel_tol: 1.0e-06
+      largest_spacing:
+        value: 2.20750552
+        unit: m
+        rel_tol: 1.0e-06
+- id: J-8010-held
+  title: Heavy roof that stays down
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of GB 50005-2017, 9.1.4 and 9.4.10
+  inputs:
+    wind_uplift: 0.4 kPa
+    dead_load: 0.9 kPa
+    span: 8 m
+    overhang: 0.5 m
+    tie_spacing: 2.4 m
+    tie_capacity: 3 kN
+  expect:
+    warnings:
+    - no_uplift
+    results:
+      utilization:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-06
+      line_uplift:
+        value: 0.0
+        unit: kN/m
+        abs_tol: 1.0e-06
+      tie_force:
+        value: 0.0
+        unit: kN
+        abs_tol: 1.0e-06
+      largest_spacing:
+        value: 2.4
+        unit: m
+        rel_tol: 1.0e-06
+- id: J-8010-limit
+  title: Ties exactly 2.4 m apart
+  kind: boundary
+  source: Worked out in Python apart from the engine, from the printed equations of GB 50005-2017, 9.1.4 and 9.4.10
+  inputs:
+    wind_uplift: 0.8 kPa
+    dead_load: 0.5 kPa
+    span: 6 m
+    tie_spacing: 2.4 m
+    tie_capacity: 5 kN
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.6624
+        unit: '1'
+        rel_tol: 1.0e-06
+      line_uplift:
+        value: 1.38
+        unit: kN/m
+        rel_tol: 1.0e-06
+      tie_force:
+        value: 3.312
+        unit: kN
+        rel_tol: 1.0e-06
+      largest_spacing:
+        value: 2.4
+        unit: m
+        rel_tol: 1.0e-06
+- id: J-8010-weak
+  title: Ties too far apart and too weak
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of GB 50005-2017, 9.1.4 and 9.4.10
+  inputs:
+    wind_uplift: 1.5 kPa
+    dead_load: 0.4 kPa
+    span: 10 m
+    tie_spacing: 3 m
+    tie_capacity: 5 kN
+  expect:
+    warnings:
+    - wide_spacing
+    - overloaded
+    results:
+      utilization:
+        value: 4.2
+        unit: '1'
+        rel_tol: 1.0e-06
+      line_uplift:
+        value: 7.0
+        unit: kN/m
+        rel_tol: 1.0e-06
+      tie_force:
+        value: 21.0
+        unit: kN
+        rel_tol: 1.0e-06
+      largest_spacing:
+        value: 0.714285714
+        unit: m
+        rel_tol: 1.0e-06
+- id: J-8010-calm
+  title: Suction below zero
+  kind: reject
+  source: ''
+  inputs:
+    wind_uplift: -1 kPa
+    dead_load: 0.5 kPa
+    span: 8 m
+    tie_spacing: 1.2 m
+    tie_capacity: 4 kN
+  expect_error: out_of_scope

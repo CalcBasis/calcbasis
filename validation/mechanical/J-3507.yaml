@@ -1,0 +1,229 @@
+calculation: mechanical/J-3507
+cases:
+- id: J-3507-V1
+  title: House of two storeys in zone IV
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of IS 17848:2022, Annex C
+  inputs:
+    walls_x: 4.2 m**2
+    walls_y: 3.6 m**2
+    plan_area: 100 m**2
+    floors: 2
+    height: 6.4 m
+    zone: IV
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.888888889
+        unit: '1'
+        rel_tol: 1.0e-06
+      index_x:
+        value: 0.042
+        unit: '1'
+        rel_tol: 1.0e-06
+      index_y:
+        value: 0.036
+        unit: '1'
+        rel_tol: 1.0e-06
+      required_index:
+        value: 0.032
+        unit: '1'
+        rel_tol: 1.0e-06
+      floor_index:
+        value: 0.016
+        unit: '1'
+        rel_tol: 1.0e-06
+      seismic_coefficient:
+        value: 0.1
+        unit: '1'
+        rel_tol: 1.0e-06
+      missing_area:
+        value: 0.0
+        unit: m**2
+        abs_tol: 1.0e-06
+- id: J-3507-few
+  title: Zone V with too few walls along y
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of IS 17848:2022, Annex C
+  inputs:
+    walls_x: 6.0 m**2
+    walls_y: 4.0 m**2
+    plan_area: 110 m**2
+    floors: 2
+    height: 6.6 m
+    zone: V
+  expect:
+    warnings:
+    - too_few_walls
+    results:
+      utilization:
+        value: 1.32
+        unit: '1'
+        rel_tol: 1.0e-06
+      index_x:
+        value: 0.0545454545
+        unit: '1'
+        rel_tol: 1.0e-06
+      index_y:
+        value: 0.0363636364
+        unit: '1'
+        rel_tol: 1.0e-06
+      required_index:
+        value: 0.048
+        unit: '1'
+        rel_tol: 1.0e-06
+      floor_index:
+        value: 0.024
+        unit: '1'
+        rel_tol: 1.0e-06
+      seismic_coefficient:
+        value: 0.15
+        unit: '1'
+        rel_tol: 1.0e-06
+      missing_area:
+        value: 1.28
+        unit: m**2
+        rel_tol: 1.0e-06
+- id: J-3507-given
+  title: Known shear strength and lighter floors
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of IS 17848:2022, Annex C
+  inputs:
+    walls_x: 3.0 m**2
+    walls_y: 3.2 m**2
+    plan_area: 120 m**2
+    floors: 2
+    height: 6.2 m
+    zone: III
+    floor_weight: 10 kPa
+    shear_strength: 0.25 MPa
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.64
+        unit: '1'
+        rel_tol: 1.0e-06
+      index_x:
+        value: 0.025
+        unit: '1'
+        rel_tol: 1.0e-06
+      index_y:
+        value: 0.0266666667
+        unit: '1'
+        rel_tol: 1.0e-06
+      required_index:
+        value: 0.016
+        unit: '1'
+        rel_tol: 1.0e-06
+      floor_index:
+        value: 0.008
+        unit: '1'
+        rel_tol: 1.0e-06
+      seismic_coefficient:
+        value: 0.0666666667
+        unit: '1'
+        rel_tol: 1.0e-06
+      missing_area:
+        value: 0.0
+        unit: m**2
+        abs_tol: 1.0e-06
+- id: J-3507-big
+  title: 'Three storeys: a first check only'
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed equations of IS 17848:2022, Annex C
+  inputs:
+    walls_x: 14 m**2
+    walls_y: 15 m**2
+    plan_area: 260 m**2
+    floors: 3
+    height: 9.6 m
+    zone: III
+  expect:
+    warnings:
+    - too_large_for_index
+    results:
+      utilization:
+        value: 0.612857143
+        unit: '1'
+        rel_tol: 1.0e-06
+      index_x:
+        value: 0.0538461538
+        unit: '1'
+        rel_tol: 1.0e-06
+      index_y:
+        value: 0.0576923077
+        unit: '1'
+        rel_tol: 1.0e-06
+      required_index:
+        value: 0.033
+        unit: '1'
+        rel_tol: 1.0e-06
+      floor_index:
+        value: 0.011
+        unit: '1'
+        rel_tol: 1.0e-06
+      seismic_coefficient:
+        value: 0.0666666667
+        unit: '1'
+        rel_tol: 1.0e-06
+      missing_area:
+        value: 0.0
+        unit: m**2
+        abs_tol: 1.0e-06
+- id: J-3507-exact
+  title: Walls of exactly the required area
+  kind: boundary
+  source: Worked out in Python apart from the engine, from the printed equations of IS 17848:2022, Annex C
+  inputs:
+    walls_x: 3.2 m**2
+    walls_y: 3.2 m**2
+    plan_area: 100 m**2
+    floors: 2
+    height: 7.0 m
+    zone: IV
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      index_x:
+        value: 0.032
+        unit: '1'
+        rel_tol: 1.0e-06
+      index_y:
+        value: 0.032
+        unit: '1'
+        rel_tol: 1.0e-06
+      required_index:
+        value: 0.032
+        unit: '1'
+        rel_tol: 1.0e-06
+      floor_index:
+        value: 0.016
+        unit: '1'
+        rel_tol: 1.0e-06
+      seismic_coefficient:
+        value: 0.1
+        unit: '1'
+        rel_tol: 1.0e-06
+      missing_area:
+        value: 0.0
+        unit: m**2
+        abs_tol: 1.0e-06
+- id: J-3507-heavy
+  title: Heavy floors with Table 3
+  kind: reject
+  source: ''
+  inputs:
+    walls_x: 4 m**2
+    walls_y: 4 m**2
+    plan_area: 100 m**2
+    floors: 2
+    height: 6 m
+    zone: IV
+    floor_weight: 14 kPa
+  expect_error: out_of_scope

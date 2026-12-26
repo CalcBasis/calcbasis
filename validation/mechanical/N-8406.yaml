@@ -1,0 +1,190 @@
+calculation: mechanical/N-8406
+cases:
+- id: N-8406-V1
+  title: Electric boiler charging in an eight hour valley
+  kind: hand_calculation
+  source: 'N = 1.05·Σq/(8·0.97): the whole heat of the cycle has to be made in the valley hours.'
+  inputs:
+    loads:
+    - load: 120.0 kW*h
+    - load: 150.0 kW*h
+    - load: 180.0 kW*h
+    - load: 200.0 kW*h
+    - load: 190.0 kW*h
+    - load: 160.0 kW*h
+    - load: 130.0 kW*h
+    - load: 110.0 kW*h
+    - load: 100.0 kW*h
+    - load: 90.0 kW*h
+    - load: 95.0 kW*h
+    - load: 105.0 kW*h
+    storage_efficiency: 0.9
+  expect:
+    no_warnings: true
+    results:
+      power:
+        value: 220.554124
+        unit: kW
+        rel_tol: 1.0e-06
+      total_heat:
+        value: 1630.0
+        unit: kW*h
+        rel_tol: 1.0e-06
+      heat_with_loss:
+        value: 1711.5
+        unit: kW*h
+        rel_tol: 1.0e-06
+      electricity:
+        value: 1764.43299
+        unit: kW*h
+        rel_tol: 1.0e-06
+      storage_capacity:
+        value: 1711.5
+        unit: kW*h
+        rel_tol: 1.0e-06
+      largest_hour:
+        value: 200.0
+        unit: kW*h
+        rel_tol: 1.0e-06
+      load_ratio:
+        value: 1.10277062
+        unit: '1'
+        rel_tol: 1.0e-06
+      charged_capacity:
+        value: 1901.66667
+        unit: kW*h
+        rel_tol: 1.0e-06
+- id: N-8406-V2
+  title: Short valley, larger loss factor
+  kind: hand_calculation
+  source: Six valley hours and the 1.10 at the top of the range of the clause.
+  inputs:
+    loads:
+    - load: 200.0 kW*h
+    - load: 250.0 kW*h
+    - load: 300.0 kW*h
+    valley_hours: 6 h
+    loss_factor: 1.1
+    efficiency: 0.98
+  expect:
+    no_warnings: true
+    results:
+      power:
+        value: 140.306122
+        unit: kW
+        rel_tol: 1.0e-06
+      total_heat:
+        value: 750.0
+        unit: kW*h
+        rel_tol: 1.0e-06
+      heat_with_loss:
+        value: 825.0
+        unit: kW*h
+        rel_tol: 1.0e-06
+      electricity:
+        value: 841.836735
+        unit: kW*h
+        rel_tol: 1.0e-06
+      storage_capacity:
+        value: 825.0
+        unit: kW*h
+        rel_tol: 1.0e-06
+      largest_hour:
+        value: 300.0
+        unit: kW*h
+        rel_tol: 1.0e-06
+      load_ratio:
+        value: 0.467687075
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: N-8406-V3
+  title: Boiler below the efficiency the clause asks for
+  kind: cross_check
+  source: At 0.93 the warning says the clause asks for at least 0.97.
+  inputs:
+    loads:
+    - load: 200.0 kW*h
+    - load: 250.0 kW*h
+    - load: 300.0 kW*h
+    efficiency: 0.93
+  expect:
+    warnings:
+    - low_efficiency
+    results:
+      power:
+        value: 105.846774
+        unit: kW
+        rel_tol: 1.0e-06
+      total_heat:
+        value: 750.0
+        unit: kW*h
+        rel_tol: 1.0e-06
+      heat_with_loss:
+        value: 787.5
+        unit: kW*h
+        rel_tol: 1.0e-06
+      electricity:
+        value: 846.774194
+        unit: kW*h
+        rel_tol: 1.0e-06
+      storage_capacity:
+        value: 787.5
+        unit: kW*h
+        rel_tol: 1.0e-06
+      largest_hour:
+        value: 300.0
+        unit: kW*h
+        rel_tol: 1.0e-06
+      load_ratio:
+        value: 0.352822581
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: N-8406-B1
+  title: No losses, no valley limit
+  kind: boundary
+  source: With k = 1, an efficiency of 1 and the whole day to work in, the power is the load over 24 h.
+  inputs:
+    loads:
+    - load: 100 kW*h
+    valley_hours: 24 h
+    loss_factor: 1.0
+    efficiency: 1.0
+  expect:
+    warnings:
+    - outside_recommended_range
+    results:
+      power:
+        value: 4.16666667
+        unit: kW
+        rel_tol: 1.0e-06
+      total_heat:
+        value: 100.0
+        unit: kW*h
+        rel_tol: 1.0e-06
+      heat_with_loss:
+        value: 100.0
+        unit: kW*h
+        rel_tol: 1.0e-06
+      electricity:
+        value: 100.0
+        unit: kW*h
+        rel_tol: 1.0e-06
+      storage_capacity:
+        value: 100.0
+        unit: kW*h
+        rel_tol: 1.0e-06
+      largest_hour:
+        value: 100.0
+        unit: kW*h
+        rel_tol: 1.0e-06
+      load_ratio:
+        value: 0.0416666667
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: N-8406-R1
+  title: Loads left out
+  kind: reject
+  source: The power follows the heat of the cycle.
+  inputs:
+    valley_hours: 8 h
+  expect_error: missing_input

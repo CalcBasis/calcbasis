@@ -1,0 +1,326 @@
+calculation: mechanical/N-1105
+cases:
+- id: N-1105-V1
+  title: Average adult seated and quiet
+  kind: hand_calculation
+  source: 'Du Bois: 0.202·70^0.425·1.70^0.725 = 1.805 m², the standard body of about 1.8 m²; at 1 met the metabolism is
+    58.2 W/m².'
+  inputs:
+    mass: 70 kg
+    height: 1.70 m
+    air_temperature: 25 degC
+    surface_temperature: 25 degC
+  expect:
+    warnings:
+    - not_neutral
+    results:
+      area:
+        value: 1.80548342
+        unit: m**2
+        rel_tol: 1.0e-06
+      clothed_area:
+        value: 1.80548342
+        unit: m**2
+        rel_tol: 1.0e-06
+      metabolic_rate:
+        value: 105.079135
+        unit: W
+        rel_tol: 1.0e-06
+      metabolic_flux:
+        value: 58.2
+        unit: W/m**2
+        rel_tol: 1.0e-06
+      convection:
+        value: 45.8561228
+        unit: W
+        rel_tol: 1.0e-06
+      radiation:
+        value: 92.824
+        unit: W
+        rel_tol: 1.0e-06
+      evaporation:
+        value: 293.575902
+        unit: W
+        rel_tol: 1.0e-06
+      skin_loss:
+        value: 432.256025
+        unit: W
+        rel_tol: 1.0e-06
+      sensible:
+        value: 138.680123
+        unit: W
+        rel_tol: 1.0e-06
+      storage:
+        value: -327.17689
+        unit: W
+        rel_tol: 1.0e-06
+      vapour_pressure:
+        value: 1.58460824
+        unit: kPa
+        rel_tol: 1.0e-06
+      body_vapour_pressure:
+        value: 5.03434205
+        unit: kPa
+        rel_tol: 1.0e-06
+- id: N-1105-V2
+  title: The same person cooking
+  kind: hand_calculation
+  source: 1.6 met over the same area, with drier air and a little more movement.
+  inputs:
+    mass: 70 kg
+    height: 1.70 m
+    air_temperature: 25 degC
+    surface_temperature: 25 degC
+    activity: 1.6
+    air_velocity: 0.2 m/s
+    relative_humidity: 0.4
+  expect:
+    warnings:
+    - not_neutral
+    results:
+      area:
+        value: 1.80548342
+        unit: m**2
+        rel_tol: 1.0e-06
+      clothed_area:
+        value: 1.80548342
+        unit: m**2
+        rel_tol: 1.0e-06
+      metabolic_rate:
+        value: 168.126616
+        unit: W
+        rel_tol: 1.0e-06
+      metabolic_flux:
+        value: 93.12
+        unit: W/m**2
+        rel_tol: 1.0e-06
+      convection:
+        value: 52.9500897
+        unit: W
+        rel_tol: 1.0e-06
+      radiation:
+        value: 92.824
+        unit: W
+        rel_tol: 1.0e-06
+      evaporation:
+        value: 359.638526
+        unit: W
+        rel_tol: 1.0e-06
+      skin_loss:
+        value: 505.412616
+        unit: W
+        rel_tol: 1.0e-06
+      sensible:
+        value: 145.77409
+        unit: W
+        rel_tol: 1.0e-06
+      storage:
+        value: -337.286
+        unit: W
+        rel_tol: 1.0e-06
+      vapour_pressure:
+        value: 1.26768659
+        unit: kPa
+        rel_tol: 1.0e-06
+      body_vapour_pressure:
+        value: 5.03434205
+        unit: kPa
+        rel_tol: 1.0e-06
+- id: N-1105-V3
+  title: Warm room with warm walls and clothes
+  kind: cross_check
+  source: Vapour pressures from PsychroLib; the radiation falls to 11.603·(34 − 32).
+  inputs:
+    mass: 85 kg
+    height: 1.80 m
+    activity: 1.2
+    air_temperature: 28 degC
+    surface_temperature: 32 degC
+    body_temperature: 34 degC
+    air_velocity: 0.1 m/s
+    relative_humidity: 0.6
+    clothing_area_factor: 1.2
+  expect:
+    warnings:
+    - not_neutral
+    results:
+      area:
+        value: 2.04374628
+        unit: m**2
+        rel_tol: 1.0e-06
+      clothed_area:
+        value: 2.45249553
+        unit: m**2
+        rel_tol: 1.0e-06
+      metabolic_rate:
+        value: 142.73524
+        unit: W
+        rel_tol: 1.0e-06
+      metabolic_flux:
+        value: 69.84
+        unit: W/m**2
+        rel_tol: 1.0e-06
+      convection:
+        value: 28.0810256
+        unit: W
+        rel_tol: 1.0e-06
+      radiation:
+        value: 23.206
+        unit: W
+        rel_tol: 1.0e-06
+      evaporation:
+        value: 221.03004
+        unit: W
+        rel_tol: 1.0e-06
+      skin_loss:
+        value: 272.317066
+        unit: W
+        rel_tol: 1.0e-06
+      sensible:
+        value: 51.2870256
+        unit: W
+        rel_tol: 1.0e-06
+      storage:
+        value: -129.581826
+        unit: W
+        rel_tol: 1.0e-06
+      vapour_pressure:
+        value: 2.26932418
+        unit: kPa
+        rel_tol: 1.0e-06
+      body_vapour_pressure:
+        value: 5.32391463
+        unit: kPa
+        rel_tol: 1.0e-06
+- id: N-1105-B1
+  title: Air and walls as warm as the skin
+  kind: boundary
+  source: 'Neither convection nor radiation: only the evaporation is left.'
+  inputs:
+    mass: 70 kg
+    height: 1.70 m
+    air_temperature: 33 degC
+    surface_temperature: 33 degC
+  expect:
+    warnings:
+    - not_neutral
+    results:
+      area:
+        value: 1.80548342
+        unit: m**2
+        rel_tol: 1.0e-06
+      clothed_area:
+        value: 1.80548342
+        unit: m**2
+        rel_tol: 1.0e-06
+      metabolic_rate:
+        value: 105.079135
+        unit: W
+        rel_tol: 1.0e-06
+      metabolic_flux:
+        value: 58.2
+        unit: W/m**2
+        rel_tol: 1.0e-06
+      convection:
+        value: 0.0
+        unit: W
+        abs_tol: 1.0e-09
+      radiation:
+        value: 0.0
+        unit: W
+        abs_tol: 1.0e-09
+      evaporation:
+        value: 214.213848
+        unit: W
+        rel_tol: 1.0e-06
+      skin_loss:
+        value: 214.213848
+        unit: W
+        rel_tol: 1.0e-06
+      sensible:
+        value: 0.0
+        unit: W
+        abs_tol: 1.0e-09
+      storage:
+        value: -109.134713
+        unit: W
+        rel_tol: 1.0e-06
+      vapour_pressure:
+        value: 2.51717103
+        unit: kPa
+        rel_tol: 1.0e-06
+      body_vapour_pressure:
+        value: 5.03434205
+        unit: kPa
+        rel_tol: 1.0e-06
+- id: N-1105-P1
+  title: Saturated air warmer than the skin
+  kind: cross_check
+  source: At 30 °C and saturation the air holds more water than the skin can give off.
+  inputs:
+    mass: 70 kg
+    height: 1.70 m
+    air_temperature: 30 degC
+    surface_temperature: 30 degC
+    relative_humidity: 1.0
+  expect:
+    no_warnings: true
+    results:
+      area:
+        value: 1.80548342
+        unit: m**2
+        rel_tol: 1.0e-06
+      clothed_area:
+        value: 1.80548342
+        unit: m**2
+        rel_tol: 1.0e-06
+      metabolic_rate:
+        value: 105.079135
+        unit: W
+        rel_tol: 1.0e-06
+      metabolic_flux:
+        value: 58.2
+        unit: W/m**2
+        rel_tol: 1.0e-06
+      convection:
+        value: 17.1960461
+        unit: W
+        rel_tol: 1.0e-06
+      radiation:
+        value: 34.809
+        unit: W
+        rel_tol: 1.0e-06
+      evaporation:
+        value: 67.086147
+        unit: W
+        rel_tol: 1.0e-06
+      skin_loss:
+        value: 119.091193
+        unit: W
+        rel_tol: 1.0e-06
+      sensible:
+        value: 52.0050461
+        unit: W
+        rel_tol: 1.0e-06
+      storage:
+        value: -14.012058
+        unit: W
+        rel_tol: 1.0e-06
+      vapour_pressure:
+        value: 4.24603024
+        unit: kPa
+        rel_tol: 1.0e-06
+      body_vapour_pressure:
+        value: 5.03434205
+        unit: kPa
+        rel_tol: 1.0e-06
+- id: N-1105-R1
+  title: No mass
+  kind: reject
+  source: A body must have a mass.
+  inputs:
+    mass: 0 kg
+    height: 1.70 m
+    air_temperature: 25 degC
+    surface_temperature: 25 degC
+  expect_error: out_of_scope

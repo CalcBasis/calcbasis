@@ -1,0 +1,294 @@
+calculation: mechanical/J-3404
+cases:
+- id: J-3404-V1
+  title: Deep beam over a door without links
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed text of EN 1996-1-1:2005, 6.7.4 with 6.7.3
+    and 5.5.2.3
+  inputs:
+    load: 30 kN/m
+    opening: 2 m
+    height: 1.6 m
+    width: 200 mm
+    strength: 2.5 MPa
+    shear_strength: 0.15 MPa
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.699300699
+        unit: '1'
+        rel_tol: 1.0e-06
+      capacity:
+        value: 42.9
+        unit: kN
+        rel_tol: 1.0e-06
+      shear_force:
+        value: 30.0
+        unit: kN
+        rel_tol: 1.0e-06
+      masonry_part:
+        value: 42.9
+        unit: kN
+        rel_tol: 1.0e-06
+      link_part:
+        value: 0.0
+        unit: kN
+        abs_tol: 1.0e-06
+      upper_limit:
+        value: 178.75
+        unit: kN
+        rel_tol: 1.0e-06
+      lever_arm:
+        value: 1100.0
+        unit: mm
+        rel_tol: 1.0e-06
+      effective_depth:
+        value: 1430.0
+        unit: mm
+        rel_tol: 1.0e-06
+      span:
+        value: 2.3
+        unit: m
+        rel_tol: 1.0e-06
+- id: J-3404-links
+  title: Wide opening with upright links
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed text of EN 1996-1-1:2005, 6.7.4 with 6.7.3
+    and 5.5.2.3
+  inputs:
+    load: 150 kN/m
+    opening: 3 m
+    height: 2.4 m
+    width: 240 mm
+    strength: 3 MPa
+    shear_strength: 0.15 MPa
+    link_area: 57 mm**2
+    link_spacing: 200 mm
+    link_strength: 435 MPa
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.710779793
+        unit: '1'
+        rel_tol: 1.0e-06
+      capacity:
+        value: 316.553738
+        unit: kN
+        rel_tol: 1.0e-06
+      shear_force:
+        value: 225.0
+        unit: kN
+        rel_tol: 1.0e-06
+      masonry_part:
+        value: 77.22
+        unit: kN
+        rel_tol: 1.0e-06
+      link_part:
+        value: 239.333737
+        unit: kN
+        rel_tol: 1.0e-06
+      upper_limit:
+        value: 386.1
+        unit: kN
+        rel_tol: 1.0e-06
+      lever_arm:
+        value: 1650.0
+        unit: mm
+        rel_tol: 1.0e-06
+      effective_depth:
+        value: 2145.0
+        unit: mm
+        rel_tol: 1.0e-06
+      span:
+        value: 3.45
+        unit: m
+        rel_tol: 1.0e-06
+- id: J-3404-inclined
+  title: Links at 60 degrees, too far apart
+  kind: hand_calculation
+  source: Worked out in Python apart from the engine, from the printed text of EN 1996-1-1:2005, 6.7.4 with 6.7.3
+    and 5.5.2.3
+  inputs:
+    load: 180 kN/m
+    opening: 3 m
+    height: 2.4 m
+    width: 240 mm
+    strength: 3 MPa
+    shear_strength: 0.15 MPa
+    link_area: 57 mm**2
+    link_spacing: 350 mm
+    link_strength: 435 MPa
+    link_angle: 60 deg
+  expect:
+    warnings:
+    - overloaded
+    - wide_links
+    results:
+      utilization:
+        value: 1.0225702
+        unit: '1'
+        rel_tol: 1.0e-06
+      capacity:
+        value: 264.040552
+        unit: kN
+        rel_tol: 1.0e-06
+      shear_force:
+        value: 270.0
+        unit: kN
+        rel_tol: 1.0e-06
+      masonry_part:
+        value: 77.22
+        unit: kN
+        rel_tol: 1.0e-06
+      link_part:
+        value: 186.820552
+        unit: kN
+        rel_tol: 1.0e-06
+      upper_limit:
+        value: 386.1
+        unit: kN
+        rel_tol: 1.0e-06
+      lever_arm:
+        value: 1650.0
+        unit: mm
+        rel_tol: 1.0e-06
+      effective_depth:
+        value: 2145.0
+        unit: mm
+        rel_tol: 1.0e-06
+      span:
+        value: 3.45
+        unit: m
+        rel_tol: 1.0e-06
+- id: J-3404-crush
+  title: 'Strong links: the masonry in compression governs'
+  kind: cross_check
+  source: Worked out in Python apart from the engine, from the printed text of EN 1996-1-1:2005, 6.7.4 with 6.7.3
+    and 5.5.2.3
+  inputs:
+    load: 50 kN/m
+    opening: 2 m
+    height: 1.5 m
+    width: 150 mm
+    strength: 1 MPa
+    shear_strength: 0.1 MPa
+    link_area: 400 mm**2
+    link_spacing: 100 mm
+    link_strength: 435 MPa
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.967585873
+        unit: '1'
+        rel_tol: 1.0e-06
+      capacity:
+        value: 51.675
+        unit: kN
+        rel_tol: 1.0e-06
+      shear_force:
+        value: 50.0
+        unit: kN
+        rel_tol: 1.0e-06
+      masonry_part:
+        value: 20.67
+        unit: kN
+        rel_tol: 1.0e-06
+      link_part:
+        value: 2157.948
+        unit: kN
+        rel_tol: 1.0e-06
+      upper_limit:
+        value: 51.675
+        unit: kN
+        rel_tol: 1.0e-06
+      lever_arm:
+        value: 1060.0
+        unit: mm
+        rel_tol: 1.0e-06
+      effective_depth:
+        value: 1378.0
+        unit: mm
+        rel_tol: 1.0e-06
+      span:
+        value: 2.3
+        unit: m
+        rel_tol: 1.0e-06
+- id: J-3404-half
+  title: Height of just half the span
+  kind: boundary
+  source: Worked out in Python apart from the engine, from the printed text of EN 1996-1-1:2005, 6.7.4 with 6.7.3
+    and 5.5.2.3
+  inputs:
+    load: 40 kN/m
+    opening: 2 m
+    height: 1.15 m
+    width: 200 mm
+    strength: 2.5 MPa
+    shear_strength: 0.2 MPa
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.836120401
+        unit: '1'
+        rel_tol: 1.0e-06
+      capacity:
+        value: 47.84
+        unit: kN
+        rel_tol: 1.0e-06
+      shear_force:
+        value: 40.0
+        unit: kN
+        rel_tol: 1.0e-06
+      masonry_part:
+        value: 47.84
+        unit: kN
+        rel_tol: 1.0e-06
+      link_part:
+        value: 0.0
+        unit: kN
+        abs_tol: 1.0e-06
+      upper_limit:
+        value: 149.5
+        unit: kN
+        rel_tol: 1.0e-06
+      lever_arm:
+        value: 920.0
+        unit: mm
+        rel_tol: 1.0e-06
+      effective_depth:
+        value: 1196.0
+        unit: mm
+        rel_tol: 1.0e-06
+      span:
+        value: 2.3
+        unit: m
+        rel_tol: 1.0e-06
+- id: J-3404-low
+  title: Lower than half the span
+  kind: reject
+  source: ''
+  inputs:
+    load: 40 kN/m
+    opening: 3 m
+    height: 1.2 m
+    width: 200 mm
+    strength: 2.5 MPa
+    shear_strength: 0.15 MPa
+  expect_error: out_of_scope
+- id: J-3404-missing
+  title: Links without their distance
+  kind: reject
+  source: ''
+  inputs:
+    load: 40 kN/m
+    opening: 2 m
+    height: 1.5 m
+    width: 200 mm
+    strength: 2.5 MPa
+    shear_strength: 0.15 MPa
+    link_area: 57 mm**2
+  expect_error: missing_input

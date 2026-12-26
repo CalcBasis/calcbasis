@@ -1,0 +1,15 @@
+---
+/** Wheel load that spreads in a deck. Slots: Q (load), bw (loaded width), tp (pavement), h (deck), bm (width in the middle), be (effective width). */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 460 256" role="img" aria-label="A wheel stands on asphalt over a laminated deck. Dashed lines spread the load down to the middle of the deck.">
+  <Defs />
+  <rect x="50" y="100" width="360" height="30" fill="#a9b2b6" stroke="#14232b" stroke-width="2" /><rect x="50" y="130" width="360" height="80" fill="#ecd3a4" stroke="#14232b" stroke-width="2" /><path d="M68 130 V210 M86 130 V210 M104 130 V210 M122 130 V210 M140 130 V210 M158 130 V210 M176 130 V210 M194 130 V210 M212 130 V210 M230 130 V210 M248 130 V210 M266 130 V210 M284 130 V210 M302 130 V210 M320 130 V210 M338 130 V210 M356 130 V210 M374 130 V210 M392 130 V210" stroke="#c39a5b" stroke-width="1" /><rect x="200" y="72" width="60" height="28" fill="#5c686e" stroke="#14232b" stroke-width="2" />
+  <g stroke="#b93a0a" stroke-width="1.5" fill="none"><line x1="230" y1="16" x2="230" y2="54" marker-end="url(#ah)" /><g stroke="#9aa7ac" stroke-width="1" stroke-dasharray="4 4" fill="none"><path d="M200 100 L170 130 L158 170 M260 100 L290 130 L302 170 M150 170 H310" /></g></g>
+  <g stroke="#3a4a52" stroke-width="1" fill="none"><line x1="200" y1="60" x2="260" y2="60" marker-start="url(#ah)" marker-end="url(#ah)" /><line x1="34" y1="100" x2="34" y2="130" marker-start="url(#ah)" marker-end="url(#ah)" /><line x1="34" y1="130" x2="34" y2="210" marker-start="url(#ah)" marker-end="url(#ah)" /><line x1="158" y1="170" x2="302" y2="170" marker-start="url(#ah)" marker-end="url(#ah)" /><line x1="120" y1="230" x2="340" y2="230" marker-start="url(#ah)" marker-end="url(#ah)" /><path d="M200 54 V70 M260 54 V70 M28 100 H48 M28 130 H48 M28 210 H48 M120 172 V236 M340 172 V236" stroke-width="1" /></g>
+  <g class="sym"><Sym s={l.Q} x={240} y={32} /><Sym s={l.bw} x={268} y={62} /><Sym s={l.tp} x={26} y={120} anchor="end" /><Sym s={l.h} x={26} y={174} anchor="end" /><Sym s={l.bm} x={230} y={192} anchor="middle" /><Sym s={l.be} x={230} y={248} anchor="middle" /></g>
+  <g class="note"></g>
+</svg>
