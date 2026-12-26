@@ -1,0 +1,178 @@
+calculation: mechanical/L-5305
+cases:
+- id: L-5305-V1
+  title: Drake conductor, 0.75 in of ice and 30 psf
+  kind: published
+  source: 'RUS Bulletin 1724E-200 (2009) 11.2.7: 6.520 and 2.8269 lb/ft.'
+  inputs:
+    diameter: 28.1432 mm
+    conductor_weight: 15.965729816360001 N/m
+    ice_thickness: 19.05 mm
+    wind_pressure: 1436.4077694 Pa
+  expect:
+    warnings: []
+    results:
+      transverse_load:
+        value: 95.1522472
+        unit: N/m
+        rel_tol: 0.0005
+      vertical_load:
+        value: 41.2555042
+        unit: N/m
+        rel_tol: 0.0005
+      iced_diameter:
+        value: 66.2432
+        unit: mm
+        rel_tol: 0.0005
+- id: L-5305-V2
+  title: Drake conductor, heavy loading district
+  kind: published
+  source: 'RUS Bulletin 1724E-200 (2009) Appendix B: vertical 2.0938, transverse 0.7027, resultant 2.5086 lb/ft.'
+  inputs:
+    diameter: 28.1432 mm
+    conductor_weight: 15.965729816360001 N/m
+    loading: heavy
+  expect:
+    warnings: []
+    results:
+      vertical_load:
+        value: 30.556714
+        unit: N/m
+        rel_tol: 0.0005
+      transverse_load:
+        value: 10.2551356
+        unit: N/m
+        rel_tol: 0.0005
+      resultant_load:
+        value: 36.6102649
+        unit: N/m
+        rel_tol: 0.0005
+- id: L-5305-V3
+  title: Drake conductor, medium loading district
+  kind: published
+  source: 'RUS Bulletin 1724E-200 (2009) Appendix B: 1.5162, 0.5360 and 1.8081 lb/ft.'
+  inputs:
+    diameter: 28.1432 mm
+    conductor_weight: 15.965729816360001 N/m
+    loading: medium
+  expect:
+    warnings: []
+    results:
+      vertical_load:
+        value: 22.1272756
+        unit: N/m
+        rel_tol: 0.0005
+      transverse_load:
+        value: 7.82233198
+        unit: N/m
+        rel_tol: 0.0005
+      resultant_load:
+        value: 26.3872359
+        unit: N/m
+        rel_tol: 0.0005
+- id: L-5305-V4
+  title: Drake conductor, light loading district
+  kind: published
+  source: 'RUS Bulletin 1724E-200 (2009) Appendix B: 1.0940, 0.8310 and 1.4238 lb/ft.'
+  inputs:
+    diameter: 28.1432 mm
+    conductor_weight: 15.965729816360001 N/m
+    loading: light
+  expect:
+    warnings: []
+    results:
+      vertical_load:
+        value: 15.9657298
+        unit: N/m
+        rel_tol: 0.0005
+      transverse_load:
+        value: 12.1275333
+        unit: N/m
+        rel_tol: 0.0005
+      resultant_load:
+        value: 20.778799
+        unit: N/m
+        rel_tol: 0.0005
+- id: L-5305-V5
+  title: Forces on a support
+  kind: hand_calculation
+  source: 'RUS Bulletin 1724E-200 (2009) 9.6.2: d + 2t = 45 mm; transverse 300·0.045 = 13.5 N/m; spans 300 m and 350 m.'
+  inputs:
+    diameter: 25 mm
+    conductor_weight: 14 N/m
+    ice_thickness: 10 mm
+    wind_pressure: 300 Pa
+    tension_constant: 2 N/m
+    ice_density: 900 kg/m^3
+    wind_span: 300 m
+    weight_span: 350 m
+  expect:
+    warnings: []
+    results:
+      ice_weight:
+        value: 9.70467737
+        unit: N/m
+        rel_tol: 2.0e-06
+      resultant_load:
+        value: 29.2793279
+        unit: N/m
+        rel_tol: 2.0e-06
+      swing_angle:
+        value: 29.6618527
+        unit: deg
+        rel_tol: 2.0e-06
+      transverse_force:
+        value: 4.05
+        unit: kN
+        rel_tol: 2.0e-06
+      vertical_force:
+        value: 8.29663708
+        unit: kN
+        rel_tol: 2.0e-06
+- id: L-5305-B1
+  title: No ice
+  kind: boundary
+  source: 'RUS Bulletin 1724E-200 (2009) 9.6.2 with t = 0: only wind on the bare conductor.'
+  inputs:
+    diameter: 25 mm
+    conductor_weight: 14 N/m
+    ice_thickness: 0 mm
+    wind_pressure: 560 Pa
+  expect:
+    warnings: []
+    results:
+      ice_weight:
+        value: 0.0
+        unit: N/m
+        abs_tol: 1.0e-09
+      vertical_load:
+        value: 14.0
+        unit: N/m
+        rel_tol: 2.0e-06
+      transverse_load:
+        value: 14.0
+        unit: N/m
+        rel_tol: 2.0e-06
+      swing_angle:
+        value: 45.0
+        unit: deg
+        rel_tol: 2.0e-06
+- id: L-5305-R1
+  title: District with its own ice thickness
+  kind: reject
+  source: RUS Bulletin 1724E-200 (2009) Table 11-1.
+  inputs:
+    diameter: 28.1432 mm
+    conductor_weight: 15.965729816360001 N/m
+    loading: heavy
+    ice_thickness: 10 mm
+  expect_error: conflicting_inputs
+- id: L-5305-R2
+  title: Custom loading without wind
+  kind: reject
+  source: RUS Bulletin 1724E-200 (2009) 9.6.2.
+  inputs:
+    diameter: 28.1432 mm
+    conductor_weight: 15.965729816360001 N/m
+    ice_thickness: 10 mm
+  expect_error: missing_input

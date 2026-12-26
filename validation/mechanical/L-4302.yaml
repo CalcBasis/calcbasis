@@ -1,0 +1,266 @@
+calculation: mechanical/L-4302
+cases:
+- id: L-4302-V1
+  title: House in terrain category 3
+  kind: hand_calculation
+  source: 'AS/NZS 1170.2:2011 2.2, 2.3, 2.4.1: 45·0.83 = 37.35 m/s; p = 0.6·37.35²·0.7.'
+  inputs:
+    regional_speed: 45 m/s
+    terrain_height_multiplier: 0.83
+    height: 10 m
+    shape_factor: 0.7
+  expect:
+    warnings: []
+    results:
+      site_wind_speed:
+        value: 37.35
+        unit: m/s
+        rel_tol: 2.0e-06
+      velocity_pressure:
+        value: 0.8370135
+        unit: kPa
+        rel_tol: 2.0e-06
+      wind_pressure:
+        value: 0.58590945
+        unit: kPa
+        rel_tol: 2.0e-06
+      shielding_multiplier:
+        value: 1.0
+        unit: '1'
+        rel_tol: 2.0e-06
+      topographic_multiplier:
+        value: 1.0
+        unit: '1'
+        rel_tol: 2.0e-06
+- id: L-4302-V2
+  title: Four buildings upwind
+  kind: hand_calculation
+  source: 'AS/NZS 1170.2:2011 4.3.3: l_s = 10·(10/4 + 5) = 75 m, s = 75/√(12·20) = 4.841; M_s between 0.8 and 0.9.'
+  inputs:
+    regional_speed: 45 m/s
+    terrain_height_multiplier: 0.83
+    height: 10 m
+    direction_multiplier: 0.95
+    shielding_count: 4
+    shielding_height: 12 m
+    shielding_breadth: 20 m
+  expect:
+    warnings: []
+    results:
+      shielding_parameter:
+        value: 4.84122918
+        unit: '1'
+        rel_tol: 2.0e-06
+      shielding_multiplier:
+        value: 0.861374306
+        unit: '1'
+        rel_tol: 2.0e-06
+      site_wind_speed:
+        value: 30.5637138
+        unit: m/s
+        rel_tol: 2.0e-06
+- id: L-4302-V3
+  title: Downwind of the crest of a ridge
+  kind: hand_calculation
+  source: 'AS/NZS 1170.2:2011 4.4.2: H/(2 L_u) = 0.2; L_1 = 54 m, L_2 = 216 m; x = 50 m.'
+  inputs:
+    regional_speed: 45 m/s
+    terrain_height_multiplier: 0.83
+    height: 10 m
+    hill_type: hill_or_ridge
+    hill_height: 60 m
+    half_height_distance: 150 m
+    crest_distance: 50 m
+  expect:
+    warnings: []
+    results:
+      hill_multiplier:
+        value: 1.20585317
+        unit: '1'
+        rel_tol: 2.0e-06
+      site_wind_speed:
+        value: 45.0386161
+        unit: m/s
+        rel_tol: 2.0e-06
+- id: L-4302-V4
+  title: Behind an escarpment in New Zealand at 800 m, in a lee zone
+  kind: hand_calculation
+  source: 'AS/NZS 1170.2:2011 4.4.1, 4.4.2: L_2 = 10·54 = 540 m; M_t = M_h·1.2·(1 + 0.00015·800).'
+  inputs:
+    regional_speed: 45 m/s
+    terrain_height_multiplier: 0.83
+    height: 10 m
+    hill_type: escarpment
+    hill_height: 60 m
+    half_height_distance: 150 m
+    crest_distance: 50 m
+    high_site: 'yes'
+    site_elevation: 800 m
+    lee_multiplier: 1.2
+  expect:
+    warnings: []
+    results:
+      hill_multiplier:
+        value: 1.24305556
+        unit: '1'
+        rel_tol: 2.0e-06
+      topographic_multiplier:
+        value: 1.67066667
+        unit: '1'
+        rel_tol: 2.0e-06
+- id: L-4302-V5
+  title: Steep cliff, inside the separation zone
+  kind: hand_calculation
+  source: 'AS/NZS 1170.2:2011 4.4.2(c): H/(2 L_u) = 0.5; L_1 = max(18, 20) = 20 m, L_2 = 80 m: M_h = 1 + 0.71·(1 - 20/80).'
+  inputs:
+    regional_speed: 45 m/s
+    terrain_height_multiplier: 0.83
+    height: 10 m
+    hill_type: hill_or_ridge
+    hill_height: 50 m
+    half_height_distance: 50 m
+    crest_distance: 20 m
+    separation_zone: 'yes'
+  expect:
+    warnings: []
+    results:
+      hill_multiplier:
+        value: 1.5325
+        unit: '1'
+        rel_tol: 2.0e-06
+- id: L-4302-V6
+  title: 'Sheltered site: least design speed'
+  kind: hand_calculation
+  source: 'AS/NZS 1170.2:2011 2.3: 34·0.80·0.75 with s = 2.25: 20.4 m/s is raised to 30 m/s.'
+  inputs:
+    regional_speed: 34 m/s
+    terrain_height_multiplier: 0.8
+    height: 10 m
+    shielding_count: 10
+    shielding_height: 16 m
+    shielding_breadth: 44.44444444444445 m
+  expect:
+    warnings:
+    - least_speed
+    results:
+      shielding_multiplier:
+        value: 0.75
+        unit: '1'
+        rel_tol: 2.0e-06
+      site_wind_speed:
+        value: 20.4
+        unit: m/s
+        rel_tol: 2.0e-06
+      design_wind_speed:
+        value: 30.0
+        unit: m/s
+        rel_tol: 2.0e-06
+      velocity_pressure:
+        value: 0.54
+        unit: kPa
+        rel_tol: 2.0e-06
+- id: L-4302-B1
+  title: Hill of slope below 0.05
+  kind: boundary
+  source: 'AS/NZS 1170.2:2011 4.4.2(a): M_h = 1.0.'
+  inputs:
+    regional_speed: 45 m/s
+    terrain_height_multiplier: 0.83
+    height: 10 m
+    hill_type: hill_or_ridge
+    hill_height: 10 m
+    half_height_distance: 110 m
+  expect:
+    warnings:
+    - gentle_hill
+    results:
+      hill_multiplier:
+        value: 1.0
+        unit: '1'
+        rel_tol: 2.0e-06
+- id: L-4302-B2
+  title: Dense shielding
+  kind: boundary
+  source: 'AS/NZS 1170.2:2011 Table 4.3: M_s = 0.7 for s of 1.5 or less.'
+  inputs:
+    regional_speed: 45 m/s
+    terrain_height_multiplier: 0.83
+    height: 10 m
+    shielding_count: 20
+    shielding_height: 40 m
+    shielding_breadth: 40 m
+  expect:
+    warnings:
+    - least_speed
+    results:
+      shielding_parameter:
+        value: 1.375
+        unit: '1'
+        rel_tol: 2.0e-06
+      shielding_multiplier:
+        value: 0.7
+        unit: '1'
+        rel_tol: 2.0e-06
+      design_wind_speed:
+        value: 30.0
+        unit: m/s
+        rel_tol: 2.0e-06
+- id: L-4302-B3
+  title: Steep hill outside the separation zone, serviceability
+  kind: boundary
+  source: 'AS/NZS 1170.2:2011 4.4.2(c)(ii): the expression of (b) applies; no least speed for serviceability.'
+  inputs:
+    regional_speed: 20 m/s
+    terrain_height_multiplier: 0.83
+    height: 10 m
+    limit_state: serviceability
+    hill_type: hill_or_ridge
+    hill_height: 50 m
+    half_height_distance: 50 m
+  expect:
+    warnings:
+    - steep_hill
+    results:
+      hill_multiplier:
+        value: 1.47619048
+        unit: '1'
+        rel_tol: 2.0e-06
+      design_wind_speed:
+        value: 24.5047619
+        unit: m/s
+        rel_tol: 2.0e-06
+- id: L-4302-R1
+  title: Lower buildings give no shielding
+  kind: reject
+  source: AS/NZS 1170.2:2011 4.3.2.
+  inputs:
+    regional_speed: 45 m/s
+    terrain_height_multiplier: 0.83
+    height: 10 m
+    shielding_count: 4
+    shielding_height: 8 m
+    shielding_breadth: 20 m
+  expect_error: invalid_value
+- id: L-4302-R2
+  title: Separation zone on a gentle hill
+  kind: reject
+  source: AS/NZS 1170.2:2011 4.4.2.
+  inputs:
+    regional_speed: 45 m/s
+    terrain_height_multiplier: 0.83
+    height: 10 m
+    hill_type: hill_or_ridge
+    hill_height: 60 m
+    half_height_distance: 150 m
+    separation_zone: 'yes'
+  expect_error: conflicting_inputs
+- id: L-4302-R3
+  title: Hill without its height
+  kind: reject
+  source: AS/NZS 1170.2:2011 4.4.2.
+  inputs:
+    regional_speed: 45 m/s
+    terrain_height_multiplier: 0.83
+    height: 10 m
+    hill_type: hill_or_ridge
+  expect_error: missing_input

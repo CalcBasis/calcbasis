@@ -81,10 +81,11 @@ LOAD_GROUPS = {
         "platform live loads and thermal thrust of pipes and equipment.",
     },
     "load-india": {
-        "name": "Loads to other national codes (Canada, India, Japan, Australia)",
-        "name_zh": "其它国家规范的荷载（加拿大、印度、日本、澳大利亚）",
+        "name": "Loads to other codes (Canada, India, Japan, Australia, UBC, towers and lines)",
+        "name_zh": "其它规范的荷载（加拿大、印度、日本、澳新、UBC、铁塔与线路）",
         "description": "Wind, snow and earthquake loads and load combinations to the National Building Code of Canada, the Indian standards "
-        "IS 875 and IS 1893, the Building Standard Law of Japan and AS 1170.4. Check the edition that is in force for the "
+        "IS 875 and IS 1893, the Building Standard Law of Japan, AS 1170.4, AS/NZS 1170.2 and the 1997 Uniform Building Code, wind on antenna towers "
+        "and ice with wind on conductors. Check the edition that is in force for the "
         "project.",
     },
     "wind-gb": {
@@ -96,6 +97,48 @@ LOAD_GROUPS = {
 }
 
 LOAD_SYMBOLS = {
+    "L_u": r"L_u",
+    "M_lee": r"M_{lee}",
+    "C_fig": r"C_{fig}",
+    "C_dyn": r"C_{dyn}",
+    "V_sit": r"V_{sit}",
+    "V_des": r"V_{des}",
+    "E_r": r"E_r",
+    "q_m": r"q_m",
+    "F_ST": r"F_{ST}",
+    "G_h": r"G_h",
+    "K_z": r"K_z",
+    "t_iz": r"t_{iz}",
+    "w_r": r"w_r",
+    "w_v": r"w_v",
+    "R_μ": r"R_\mu",
+    "A_FLX-H": r"A_{FLX,H}",
+    "A_RIG-H": r"A_{RIG,H}",
+    "A_FLX-V": r"A_{FLX,V}",
+    "A_RIG-V": r"A_{RIG,V}",
+    "S_α,RP": r"S_{\alpha,RP}",
+    "S_β,RP": r"S_{\beta,RP}",
+    "v_s,H": r"v_{s,H}",
+    "H_800": r"H_{800}",
+    "S_α": r"S_\alpha",
+    "S_α/F_A": r"S_\alpha/F_A",
+    "F_α": r"F_\alpha",
+    "F_T": r"F_T",
+    "p_h": r"p_h",
+    "Δ_ph,s": r"\Delta_{ph,s}",
+    "Δ_ph,so": r"\Delta_{ph,so}",
+    "α_Ek": r"\alpha_{Ek}",
+    "C_v": r"C_v",
+    "δ_S": r"\delta_S",
+    "T_A": r"T_A",
+    "V_T": r"V_T",
+    "V_ρ": r"V_\rho",
+    "R_0": r"R_0",
+    "hu²": r"h u^2",
+    "m_d": r"m_d",
+    "B_d": r"B_d",
+    "F_dm": r"F_{dm}",
+    "B_1": r"B_1",
     "S_o": r"S_o",
     "S_n": r"S_n",
     "Q_3": r"Q_3",
@@ -3063,6 +3106,25 @@ LOADS = {
             r"F = w \int_0^H (p_w - p_l) \, dz, \quad M = w \int_0^H (p_w - p_l) z \, dz",
         ],
     },
+    "mechanical/L-4302": {
+        "group": "load-india",
+        "slug": "l-4302-asnzs-1170-site-wind",
+        "featured_case": "L-4302-V2",
+        "guidance": (
+            "Use this for wind loads in Australia and New Zealand. Take the regional speed and the terrain "
+            "multiplier from the tables of the standard, and calculate each wind direction. The 2021 edition "
+            "has replaced this one, so use the result for reference only."
+        ),
+        "formulas_latex": [
+            r"V_{sit} = V_R M_d M_z M_s M_t",
+            r"V_{des} = \max(V_{sit},\ 30 \text{ m/s}), \quad 25 \text{ m/s for up to 5 years}",
+            r"p = 0.5 \cdot 1.2 V_{des}^2 C_{fig} C_{dyn}",
+            r"s = \dfrac{h (10/n_s + 5)}{\sqrt{h_s b_s}}, \quad M_s = 0.7 \ (s \le 1.5),\ 0.8 \ (3),\ 0.9 \ (6),\ 1.0 \ (\ge 12)",
+            r"M_h = 1 + \dfrac{H}{3.5 (z + L_1)} \left(1 - \dfrac{x}{L_2}\right), \quad L_1 = \max(0.36 L_u,\ 0.4 H), \quad L_2 = 4 L_1 \text{ or } 10 L_1",
+            r"\text{separation zone: } M_h = 1 + 0.71 \left(1 - \dfrac{x}{L_2}\right)",
+            r"M_t = \max(M_h,\ M_{lee}), \quad M_t = M_h M_{lee} (1 + 0.00015 E) \ (E > 500 \text{ m})",
+        ],
+    },
     "mechanical/L-4303": {
         "group": "load-india",
         "slug": "l-4303-is-875-wind-load",
@@ -3077,6 +3139,23 @@ LOADS = {
             r"K_a = 1.0 \ (\le 10\ \text{m}^2), \ 0.9 \ (25\ \text{m}^2), \ 0.8 \ (\ge 100\ \text{m}^2)",
             r"k_1 = \dfrac{A - B \ln\left[-\frac{1}{N} \ln(1 - P_N)\right]}{A + 4 B}",
             r"p_n = (C_{pe} - C_{pi}) p_d, \quad F_s = p_n A, \quad F = C_f p_d A",
+        ],
+    },
+    "mechanical/L-4306": {
+        "group": "load-india",
+        "slug": "l-4306-japan-wind-pressure",
+        "featured_case": "L-4306-V1",
+        "guidance": (
+            "Use this for the wind force on the frame of a building in Japan. Take the reference wind speed "
+            "of the place and the force coefficient from the notice. For cladding, multiply the mean "
+            "velocity pressure by the peak force coefficient."
+        ),
+        "formulas_latex": [
+            r"q = 0.6 E V_0^2, \quad E = E_r^2 G_f",
+            r"E_r = 1.7 \left(\dfrac{\max(H,\ Z_b)}{Z_G}\right)^{\alpha}",
+            r"G_f: \quad \text{II } 2.2 \to 2.0, \quad \text{III } 2.5 \to 2.1 \quad (H = 10 \to 40 \text{ m})",
+            r"p = q C_f, \quad P = p A",
+            r"q_m = 0.6 E_r^2 V_0^2",
         ],
     },
     "mechanical/L-4307": {
@@ -3094,6 +3173,27 @@ LOADS = {
             r"S_{q,h} = 0.5 + \sqrt{(S_s(B) - 0.5)^2 + \dfrac{0.25}{B^{0.5} H N_x^2 \xi_x}}, \quad S_{q,z} = S_{q,h} - 1.2\left[S_{q,h} - \left(\dfrac{10}{H}\right)^{0.14}\right]\left(1 - \dfrac{Z}{H}\right)",
             r"W_z = Q_z C_f S_{q,z} B, \quad V_b = \int_0^H W_z\,dZ, \quad M_b = \int_0^H W_z Z\,dZ",
             r"\Delta T_z = e W_z, \quad e = 0.05 B\ (B/D \le 1)\ \text{to}\ 0.20 B\ (B/D = 6)",
+        ],
+    },
+    "mechanical/L-4308": {
+        "group": "load-india",
+        "slug": "l-4308-tia-222-g-tower-wind",
+        "featured_case": "L-4308-V1",
+        "guidance": (
+            "Use this for one section of an antenna tower, guyed mast or pole. Split the structure into "
+            "sections, calculate each one and add antennas and lines on their own. Later editions have "
+            "replaced TIA-222-G, so use the result for existing towers or for reference."
+        ),
+        "formulas_latex": [
+            r"q_z = 0.00256 K_z K_{zt} K_d V^2 I \ (\text{lb/ft}^2,\ V \text{ in mph})",
+            r"K_z = 2.01 \left(\dfrac{z}{z_g}\right)^{2/\alpha}, \quad K_{zmin} \le K_z \le 2.01",
+            r"K_{zt} = \left[1 + \dfrac{K_e K_t}{K_h}\right]^2, \quad K_h = e^{f z / H}",
+            r"F_{ST} = q_z G_h A_e",
+            r"A_e = C_f (D_f A_f + D_r A_r R_r), \quad \varepsilon = \dfrac{A_f + A_r}{A_g}",
+            r"C_f = 4.0 \varepsilon^2 - 5.9 \varepsilon + 4.0 \ (\text{square}), \quad 3.4 \varepsilon^2 - 4.7 \varepsilon + 3.4 \ (\text{triangular})",
+            r"A_e = C_f A_p, \quad C = \sqrt{I K_z K_{zt}}\, V D \ (\text{pole})",
+            r"G_h = 0.85 + 0.15 \left(\dfrac{h}{150 \text{ ft}} - 3.0\right), \quad 0.85 \le G_h \le 1.00",
+            r"t_{iz} = 2.0 t_i I K_{iz} K_{zt}^{0.35}, \quad K_{iz} = \left(\dfrac{z}{33 \text{ ft}}\right)^{0.10} \le 1.4",
         ],
     },
     "mechanical/L-4310": {
@@ -3697,6 +3797,22 @@ LOADS = {
             r"d_i = d + 2 t",
         ],
     },
+    "mechanical/L-5305": {
+        "group": "load-india",
+        "slug": "l-5305-iced-conductor-wind",
+        "featured_case": "L-5305-V2",
+        "guidance": (
+            "Use this for the load on a conductor, ground wire or guy with ice and wind at the same time. "
+            "Give the ice and wind of the site, or one of the American loading districts. Use the resultant "
+            "for sag and tension, and the transverse and vertical loads for the support."
+        ),
+        "formulas_latex": [
+            r"w_i = \rho g \dfrac{\pi}{4} \left[(d + 2 t)^2 - d^2\right]",
+            r"w_v = w_c + w_i, \quad w_t = p (d + 2 t)",
+            r"w_r = \sqrt{w_v^2 + w_t^2} + K, \quad \tan \varphi = \dfrac{w_t}{w_v}",
+            r"F_t = w_t L_w, \quad F_v = w_v L_v",
+        ],
+    },
     "mechanical/L-5402": {
         "group": "load-basis",
         "slug": "l-5402-gb-uniform-temperature",
@@ -4124,6 +4240,22 @@ LOADS = {
             r"F_p = f_p A",
         ],
     },
+    "mechanical/L-6315": {
+        "group": "seismic-asce",
+        "slug": "l-6315-ac156-test-spectrum",
+        "featured_case": "L-6315-V1",
+        "guidance": (
+            "Use this before a shake table test of equipment that needs a seismic certificate for the United "
+            "States. Take S_DS of the project, or of the region the equipment is sold in, and z/h = 1 for "
+            "every level of a building."
+        ),
+        "formulas_latex": [
+            r"\text{2021 IBC:} \quad A_{FLX,H} = S_{DS} \left(1 + 2 \dfrac{z}{h}\right) \le \min(1.6 S_{DS},\ 3.2), \quad A_{RIG,H} = 0.4 S_{DS} \left(1 + 2 \dfrac{z}{h}\right)",
+            r"\text{2024 IBC:} \quad A_{FLX,H} = S_{DS} \dfrac{H_f}{R_\mu} \le \max(1.6 S_{DS},\ 3.2), \quad A_{RIG,H} = 0.4 S_{DS} \dfrac{H_f}{R_\mu}",
+            r"H_f = 1 + 2.5 \dfrac{z}{h}",
+            r"A_{FLX,V} = \tfrac{2}{3} S_{DS}, \quad A_{RIG,V} = 0.4 \cdot \tfrac{2}{3} S_{DS}",
+        ],
+    },
     "mechanical/L-6402": {
         "group": "seismic-asce",
         "slug": "l-6402-asce-nonbuilding-base-shear",
@@ -4236,6 +4368,27 @@ LOADS = {
         "formulas_latex": [
             r"\text{low: } a_g \le 0.08\, g\ \text{or}\ a_g S \le 0.10\, g",
             r"\text{very low: } a_g \le 0.04\, g\ \text{or}\ a_g S \le 0.05\, g",
+        ],
+    },
+    "mechanical/L-7009": {
+        "group": "seismic-eurocode",
+        "slug": "l-7009-en-2024-response-spectrum",
+        "featured_case": "L-7009-V2",
+        "guidance": (
+            "Use this to see the spectrum of the new Eurocode 8. Take S_α and S_β from the hazard map of the "
+            "country. With a measured shear wave speed and bedrock depth the site factors are calculated; "
+            "otherwise give the site category. While EN 1998-1:2004 is in force use mechanical/L-7003."
+        ),
+        "formulas_latex": [
+            r"S_\alpha = F_T F_\alpha S_{\alpha,RP}, \quad S_\beta = F_T F_\beta S_{\beta,RP}",
+            r"T_A = 0.02 \text{ s}, \quad T_C = \dfrac{S_\beta T_\beta}{S_\alpha}, \quad T_\beta = 1 \text{ s}, \quad T_B = \dfrac{T_C}{4}, \ 0.05 \text{ s} \le T_B \le 0.10 \text{ s}",
+            r"T_D = 2 \text{ s} \ (S_{\beta,RP} \le 1 \text{ m/s}^2), \quad 1 + S_{\beta,RP}",
+            r"T \le T_A: \quad S_e = \dfrac{S_\alpha}{2.5}",
+            r"T_A < T < T_B: \quad S_e = \dfrac{S_\alpha}{T_B - T_A} \left[(T - T_A) + \dfrac{T_B - T}{2.5}\right]",
+            r"T_B \le T \le T_C: \ S_e = S_\alpha, \quad T_C < T \le T_D: \ S_e = \dfrac{S_\beta T_\beta}{T}, \quad T > T_D: \ S_e = \dfrac{T_D S_\beta T_\beta}{T^2}",
+            r"\text{B, C, D:} \quad F_\alpha = \left(\dfrac{v_{s,H}}{800}\right)^{-0.40 r_\alpha}, \quad F_\beta = \left(\dfrac{v_{s,H}}{800}\right)^{-0.70 r_\beta}",
+            r"r_\alpha = 1 - \dfrac{S_{\alpha,RP}/g}{v_{s,H}/150}, \quad r_\beta = 1 - \dfrac{S_{\beta,RP}/g}{v_{s,H}/150}",
+            r"\text{E:} \ \text{exponents} \times \tfrac{H}{30}\left(4 - \tfrac{H}{10}\right),\ \tfrac{H}{30}, \quad \text{F:} \ \text{factors} \times 0.90,\ 1.25",
         ],
     },
     "mechanical/L-7101": {
@@ -4378,6 +4531,23 @@ LOADS = {
             r"F_a = \dfrac{S_a W_a \gamma_a}{q_a}",
             r"S_a = \alpha S \left[\dfrac{3(1 + z/H)}{1 + (1 - T_a/T_1)^2} - 0.5\right] \ge \alpha S",
             r"\alpha = \dfrac{a_g}{g}",
+        ],
+    },
+    "mechanical/L-7117": {
+        "group": "seismic-eurocode",
+        "slug": "l-7117-en-silo-seismic-pressure",
+        "featured_case": "L-7117-V1",
+        "guidance": (
+            "Use this for the wall pressure of grain, cement or other bulk solids in an earthquake. Take the "
+            "acceleration from an analysis of the silo, or from a design spectrum such as mechanical/L-7006, "
+            "and the static pressure from EN 1991-4. Check several heights."
+        ),
+        "formulas_latex": [
+            r"\Delta_{ph,so} = \alpha \gamma \min(r_s;\ 3 x), \quad r_s = \min(h_b;\ d_c / 2)",
+            r"\text{hopper:} \quad \Delta_{ph,so} = \dfrac{\alpha \gamma \min(r_s;\ 3 x)}{\cos \beta}",
+            r"\text{circular:} \quad \Delta_{ph,s} = \Delta_{ph,so} \cos \theta",
+            r"\text{rectangular:} \quad \Delta_{ph,s} = \Delta_{ph,so} \ (0^\circ), \quad -\Delta_{ph,so} \ (180^\circ), \quad 0 \ (90^\circ)",
+            r"W_s = 0.80 W, \quad F_s = \alpha W_s",
         ],
     },
     "mechanical/L-8003": {
@@ -4577,6 +4747,23 @@ LOADS = {
             r"\Delta = \max(k\, \Delta_{frame},\ 100\ \text{mm}),\ k = 1.0,\ 0.7,\ 0.5; \quad \times 1.5\ \text{steel}",
         ],
     },
+    "mechanical/L-8202": {
+        "group": "seismic-gb",
+        "slug": "l-8202-gb-pipe-brace-spacing",
+        "featured_case": "L-8202-V1",
+        "guidance": (
+            "Use this for the seismic braces of pipes, ducts and cable trays in China. Take the category "
+            "factor from Table 3.4.1 and the largest spacing from Table 8.2.3, and calculate lateral and "
+            "longitudinal braces separately."
+        ),
+        "formulas_latex": [
+            r"\alpha_{Ek} = \gamma \eta \zeta_1 \zeta_2 \alpha_{max}",
+            r"l = \dfrac{l_0}{\alpha_1 k}, \quad \alpha_1 = \max(\alpha_{Ek},\ 1.0)",
+            r"k = 1.00 \ (r = 1.00), \quad 1.67 \ (r \le 1.50), \quad 2.33 \ (r \le 2.00)",
+            r"F = \max(\alpha_{Ek},\ 0.5)\, g\, l_a, \quad F_d = 1.3 F",
+            r"L = \dfrac{L_1 + l}{2} + 0.6 \text{ m}",
+        ],
+    },
     "mechanical/L-8203": {
         "group": "seismic-gb",
         "slug": "l-8203-gb-equipment-foundation-seismic",
@@ -4616,6 +4803,40 @@ LOADS = {
             r"f_1 \le 33\ \text{Hz: } \alpha = \eta_3 \alpha(T), \quad T = \dfrac{1}{f_1}",
             r"V = \beta \alpha G_{eq}, \quad M = V (H_0 - h)",
             r"\beta = 1.2 \text{ (low support)}, \ 2.0 \text{ (second or third floor, transformer, reactor)}",
+        ],
+    },
+    "mechanical/L-8301": {
+        "group": "load-india",
+        "slug": "l-8301-ubc-1997-base-shear",
+        "featured_case": "L-8301-V1",
+        "guidance": (
+            "Use this only where a contract or a local rule still names the 1997 Uniform Building Code. Take "
+            "C_a, C_v, N_v and R from the tables of the code. The International Building Code has replaced "
+            "it: for a current American design use ASCE 7."
+        ),
+        "formulas_latex": [
+            r"V = \dfrac{C_v I W}{R T} \le \dfrac{2.5 C_a I W}{R}",
+            r"V \ge 0.11 C_a I W, \quad \text{zone 4: } V \ge \dfrac{0.8 Z N_v I W}{R}",
+            r"T_A = C_t h_n^{3/4} \ (h_n \text{ in ft}), \quad T_B \le 1.3 T_A \text{ (zone 4)}, \ 1.4 T_A",
+            r"F_t = 0.07 T V \le 0.25 V, \quad F_t = 0 \ (T \le 0.7 \text{ s})",
+            r"F_x = \dfrac{(V - F_t) w_x h_x}{\sum w_i h_i}",
+            r"\rho = 2 - \dfrac{20}{r_{max} \sqrt{A_B}} \ (A_B \text{ in ft}^2), \quad 1.0 \le \rho \le 1.5",
+            r"\delta_M = 0.7 R \delta_S, \quad \delta_M \le 0.025 \ (T < 0.7 \text{ s}),\ 0.020",
+        ],
+    },
+    "mechanical/L-8302": {
+        "group": "load-india",
+        "slug": "l-8302-ubc-1997-component-force",
+        "featured_case": "L-8302-V1",
+        "guidance": (
+            "Use this only where a contract or a local rule still names the 1997 Uniform Building Code. Take "
+            "a_p, R_p and I_p from its tables. For a current American design use mechanical/L-6301 or the "
+            "edition of ASCE 7 in force."
+        ),
+        "formulas_latex": [
+            r"F_p = 4.0 C_a I_p W_p",
+            r"F_p = \dfrac{a_p C_a I_p}{R_p} \left(1 + 3 \dfrac{h_x}{h_r}\right) W_p",
+            r"0.7 C_a I_p W_p \le F_p \le 4.0 C_a I_p W_p",
         ],
     },
     "mechanical/L-8305": {
@@ -4764,6 +4985,22 @@ LOADS = {
             r"\text{rotating: } F_{dyn} = S_f m_r e\, \omega^2, \quad e = \dfrac{G}{\omega}",
             r"\text{reciprocating: } F_1 = m_{rec} r \omega^2, \quad F_2 = F_1 \dfrac{r}{l}, \quad F_{rot} = m_{rot} r \omega^2",
             r"\text{reciprocating: } F_{dyn} = S_f \left[F_1 \left(1 + \dfrac{r}{l}\right) + F_{rot}\right]",
+        ],
+    },
+    "mechanical/L-9012": {
+        "group": "load-dynamics",
+        "slug": "l-9012-rhythmic-crowd-loads",
+        "featured_case": "L-9012-V5",
+        "guidance": (
+            "Use this for floors and stands where people dance, jump or cheer together. Give the weight and "
+            "frequency of the floor and try several step frequencies. For the comfort check of a floor to "
+            "Chinese codes see mechanical/G-8106."
+        ),
+        "formulas_latex": [
+            r"a_i = \dfrac{1.3 \alpha_i w_p / w_t}{\sqrt{\left[\left(\dfrac{f_n}{i f_s}\right)^2 - 1\right]^2 + \left(\dfrac{2 \beta f_n}{i f_s}\right)^2}}, \quad w_t = w_0 + w_p",
+            r"a_{max} = \left(\sum a_i^{1.5}\right)^{2/3}",
+            r"p_e = \sum \dfrac{\alpha_i w_p}{\sqrt{\left[1 - \left(\dfrac{i f_s}{f_n}\right)^2\right]^2 + \left(\dfrac{2 \beta i f_s}{f_n}\right)^2}}",
+            r"f_{min} = \max_i\ i f_s \sqrt{1 + \dfrac{K}{a_0} \dfrac{\alpha_i w_p}{w_t}}, \quad K = 1.7,\ 2.0 \text{ (aerobics)}",
         ],
     },
     "mechanical/L-9101": {
@@ -5123,6 +5360,25 @@ LOADS = {
         ),
         "formulas_latex": [
             r"Q_d = \mu Q, \quad \mu \ge 1.1;\ 1.1\text{–}1.3\ \text{handling};\ 1.4\ \text{helicopters}",
+        ],
+    },
+    "mechanical/L-9206": {
+        "group": "load-accidental",
+        "slug": "l-9206-tsunami-loads",
+        "featured_case": "L-9206-V1",
+        "guidance": (
+            "Use this for a first estimate of tsunami forces on a wall, a column or a whole shelter near the "
+            "coast. Take the runup from the inundation map of the site. Combine only forces that act at the "
+            "same time."
+        ),
+        "formulas_latex": [
+            r"R = 1.3 R_0, \quad h_{max} = R - z",
+            r"h u^2 = g R^2 \left[0.125 - 0.235 \dfrac{z}{R} + 0.11 \left(\dfrac{z}{R}\right)^2\right], \quad u = \sqrt{2 g R \left(1 - \dfrac{z}{R}\right)}",
+            r"F_d = \tfrac{1}{2} \rho_s C_d B\, h u^2, \quad F_s = 1.5 F_d",
+            r"F_h = \tfrac{1}{2} \rho_s g B h^2, \quad F_h = \rho_s g \left(h - \dfrac{h_w}{2}\right) h_w B, \quad h = R - z_w",
+            r"F_i = 1.3 u \sqrt{k m_d (1 + c)}, \quad \dfrac{1}{k} = \dfrac{1}{k_s} + \dfrac{1}{k_d}",
+            r"F_{dm} = \tfrac{1}{2} \rho_s C_d B_d\, h u^2, \quad B_d \ge 12 \text{ m}",
+            r"F_b = \rho_s g V_w, \quad f_r = \rho_s g \min(h_{max} - h_1,\ h_b)",
         ],
     },
 }
