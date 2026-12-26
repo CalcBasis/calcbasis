@@ -1,0 +1,153 @@
+calculation: mechanical/X-1002
+cases:
+- id: X-1002-V1
+  title: Methane at 100 K, 2.5-5 form
+  kind: cross_check
+  source: Library chemicals 1.5.2, function Wagner, with the example of its documentation (34.415 kPa); slope by differences.
+  inputs:
+    form: 2.5-5
+    critical_temperature: 190.551 K
+    critical_pressure: 4599.2 kPa
+    constant_a: -6.02242
+    constant_b: 1.26652
+    constant_c: -0.5707
+    constant_d: -1.366
+    temperature: -173.15 degC
+    pressure: 101.325 kPa
+  expect:
+    no_warnings: true
+    results:
+      vapor_pressure:
+        value: 34.4150048
+        unit: kPa
+        rel_tol: 1.0e-06
+      reduced_temperature:
+        value: 0.524793887
+        unit: '1'
+        rel_tol: 1.0e-06
+      slope:
+        value: 0.104236252
+        unit: 1/K
+        rel_tol: 1.0e-05
+      boiling_temperature:
+        value: -161.493553
+        unit: degC
+        rel_tol: 1.0e-06
+- id: X-1002-V2
+  title: Methane at 100 K, 3-6 form
+  kind: cross_check
+  source: Library chemicals 1.5.2, function Wagner_original, with the example of its documentation (34.520 kPa).
+  inputs:
+    form: 3-6
+    critical_temperature: 190.53 K
+    critical_pressure: 4596.42 kPa
+    constant_a: -6.00435
+    constant_b: 1.1885
+    constant_c: -0.834082
+    constant_d: -1.22833
+    temperature: -173.15 degC
+    pressure: 1000 kPa
+  expect:
+    no_warnings: true
+    results:
+      vapor_pressure:
+        value: 34.520446
+        unit: kPa
+        rel_tol: 1.0e-06
+      reduced_temperature:
+        value: 0.524851729
+        unit: '1'
+        rel_tol: 1.0e-06
+      slope:
+        value: 0.10410375
+        unit: 1/K
+        rel_tol: 1.0e-05
+      boiling_temperature:
+        value: -124.044282
+        unit: degC
+        rel_tol: 1.0e-06
+- id: X-1002-V3
+  title: Methane, cold
+  kind: cross_check
+  source: Library chemicals 1.5.2, function Wagner.
+  inputs:
+    form: 2.5-5
+    critical_temperature: 190.551 K
+    critical_pressure: 4599.2 kPa
+    constant_a: -6.02242
+    constant_b: 1.26652
+    constant_c: -0.5707
+    constant_d: -1.366
+    temperature: -190 degC
+  expect:
+    warnings:
+    - low_temperature
+    results:
+      vapor_pressure:
+        value: 4.02662902
+        unit: kPa
+        rel_tol: 1.0e-06
+      reduced_temperature:
+        value: 0.436366117
+        unit: '1'
+        rel_tol: 1.0e-06
+      slope:
+        value: 0.155500785
+        unit: 1/K
+        rel_tol: 1.0e-05
+- id: X-1002-B1
+  title: At the critical point
+  kind: boundary
+  source: At the critical temperature the vapour pressure is the critical pressure and the slope is −A/T_c.
+  inputs:
+    form: 2.5-5
+    critical_temperature: 273.15 K
+    critical_pressure: 4000 kPa
+    constant_a: -7
+    constant_b: 1.5
+    constant_c: -2
+    constant_d: -3
+    temperature: 0 degC
+  expect:
+    results:
+      vapor_pressure:
+        value: 4000.0
+        unit: kPa
+        rel_tol: 1.0e-06
+      reduced_temperature:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      slope:
+        value: 0.0256269449
+        unit: 1/K
+        rel_tol: 1.0e-06
+- id: X-1002-R1
+  title: Above the critical temperature
+  kind: reject
+  source: There is no vapour pressure.
+  inputs:
+    form: 2.5-5
+    critical_temperature: 190.551 K
+    critical_pressure: 4599.2 kPa
+    constant_a: -6.02242
+    constant_b: 1.26652
+    constant_c: -0.5707
+    constant_d: -1.366
+    temperature: 0 degC
+  expect_error: out_of_scope
+- id: X-1002-R2
+  title: Boiling point above the critical pressure
+  kind: reject
+  source: No boiling above the critical pressure.
+  inputs:
+    form: 2.5-5
+    critical_temperature: 190.551 K
+    critical_pressure: 4599.2 kPa
+    constant_a: -6.02242
+    constant_b: 1.26652
+    constant_c: -0.5707
+    constant_d: -1.366
+    temperature: -173.15 degC
+    pressure: 5000 kPa
+  expect_error: out_of_scope

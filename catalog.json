@@ -870,7 +870,7 @@
     "vapor-liquid-equilibrium": {
       "name": "Vapour-liquid equilibrium",
       "name_zh": "汽液平衡与物性",
-      "description": "Vapour pressure and boiling point from Antoine constants, a few measured points or the critical point, heat of vaporization, density and viscosity of liquids and their mixtures, equilibrium curves, activity coefficients by Margules, van Laar, Wilson and NRTL, azeotropes, bubble and dew points, flashes with and without heat, the equations of state of Peng-Robinson and Soave, and Henry's law with its many units, constants from infinite dilution, and a consistency test of measured data."
+      "description": "Vapour pressure and boiling point from Antoine constants, a few measured points, the critical point or Wagner constants, acentric factor, heat of vaporization, density, viscosity and surface tension of liquids and their mixtures, equilibrium curves, activity coefficients by Margules, van Laar, Wilson, NRTL and UNIQUAC, azeotropes, bubble and dew points, flashes with and without heat, the equations of state of Peng-Robinson and Soave, the second virial coefficient, Henry's law with its many units, constants from infinite dilution, and a consistency test of measured data."
     },
     "distillation-methods": {
       "name": "Distillation methods",
@@ -880,7 +880,7 @@
     "absorption-stripping": {
       "name": "Absorption and stripping",
       "name_zh": "吸收与解吸",
-      "description": "The loop of absorber and stripper with its solvent and stages, parallel flow, two towers in series, gases with several components, concentrated gases with a curved equilibrium, the warming of the liquid by the heat of absorption, recirculation over an absorber, solvent lost with the gas, diffusion coefficients in gases and liquids, diffusion through a stagnant film, the two-film, penetration and surface renewal theories, the analogy with heat transfer, the forms of a mass transfer coefficient, the height of a transfer unit from a column test, bubble columns and spray towers, and absorption with a chemical reaction in the liquid, also as the height of a bed for carbon dioxide in caustic soda."
+      "description": "The loop of absorber and stripper with its solvent and stages, parallel flow, two towers in series, gases with several components, concentrated gases with a curved equilibrium, the warming of the liquid by the heat of absorption, recirculation over an absorber, solvent lost with the gas, diffusion coefficients in gases, gas mixtures and liquids, diffusion through a stagnant film, the two-film, penetration and surface renewal theories, the analogy with heat transfer, the forms of a mass transfer coefficient, the height of a transfer unit from a column test, bubble columns and spray towers, and absorption with a chemical reaction in the liquid, also as the height of a bed for carbon dioxide in caustic soda."
     },
     "gas-treating": {
       "name": "Gas treating and water stripping",
@@ -1484,7 +1484,7 @@
     }
   },
   "counts": {
-    "available": 5441,
+    "available": 5450,
     "hosted": 688,
     "planned": 0
   },
@@ -1571496,6 +1571496,271 @@
       "featured_case": "X-1001-V1"
     },
     {
+      "id": "mechanical/X-1002",
+      "name": "Vapour pressure and boiling point from the Wagner equation",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Vapour pressure of a pure liquid up to its critical point from four Wagner constants, with the boiling point at a pressure and the slope of the curve.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "form",
+          "description": "Powers of the third and fourth term, as given with the constants.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "2.5-5",
+            "3-6"
+          ]
+        },
+        {
+          "name": "critical_temperature",
+          "description": "Critical temperature that belongs to the constants.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "T_c",
+          "unit": "K",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "hard_max": 5000.0,
+            "unit": "K"
+          },
+          "symbol_latex": "T_{c}"
+        },
+        {
+          "name": "critical_pressure",
+          "description": "Critical pressure that belongs to the constants.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "P_c",
+          "unit": "kPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kPa"
+          },
+          "symbol_latex": "P_c"
+        },
+        {
+          "name": "constant_a",
+          "description": "First constant.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "A",
+          "unit": "1",
+          "range": {
+            "hard_min": -50.0,
+            "hard_min_exclusive": false,
+            "hard_max": 0.0,
+            "unit": "1"
+          },
+          "symbol_latex": "A"
+        },
+        {
+          "name": "constant_b",
+          "description": "Second constant.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "B",
+          "unit": "1",
+          "range": {
+            "hard_min": -50.0,
+            "hard_min_exclusive": false,
+            "hard_max": 50.0,
+            "unit": "1"
+          },
+          "symbol_latex": "B"
+        },
+        {
+          "name": "constant_c",
+          "description": "Third constant.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "C",
+          "unit": "1",
+          "range": {
+            "hard_min": -50.0,
+            "hard_min_exclusive": false,
+            "hard_max": 50.0,
+            "unit": "1"
+          },
+          "symbol_latex": "C"
+        },
+        {
+          "name": "constant_d",
+          "description": "Fourth constant.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "D",
+          "unit": "1",
+          "range": {
+            "hard_min": -200.0,
+            "hard_min_exclusive": false,
+            "hard_max": 200.0,
+            "unit": "1"
+          },
+          "symbol_latex": "D"
+        },
+        {
+          "name": "temperature",
+          "description": "Temperature.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t",
+          "unit": "degC",
+          "range": {
+            "hard_min": -273.15,
+            "hard_min_exclusive": false,
+            "hard_max": 2000.0,
+            "unit": "degC"
+          },
+          "symbol_latex": "t"
+        },
+        {
+          "name": "pressure",
+          "description": "Pressure for which the boiling point is wanted.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "P",
+          "unit": "kPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kPa"
+          },
+          "symbol_latex": "P"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "vapor_pressure",
+          "description": "Vapour pressure.",
+          "unit": "kPa",
+          "symbol": "p_s",
+          "symbol_latex": "p_s"
+        },
+        {
+          "name": "reduced_temperature",
+          "description": "Temperature over critical temperature.",
+          "unit": "1",
+          "symbol": "T_r",
+          "symbol_latex": "T_r"
+        },
+        {
+          "name": "slope",
+          "description": "Relative rise of the vapour pressure per kelvin.",
+          "unit": "1/K",
+          "symbol": "s_p",
+          "symbol_latex": "s_p"
+        },
+        {
+          "name": "boiling_temperature",
+          "description": "Boiling point at the pressure.",
+          "unit": "degC",
+          "symbol": "t_P",
+          "symbol_latex": "t_{P}"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "T_r = T/T_c, τ = 1 − T_r",
+          "latex": "T_r = \\frac{T}{T_c}, \\quad \\tau = 1 - T_r"
+        },
+        {
+          "text": "2.5-5: ln(p_s/P_c) = (A·τ + B·τ^1.5 + C·τ^2.5 + D·τ^5)/T_r",
+          "latex": "\\text{2.5-5: } \\ln \\frac{p_s}{P_c} = \\frac{A \\tau + B \\tau^{1.5} + C \\tau^{2.5} + D \\tau^5}{T_r}"
+        },
+        {
+          "text": "3-6: ln(p_s/P_c) = (A·τ + B·τ^1.5 + C·τ^3 + D·τ^6)/T_r",
+          "latex": "\\text{3-6: } \\ln \\frac{p_s}{P_c} = \\frac{A \\tau + B \\tau^{1.5} + C \\tau^3 + D \\tau^6}{T_r}"
+        },
+        {
+          "text": "s_p = d(ln p_s)/dT",
+          "latex": "s_p = \\frac{d \\ln p_s}{dT}"
+        },
+        {
+          "text": "t_P: p_s(t_P) = P",
+          "latex": "p_s(t_P) = P"
+        }
+      ],
+      "assumptions": [
+        "A pure substance between its triple point and its critical point.",
+        "Critical temperature and pressure are those used when the constants were fitted."
+      ],
+      "limitations": [
+        "Constants of one form give wrong pressures in the other form.",
+        "Below the lowest temperature of the fit the equation is only an extrapolation."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "New vapour pressure measurements for argon and nitrogen and a new method for establishing rational vapour pressure equations",
+          "license_status": "method_cited",
+          "publisher": "W. Wagner, Cryogenics 13, 470-482",
+          "year": 1973,
+          "url": "https://doi.org/10.1016/0011-2275(73)90003-9",
+          "note": "Both forms checked against the documentation and the source code of the open-source library chemicals."
+        }
+      ],
+      "related": [
+        "mechanical/X-1001",
+        "mechanical/X-1003",
+        "mechanical/X-1004",
+        "mechanical/X-1005"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 6,
+        "by_kind": {
+          "boundary": 1,
+          "cross_check": 3,
+          "reject": 2
+        },
+        "file": "validation/mechanical/X-1002.yaml"
+      },
+      "name_zh": "Wagner 方程：饱和蒸气压与沸点",
+      "keywords": [
+        "Wagner equation",
+        "Wagner vapour pressure constants",
+        "vapour pressure up to the critical point",
+        "PPDS vapour pressure equation",
+        "瓦格纳方程",
+        "Wagner 方程 蒸气压",
+        "临界点附近 饱和蒸气压",
+        "Wagner 常数",
+        "Wagner 3-6 form",
+        "Wagner 2.5-5 form",
+        "vapour pressure near critical point",
+        "Wagner 四参数",
+        "蒸气压 临界点附近"
+      ],
+      "group": "vapor-liquid-equilibrium",
+      "slug": "x-1002-wagner-vapor-pressure",
+      "guidance": "Use this when a data book lists Wagner constants, and near the critical point, where Antoine constants fail. With Antoine constants take mechanical/X-1001, with the critical point alone mechanical/X-1003.",
+      "updated": "2026-12-26T07:50:24+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-26",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 655,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/655"
+            }
+          ]
+        }
+      ],
+      "featured_case": "X-1002-V1"
+    },
+    {
       "id": "mechanical/X-1003",
       "name": "Vapour pressure from the critical point and the acentric factor (Lee-Kesler, Ambrose-Walton)",
       "version": "1.0.0",
@@ -1572361,6 +1572626,493 @@
       "featured_case": "X-1005-V1"
     },
     {
+      "id": "mechanical/X-1006",
+      "name": "Heat of vaporization at the normal boiling point (Riedel, Chen, Vetere)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Heat of vaporization of a pure liquid at its normal boiling point from boiling point and critical point alone, by three equations side by side.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "boiling_point",
+          "description": "Normal boiling point at 101.325 kPa.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_b",
+          "unit": "degC",
+          "range": {
+            "hard_min": -273.15,
+            "hard_min_exclusive": false,
+            "hard_max": 2000.0,
+            "unit": "degC"
+          },
+          "symbol_latex": "t_b"
+        },
+        {
+          "name": "critical_temperature",
+          "description": "Critical temperature.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "T_c",
+          "unit": "K",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "hard_max": 5000.0,
+            "unit": "K"
+          },
+          "symbol_latex": "T_{c}"
+        },
+        {
+          "name": "critical_pressure",
+          "description": "Critical pressure.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "P_c",
+          "unit": "kPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kPa"
+          },
+          "symbol_latex": "P_c"
+        },
+        {
+          "name": "molar_mass",
+          "description": "Molar mass, for the heat per kilogram.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "M",
+          "unit": "g/mol",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "g/mol"
+          },
+          "symbol_latex": "M"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "heat_riedel",
+          "description": "Heat of vaporization after Riedel.",
+          "unit": "kJ/mol",
+          "symbol": "h_R",
+          "symbol_latex": "h_{R}"
+        },
+        {
+          "name": "heat_chen",
+          "description": "Heat of vaporization after Chen.",
+          "unit": "kJ/mol",
+          "symbol": "h_C",
+          "symbol_latex": "h_{C}"
+        },
+        {
+          "name": "heat_vetere",
+          "description": "Heat of vaporization after Vetere.",
+          "unit": "kJ/mol",
+          "symbol": "h_V",
+          "symbol_latex": "h_{V}"
+        },
+        {
+          "name": "mean_heat",
+          "description": "Mean of the three.",
+          "unit": "kJ/mol",
+          "symbol": "h_m",
+          "symbol_latex": "h_m"
+        },
+        {
+          "name": "spread",
+          "description": "Largest less smallest value, over the mean.",
+          "unit": "%",
+          "symbol": "δ_h",
+          "symbol_latex": "\\delta_h"
+        },
+        {
+          "name": "specific_heat_of_vaporization",
+          "description": "Mean per kilogram.",
+          "unit": "kJ/kg",
+          "symbol": "h_s",
+          "symbol_latex": "h_s"
+        },
+        {
+          "name": "reduced_boiling_point",
+          "description": "Boiling point over critical temperature.",
+          "unit": "1",
+          "symbol": "T_br",
+          "symbol_latex": "T_{br}"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "T_br = T_b/T_c, τ = 1 − T_br, p = P_c/(1 bar)",
+          "latex": "T_{\\mathrm{br}} = \\frac{T_b}{T_c}, \\quad \\tau = 1 - T_{\\mathrm{br}}, \\quad p = \\frac{P_c}{1\\ \\mathrm{bar}}"
+        },
+        {
+          "text": "h_R = 1.093·R·T_b·(ln p − 1.013)/(0.93 − T_br)",
+          "latex": "h_R = 1.093\\, R T_b \\frac{\\ln p - 1.013}{0.93 - T_{\\mathrm{br}}}"
+        },
+        {
+          "text": "h_C = R·T_b·(3.978·T_br − 3.958 + 1.555·ln p)/(1.07 − T_br)",
+          "latex": "h_C = R T_b \\frac{3.978\\, T_{\\mathrm{br}} - 3.958 + 1.555 \\ln p}{1.07 - T_{\\mathrm{br}}}"
+        },
+        {
+          "text": "h_V = R·T_b·τ^0.38·[ln p − 0.513 + 0.5066/(p·T_br^2)]/[τ + (1 − τ^0.38)·ln T_br]",
+          "latex": "h_V = R T_b \\frac{\\tau^{0.38} \\left[ \\ln p - 0.513 + \\frac{0.5066}{p T_{\\mathrm{br}}^2} \\right]}{\\tau + (1 - \\tau^{0.38}) \\ln T_{\\mathrm{br}}}"
+        },
+        {
+          "text": "h_m = (h_R + h_C + h_V)/3",
+          "latex": "h_m = \\frac{h_R + h_C + h_V}{3}"
+        },
+        {
+          "text": "δ_h = 100·(max h − min h)/h_m",
+          "latex": "\\delta_h = 100 \\frac{\\max h - \\min h}{h_m}"
+        },
+        {
+          "text": "h_s = h_m/M",
+          "latex": "h_s = \\frac{h_m}{M}"
+        }
+      ],
+      "assumptions": [
+        "The boiling point is the one at 101.325 kPa.",
+        "The fluid constant of the Vetere equation is 1, its value for substances in general."
+      ],
+      "limitations": [
+        "An estimate, usually within a few percent for substances that do not associate. Acids that pair up in the vapour are far off.",
+        "For another temperature go on with mechanical/X-1005. A measured value is always better."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Eine neue universelle Dampfdruckformel",
+          "license_status": "method_cited",
+          "publisher": "L. Riedel, Chemie Ingenieur Technik 26, 83-89",
+          "year": 1954,
+          "url": "https://doi.org/10.1002/cite.330260206",
+          "note": "Constants checked against the documentation and the source code of the open-source library chemicals."
+        },
+        {
+          "title": "Generalized correlation for latent heat of vaporization",
+          "license_status": "method_cited",
+          "publisher": "N. H. Chen, Journal of Chemical & Engineering Data 10, 207-210",
+          "year": 1965,
+          "url": "https://doi.org/10.1021/je60025a047",
+          "note": "Constants checked against the documentation and the source code of the open-source library chemicals."
+        },
+        {
+          "title": "Methods to predict the vaporization enthalpies at the normal boiling temperature of pure compounds revisited",
+          "license_status": "method_cited",
+          "publisher": "A. Vetere, Fluid Phase Equilibria 106, 1-10",
+          "year": 1995,
+          "url": "https://doi.org/10.1016/0378-3812(94)02627-D",
+          "note": "Constants checked against the documentation and the source code of the open-source library chemicals."
+        }
+      ],
+      "related": [
+        "mechanical/X-1003",
+        "mechanical/X-1005",
+        "mechanical/X-1007",
+        "mechanical/X-7001"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 5,
+        "by_kind": {
+          "boundary": 1,
+          "cross_check": 3,
+          "reject": 1
+        },
+        "file": "validation/mechanical/X-1006.yaml"
+      },
+      "name_zh": "正常沸点汽化潜热估算（Riedel、Chen、Vetere）",
+      "keywords": [
+        "Riedel equation heat of vaporization",
+        "Chen equation",
+        "Vetere equation",
+        "estimate latent heat from critical constants",
+        "enthalpy of vaporization at boiling point",
+        "汽化潜热估算",
+        "Riedel 方程",
+        "Chen 方程 汽化热",
+        "Vetere 方程",
+        "正常沸点汽化焓",
+        "latent heat estimate",
+        "heat of vaporization critical constants",
+        "enthalpy of vaporization correlation",
+        "汽化热 估算",
+        "蒸发潜热 临界参数"
+      ],
+      "group": "vapor-liquid-equilibrium",
+      "slug": "x-1006-heat-at-boiling-point",
+      "guidance": "Use this when no measured heat of vaporization is at hand. The value at another temperature follows from it with mechanical/X-1005.",
+      "updated": "2026-12-26T07:50:24+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-26",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 655,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/655"
+            }
+          ]
+        }
+      ],
+      "featured_case": "X-1006-V1"
+    },
+    {
+      "id": "mechanical/X-1007",
+      "name": "Acentric factor from vapour pressures",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Acentric factor of a substance from its definition, with the vapour pressure at 0.7 of the critical temperature taken from two points of the vapour pressure curve, and from each point alone by the equation of Lee and Kesler.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "critical_temperature",
+          "description": "Critical temperature.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "T_c",
+          "unit": "K",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "hard_max": 5000.0,
+            "unit": "K"
+          },
+          "symbol_latex": "T_{c}"
+        },
+        {
+          "name": "critical_pressure",
+          "description": "Critical pressure.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "P_c",
+          "unit": "kPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kPa"
+          },
+          "symbol_latex": "P_c"
+        },
+        {
+          "name": "temperature_a",
+          "description": "Temperature of the first point.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_a",
+          "unit": "degC",
+          "range": {
+            "hard_min": -273.15,
+            "hard_min_exclusive": false,
+            "hard_max": 2000.0,
+            "unit": "degC"
+          },
+          "symbol_latex": "t_a"
+        },
+        {
+          "name": "pressure_a",
+          "description": "Vapour pressure at the first point.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "p_a",
+          "unit": "kPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kPa"
+          },
+          "symbol_latex": "p_{a}"
+        },
+        {
+          "name": "temperature_b",
+          "description": "Temperature of the second point.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_b",
+          "unit": "degC",
+          "range": {
+            "hard_min": -273.15,
+            "hard_min_exclusive": false,
+            "hard_max": 2000.0,
+            "unit": "degC"
+          },
+          "symbol_latex": "t_b"
+        },
+        {
+          "name": "pressure_b",
+          "description": "Vapour pressure at the second point.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "p_b",
+          "unit": "kPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kPa"
+          },
+          "symbol_latex": "p_b"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "acentric_factor",
+          "description": "Acentric factor from the definition.",
+          "unit": "1",
+          "symbol": "ω",
+          "symbol_latex": "\\omega"
+        },
+        {
+          "name": "reference_temperature",
+          "description": "0.7 of the critical temperature.",
+          "unit": "degC",
+          "symbol": "t_7",
+          "symbol_latex": "t_{7}"
+        },
+        {
+          "name": "reference_pressure",
+          "description": "Vapour pressure there.",
+          "unit": "kPa",
+          "symbol": "p_7",
+          "symbol_latex": "p_{7}"
+        },
+        {
+          "name": "acentric_lk_a",
+          "description": "Acentric factor after Lee and Kesler from the first point.",
+          "unit": "1",
+          "symbol": "ω_a",
+          "symbol_latex": "\\omega_a"
+        },
+        {
+          "name": "acentric_lk_b",
+          "description": "Acentric factor after Lee and Kesler from the second point.",
+          "unit": "1",
+          "symbol": "ω_b",
+          "symbol_latex": "ω_{b}"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "T_7 = 0.7·T_c",
+          "latex": "T_7 = 0.7\\, T_c"
+        },
+        {
+          "text": "ln p_7 = ln p_a + (ln p_b − ln p_a)·(1/T_a − 1/T_7)/(1/T_a − 1/T_b)",
+          "latex": "\\ln p_7 = \\ln p_a + \\ln \\frac{p_b}{p_a} \\cdot \\frac{1/T_a - 1/T_7}{1/T_a - 1/T_b}"
+        },
+        {
+          "text": "ω = −log10(p_7/P_c) − 1",
+          "latex": "\\omega = - \\log_{10} \\frac{p_7}{P_c} - 1"
+        },
+        {
+          "text": "ω_a = [ln(p_a/P_c) − f_0(T_a/T_c)]/f_1(T_a/T_c), ω_b likewise",
+          "latex": "\\omega_a = \\frac{\\ln (p_a / P_c) - f_0(T_a / T_c)}{f_1(T_a / T_c)}"
+        },
+        {
+          "text": "f_0 = 5.92714 − 6.09648/T_r − 1.28862·ln T_r + 0.169347·T_r^6",
+          "latex": "f_0 = 5.92714 - \\frac{6.09648}{T_r} - 1.28862 \\ln T_r + 0.169347\\, T_r^6"
+        },
+        {
+          "text": "f_1 = 15.2518 − 15.6875/T_r − 13.4721·ln T_r + 0.43577·T_r^6",
+          "latex": "f_1 = 15.2518 - \\frac{15.6875}{T_r} - 13.4721 \\ln T_r + 0.43577\\, T_r^6"
+        }
+      ],
+      "assumptions": [
+        "A pure substance.",
+        "Between the points the logarithm of the vapour pressure is a straight line over 1/T."
+      ],
+      "limitations": [
+        "The straight line is good when the points lie close to 0.7 of the critical temperature or on both sides of it; far away it is an extrapolation.",
+        "An error of 1 % of the vapour pressure or of the critical pressure changes the result by about 0.004, but 1 % of the critical temperature by some 0.03 to 0.05."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "The volumetric and thermodynamic properties of fluids. II. Compressibility factor, vapor pressure and entropy of vaporization",
+          "license_status": "method_cited",
+          "publisher": "K. S. Pitzer, D. Z. Lippmann, R. F. Curl, C. M. Huggins, D. E. Petersen, Journal of the American Chemical Society 77, 3433-3440",
+          "year": 1955,
+          "url": "https://doi.org/10.1021/ja01618a002",
+          "note": "Definition checked against the documentation of the open-source library chemicals."
+        },
+        {
+          "title": "A generalized thermodynamic correlation based on three-parameter corresponding states",
+          "license_status": "method_cited",
+          "publisher": "B. I. Lee, M. G. Kesler, AIChE Journal 21, 510-527",
+          "year": 1975,
+          "url": "https://doi.org/10.1002/aic.690210313",
+          "note": "Constants checked against the documentation of the open-source library chemicals."
+        }
+      ],
+      "related": [
+        "mechanical/X-1001",
+        "mechanical/X-1003",
+        "mechanical/X-1301",
+        "mechanical/X-1305"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 5,
+        "by_kind": {
+          "boundary": 1,
+          "cross_check": 3,
+          "reject": 1
+        },
+        "file": "validation/mechanical/X-1007.yaml"
+      },
+      "name_zh": "偏心因子计算",
+      "keywords": [
+        "acentric factor definition",
+        "acentric factor from vapour pressure data",
+        "Pitzer acentric factor",
+        "omega for equation of state",
+        "偏心因子 计算",
+        "偏心因子 定义",
+        "由蒸气压求偏心因子",
+        "Pitzer 偏心因子",
+        "omega Pitzer",
+        "acentric factor definition 0.7",
+        "acentric factor boiling points",
+        "偏心因子 蒸气压",
+        "物质 偏心因子",
+        "calculate the acentric factor of a substance",
+        "acentric factor of a substance"
+      ],
+      "group": "vapor-liquid-equilibrium",
+      "slug": "x-1007-acentric-factor",
+      "guidance": "Use this to get the acentric factor for an equation of state, such as mechanical/X-1301, from two boiling points. With the normal boiling point alone mechanical/X-1003 gives it too.",
+      "updated": "2026-12-26T07:50:24+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-26",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 655,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/655"
+            }
+          ]
+        }
+      ],
+      "featured_case": "X-1007-V1"
+    },
+    {
       "id": "mechanical/X-1008",
       "name": "Density of a liquid at another temperature (Rackett, COSTALD)",
       "version": "1.0.0",
@@ -1573014,6 +1573766,461 @@
       "featured_case": "X-1101-V1"
     },
     {
+      "id": "mechanical/X-1103",
+      "name": "Surface tension of a pure liquid (Brock-Bird, Pitzer) and at another temperature",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Surface tension of a pure liquid against its vapour from boiling point, critical point and acentric factor, or carried over from one measured value to another temperature.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "temperature",
+          "description": "Temperature.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t",
+          "unit": "degC",
+          "range": {
+            "hard_min": -273.15,
+            "hard_min_exclusive": false,
+            "hard_max": 2000.0,
+            "unit": "degC"
+          },
+          "symbol_latex": "t"
+        },
+        {
+          "name": "critical_temperature",
+          "description": "Critical temperature.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "T_c",
+          "unit": "K",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "hard_max": 5000.0,
+            "unit": "K"
+          },
+          "symbol_latex": "T_{c}"
+        },
+        {
+          "name": "critical_pressure",
+          "description": "Critical pressure.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "P_c",
+          "unit": "kPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kPa"
+          },
+          "symbol_latex": "P_c"
+        },
+        {
+          "name": "boiling_point",
+          "description": "Normal boiling point at 101.325 kPa, for Brock and Bird.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "t_b",
+          "unit": "degC",
+          "range": {
+            "hard_min": -273.15,
+            "hard_min_exclusive": false,
+            "hard_max": 2000.0,
+            "unit": "degC"
+          },
+          "symbol_latex": "t_b"
+        },
+        {
+          "name": "acentric_factor",
+          "description": "Acentric factor, for Pitzer.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "ω",
+          "unit": "1",
+          "range": {
+            "hard_min": -0.5,
+            "hard_min_exclusive": false,
+            "hard_max": 1.5,
+            "unit": "1"
+          },
+          "symbol_latex": "\\omega"
+        },
+        {
+          "name": "known_surface_tension",
+          "description": "Measured surface tension.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "σ_0",
+          "unit": "mN/m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mN/m"
+          },
+          "symbol_latex": "\\sigma_0"
+        },
+        {
+          "name": "known_temperature",
+          "description": "Temperature of the measured value.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "t_0",
+          "unit": "degC",
+          "range": {
+            "hard_min": -273.15,
+            "hard_min_exclusive": false,
+            "hard_max": 2000.0,
+            "unit": "degC"
+          },
+          "symbol_latex": "t_0"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "surface_tension_bb",
+          "description": "Surface tension after Brock and Bird.",
+          "unit": "mN/m",
+          "symbol": "σ_B",
+          "symbol_latex": "\\sigma_B"
+        },
+        {
+          "name": "surface_tension_pitzer",
+          "description": "Surface tension after Pitzer.",
+          "unit": "mN/m",
+          "symbol": "σ_P",
+          "symbol_latex": "\\sigma_P"
+        },
+        {
+          "name": "surface_tension_scaled",
+          "description": "Surface tension from the measured value.",
+          "unit": "mN/m",
+          "symbol": "σ_S",
+          "symbol_latex": "\\sigma_S"
+        },
+        {
+          "name": "slope",
+          "description": "Relative change of the surface tension per kelvin.",
+          "unit": "1/K",
+          "symbol": "s_σ",
+          "symbol_latex": "s_{\\sigma}"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "T_r = T/T_c, T_br = T_b/T_c, p = P_c/(1 bar)",
+          "latex": "T_r = \\frac{T}{T_c}, \\quad T_{\\mathrm{br}} = \\frac{T_b}{T_c}, \\quad p = \\frac{P_c}{1\\ \\mathrm{bar}}"
+        },
+        {
+          "text": "Q = 0.1196·[1 + T_br·ln(p/1.01325)/(1 − T_br)] − 0.279",
+          "latex": "Q = 0.1196 \\left[ 1 + \\frac{T_{\\mathrm{br}} \\ln (p / 1.01325)}{1 - T_{\\mathrm{br}}} \\right] - 0.279"
+        },
+        {
+          "text": "σ_B = p^(2/3)·T_c^(1/3)·Q·(1 − T_r)^(11/9), in mN/m",
+          "latex": "\\sigma_B = p^{2/3} T_c^{1/3} Q (1 - T_r)^{11/9}"
+        },
+        {
+          "text": "σ_P = p^(2/3)·T_c^(1/3)·(1.86 + 1.18·ω)/19.05·[(3.75 + 0.91·ω)/(0.291 − 0.08·ω)]^(2/3)·(1 − T_r)^(11/9)",
+          "latex": "\\sigma_P = p^{2/3} T_c^{1/3} \\frac{1.86 + 1.18 \\omega}{19.05} \\left( \\frac{3.75 + 0.91 \\omega}{0.291 - 0.08 \\omega} \\right)^{2/3} (1 - T_r)^{11/9}"
+        },
+        {
+          "text": "σ_S = σ_0·[(T_c − T)/(T_c − T_0)]^(11/9)",
+          "latex": "\\sigma_S = \\sigma_0 \\left( \\frac{T_c - T}{T_c - T_0} \\right)^{11/9}"
+        },
+        {
+          "text": "s_σ = −(11/9)/(T_c − T)",
+          "latex": "s_{\\sigma} = - \\frac{11/9}{T_c - T}"
+        }
+      ],
+      "assumptions": [
+        "A pure liquid in contact with its own vapour or a gas of low pressure.",
+        "The surface tension falls to zero at the critical point with the power 11/9."
+      ],
+      "limitations": [
+        "The two estimates are for substances without hydrogen bonds. For water, alcohols and acids start from a measured value.",
+        "A trace of a surfactant or of grease lowers the surface tension far more than the errors of the equations."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Surface tension and the principle of corresponding states",
+          "license_status": "method_cited",
+          "publisher": "J. R. Brock, R. B. Bird, AIChE Journal 1, 174-177",
+          "year": 1955,
+          "url": "https://doi.org/10.1002/aic.690010208",
+          "note": "Constants checked against the documentation and the source code of the open-source library chemicals."
+        },
+        {
+          "title": "Volumetric and thermodynamic properties of fluids: enthalpy, free energy, and entropy",
+          "license_status": "method_cited",
+          "publisher": "R. F. Curl, K. S. Pitzer, Industrial & Engineering Chemistry 50, 265-274",
+          "year": 1958,
+          "url": "https://doi.org/10.1021/ie50578a047",
+          "note": "Constants checked against the documentation and the source code of the open-source library chemicals."
+        }
+      ],
+      "related": [
+        "mechanical/X-1007",
+        "mechanical/X-1101",
+        "mechanical/X-1104",
+        "mechanical/S-4001"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 7,
+        "by_kind": {
+          "boundary": 1,
+          "cross_check": 4,
+          "reject": 2
+        },
+        "file": "validation/mechanical/X-1103.yaml"
+      },
+      "name_zh": "纯液体表面张力估算（Brock-Bird、Pitzer）",
+      "keywords": [
+        "estimate surface tension",
+        "Brock-Bird equation",
+        "Pitzer surface tension",
+        "surface tension temperature dependence",
+        "Guggenheim surface tension 11/9",
+        "表面张力估算",
+        "Brock-Bird 方程",
+        "表面张力随温度变化",
+        "纯液体表面张力",
+        "surface tension correlation",
+        "surface tension critical constants",
+        "liquid surface tension temperature",
+        "表面张力 温度 换算",
+        "表面张力 临界参数"
+      ],
+      "group": "vapor-liquid-equilibrium",
+      "slug": "x-1103-pure-liquid-surface-tension",
+      "guidance": "Use this for the surface tension that tray and packing calculations ask for, such as mechanical/S-4001 and mechanical/X-4101. For a mixture go on with mechanical/X-1104.",
+      "updated": "2026-12-26T07:50:24+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-26",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 655,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/655"
+            }
+          ]
+        }
+      ],
+      "featured_case": "X-1103-V1"
+    },
+    {
+      "id": "mechanical/X-1104",
+      "name": "Surface tension of a liquid mixture (Winterfeld, Scriven and Davis)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Surface tension of a mixture of organic liquids from the surface tensions, molar masses and densities of its components, compared with the simple mean by moles.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "components",
+          "description": "The components of the liquid.",
+          "kind": "table",
+          "required": true,
+          "row_fields": [
+            {
+              "name": "fraction",
+              "description": "Mole fraction in the liquid.",
+              "kind": "quantity",
+              "required": true,
+              "symbol": "x_i",
+              "unit": "1",
+              "range": {
+                "hard_min": 0.0,
+                "hard_min_exclusive": false,
+                "hard_max": 1.0,
+                "unit": "1"
+              },
+              "symbol_latex": "x_{i}"
+            },
+            {
+              "name": "surface_tension",
+              "description": "Surface tension of the pure liquid at the same temperature.",
+              "kind": "quantity",
+              "required": true,
+              "symbol": "σ_i",
+              "unit": "mN/m",
+              "range": {
+                "hard_min": 0.0,
+                "hard_min_exclusive": true,
+                "unit": "mN/m"
+              },
+              "symbol_latex": "\\sigma_i"
+            },
+            {
+              "name": "molar_mass",
+              "description": "Molar mass.",
+              "kind": "quantity",
+              "required": true,
+              "symbol": "M_i",
+              "unit": "g/mol",
+              "range": {
+                "hard_min": 0.0,
+                "hard_min_exclusive": true,
+                "unit": "g/mol"
+              },
+              "symbol_latex": "M_i"
+            },
+            {
+              "name": "density",
+              "description": "Density of the pure liquid at the same temperature.",
+              "kind": "quantity",
+              "required": true,
+              "symbol": "ρ_i",
+              "unit": "kg/m**3",
+              "range": {
+                "hard_min": 0.0,
+                "hard_min_exclusive": true,
+                "unit": "kg/m**3"
+              },
+              "symbol_latex": "\\rho_i"
+            }
+          ],
+          "min_rows": 2,
+          "max_rows": 10
+        }
+      ],
+      "outputs": [
+        {
+          "name": "surface_tension",
+          "description": "Surface tension of the mixture.",
+          "unit": "mN/m",
+          "symbol": "σ_M",
+          "symbol_latex": "\\sigma_M"
+        },
+        {
+          "name": "molar_mean",
+          "description": "Mean weighted with the mole fractions.",
+          "unit": "mN/m",
+          "symbol": "σ_x",
+          "symbol_latex": "\\sigma_x"
+        },
+        {
+          "name": "molar_volume",
+          "description": "Molar volume of the mixture.",
+          "unit": "cm**3/mol",
+          "symbol": "V_M",
+          "symbol_latex": "V_{M}"
+        },
+        {
+          "name": "lowest",
+          "description": "Lowest surface tension of a component.",
+          "unit": "mN/m",
+          "symbol": "σ_min",
+          "symbol_latex": "\\sigma_{min}"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "V_i = M_i/ρ_i, V_M = Σ x_i·V_i",
+          "latex": "V_i = \\frac{M_i}{\\rho_i}, \\quad V_M = \\sum_i x_i V_i"
+        },
+        {
+          "text": "φ_i = x_i·V_i/V_M",
+          "latex": "\\varphi_i = \\frac{x_i V_i}{V_M}"
+        },
+        {
+          "text": "σ_M = Σ_i Σ_j φ_i·φ_j·√(σ_i·σ_j) = (Σ φ_i·√σ_i)^2",
+          "latex": "\\sigma_M = \\sum_i \\sum_j \\varphi_i \\varphi_j \\sqrt{\\sigma_i \\sigma_j} = \\left( \\sum_i \\varphi_i \\sqrt{\\sigma_i} \\right)^2"
+        },
+        {
+          "text": "σ_x = Σ x_i·σ_i",
+          "latex": "\\sigma_x = \\sum_i x_i \\sigma_i"
+        }
+      ],
+      "assumptions": [
+        "The volumes of the components add up.",
+        "No component gathers at the surface more than the rule allows for."
+      ],
+      "limitations": [
+        "Not for mixtures with water: there a little alcohol or solvent lowers the surface tension far more than any mean.",
+        "Close to the point where the mixture splits into two liquids the rule gets worse."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "An approximate theory of interfacial tensions of multicomponent systems: applications to binary liquid-vapor tensions",
+          "license_status": "method_cited",
+          "publisher": "P. H. Winterfeld, L. E. Scriven, H. T. Davis, AIChE Journal 24, 1010-1014",
+          "year": 1978,
+          "url": "https://doi.org/10.1002/aic.690240610",
+          "note": "Constants checked against the documentation and the source code of the open-source library chemicals."
+        }
+      ],
+      "related": [
+        "mechanical/X-1101",
+        "mechanical/X-1103",
+        "mechanical/X-4101",
+        "mechanical/S-4001"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 5,
+        "by_kind": {
+          "boundary": 1,
+          "cross_check": 3,
+          "reject": 1
+        },
+        "file": "validation/mechanical/X-1104.yaml"
+      },
+      "name_zh": "混合液体表面张力（Winterfeld-Scriven-Davis）",
+      "keywords": [
+        "mixture surface tension",
+        "Winterfeld-Scriven-Davis",
+        "surface tension of a blend",
+        "surface tension mixing rule",
+        "混合液体表面张力",
+        "混合物表面张力",
+        "表面张力 混合规则",
+        "Winterfeld 方程",
+        "blend surface tension",
+        "Winterfeld Scriven Davis",
+        "solvent mixture surface tension",
+        "混合溶剂 表面张力",
+        "混合物 表面张力 计算",
+        "两种溶剂混合后的表面张力",
+        "混合后的表面张力"
+      ],
+      "group": "vapor-liquid-equilibrium",
+      "slug": "x-1104-mixture-surface-tension",
+      "guidance": "Use this for mixtures of organic liquids, with the surface tensions of the components from tables or mechanical/X-1103.",
+      "updated": "2026-12-26T07:50:24+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-26",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 655,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/655"
+            }
+          ]
+        }
+      ],
+      "featured_case": "X-1104-V1"
+    },
+    {
       "id": "mechanical/X-1105",
       "name": "Diffusion coefficient of two gases (Fuller, Schettler and Giddings)",
       "version": "1.0.0",
@@ -1573291,6 +1574498,338 @@
       "featured_case": "X-1105-V1"
     },
     {
+      "id": "mechanical/X-1106",
+      "name": "Diffusion coefficient of two gases from kinetic theory (Chapman-Enskog)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Diffusion coefficient of a gas pair at low pressure from collision diameters and energies of attraction, given or estimated from the critical points.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "molar_mass_1",
+          "description": "Molar mass of gas 1.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "M_1",
+          "unit": "g/mol",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "g/mol"
+          },
+          "symbol_latex": "M_1"
+        },
+        {
+          "name": "diameter_1",
+          "description": "Collision diameter of gas 1.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "σ_1",
+          "unit": "nm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "nm"
+          },
+          "symbol_latex": "\\sigma_1"
+        },
+        {
+          "name": "energy_1",
+          "description": "Energy of attraction of gas 1 over the Boltzmann constant.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "ε_1",
+          "unit": "K",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "K"
+          },
+          "symbol_latex": "\\varepsilon_1"
+        },
+        {
+          "name": "critical_temperature_1",
+          "description": "Critical temperature of gas 1, when its molecular data are not known.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "T_c1",
+          "unit": "K",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "K"
+          },
+          "symbol_latex": "T_{c1}"
+        },
+        {
+          "name": "critical_pressure_1",
+          "description": "Critical pressure of gas 1, when its molecular data are not known.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "P_c1",
+          "unit": "kPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kPa"
+          },
+          "symbol_latex": "P_{c1}"
+        },
+        {
+          "name": "molar_mass_2",
+          "description": "Molar mass of gas 2.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "M_2",
+          "unit": "g/mol",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "g/mol"
+          },
+          "symbol_latex": "M_2"
+        },
+        {
+          "name": "diameter_2",
+          "description": "Collision diameter of gas 2.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "σ_2",
+          "unit": "nm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "nm"
+          },
+          "symbol_latex": "\\sigma_2"
+        },
+        {
+          "name": "energy_2",
+          "description": "Energy of attraction of gas 2 over the Boltzmann constant.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "ε_2",
+          "unit": "K",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "K"
+          },
+          "symbol_latex": "\\varepsilon_2"
+        },
+        {
+          "name": "critical_temperature_2",
+          "description": "Critical temperature of gas 2, when its molecular data are not known.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "T_c2",
+          "unit": "K",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "K"
+          },
+          "symbol_latex": "T_{c2}"
+        },
+        {
+          "name": "critical_pressure_2",
+          "description": "Critical pressure of gas 2, when its molecular data are not known.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "P_c2",
+          "unit": "kPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kPa"
+          },
+          "symbol_latex": "P_{c2}"
+        },
+        {
+          "name": "temperature",
+          "description": "Temperature.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t",
+          "unit": "degC",
+          "range": {
+            "hard_min": -273.15,
+            "hard_min_exclusive": false,
+            "hard_max": 2000.0,
+            "unit": "degC"
+          },
+          "symbol_latex": "t"
+        },
+        {
+          "name": "pressure",
+          "description": "Pressure.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "P",
+          "unit": "kPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kPa"
+          },
+          "default": {
+            "value": 101.325,
+            "reason": "atmospheric pressure",
+            "unit": "kPa"
+          },
+          "symbol_latex": "P"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "diffusivity",
+          "description": "Diffusion coefficient.",
+          "unit": "m**2/s",
+          "symbol": "D_12",
+          "symbol_latex": "D_{12}"
+        },
+        {
+          "name": "mean_diameter",
+          "description": "Collision diameter of the pair.",
+          "unit": "nm",
+          "symbol": "σ_12",
+          "symbol_latex": "\\sigma_{12}"
+        },
+        {
+          "name": "mean_energy",
+          "description": "Energy of attraction of the pair over the Boltzmann constant.",
+          "unit": "K",
+          "symbol": "ε_12",
+          "symbol_latex": "\\varepsilon_{12}"
+        },
+        {
+          "name": "reduced_temperature",
+          "description": "Temperature over the energy of attraction.",
+          "unit": "1",
+          "symbol": "T_s",
+          "symbol_latex": "T_s"
+        },
+        {
+          "name": "collision_integral",
+          "description": "Collision integral for diffusion.",
+          "unit": "1",
+          "symbol": "Ω_D",
+          "symbol_latex": "\\Omega_{D}"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "given or estimated: σ_i = 0.244·(T_ci/p_ci)^(1/3) nm with p_ci in atm, ε_i = 0.77·T_ci",
+          "latex": "\\text{estimate: } \\sigma_i = 0.244 \\left( \\frac{T_{\\mathrm{ci}}}{p_{\\mathrm{ci}}} \\right)^{1/3}, \\quad \\varepsilon_i = 0.77\\, T_{\\mathrm{ci}}"
+        },
+        {
+          "text": "σ_12 = (σ_1 + σ_2)/2, ε_12 = √(ε_1·ε_2), T_s = T/ε_12",
+          "latex": "\\sigma_{12} = \\frac{\\sigma_1 + \\sigma_2}{2}, \\quad \\varepsilon_{12} = \\sqrt{\\varepsilon_1 \\varepsilon_2}, \\quad T_s = \\frac{T}{\\varepsilon_{12}}"
+        },
+        {
+          "text": "Ω_D = 1.06036/T_s^0.1561 + 0.193·exp(−0.47635·T_s) + 1.03587·exp(−1.52996·T_s) + 1.76474·exp(−3.89411·T_s)",
+          "latex": "\\begin{gathered} \\Omega_D = 1.06036\\, T_s^{-0.1561} + 0.193\\, e^{-0.47635 T_s} \\\\ + 1.03587\\, e^{-1.52996 T_s} + 1.76474\\, e^{-3.89411 T_s} \\end{gathered}"
+        },
+        {
+          "text": "D_12 = 3/(8·n·σ_12^2·Ω_D)·√[R·T/(2·π)·(1/M_1 + 1/M_2)]",
+          "latex": "D_{12} = \\frac{3}{8 n \\sigma_{12}^2 \\Omega_D} \\sqrt{\\frac{R T}{2 \\pi} \\left( \\frac{1}{M_1} + \\frac{1}{M_2} \\right)}"
+        },
+        {
+          "text": "n = P·N_A/(R·T)",
+          "latex": "n = \\frac{P N_A}{R T}"
+        }
+      ],
+      "assumptions": [
+        "Gases at low pressure, whose molecules attract each other like spheres (Lennard-Jones).",
+        "First approximation of the theory: the content does not matter."
+      ],
+      "limitations": [
+        "Good for nonpolar gases. For polar vapours such as water the result can be too high by some ten percent.",
+        "Take molecular data of both gases from one table: values from different tables do not go together. Data estimated from the critical point cost accuracy; then mechanical/X-1105 is often the better choice."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Empirical equations to calculate 16 of the transport collision integrals for the Lennard-Jones (12-6) potential",
+          "license_status": "method_cited",
+          "publisher": "P. D. Neufeld, A. R. Janzen, R. A. Aziz, Journal of Chemical Physics 57, 1100-1102",
+          "year": 1972,
+          "url": "https://doi.org/10.1063/1.1678363",
+          "note": "Constants checked against the documentation and the source code of the open-source library chemicals."
+        },
+        {
+          "title": "Chapman-Enskog theory, first approximation",
+          "license_status": "own_derivation",
+          "publisher": "CalcBasis",
+          "note": "Written with the number of molecules per volume, so that no fitted factor is needed."
+        },
+        {
+          "title": "Transport Phenomena, 2nd edition",
+          "license_status": "method_cited",
+          "publisher": "R. B. Bird, W. E. Stewart, E. N. Lightfoot, Wiley",
+          "year": 2002,
+          "note": "Estimates from the critical point, checked against the documentation of the open-source library chemicals."
+        }
+      ],
+      "related": [
+        "mechanical/X-1105",
+        "mechanical/X-1107",
+        "mechanical/X-1108",
+        "mechanical/X-5106"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 6,
+        "by_kind": {
+          "boundary": 1,
+          "cross_check": 3,
+          "reject": 2
+        },
+        "file": "validation/mechanical/X-1106.yaml"
+      },
+      "name_zh": "气相扩散系数（Chapman-Enskog 理论）",
+      "keywords": [
+        "Chapman-Enskog diffusivity",
+        "Lennard-Jones diffusion coefficient",
+        "collision integral",
+        "Neufeld collision integral",
+        "kinetic theory diffusion coefficient",
+        "Chapman-Enskog 方程",
+        "碰撞积分",
+        "气相扩散系数 分子动力学",
+        "Lennard-Jones 参数 扩散系数",
+        "collision integral diffusion",
+        "kinetic theory diffusivity",
+        "Lennard-Jones diffusivity",
+        "碰撞积分 扩散",
+        "分子动力学 扩散系数"
+      ],
+      "group": "absorption-stripping",
+      "slug": "x-1106-chapman-enskog-diffusivity",
+      "guidance": "Use this when the molecular data of both gases are in one table. Otherwise mechanical/X-1105 needs less and is as good.",
+      "updated": "2026-12-26T07:50:24+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-26",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 655,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/655"
+            }
+          ]
+        }
+      ],
+      "featured_case": "X-1106-V1"
+    },
+    {
       "id": "mechanical/X-1107",
       "name": "Diffusion coefficient in a liquid (Wilke-Chang)",
       "version": "1.0.0",
@@ -1573545,6 +1575084,229 @@
         }
       ],
       "featured_case": "X-1107-V1"
+    },
+    {
+      "id": "mechanical/X-1108",
+      "name": "Effective diffusion coefficient of a component in a gas mixture",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Diffusion coefficient with which one component of a gas mixture can be treated like in a pair, from its coefficients in each other gas and the fluxes of these gases.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "fraction",
+          "description": "Mole fraction of the diffusing component.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "y_A",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 0.999,
+            "unit": "1"
+          },
+          "symbol_latex": "y_{A}"
+        },
+        {
+          "name": "others",
+          "description": "The other gases of the mixture.",
+          "kind": "table",
+          "required": true,
+          "row_fields": [
+            {
+              "name": "fraction",
+              "description": "Mole fraction of the gas.",
+              "kind": "quantity",
+              "required": true,
+              "symbol": "y_i",
+              "unit": "1",
+              "range": {
+                "hard_min": 0.0,
+                "hard_min_exclusive": false,
+                "hard_max": 1.0,
+                "unit": "1"
+              },
+              "symbol_latex": "y_{i}"
+            },
+            {
+              "name": "diffusivity",
+              "description": "Diffusion coefficient of the component in this gas.",
+              "kind": "quantity",
+              "required": true,
+              "symbol": "D_Ai",
+              "unit": "m**2/s",
+              "range": {
+                "hard_min": 0.0,
+                "hard_min_exclusive": true,
+                "unit": "m**2/s"
+              },
+              "symbol_latex": "D_{\\mathrm{Ai}}"
+            },
+            {
+              "name": "flux_ratio",
+              "description": "Molar flux of this gas over that of the component; negative when it moves the other way.",
+              "kind": "quantity",
+              "required": false,
+              "symbol": "r_i",
+              "unit": "1",
+              "range": {
+                "hard_min": -100.0,
+                "hard_min_exclusive": false,
+                "hard_max": 100.0,
+                "unit": "1"
+              },
+              "default": {
+                "value": 0.0,
+                "reason": "gas at rest",
+                "unit": "1"
+              },
+              "symbol_latex": "r_{i}"
+            }
+          ],
+          "min_rows": 1,
+          "max_rows": 10
+        }
+      ],
+      "outputs": [
+        {
+          "name": "effective_diffusivity",
+          "description": "Effective diffusion coefficient.",
+          "unit": "m**2/s",
+          "symbol": "D_m",
+          "symbol_latex": "D_{m}"
+        },
+        {
+          "name": "stagnant_diffusivity",
+          "description": "Value when all other gases are at rest.",
+          "unit": "m**2/s",
+          "symbol": "D_s",
+          "symbol_latex": "D_s"
+        },
+        {
+          "name": "drift",
+          "description": "Share of the component in the total flux it is carried by.",
+          "unit": "1",
+          "symbol": "f_A",
+          "symbol_latex": "f_{A}"
+        },
+        {
+          "name": "largest_resistance",
+          "description": "Row number of the gas that hinders most.",
+          "unit": "1",
+          "symbol": "i_m",
+          "symbol_latex": "i_{m}"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "Stefan-Maxwell: −c·dy_A/dz = Σ (y_i·N_A − y_A·N_i)/D_Ai",
+          "latex": "-c \\frac{dy_A}{dz} = \\sum_i \\frac{y_i N_A - y_A N_i}{D_{\\mathrm{Ai}}}"
+        },
+        {
+          "text": "r_i = N_i/N_A",
+          "latex": "r_i = \\frac{N_i}{N_A}"
+        },
+        {
+          "text": "f_A = y_A·(1 + Σ r_i)",
+          "latex": "f_A = y_A \\left( 1 + \\sum_i r_i \\right)"
+        },
+        {
+          "text": "D_m = (1 − f_A)/Σ [(y_i − y_A·r_i)/D_Ai]",
+          "latex": "D_m = \\frac{1 - f_A}{\\sum_i (y_i - y_A r_i) / D_{\\mathrm{Ai}}}"
+        },
+        {
+          "text": "D_s = (1 − y_A)/Σ (y_i/D_Ai)",
+          "latex": "D_s = \\frac{1 - y_A}{\\sum_i y_i / D_{\\mathrm{Ai}}}"
+        },
+        {
+          "text": "i_m: largest y_i/D_Ai",
+          "latex": "i_m: \\ \\text{largest } \\frac{y_i}{D_{\\mathrm{Ai}}}"
+        }
+      ],
+      "assumptions": [
+        "Ideal gas at constant temperature and pressure.",
+        "D_m goes with the equation for a pair: N_A = −c·D_m·dy_A/dz + y_A·ΣN."
+      ],
+      "limitations": [
+        "The value holds at one composition. Along a film the composition changes; take the mean of both sides.",
+        "In liquids the coefficients depend on the composition themselves, so the rule is only for gases."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Equation of Stefan and Maxwell for one component",
+          "license_status": "own_derivation",
+          "publisher": "CalcBasis",
+          "note": "Set equal to the equation for a pair, with the flux of each gas."
+        },
+        {
+          "title": "Diffusional properties of multicomponent gases",
+          "license_status": "method_cited",
+          "publisher": "C. R. Wilke, Chemical Engineering Progress 46, 95-104",
+          "year": 1950,
+          "note": "Case with all other gases at rest; it follows from the derivation and was not read in the original."
+        }
+      ],
+      "related": [
+        "mechanical/X-1105",
+        "mechanical/X-1106",
+        "mechanical/X-5106",
+        "mechanical/X-5101"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 6,
+        "by_kind": {
+          "boundary": 1,
+          "cross_check": 3,
+          "reject": 2
+        },
+        "file": "validation/mechanical/X-1108.yaml"
+      },
+      "name_zh": "组分在多元气体混合物中的有效扩散系数",
+      "keywords": [
+        "effective diffusivity in a mixture",
+        "Wilke equation multicomponent diffusion",
+        "Blanc law",
+        "Stefan-Maxwell diffusion",
+        "diffusion through stagnant gas mixture",
+        "有效扩散系数",
+        "多组分扩散系数",
+        "Wilke 公式 扩散",
+        "Stefan-Maxwell 方程",
+        "diffusivity in multicomponent gas",
+        "Blanc law mixture",
+        "Stefan Maxwell effective",
+        "Wilke 混合扩散",
+        "多组分 气体 扩散",
+        "diffusion coefficient of a vapour in a mixture of several gases",
+        "vapour in several gases"
+      ],
+      "group": "absorption-stripping",
+      "slug": "x-1108-effective-diffusivity-mixture",
+      "guidance": "Use this when a vapour diffuses through more than one gas. The coefficients of the pairs come from mechanical/X-1105 or mechanical/X-1106.",
+      "updated": "2026-12-26T07:50:24+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-26",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 655,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/655"
+            }
+          ]
+        }
+      ],
+      "featured_case": "X-1108-V1"
     },
     {
       "id": "mechanical/X-1110",
@@ -1574854,6 +1576616,358 @@
         }
       ],
       "featured_case": "X-1204-V1"
+    },
+    {
+      "id": "mechanical/X-1206",
+      "name": "Activity coefficients of a multicomponent mixture: UNIQUAC",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Activity coefficients in a liquid mixture of up to 6 substances from the size and surface of the molecules and the binary constants of UNIQUAC, split into the part of size and the part of energy.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "temperature",
+          "description": "Temperature.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t",
+          "unit": "degC",
+          "range": {
+            "hard_min": -273.15,
+            "hard_min_exclusive": false,
+            "hard_max": 2000.0,
+            "unit": "degC"
+          },
+          "symbol_latex": "t"
+        },
+        {
+          "name": "components",
+          "description": "Composition of the liquid; the order numbers the components.",
+          "kind": "table",
+          "required": true,
+          "row_fields": [
+            {
+              "name": "fraction",
+              "description": "Mole fraction in the liquid.",
+              "kind": "quantity",
+              "required": true,
+              "symbol": "x_i",
+              "unit": "1",
+              "range": {
+                "hard_min": 0.0,
+                "hard_min_exclusive": false,
+                "hard_max": 1.0,
+                "unit": "1"
+              },
+              "symbol_latex": "x_{i}"
+            },
+            {
+              "name": "volume",
+              "description": "Volume parameter.",
+              "kind": "quantity",
+              "required": true,
+              "symbol": "r_i",
+              "unit": "1",
+              "range": {
+                "hard_min": 0.0,
+                "hard_min_exclusive": true,
+                "hard_max": 200.0,
+                "unit": "1"
+              },
+              "symbol_latex": "r_{i}"
+            },
+            {
+              "name": "surface",
+              "description": "Surface parameter.",
+              "kind": "quantity",
+              "required": true,
+              "symbol": "q_i",
+              "unit": "1",
+              "range": {
+                "hard_min": 0.0,
+                "hard_min_exclusive": true,
+                "hard_max": 200.0,
+                "unit": "1"
+              },
+              "symbol_latex": "q_i"
+            }
+          ],
+          "min_rows": 2,
+          "max_rows": 6
+        },
+        {
+          "name": "pairs",
+          "description": "Binary constants. A pair that is missing counts as 0.",
+          "kind": "table",
+          "required": true,
+          "row_fields": [
+            {
+              "name": "first",
+              "description": "Number i of the first component.",
+              "kind": "quantity",
+              "required": true,
+              "symbol": "i",
+              "unit": "1",
+              "range": {
+                "hard_min": 0.0,
+                "hard_min_exclusive": true,
+                "hard_max": 6.0,
+                "unit": "1"
+              },
+              "whole_number": true,
+              "symbol_latex": "i"
+            },
+            {
+              "name": "second",
+              "description": "Number j of the second component.",
+              "kind": "quantity",
+              "required": true,
+              "symbol": "j",
+              "unit": "1",
+              "range": {
+                "hard_min": 0.0,
+                "hard_min_exclusive": true,
+                "hard_max": 6.0,
+                "unit": "1"
+              },
+              "whole_number": true,
+              "symbol_latex": "j"
+            },
+            {
+              "name": "energy_ij",
+              "description": "Constant a_ij, with τ_ij = exp(−a_ij/T).",
+              "kind": "quantity",
+              "required": true,
+              "symbol": "a_ij",
+              "unit": "K",
+              "range": {
+                "hard_min": -10000.0,
+                "hard_min_exclusive": false,
+                "hard_max": 20000.0,
+                "unit": "K"
+              },
+              "symbol_latex": "a_{\\mathrm{ij}}"
+            },
+            {
+              "name": "energy_ji",
+              "description": "Constant a_ji, with τ_ji = exp(−a_ji/T).",
+              "kind": "quantity",
+              "required": true,
+              "symbol": "a_ji",
+              "unit": "K",
+              "range": {
+                "hard_min": -10000.0,
+                "hard_min_exclusive": false,
+                "hard_max": 20000.0,
+                "unit": "K"
+              },
+              "symbol_latex": "a_{\\mathrm{ji}}"
+            }
+          ],
+          "min_rows": 1,
+          "max_rows": 15
+        }
+      ],
+      "outputs": [
+        {
+          "name": "gamma_1",
+          "description": "Activity coefficient of component 1.",
+          "unit": "1",
+          "symbol": "γ_1",
+          "symbol_latex": "\\gamma_1"
+        },
+        {
+          "name": "gamma_2",
+          "description": "Activity coefficient of component 2.",
+          "unit": "1",
+          "symbol": "γ_2",
+          "symbol_latex": "\\gamma_2"
+        },
+        {
+          "name": "gamma_3",
+          "description": "Activity coefficient of component 3.",
+          "unit": "1",
+          "symbol": "γ_3",
+          "symbol_latex": "\\gamma_3"
+        },
+        {
+          "name": "gamma_4",
+          "description": "Activity coefficient of component 4.",
+          "unit": "1",
+          "symbol": "γ_4",
+          "symbol_latex": "\\gamma_{4}"
+        },
+        {
+          "name": "gamma_5",
+          "description": "Activity coefficient of component 5.",
+          "unit": "1",
+          "symbol": "γ_5",
+          "symbol_latex": "\\gamma_{5}"
+        },
+        {
+          "name": "gamma_6",
+          "description": "Activity coefficient of component 6.",
+          "unit": "1",
+          "symbol": "γ_6",
+          "symbol_latex": "\\gamma_{6}"
+        },
+        {
+          "name": "size_part_1",
+          "description": "Part of size of ln γ_1.",
+          "unit": "1",
+          "symbol": "c_1",
+          "symbol_latex": "c_1"
+        },
+        {
+          "name": "size_part_2",
+          "description": "Part of size of ln γ_2.",
+          "unit": "1",
+          "symbol": "c_2",
+          "symbol_latex": "c_{2}"
+        },
+        {
+          "name": "size_part_3",
+          "description": "Part of size of ln γ_3.",
+          "unit": "1",
+          "symbol": "c_3",
+          "symbol_latex": "c_{3}"
+        },
+        {
+          "name": "size_part_4",
+          "description": "Part of size of ln γ_4.",
+          "unit": "1",
+          "symbol": "c_4",
+          "symbol_latex": "c_{4}"
+        },
+        {
+          "name": "size_part_5",
+          "description": "Part of size of ln γ_5.",
+          "unit": "1",
+          "symbol": "c_5",
+          "symbol_latex": "c_{5}"
+        },
+        {
+          "name": "size_part_6",
+          "description": "Part of size of ln γ_6.",
+          "unit": "1",
+          "symbol": "c_6",
+          "symbol_latex": "c_{6}"
+        },
+        {
+          "name": "excess_energy",
+          "description": "Excess Gibbs energy over RT.",
+          "unit": "1",
+          "symbol": "g_E",
+          "symbol_latex": "g_{E}"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "τ_ij = exp(−a_ij/T), τ_ii = 1",
+          "latex": "\\tau_{\\mathrm{ij}} = e^{-a_{\\mathrm{ij}} / T}, \\quad \\tau_{\\mathrm{ii}} = 1"
+        },
+        {
+          "text": "φ_i = r_i·x_i/Σ_j r_j·x_j, θ_i = q_i·x_i/Σ_j q_j·x_j",
+          "latex": "\\varphi_i = \\frac{r_i x_i}{\\sum_j r_j x_j}, \\quad \\theta_i = \\frac{q_i x_i}{\\sum_j q_j x_j}"
+        },
+        {
+          "text": "u_i = r_i/Σ_j r_j·x_j, w_i = q_i/Σ_j q_j·x_j",
+          "latex": "u_i = \\frac{r_i}{\\sum_j r_j x_j}, \\quad w_i = \\frac{q_i}{\\sum_j q_j x_j}"
+        },
+        {
+          "text": "c_i = ln u_i + 1 − u_i − 5·q_i·[ln(u_i/w_i) + 1 − u_i/w_i]",
+          "latex": "c_i = \\ln u_i + 1 - u_i - 5 q_i \\left( \\ln \\frac{u_i}{w_i} + 1 - \\frac{u_i}{w_i} \\right)"
+        },
+        {
+          "text": "S_j = Σ_k θ_k·τ_kj",
+          "latex": "S_j = \\sum_k \\theta_k \\tau_{\\mathrm{kj}}"
+        },
+        {
+          "text": "ln γ_i = c_i + q_i·[1 − ln S_i − Σ_j θ_j·τ_ij/S_j]",
+          "latex": "\\ln \\gamma_i = c_i + q_i \\left( 1 - \\ln S_i - \\sum_j \\frac{\\theta_j \\tau_{\\mathrm{ij}}}{S_j} \\right)"
+        },
+        {
+          "text": "g_E = Σ x_i·ln γ_i",
+          "latex": "g_E = \\sum_i x_i \\ln \\gamma_i"
+        }
+      ],
+      "assumptions": [
+        "The coordination number is 10, as in all published constants.",
+        "The constants a_ij hold near the temperature at which they were fitted."
+      ],
+      "limitations": [
+        "Tables differ in sign and unit: some give τ = exp(a/T), some energies in J/mol or cal/mol. Convert them before use, and check one known point.",
+        "Constants fitted to vapour-liquid data describe two liquid phases poorly, and the other way round.",
+        "UNIQUAC is not the group method UNIFAC, which needs its tables of groups."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Statistical thermodynamics of liquid mixtures: a new expression for the excess Gibbs energy of partly or completely miscible systems",
+          "license_status": "method_cited",
+          "publisher": "D. S. Abrams, J. M. Prausnitz, AIChE Journal 21, 116-128",
+          "year": 1975,
+          "url": "https://doi.org/10.1002/aic.690210115",
+          "note": "Equation checked against the documentation of the open-source library thermo."
+        }
+      ],
+      "related": [
+        "mechanical/X-1201",
+        "mechanical/X-1203",
+        "mechanical/X-1204",
+        "mechanical/X-1401"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 5,
+        "by_kind": {
+          "boundary": 1,
+          "cross_check": 3,
+          "reject": 1
+        },
+        "file": "validation/mechanical/X-1206.yaml"
+      },
+      "name_zh": "UNIQUAC 活度系数（多组分）",
+      "keywords": [
+        "UNIQUAC equation",
+        "UNIQUAC activity coefficient",
+        "combinatorial and residual part",
+        "r and q parameters",
+        "universal quasichemical",
+        "UNIQUAC 方程",
+        "UNIQUAC 活度系数",
+        "组合项 剩余项",
+        "体积参数 面积参数",
+        "UNIQUAC r q parameters",
+        "UNIQUAC ternary",
+        "Abrams Prausnitz",
+        "UNIQUAC 三元",
+        "通用拟化学 模型"
+      ],
+      "group": "vapor-liquid-equilibrium",
+      "slug": "x-1206-uniquac-activity-coefficients",
+      "guidance": "Use this when UNIQUAC constants are published for the pairs. For NRTL or Wilson constants take mechanical/X-1204.",
+      "updated": "2026-12-26T07:50:24+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-26",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 655,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/655"
+            }
+          ]
+        }
+      ],
+      "featured_case": "X-1206-V1"
     },
     {
       "id": "mechanical/X-1207",
@@ -1576409,6 +1578523,272 @@
         }
       ],
       "featured_case": "X-1301-V1"
+    },
+    {
+      "id": "mechanical/X-1305",
+      "name": "Second virial coefficient, compressibility and fugacity coefficient of a gas",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Second virial coefficient of a pure gas or vapour from its critical point and acentric factor by three equations, with compressibility factor, molar volume and fugacity coefficient at low and medium pressure.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "temperature",
+          "description": "Temperature.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t",
+          "unit": "degC",
+          "range": {
+            "hard_min": -273.15,
+            "hard_min_exclusive": false,
+            "hard_max": 2000.0,
+            "unit": "degC"
+          },
+          "symbol_latex": "t"
+        },
+        {
+          "name": "pressure",
+          "description": "Pressure.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "P",
+          "unit": "kPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kPa"
+          },
+          "symbol_latex": "P"
+        },
+        {
+          "name": "critical_temperature",
+          "description": "Critical temperature.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "T_c",
+          "unit": "K",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "hard_max": 5000.0,
+            "unit": "K"
+          },
+          "symbol_latex": "T_{c}"
+        },
+        {
+          "name": "critical_pressure",
+          "description": "Critical pressure.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "P_c",
+          "unit": "kPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kPa"
+          },
+          "symbol_latex": "P_c"
+        },
+        {
+          "name": "acentric_factor",
+          "description": "Acentric factor.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "ω",
+          "unit": "1",
+          "range": {
+            "hard_min": -0.5,
+            "hard_min_exclusive": false,
+            "hard_max": 1.5,
+            "unit": "1"
+          },
+          "symbol_latex": "\\omega"
+        },
+        {
+          "name": "model",
+          "description": "Equation used for the state of the gas.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "tsonopoulos",
+            "pitzer_curl",
+            "abbott"
+          ],
+          "default": {
+            "value": "tsonopoulos",
+            "reason": "best over a wide range of temperature"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "name": "virial_tsonopoulos",
+          "description": "Second virial coefficient after Tsonopoulos.",
+          "unit": "cm**3/mol",
+          "symbol": "B_T",
+          "symbol_latex": "B_{T}"
+        },
+        {
+          "name": "virial_pitzer",
+          "description": "Second virial coefficient after Pitzer and Curl.",
+          "unit": "cm**3/mol",
+          "symbol": "B_P",
+          "symbol_latex": "B_{P}"
+        },
+        {
+          "name": "virial_abbott",
+          "description": "Second virial coefficient after Abbott.",
+          "unit": "cm**3/mol",
+          "symbol": "B_A",
+          "symbol_latex": "B_{A}"
+        },
+        {
+          "name": "compressibility",
+          "description": "Compressibility factor.",
+          "unit": "1",
+          "symbol": "Z",
+          "symbol_latex": "Z"
+        },
+        {
+          "name": "molar_volume",
+          "description": "Molar volume of the gas.",
+          "unit": "cm**3/mol",
+          "symbol": "V_m",
+          "symbol_latex": "V_m"
+        },
+        {
+          "name": "fugacity_coefficient",
+          "description": "Fugacity coefficient.",
+          "unit": "1",
+          "symbol": "φ",
+          "symbol_latex": "\\varphi"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "T_r = T/T_c, B = R·T_c/P_c·(f_0 + ω·f_1)",
+          "latex": "T_r = \\frac{T}{T_c}, \\quad B = \\frac{R T_c}{P_c} (f_0 + \\omega f_1)"
+        },
+        {
+          "text": "Tsonopoulos: f_0 = 0.1445 − 0.33/T_r − 0.1385/T_r^2 − 0.0121/T_r^3 − 0.000607/T_r^8",
+          "latex": "\\text{Tsonopoulos: } f_0 = 0.1445 - \\frac{0.33}{T_r} - \\frac{0.1385}{T_r^2} - \\frac{0.0121}{T_r^3} - \\frac{0.000607}{T_r^8}"
+        },
+        {
+          "text": "f_1 = 0.0637 + 0.331/T_r^2 − 0.423/T_r^3 − 0.008/T_r^8",
+          "latex": "f_1 = 0.0637 + \\frac{0.331}{T_r^2} - \\frac{0.423}{T_r^3} - \\frac{0.008}{T_r^8}"
+        },
+        {
+          "text": "Pitzer-Curl: f_0 = 0.1445 − 0.33/T_r − 0.1385/T_r^2 − 0.0121/T_r^3",
+          "latex": "\\text{Pitzer-Curl: } f_0 = 0.1445 - \\frac{0.33}{T_r} - \\frac{0.1385}{T_r^2} - \\frac{0.0121}{T_r^3}"
+        },
+        {
+          "text": "f_1 = 0.073 + 0.46/T_r − 0.5/T_r^2 − 0.097/T_r^3 − 0.0073/T_r^8",
+          "latex": "f_1 = 0.073 + \\frac{0.46}{T_r} - \\frac{0.5}{T_r^2} - \\frac{0.097}{T_r^3} - \\frac{0.0073}{T_r^8}"
+        },
+        {
+          "text": "Abbott: f_0 = 0.083 − 0.422/T_r^1.6, f_1 = 0.139 − 0.172/T_r^4.2",
+          "latex": "\\text{Abbott: } f_0 = 0.083 - \\frac{0.422}{T_r^{1.6}}, \\quad f_1 = 0.139 - \\frac{0.172}{T_r^{4.2}}"
+        },
+        {
+          "text": "Z = 1 + B·P/(R·T), V_m = Z·R·T/P, ln φ = B·P/(R·T)",
+          "latex": "Z = 1 + \\frac{B P}{R T}, \\quad V_m = \\frac{Z R T}{P}, \\quad \\ln \\varphi = \\frac{B P}{R T}"
+        }
+      ],
+      "assumptions": [
+        "A pure gas or superheated vapour that is not polar.",
+        "The series is cut after the second coefficient, so the density stays below about half the critical one."
+      ],
+      "limitations": [
+        "For polar gases Tsonopoulos needs a further term that is left out here. Acids that pair up in the vapour need their own method.",
+        "At higher pressure and for mixtures take mechanical/X-1301.",
+        "The calculation does not check if the vapour has condensed: compare the pressure with the vapour pressure."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "An empirical correlation of second virial coefficients",
+          "license_status": "method_cited",
+          "publisher": "C. Tsonopoulos, AIChE Journal 20, 263-272",
+          "year": 1974,
+          "url": "https://doi.org/10.1002/aic.690200209",
+          "note": "Constants checked against the documentation and the source code of the open-source library chemicals."
+        },
+        {
+          "title": "The volumetric and thermodynamic properties of fluids. III. Empirical equation for the second virial coefficient",
+          "license_status": "method_cited",
+          "publisher": "K. S. Pitzer, R. F. Curl, Journal of the American Chemical Society 79, 2369-2370",
+          "year": 1957,
+          "url": "https://doi.org/10.1021/ja01567a007",
+          "note": "Constants checked against the documentation and the source code of the open-source library chemicals."
+        },
+        {
+          "title": "Introduction to Chemical Engineering Thermodynamics, 4th edition",
+          "license_status": "method_cited",
+          "publisher": "J. M. Smith, H. C. Van Ness, McGraw-Hill",
+          "year": 1987,
+          "note": "Constants checked against the documentation and the source code of the open-source library chemicals."
+        }
+      ],
+      "related": [
+        "mechanical/X-1007",
+        "mechanical/X-1301",
+        "mechanical/X-1003",
+        "mechanical/X-1401"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 5,
+        "by_kind": {
+          "boundary": 1,
+          "cross_check": 3,
+          "reject": 1
+        },
+        "file": "validation/mechanical/X-1305.yaml"
+      },
+      "name_zh": "第二维里系数、压缩因子与逸度系数",
+      "keywords": [
+        "second virial coefficient",
+        "Tsonopoulos equation",
+        "Pitzer-Curl equation",
+        "Abbott equation virial",
+        "virial equation of state",
+        "fugacity coefficient low pressure",
+        "第二维里系数",
+        "维里方程",
+        "Tsonopoulos 方程",
+        "逸度系数 低压",
+        "压缩因子 维里",
+        "virial equation compressibility",
+        "Abbott virial",
+        "Pitzer Curl virial",
+        "维里方程 压缩因子",
+        "低压 逸度系数"
+      ],
+      "group": "vapor-liquid-equilibrium",
+      "slug": "x-1305-second-virial-coefficient",
+      "guidance": "Use this for vapours at low and medium pressure, for example to see if the ideal gas is good enough in mechanical/X-1401. At higher pressure take mechanical/X-1301.",
+      "updated": "2026-12-26T07:50:24+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-26",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 655,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/655"
+            }
+          ]
+        }
+      ],
+      "featured_case": "X-1305-V1"
     },
     {
       "id": "mechanical/X-1401",

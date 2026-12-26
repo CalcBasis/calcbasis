@@ -1,0 +1,134 @@
+calculation: mechanical/X-1103
+cases:
+- id: X-1103-V1
+  title: Chlorobenzene at 20 °C
+  kind: cross_check
+  source: Library chemicals 1.5.2, function Brock_Bird and Pitzer_sigma, with the example of the documentation (32.99 mN/m
+    after Brock and Bird).
+  inputs:
+    temperature: 20 degC
+    critical_temperature: 633 K
+    critical_pressure: 4530 kPa
+    boiling_point: 131.6 degC
+    acentric_factor: 0.249
+  expect:
+    no_warnings: true
+    results:
+      slope:
+        value: -0.00359635787
+        unit: 1/K
+        rel_tol: 1.0e-06
+      surface_tension_bb:
+        value: 32.9856864
+        unit: mN/m
+        rel_tol: 1.0e-06
+      surface_tension_pitzer:
+        value: 34.5658875
+        unit: mN/m
+        rel_tol: 1.0e-06
+- id: X-1103-V2
+  title: Dichlorobenzene, estimate and measured value
+  kind: cross_check
+  source: Library chemicals 1.5.2, function Brock_Bird and Pitzer_sigma (22.08 mN/m in the documentation); the measured
+    value is made up.
+  inputs:
+    temperature: 139 degC
+    critical_temperature: 685 K
+    critical_pressure: 3952 kPa
+    boiling_point: 174.15 degC
+    known_surface_tension: 30 mN/m
+    known_temperature: 60 degC
+  expect:
+    no_warnings: true
+    results:
+      slope:
+        value: -0.00447946572
+        unit: 1/K
+        rel_tol: 1.0e-06
+      surface_tension_bb:
+        value: 22.0844833
+        unit: mN/m
+        rel_tol: 1.0e-06
+      surface_tension_scaled:
+        value: 21.9860321
+        unit: mN/m
+        rel_tol: 1.0e-06
+- id: X-1103-V3
+  title: Carried over from a measured value
+  kind: cross_check
+  source: Power 11/9 with logarithms.
+  inputs:
+    temperature: 80 degC
+    critical_temperature: 647.096 K
+    known_surface_tension: 72.0 mN/m
+    known_temperature: 25 degC
+  expect:
+    no_warnings: true
+    results:
+      slope:
+        value: -0.00415798215
+        unit: 1/K
+        rel_tol: 1.0e-06
+      surface_tension_scaled:
+        value: 58.3832604
+        unit: mN/m
+        rel_tol: 1.0e-06
+- id: X-1103-V4
+  title: Close to the critical point
+  kind: cross_check
+  source: Library chemicals 1.5.2, function Brock_Bird and Pitzer_sigma.
+  inputs:
+    temperature: 340 degC
+    critical_temperature: 633 K
+    critical_pressure: 4530 kPa
+    boiling_point: 131.6 degC
+    acentric_factor: 0.249
+  expect:
+    warnings:
+    - near_critical
+    results:
+      slope:
+        value: -0.0615729079
+        unit: 1/K
+        rel_tol: 1.0e-06
+      surface_tension_bb:
+        value: 1.0249005
+        unit: mN/m
+        rel_tol: 1.0e-06
+      surface_tension_pitzer:
+        value: 1.07399903
+        unit: mN/m
+        rel_tol: 1.0e-06
+- id: X-1103-B1
+  title: Same temperature
+  kind: boundary
+  source: The measured value comes back unchanged.
+  inputs:
+    temperature: 25 degC
+    critical_temperature: 600 K
+    known_surface_tension: 28 mN/m
+    known_temperature: 25 degC
+  expect:
+    results:
+      surface_tension_scaled:
+        value: 28.0
+        unit: mN/m
+        rel_tol: 1.0e-06
+- id: X-1103-R1
+  title: No data for an estimate
+  kind: reject
+  source: Critical temperature alone is not enough.
+  inputs:
+    temperature: 25 degC
+    critical_temperature: 600 K
+  expect_error: missing_input
+- id: X-1103-R2
+  title: Above the critical point
+  kind: reject
+  source: No liquid.
+  inputs:
+    temperature: 400 degC
+    critical_temperature: 600 K
+    critical_pressure: 3000 kPa
+    boiling_point: 130 degC
+  expect_error: out_of_scope
