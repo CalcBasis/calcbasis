@@ -1,0 +1,121 @@
+---
+title: "M20 bolt in shear, bearing and tension: AISC 360, EN 1993-1-8 and GB 50017"
+description: "One M20 class 8.8 bolt in a double-shear splice, worked to AISC 360-22, EN 1993-1-8 and GB 50017: shear, bearing and tension, and why the codes differ."
+area: Bolted connections
+pubDate: 2026-12-27T04:05:00Z
+calcs: [mechanical/B-22, mechanical/B-19, mechanical/B-28, mechanical/B-23, mechanical/B-21, mechanical/B-55, mechanical/B-01, mechanical/G-1003, mechanical/G-1005]
+given:
+  - { label: Bolt diameter, value: aisc.bolt_diameter, note: "M20, property class 8.8. AISC: Group 120, such as ASTM A325M." }
+  - { label: Shear planes, value: aisc.shear_planes, note: "Butt splice with a cover plate on each side. The threads are in the shear planes." }
+  - { label: Centre plate, value: aisc-plate.plate_thickness, note: "Each cover plate is at least half as thick." }
+  - { label: Tensile strength of the plate, value: aisc-plate.plate_tensile_strength, note: "Q355 in the GB column." }
+  - { label: Hole diameter, value: en-plate.hole_diameter, note: "The standard round hole for M20 in all three codes." }
+  - { label: End distance, value: en-plate.end_distance, note: "Hole centre to plate end, along the force. Edge distance 40 mm, bolt spacing 70 mm both ways." }
+  - { label: Design shear force per bolt, value: aisc.shear_force, note: "For the utilization row. The same factored force for all three codes." }
+columns: [AISC 360-22, EN 1993-1-8, GB 50017]
+rows:
+  - { label: Safety factor, text: ["φ = 0.75", "γM2 = 1.25", "Inside the design strengths"] }
+  - { label: Area used for shear through the threads, text: [Shank, Tensile stress area, Tensile stress area] }
+  - { label: "Bolt shear, two planes", values: [aisc.available_shear_strength, en.shear_resistance, gb.shear_capacity] }
+  - { label: Bearing of the centre plate at the end bolt, values: [aisc-plate.available_strength, en-plate.bearing_resistance_end, gb.bearing_capacity] }
+  - { label: Governed by, text: [Bolt shear, Bolt shear, Bolt shear] }
+  - { label: Governing resistance against the lowest, aboveLowest: [aisc.available_shear_strength, en.shear_resistance, gb.shear_design_capacity] }
+  - { label: Utilization under 110 kN, percent: [aisc.shear_force, en.shear_force, gb.shear_force], by: [aisc.available_shear_strength, en.shear_resistance, gb.shear_design_capacity] }
+  - { label: Tension resistance of the bolt, values: [aisc.available_tensile_strength, en.tension_resistance, gb.tension_capacity] }
+  - { label: Tension resistance against the lowest, aboveLowest: [aisc.available_tensile_strength, en.tension_resistance, gb.tension_capacity] }
+  - { label: Clause for shear and tension, text: ["J3.7", "Table 3.4", "11.4.3, table 4.4.6"] }
+  - { label: Clause for bearing, text: ["J3.11", "Table 3.4", "11.4.3, table 4.4.6"] }
+shareRow: "Bolt shear, two planes"
+---
+import Tex from '../../components/notes/Tex.astro';
+import Bars from '../../components/notes/Bars.astro';
+import { compareRuns } from '../../lib/notes';
+
+export const r = compareRuns('bolted-connection-shear-tension');
+export const V = (k) => r.n(`${k}.${k.startsWith('aisc') ? 'available_shear_strength' : k.startsWith('en') ? 'shear_resistance' : 'shear_capacity'}`, 'kN');
+export const kn = (x) => `${x.toFixed(1)} kN`;
+export const bar = (k) => Number(V(k).toFixed(0));
+export const more = (a, b) => ((a / b - 1) * 100).toFixed(0);
+export const pct = (x) => `${(x * 100).toFixed(0)} %`;
+export const fv = (k) => r.n(`${k}.bolt_shear_strength`, 'MPa');
+
+For this bolt EN 1993-1-8 gives the highest shear resistance, {more(V('en'), V('gb'))} % above GB 50017, and AISC 360 is {more(V('aisc'), V('gb'))} % above it. The order is not fixed. With a class 10.9 bolt AISC moves ahead of EN, and with a thin plate the three codes come much closer.
+
+## Why the codes differ
+
+**1. How the threads are counted.** AISC works on the area of the shank and puts the loss of area at the threads into the stress, 0.450 *F*<sub>u</sub>. EN and GB use the tensile stress area of the thread, {r.q('thread.stress_area', 3)} for M20. Per shear plane:
+
+<Tex block f="\phi R_n = 0.75 \cdot 0.450\,F_u\,\frac{\pi d^2}{4} \qquad F_{v,Rd} = \frac{\alpha_v\,f_{ub}\,A_s}{\gamma_{M2}} \qquad N_v^b = f_v^b\,A_e" />
+
+The AISC commentary explains the 0.450: a shear to tension strength ratio of 0.625, a reduction of 0.90 for uneven load along the joint, and 0.80 for the threads. The 0.90 is taken on every joint, however short. EN and GB reduce only long joints, beyond 15 *d* and 15 *d*<sub>0</sub>.
+
+**2. Chinese design strengths are lower.** GB 50017 gives the design strength directly, {r.q('gb-strengths-8-8.bolt_shear_strength')} for class 8.8 in a bearing-type joint. On the same area EN allows 0.6 · 800 / 1.25 = {(0.6 * 800 / 1.25).toFixed(0)} MPa. For tension GB allows {r.q('gb-strengths-8-8.bolt_tension_strength')}, about 0.48 of the tensile strength as its commentary says, where EN allows 0.9 · 800 / 1.25 = {(0.9 * 800 / 1.25).toFixed(0)} MPa. The commentary does not say why the values are set there, so neither do we.
+
+**3. The tensile strength of the same bolt.** EN takes the nominal 800 MPa for class 8.8. The AISC Group 120 value, 830 MPa, is the specified minimum, and is used here for the AISC column.
+
+## Class 10.9, and threads out of the shear plane
+
+EN lowers its shear factor α<sub>v</sub> from 0.6 to 0.5 when a class 10.9 bolt is sheared through the threads, so the stronger bolt gains only {more(V('en-109'), V('en'))} %. In AISC it gains {more(V('aisc-109'), V('aisc'))} %, in GB {more(V('gb-109'), V('gb'))} %.
+
+| Bolt shear, two planes | AISC 360-22 | EN 1993-1-8 | GB 50017 |
+| --- | --- | --- | --- |
+| 8.8, threads in the shear plane | {kn(V('aisc'))} | {kn(V('en'))} | {kn(V('gb'))} |
+| 8.8, shank in the shear plane | {kn(V('aisc-shank'))} | {kn(V('en-shank'))} | {kn(V('gb-shank'))} |
+| 10.9, threads in the shear plane | {kn(V('aisc-109'))} | {kn(V('en-109'))} | {kn(V('gb-109'))} |
+| 10.9, shank in the shear plane | {kn(V('aisc-109-shank'))} | {kn(V('en-109-shank'))} | {kn(V('gb-109-shank'))} |
+
+<Bars title="Bolt shear in two planes, threads in the shear plane. Dark: class 8.8. Orange: class 10.9." unit="kN" items={[
+  { label: 'AISC 360-22, 8.8', value: bar('aisc') },
+  { label: 'EN 1993-1-8, 8.8', value: bar('en') },
+  { label: 'GB 50017, 8.8', value: bar('gb') },
+  { label: 'AISC 360-22, 10.9', value: bar('aisc-109'), group: 'b' },
+  { label: 'EN 1993-1-8, 10.9', value: bar('en-109'), group: 'b' },
+  { label: 'GB 50017, 10.9', value: bar('gb-109'), group: 'b' },
+]} />
+
+The table is bolt shear only. The 16 mm plate would govern before some of the stronger bolts.
+
+## In a thin plate the plate governs
+
+With a 10 mm centre plate and the same 45 mm end distance, the bearing resistance at the end bolt drops below the shear resistance of the bolt in every code, and the codes are closer together. They differ in what the end distance is worth:
+
+| Bearing, 10 mm plate, end distance | AISC 360-22 | EN 1993-1-8 | GB 50017 |
+| --- | --- | --- | --- |
+| 45 mm | {kn(r.n('aisc-plate-10-45.available_strength'))} | {kn(r.n('en-plate-10-45.bearing_resistance_end'))} | {kn(r.n('gb-10.bearing_capacity'))} |
+| 55 mm | {kn(r.n('aisc-plate-10-55.available_strength'))} | {kn(r.n('en-plate-10-55.bearing_resistance_end'))} | {kn(r.n('gb-10.bearing_capacity'))} |
+| 66 mm | {kn(r.n('aisc-plate-10-66.available_strength'))} | {kn(r.n('en-plate-10-66.bearing_resistance_end'))} | {kn(r.n('gb-10.bearing_capacity'))} |
+
+- **AISC** checks tearout on the clear distance from the hole to the plate end. Above two bolt diameters clear, bearing at 2.4 *d t F*<sub>u</sub> takes over and more end distance adds nothing.
+- **EN** raises the resistance in proportion to the end distance, up to three hole diameters.
+- **GB** has one bearing strength for each steel, {r.q('gb-strengths-8-8.bolt_bearing_strength')} here. The end distance does not enter; it only has to meet the minimum of two hole diameters, 44 mm.
+
+## Shear and tension together
+
+Take the same bolt with one shear plane, carrying {r.q('aisc-both.shear_force')} of shear and {r.q('aisc-both.tension_force')} of tension, prying included.
+
+| | AISC 360-22 | EN 1993-1-8 | GB 50017 |
+| --- | --- | --- | --- |
+| Shear alone | {pct(r.n('aisc-both.shear_utilization'))} | {pct(r.n('en-both.shear_utilization'))} | {pct(r.n('gb-both.shear_utilization'))} |
+| Tension alone | {pct(r.n('aisc-both.tension_utilization'))} | {pct(r.n('en-both.tension_utilization'))} | {pct(r.n('gb-both.tension_utilization'))} |
+| Combined check | {pct(r.n('aisc-both.combined_utilization'))} | {pct(r.n('en-both.combined_utilization'))} | {pct(r.n('gb-both.combined_utilization'))} |
+
+The combined rows are three different rules, so compare them with 100 % and not with each other. EN adds the ratios in a straight line, with the tension divided by 1.4. GB takes the root of the sum of squares. AISC lowers the tension strength once the shear is large, and the {pct(r.n('aisc-both.combined_utilization'))} is the tension over that reduced strength; the shear on its own still governs.
+
+## The load side does not make up the difference
+
+A resistance only means something next to the load factors of the same code. For equal permanent and imposed load, 1.0 each, the factored totals are 1.2 + 1.6 = {(1.2 + 1.6).toFixed(2)} for AISC, {r.f(r.n('en-loads.maximum_effect'), 3)} by EN 1990 (1.35 and 1.5) and {r.n('gb-loads.design_maximum').toFixed(2)} by GB 50068 (1.3 and 1.5). They are within {more(r.n('en-loads.maximum_effect'), r.n('gb-loads.design_maximum'))} % of each other, so most of the difference in bolt resistance remains. National annexes can change the European factors.
+
+## Limits of this comparison
+
+- One bolt is compared. The plate in tension, block shear and long joints are not checked.
+- The joint is a bearing-type joint. A slip-resistant joint is a different check in every code: [B-24](/calculations/mechanical/b-24-aisc-slip-critical/) for AISC, [B-29](/calculations/mechanical/b-29-gb50017-friction-bolts/) for GB, and [B-19](/calculations/mechanical/b-19-eurocode-bolt-resistance/) covers slip for EN.
+- The GB column is for a high-strength bolt in a bearing-type connection. GB 50017 has other values for ordinary class 8.8 bolts of product grades A and B.
+- AISC is in load and resistance factor design. The partial factor 1.25 is the recommended value of EN 1993-1-8.
+- ASTM and ISO bolts are not interchangeable. The bolt has to be one the code permits.
+
+## What the numbers were checked against
+
+- **AISC 360-22**, as revised in January 2025: J3.7, J3.8, J3.11 and table J3.2 were read in the specification, and the reasons for the factor 0.450 in its commentary. Table J3.2 prints rounded stresses, 370 MPa for this bolt where 0.450 · 830 gives {r.f(r.n('aisc.nominal_shear_stress'), 4)}, so a hand calculation from the table comes out about 1 % lower.
+- **EN 1993-1-8:2005**: table 3.4 was read in the standard. A 2024 edition has been published. We have not checked it for changes.
+- **GB 50017-2017**: 11.4.3 and table 4.4.6 were read in a public copy of the standard. The copy notes that GB 55006-2021 has replaced table 4.4.6 as a mandatory clause; we have not compared the values with GB 55006.
+- **Load factors**: AISC 360-22 commentary, EN 1990 table A1.2(B) and GB 50068-2018.

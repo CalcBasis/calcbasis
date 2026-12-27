@@ -25,16 +25,22 @@ const { notes: noteData = {}, comparisons: comparisonData = {} } = generatedJson
  * A name that does not exist stops the build, so a note cannot show a number the engine did not compute.
  */
 export const noteRuns = (slug: string) => articleRuns(`note ${slug}`, noteData[slug]);
-/** The same for a page of /compare/ (src/content/compare/<slug>.runs.json). */
-export const compareRuns = (slug: string) => articleRuns(`comparison ${slug}`, comparisonData[slug]);
+/** The same for a page of /compare/ (src/content/compare/<slug>.runs.json), with forces in kN. */
+export const compareRuns = (slug: string) => articleRuns(`comparison ${slug}`, comparisonData[slug], true);
 
-function articleRuns(article: string, mine: Record<string, Run> | undefined) {
+function articleRuns(article: string, mine: Record<string, Run> | undefined, kilonewtons = false) {
   if (!mine) throw new Error(`${article}: no runs (expected a .runs.json file beside it)`);
   const find = (key: string): Quantity => {
+    if (key.includes('/')) {  // 'run.a/run.b' with a dimensionless b: a load over its utilization is the capacity
+      const [a, b] = key.split('/').map(find);
+      if (b.unit && b.unit !== '1') throw new Error(`${article}: ${key} divides by a value in ${b.unit}`);
+      return { value: (a.value as number) / (b.value as number), unit: a.unit };
+    }
     const [name, field] = key.split('.');
     const run = mine[name];
     const v = run?.results[field] ?? run?.intermediates[field] ?? run?.inputs[field];
     if (!v || typeof v.value !== 'number') throw new Error(`${article}: no numeric value ${key}`);
+    if (kilonewtons && v.unit === 'N') return { value: v.value / 1000, unit: 'kN' };
     return v;
   };
   /** The number. Give `unit` to state the unit the note assumes; the build stops if the engine returned another. */
