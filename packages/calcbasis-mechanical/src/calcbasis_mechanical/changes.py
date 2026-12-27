@@ -414,6 +414,17 @@ CATALOG_CHANGES = {
     ],
     "mechanical/N-2111": [
         {"version": "1.0.0", "date": "2026-12-26", "kind": "added", "summary": "First release."},
+        {
+            "version": "1.0.1",
+            "date": "2026-12-27",
+            "kind": "correction",
+            "summary": "The heat of the pump is no longer a thousand times too large.",
+            "reason": "The rise of the water was multiplied by 1000 although the specific heat was already in J/(kg·K).",
+            "effect_on_results": "With water_flow and pump_head given: pump_temperature_rise and pump_load were 1000 times too large, and total_addition, total_load and addition_share far too large with them (40 m³/h at 30 m: 100.4 K and 4670 kW instead of 0.1004 K and 4.67 kW). Results without a pump are unchanged.",
+            "erratum": "E-0049",
+            "pr": 744,
+            "reported_by": "AI agent auditing the hosted service",
+        },
     ],
     "mechanical/N-2113": [
         {"version": "1.0.0", "date": "2026-12-26", "kind": "added", "summary": "First release."},
@@ -11715,6 +11726,16 @@ CATALOG_CHANGES = {
     ],
     "mechanical/C-7210": [
         {"version": "1.0.0", "date": "2026-12-23", "kind": "added", "summary": "First release.", "pr": 557},
+        {
+            "version": "1.0.1",
+            "date": "2026-12-27",
+            "kind": "change",
+            "summary": "A base on which no even grid of anchors fits is refused with a reason.",
+            "reason": "With a large hole the least spacing comes close to the largest one, and the calculation stopped with an internal error.",
+            "effect_on_results": "None for bases that gave a result. The internal error is now out_of_scope with a hint.",
+            "pr": 744,
+            "reported_by": "AI agent auditing the hosted service",
+        },
     ],
     "mechanical/C-8001": [
         {"version": "1.0.0", "date": "2026-12-23", "kind": "added", "summary": "First release.", "pr": 557},

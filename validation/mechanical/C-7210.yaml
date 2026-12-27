@@ -223,3 +223,18 @@ cases:
       value: 0.0
       unit: kN
   expect_error: out_of_scope
+- id: C-7210-R3
+  title: No even grid between the two limits of the spacing
+  kind: reject
+  source: A hole of 200 mm asks for 1.2 m, which is the largest spacing too; 1.5 m between the outer rows cannot be divided so.
+  inputs:
+    kind: cage
+    length: 2.0 m
+    width: 2.0 m
+    bar_diameter: 16 mm
+    bars_per_anchor: 6
+    hole_diameter: 200 mm
+    steel_strength: 360 MPa
+    bolt_strength: 100 kN
+    edge_clearance: 150 mm
+  expect_error: out_of_scope

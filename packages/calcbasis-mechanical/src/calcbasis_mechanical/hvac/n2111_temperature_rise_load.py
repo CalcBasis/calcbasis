@@ -19,7 +19,7 @@ def _formula(v, ctx):
         out["fan_share"] = rise / v["supply_difference"]
     total = fan_load
     if v["water_flow"] is not None and v["pump_head"] is not None:
-        pump_rise = 9.80665 * v["pump_head"] / (4186.8 * v["pump_efficiency"]) * 1000.0
+        pump_rise = 9.80665 * v["pump_head"] / (4186.8 * v["pump_efficiency"])  # J/kg over J/(kg·K)
         pump_load = 1000.0 * 4.1868 * v["water_flow"] * pump_rise / 3600.0
         out["pump_temperature_rise"] = pump_rise
         out["pump_load"] = pump_load
@@ -44,7 +44,7 @@ register(
     Calculation(
         id=CALC_ID,
         name="Cooling load that the fan, the pump and a leaking duct add to the cold source",
-        version="1.0.0",
+        version="1.0.1",
         summary=(
             "Additions that clause 5.2 of the technical measures puts on the load of the cold source: the "
             "temperature a fan adds to the air it moves and the load that follows, the temperature a pump adds to "

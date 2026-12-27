@@ -795,7 +795,7 @@ Every calculation is listed here, including closed-source ones: what it does, it
 | [`mechanical/C-7207`](#mechanicalc-7207) | Base slab held down by anchors: forces of the anchors and moments (JGJ 476) | `cloud` | hosted | — | — |
 | [`mechanical/C-7208`](#mechanicalc-7208) | Ground anchor: bond length, free length and tendon (FHWA GEC 4) | `open` | available | 1.0.0 | 6 |
 | [`mechanical/C-7209`](#mechanicalc-7209) | Ground anchor test: does the anchor pass? (FHWA) | `open` | available | 1.0.0 | 7 |
-| [`mechanical/C-7210`](#mechanicalc-7210) | Rock anchors of a machine foundation (GB 50040) | `open` | available | 1.0.0 | 5 |
+| [`mechanical/C-7210`](#mechanicalc-7210) | Rock anchors of a machine foundation (GB 50040) | `open` | available | 1.0.1 | 6 |
 | [`mechanical/C-8001`](#mechanicalc-8001) | Dynamic stiffness coefficient of the ground below a machine foundation (GB 50040) | `open` | available | 1.0.0 | 9 |
 | [`mechanical/C-8002`](#mechanicalc-8002) | Dynamic stiffness of a machine foundation on natural ground (GB 50040) | `open` | available | 1.0.0 | 9 |
 | [`mechanical/C-8003`](#mechanicalc-8003) | Damping ratio of a machine foundation on natural ground (GB 50040) | `open` | available | 1.0.0 | 4 |
@@ -4071,7 +4071,7 @@ Every calculation is listed here, including closed-source ones: what it does, it
 | [`mechanical/N-2106`](#mechanicaln-2106) | Steady cooling load of heavy outer walls and of walls to warmer rooms (GB 50736) | `open` | available | 1.0.0 | 6 |
 | [`mechanical/N-2109`](#mechanicaln-2109) | Cooling load of zones, air system and chiller from hourly loads (GB 50736) | `open` | available | 1.0.0 | 6 |
 | [`mechanical/N-2110`](#mechanicaln-2110) | Load of the fresh air: sensible, latent and total, with heat recovery | `open` | available | 1.0.0 | 6 |
-| [`mechanical/N-2111`](#mechanicaln-2111) | Cooling load that the fan, the pump and a leaking duct add to the cold source | `open` | available | 1.0.0 | 6 |
+| [`mechanical/N-2111`](#mechanicaln-2111) | Cooling load that the fan, the pump and a leaking duct add to the cold source | `open` | available | 1.0.1 | 6 |
 | [`mechanical/N-2113`](#mechanicaln-2113) | Sol-air temperature and hourly cooling load of the envelope of an industrial building (GB 50019 clauses 8.2.5 to 8.2.9) | `open` | available | 1.0.0 | 8 |
 | [`mechanical/N-2114`](#mechanicaln-2114) | First estimate of a cooling load from the area of the floor (rules of thumb of Croome and Roberts) | `open` | available | 1.0.0 | 8 |
 | [`mechanical/N-2116`](#mechanicaln-2116) | Data room: cooling load, air flow and the density of the racks | `open` | available | 1.0.0 | 5 |
@@ -56595,7 +56595,7 @@ Related: `mechanical/C-7208`, `mechanical/C-7203`, `mechanical/C-7202`
 
 **Rock anchors of a machine foundation (GB 50040)**
 
-Tier `open` · version 1.0.0 · verified by test cases, open to community checking
+Tier `open` · version 1.0.1 · verified by test cases, open to community checking
 
 Number, layout and least lengths of the anchors that tie a block foundation of a machine to rock, to GB 50040-2020, Appendix A.
 
@@ -56660,12 +56660,13 @@ When to use: Use this when a machine block stands on good rock and is tied to it
 
 - GB 50040-2020, Standard for design of dynamic machine foundation (Ministry of Housing and Urban-Rural Development of the PRC, 2020). Status: method_cited. Anchors of machine foundations in rock. Read from a public full-text copy. <https://www.yuanlin8.com/guifan/jiegou/0a9bebbd27.html>
 
-**Verification**: 5 cases (1 boundary, 2 cross_check, 2 reject), in [`validation/mechanical/C-7210.yaml`](validation/mechanical/C-7210.yaml).
+**Verification**: 6 cases (1 boundary, 2 cross_check, 3 reject), in [`validation/mechanical/C-7210.yaml`](validation/mechanical/C-7210.yaml).
 
 Related: `mechanical/C-7201`, `mechanical/C-8101`, `mechanical/C-8701`
 
 **History**
 
+- 2026-12-27 · 1.0.1 · change · A base on which no even grid of anchors fits is refused with a reason. ([#744](https://github.com/CalcBasis/calcbasis/pull/744))
 - 2026-12-23 · 1.0.0 · added · First release. ([#557](https://github.com/CalcBasis/calcbasis/pull/557))
 
 ## mechanical/C-8001
@@ -260382,7 +260383,7 @@ Related: `mechanical/N-5004`, `mechanical/N-5201`, `mechanical/N-2109`
 
 **Cooling load that the fan, the pump and a leaking duct add to the cold source**
 
-Tier `open` · version 1.0.0 · verified by test cases, open to community checking
+Tier `open` · version 1.0.1 · verified by test cases, open to community checking
 
 Additions that clause 5.2 of the technical measures puts on the load of the cold source: the temperature a fan adds to the air it moves and the load that follows, the temperature a pump adds to the water it moves, and the loss of a supply duct that leaks, with the share each of them is of the load.
 
@@ -260455,6 +260456,7 @@ Related: `mechanical/Q-1105`, `mechanical/N-2101`, `mechanical/N-5109`, `mechani
 
 **History**
 
+- 2026-12-27 · 1.0.1 · correction · The heat of the pump is no longer a thousand times too large. ([#744](https://github.com/CalcBasis/calcbasis/pull/744))
 - 2026-12-26 · 1.0.0 · added · First release.
 
 ## mechanical/N-2113

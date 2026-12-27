@@ -64,6 +64,12 @@ def _formula(v, ctx):
         ny = max(math.ceil(needed / nx), low_y)
         if ny <= high_y:
             choices.append((nx * ny, abs(spans[0] / (nx - 1) - spans[1] / (ny - 1)), nx, ny))
+    if not choices:
+        raise CalcError(
+            "out_of_scope",
+            f"{CALC_ID}: no even grid keeps the spacing between {least:g} m and 1.2 m on both sides.",
+            hint="Use a smaller hole, or change the length, the width or the edge clearance of the base.",
+        )
     total, _, nx, ny = min(choices)
     return {
         "anchors_needed": float(needed),
@@ -85,7 +91,7 @@ register(
     Calculation(
         id=CALC_ID,
         name="Rock anchors of a machine foundation (GB 50040)",
-        version="1.0.0",
+        version="1.0.1",
         summary="Number, layout and least lengths of the anchors that tie a block foundation of a machine to rock, to GB 50040-2020, Appendix A.",
         keywords=(
             "compressor block on rock",
