@@ -3,6 +3,9 @@ import Base from '../../../layouts/Base.astro';
 import Crumbs from '../../../components/calc/Crumbs.astro';
 import CalcTable from '../../../components/calc/CalcTable.astro';
 import CalcPage from '../../../components/calc/CalcPage.astro';
+import CalculatorList from '../../../components/calculators/CalculatorList.astro';
+import { calculatorFor } from '../../../calculators/index.ts';
+import { defaultLocale } from '../../../i18n';
 import { calculations, groups, DOMAINS, domainOf, isOpen, domains, groupsOf, inGroup, groupUrl, linkIds, hasPage, type Calculation, brandTitle, clip } from '../../../lib/catalog';
 import { GROUP_SEO } from '../../../lib/seo';
 
@@ -18,6 +21,7 @@ const { group, calc } = Astro.props;
 const domain = Astro.params.domain!;
 const g = group ? groups[group] : undefined;
 const items = group ? inGroup(domain, group) : [];
+const inBrowser = items.filter((c) => calculatorFor(c.id)).map((c) => c.id);
 const site = Astro.site!;
 const path = group ? groupUrl(domain, group) : '';
 const graph = group ? [{
@@ -35,6 +39,12 @@ const graph = group ? [{
     <h1 class="calc-title">{g!.name}</h1>
     <p class="calc-lead">{g!.description}</p>
     <p class="measure soft after">{items.filter(isOpen).length} open-source and {items.filter((c) => !isOpen(c)).length} cloud-only calculations.</p>
+    {inBrowser.length > 0 && (
+      <section class="list-section" id="calculators">
+        <h2 class="h-small">Calculate in the browser</h2>
+        <CalculatorList locale={defaultLocale} ids={inBrowser} />
+      </section>
+    )}
     <section class="list-section">
       <CalcTable items={items} />
     </section>
