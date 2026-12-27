@@ -1,0 +1,26 @@
+---
+/** Air supply face above an operating table from above and from the side. Slots: Fs, Fc, b, v, L. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 480 230" role="img" aria-label="Left, the supply face from below: clean fields with blind corners. Right, the clean stream falls on the table.">
+  <Defs />
+  <rect x="40" y="40" width="170" height="140" fill="#8fa0a8" stroke="#14232b" stroke-width="2.2" />
+  <rect x="56" y="56" width="138" height="108" fill="#eef5fa" stroke="#14232b" stroke-width="1.8" />
+  <path d="M125 56 V164 M56 110 H194" fill="none" stroke="#8fa0a8" stroke-width="5" />
+  {l.b && <></>}
+  <rect x="270" y="24" width="180" height="14" fill="#8fa0a8" stroke="#14232b" stroke-width="1.8" />
+  <line x1="290" y1="42" x2="290" y2="104" stroke="#2f6f8f" stroke-width="2.2" marker-end="url(#ah)" />
+  <line x1="318" y1="42" x2="318" y2="104" stroke="#2f6f8f" stroke-width="2.2" marker-end="url(#ah)" />
+  <line x1="346" y1="42" x2="346" y2="104" stroke="#2f6f8f" stroke-width="2.2" marker-end="url(#ah)" />
+  <line x1="374" y1="42" x2="374" y2="104" stroke="#2f6f8f" stroke-width="2.2" marker-end="url(#ah)" />
+  <line x1="402" y1="42" x2="402" y2="104" stroke="#2f6f8f" stroke-width="2.2" marker-end="url(#ah)" />
+  <line x1="430" y1="42" x2="430" y2="104" stroke="#2f6f8f" stroke-width="2.2" marker-end="url(#ah)" />
+  <rect x="310" y="140" width="100" height="10" fill="#c9d1d4" stroke="#14232b" stroke-width="1.8" />
+  <path d="M360 150 V200 M330 200 H390" fill="none" stroke="#14232b" stroke-width="3" />
+  <path d="M262 200 H460" fill="none" stroke="#14232b" stroke-width="1.8" />
+  {l.L && <><line x1="360" y1="2" x2="360" y2="20" stroke="#2f6f8f" stroke-width="2.4" marker-end="url(#ah)" /></>}
+  <g class="sym halo"><Sym s={l.Fc} x={90} y={90} anchor="middle" /><Sym s={l.Fs} x={44} y={27} /><Sym s={l.v} x={446} y={84} /><Sym s={l.L} x={370} y={16} /></g>
+</svg>

@@ -1,0 +1,23 @@
+---
+/** People jumping on a floor, and the floor swinging. Slots: wp, w0, a, fs. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 460 210" role="img" aria-label="A floor between two supports with a row of people on it. A dashed line shows the floor swinging down.">
+  <Defs />
+  <circle cx="100" cy="54" r="5" fill="#8fa0a8" stroke="#14232b" stroke-width="1.2" /><path d="M100 60 V76 L95 88 M100 76 L105 88 M92 70 L100 63 L108 70" fill="none" stroke="#14232b" stroke-width="2.2" />
+  <circle cx="140" cy="54" r="5" fill="#8fa0a8" stroke="#14232b" stroke-width="1.2" /><path d="M140 60 V76 L135 88 M140 76 L145 88 M132 70 L140 63 L148 70" fill="none" stroke="#14232b" stroke-width="2.2" />
+  <circle cx="180" cy="54" r="5" fill="#8fa0a8" stroke="#14232b" stroke-width="1.2" /><path d="M180 60 V76 L175 88 M180 76 L185 88 M172 70 L180 63 L188 70" fill="none" stroke="#14232b" stroke-width="2.2" />
+  <circle cx="220" cy="54" r="5" fill="#8fa0a8" stroke="#14232b" stroke-width="1.2" /><path d="M220 60 V76 L215 88 M220 76 L225 88 M212 70 L220 63 L228 70" fill="none" stroke="#14232b" stroke-width="2.2" />
+  <circle cx="260" cy="54" r="5" fill="#8fa0a8" stroke="#14232b" stroke-width="1.2" /><path d="M260 60 V76 L255 88 M260 76 L265 88 M252 70 L260 63 L268 70" fill="none" stroke="#14232b" stroke-width="2.2" />
+  <circle cx="300" cy="54" r="5" fill="#8fa0a8" stroke="#14232b" stroke-width="1.2" /><path d="M300 60 V76 L295 88 M300 76 L305 88 M292 70 L300 63 L308 70" fill="none" stroke="#14232b" stroke-width="2.2" />
+  <circle cx="340" cy="54" r="5" fill="#8fa0a8" stroke="#14232b" stroke-width="1.2" /><path d="M340 60 V76 L335 88 M340 76 L345 88 M332 70 L340 63 L348 70" fill="none" stroke="#14232b" stroke-width="2.2" />
+  <rect x="60" y="100" width="320" height="16" fill="#c9d1d4" stroke="#14232b" stroke-width="2" />
+  <path d="M60 116 Q220 164 380 116" fill="none" stroke="#14232b" stroke-width="1.6" stroke-dasharray="6 4" />
+  <path d="M66 118 L56 136 H76 Z M374 118 L364 136 H384 Z" fill="#ffffff" stroke="#14232b" stroke-width="1.8" />
+  {l.a && <><line x1="220" y1="118" x2="220" y2="139" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  <g class="sym halo"><Sym s={l.a} x={228} y={162} /><Sym s={l.w0} x={398} y={113} /><Sym s={l.fs} x={60} y={60} anchor="end" /></g>
+  <g class="sym load halo"><Sym s={l.wp} x={398} y={70} /></g>
+</svg>

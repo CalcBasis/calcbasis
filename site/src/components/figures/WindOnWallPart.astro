@@ -1,0 +1,23 @@
+---
+/** Building in the wind with one part of the wall marked. Slots: V, H, A, p, P. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 460 230" role="img" aria-label="Wind blows from the left on a building. A part of the wall is marked and the wind force acts on it.">
+  <Defs />
+  <line x1="20" y1="70" x2="92" y2="70" stroke="#2f6f8f" stroke-width="2" marker-end="url(#ah)" />
+  <line x1="20" y1="105" x2="92" y2="105" stroke="#2f6f8f" stroke-width="2" marker-end="url(#ah)" />
+  <line x1="20" y1="140" x2="92" y2="140" stroke="#2f6f8f" stroke-width="2" marker-end="url(#ah)" />
+  <line x1="20" y1="175" x2="92" y2="175" stroke="#2f6f8f" stroke-width="2" marker-end="url(#ah)" />
+  <path d="M150 80 L210 50 V180 L150 210 Z" fill="#c9d1d4" stroke="#14232b" stroke-width="2" />
+  <path d="M210 50 H370 V180 H210" fill="#eef2f3" stroke="#14232b" stroke-width="2" />
+  <path d="M150 80 L310 80 L370 50" fill="none" stroke="#14232b" stroke-width="0" />
+  <path d="M166 118 L194 104 V146 L166 160 Z" fill="#f3c9b8" stroke="#14232b" stroke-width="1.6" />
+  {l.P && <><line x1="108" y1="132" x2="176" y2="132" stroke="#b93a0a" stroke-width="3" marker-end="url(#af)" /></>}
+  {l.H && <><path d="M374 50 H424 M374 180 H424" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="414" y1="51" x2="414" y2="179" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  <path d="M120 210 H150 M370 180 H440" fill="none" stroke="#14232b" stroke-width="1.8" />
+  <g class="sym halo"><Sym s={l.V} x={56} y={58} anchor="middle" /><Sym s={l.A} x={214} y={142} /><Sym s={l.H} x={421} y={120} /></g>
+  <g class="sym load halo"><Sym s={l.P} x={128} y={122} anchor="middle" /></g>
+</svg>

@@ -1,0 +1,24 @@
+---
+/** Tsunami that flows over land against a building. Slots: R, z, hm, u, Fd, sea. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 490 240" role="img" aria-label="Sloping ground rises from the sea. Water flows inland and reaches a building; a dashed line shows how high the water runs up.">
+  <Defs />
+  <path d="M20 210 L460 90 V232 H20 Z" fill="#efe6d5" stroke="#14232b" stroke-width="1.8" />
+  <path d="M20 150 Q200 118 292 116 L292 136 L20 210 Z" fill="#dcebf5" stroke="none" stroke-width="0" />
+  <path d="M20 150 Q200 118 292 116" fill="none" stroke="#2f6f8f" stroke-width="2" />
+  <rect x="294" y="60" width="70" height="76" fill="#dfe5e7" stroke="#14232b" stroke-width="2.2" />
+  <path d="M294 98 H364" fill="none" stroke="#14232b" stroke-width="1.4" />
+  <path d="M20 200 H470" fill="none" stroke="#14232b" stroke-width="1.1" stroke-dasharray="6 4" />
+  {l.u && <><line x1="130" y1="152" x2="196" y2="140" stroke="#2f6f8f" stroke-width="2.6" marker-end="url(#ah)" /></>}
+  {l.Fd && <><line x1="236" y1="120" x2="290" y2="120" stroke="#b93a0a" stroke-width="3" marker-end="url(#af)" /></>}
+  {l.hm && <><line x1="284" y1="118" x2="284" y2="137" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.z && <><line x1="330" y1="139" x2="330" y2="199" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.R && <><path d="M368 116 H470" fill="none" stroke="#3a4a52" stroke-width="1" stroke-dasharray="6 4" /><line x1="464" y1="117" x2="464" y2="199" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  <g class="sym halo"><Sym s={l.u} x={160} y={136} anchor="middle" /><Sym s={l.hm} x={274} y={158} anchor="end" /><Sym s={l.z} x={337} y={176} /><Sym s={l.R} x={457} y={164} anchor="end" /></g>
+  <g class="sym load halo"><Sym s={l.Fd} x={258} y={106} anchor="middle" /></g>
+  <g class="note"><text x="70" y="226" text-anchor="middle">sea level</text></g>
+</svg>

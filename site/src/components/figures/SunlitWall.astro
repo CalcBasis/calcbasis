@@ -1,0 +1,27 @@
+---
+/** Wall in the sun with the heat that comes through. Slots: J, to, tz, tn, q. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 450 220" role="img" aria-label="The sun shines on the outer face of a wall. Heat flows through it into a cool room.">
+  <Defs />
+  <circle cx="60" cy="44" r="18" fill="#f2d27a" stroke="#14232b" stroke-width="1.6" />
+  <path d="M84.0 44.0 L92.0 44.0" fill="none" stroke="#c79a2a" stroke-width="1.8" />
+  <path d="M77.0 61.0 L82.6 66.6" fill="none" stroke="#c79a2a" stroke-width="1.8" />
+  <path d="M60.0 68.0 L60.0 76.0" fill="none" stroke="#c79a2a" stroke-width="1.8" />
+  <path d="M43.0 61.0 L37.4 66.6" fill="none" stroke="#c79a2a" stroke-width="1.8" />
+  <path d="M36.0 44.0 L28.0 44.0" fill="none" stroke="#c79a2a" stroke-width="1.8" />
+  <path d="M43.0 27.0 L37.4 21.4" fill="none" stroke="#c79a2a" stroke-width="1.8" />
+  <path d="M60.0 20.0 L60.0 12.0" fill="none" stroke="#c79a2a" stroke-width="1.8" />
+  <path d="M77.0 27.0 L82.6 21.4" fill="none" stroke="#c79a2a" stroke-width="1.8" />
+  <line x1="96" y1="60" x2="196" y2="92" stroke="#c79a2a" stroke-width="2" marker-end="url(#ah)" />
+  <line x1="86" y1="76" x2="196" y2="126" stroke="#c79a2a" stroke-width="2" marker-end="url(#ah)" />
+  <rect x="206" y="24" width="50" height="176" fill="#e6cdb4" stroke="#14232b" stroke-width="2" />
+  <rect x="256" y="24" width="170" height="176" fill="#eef5fa" stroke="none" stroke-width="0" />
+  <path d="M256 24 H426 V200 H256" fill="none" stroke="#14232b" stroke-width="2" />
+  {l.q && <><line x1="262" y1="130" x2="330" y2="130" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /></>}
+  <g class="sym halo"><Sym s={l.J} x={150} y={64} anchor="middle" /><Sym s={l.to} x={84} y={170} anchor="middle" /><Sym s={l.tz} x={193} y={170} anchor="end" /><Sym s={l.tn} x={370} y={90} anchor="middle" /></g>
+  <g class="sym load halo"><Sym s={l.q} x={296} y={120} anchor="middle" /></g>
+</svg>

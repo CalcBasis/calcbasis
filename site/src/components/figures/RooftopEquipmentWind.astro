@@ -1,0 +1,23 @@
+---
+/** Equipment on a roof with the wind force from the side and the lift. Slots: Fh, Fv, e, M, Af, Ar. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 240" role="img" aria-label="A box stands on a roof on two feet. Wind pushes it sideways and lifts it.">
+  <Defs />
+  <rect x="60" y="180" width="330" height="50" fill="#dfe5e7" stroke="#14232b" stroke-width="2" />
+  <line x1="20" y1="70" x2="80" y2="70" stroke="#2f6f8f" stroke-width="1.8" marker-end="url(#ah)" />
+  <line x1="20" y1="100" x2="80" y2="100" stroke="#2f6f8f" stroke-width="1.8" marker-end="url(#ah)" />
+  <line x1="20" y1="130" x2="80" y2="130" stroke="#2f6f8f" stroke-width="1.8" marker-end="url(#ah)" />
+  <rect x="160" y="60" width="120" height="104" fill="#c9d1d4" stroke="#14232b" stroke-width="2.2" />
+  <rect x="172" y="164" width="12" height="16" fill="#ffffff" stroke="#14232b" stroke-width="1.8" />
+  <rect x="256" y="164" width="12" height="16" fill="#ffffff" stroke="#14232b" stroke-width="1.8" />
+  {l.Fh && <><line x1="86" y1="112" x2="156" y2="112" stroke="#b93a0a" stroke-width="3" marker-end="url(#af)" /></>}
+  {l.Fv && <><line x1="220" y1="56" x2="220" y2="14" stroke="#b93a0a" stroke-width="3" marker-end="url(#af)" /></>}
+  {l.e && <><path d="M284 112 H330 M272 180 H330" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="322" y1="113" x2="322" y2="179" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.M && <><path d="M300 202 Q220 226 140 202" fill="none" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /></>}
+  <g class="sym halo"><Sym s={l.e} x={329} y={152} /><Sym s={l.Af} x={172} y={136} /><Sym s={l.Ar} x={240} y={80} /></g>
+  <g class="sym load halo"><Sym s={l.Fh} x={120} y={102} anchor="middle" /><Sym s={l.Fv} x={230} y={30} /><Sym s={l.M} x={132} y={214} anchor="end" /></g>
+</svg>

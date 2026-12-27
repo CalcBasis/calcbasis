@@ -1,0 +1,23 @@
+---
+/** Stream of cool air blown at a work place. Slots: s, d0, ds, v0, vg, t0, tg, tn. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 470 230" role="img" aria-label="A nozzle at the upper left blows a widening stream of air at a standing worker.">
+  <Defs />
+  <path d="M20 80 H90 V140 H20" fill="none" stroke="#14232b" stroke-width="2.6" />
+  <rect x="20" y="82" width="68" height="56" fill="#dcebf5" stroke="none" stroke-width="0" />
+  <path d="M90 82 L350 40 V180 L90 138 Z" fill="#eef5fa" stroke="none" stroke-width="0" />
+  <path d="M90 82 L350 40 M90 138 L350 180" fill="none" stroke="#2f6f8f" stroke-width="1.5" stroke-dasharray="6 4" />
+  <path d="M90 110 H376" fill="none" stroke="#14232b" stroke-width="1" stroke-dasharray="8 4 2 4" />
+  <line x1="94" y1="110" x2="150" y2="110" stroke="#2f6f8f" stroke-width="3" marker-end="url(#ah)" />
+  <line x1="300" y1="110" x2="338" y2="110" stroke="#2f6f8f" stroke-width="2.2" marker-end="url(#ah)" />
+  <circle cx="362" cy="96" r="5" fill="#8fa0a8" stroke="#14232b" stroke-width="1.2" /><path d="M362 102 V118 L357 130 M362 118 L367 130 M354 112 L362 105 L370 112" fill="none" stroke="#14232b" stroke-width="2.2" />
+  <path d="M340 132 H390" fill="none" stroke="#14232b" stroke-width="2" />
+  {l.d0 && <><line x1="66" y1="83" x2="66" y2="137" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.ds && <><path d="M350 40 H424 M350 180 H424" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="416" y1="41" x2="416" y2="179" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.s && <><path d="M90 142 V212 M350 184 V212" fill="none" stroke="#3a4a52" stroke-width="1" /><line x1="91" y1="204" x2="349" y2="204" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  <g class="sym halo"><Sym s={l.v0} x={122} y={100} anchor="middle" /><Sym s={l.vg} x={314} y={100} anchor="middle" /><Sym s={l.d0} x={58} y={116} anchor="end" /><Sym s={l.ds} x={423} y={116} /><Sym s={l.s} x={220} y={198} anchor="middle" /><Sym s={l.t0} x={30} y={70} /><Sym s={l.tg} x={312} y={136} anchor="middle" /><Sym s={l.tn} x={210} y={40} anchor="middle" /></g>
+</svg>

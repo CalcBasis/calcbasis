@@ -1,0 +1,23 @@
+---
+/** Hood above a hot source with the stream that rises into it. Slots: Lz, L, v, Fz, Fh. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 280" role="img" aria-label="A hot body with a widening stream of air above it. A larger hood catches the stream and draws in more air around it.">
+  <Defs />
+  <rect x="180" y="214" width="80" height="40" fill="#d9b3a0" stroke="#14232b" stroke-width="2" />
+  <path d="M160 254 H280" fill="none" stroke="#14232b" stroke-width="2.4" />
+  <path d="M184 212 Q176 150 160 112 H280 Q264 150 256 212 Z" fill="#f8e3da" stroke="none" stroke-width="0" />
+  <path d="M184 212 Q176 150 160 112 M256 212 Q264 150 280 112" fill="none" stroke="#b93a0a" stroke-width="1.6" stroke-dasharray="6 4" />
+  <path d="M100 112 L190 56 V16 M340 112 L250 56 V16" fill="none" stroke="#14232b" stroke-width="2.8" />
+  <line x1="205" y1="200" x2="205" y2="130" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" />
+  <line x1="235" y1="200" x2="235" y2="130" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" />
+  {l.v && <><line x1="118" y1="144" x2="118" y2="108" stroke="#2f6f8f" stroke-width="2.2" marker-end="url(#ah)" /><line x1="322" y1="144" x2="322" y2="108" stroke="#2f6f8f" stroke-width="2.2" marker-end="url(#ah)" /></>}
+  {l.L && <><line x1="220" y1="48" x2="220" y2="10" stroke="#2f6f8f" stroke-width="3" marker-end="url(#ah)" /></>}
+  {l.Fz && <><line x1="161" y1="104" x2="279" y2="104" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  {l.Fh && <></>}
+  <g class="sym halo"><Sym s={l.v} x={118} y={162} anchor="middle" /><Sym s={l.L} x={230} y={32} /><Sym s={l.Fz} x={220} y={97} anchor="middle" /><Sym s={l.Fh} x={346} y={108} /></g>
+  <g class="sym load halo"><Sym s={l.Lz} x={212} y={172} /></g>
+</svg>
