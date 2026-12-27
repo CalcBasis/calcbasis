@@ -3001,7 +3001,7 @@ Every calculation is listed here, including closed-source ones: what it does, it
 | [`mechanical/K-5005`](#mechanicalk-5005) | Overall buckling of a lattice mast, jib or pole | `open` | available | 1.0.0 | 5 |
 | [`mechanical/K-5009`](#mechanicalk-5009) | Tower crane mast: sideways movement at the top | `open` | available | 1.0.0 | 9 |
 | [`mechanical/K-5011`](#mechanicalk-5011) | Tower crane on a cross base with ballast | `open` | available | 1.0.0 | 5 |
-| [`mechanical/K-5012`](#mechanicalk-5012) | Travelling base of a tower crane | `open` | available | 1.0.0 | 5 |
+| [`mechanical/K-5012`](#mechanicalk-5012) | Travelling base of a tower crane | `open` | available | 1.0.1 | 6 |
 | [`mechanical/K-5101`](#mechanicalk-5101) | Tower crane jib on one tie: forces and moments | `open` | available | 1.0.0 | 7 |
 | [`mechanical/K-5102`](#mechanicalk-5102) | Tower crane jib on two ties: forces and moments | `open` | available | 1.0.0 | 5 |
 | [`mechanical/K-5103`](#mechanicalk-5103) | Triangular crane jib: chord and diagonal forces | `open` | available | 1.0.0 | 6 |
@@ -3089,7 +3089,7 @@ Every calculation is listed here, including closed-source ones: what it does, it
 | [`mechanical/K-8007`](#mechanicalk-8007) | Slewing ring of a crane: raceway pressure of a four-point ball bearing | `cloud` | hosted | — | — |
 | [`mechanical/K-8101`](#mechanicalk-8101) | Crane walkway and hand rail (IS 807) | `open` | available | 1.0.0 | 5 |
 | [`mechanical/K-8104`](#mechanicalk-8104) | Festoon cables on a crane: loops and rail | `open` | available | 1.0.0 | 5 |
-| [`mechanical/K-8105`](#mechanicalk-8105) | Rope drum supports: loads as the rope moves along the drum | `open` | available | 1.0.0 | 5 |
+| [`mechanical/K-8105`](#mechanicalk-8105) | Rope drum supports: loads as the rope moves along the drum | `open` | available | 1.0.1 | 6 |
 | [`mechanical/K-8106`](#mechanicalk-8106) | Hook block: crosshead, its pins and side plates | `open` | available | 1.0.0 | 5 |
 | [`mechanical/K-8107`](#mechanicalk-8107) | Container spreader: twistlock forces and end beams | `open` | available | 1.0.0 | 6 |
 | [`mechanical/K-8108`](#mechanicalk-8108) | Lifting beam with magnets: sling and beam forces | `open` | available | 1.0.0 | 6 |
@@ -3956,7 +3956,7 @@ Every calculation is listed here, including closed-source ones: what it does, it
 | [`mechanical/M-7108`](#mechanicalm-7108) | Centrifugal clutch | `open` | available | 1.0.0 | 4 |
 | [`mechanical/M-7109`](#mechanicalm-7109) | Jaw clutch strength | `open` | available | 1.0.0 | 4 |
 | [`mechanical/M-7110`](#mechanicalm-7110) | Roller freewheel clutch | `open` | available | 1.0.0 | 4 |
-| [`mechanical/M-7111`](#mechanicalm-7111) | Electromagnetic clutch: pull, torque and response time | `open` | available | 1.0.0 | 7 |
+| [`mechanical/M-7111`](#mechanicalm-7111) | Electromagnetic clutch: pull, torque and response time | `open` | available | 1.0.1 | 7 |
 | [`mechanical/M-7112`](#mechanicalm-7112) | Clutch release force and travel | `open` | available | 1.0.0 | 6 |
 | [`mechanical/M-7113`](#mechanicalm-7113) | Gearbox synchroniser: force, time and blocking | `open` | available | 1.0.1 | 8 |
 | [`mechanical/M-7114`](#mechanicalm-7114) | Drag torque of an open wet clutch | `open` | available | 1.0.0 | 7 |
@@ -6421,7 +6421,7 @@ Every calculation is listed here, including closed-source ones: what it does, it
 | [`mechanical/Y-7005`](#mechanicaly-7005) | Riser size from modulus and shrinkage volume | `open` | available | 1.0.0 | 5 |
 | [`mechanical/Y-7006`](#mechanicaly-7006) | Tapered sprue: flow, areas and Reynolds number | `open` | available | 1.0.0 | 5 |
 | [`mechanical/Y-7007`](#mechanicaly-7007) | Choke area and gating ratio | `open` | available | 1.0.0 | 6 |
-| [`mechanical/Y-7008`](#mechanicaly-7008) | Pouring time of a sand casting | `open` | available | 1.0.0 | 12 |
+| [`mechanical/Y-7008`](#mechanicaly-7008) | Pouring time of a sand casting | `open` | available | 1.0.1 | 13 |
 | [`mechanical/Y-7009`](#mechanicaly-7009) | Lifting force on the cope and weights needed | `open` | available | 1.0.0 | 5 |
 | [`mechanical/Y-7010`](#mechanicaly-7010) | Buoyancy of a core, core prints and chaplets | `open` | available | 1.0.0 | 5 |
 | [`mechanical/Y-7011`](#mechanicaly-7011) | Pattern size with contraction and machining allowance | `open` | available | 1.0.0 | 6 |
@@ -6659,7 +6659,7 @@ Every calculation is listed here, including closed-source ones: what it does, it
 | [`mechanical/Z-9011`](#mechanicalz-9011) | Stackers and reclaimers: load combinations and allowable stresses | `cloud` | hosted | — | — |
 | [`mechanical/Z-9012`](#mechanicalz-9012) | Stability of stackers and reclaimers: overturning and drifting | `open` | available | 1.0.0 | 6 |
 | [`mechanical/Z-9101`](#mechanicalz-9101) | Bending and deflection of a conveyor stringer | `open` | available | 1.0.0 | 5 |
-| [`mechanical/Z-9102`](#mechanicalz-9102) | Stand of a belt conveyor: posts under load and side wind | `open` | available | 1.0.0 | 6 |
+| [`mechanical/Z-9102`](#mechanicalz-9102) | Stand of a belt conveyor: posts under load and side wind | `open` | available | 1.0.1 | 6 |
 | [`mechanical/Z-9103`](#mechanicalz-9103) | Forces on the head frame or drive frame of a belt conveyor | `open` | available | 1.0.0 | 5 |
 | [`mechanical/Z-9104`](#mechanicalz-9104) | Loads on a conveyor gallery between two trestles | `open` | available | 1.0.0 | 5 |
 | [`mechanical/Z-9106`](#mechanicalz-9106) | Wind speed that lifts or turns over an empty conveyor belt | `open` | available | 1.0.0 | 5 |
@@ -200883,7 +200883,7 @@ Related: `mechanical/K-5001`, `mechanical/K-7002`, `mechanical/K-7013`, `mechani
 
 **Travelling base of a tower crane**
 
-Tier `open` · version 1.0.0 · verified by test cases, open to community checking
+Tier `open` · version 1.0.1 · verified by test cases, open to community checking
 
 Corner and wheel loads of a tower crane that travels on rails, for any direction of the jib, also when one corner lifts, with the worst direction and the bending of the arms to the bogies.
 
@@ -200913,7 +200913,7 @@ When to use: Use this for tower cranes on rails. Turn the jib to the worst direc
 | `corner_other` | kN | Load on the other corner on the side of the jib. |
 | `corner_back` | kN | Load on the corner behind the jib. |
 | `wheel_load` | kN | Largest wheel load. |
-| `worst_corner` | kN | Largest corner load of all directions while all corners stay down. |
+| `worst_corner` | kN | Largest corner load of all directions. Left out if the crane falls over in the direction of worst_angle. |
 | `worst_angle` | deg | Direction of the jib for this load. |
 | `safety` | — | Weight moment over the tower moment, at the narrow side. |
 | `arm_moment` | kN*m | Bending moment of the most loaded arm. |
@@ -200926,7 +200926,7 @@ When to use: Use this for tower cranes on rails. Turn the jib to the worst direc
 - `R_2 = Q/4 + M·cos θ/(2·a) − M·sin θ/(2·b), R_3 = Q/4 − M·cos θ/(2·a) + M·sin θ/(2·b)`
 - `R_4 = Q/4 − M·cos θ/(2·a) − M·sin θ/(2·b)`
 - `R_4 < 0: R_4 = 0, R_2 = Q/2 − M·sin θ/b, R_3 = Q/2 − M·cos θ/a, R_1 = Q − R_2 − R_3`
-- `R_max = Q/4 + (M/2)·√(1/a² + 1/b²), tan θ_w = a/b`
+- `R_max = max(Q/4 + r/2, r), r = M·√(1/a² + 1/b²), tan θ_w = a/b`
 - `F = max(R_i)/n, ν = Q·min(a, b)/(2·M)`
 - `M_c = max(R_i)·c, σ = M_c/W`
 
@@ -200947,12 +200947,13 @@ When to use: Use this for tower cranes on rails. Turn the jib to the worst direc
 
 - Statics of rigid bodies. Status: own_derivation. Balance of forces and moments, derived for this page.
 
-**Verification**: 5 cases (1 boundary, 3 cross_check, 1 reject), in [`validation/mechanical/K-5012.yaml`](validation/mechanical/K-5012.yaml).
+**Verification**: 6 cases (1 boundary, 3 cross_check, 1 hand_calculation, 1 reject), in [`validation/mechanical/K-5012.yaml`](validation/mechanical/K-5012.yaml).
 
 Related: `mechanical/K-5011`, `mechanical/K-7001`, `mechanical/K-3306`, `mechanical/K-7208`
 
 **History**
 
+- 2026-12-27 · 1.0.1 · change · worst_corner counts a corner that lifts, and a warning falls_when_turned says when the crane falls over in another direction. ([#711](https://github.com/CalcBasis/calcbasis/pull/711))
 - 2026-12-25 · 1.0.0 · added · First release. ([#589](https://github.com/CalcBasis/calcbasis/pull/589))
 
 ## mechanical/K-5101
@@ -206536,7 +206537,7 @@ Related: `mechanical/K-8101`, `mechanical/K-1111`, `mechanical/K-3412`
 
 **Rope drum supports: loads as the rope moves along the drum**
 
-Tier `open` · version 1.0.0 · verified by test cases, open to community checking
+Tier `open` · version 1.0.1 · verified by test cases, open to community checking
 
 Largest load on the two supports of a rope drum with one or two ropes while the rope runs from one end to the other, with drum moment, torque and the stress at the foot of the support.
 
@@ -206598,12 +206599,13 @@ When to use: Use this for the bearing blocks and brackets of a hoist drum. With 
 
 - Statics of rigid bodies. Status: own_derivation. Balance of forces and moments, derived for this page.
 
-**Verification**: 5 cases (1 boundary, 3 cross_check, 1 reject), in [`validation/mechanical/K-8105.yaml`](validation/mechanical/K-8105.yaml).
+**Verification**: 6 cases (1 boundary, 3 cross_check, 1 hand_calculation, 1 reject), in [`validation/mechanical/K-8105.yaml`](validation/mechanical/K-8105.yaml).
 
 Related: `mechanical/M-6407`, `mechanical/M-6403`, `mechanical/K-3305`, `mechanical/K-8106`
 
 **History**
 
+- 2026-12-27 · 1.0.1 · correction · With two ropes the drum moment counts every place between first_place and last_place. ([#711](https://github.com/CalcBasis/calcbasis/pull/711))
 - 2026-12-24 · 1.0.0 · added · First release. ([#569](https://github.com/CalcBasis/calcbasis/pull/569))
 
 ## mechanical/K-8106
@@ -252953,7 +252955,7 @@ Related: `mechanical/M-1402`, `mechanical/M-7109`
 
 **Electromagnetic clutch: pull, torque and response time**
 
-Tier `open` · version 1.0.0 · verified by test cases, open to community checking
+Tier `open` · version 1.0.1 · verified by test cases, open to community checking
 
 Magnetic pull of an electromagnetic clutch or brake from ampere turns, gap and pole rings, its torque, the reserve against the return spring and the response time.
 
@@ -252998,8 +253000,8 @@ When to use: Use this for clutches and brakes that a coil pulls shut. The pull f
 | `start_flux_density` | T | Flux density at the smaller pole, open. |
 | `coil_power` | W | Heat of the coil. |
 | `resistance` | ohm | Resistance of the coil. |
-| `inductance` | mH | Inductance at the open gap. |
-| `time_constant` | ms | Time constant of the current. |
+| `inductance` | mH | Inductance at the open gap, before the iron saturates. |
+| `time_constant` | ms | Time constant of the current, before the iron saturates. |
 | `response_time` | ms | Time until the armature starts to move. |
 
 **Formulas**
@@ -253008,7 +253010,7 @@ When to use: Use this for clutches and brakes that a coil pulls shut. The pull f
 - `Φ(g) = min{μ_0·Θ/[(g + g_i)·(1/A_i + 1/A_a)], B_s·min(A_i, A_a)}`
 - `F(g) = Φ²/(2·μ_0)·(1/A_i + 1/A_a), F_c = F(g_c), F_o = F(g_0)`
 - `T = μ·z·(F_c − F_sc)·r_m, r_m = (d_a³ − d_i³)/[3·(d_a² − d_i²)] for each ring`
-- `R = U/I, L = N·Φ(g_0)/I, τ = L/R, P = U·I`
+- `R = U/I, L = N·Φ_0/I with Φ_0 = Φ(g_0) without saturation, τ = L/R, P = U·I`
 - `t_1 = −τ·ln[1 − √(F_s/F_o')] with F_o' = F(g_0) without saturation`
 
 **Assumptions**
@@ -253034,6 +253036,7 @@ Related: `mechanical/M-7101`, `mechanical/M-7104`, `mechanical/M-7208`
 
 **History**
 
+- 2026-12-27 · 1.0.1 · maintenance · The formulas and outputs say that inductance and time constant hold before the iron saturates. ([#711](https://github.com/CalcBasis/calcbasis/pull/711))
 - 2026-12-22 · 1.0.0 · added · First release. ([#499](https://github.com/CalcBasis/calcbasis/pull/499))
 
 ## mechanical/M-7112
@@ -411169,7 +411172,7 @@ Related: `mechanical/Y-7006`, `mechanical/Y-7012`
 
 **Pouring time of a sand casting**
 
-Tier `open` · version 1.0.0 · verified by test cases, open to community checking
+Tier `open` · version 1.0.1 · verified by test cases, open to community checking
 
 Pouring time of a casting from its mass and wall thickness with rules for grey iron, steel, ductile iron in shell moulds, copper alloys and intricate thin castings, and the choke area that gives this time.
 
@@ -411202,6 +411205,7 @@ When to use: The source also names usual times for cast iron: 6 to 10 s for 20 k
 - `Grey iron above 450 kg: t = (L_f/40)·(1.236 + T/16.65)·∛W`
 - `Steel: t = (2.4335 − 0.3953·log₁₀W)·√W`
 - `Shell moulded ductile iron: t = k·√W; other rules: t = k·∛W`
+- `Intricate castings above 450 kg: t = k·∛(W·T)`
 - `A_c = W/(ρ·t·C·√(2·g·H))`
 
 **Assumptions**
@@ -411218,13 +411222,15 @@ When to use: The source also names usual times for cast iron: 6 to 10 s for 20 k
 **Methods and sources**
 
 - Lecture notes on casting: gating system design (Veer Surendra Sai University of Technology, Burla, 2015). Status: method_cited. Read on the page itself. The choke area is printed with 1 over the root, where the mass over the root is meant. The notes carry no date; the year is that of the file. <https://www.vssut.ac.in/lecture_notes/lecture1429093331.pdf>
+- Gating system design (Sanfoundry). Status: cite_only. Rule for intricate castings above 450 kg with the wall thickness under the root, and its factors. The lecture notes leave the thickness out and print 1.4 for walls of 20 to 40 mm. With the thickness the rule joins that for lighter castings. <https://www.sanfoundry.com/gating-system-design/>
 
-**Verification**: 12 cases (2 boundary, 1 cross_check, 6 hand_calculation, 3 reject), in [`validation/mechanical/Y-7008.yaml`](validation/mechanical/Y-7008.yaml).
+**Verification**: 13 cases (2 boundary, 1 cross_check, 7 hand_calculation, 3 reject), in [`validation/mechanical/Y-7008.yaml`](validation/mechanical/Y-7008.yaml).
 
 Related: `mechanical/Y-7006`, `mechanical/Y-7007`, `mechanical/Y-7012`, `mechanical/Y-7001`
 
 **History**
 
+- 2026-12-27 · 1.0.1 · correction · Intricate castings above 450 kg use the cube root of mass times wall thickness. ([#711](https://github.com/CalcBasis/calcbasis/pull/711))
 - 2026-12-26 · 1.0.0 · added · First release. ([#666](https://github.com/CalcBasis/calcbasis/pull/666))
 
 ## mechanical/Y-7009
@@ -426116,7 +426122,7 @@ Related: `mechanical/Z-9104`, `mechanical/Z-9103`, `mechanical/Z-4001`, `mechani
 
 **Stand of a belt conveyor: posts under load and side wind**
 
-Tier `open` · version 1.0.0 · verified by test cases, open to community checking
+Tier `open` · version 1.0.1 · verified by test cases, open to community checking
 
 Load of both posts of a conveyor stand from the vertical load and side wind, lifting of the windward post, the bending of unbraced posts with the effect of sway, stress, buckling load and the force in a brace.
 
@@ -426158,9 +426164,9 @@ When to use: The Indian code asks to count belt, load, idlers, stringers, decks,
 
 **Formulas**
 
-- `N_1,2 = (V + g·m_S/1000)/2 ± W·h_W/b`
+- `N_1,2 = (V + g·m_S/1000)/2 ± W·h_W/b if braced, ± W·(h_W − h)/b if swaying`
 - `L_k = h if braced, 2·h if swaying; N_E = 10·π²·E·I/(1000·L_k²)`
-- `M = W·h_W/2·k_s, k_s = 1/(1 − (N_1 + N_2)/(2·N_E))`
+- `M = W·h/2·k_s (swaying: the feet hold the rest of the wind moment), k_s = 1/(1 − (N_1 + N_2)/(2·N_E))`
 - `σ = 10·N_1/A + 1000·M/W_y, D = W·√(b² + h²)/b`
 
 **Assumptions**
@@ -426184,6 +426190,7 @@ Related: `mechanical/Z-9101`, `mechanical/Z-9103`, `mechanical/Z-9104`, `mechani
 
 **History**
 
+- 2026-12-27 · 1.0.1 · maintenance · The formulas show the post loads and the foot moment of a swaying stand as they are calculated. ([#711](https://github.com/CalcBasis/calcbasis/pull/711))
 - 2026-12-26 · 1.0.0 · added · First release. ([#645](https://github.com/CalcBasis/calcbasis/pull/645))
 
 ## mechanical/Z-9103

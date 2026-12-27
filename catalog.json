@@ -882844,7 +882844,7 @@
     {
       "id": "mechanical/K-5012",
       "name": "Travelling base of a tower crane",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "tier": "open",
       "availability": "available",
       "summary": "Corner and wheel loads of a tower crane that travels on rails, for any direction of the jib, also when one corner lifts, with the worst direction and the bending of the arms to the bogies.",
@@ -883035,7 +883035,7 @@
         },
         {
           "name": "worst_corner",
-          "description": "Largest corner load of all directions while all corners stay down.",
+          "description": "Largest corner load of all directions. Left out if the crane falls over in the direction of worst_angle.",
           "unit": "kN",
           "symbol": "R_max",
           "symbol_latex": "R_{max}"
@@ -883092,8 +883092,8 @@
           "latex": "\\begin{aligned} R_4 < 0: \\quad R_4 &= 0, \\quad R_2 = \\frac{Q}{2} - \\frac{M \\sin \\theta}{b} \\\\ R_3 &= \\frac{Q}{2} - \\frac{M \\cos \\theta}{a}, \\quad R_1 = Q - R_2 - R_3 \\end{aligned}"
         },
         {
-          "text": "R_max = Q/4 + (M/2)·√(1/a² + 1/b²), tan θ_w = a/b",
-          "latex": "R_{max} = \\frac{Q}{4} + \\frac{M}{2} \\sqrt{\\frac{1}{a^2} + \\frac{1}{b^2}}, \\quad \\tan \\theta_w = \\frac{a}{b}"
+          "text": "R_max = max(Q/4 + r/2, r), r = M·√(1/a² + 1/b²), tan θ_w = a/b",
+          "latex": "R_{max} = \\max\\left( \\frac{Q}{4} + \\frac{r}{2},\\, r \\right), \\quad r = M \\sqrt{\\frac{1}{a^2} + \\frac{1}{b^2}}, \\quad \\tan \\theta_w = \\frac{a}{b}"
         },
         {
           "text": "F = max(R_i)/n, ν = Q·min(a, b)/(2·M)",
@@ -883130,13 +883130,14 @@
         "mechanical/K-7208"
       ],
       "available_versions": [
-        "1.0.0"
+        "1.0.1"
       ],
       "verification": {
-        "cases": 5,
+        "cases": 6,
         "by_kind": {
           "boundary": 1,
           "cross_check": 3,
+          "hand_calculation": 1,
           "reject": 1
         },
         "file": "validation/mechanical/K-5012.yaml"
@@ -883157,8 +883158,24 @@
       "group": "crane-towers",
       "slug": "k-5012-travelling-tower-base",
       "guidance": "Use this for tower cranes on rails. Turn the jib to the worst direction that the page gives, which points to a corner when the base is square. Add ballast until every corner stays on its rail at work. Use the moment out of service as well, because then the wind can pull the other way. The wheel load goes on to the rail and to its foundation.",
-      "updated": "2026-12-25",
+      "updated": "2026-12-27",
       "changes": [
+        {
+          "version": "1.0.1",
+          "date": "2026-12-27",
+          "kind": "change",
+          "summary": "worst_corner counts a corner that lifts, and a warning falls_when_turned says when the crane falls over in another direction.",
+          "reason": "worst_corner held only while all corners stay down, as its description said. Once one lifts, the corner below the jib carries more, and the value could be lower than corner_front in the same result.",
+          "effect_on_results": "worst_corner only, when a corner lifts in the worst direction: it is higher (first case with three corners: 480 kN becomes 538 kN). If the crane falls over in that direction, the value is left out. The loads for the given jib_angle are unchanged. New warning falls_when_turned.",
+          "reported_by": "AI agent via report_issue (#703)",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 711,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/711"
+            }
+          ]
+        },
         {
           "version": "1.0.0",
           "date": "2026-12-25",
@@ -888890,8 +888907,19 @@
       "group": "crane-towers",
       "slug": "k-5211-climbing-cage-strength",
       "guidance": "Use this before a tower crane climbs, or to check a repaired crossbeam or step. First bring the offset of the lifted parts close to the balance offset with K-5210. Then look at the step and its weld, because one step carries half of the crane top. It is part of the hosted service.",
-      "updated": "2026-12-25",
+      "updated": "2026-12-27",
       "changes": [
+        {
+          "version": "1.0.1",
+          "date": "2026-12-27",
+          "kind": "correction",
+          "summary": "leg_force counts the moment in both directions.",
+          "reason": "A moment towards the other side (M below 0) was left out of the largest force in a cage leg.",
+          "effect_on_results": "leg_force, leg_stress and use_leg, and utilization if the leg governs, only if M = G·e + M_0 + W·z_w is below 0: they were too low (450 kN, 2 m between the legs, M = -130 kN·m: 112.5 kN instead of 145 kN). With M of 0 or more nothing changes.",
+          "erratum": "E-0032",
+          "reported_by": "AI agent via report_issue (#702)",
+          "references": []
+        },
         {
           "version": "1.0.0",
           "date": "2026-12-25",
@@ -908849,7 +908877,7 @@
     {
       "id": "mechanical/K-8105",
       "name": "Rope drum supports: loads as the rope moves along the drum",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "tier": "open",
       "availability": "available",
       "summary": "Largest load on the two supports of a rope drum with one or two ropes while the rope runs from one end to the other, with drum moment, torque and the stress at the foot of the support.",
@@ -909159,13 +909187,14 @@
         "mechanical/K-8106"
       ],
       "available_versions": [
-        "1.0.0"
+        "1.0.1"
       ],
       "verification": {
-        "cases": 5,
+        "cases": 6,
         "by_kind": {
           "boundary": 1,
           "cross_check": 3,
+          "hand_calculation": 1,
           "reject": 1
         },
         "file": "validation/mechanical/K-8105.yaml"
@@ -909184,8 +909213,25 @@
       "group": "crane-members",
       "slug": "k-8105-drum-support-loads",
       "guidance": "Use this for the bearing blocks and brackets of a hoist drum. With one rope the load wanders from one support to the other, so each support must carry almost the full pull. With two ropes both supports always carry one full pull each. A rope that leaves the drum at an angle pushes the support sideways, and a tall support then bends at its foot.",
-      "updated": "2026-12-24",
+      "updated": "2026-12-27",
       "changes": [
+        {
+          "version": "1.0.1",
+          "date": "2026-12-27",
+          "kind": "correction",
+          "summary": "With two ropes the drum moment counts every place between first_place and last_place.",
+          "reason": "For two ropes only the ends of the way were compared, not the middle of the drum between them.",
+          "effect_on_results": "drum_moment only, for two ropes whose way passes the middle of the drum: it was too low (80 kN, 0.4 m to 2 m on 2.4 m: 32 kN·m instead of 96 kN·m). One rope, two ropes that stay on their halves, and the support forces are unchanged.",
+          "erratum": "E-0030",
+          "reported_by": "AI agent via report_issue (#700)",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 711,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/711"
+            }
+          ]
+        },
         {
           "version": "1.0.0",
           "date": "2026-12-24",
@@ -1106853,7 +1106899,7 @@
     {
       "id": "mechanical/M-7111",
       "name": "Electromagnetic clutch: pull, torque and response time",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "tier": "open",
       "availability": "available",
       "summary": "Magnetic pull of an electromagnetic clutch or brake from ampere turns, gap and pole rings, its torque, the reserve against the return spring and the response time.",
@@ -1107239,14 +1107285,14 @@
         },
         {
           "name": "inductance",
-          "description": "Inductance at the open gap.",
+          "description": "Inductance at the open gap, before the iron saturates.",
           "unit": "mH",
           "symbol": "L",
           "symbol_latex": "L"
         },
         {
           "name": "time_constant",
-          "description": "Time constant of the current.",
+          "description": "Time constant of the current, before the iron saturates.",
           "unit": "ms",
           "symbol": "τ",
           "symbol_latex": "\\tau"
@@ -1107278,8 +1107324,8 @@
           "latex": "T = \\mu z (F_c - F_{sc}) r_m, \\quad r_m = \\frac{d_a^3 - d_i^3}{3 (d_a^2 - d_i^2)} \\text{ for each ring}"
         },
         {
-          "text": "R = U/I, L = N·Φ(g_0)/I, τ = L/R, P = U·I",
-          "latex": "R = \\frac{U}{I}, \\quad L = \\frac{N \\Phi(g_0)}{I}, \\quad \\tau = \\frac{L}{R}, \\quad P = U I"
+          "text": "R = U/I, L = N·Φ_0/I with Φ_0 = Φ(g_0) without saturation, τ = L/R, P = U·I",
+          "latex": "R = \\frac{U}{I}, \\quad L = \\frac{N \\Phi_0}{I}, \\quad \\tau = \\frac{L}{R}, \\quad P = U I"
         },
         {
           "text": "t_1 = −τ·ln[1 − √(F_s/F_o')] with F_o' = F(g_0) without saturation",
@@ -1107315,7 +1107361,7 @@
         "mechanical/M-7208"
       ],
       "available_versions": [
-        "1.0.0"
+        "1.0.1"
       ],
       "verification": {
         "cases": 7,
@@ -1107345,8 +1107391,24 @@
       "group": "clutches-brakes",
       "slug": "m-7111-electromagnetic-clutch",
       "guidance": "Use this for clutches and brakes that a coil pulls shut. The pull falls steeply with the gap: a worn clutch may hold well once it is closed, but no longer closes by itself. So check the pull at the open gap against the return spring. If the iron is saturated, more current only heats the coil. A higher voltage with a resistor makes the clutch faster.",
-      "updated": "2026-12-22",
+      "updated": "2026-12-27",
       "changes": [
+        {
+          "version": "1.0.1",
+          "date": "2026-12-27",
+          "kind": "maintenance",
+          "summary": "The formulas and outputs say that inductance and time constant hold before the iron saturates.",
+          "reason": "The formula for L used the symbol of the flux that is limited by saturation. The armature starts to move while the iron is still unsaturated, so the unlimited flux is the right one for the response time.",
+          "effect_on_results": "None.",
+          "reported_by": "AI agent via report_issue (#704)",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 711,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/711"
+            }
+          ]
+        },
         {
           "version": "1.0.0",
           "date": "2026-12-22",
@@ -1811994,7 +1812056,7 @@
     {
       "id": "mechanical/Y-7008",
       "name": "Pouring time of a sand casting",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "tier": "open",
       "availability": "available",
       "summary": "Pouring time of a casting from its mass and wall thickness with rules for grey iron, steel, ductile iron in shell moulds, copper alloys and intricate thin castings, and the choke area that gives this time.",
@@ -1812167,6 +1812229,10 @@
           "latex": "t = k \\sqrt{W} \\quad \\text{or} \\quad t = k \\sqrt[3]{W}"
         },
         {
+          "text": "Intricate castings above 450 kg: t = k·∛(W·T)",
+          "latex": "t = k \\sqrt[3]{W T} \\quad \\text{(intricate, above 450 kg)}"
+        },
+        {
           "text": "A_c = W/(ρ·t·C·√(2·g·H))",
           "latex": "A_c = \\frac{W}{\\rho t C \\sqrt{2 g H}}"
         }
@@ -1812190,6 +1812256,14 @@
           "section": "Pouring time and choke area, pages 18 and 19",
           "url": "https://www.vssut.ac.in/lecture_notes/lecture1429093331.pdf",
           "note": "Read on the page itself. The choke area is printed with 1 over the root, where the mass over the root is meant. The notes carry no date; the year is that of the file."
+        },
+        {
+          "title": "Gating system design",
+          "license_status": "cite_only",
+          "publisher": "Sanfoundry",
+          "section": "Pouring time, castings above 450 kg and up to 1000 kg",
+          "url": "https://www.sanfoundry.com/gating-system-design/",
+          "note": "Rule for intricate castings above 450 kg with the wall thickness under the root, and its factors. The lecture notes leave the thickness out and print 1.4 for walls of 20 to 40 mm. With the thickness the rule joins that for lighter castings."
         }
       ],
       "related": [
@@ -1812199,14 +1812273,14 @@
         "mechanical/Y-7001"
       ],
       "available_versions": [
-        "1.0.0"
+        "1.0.1"
       ],
       "verification": {
-        "cases": 12,
+        "cases": 13,
         "by_kind": {
           "boundary": 2,
           "cross_check": 1,
-          "hand_calculation": 6,
+          "hand_calculation": 7,
           "reject": 3
         },
         "file": "validation/mechanical/Y-7008.yaml"
@@ -1812231,8 +1812305,25 @@
       "group": "sand-casting",
       "slug": "y-7008-pouring-time",
       "guidance": "The source also names usual times for cast iron: 6 to 10 s for 20 kg and 15 to 30 s for 100 kg. Check your result against them, then size sprue, runner and gates with Y-7007.",
-      "updated": "2026-12-26",
+      "updated": "2026-12-27",
       "changes": [
+        {
+          "version": "1.0.1",
+          "date": "2026-12-27",
+          "kind": "correction",
+          "summary": "Intricate castings above 450 kg use the cube root of mass times wall thickness.",
+          "reason": "The lecture notes used as the source leave the thickness out of this rule and print 1.4 instead of 1.5 for walls of 20 to 40 mm. Other sources have both, and only with the thickness does the rule join the one for lighter castings at 450 kg.",
+          "effect_on_results": "Rule thin_intricate above 450 kg only: pouring_time was too short, pour_rate and choke_area too large (600 kg, 15 mm: 11.4 s instead of 28.1 s). All other rules are unchanged.",
+          "erratum": "E-0031",
+          "reported_by": "AI agent via report_issue (#706)",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 711,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/711"
+            }
+          ]
+        },
         {
           "version": "1.0.0",
           "date": "2026-12-26",
@@ -1877567,7 +1877658,7 @@
     {
       "id": "mechanical/Z-9102",
       "name": "Stand of a belt conveyor: posts under load and side wind",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "tier": "open",
       "availability": "available",
       "summary": "Load of both posts of a conveyor stand from the vertical load and side wind, lifting of the windward post, the bending of unbraced posts with the effect of sway, stress, buckling load and the force in a brace.",
@@ -1877849,16 +1877940,16 @@
       "intermediates": [],
       "formulas": [
         {
-          "text": "N_1,2 = (V + g·m_S/1000)/2 ± W·h_W/b",
-          "latex": "N_{1,2} = \\frac{V + g\\, m_S / 1000}{2} \\pm \\frac{W h_W}{b}"
+          "text": "N_1,2 = (V + g·m_S/1000)/2 ± W·h_W/b if braced, ± W·(h_W − h)/b if swaying",
+          "latex": "N_{1,2} = \\frac{V + g\\, m_S / 1000}{2} \\pm \\frac{W h_W}{b}\\ \\text{(braced)}, \\quad \\pm \\frac{W (h_W - h)}{b}\\ \\text{(swaying)}"
         },
         {
           "text": "L_k = h if braced, 2·h if swaying; N_E = 10·π²·E·I/(1000·L_k²)",
           "latex": "L_k = h\\ \\text{or}\\ 2 h, \\quad N_E = \\frac{\\pi^2 E I}{100\\, L_k^2}"
         },
         {
-          "text": "M = W·h_W/2·k_s, k_s = 1/(1 − (N_1 + N_2)/(2·N_E))",
-          "latex": "M = \\frac{W h_W}{2}\\, k_s, \\quad k_s = \\frac{1}{1 - \\dfrac{N_1 + N_2}{2 N_E}}"
+          "text": "M = W·h/2·k_s (swaying: the feet hold the rest of the wind moment), k_s = 1/(1 − (N_1 + N_2)/(2·N_E))",
+          "latex": "M = \\frac{W h}{2}\\, k_s, \\quad k_s = \\frac{1}{1 - \\dfrac{N_1 + N_2}{2 N_E}}"
         },
         {
           "text": "σ = 10·N_1/A + 1000·M/W_y, D = W·√(b² + h²)/b",
@@ -1877898,7 +1877989,7 @@
         "mechanical/Z-9106"
       ],
       "available_versions": [
-        "1.0.0"
+        "1.0.1"
       ],
       "verification": {
         "cases": 6,
@@ -1877930,8 +1878021,24 @@
       "group": "conveyor-structures",
       "slug": "z-9102-conveyor-stand-post-strength",
       "guidance": "The Indian code asks to count belt, load, idlers, stringers, decks, the stand itself and its cables. High stands should be braced: a swaying post has only a quarter of the buckling load.",
-      "updated": "2026-12-26",
+      "updated": "2026-12-27",
       "changes": [
+        {
+          "version": "1.0.1",
+          "date": "2026-12-27",
+          "kind": "maintenance",
+          "summary": "The formulas show the post loads and the foot moment of a swaying stand as they are calculated.",
+          "reason": "They showed W·h_W/b for both kinds of stand. In a swaying stand the fixed feet hold W·h, and only the part from the wind force above the posts, W·(h_W − h), loads them along their axis.",
+          "effect_on_results": "None.",
+          "reported_by": "AI agent via report_issue (#701)",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 711,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/711"
+            }
+          ]
+        },
         {
           "version": "1.0.0",
           "date": "2026-12-26",
