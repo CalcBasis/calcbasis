@@ -9,7 +9,7 @@ import { errata, type LoggedErratum } from './catalog';
 export const CAUSES = {
   formula: { label: 'Formula', meaning: 'An equation, or the way its parts are combined, was wrong or too simple.' },
   value: { label: 'Coefficient or table value', meaning: 'A number did not match the source, or was applied to the wrong material, curve or class.' },
-  case: { label: 'Case not covered', meaning: 'The method was right, but one load direction, position, shape or zero value was not handled.' },
+  case: { label: 'Case not covered', meaning: 'The method was right, but one load direction, position, shape, material or zero value was not handled.' },
   input_check: { label: 'Missing input check', meaning: 'An input that should be refused, such as a fraction for a count, was accepted.' },
   unit: { label: 'Unit conversion', meaning: 'A value was left in another unit than the one stated or needed.' },
   edition: { label: 'Outdated source', meaning: 'The values came from a withdrawn edition of the standard.' },
