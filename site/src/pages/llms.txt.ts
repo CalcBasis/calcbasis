@@ -42,6 +42,7 @@ ${connect}## Links
 - [Calculations](https://calcbasis.com/calculations/): every calculation, with a page per calculation (closed-source ones are described read-only)
 - [catalog.json](https://github.com/CalcBasis/calcbasis/blob/main/catalog.json): machine-readable list of every calculation with its inputs, outputs, units, limits and sources
 - [Errata](https://calcbasis.com/errata/): confirmed errors and fixes
+- [Errata as JSON](https://calcbasis.com/errata.json): every erratum with its cause, affected versions and effect on results
 - [Changelog](https://calcbasis.com/changelog/): every change to a calculation, with the reason and the issue or pull request behind it
 - [Engineering notes](https://calcbasis.com/notes/): worked comparisons between design codes and how calculations are verified
 - [Code comparisons](https://calcbasis.com/compare/): the same design task worked to several codes, with the results side by side

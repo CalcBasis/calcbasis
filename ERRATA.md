@@ -8,6 +8,8 @@ Each erratum also appears as a `correction` entry in the calculation's change hi
 A result computed with an affected version can be identified by the calculation version and
 `result_hash` it carries.
 
+The same log for programs: <https://calcbasis.com/errata.json>, and as a feed: <https://calcbasis.com/errata/rss.xml>.
+
 | Erratum | Date | Calculation | Affected versions | Fixed in | Description | Effect on results | Reported by |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | E-0035 | 2026-12-27 | mechanical/M-4017 | 1.0.0 | 1.0.1 | The annex reduces the values for these gears subject to the range of 10 to 25 or 40 µm. The page applied the lower limit before the reduction. | crowning, and end_relief of stiff or corrected gears, only for precision = high_speed_precision and a rule value below 15.4 µm: they were as low as 6.5 µm and are now 10 µm. The warning crowning_limited follows the final value. | AI agent auditing the hosted service |
@@ -47,7 +49,8 @@ A result computed with an affected version can be identified by the calculation 
 | E-0001 | 2026-12-15 | mechanical/W-23 | 1.0.0 | 1.1.0 | The table was entered from memory. Unwelded rolled material (IIW detail 111) was given S-N slope 3; it is 5. The class 125 for automatic longitudinal welds was described as covering fillet welds; an automatic longitudinal fillet weld (detail 322) and an as-welded longitudinal butt weld (detail 313) are FAT 112. | `base_metal_rolled`: slope 5 instead of 3, FAT unchanged. Automatic longitudinal fillet weld: FAT 112 instead of 125, about 28 % shorter calculated life. Other classes unchanged. | Found in our own review against IIW-1823-07 |
 
 <!--
-Template for a new entry (add it above the previous newest entry and remove the placeholder row):
+Template for a new entry (add it above the previous newest entry and remove the placeholder row).
+Also add its root cause to site/src/data/errata-causes.json; the site build fails without it.
 
 | E-0001 | YYYY-MM-DD | mechanical/B-00 | 1.0.0–1.0.2 | 1.0.3 | What was wrong. | Size and direction of the error, and for which inputs. | @reporter (#issue) |
 -->
