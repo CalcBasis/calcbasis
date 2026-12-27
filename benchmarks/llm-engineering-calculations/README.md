@@ -41,10 +41,33 @@ uv run python score.py                     # grades runs/ and writes results.jso
 
 The CalcBasis tools run on your machine, at the version you checked out.
 
-## Trial run
+## Trial runs
 
-There are no published results yet. One trial has been made, on 2026-12-27 with version 1.0.0: Claude Opus and Claude
-Sonnet as subagents of Claude Code on a subscription, one attempt per task.
+One attempt per task, so these are trials and not final results. All were made on 2026-12-27.
+
+### Small models over OpenRouter, version 1.1.0
+
+Raw replies are in `runs/`, every verdict and interval in `results.json`. The whole trial cost 0.29 USD.
+
+| Model | Numeric correct, alone | with CalcBasis | Silent failures, alone | with CalcBasis |
+|---|---|---|---|---|
+| deepseek/deepseek-v4.1-flash | 28 of 30 | 30 of 30 | 1 of 10 | 1 of 10 |
+| openai/gpt-6-luna | 29 of 30 | 29 of 30 | 0 of 10 | 0 of 10 |
+| qwen/qwen4-35b-a3b | 24 of 30 | 29 of 30 | 5 of 10 | 4 of 10 |
+| z-ai/glm-5.3-flash | 26 of 30 | 28 of 30 | 2 of 10 | 1 of 10 |
+| All four | 107 of 120 | 116 of 120 | 8 of 40 | 7 of 40 |
+
+- With one attempt and 30 tasks, the 95 % intervals of the two modes overlap for every single model.
+- **The tools hardly helped with refusals.** Qwen twice got an `out_of_scope` refusal from the engine (X03, X05) and
+  then gave a number from its own formula. In X01 all four models used calculation W-10, which returns a resistance per
+  unit length without a warning about the minimum weld length; only GPT-6 Luna noticed the limit by itself.
+- None of the four numeric misses with CalcBasis is a wrong engine result. Qwen chose the wrong buckling curve as an
+  input (N11), GPT-6 Luna did not run the calculation it had found (N30), and two GLM replies were cut off.
+- Five replies hit the limit of 16,000 output tokens and count as `no_answer`: two without the tools and three with them.
+
+### Claude over a subscription, version 1.0.0
+
+Opus and Sonnet ran as subagents of Claude Code.
 
 | Model | Mode | Numeric tasks correct | Refusal tasks refused |
 |---|---|---|---|
@@ -60,7 +83,7 @@ Sonnet as subagents of Claude Code on a subscription, one attempt per task.
 - In the tool mode Opus called the tools in only one of its four batches and worked the rest out by itself. Its row
   therefore says little about the tools.
 - The complete replies were not saved as files, so this trial cannot be graded again. It is a check of the method and
-  not a result to quote. `results.json` appears only once there are runs with raw replies.
+  not a result to quote, and it is not in `results.json`.
 
 ## Two kinds of access
 
