@@ -119,7 +119,7 @@ register(
     Calculation(
         id=CALC_ID,
         name="Stiffener of a built-up steel blast door, acting with the door plate",
-        version="1.0.1",
+        version="1.0.2",
         summary="Section values, peak movement, end rotation, support shear and weld shear flow of a flat bar, angle or tee that is welded to the plate of a blast door, under a triangular blast pulse.",
         keywords=(
             "built-up blast door stiffener",
@@ -262,6 +262,7 @@ register(
         limitations=(
             "The pressure jumps to its peak and falls in a straight line. A long gas pressure after it needs a step-by-step analysis.",
             "An angle has no axis of symmetry, so it also wants to move sideways. The plate prevents this only at the weld.",
+            "The run with (S + Z)/2 comes first. The plastic moment is used only if the ductility is above 3 with both moments, so near 3 the lower moment stays.",
             "In the rebound, the free edge or the outer flange is in compression. Check it for buckling sideways.",
             "Check the plate between the stiffeners with G-7691.",
             "The example of the manual takes the static load for the support shear. Here the load at the peak movement is used, which is higher.",

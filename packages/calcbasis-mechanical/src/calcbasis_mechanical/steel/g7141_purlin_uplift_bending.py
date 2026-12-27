@@ -68,7 +68,7 @@ register(
     Calculation(
         id=CALC_ID,
         name="C- and Z-purlins under uplift with the roof panel on the tension flange (AISI S100)",
-        version="1.0.0",
+        version="1.0.1",
         summary=(
             "Bending strength of a cold-formed C- or Z-purlin or girt whose tension flange is fastened to the panel and whose "
             "compression flange is free, as under wind suction: the R factor with its limits and the effect of the insulation."
@@ -159,7 +159,7 @@ register(
         outputs=(
             Output("available_strength", "Available bending strength.", "kN*m", "M_a"),
             Output("nominal_strength", "Nominal bending strength.", "kN*m", "M_n"),
-            Output("reduction", "Reduction with the insulation.", "1", "R·r"),
+            Output("reduction", "Whole factor R·r on the strength, panel and insulation together.", "1", "R·r"),
             Output("utilisation", "Moment over available strength.", "1", "M/M_a"),
             Output("panel_factor", "Reduction factor of the panel.", "1", "R", intermediate=True),
             Output("insulation_factor", "Factor of the insulation.", "1", "r", intermediate=True),

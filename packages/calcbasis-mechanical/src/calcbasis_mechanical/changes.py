@@ -3976,6 +3976,16 @@ CATALOG_CHANGES = {
     ],
     "mechanical/A-1402": [
         {"version": "1.0.0", "date": "2026-12-23", "kind": "added", "summary": "First release.", "pr": 544},
+        {
+            "version": "1.0.1",
+            "date": "2026-12-27",
+            "kind": "maintenance",
+            "summary": "The shear centre of channels with lips is described: it is measured from the web, as without lips.",
+            "reason": "A reader took it as measured from the centroid.",
+            "effect_on_results": "None. Only the text changed.",
+            "pr": 732,
+            "reported_by": "AI agent auditing the hosted service",
+        },
     ],
     "mechanical/A-1404": [
         {"version": "1.0.0", "date": "2026-12-23", "kind": "added", "summary": "First release.", "pr": 554},
@@ -4000,6 +4010,16 @@ CATALOG_CHANGES = {
     ],
     "mechanical/A-1507": [
         {"version": "1.0.0", "date": "2026-12-23", "kind": "added", "summary": "First release.", "pr": 554},
+        {
+            "version": "1.0.1",
+            "date": "2026-12-27",
+            "kind": "maintenance",
+            "summary": "A limitation that was shown as single letters is a sentence again.",
+            "reason": "The sentence was split into its letters.",
+            "effect_on_results": "None. Only the text changed.",
+            "pr": 732,
+            "reported_by": "AI agent auditing the hosted service",
+        },
     ],
     "mechanical/A-1601": [
         {"version": "1.0.0", "date": "2026-12-23", "kind": "added", "summary": "First release.", "pr": 533},
@@ -4036,6 +4056,16 @@ CATALOG_CHANGES = {
     ],
     "mechanical/A-1612": [
         {"version": "1.0.0", "date": "2026-12-23", "kind": "added", "summary": "First release.", "pr": 554},
+        {
+            "version": "1.0.1",
+            "date": "2026-12-27",
+            "kind": "maintenance",
+            "summary": "The limitations say which thickness ratios the figures cover.",
+            "reason": "The page refused other ratios without saying so beforehand.",
+            "effect_on_results": "None. Only the text changed.",
+            "pr": 732,
+            "reported_by": "AI agent auditing the hosted service",
+        },
     ],
     "mechanical/A-1614": [
         {"version": "1.0.0", "date": "2026-12-23", "kind": "added", "summary": "First release.", "pr": 554},
@@ -4423,6 +4453,16 @@ CATALOG_CHANGES = {
     ],
     "mechanical/A-5303": [
         {"version": "1.0.0", "date": "2026-12-23", "kind": "added", "summary": "First release.", "pr": 554},
+        {
+            "version": "1.0.1",
+            "date": "2026-12-27",
+            "kind": "maintenance",
+            "summary": "A limitation that was shown as single letters is a sentence again.",
+            "reason": "The sentence was split into its letters.",
+            "effect_on_results": "None. Only the text changed.",
+            "pr": 732,
+            "reported_by": "AI agent auditing the hosted service",
+        },
     ],
     "mechanical/A-5304": [
         {"version": "1.0.0", "date": "2026-12-23", "kind": "added", "summary": "First release.", "pr": 554},
@@ -4830,6 +4870,16 @@ CATALOG_CHANGES = {
     ],
     "mechanical/A-9206": [
         {"version": "1.0.0", "date": "2026-12-24", "kind": "added", "summary": "First release.", "pr": 554},
+        {
+            "version": "1.0.1",
+            "date": "2026-12-27",
+            "kind": "maintenance",
+            "summary": "The limitations say that the term √(1/ω) is added to the critical shear stress.",
+            "reason": "Only A-9203, which has the same formula, said so.",
+            "effect_on_results": "None. Only the text changed.",
+            "pr": 732,
+            "reported_by": "AI agent auditing the hosted service",
+        },
     ],
     "mechanical/A-9208": [
         {"version": "1.0.0", "date": "2026-12-24", "kind": "added", "summary": "First release.", "pr": 554},
@@ -15639,6 +15689,16 @@ CATALOG_CHANGES = {
     ],
     "mechanical/G-7403": [
         {"version": "1.0.0", "date": "2026-12-20", "kind": "added", "summary": "First release.", "pr": 381},
+        {
+            "version": "2.0.0",
+            "date": "2026-12-27",
+            "kind": "change",
+            "summary": "Uses the buckling curves of amendment A2 of 2020. The input column_type has the new member types, and steel_group tells ferritic from the other stainless steels.",
+            "reason": "Amendment A2 replaced table 5.3 because the curves of 2006 were too optimistic for cold-formed hollow and open sections and for torsional-flexural buckling.",
+            "effect_on_results": "Resistances of cold-formed and hollow columns and for torsional or torsional-flexural buckling are lower than before in most cases (cold-formed channel, slenderness 1.11: 69.5 kN instead of 86.2 kN). Rolled or welded sections in flexural buckling and lateral-torsional buckling are unchanged. The old values of column_type are not accepted.",
+            "pr": 732,
+            "reported_by": "AI agent auditing the hosted service",
+        },
     ],
     "mechanical/G-7404": [
         {"version": "1.0.0", "date": "2026-12-20", "kind": "added", "summary": "First release.", "pr": 381},
@@ -15683,6 +15743,16 @@ CATALOG_CHANGES = {
     ],
     "mechanical/G-5303": [
         {"version": "1.0.0", "date": "2026-12-20", "kind": "added", "summary": "First release.", "pr": 385},
+        {
+            "version": "1.0.1",
+            "date": "2026-12-27",
+            "kind": "change",
+            "summary": "A corner cut as wide as the stiffener is refused in every case.",
+            "reason": "It was refused only if the end bearing strength was entered as well.",
+            "effect_on_results": "None for a corner cut below the stiffener width.",
+            "pr": 732,
+            "reported_by": "AI agent auditing the hosted service",
+        },
     ],
     "mechanical/G-8306": [
         {"version": "1.0.0", "date": "2026-12-20", "kind": "added", "summary": "First release.", "pr": 385},
@@ -15742,6 +15812,17 @@ CATALOG_CHANGES = {
     ],
     "mechanical/G-7509": [
         {"version": "1.0.0", "date": "2026-12-20", "kind": "added", "summary": "First release.", "pr": 390},
+        {
+            "version": "1.0.1",
+            "date": "2026-12-27",
+            "kind": "correction",
+            "summary": "The simplified method for buildings now uses 2E_a/E_cm for short-term loading too.",
+            "reason": "The code allows one ratio, for half the concrete modulus, for both short-term and long-term loading. The page took the full modulus for the short-term values.",
+            "effect_on_results": "Only for method = simplified_buildings: short_term_ratio was half the value of the code, short_term_inertia and short_term_neutral_axis were too high, and variable_deflection was too low, which is not on the safe side (steel section 400 mm deep, slab 2000 × 120 mm, 9 m, 5 kN/m: 2.99 mm instead of 3.45 mm). The method general is unchanged.",
+            "erratum": "E-0040",
+            "pr": 732,
+            "reported_by": "AI agent auditing the hosted service",
+        },
     ],
     "mechanical/G-7510": [
         {"version": "1.0.0", "date": "2026-12-22", "kind": "added", "summary": "First release.", "pr": 470},
@@ -16971,6 +17052,16 @@ CATALOG_CHANGES = {
             "effect_on_results": "Only for yield strengths from 345.0 to 345.5 MPa with the factor left out: 1.1 instead of 1.0.",
             "pr": 680,
         },
+        {
+            "version": "1.0.2",
+            "date": "2026-12-27",
+            "kind": "maintenance",
+            "summary": "The limitations say in which order the two plastic moments are tried.",
+            "reason": "Near a ductility of 3 the two rules of the manual can contradict each other, and the page did not say which one it keeps.",
+            "effect_on_results": "None. Only the text changed.",
+            "pr": 732,
+            "reported_by": "AI agent auditing the hosted service",
+        },
     ],
     "mechanical/G-7696": [
         {"version": "1.0.0", "date": "2026-12-23", "kind": "added", "summary": "First release.", "pr": 530},
@@ -17474,6 +17565,16 @@ CATALOG_CHANGES = {
     ],
     "mechanical/G-7141": [
         {"version": "1.0.0", "date": "2026-12-23", "kind": "added", "summary": "First release.", "pr": 516},
+        {
+            "version": "1.0.1",
+            "date": "2026-12-27",
+            "kind": "maintenance",
+            "summary": "The output reduction is described as the product of both factors.",
+            "reason": "The old text could be read as the factor of the insulation alone.",
+            "effect_on_results": "None. Only the text changed.",
+            "pr": 732,
+            "reported_by": "AI agent auditing the hosted service",
+        },
     ],
     "mechanical/G-7142": [
         {"version": "1.0.0", "date": "2026-12-23", "kind": "added", "summary": "First release.", "pr": 516},

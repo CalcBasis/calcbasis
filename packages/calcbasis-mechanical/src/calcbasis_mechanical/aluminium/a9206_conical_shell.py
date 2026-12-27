@@ -64,7 +64,7 @@ register(
     Calculation(
         id=CALC_ID,
         name="Buckling of conical aluminium shells (EN 1999-1-5)",
-        version="1.0.0",
+        version="1.0.1",
         summary=(
             "Resistance of a truncated aluminium cone to axial force, external pressure and torsion by the "
             "equivalent cylinders of Eurocode 9 part 1-5."
@@ -140,6 +140,10 @@ register(
         ),
         limitations=(
             SHELL_NOTE,
+            (
+                "The code prints τ_cr of cylinders without the term √(1/ω). It is added here as in A-9203, because only "
+                "with it does the value agree with the theory. The torsion resistance is lower with it."
+            ),
             ("The force from the external pressure on an end cover is not added. Include it in the axial force."),
             "Shear from a sideways load needs its own check.",
             "A cone with a free edge is not covered.",

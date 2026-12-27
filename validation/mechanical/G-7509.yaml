@@ -94,7 +94,7 @@ cases:
     no_warnings: true
     results:
       short_term_ratio:
-        value: 6.36364
+        value: 12.7273
         unit: '1'
         rel_tol: 1.0e-05
       shrinkage_ratio:
@@ -106,7 +106,7 @@ cases:
         unit: '1'
         rel_tol: 1.0e-05
       short_term_inertia:
-        value: 352275000.0
+        value: 307308000.0
         unit: mm**4
         rel_tol: 1.0e-05
       shrinkage_inertia:
@@ -114,7 +114,7 @@ cases:
         unit: mm**4
         rel_tol: 1.0e-05
       short_term_neutral_axis:
-        value: 347.691
+        value: 318.063
         unit: mm
         rel_tol: 1.0e-05
       permanent_neutral_axis:
@@ -148,7 +148,7 @@ cases:
     - simplified_shrinkage
     results:
       short_term_ratio:
-        value: 6.36364
+        value: 12.7273
         unit: '1'
         rel_tol: 1.0e-05
       permanent_ratio:
@@ -164,7 +164,7 @@ cases:
         unit: '1'
         rel_tol: 1.0e-05
       short_term_inertia:
-        value: 352275000.0
+        value: 307308000.0
         unit: mm**4
         rel_tol: 1.0e-05
       permanent_inertia:
@@ -176,7 +176,7 @@ cases:
         unit: mm**4
         rel_tol: 1.0e-05
       short_term_neutral_axis:
-        value: 347.691
+        value: 318.063
         unit: mm
         rel_tol: 1.0e-05
       permanent_neutral_axis:
@@ -444,3 +444,38 @@ cases:
     creep_coefficient: 1.0
     steel_centroid: 320 mm
   expect_error: invalid_value
+- id: G-7509-V6
+  title: Simplified method, deflection under variable load
+  kind: hand_calculation
+  source: 'n = 2·210000/30000 = 14 for the variable load too; I = I_a + A_a·z_a² + (I_c + A_c·z_c²)/n − A·z̄²; 5qL⁴/(384E_aI).'
+  inputs:
+    method: simplified_buildings
+    concrete_modulus: 30000 MPa
+    steel_area: 8000 mm**2
+    steel_inertia: 200000000 mm**4
+    steel_depth: 400 mm
+    steel_centroid: 200 mm
+    effective_width: 2000 mm
+    slab_thickness: 120 mm
+    span: 9 m
+    permanent_load: 10 kN/m
+    variable_load: 5 kN/m
+  expect:
+    no_warnings: true
+    results:
+      short_term_ratio:
+        value: 14.0
+        unit: '1'
+        rel_tol: 1.0e-09
+      short_term_inertia:
+        value: 589298701.298701
+        unit: mm**4
+        rel_tol: 1.0e-08
+      variable_deflection:
+        value: 3.451628477
+        unit: mm
+        rel_tol: 1.0e-08
+      permanent_deflection:
+        value: 6.903256953
+        unit: mm
+        rel_tol: 1.0e-08

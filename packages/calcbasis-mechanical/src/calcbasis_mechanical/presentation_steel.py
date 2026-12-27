@@ -6590,14 +6590,16 @@ STEEL = {
         "slug": "g-7403-en-stainless-buckling",
         "featured_case": "G-7403-V1",
         "guidance": (
-            "Use this for the flexural, torsional or torsional-flexural buckling resistance of a stainless steel compression member, or the lateral-torsional buckling resistance of a stainless steel beam, with the imperfection factors and plateau slenderness of EN 1993-1-4 5.4."
+            "Use this for the flexural, torsional or torsional-flexural buckling resistance of a stainless steel compression member, or the lateral-torsional buckling resistance of a stainless steel beam, with the imperfection factors and plateau slenderness of EN 1993-1-4 5.4, amendment A2 of 2020 included."
         ),
         "formulas_latex": [
             r"\bar{\lambda} = \sqrt{A f_y / N_{cr}} \ (A_{eff} \text{ for class 4}) \quad (5.8,\ 5.9)",
             r"\varphi = 0.5\left[1 + \alpha(\bar{\lambda} - \bar{\lambda}_0) + \bar{\lambda}^2\right]; \quad \chi = \dfrac{1}{\varphi + \sqrt{\varphi^2 - \bar{\lambda}^2}} \le 1 \quad (5.6,\ 5.7)",
-            r"\text{Table 5.3: cold-formed open, hollow } \alpha = 0.49,\ \bar{\lambda}_0 = 0.40",
-            r"\text{Table 5.3: welded open } 0.49/0.20 \text{ (major axis), } 0.76/0.20 \text{ (minor axis)}",
-            r"\text{Table 5.3: torsional and torsional-flexural } 0.34/0.20",
+            r"\text{Table 5.3 (A2), } \alpha/\bar{\lambda}_0\text{: cold-formed angles, channels } 0.76/0.2 \text{; lipped } 0.49/0.2",
+            r"\text{Cold-formed RHS } 0.49/0.3 \text{ (ferritic } 0.49/0.2\text{); CHS } 0.49/0.2",
+            r"\text{Hot-finished RHS and CHS } 0.49/0.2 \text{ (ferritic } 0.34/0.2\text{)}",
+            r"\text{Rolled and welded: } 0.49/0.2 \text{ (major axis), } 0.76/0.2 \text{ (minor axis)}",
+            r"\text{Torsional, torsional-flexural: values of the minor axis}",
             r"\varphi_{LT} = 0.5\left[1 + \alpha_{LT}(\bar{\lambda}_{LT} - 0.4) + \bar{\lambda}_{LT}^2\right] \quad (5.11)",
             r"\bar{\lambda}_{LT} = \sqrt{W_y f_y / M_{cr}} \quad (5.12)",
             r"\chi_{LT} = \dfrac{1}{\varphi_{LT} + \sqrt{\varphi_{LT}^2 - \bar{\lambda}_{LT}^2}} \le 1 \quad (5.10)",
@@ -6980,7 +6982,7 @@ STEEL = {
         "formulas_latex": [
             r"n_0 = E_a/E_{cm}; \quad n_L = n_0(1 + \psi_L\varphi_t) \quad (5.6)",
             r"\psi_L = 1.1 \ \text{permanent}, \ 0.55 \ \text{shrinkage}, \ 1.5 \ \text{imposed deformation}",
-            r"\text{simplified (buildings): } n = 2E_a/E_{cm}",
+            r"\text{simplified (buildings): } n = 2E_a/E_{cm} \text{, short-term and long-term}",
             r"A = A_a + A_c/n; \quad \bar{z} = (A_a z_a + A_c z_c/n)/A",
             r"I = I_a + A_a(\bar{z} - z_a)^2 + \left(I_c + A_c(z_c - \bar{z})^2\right)/n",
             r"N_{cs} = \varepsilon_{cs}(E_a/n_{L,S})A_c; \quad M_{cs} = N_{cs}(z_c - \bar{z}_S)",
