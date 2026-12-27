@@ -40,7 +40,14 @@ def _formula(v, ctx):
         "ultimate_strength": f_ub,
         "shear_area": area,
     }
-    if v["slip_factor"] is not None:
+    if v["slip_factor"] is not None and grade not in _PRELOADABLE:
+        ctx.warn(
+            "class_not_for_preloading",
+            f"No slip resistance is given: EN 1993-1-8, 3.1.2(1) and 3.9.1, allows only bolts of class 8.8 and 10.9 to "
+            f"be preloaded, and class {grade} is not one of them. Use class 8.8 or 10.9, or design the joint as "
+            "bearing type (category A).",
+        )
+    elif v["slip_factor"] is not None:
         preload = 0.7 * f_ub * a_s
         out["preload_force"] = preload
         # Applied tension unloads the friction surfaces: only F_p,C − 0.8 · F_t,Ed clamps them.
@@ -55,12 +62,6 @@ def _formula(v, ctx):
         out["slip_resistance"] = (
             v["hole_factor"] * v["friction_surfaces"] * v["slip_factor"] * clamping / v["slip_partial_factor"]
         )
-        if grade not in _PRELOADABLE:
-            ctx.warn(
-                "class_not_for_preloading",
-                f"Preloaded slip-resistant joints use bolts of class 8.8 or 10.9; class {grade} is not "
-                "intended for controlled preloading.",
-            )
     ratios = []
     if v["shear_force"] is not None:
         out["shear_utilization"] = v["shear_force"] / shear
@@ -83,7 +84,7 @@ register(
     Calculation(
         id="mechanical/B-19",
         name="Bolt design resistances in shear and tension (EN 1993-1-8)",
-        version="1.2.0",
+        version="1.3.0",
         summary=(
             "Design resistances of one bolt to Eurocode 3: shear resistance per bolt (threads or shank in the "
             "shear plane, one or more shear planes), tension resistance, and, when a slip factor is given, the "
@@ -167,7 +168,8 @@ register(
             ),
             Param(
                 "slip_factor",
-                "Slip factor μ of the faying surfaces, from tests or from the surface class (preloaded joints only).",
+                "Slip factor μ of the faying surfaces, from tests or from the surface class (preloaded joints "
+                "with bolts of class 8.8 or 10.9 only).",
                 symbol="μ",
                 required=False,
                 hard_min=0.05,
@@ -224,9 +226,17 @@ register(
         outputs=(
             Output("shear_resistance", "Design shear resistance of the bolt, all shear planes.", "N", "F_v,Rd"),
             Output("tension_resistance", "Design tension resistance.", "N", "F_t,Rd"),
-            Output("slip_resistance", "Design slip resistance (when slip_factor is given).", "N", "F_s,Rd"),
             Output(
-                "preload_force", "Design preloading force 0.7 · f_ub · A_s (when slip_factor is given).", "N", "F_p,C"
+                "slip_resistance",
+                "Design slip resistance (when slip_factor is given, classes 8.8 and 10.9 only).",
+                "N",
+                "F_s,Rd",
+            ),
+            Output(
+                "preload_force",
+                "Design preloading force 0.7 · f_ub · A_s (when slip_factor is given, classes 8.8 and 10.9 only).",
+                "N",
+                "F_p,C",
             ),
             Output("shear_utilization", "F_v,Ed / F_v,Rd.", "1"),
             Output("tension_utilization", "F_t,Ed / F_t,Rd.", "1"),
@@ -248,6 +258,8 @@ register(
         limitations=(
             "Bearing resistance, punching shear of the plate and block tearing are not included (bearing: "
             "mechanical/B-21).",
+            "Only bolts of class 8.8 and 10.9 may be preloaded (3.1.2(1)). For the other classes no slip resistance is "
+            "returned, also when a slip factor is given.",
             "Long joints, packing plates and injection bolts are not covered.",
             "The slip resistance is reduced for tension_force when it is given; that force is taken as the design "
             "tension at the limit state being checked (ultimate for category C, serviceability for category B "

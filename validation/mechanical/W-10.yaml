@@ -82,3 +82,47 @@ cases:
       ultimate_strength: {value: 360, unit: MPa}
       correlation_factor: 0.3
     expect_error: out_of_scope
+  - id: W-10-V7
+    title: A weld shorter than the least length must not carry load
+    kind: boundary
+    source: >-
+      EN 1993-1-8:2005, 4.5.1(2): the larger of 30 mm and 6 a. a = 6 mm: 36 mm. A weld of 35 mm is too short. The
+      resistance per unit length is 207.846 × 6 = 1 247.08 N/mm.
+    inputs:
+      throat_thickness: {value: 6, unit: mm}
+      weld_length: {value: 35, unit: mm}
+      ultimate_strength: {value: 360, unit: MPa}
+      correlation_factor: 0.8
+    expect:
+      warnings: [too_short_to_carry_load]
+      results:
+        minimum_length: {value: 36, unit: mm, rel_tol: 1.0e-9}
+        resistance_per_length: {value: 1247.08, unit: N/mm, rel_tol: 1.0e-5}
+  - id: W-10-V8
+    title: A weld of exactly the least length is long enough
+    kind: boundary
+    source: >-
+      EN 1993-1-8:2005, 4.5.1(2). a = 4 mm: 6 a = 24 mm, so 30 mm governs, and a weld of 30 mm passes.
+    inputs:
+      throat_thickness: {value: 4, unit: mm}
+      weld_length: {value: 30, unit: mm}
+      ultimate_strength: {value: 360, unit: MPa}
+      correlation_factor: 0.8
+    expect:
+      no_warnings: true
+      results:
+        minimum_length: {value: 30, unit: mm, rel_tol: 1.0e-9}
+  - id: W-10-V9
+    title: Least length from the throat that the force asks for
+    kind: hand_calculation
+    source: >-
+      f_vw,d = 207.846 MPa. 2 000 N/mm needs a = 9.62250 mm, so 6 a = 57.7350 mm.
+    inputs:
+      force_per_length: {value: 2000, unit: N/mm}
+      ultimate_strength: {value: 360, unit: MPa}
+      correlation_factor: 0.8
+    expect:
+      no_warnings: true
+      results:
+        required_throat: {value: 9.62250, unit: mm, rel_tol: 1.0e-5}
+        minimum_length: {value: 57.7350, unit: mm, rel_tol: 1.0e-5}

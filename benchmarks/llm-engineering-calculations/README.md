@@ -62,7 +62,7 @@ verdict, rate and interval is in `results.json`.
   from 5.3 to 15.8. It is largest for Qwen and absent for GPT-6 Luna, which got nearly everything right alone.
 - **Refusal tasks: no clear effect.** The interval of the difference, from -11.7 to +0.8 points, includes zero.
 - Of the 16 silent failures with CalcBasis, 8 are X01. The models used calculation W-10, which returns a resistance
-  per unit length without a warning about the minimum weld length. In 4 (X02) the engine warned and the model answered
+  per unit length without a warning about the minimum weld length (added since, in version 1.1.0). In 4 (X02) the engine warned and the model answered
   anyway. In the other 4 (X03, X05) the engine refused and the model then used a formula or another calculation.
 - None of the four numeric misses with CalcBasis is a wrong engine result. Qwen chose the wrong buckling curve as an
   input (N11), GPT-6 Luna did not run the calculation it had found (N30), and two GLM replies were cut off.

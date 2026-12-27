@@ -66,8 +66,9 @@ cases:
     title: Slip resistance asked for a class that is not preloaded
     kind: boundary
     source: >-
-      M16 class 5.6 with a slip factor: F_p,C = 0.7 × 500 × 157 = 54 950 N, F_s,Rd = 0.3 × 54 950/1.25
-      = 13 188 N. The class_not_for_preloading warning must be present.
+      EN 1993-1-8:2005, 3.1.2(1): only classes 8.8 and 10.9 may be preloaded, so no slip resistance is returned and
+      the class_not_for_preloading warning must be present. The shear resistance stays:
+      0.6 × 500 × 157/1.25 = 37 680 N.
     inputs:
       property_class: "5.6"
       bolt_diameter: {value: 16, unit: mm}
@@ -77,7 +78,7 @@ cases:
     expect:
       warnings: [class_not_for_preloading]
       results:
-        slip_resistance: {value: 13188, unit: N, rel_tol: 1.0e-9}
+        shear_resistance: {value: 37680, unit: N, rel_tol: 1.0e-9}
   - id: B-19-V5
     title: Position of the shear plane must be stated
     kind: reject

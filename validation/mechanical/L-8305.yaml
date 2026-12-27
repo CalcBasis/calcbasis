@@ -780,3 +780,32 @@ cases:
       value: 16.0
       unit: m
   expect_error: missing_input
+- id: L-8305-V12
+  title: Low frame in zone II with a period above 0.4 s
+  kind: boundary
+  source: 'Concrete frame of 14 m: T = 0.075 x 14^0.75 = 0.5428218 s, above the 0.4 s of 6.4.3; Ah = 0.05/3 x 2.5'
+  inputs:
+    zone: II
+    soil: medium
+    response_reduction: 3.0
+    floors:
+    - weight:
+        value: 1000.0
+        unit: kN
+      height:
+        value: 14.0
+        unit: m
+    frame: rc_moment_frame
+  expect:
+    warnings:
+    - period_above_static_limit
+    - floor_forces
+    results:
+      period:
+        value: 0.5428218
+        unit: s
+        rel_tol: 1.0e-05
+      base_shear:
+        value: 41.6666667
+        unit: kN
+        rel_tol: 1.0e-06

@@ -10314,6 +10314,16 @@ CATALOG_CHANGES = {
             "issue": 186,
             "reported_by": "AI agent via report_issue",
         },
+        {
+            "version": "1.3.0",
+            "date": "2026-12-27",
+            "kind": "change",
+            "summary": "No slip resistance or preloading force is returned for bolts below class 8.8.",
+            "reason": "EN 1993-1-8, 3.1.2(1) and 3.9.1, allows only classes 8.8 and 10.9 to be preloaded. The values came with a warning, but could be read as valid.",
+            "effect_on_results": "With slip_factor and class 4.6 to 6.8, slip_resistance and preload_force are left out; the warning class_not_for_preloading stays and says why. All other results are unchanged.",
+            "pr": 731,
+            "reported_by": "our own benchmark",
+        },
     ],
     "mechanical/B-20": [
         {"version": "1.0.0", "date": "2026-12-14", "kind": "added", "summary": "First release.", "pr": 20},
@@ -13539,6 +13549,16 @@ CATALOG_CHANGES = {
     ],
     "mechanical/W-10": [
         {"version": "1.0.0", "date": "2026-12-14", "kind": "added", "summary": "First release.", "pr": 21},
+        {
+            "version": "1.1.0",
+            "date": "2026-12-27",
+            "kind": "change",
+            "summary": "New output minimum_length, the least effective length of a fillet weld that may carry load (30 mm or 6 times the throat), and new optional input weld_length: a shorter weld gets the warning too_short_to_carry_load.",
+            "reason": "The page left the rule of clause 4.5.1(2) to mechanical/W-12, so a resistance for a weld that is too short came without a hint.",
+            "effect_on_results": "No existing value changes. The new output is always there; the warning comes only with weld_length.",
+            "pr": 731,
+            "reported_by": "our own benchmark",
+        },
     ],
     "mechanical/W-11": [
         {"version": "1.0.0", "date": "2026-12-14", "kind": "added", "summary": "First release.", "pr": 21},
@@ -19386,6 +19406,16 @@ CATALOG_CHANGES = {
     "mechanical/L-8305": [
         {"version": "1.0.0", "date": "2026-12-22", "kind": "added", "summary": "First release.", "pr": 504},
         {"version": "2.0.0", "date": "2026-12-23", "kind": "change", "summary": "Moved from IS 1893 (Part 1):2002 to IS 1893 (Part 1):2016 with amendments 1 and 2. The plateau of the spectrum starts at zero period, the base shear is not less than 0.7, 1.1, 1.6 or 2.4 % of the weight, and periods up to 6 s are accepted. Approximate periods for composite frames and for concrete walls were added. The input damping_factor was removed, because the 2016 edition sets 5 % damping for every building. The vertical coefficient uses the plateau value 2.5. A warning says when the code asks for a dynamic analysis.", "reason": "The 2002 edition has been replaced. Work in India follows the 2016 edition; the 2025 edition was withdrawn again.", "effect_on_results": "Buildings with a period from 0.1 s to 4 s and 5 % damping keep the same base shear unless the new least force governs, which happens for long periods. Below 0.1 s the base shear changes: Sa/g is 2.5 instead of 1 + 15 T, and the old lower limit Z/2 is gone. Steel frames that used the 2 % damping factor of 1.4 get a smaller force. The vertical coefficient rises for periods beyond the plateau.", "pr": 552},
+        {
+            "version": "2.1.0",
+            "date": "2026-12-27",
+            "kind": "change",
+            "summary": "New warning period_above_static_limit for a building lower than 15 m in zone II with a period of 0.4 s or more. The limitations now state where the static method is allowed.",
+            "reason": "Clause 6.4.3 names this limit of the period, and the page did not. The limitations said only that the limits of the method are not checked, although the warning dynamic_analysis covers zone and height.",
+            "effect_on_results": "No value changes. The new warning comes only in zone II, below 15 m, from 0.4 s.",
+            "pr": 731,
+            "reported_by": "our own benchmark",
+        },
     ],
     "mechanical/L-8306": [
         {"version": "1.0.0", "date": "2026-12-23", "kind": "added", "summary": "First release.", "pr": 548},
