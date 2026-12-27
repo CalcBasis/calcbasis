@@ -44,6 +44,11 @@ def _formula(v, ctx):
         "largest": max(values),
         "spread": max(values) / min(values),
     }
+    if size > 0.6:
+        ctx.warn(
+            "beyond_indian_equation",
+            "IS 14164 limits the diameter in its equation to 0.6 m, so its coefficient is the one of 0.6 m.",
+        )
     if surface > air_temperature:
         out["still_air"] = still_convection(size, surface, air_temperature)
         if out["still_air"] > values[0]:
@@ -55,7 +60,7 @@ register(
     Calculation(
         id=CALC_ID,
         name="Wind on an insulated pipe: coefficient of convection by several equations",
-        version="1.0.0",
+        version="1.0.1",
         summary=(
             "Coefficient of convection of wind across a pipe or its insulation by the two equations of GB "
             "50264-2013, by IS 14164 and by the equation of Churchill and Bernstein with the properties of air, "

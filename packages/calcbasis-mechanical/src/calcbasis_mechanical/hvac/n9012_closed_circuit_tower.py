@@ -44,23 +44,23 @@ def _formula(v, ctx):
             temperature,
         )
 
-    for _sweep in range(60):
+    # each step works with the mean of its two ends, so the error falls with the square of the step
+    cooling = coil / steps / capacity
+    warming = film / steps / air_flow
+    for _sweep in range(400):
         largest = 0.0
         for step in range(steps):
-            temperature = fluid[step]
-            enthalpy_value = air[steps - step - 1]
-            surface = balance(temperature, enthalpy_value)
+            index = steps - step - 1
+            surface = balance(0.5 * (fluid[step] + fluid[step + 1]), 0.5 * (air[index] + air[index + 1]))
             films[step] = surface
-            heat = coil * (temperature - surface) / steps
-            below = temperature - heat / capacity
+            below = ((1.0 - 0.5 * cooling) * fluid[step] + cooling * surface) / (1.0 + 0.5 * cooling)
             largest = max(largest, abs(below - fluid[step + 1]))
             fluid[step + 1] = below
-        for step in range(steps):
-            index = steps - 1 - step
-            heat = coil * (fluid[index] - films[index]) / steps
-            above = air[steps - index - 1] + heat / air_flow
-            largest = max(largest, abs(above - air[steps - index]))
-            air[steps - index] = above
+        for index in range(steps):
+            driving = saturated_enthalpy(films[steps - index - 1], pressure)
+            above = ((1.0 - 0.5 * warming) * air[index] + warming * driving) / (1.0 + 0.5 * warming)
+            largest = max(largest, abs(above - air[index + 1]))
+            air[index + 1] = above
         if largest < 1e-9:
             break
     outlet = fluid[steps]
@@ -78,8 +78,8 @@ def _formula(v, ctx):
         "heat_duty": duty,
         "outlet_enthalpy": air[steps],
         "outlet_wet_bulb": saturation_from_enthalpy(air[steps], pressure),
-        "film_top": films[0],
-        "film_bottom": films[steps - 1],
+        "film_top": balance(fluid[0], air[steps]),
+        "film_bottom": balance(fluid[steps], air[0]),
         "evaporation": duty / 2450.0,
     }
 
@@ -88,7 +88,7 @@ register(
     Calculation(
         id=CALC_ID,
         name="Closed circuit cooling tower: the fluid in the coil, the film on it and the air around it",
-        version="1.0.0",
+        version="1.0.1",
         summary=(
             "Fluid a closed circuit cooling tower gives back, where the fluid runs inside a coil that is sprayed "
             "with water and the air takes the heat away by evaporating part of that spray. The two steps are "
@@ -198,7 +198,7 @@ register(
             Output("evaporation", "Water that evaporates, taken at 2 450 kJ for each kg.", "kg/s", "m_e"),
         ),
         formulas=(
-            "coil: dQ = UA·(t_f − t_s)/n",
+            "coil: dQ = UA·(t_f − t_s)/n, with t_f and h_a the means of the two ends of the step",
             "film to air: dQ = K_a·(h_s(t_s) − h_a)/n",
             "the film settles where the two are equal, which fixes t_s in each step",
             "fluid: dt_f = dQ/(m_f·c_f), air: dh_a = dQ/m_a",

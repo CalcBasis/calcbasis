@@ -39,7 +39,7 @@ register(
     Calculation(
         id=CALC_ID,
         name="Capacity a cold store counts as, from the nominal volume of its rooms (GB 50072-2021 clause 3.0.2)",
-        version="1.0.0",
+        version="1.0.1",
         summary=(
             "Capacity a cold store counts as, after clause 3.0.2 of GB 50072-2021: the nominal volume of each "
             "cold room is multiplied by the share of that volume the goods really take and by the density of the "
@@ -132,7 +132,7 @@ register(
                 "around the goods and the pallets out of the volume. Table 1 of the explanation is only what to fall "
                 "back on where that cannot be worked out."
             ),
-            "Table 1 of the explanation starts at 500 m³. A room smaller than that is not covered by it.",
+            "Table 1 of the explanation starts at 500 m³. For a smaller room the page uses the first line of the table and warns; the real share is often lower, so give the factor.",
             (
                 "The capacity is a figure for comparing and charging. It is not how much the room can really hold on "
                 "a given day, which depends on the packing and the pallets."

@@ -2218,7 +2218,7 @@ Every calculation is listed here, including closed-source ones: what it does, it
 | [`mechanical/H-1006`](#mechanicalh-1006) | Heat flow along a tapered strut, leg or hanger | `open` | available | 1.0.0 | 5 |
 | [`mechanical/H-1007`](#mechanicalh-1007) | Bolts and spacers through insulation: added heat flow | `open` | available | 1.0.0 | 6 |
 | [`mechanical/H-1008`](#mechanicalh-1008) | Effective conductivity of layered and orthotropic material | `open` | available | 1.0.0 | 5 |
-| [`mechanical/H-1009`](#mechanicalh-1009) | Effective conductivity of porous and two-phase materials: bounds and models | `open` | available | 1.0.0 | 9 |
+| [`mechanical/H-1009`](#mechanicalh-1009) | Effective conductivity of porous and two-phase materials: bounds and models | `open` | available | 1.0.1 | 9 |
 | [`mechanical/H-1010`](#mechanicalh-1010) | Thermal resistance and conductivity from heat flux measurements | `open` | available | 1.0.0 | 5 |
 | [`mechanical/H-1101`](#mechanicalh-1101) | Plate with a uniform heat source: highest temperature | `open` | available | 1.0.0 | 5 |
 | [`mechanical/H-1102`](#mechanicalh-1102) | Rod or tube with a uniform heat source: highest temperature | `open` | available | 1.0.0 | 6 |
@@ -2277,7 +2277,7 @@ Every calculation is listed here, including closed-source ones: what it does, it
 | [`mechanical/H-3003`](#mechanicalh-3003) | Cylinder, pipe or wire in cross flow: convection coefficient or air speed | `open` | available | 1.0.0 | 6 |
 | [`mechanical/H-3004`](#mechanicalh-3004) | Forced convection on a sphere: heat transfer coefficient and heat | `open` | available | 1.0.0 | 5 |
 | [`mechanical/H-3006`](#mechanicalh-3006) | Recovery temperature of a surface in fast gas flow | `open` | available | 1.0.0 | 6 |
-| [`mechanical/H-3007`](#mechanicalh-3007) | Wind on an insulated pipe: coefficient of convection by several equations | `open` | available | 1.0.0 | 7 |
+| [`mechanical/H-3007`](#mechanicalh-3007) | Wind on an insulated pipe: coefficient of convection by several equations | `open` | available | 1.0.1 | 8 |
 | [`mechanical/H-3101`](#mechanicalh-3101) | Laminar flow in a round tube: entry length, coefficient and outlet temperature | `open` | available | 1.0.0 | 6 |
 | [`mechanical/H-3102`](#mechanicalh-3102) | Laminar flow in an annulus heated on one or both walls | `open` | available | 1.0.0 | 4 |
 | [`mechanical/H-3104`](#mechanicalh-3104) | Laminar flow in rectangular ducts and between plates: coefficient and friction | `open` | available | 1.0.0 | 9 |
@@ -3254,7 +3254,7 @@ Every calculation is listed here, including closed-source ones: what it does, it
 | [`mechanical/L-4210`](#mechanicall-4210) | Wind load on a lattice tower or guyed mast panel (GB 50135) | `open` | available | 1.0.0 | 6 |
 | [`mechanical/L-4211`](#mechanicall-4211) | Wind loads of a whole building floor by floor (GB 50009) | `cloud` | hosted | — | — |
 | [`mechanical/L-4301`](#mechanicall-4301) | Wind load on a building (NBC Canada 2025) | `open` | available | 1.0.0 | 13 |
-| [`mechanical/L-4302`](#mechanicall-4302) | Site wind speed and wind pressure (AS/NZS 1170.2:2011) | `open` | available | 1.0.0 | 12 |
+| [`mechanical/L-4302`](#mechanicall-4302) | Site wind speed and wind pressure (AS/NZS 1170.2:2011) | `open` | available | 1.0.1 | 13 |
 | [`mechanical/L-4303`](#mechanicall-4303) | Design wind speed, pressure and force (IS 875 Part 3:2015) | `open` | available | 2.0.0 | 15 |
 | [`mechanical/L-4306`](#mechanicall-4306) | Wind pressure on buildings (Building Standard Law, Japan) | `open` | available | 1.0.0 | 10 |
 | [`mechanical/L-4307`](#mechanicall-4307) | Along-wind load on a building (Hong Kong wind code 2019) | `open` | available | 1.0.0 | 8 |
@@ -3417,7 +3417,7 @@ Every calculation is listed here, including closed-source ones: what it does, it
 | [`mechanical/L-8203`](#mechanicall-8203) | Seismic action on towers, spheres and horizontal vessels (GB 50191) | `open` | available | 1.0.0 | 7 |
 | [`mechanical/L-8204`](#mechanicall-8204) | Seismic action on pipe supports (GB 50191) | `open` | available | 1.0.0 | 6 |
 | [`mechanical/L-8206`](#mechanicall-8206) | Seismic shear and moment of electrical equipment (GB 50260) | `open` | available | 1.0.0 | 6 |
-| [`mechanical/L-8301`](#mechanicall-8301) | Seismic base shear and floor forces (UBC 1997) | `open` | available | 1.0.0 | 10 |
+| [`mechanical/L-8301`](#mechanicall-8301) | Seismic base shear and floor forces (UBC 1997) | `open` | available | 1.0.1 | 11 |
 | [`mechanical/L-8302`](#mechanicall-8302) | Seismic force on components and equipment (UBC 1997) | `open` | available | 1.0.0 | 8 |
 | [`mechanical/L-8303`](#mechanicall-8303) | Equivalent static earthquake forces (NBC Canada 2025) | `cloud` | hosted | — | — |
 | [`mechanical/L-8304`](#mechanicall-8304) | Equivalent static earthquake forces (AS 1170.4, Australia) | `cloud` | hosted | — | — |
@@ -4216,7 +4216,7 @@ Every calculation is listed here, including closed-source ones: what it does, it
 | [`mechanical/N-6106`](#mechanicaln-6106) | Size of a ventilation inlet or outlet: free area, face velocity and the velocities GB 50736 recommends | `open` | available | 1.0.0 | 6 |
 | [`mechanical/N-6107`](#mechanicaln-6107) | Displacement ventilation: air flow for a clean occupied zone | `open` | available | 1.0.0 | 7 |
 | [`mechanical/N-6108`](#mechanicaln-6108) | Underfloor air supply: air flow, plenum and return temperature | `open` | available | 1.0.0 | 5 |
-| [`mechanical/N-6109`](#mechanicaln-6109) | Momentum an air curtain over a doorway needs against the stack and the wind, and the air it blows | `open` | available | 1.0.0 | 8 |
+| [`mechanical/N-6109`](#mechanicaln-6109) | Momentum an air curtain over a doorway needs against the stack and the wind, and the air it blows | `open` | available | 1.0.1 | 8 |
 | [`mechanical/N-6110`](#mechanicaln-6110) | Cold air from a high window or wall: velocity and temperature along the floor | `open` | available | 1.0.0 | 7 |
 | [`mechanical/N-6111`](#mechanicaln-6111) | Thermal plume above a warm object: air flow and height | `open` | available | 1.0.0 | 9 |
 | [`mechanical/N-6201`](#mechanicaln-6201) | Duct size from the recommended air velocity (GB 50736) | `open` | available | 1.0.0 | 7 |
@@ -4259,7 +4259,7 @@ Every calculation is listed here, including closed-source ones: what it does, it
 | [`mechanical/N-8001`](#mechanicaln-8001) | Single-stage vapour compression cycle from its enthalpies | `open` | available | 1.0.0 | 7 |
 | [`mechanical/N-8002`](#mechanicaln-8002) | Carnot coefficient of performance and second-law efficiency of refrigeration machines and heat pumps | `open` | available | 1.0.0 | 7 |
 | [`mechanical/N-8003`](#mechanicaln-8003) | Two-stage compression: intermediate pressure, flash intercooler and coefficient of performance | `open` | available | 1.0.0 | 7 |
-| [`mechanical/N-8004`](#mechanicaln-8004) | Cascade refrigeration cycle: two circuits joined by one heat exchanger | `open` | available | 1.0.0 | 6 |
+| [`mechanical/N-8004`](#mechanicaln-8004) | Cascade refrigeration cycle: two circuits joined by one heat exchanger | `open` | available | 1.0.1 | 6 |
 | [`mechanical/N-8005`](#mechanicaln-8005) | Liquid-suction heat exchanger: heat, superheat, subcooling and the gain in capacity | `open` | available | 1.0.0 | 7 |
 | [`mechanical/N-8006`](#mechanicaln-8006) | Reciprocating refrigeration compressor: clearance and actual volumetric efficiency, displacement | `open` | available | 1.0.0 | 9 |
 | [`mechanical/N-8007`](#mechanicaln-8007) | Compressor discharge temperature from the pressure ratio | `open` | available | 1.0.0 | 7 |
@@ -4288,7 +4288,7 @@ Every calculation is listed here, including closed-source ones: what it does, it
 | [`mechanical/N-8211`](#mechanicaln-8211) | Primary energy ratio of a heating or cooling plant, and the comparison with another | `open` | available | 1.0.0 | 6 |
 | [`mechanical/N-8301`](#mechanicaln-8301) | Integrated part load value (IPLV) of chillers (GB 50189-2015) | `open` | available | 1.0.0 | 4 |
 | [`mechanical/N-8302`](#mechanicaln-8302) | Part load efficiency of a chiller, IPLV and NPLV, with its test conditions (AHRI 550/590) | `open` | available | 1.0.0 | 9 |
-| [`mechanical/N-8303`](#mechanicaln-8303) | SEER2 and HSPF2 of a single stage air conditioner or heat pump (AHRI 210/240) | `open` | available | 1.0.0 | 6 |
+| [`mechanical/N-8303`](#mechanicaln-8303) | SEER2 and HSPF2 of a single stage air conditioner or heat pump (AHRI 210/240) | `open` | available | 1.0.1 | 6 |
 | [`mechanical/N-8304`](#mechanicaln-8304) | Integrated energy efficiency ratio of a water source heat pump over its four rating points (AHRI 600) | `open` | available | 1.0.0 | 6 |
 | [`mechanical/N-8306`](#mechanicaln-8306) | Seasonal energy efficiency ratio of a fixed speed room air conditioner over the cooling season (GB 21455 annex A) | `open` | available | 1.0.0 | 8 |
 | [`mechanical/N-8307`](#mechanicaln-8307) | Capacity a multi split system gives after the pipe, height and load corrections (JGJ 174) | `open` | available | 1.0.0 | 7 |
@@ -4304,10 +4304,10 @@ Every calculation is listed here, including closed-source ones: what it does, it
 | [`mechanical/N-8408`](#mechanicaln-8408) | Solar cooling: collector area and flow of the collector loop (GB 50787) | `open` | available | 1.0.0 | 6 |
 | [`mechanical/N-8409`](#mechanicaln-8409) | Solar heating: total collector area from the solar fraction (GB 50495-2009, superseded) | `open` | available | 1.0.0 | 5 |
 | [`mechanical/N-8410`](#mechanicaln-8410) | Heat loss rate of the pipes and the tank of a solar heating system (GB 50495, superseded edition) | `open` | available | 1.0.0 | 6 |
-| [`mechanical/N-8411`](#mechanicaln-8411) | Energy, money and carbon dioxide a solar heating system saves over its life (GB 50495, superseded edition) | `open` | available | 1.0.0 | 6 |
+| [`mechanical/N-8411`](#mechanicaln-8411) | Energy, money and carbon dioxide a solar heating system saves over its life (GB 50495, superseded edition) | `open` | available | 1.0.1 | 6 |
 | [`mechanical/N-8413`](#mechanicaln-8413) | Least spacing between rows of solar collectors so that they do not shade each other | `open` | available | 1.0.1 | 6 |
 | [`mechanical/N-8501`](#mechanicaln-8501) | Cold store: load of the cooling equipment and of the compressors (GB 50072-2010) | `open` | available | 1.0.0 | 6 |
-| [`mechanical/N-8502`](#mechanicaln-8502) | Capacity a cold store counts as, from the nominal volume of its rooms (GB 50072-2021 clause 3.0.2) | `open` | available | 1.0.0 | 8 |
+| [`mechanical/N-8502`](#mechanicaln-8502) | Capacity a cold store counts as, from the nominal volume of its rooms (GB 50072-2021 clause 3.0.2) | `open` | available | 1.0.1 | 8 |
 | [`mechanical/N-8503`](#mechanicaln-8503) | Goods a chilling or freezing room works through in a day, on overhead rails or on shelf freezers (GB 50072-2010 clause 6.2) | `open` | available | 1.0.0 | 7 |
 | [`mechanical/N-8504`](#mechanicaln-8504) | Heat to cool or freeze goods in a cold store | `open` | available | 1.0.0 | 7 |
 | [`mechanical/N-8505`](#mechanicaln-8505) | Cold room: heat of ventilation air and of open doors | `open` | available | 1.0.0 | 8 |
@@ -4323,11 +4323,11 @@ Every calculation is listed here, including closed-source ones: what it does, it
 | [`mechanical/N-9008`](#mechanicaln-9008) | Cooling tower size from the loading factor: base area, fill height and fill volume | `open` | available | 1.0.0 | 5 |
 | [`mechanical/N-9009`](#mechanicaln-9009) | Fan and pump power of a cooling tower from the air volume and the fill height | `open` | available | 1.0.0 | 5 |
 | [`mechanical/N-9010`](#mechanicaln-9010) | Cross flow cooling tower: cold water and outlet air from a two dimensional difference of Merkel | `open` | available | 1.0.0 | 7 |
-| [`mechanical/N-9012`](#mechanicaln-9012) | Closed circuit cooling tower: the fluid in the coil, the film on it and the air around it | `open` | available | 1.0.0 | 6 |
+| [`mechanical/N-9012`](#mechanicaln-9012) | Closed circuit cooling tower: the fluid in the coil, the film on it and the air around it | `open` | available | 1.0.1 | 6 |
 | [`mechanical/N-9013`](#mechanicaln-9013) | Natural draught cooling tower: the draught the warm moist air makes against the resistance of the tower | `open` | available | 1.0.0 | 7 |
 | [`mechanical/N-9101`](#mechanicaln-9101) | Evaporation loss of a cooling tower | `open` | available | 1.0.0 | 7 |
 | [`mechanical/N-9102`](#mechanicaln-9102) | Cooling tower: cycles of concentration, blowdown and make-up water | `open` | available | 1.0.0 | 8 |
-| [`mechanical/N-9103`](#mechanicaln-9103) | Make-up water, blowdown and drift of an open cooling system, and its side filter (GB/T 50050) | `open` | available | 1.0.0 | 9 |
+| [`mechanical/N-9103`](#mechanicaln-9103) | Make-up water, blowdown and drift of an open cooling system, and its side filter (GB/T 50050) | `open` | available | 1.0.1 | 9 |
 | [`mechanical/N-9104`](#mechanicaln-9104) | Open cooling water system: evaporation, blowdown and make-up (GB/T 50050-2017) | `open` | available | 1.0.0 | 7 |
 | [`mechanical/N-9105`](#mechanicaln-9105) | Water a recirculating cooling system holds, and the time its chemicals stay in it (GB/T 50050) | `open` | available | 1.0.0 | 6 |
 | [`mechanical/N-9106`](#mechanicaln-9106) | Scale inhibitor, biocide and sulphuric acid an industrial cooling water system needs (GB/T 50050) | `open` | available | 1.0.0 | 7 |
@@ -149742,7 +149742,7 @@ Related: `mechanical/H-1001`, `mechanical/H-1005`, `mechanical/H-1301`
 
 **Effective conductivity of porous and two-phase materials: bounds and models**
 
-Tier `open` · version 1.0.0 · verified by test cases, open to community checking
+Tier `open` · version 1.0.1 · verified by test cases, open to community checking
 
 Effective thermal conductivity of a material made of a continuous phase with grains, fibres or pores in it: the bounds of Wiener and of Hashin and Shtrikman, and the models of Maxwell, Bruggeman, Hamilton and Crosser, Lewis and Nielsen, and Levy side by side.
 
@@ -149799,7 +149799,7 @@ When to use: Use this for filled resins, porous ceramics, foams and packed solid
 
 **Methods and sources**
 
-- FEA-aided investigation of the effective thermal conductivity in a medium with embedded spheres (A. Toptan, W. Jiang, A. Casagranda, B. W. Spencer, S. R. Novascone and J. D. Hales, Idaho National Laboratory, INL/JOU-21-62148, 2021). Status: method_cited. Read for the bounds, the models and their constants, and for their comparison with finite element results. <https://inldigitallibrary.inl.gov/sites/sti/sti/Sort_61536.pdf>
+- FEA-aided investigation of the effective thermal conductivity in a medium with embedded spheres (A. Toptan, W. Jiang, A. Casagranda, B. W. Spencer, S. R. Novascone and J. D. Hales, Idaho National Laboratory, INL/JOU-21-62148, 2021). Status: method_cited. Read for the bounds, the models and their constants, and for their comparison with finite element results. <https://doi.org/10.1016/j.nucengdes.2021.111355>
 
 **Verification**: 9 cases (2 boundary, 6 hand_calculation, 1 reject), in [`validation/mechanical/H-1009.yaml`](validation/mechanical/H-1009.yaml).
 
@@ -149807,6 +149807,7 @@ Related: `mechanical/H-1005`, `mechanical/H-1008`, `mechanical/H-3305`, `mechani
 
 **History**
 
+- 2026-12-27 · 1.0.1 · maintenance · The link of the source goes to the right paper. ([#749](https://github.com/CalcBasis/calcbasis/pull/749))
 - 2026-12-26 · 1.0.0 · added · First release.
 
 ## mechanical/H-1010
@@ -153693,7 +153694,7 @@ Related: `mechanical/H-3001`, `mechanical/H-9303`, `mechanical/H-8103`
 
 **Wind on an insulated pipe: coefficient of convection by several equations**
 
-Tier `open` · version 1.0.0 · verified by test cases, open to community checking
+Tier `open` · version 1.0.1 · verified by test cases, open to community checking
 
 Coefficient of convection of wind across a pipe or its insulation by the two equations of GB 50264-2013, by IS 14164 and by the equation of Churchill and Bernstein with the properties of air, side by side, with their spread.
 
@@ -153751,12 +153752,13 @@ When to use: Use this to see how far the usual equations for wind on a pipe or i
 - IS 14164:2008 Industrial application and finishing of thermal insulation materials at temperatures above -80 °C and up to 750 °C, code of practice (first revision), with amendment 1 of 2011 (Bureau of Indian Standards, 2008). Status: method_cited. Read for the equations of flat and cylindrical walls and of the two surface coefficients, and for the limit of 55 °C for the surface in clause B-4.5. <https://law.resource.org/pub/in/bis/S02/is.14164.2008.pdf>
 - A Heat Transfer Textbook, 6th edition (J. H. Lienhard IV and J. H. Lienhard V, Phlogiston Press, 2024). Status: method_cited. Read for the cylinder in cross flow over the whole range of Reynolds numbers and for the hot wire; the numbers of the example are used as a verification case. <https://ahtt.mit.edu/wp-content/uploads/2024/04/AHTTv600.pdf>
 
-**Verification**: 7 cases (1 boundary, 4 cross_check, 2 reject), in [`validation/mechanical/H-3007.yaml`](validation/mechanical/H-3007.yaml).
+**Verification**: 8 cases (2 boundary, 4 cross_check, 2 reject), in [`validation/mechanical/H-3007.yaml`](validation/mechanical/H-3007.yaml).
 
 Related: `mechanical/H-5013`, `mechanical/H-5105`, `mechanical/H-3003`, `mechanical/P-802`
 
 **History**
 
+- 2026-12-27 · 1.0.1 · change · A warning says when the diameter is above the 0.6 m of the Indian equation. ([#749](https://github.com/CalcBasis/calcbasis/pull/749))
 - 2026-12-25 · 1.0.0 · added · First release.
 
 ## mechanical/H-3101
@@ -214433,7 +214435,7 @@ Related: `mechanical/L-5211`, `mechanical/L-4311`, `mechanical/L-4312`, `mechani
 
 **Site wind speed and wind pressure (AS/NZS 1170.2:2011)**
 
-Tier `open` · version 1.0.0 · verified by test cases, open to community checking
+Tier `open` · version 1.0.1 · verified by test cases, open to community checking
 
 Site wind speed from the regional speed with the direction, terrain, shielding and topographic multipliers, and the design wind pressure, to the Australian and New Zealand standard AS/NZS 1170.2:2011.
 
@@ -214497,17 +214499,19 @@ When to use: Use this for wind loads in Australia and New Zealand. Take the regi
 - The tables of regional speeds, direction multipliers, terrain multipliers and shape factors are not included.
 - Find the largest speed within 45° of each face of the building.
 - No shielding applies where the ground upwind rises or falls by more than 0.2.
+- The 2021 edition takes the shielding multiplier as 1 for structures above 25 m; the page warns there.
 
 **Methods and sources**
 
 - AS/NZS 1170.2:2011 Structural design actions, Part 2: Wind actions (Standards Australia and Standards New Zealand). Status: method_cited. Site and design wind speeds, pressure, shielding and topographic multipliers.
 
-**Verification**: 12 cases (3 boundary, 6 hand_calculation, 3 reject), in [`validation/mechanical/L-4302.yaml`](validation/mechanical/L-4302.yaml).
+**Verification**: 13 cases (4 boundary, 6 hand_calculation, 3 reject), in [`validation/mechanical/L-4302.yaml`](validation/mechanical/L-4302.yaml).
 
 Related: `mechanical/L-4301`, `mechanical/L-4310`, `mechanical/L-2007`
 
 **History**
 
+- 2026-12-27 · 1.0.1 · change · A warning says that the 2021 edition gives no shielding above 25 m. ([#749](https://github.com/CalcBasis/calcbasis/pull/749))
 - 2026-12-26 · 1.0.0 · added · First release. ([#673](https://github.com/CalcBasis/calcbasis/pull/673))
 
 ## mechanical/L-4303
@@ -223430,7 +223434,7 @@ Related: `mechanical/L-8003`, `mechanical/L-8004`, `mechanical/L-8201`
 
 **Seismic base shear and floor forces (UBC 1997)**
 
-Tier `open` · version 1.0.0 · verified by test cases, open to community checking
+Tier `open` · version 1.0.1 · verified by test cases, open to community checking
 
 Static base shear with its limits, period, force at the top, floor forces, redundancy factor and drift limit of a building to section 1630 of the 1997 Uniform Building Code.
 
@@ -223481,7 +223485,7 @@ When to use: Use this only where a contract or a local rule still names the 1997
 - `T_A = C_t h_n^(3/4) with h_n in ft; T_B ≤ 1.3 T_A in zone 4, 1.4 T_A elsewhere`
 - `F_t = 0.07 T V ≤ 0.25 V; F_t = 0 for T ≤ 0.7 s`
 - `F_x = (V − F_t) w_x h_x / Σ w_i h_i`
-- `ρ = 2 − 20 / (r_max √A_B) with A_B in ft², 1.0 ≤ ρ ≤ 1.5`
+- `ρ = 2 − 20 / (r_max √A_B) with A_B in ft², 1.0 ≤ ρ ≤ 1.5; ρ = 1 in zones 0 to 2 (Z ≤ 0.2)`
 - `δ_M = 0.7 R δ_S; limit 0.025 for T < 0.7 s, 0.020 otherwise`
 
 **Assumptions**
@@ -223493,6 +223497,7 @@ When to use: Use this only where a contract or a local rule still names the 1997
 
 - The tables of C_a, C_v, N_v and R are not included; give the values yourself.
 - The simplified static procedure, accidental torsion, P-delta effects and the vertical component are not included.
+- For the drift check use the forces without the redundancy factor: it is 1 there.
 - For the drift check the code lets you leave out 0.11 C_a I W and the limit of the period.
 
 **Methods and sources**
@@ -223500,12 +223505,13 @@ When to use: Use this only where a contract or a local rule still names the 1997
 - 1997 Uniform Building Code, earthquake provisions, as set out beside the 1997 NEHRP Provisions in NIST GCR 01-822 (National Institute of Standards and Technology, 2001). Status: public_domain. Sections 1630.1.1, 1630.2 to 1630.10 and 1632.2 of the code, quoted by the comparison (PB2002-100395).
 - Uniform Building Code 1997, base shear, in a University of Michigan dissertation on steel moment frames (University of Michigan). Status: method_cited. The base shear with its three limits, the force at the top and the meaning of the factors.
 
-**Verification**: 10 cases (2 boundary, 5 hand_calculation, 3 reject), in [`validation/mechanical/L-8301.yaml`](validation/mechanical/L-8301.yaml).
+**Verification**: 11 cases (2 boundary, 6 hand_calculation, 3 reject), in [`validation/mechanical/L-8301.yaml`](validation/mechanical/L-8301.yaml).
 
 Related: `mechanical/L-8302`, `mechanical/L-6102`, `mechanical/L-8307`
 
 **History**
 
+- 2026-12-27 · 1.0.1 · correction · The redundancy factor is 1 in seismic zones 0, 1 and 2. ([#749](https://github.com/CalcBasis/calcbasis/pull/749))
 - 2026-12-26 · 1.0.0 · added · First release. ([#673](https://github.com/CalcBasis/calcbasis/pull/673))
 
 ## mechanical/L-8302
@@ -270329,7 +270335,7 @@ Related: `mechanical/N-6107`, `mechanical/N-6104`
 
 **Momentum an air curtain over a doorway needs against the stack and the wind, and the air it blows**
 
-Tier `open` · version 1.0.0 · verified by test cases, open to community checking
+Tier `open` · version 1.0.1 · verified by test cases, open to community checking
 
 Momentum an air curtain has to blow down a doorway to stand against the air that would otherwise cross it: the stack difference over the height of the opening and the wind pressure are added into one force on each metre of the door, the jet carries a momentum of its own that is the density times the thickness times the square of the velocity, and the two are set against each other to give the velocity the nozzle needs and the air it then blows.
 
@@ -270343,7 +270349,7 @@ When to use: Use this for the jet an air curtain has to blow. For the air that c
 | `opening_width` | m | yes | > 0, ≤ 50 | Width of the doorway, to work the whole flow out. |
 | `indoor_temperature` | degC | yes | ≥ -40, ≤ 60 | Air temperature inside the door. |
 | `outdoor_temperature` | degC | yes | ≥ -50, ≤ 60 | Air temperature outside the door. |
-| `neutral_height` | m | no | ≥ -50, ≤ 50; default 0 | Height of the neutral plane above the floor of the doorway, where the two pressures are equal. Half the height is the usual start where nothing else is known. |
+| `neutral_height` | m | no | ≥ -50, ≤ 50; default 0 | Height of the neutral plane above the floor of the doorway, where the two pressures are equal. Without a value it is taken at the floor, which is the worst case; half the height is a common estimate for a room without other openings and gives about half the force. |
 | `wind_pressure` | Pa | no | ≥ -500, ≤ 500; default 0 | Wind pressure on the door, which adds to the stack difference over the whole height. Give it negative where the wind draws air out. |
 | `nozzle_width` | m | yes | > 0, ≤ 1 | Thickness of the jet where it leaves the nozzle. |
 | `jet_velocity` | m/s | no | > 0, ≤ 50 | Velocity of the jet at the nozzle. Leave it out to get the velocity the balance asks for instead. |
@@ -270355,7 +270361,7 @@ When to use: Use this for the jet an air curtain has to blow. For the air that c
 | Name | Unit | Description |
 | --- | --- | --- |
 | `pressure_force` | N/m | Force the air across the door puts on each metre of its width. |
-| `stack_difference` | Pa | Largest stack difference over the height of the door. |
+| `stack_difference` | Pa | Largest pressure difference over the height of the door, from the stack and the wind together. |
 | `jet_momentum` | N/m | Momentum the jet carries on each metre of the door, at the velocity that was given. |
 | `required_velocity` | m/s | Velocity the nozzle needs for the momentum that was asked for. |
 | `momentum_margin` | — | Momentum of the jet divided by the momentum it was asked for. At or above one the curtain holds. |
@@ -270396,6 +270402,7 @@ Related: `mechanical/N-6108`, `mechanical/N-3204`, `mechanical/N-2003`, `mechani
 
 **History**
 
+- 2026-12-27 · 1.0.1 · maintenance · The texts say which neutral height is used without a value, and that stack_difference contains the wind. ([#749](https://github.com/CalcBasis/calcbasis/pull/749))
 - 2026-12-26 · 1.0.0 · added · First release.
 
 ## mechanical/N-6110
@@ -273187,9 +273194,9 @@ Related: `mechanical/N-8001`, `mechanical/N-8004`, `mechanical/N-8005`
 
 **Cascade refrigeration cycle: two circuits joined by one heat exchanger**
 
-Tier `open` · version 1.0.0 · verified by test cases, open to community checking
+Tier `open` · version 1.0.1 · verified by test cases, open to community checking
 
-Cascade refrigeration cycle, where a low stage circuit with its own refrigerant takes the cooling load and throws its heat into the evaporator of a high stage circuit that throws it to the air or the water: the heat that crosses the cascade heat exchanger, the work of each circuit, the refrigerant each one carries and the coefficient of performance of the two together, with the middle temperature that makes the work least when both circuits are taken as a fixed share of the reversible cycle.
+Cascade refrigeration cycle, where a low stage circuit with its own refrigerant takes the cooling load and throws its heat into the evaporator of a high stage circuit that throws it to the air or the water: the heat that crosses the cascade heat exchanger, the work of each circuit, the refrigerant each one carries and the coefficient of performance of the two together, with the usual middle temperature, which gives both circuits the same reversible coefficient of performance.
 
 When to use: Use this for two circuits in series with different refrigerants. For one circuit with two stages use mechanical/N-8003.
 
@@ -273200,7 +273207,7 @@ When to use: Use this for two circuits in series with different refrigerants. Fo
 | `cooling_load` | kW | yes | > 0, ≤ 100000 | Cooling the low stage circuit takes at its evaporator. |
 | `evaporating_temperature` | degC | no | ≥ -100, ≤ 10; default -55 | Temperature the low stage evaporates at. |
 | `condensing_temperature` | degC | no | ≥ 10, ≤ 70; default 40 | Temperature the high stage condenses at. |
-| `intermediate_temperature` | degC | no | ≥ -60, ≤ 40 | Temperature the low stage condenses at in the cascade heat exchanger. Leave it out to use the temperature that makes the work least. |
+| `intermediate_temperature` | degC | no | ≥ -60, ≤ 40 | Temperature the low stage condenses at in the cascade heat exchanger. Leave it out to use the usual one, from the geometric mean. |
 | `cascade_difference` | degC | no | ≥ 1, ≤ 15; default 5 | Temperature the cascade heat exchanger needs between the two circuits. |
 | `low_efficiency` | — | no | ≥ 0.1, ≤ 0.9; default 0.45 | How much of the reversible cycle the low stage reaches, with its compressor. |
 | `high_efficiency` | — | no | ≥ 0.1, ≤ 0.9; default 0.5 | How much of the reversible cycle the high stage reaches. |
@@ -273219,7 +273226,7 @@ When to use: Use this for two circuits in series with different refrigerants. Fo
 | `rejected` | kW | Heat the high stage throws away at its condenser. |
 | `low_cop` | — | Coefficient of performance of the low stage. |
 | `high_cop` | — | Coefficient of performance of the high stage. |
-| `best_intermediate` | degC | Temperature the low stage should condense at to make the work least. |
+| `best_intermediate` | degC | Usual temperature for the low stage to condense at: both circuits then have the same reversible coefficient of performance. |
 | `low_flow` | kg/s | Refrigerant the low stage carries. |
 | `high_flow` | kg/s | Refrigerant the high stage carries. |
 | `low_lift` | K | Temperature the low stage lifts over. |
@@ -273230,7 +273237,7 @@ When to use: Use this for two circuits in series with different refrigerants. Fo
 - `COP_l = η_l·T_e/(T_m − T_e), COP_h = η_h·(T_m − Δt_c)/(T_c − T_m + Δt_c)`
 - `P_l = Q_e/COP_l, Q_m = Q_e + P_l`
 - `P_h = Q_m/COP_h, Q_c = Q_m + P_h`
-- `COP = Q_e/(P_l + P_h), least work at T_m = √(T_e·T_c) with the cascade difference added`
+- `COP = Q_e/(P_l + P_h), usual T_m = √(T_e·T_c) + Δt_c/2`
 
 **Assumptions**
 
@@ -273242,7 +273249,7 @@ When to use: Use this for two circuits in series with different refrigerants. Fo
 **Limitations**
 
 - The share of the reversible cycle is what carries the model. Reading it off a real pair of compressors matters far more than the arithmetic here. A screw or a scroll at a large lift often falls below 0.4.
-- The best middle temperature of the geometric mean holds where both circuits reach the same share. Where one circuit is much better than the other, the best temperature moves towards the worse one.
+- The usual middle temperature is a rule of thumb that splits the lift evenly. It does not make the work of this model least: with a fixed share for each circuit the work has no lowest point between the ends. In a real plant the share falls as the lift grows, and that is what makes an even split good. Find the best temperature with the data of the compressors at several lifts.
 - Which refrigerants may be paired is set by their triple point, their critical point and by what the rules allow. The cold circuit usually runs carbon dioxide, ethene or R-23, which have to be kept from bursting the circuit when the plant stands still and warms up.
 - The refrigerating effect has to come from the property table of the refrigerant at the temperatures of this cycle. Use mechanical/N-8001 or mechanical/N-8002 to work the circuits out point by point.
 
@@ -273256,6 +273263,7 @@ Related: `mechanical/N-8001`, `mechanical/N-8002`, `mechanical/N-8003`, `mechani
 
 **History**
 
+- 2026-12-27 · 1.0.1 · correction · The middle temperature is described as a rule of thumb, not as the one with the least work. ([#749](https://github.com/CalcBasis/calcbasis/pull/749))
 - 2026-12-26 · 1.0.0 · added · First release.
 
 ## mechanical/N-8005
@@ -275206,7 +275214,7 @@ Related: `mechanical/N-8301`, `mechanical/N-8303`, `mechanical/N-8304`, `mechani
 
 **SEER2 and HSPF2 of a single stage air conditioner or heat pump (AHRI 210/240)**
 
-Tier `open` · version 1.0.0 · verified by test cases, open to community checking
+Tier `open` · version 1.0.1 · verified by test cases, open to community checking
 
 Seasonal efficiency of a single stage air conditioner or heat pump after AHRI 210/240: SEER2 from the efficiency ratio of the part load test with the part load factor of clause 11.2.1.1, and HSPF2 over the eighteen temperature bins of a climate region, with the load line of the region, the capacity and the power taken between the test points, the part load factor where the unit is larger than the load, the resistance heat where it is smaller, the hours the compressor is locked out, and the defrost factor of a unit with demand defrost.
 
@@ -275244,7 +275252,7 @@ When to use: Use this for the seasonal figures of a single stage unit. For the f
 | `compressor_energy` | W*h | Energy the heat pump itself uses over the season. |
 | `resistance_energy` | W*h | Energy the resistance heat uses over the season. |
 | `resistance_share` | — | Share of the heat over the season that the resistance heat gives. |
-| `balance_point` | degF | Temperature at which the capacity of the heat pump just meets the load. |
+| `balance_point` | degF | Outdoor temperature at which the capacity of the heat pump just meets the load; left out if it does so at every temperature. |
 | `defrost_factor` | — | Factor for a demand defrost control. |
 | `design_load` | W | Load of the building at the design temperature of the region. |
 | `seasonal_cop` | — | Mean coefficient of performance over the heating season. |
@@ -275283,6 +275291,7 @@ Related: `mechanical/N-8301`, `mechanical/N-8302`, `mechanical/N-8304`, `mechani
 
 **History**
 
+- 2026-12-27 · 1.0.1 · correction · The balance point is the temperature itself, not the next colder bin. ([#749](https://github.com/CalcBasis/calcbasis/pull/749))
 - 2026-12-26 · 1.0.0 · added · First release.
 
 ## mechanical/N-8304
@@ -276314,7 +276323,7 @@ Related: `mechanical/N-8405`, `mechanical/N-8406`, `mechanical/N-8411`, `mechani
 
 **Energy, money and carbon dioxide a solar heating system saves over its life (GB 50495, superseded edition)**
 
-Tier `open` · version 1.0.0 · verified by test cases, open to community checking
+Tier `open` · version 1.0.1 · verified by test cases, open to community checking
 
 What a solar heating system saves after annex F of GB 50495: the energy it saves in a year from the area of its collectors, the sun that falls on them and its efficiency less the losses; the money that saves over the life of the system with the discount factor of the market rate and the rise in the price of fuel; the cost of each unit of energy saved, which is the cost benefit ratio; and the carbon dioxide that is not given off.
 
@@ -276350,8 +276359,8 @@ When to use: Use this for what a solar heating system saves over its life. For w
 | `cost_benefit_mj` | 1/MJ | What each MJ saved costs. |
 | `carbon_saving` | kg | Carbon dioxide that is not given off over those years. |
 | `annual_saving_kwh` | kW*h | Energy the system saves in a year, in kWh. |
-| `payback` | a | Years the saving takes to pay back what the solar part cost, without discounting. |
-| `annual_money` | — | Money the system saves in the first year. |
+| `payback` | a | Years the saving takes to pay back what the solar part cost, without discounting and without the upkeep, which lifetime_money does take off. |
+| `annual_money` | — | Money the saved fuel would have cost in the first year, before the upkeep of the system. |
 
 **Formulas**
 
@@ -276386,6 +276395,7 @@ Related: `mechanical/N-8410`, `mechanical/N-8405`, `mechanical/N-8404`, `mechani
 
 **History**
 
+- 2026-12-27 · 1.0.1 · maintenance · The texts say that annual_money and payback leave the upkeep out. ([#749](https://github.com/CalcBasis/calcbasis/pull/749))
 - 2026-12-26 · 1.0.0 · added · First release.
 
 ## mechanical/N-8413
@@ -276524,7 +276534,7 @@ Related: `mechanical/N-8504`, `mechanical/N-8505`, `mechanical/N-8001`
 
 **Capacity a cold store counts as, from the nominal volume of its rooms (GB 50072-2021 clause 3.0.2)**
 
-Tier `open` · version 1.0.0 · verified by test cases, open to community checking
+Tier `open` · version 1.0.1 · verified by test cases, open to community checking
 
 Capacity a cold store counts as, after clause 3.0.2 of GB 50072-2021: the nominal volume of each cold room is multiplied by the share of that volume the goods really take and by the density of the goods, and the rooms are added up, so that stores of different shapes can be compared and charged by one figure.
 
@@ -276565,7 +276575,7 @@ When to use: Use this for the capacity a cold store counts as. For what a freezi
 **Limitations**
 
 - Clause 3.0.3 wants the factor worked out by taking the aisles, the equipment, the columns, the gaps around the goods and the pallets out of the volume. Table 1 of the explanation is only what to fall back on where that cannot be worked out.
-- Table 1 of the explanation starts at 500 m³. A room smaller than that is not covered by it.
+- Table 1 of the explanation starts at 500 m³. For a smaller room the page uses the first line of the table and warns; the real share is often lower, so give the factor.
 - The capacity is a figure for comparing and charging. It is not how much the room can really hold on a given day, which depends on the packing and the pallets.
 - A store that keeps its goods on racks is counted by the largest load of each pallet position instead, which clause 3.0.4 asks for.
 
@@ -276579,6 +276589,7 @@ Related: `mechanical/N-8503`, `mechanical/N-8501`, `mechanical/N-8506`, `mechani
 
 **History**
 
+- 2026-12-27 · 1.0.1 · maintenance · The limitation says what the page does for a room below 500 m³. ([#749](https://github.com/CalcBasis/calcbasis/pull/749))
 - 2026-12-26 · 1.0.0 · added · First release.
 
 ## mechanical/N-8503
@@ -277651,7 +277662,7 @@ Related: `mechanical/N-9002`, `mechanical/N-9005`, `mechanical/N-9006`, `mechani
 
 **Closed circuit cooling tower: the fluid in the coil, the film on it and the air around it**
 
-Tier `open` · version 1.0.0 · verified by test cases, open to community checking
+Tier `open` · version 1.0.1 · verified by test cases, open to community checking
 
 Fluid a closed circuit cooling tower gives back, where the fluid runs inside a coil that is sprayed with water and the air takes the heat away by evaporating part of that spray. The two steps are worked out one after the other down the tower: the coil passes heat into the film of water on it, and the film passes it into the air through the enthalpy difference of Merkel, with the temperature of the film settling where the two are equal.
 
@@ -277688,7 +277699,7 @@ When to use: Use this for a tower where the fluid stays inside a coil. For an op
 
 **Formulas**
 
-- `coil: dQ = UA·(t_f − t_s)/n`
+- `coil: dQ = UA·(t_f − t_s)/n, with t_f and h_a the means of the two ends of the step`
 - `film to air: dQ = K_a·(h_s(t_s) − h_a)/n`
 - `the film settles where the two are equal, which fixes t_s in each step`
 - `fluid: dt_f = dQ/(m_f·c_f), air: dh_a = dQ/m_a`
@@ -277719,6 +277730,7 @@ Related: `mechanical/N-9010`, `mechanical/N-9005`, `mechanical/N-9002`, `mechani
 
 **History**
 
+- 2026-12-27 · 1.0.1 · correction · Each step works with the mean temperatures of its two ends. ([#749](https://github.com/CalcBasis/calcbasis/pull/749))
 - 2026-12-26 · 1.0.0 · added · First release.
 
 ## mechanical/N-9013
@@ -277933,7 +277945,7 @@ Related: `mechanical/N-9101`, `mechanical/N-9001`
 
 **Make-up water, blowdown and drift of an open cooling system, and its side filter (GB/T 50050)**
 
-Tier `open` · version 1.0.0 · verified by test cases, open to community checking
+Tier `open` · version 1.0.1 · verified by test cases, open to community checking
 
 Water balance of an open industrial recirculating cooling system after clauses 3.1.11, 5.0.6, 4.0.3 and 4.0.4 of GB/T 50050: the tower evaporates a share of the circulating water that grows with the range, the cycles of concentration fix how much make-up that evaporation needs, what is left over the drift has to leave as blowdown, and a side stream is filtered or treated to hold the suspended solids or another substance at the value the water standard allows.
 
@@ -277954,7 +277966,7 @@ When to use: Use this for the water an open cooling system loses and takes in. F
 | `filtered_solids` | mg/L | no | ≥ 0, ≤ 10000 | Suspended solids of the water that leaves the side filter. |
 | `air_flow` | m**3/h | no | ≥ 0, ≤ 1e+09; default 0 | Air the tower moves. Leave it out to drop the dust the tower washes out of the air. |
 | `air_dust` | g/m**3 | no | ≥ 0, ≤ 10; default 0 | Dust the air holds. |
-| `settling_coefficient` | — | no | ≥ 0, ≤ 1; default 0.2 | Share of the dust that settles out in the basin. Clause 4.0.4 takes 0.2 where there is no measurement. |
+| `settling_coefficient` | — | no | ≥ 0, ≤ 1; default 0.2 | Settling coefficient of the suspended solids. The formula multiplies the dust of the air by it, so it is the share that loads the side filter. Clause 4.0.4 takes 0.2 where there is no measurement. |
 | `make_up_substance` | mg/L | no | ≥ 0, ≤ 100000 | Content of the substance in the make-up water. Leave this and the two below out not to work the side stream out. |
 | `circulating_substance` | mg/L | no | ≥ 0, ≤ 100000 | Content the circulating water may hold. |
 | `treated_substance` | mg/L | no | ≥ 0, ≤ 100000 | Content of the water that leaves the side stream plant. |
@@ -277984,7 +277996,7 @@ When to use: Use this for the water an open cooling system loses and takes in. F
 
 - The system is open and runs steadily, so what comes in as make-up leaves as evaporation, blowdown and drift.
 - The evaporation carries pure water away, which is what lets the cycles of concentration be written against the make-up.
-- The dust of the air is washed into the water and a share of it settles in the basin, as clause 4.0.4 has it.
+- The dust of the air is washed into the water, and the share of the settling coefficient of clause 4.0.4 loads the side filter.
 
 **Limitations**
 
@@ -278004,6 +278016,7 @@ Related: `mechanical/N-9105`, `mechanical/N-9106`, `mechanical/N-9108`, `mechani
 
 **History**
 
+- 2026-12-27 · 1.0.1 · maintenance · The text explains how the settling coefficient acts. ([#749](https://github.com/CalcBasis/calcbasis/pull/749))
 - 2026-12-26 · 1.0.0 · added · First release.
 
 ## mechanical/N-9104

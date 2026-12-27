@@ -264,3 +264,22 @@ cases:
     height: 10 m
     hill_type: hill_or_ridge
   expect_error: missing_input
+- id: L-4302-B4
+  title: Shielding of a building above 25 m
+  kind: boundary
+  source: s = 30·(10/4 + 5)/√(30·30) = 7.5, so M_s = 0.9 + 0.1·1.5/6 = 0.925; the 2021 edition would take 1.
+  inputs:
+    regional_speed: 45 m/s
+    terrain_height_multiplier: 1.0
+    height: 30 m
+    shielding_count: 4
+    shielding_height: 30 m
+    shielding_breadth: 30 m
+  expect:
+    warnings:
+    - shielding_of_a_tall_building
+    results:
+      shielding_multiplier:
+        value: 0.925
+        unit: '1'
+        rel_tol: 1.0e-06

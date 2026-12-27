@@ -80,7 +80,8 @@ def _formula(v, ctx):
         raise CalcError("missing_input", f"{CALC_ID}: the redundancy factor needs largest_shear_ratio and ground_floor_area.", hint="Give both, or neither.")  # fmt: skip
     if v["largest_shear_ratio"] is not None:
         rho = 2.0 - 20.0 / (v["largest_shear_ratio"] * sqrt(v["ground_floor_area"] / FT**2))
-        out["redundancy_factor"] = min(max(rho, 1.0), 1.5)
+        # 1630.1.1: the factor is 1 in zones 0, 1 and 2 (Z up to 0.2)
+        out["redundancy_factor"] = min(max(rho, 1.0), 1.5) if v["zone_factor"] > 0.2 else 1.0
         out["design_shear"] = out["redundancy_factor"] * shear
         if v["system"] == "special_moment_frame" and out["redundancy_factor"] > 1.25:
             ctx.warn("redundancy_too_low", "Special moment frames must have a factor of 1.25 or less: add bays.")
@@ -96,7 +97,7 @@ register(
     Calculation(
         id=CALC_ID,
         name="Seismic base shear and floor forces (UBC 1997)",
-        version="1.0.0",
+        version="1.0.1",
         summary="Static base shear with its limits, period, force at the top, floor forces, redundancy factor and drift limit of a building to section 1630 of the 1997 Uniform Building Code.",
         keywords=(
             "UBC 1997 base shear",
@@ -248,7 +249,7 @@ register(
             "T_A = C_t h_n^(3/4) with h_n in ft; T_B ≤ 1.3 T_A in zone 4, 1.4 T_A elsewhere",
             "F_t = 0.07 T V ≤ 0.25 V; F_t = 0 for T ≤ 0.7 s",
             "F_x = (V − F_t) w_x h_x / Σ w_i h_i",
-            "ρ = 2 − 20 / (r_max √A_B) with A_B in ft², 1.0 ≤ ρ ≤ 1.5",
+            "ρ = 2 − 20 / (r_max √A_B) with A_B in ft², 1.0 ≤ ρ ≤ 1.5; ρ = 1 in zones 0 to 2 (Z ≤ 0.2)",
             "δ_M = 0.7 R δ_S; limit 0.025 for T < 0.7 s, 0.020 otherwise",
         ),
         assumptions=(
@@ -258,6 +259,7 @@ register(
         limitations=(
             "The tables of C_a, C_v, N_v and R are not included; give the values yourself.",
             "The simplified static procedure, accidental torsion, P-delta effects and the vertical component are not included.",
+            "For the drift check use the forces without the redundancy factor: it is 1 there.",
             "For the drift check the code lets you leave out 0.11 C_a I W and the limit of the period.",
         ),
         sources=(

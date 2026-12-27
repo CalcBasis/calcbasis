@@ -69,7 +69,7 @@ register(
     Calculation(
         id=CALC_ID,
         name="Momentum an air curtain over a doorway needs against the stack and the wind, and the air it blows",
-        version="1.0.0",
+        version="1.0.1",
         summary=(
             "Momentum an air curtain has to blow down a doorway to stand against the air that would otherwise "
             "cross it: the stack difference over the height of the opening and the wind pressure are added into "
@@ -126,7 +126,7 @@ register(
             ),
             Param(
                 "neutral_height",
-                "Height of the neutral plane above the floor of the doorway, where the two pressures are equal. Half the height is the usual start where nothing else is known.",
+                "Height of the neutral plane above the floor of the doorway, where the two pressures are equal. Without a value it is taken at the floor, which is the worst case; half the height is a common estimate for a room without other openings and gives about half the force.",
                 unit="m",
                 symbol="y_0",
                 hard_min=-50.0,
@@ -185,7 +185,12 @@ register(
         ),
         outputs=(
             Output("pressure_force", "Force the air across the door puts on each metre of its width.", "N/m", "F"),
-            Output("stack_difference", "Largest stack difference over the height of the door.", "Pa", "Δp_m"),
+            Output(
+                "stack_difference",
+                "Largest pressure difference over the height of the door, from the stack and the wind together.",
+                "Pa",
+                "Δp_m",
+            ),
             Output(
                 "jet_momentum",
                 "Momentum the jet carries on each metre of the door, at the velocity that was given.",

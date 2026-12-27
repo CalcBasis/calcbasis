@@ -103,7 +103,7 @@ register(
     Calculation(
         id=CALC_ID,
         name="Make-up water, blowdown and drift of an open cooling system, and its side filter (GB/T 50050)",
-        version="1.0.0",
+        version="1.0.1",
         summary=(
             "Water balance of an open industrial recirculating cooling system after clauses 3.1.11, 5.0.6, 4.0.3 "
             "and 4.0.4 of GB/T 50050: the tower evaporates a share of the circulating water that grows with the "
@@ -230,7 +230,7 @@ register(
             ),
             Param(
                 "settling_coefficient",
-                "Share of the dust that settles out in the basin. Clause 4.0.4 takes 0.2 where there is no measurement.",
+                "Settling coefficient of the suspended solids. The formula multiplies the dust of the air by it, so it is the share that loads the side filter. Clause 4.0.4 takes 0.2 where there is no measurement.",
                 unit="1",
                 symbol="K_s",
                 hard_min=0.0,
@@ -305,8 +305,8 @@ register(
                 "against the make-up."
             ),
             (
-                "The dust of the air is washed into the water and a share of it settles in the basin, as clause 4.0.4 "
-                "has it."
+                "The dust of the air is washed into the water, and the share of the settling coefficient of clause 4.0.4 "
+                "loads the side filter."
             ),
         ),
         limitations=(

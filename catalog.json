@@ -649227,7 +649227,7 @@
     {
       "id": "mechanical/H-1009",
       "name": "Effective conductivity of porous and two-phase materials: bounds and models",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "tier": "open",
       "availability": "available",
       "summary": "Effective thermal conductivity of a material made of a continuous phase with grains, fibres or pores in it: the bounds of Wiener and of Hashin and Shtrikman, and the models of Maxwell, Bruggeman, Hamilton and Crosser, Lewis and Nielsen, and Levy side by side.",
@@ -649456,7 +649456,7 @@
           "publisher": "A. Toptan, W. Jiang, A. Casagranda, B. W. Spencer, S. R. Novascone and J. D. Hales, Idaho National Laboratory, INL/JOU-21-62148",
           "year": 2021,
           "section": "Section 2, equations 2, 4, 10 to 13, 19 and 20, table 2",
-          "url": "https://inldigitallibrary.inl.gov/sites/sti/sti/Sort_61536.pdf",
+          "url": "https://doi.org/10.1016/j.nucengdes.2021.111355",
           "note": "Read for the bounds, the models and their constants, and for their comparison with finite element results."
         }
       ],
@@ -649467,7 +649467,7 @@
         "mechanical/H-9004"
       ],
       "available_versions": [
-        "1.0.0"
+        "1.0.1"
       ],
       "verification": {
         "cases": 9,
@@ -649504,8 +649504,24 @@
       "group": "heat-conduction",
       "slug": "h-1009-porous-two-phase-conductivity",
       "guidance": "Use this for filled resins, porous ceramics, foams and packed solids. Trust a model only between the isotropic bounds, and measure when the two phases differ by more than ten times. For grains with a gas between them use mechanical/H-3305.",
-      "updated": "2026-12-26",
+      "updated": "2026-12-27",
       "changes": [
+        {
+          "version": "1.0.1",
+          "date": "2026-12-27",
+          "kind": "maintenance",
+          "summary": "The link of the source goes to the right paper.",
+          "reason": "The old address now opens another report of the same laboratory.",
+          "effect_on_results": "No number changes.",
+          "reported_by": "AI agent auditing the hosted service",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 749,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/749"
+            }
+          ]
+        },
         {
           "version": "1.0.0",
           "date": "2026-12-26",
@@ -666875,7 +666891,7 @@
     {
       "id": "mechanical/H-3007",
       "name": "Wind on an insulated pipe: coefficient of convection by several equations",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "tier": "open",
       "availability": "available",
       "summary": "Coefficient of convection of wind across a pipe or its insulation by the two equations of GB 50264-2013, by IS 14164 and by the equation of Churchill and Bernstein with the properties of air, side by side, with their spread.",
@@ -667103,12 +667119,12 @@
         "mechanical/P-802"
       ],
       "available_versions": [
-        "1.0.0"
+        "1.0.1"
       ],
       "verification": {
-        "cases": 7,
+        "cases": 8,
         "by_kind": {
-          "boundary": 1,
+          "boundary": 2,
           "cross_check": 4,
           "reject": 2
         },
@@ -667134,8 +667150,24 @@
       "group": "convection",
       "slug": "h-3007-wind-on-insulated-pipe",
       "guidance": "Use this to see how far the usual equations for wind on a pipe or its insulation differ before you rely on one of them. For work to the Chinese code take mechanical/H-5013, for the full Indian method mechanical/H-5105.",
-      "updated": "2026-12-25",
+      "updated": "2026-12-27",
       "changes": [
+        {
+          "version": "1.0.1",
+          "date": "2026-12-27",
+          "kind": "change",
+          "summary": "A warning says when the diameter is above the 0.6 m of the Indian equation.",
+          "reason": "The page used 0.6 m there and said so only in the formula.",
+          "effect_on_results": "No number changes.",
+          "reported_by": "AI agent auditing the hosted service",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 749,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/749"
+            }
+          ]
+        },
         {
           "version": "1.0.0",
           "date": "2026-12-25",
@@ -940030,7 +940062,7 @@
     {
       "id": "mechanical/L-4302",
       "name": "Site wind speed and wind pressure (AS/NZS 1170.2:2011)",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "tier": "open",
       "availability": "available",
       "summary": "Site wind speed from the regional speed with the direction, terrain, shielding and topographic multipliers, and the design wind pressure, to the Australian and New Zealand standard AS/NZS 1170.2:2011.",
@@ -940443,7 +940475,8 @@
       "limitations": [
         "The tables of regional speeds, direction multipliers, terrain multipliers and shape factors are not included.",
         "Find the largest speed within 45° of each face of the building.",
-        "No shielding applies where the ground upwind rises or falls by more than 0.2."
+        "No shielding applies where the ground upwind rises or falls by more than 0.2.",
+        "The 2021 edition takes the shielding multiplier as 1 for structures above 25 m; the page warns there."
       ],
       "applicability_checks": [],
       "sources": [
@@ -940461,12 +940494,12 @@
         "mechanical/L-2007"
       ],
       "available_versions": [
-        "1.0.0"
+        "1.0.1"
       ],
       "verification": {
-        "cases": 12,
+        "cases": 13,
         "by_kind": {
-          "boundary": 3,
+          "boundary": 4,
           "hand_calculation": 6,
           "reject": 3
         },
@@ -940489,8 +940522,24 @@
       "group": "load-india",
       "slug": "l-4302-asnzs-1170-site-wind",
       "guidance": "Use this for wind loads in Australia and New Zealand. Take the regional speed and the terrain multiplier from the tables of the standard, and calculate each wind direction. The 2021 edition has replaced this one, so use the result for reference only.",
-      "updated": "2026-12-26",
+      "updated": "2026-12-27",
       "changes": [
+        {
+          "version": "1.0.1",
+          "date": "2026-12-27",
+          "kind": "change",
+          "summary": "A warning says that the 2021 edition gives no shielding above 25 m.",
+          "reason": "A reader could take the lower wind speed for a tall building without knowing the limit of the current edition.",
+          "effect_on_results": "No number changes.",
+          "reported_by": "AI agent auditing the hosted service",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 749,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/749"
+            }
+          ]
+        },
         {
           "version": "1.0.0",
           "date": "2026-12-26",
@@ -976843,7 +976892,7 @@
     {
       "id": "mechanical/L-8301",
       "name": "Seismic base shear and floor forces (UBC 1997)",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "tier": "open",
       "availability": "available",
       "summary": "Static base shear with its limits, period, force at the top, floor forces, redundancy factor and drift limit of a building to section 1630 of the 1997 Uniform Building Code.",
@@ -977196,8 +977245,8 @@
           "latex": "F_x = \\dfrac{(V - F_t) w_x h_x}{\\sum w_i h_i}"
         },
         {
-          "text": "ρ = 2 − 20 / (r_max √A_B) with A_B in ft², 1.0 ≤ ρ ≤ 1.5",
-          "latex": "\\rho = 2 - \\dfrac{20}{r_{max} \\sqrt{A_B}} \\ (A_B \\text{ in ft}^2), \\quad 1.0 \\le \\rho \\le 1.5"
+          "text": "ρ = 2 − 20 / (r_max √A_B) with A_B in ft², 1.0 ≤ ρ ≤ 1.5; ρ = 1 in zones 0 to 2 (Z ≤ 0.2)",
+          "latex": "\\rho = 2 - \\dfrac{20}{r_{max} \\sqrt{A_B}} \\ (A_B \\text{ in ft}^2), \\quad 1.0 \\le \\rho \\le 1.5; \\quad \\rho = 1 \\ (Z \\le 0.2)"
         },
         {
           "text": "δ_M = 0.7 R δ_S; limit 0.025 for T < 0.7 s, 0.020 otherwise",
@@ -977211,6 +977260,7 @@
       "limitations": [
         "The tables of C_a, C_v, N_v and R are not included; give the values yourself.",
         "The simplified static procedure, accidental torsion, P-delta effects and the vertical component are not included.",
+        "For the drift check use the forces without the redundancy factor: it is 1 there.",
         "For the drift check the code lets you leave out 0.11 C_a I W and the limit of the period."
       ],
       "applicability_checks": [],
@@ -977237,13 +977287,13 @@
         "mechanical/L-8307"
       ],
       "available_versions": [
-        "1.0.0"
+        "1.0.1"
       ],
       "verification": {
-        "cases": 10,
+        "cases": 11,
         "by_kind": {
           "boundary": 2,
-          "hand_calculation": 5,
+          "hand_calculation": 6,
           "reject": 3
         },
         "file": "validation/mechanical/L-8301.yaml"
@@ -977264,8 +977314,25 @@
       "group": "load-india",
       "slug": "l-8301-ubc-1997-base-shear",
       "guidance": "Use this only where a contract or a local rule still names the 1997 Uniform Building Code. Take C_a, C_v, N_v and R from the tables of the code. The International Building Code has replaced it: for a current American design use ASCE 7.",
-      "updated": "2026-12-26",
+      "updated": "2026-12-27",
       "changes": [
+        {
+          "version": "1.0.1",
+          "date": "2026-12-27",
+          "kind": "correction",
+          "summary": "The redundancy factor is 1 in seismic zones 0, 1 and 2.",
+          "reason": "Clause 1630.1.1 takes the factor as 1 there. The page used the formula in every zone.",
+          "effect_on_results": "redundancy_factor and design_shear for a zone factor of 0.2 or less, which were up to 50 % too high (on the safe side). The code also takes the factor as 1 for the drift; the page now says so.",
+          "erratum": "E-0057",
+          "reported_by": "AI agent auditing the hosted service",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 749,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/749"
+            }
+          ]
+        },
         {
           "version": "1.0.0",
           "date": "2026-12-26",
@@ -1187882,7 +1187949,7 @@
     {
       "id": "mechanical/N-6109",
       "name": "Momentum an air curtain over a doorway needs against the stack and the wind, and the air it blows",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "tier": "open",
       "availability": "available",
       "summary": "Momentum an air curtain has to blow down a doorway to stand against the air that would otherwise cross it: the stack difference over the height of the opening and the wind pressure are added into one force on each metre of the door, the jet carries a momentum of its own that is the density times the thickness times the square of the velocity, and the two are set against each other to give the velocity the nozzle needs and the air it then blows.",
@@ -1187950,7 +1188017,7 @@
         },
         {
           "name": "neutral_height",
-          "description": "Height of the neutral plane above the floor of the doorway, where the two pressures are equal. Half the height is the usual start where nothing else is known.",
+          "description": "Height of the neutral plane above the floor of the doorway, where the two pressures are equal. Without a value it is taken at the floor, which is the worst case; half the height is a common estimate for a room without other openings and gives about half the force.",
           "kind": "quantity",
           "required": false,
           "symbol": "y_0",
@@ -1188064,7 +1188131,7 @@
         },
         {
           "name": "stack_difference",
-          "description": "Largest stack difference over the height of the door.",
+          "description": "Largest pressure difference over the height of the door, from the stack and the wind together.",
           "unit": "Pa",
           "symbol": "Δp_m",
           "symbol_latex": "\\Delta p_m"
@@ -1188164,7 +1188231,7 @@
         "mechanical/N-6003"
       ],
       "available_versions": [
-        "1.0.0"
+        "1.0.1"
       ],
       "verification": {
         "cases": 8,
@@ -1188194,8 +1188261,24 @@
       "group": "room-air-distribution",
       "slug": "n-6109-air-curtain-momentum",
       "guidance": "Use this for the jet an air curtain has to blow. For the air that crosses an open door use mechanical/N-3204.",
-      "updated": "2026-12-26",
+      "updated": "2026-12-27",
       "changes": [
+        {
+          "version": "1.0.1",
+          "date": "2026-12-27",
+          "kind": "maintenance",
+          "summary": "The texts say which neutral height is used without a value, and that stack_difference contains the wind.",
+          "reason": "The description of the input and its default did not fit together.",
+          "effect_on_results": "No number changes.",
+          "reported_by": "AI agent auditing the hosted service",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 749,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/749"
+            }
+          ]
+        },
         {
           "version": "1.0.0",
           "date": "2026-12-26",
@@ -1199933,10 +1200016,10 @@
     {
       "id": "mechanical/N-8004",
       "name": "Cascade refrigeration cycle: two circuits joined by one heat exchanger",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "tier": "open",
       "availability": "available",
-      "summary": "Cascade refrigeration cycle, where a low stage circuit with its own refrigerant takes the cooling load and throws its heat into the evaporator of a high stage circuit that throws it to the air or the water: the heat that crosses the cascade heat exchanger, the work of each circuit, the refrigerant each one carries and the coefficient of performance of the two together, with the middle temperature that makes the work least when both circuits are taken as a fixed share of the reversible cycle.",
+      "summary": "Cascade refrigeration cycle, where a low stage circuit with its own refrigerant takes the cooling load and throws its heat into the evaporator of a high stage circuit that throws it to the air or the water: the heat that crosses the cascade heat exchanger, the work of each circuit, the refrigerant each one carries and the coefficient of performance of the two together, with the usual middle temperature, which gives both circuits the same reversible coefficient of performance.",
       "review_status": "community_verification",
       "inputs": [
         {
@@ -1199996,7 +1200079,7 @@
         },
         {
           "name": "intermediate_temperature",
-          "description": "Temperature the low stage condenses at in the cascade heat exchanger. Leave it out to use the temperature that makes the work least.",
+          "description": "Temperature the low stage condenses at in the cascade heat exchanger. Leave it out to use the usual one, from the geometric mean.",
           "kind": "quantity",
           "required": false,
           "symbol": "t_m",
@@ -1200159,7 +1200242,7 @@
         },
         {
           "name": "best_intermediate",
-          "description": "Temperature the low stage should condense at to make the work least.",
+          "description": "Usual temperature for the low stage to condense at: both circuits then have the same reversible coefficient of performance.",
           "unit": "degC",
           "symbol": "t_b",
           "symbol_latex": "t_b"
@@ -1200208,8 +1200291,8 @@
           "latex": "P_h = \\frac{Q_m}{COP_h}, \\quad Q_c = Q_m + P_h"
         },
         {
-          "text": "COP = Q_e/(P_l + P_h), least work at T_m = √(T_e·T_c) with the cascade difference added",
-          "latex": "COP = \\frac{Q_e}{P_l + P_h}, \\quad T_m \\approx \\sqrt{T_e T_c}"
+          "text": "COP = Q_e/(P_l + P_h), usual T_m = √(T_e·T_c) + Δt_c/2",
+          "latex": "COP = \\frac{Q_e}{P_l + P_h}, \\quad T_m = \\sqrt{T_e T_c} + \\frac{\\Delta t_c}{2}"
         }
       ],
       "assumptions": [
@@ -1200220,7 +1200303,7 @@
       ],
       "limitations": [
         "The share of the reversible cycle is what carries the model. Reading it off a real pair of compressors matters far more than the arithmetic here. A screw or a scroll at a large lift often falls below 0.4.",
-        "The best middle temperature of the geometric mean holds where both circuits reach the same share. Where one circuit is much better than the other, the best temperature moves towards the worse one.",
+        "The usual middle temperature is a rule of thumb that splits the lift evenly. It does not make the work of this model least: with a fixed share for each circuit the work has no lowest point between the ends. In a real plant the share falls as the lift grows, and that is what makes an even split good. Find the best temperature with the data of the compressors at several lifts.",
         "Which refrigerants may be paired is set by their triple point, their critical point and by what the rules allow. The cold circuit usually runs carbon dioxide, ethene or R-23, which have to be kept from bursting the circuit when the plant stands still and warms up.",
         "The refrigerating effect has to come from the property table of the refrigerant at the temperatures of this cycle. Use mechanical/N-8001 or mechanical/N-8002 to work the circuits out point by point."
       ],
@@ -1200240,7 +1200323,7 @@
         "mechanical/N-8507"
       ],
       "available_versions": [
-        "1.0.0"
+        "1.0.1"
       ],
       "verification": {
         "cases": 6,
@@ -1200272,8 +1200355,25 @@
       "group": "refrigeration-heat-pumps",
       "slug": "n-8004-cascade-cycle",
       "guidance": "Use this for two circuits in series with different refrigerants. For one circuit with two stages use mechanical/N-8003.",
-      "updated": "2026-12-26",
+      "updated": "2026-12-27",
       "changes": [
+        {
+          "version": "1.0.1",
+          "date": "2026-12-27",
+          "kind": "correction",
+          "summary": "The middle temperature is described as a rule of thumb, not as the one with the least work.",
+          "reason": "With a fixed share of the reversible cycle for each circuit, the work has no minimum between the two ends, so the claim was wrong.",
+          "effect_on_results": "No number changes. best_intermediate keeps its name and its value, the temperature at which both circuits have the same reversible coefficient of performance.",
+          "erratum": "E-0056",
+          "reported_by": "AI agent auditing the hosted service",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 749,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/749"
+            }
+          ]
+        },
         {
           "version": "1.0.0",
           "date": "2026-12-26",
@@ -1208696,7 +1208796,7 @@
     {
       "id": "mechanical/N-8303",
       "name": "SEER2 and HSPF2 of a single stage air conditioner or heat pump (AHRI 210/240)",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "tier": "open",
       "availability": "available",
       "summary": "Seasonal efficiency of a single stage air conditioner or heat pump after AHRI 210/240: SEER2 from the efficiency ratio of the part load test with the part load factor of clause 11.2.1.1, and HSPF2 over the eighteen temperature bins of a climate region, with the load line of the region, the capacity and the power taken between the test points, the part load factor where the unit is larger than the load, the resistance heat where it is smaller, the hours the compressor is locked out, and the defrost factor of a unit with demand defrost.",
@@ -1209027,7 +1209127,7 @@
         },
         {
           "name": "balance_point",
-          "description": "Temperature at which the capacity of the heat pump just meets the load.",
+          "description": "Outdoor temperature at which the capacity of the heat pump just meets the load; left out if it does so at every temperature.",
           "unit": "degF",
           "symbol": "t_b",
           "symbol_latex": "t_b"
@@ -1209119,7 +1209219,7 @@
         "mechanical/N-8309"
       ],
       "available_versions": [
-        "1.0.0"
+        "1.0.1"
       ],
       "verification": {
         "cases": 6,
@@ -1209150,8 +1209250,25 @@
       "group": "refrigeration-heat-pumps",
       "slug": "n-8303-seer2-hspf2",
       "guidance": "Use this for the seasonal figures of a single stage unit. For the full load efficiency ratio use mechanical/N-8302.",
-      "updated": "2026-12-26",
+      "updated": "2026-12-27",
       "changes": [
+        {
+          "version": "1.0.1",
+          "date": "2026-12-27",
+          "kind": "correction",
+          "summary": "The balance point is the temperature itself, not the next colder bin.",
+          "reason": "The page looked only at the middle of the 5 °F bins, and gave the first one where the load is above the capacity.",
+          "effect_on_results": "balance_point only, which was up to 5 °F too low (example of the report: 22 °F instead of 24.6 °F). HSPF2, SEER2 and the energies are unchanged.",
+          "erratum": "E-0055",
+          "reported_by": "AI agent auditing the hosted service",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 749,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/749"
+            }
+          ]
+        },
         {
           "version": "1.0.0",
           "date": "2026-12-26",
@@ -1213750,7 +1213867,7 @@
     {
       "id": "mechanical/N-8411",
       "name": "Energy, money and carbon dioxide a solar heating system saves over its life (GB 50495, superseded edition)",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "tier": "open",
       "availability": "available",
       "summary": "What a solar heating system saves after annex F of GB 50495: the energy it saves in a year from the area of its collectors, the sun that falls on them and its efficiency less the losses; the money that saves over the life of the system with the discount factor of the market rate and the rise in the price of fuel; the cost of each unit of energy saved, which is the cost benefit ratio; and the carbon dioxide that is not given off.",
@@ -1214055,14 +1214172,14 @@
         },
         {
           "name": "payback",
-          "description": "Years the saving takes to pay back what the solar part cost, without discounting.",
+          "description": "Years the saving takes to pay back what the solar part cost, without discounting and without the upkeep, which lifetime_money does take off.",
           "unit": "a",
           "symbol": "t_p",
           "symbol_latex": "t_p"
         },
         {
           "name": "annual_money",
-          "description": "Money the system saves in the first year.",
+          "description": "Money the saved fuel would have cost in the first year, before the upkeep of the system.",
           "unit": "1",
           "symbol": "S_1",
           "symbol_latex": "S_1"
@@ -1214126,7 +1214243,7 @@
         "mechanical/N-8409"
       ],
       "available_versions": [
-        "1.0.0"
+        "1.0.1"
       ],
       "verification": {
         "cases": 6,
@@ -1214157,8 +1214274,24 @@
       "group": "refrigeration-heat-pumps",
       "slug": "n-8411-solar-benefit",
       "guidance": "Use this for what a solar heating system saves over its life. For what its pipes lose use mechanical/N-8410.",
-      "updated": "2026-12-26",
+      "updated": "2026-12-27",
       "changes": [
+        {
+          "version": "1.0.1",
+          "date": "2026-12-27",
+          "kind": "maintenance",
+          "summary": "The texts say that annual_money and payback leave the upkeep out.",
+          "reason": "lifetime_money takes the upkeep off, the other two do not.",
+          "effect_on_results": "No number changes.",
+          "reported_by": "AI agent auditing the hosted service",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 749,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/749"
+            }
+          ]
+        },
         {
           "version": "1.0.0",
           "date": "2026-12-26",
@@ -1214796,7 +1214929,7 @@
     {
       "id": "mechanical/N-8502",
       "name": "Capacity a cold store counts as, from the nominal volume of its rooms (GB 50072-2021 clause 3.0.2)",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "tier": "open",
       "availability": "available",
       "summary": "Capacity a cold store counts as, after clause 3.0.2 of GB 50072-2021: the nominal volume of each cold room is multiplied by the share of that volume the goods really take and by the density of the goods, and the rooms are added up, so that stores of different shapes can be compared and charged by one figure.",
@@ -1214930,7 +1215063,7 @@
       ],
       "limitations": [
         "Clause 3.0.3 wants the factor worked out by taking the aisles, the equipment, the columns, the gaps around the goods and the pallets out of the volume. Table 1 of the explanation is only what to fall back on where that cannot be worked out.",
-        "Table 1 of the explanation starts at 500 m³. A room smaller than that is not covered by it.",
+        "Table 1 of the explanation starts at 500 m³. For a smaller room the page uses the first line of the table and warns; the real share is often lower, so give the factor.",
         "The capacity is a figure for comparing and charging. It is not how much the room can really hold on a given day, which depends on the packing and the pallets.",
         "A store that keeps its goods on racks is counted by the largest load of each pallet position instead, which clause 3.0.4 asks for."
       ],
@@ -1214953,7 +1215086,7 @@
         "mechanical/N-8504"
       ],
       "available_versions": [
-        "1.0.0"
+        "1.0.1"
       ],
       "verification": {
         "cases": 8,
@@ -1214982,8 +1215115,24 @@
       "group": "refrigeration-heat-pumps",
       "slug": "n-8502-cold-store-capacity",
       "guidance": "Use this for the capacity a cold store counts as. For what a freezing room works through use mechanical/N-8503.",
-      "updated": "2026-12-26",
+      "updated": "2026-12-27",
       "changes": [
+        {
+          "version": "1.0.1",
+          "date": "2026-12-27",
+          "kind": "maintenance",
+          "summary": "The limitation says what the page does for a room below 500 m³.",
+          "reason": "It said that such a room is not covered, while the page uses the first line of the table with a warning.",
+          "effect_on_results": "No number changes.",
+          "reported_by": "AI agent auditing the hosted service",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 749,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/749"
+            }
+          ]
+        },
         {
           "version": "1.0.0",
           "date": "2026-12-26",
@@ -1219839,7 +1219988,7 @@
     {
       "id": "mechanical/N-9012",
       "name": "Closed circuit cooling tower: the fluid in the coil, the film on it and the air around it",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "tier": "open",
       "availability": "available",
       "summary": "Fluid a closed circuit cooling tower gives back, where the fluid runs inside a coil that is sprayed with water and the air takes the heat away by evaporating part of that spray. The two steps are worked out one after the other down the tower: the coil passes heat into the film of water on it, and the film passes it into the air through the enthalpy difference of Merkel, with the temperature of the film settling where the two are equal.",
@@ -1220076,7 +1220225,7 @@
       "intermediates": [],
       "formulas": [
         {
-          "text": "coil: dQ = UA·(t_f − t_s)/n",
+          "text": "coil: dQ = UA·(t_f − t_s)/n, with t_f and h_a the means of the two ends of the step",
           "latex": "\\mathrm{d}Q = \\frac{UA (t_f - t_s)}{n} = \\frac{K_a (h_s(t_s) - h_a)}{n}"
         },
         {
@@ -1220125,7 +1220274,7 @@
         "mechanical/N-8505"
       ],
       "available_versions": [
-        "1.0.0"
+        "1.0.1"
       ],
       "verification": {
         "cases": 6,
@@ -1220153,8 +1220302,25 @@
       "group": "cooling-towers",
       "slug": "n-9012-closed-circuit-tower",
       "guidance": "Use this for a tower where the fluid stays inside a coil. For an open tower use mechanical/N-9005.",
-      "updated": "2026-12-26",
+      "updated": "2026-12-27",
       "changes": [
+        {
+          "version": "1.0.1",
+          "date": "2026-12-27",
+          "kind": "correction",
+          "summary": "Each step works with the mean temperatures of its two ends.",
+          "reason": "The steps used the temperature at the end where the fluid enters. The result then depended on the number of steps, although the page promised a hundredth of a degree with 40 steps.",
+          "effect_on_results": "heat_duty, cooling_range and evaporation were too large by up to about 1 to 2 % at 40 steps and more with fewer steps (example of the report: 290.3 kW instead of 287.1 kW), the outlet temperature too low by up to about 0.1 K.",
+          "erratum": "E-0054",
+          "reported_by": "AI agent auditing the hosted service",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 749,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/749"
+            }
+          ]
+        },
         {
           "version": "1.0.0",
           "date": "2026-12-26",
@@ -1221043,7 +1221209,7 @@
     {
       "id": "mechanical/N-9103",
       "name": "Make-up water, blowdown and drift of an open cooling system, and its side filter (GB/T 50050)",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "tier": "open",
       "availability": "available",
       "summary": "Water balance of an open industrial recirculating cooling system after clauses 3.1.11, 5.0.6, 4.0.3 and 4.0.4 of GB/T 50050: the tower evaporates a share of the circulating water that grows with the range, the cycles of concentration fix how much make-up that evaporation needs, what is left over the drift has to leave as blowdown, and a side stream is filtered or treated to hold the suspended solids or another substance at the value the water standard allows.",
@@ -1221241,7 +1221407,7 @@
         },
         {
           "name": "settling_coefficient",
-          "description": "Share of the dust that settles out in the basin. Clause 4.0.4 takes 0.2 where there is no measurement.",
+          "description": "Settling coefficient of the suspended solids. The formula multiplies the dust of the air by it, so it is the share that loads the side filter. Clause 4.0.4 takes 0.2 where there is no measurement.",
           "kind": "quantity",
           "required": false,
           "symbol": "K_s",
@@ -1221386,7 +1221552,7 @@
       "assumptions": [
         "The system is open and runs steadily, so what comes in as make-up leaves as evaporation, blowdown and drift.",
         "The evaporation carries pure water away, which is what lets the cycles of concentration be written against the make-up.",
-        "The dust of the air is washed into the water and a share of it settles in the basin, as clause 4.0.4 has it."
+        "The dust of the air is washed into the water, and the share of the settling coefficient of clause 4.0.4 loads the side filter."
       ],
       "limitations": [
         "The coefficients of table 5.0.6 are for towers of the usual kind in the climate of China. A tower that works far from those conditions needs its own evaporation.",
@@ -1221422,7 +1221588,7 @@
         "mechanical/N-9001"
       ],
       "available_versions": [
-        "1.0.0"
+        "1.0.1"
       ],
       "verification": {
         "cases": 9,
@@ -1221453,8 +1221619,24 @@
       "group": "cooling-towers",
       "slug": "n-9103-cooling-water-make-up",
       "guidance": "Use this for the water an open cooling system loses and takes in. For the volume it holds use mechanical/N-9105.",
-      "updated": "2026-12-26",
+      "updated": "2026-12-27",
       "changes": [
+        {
+          "version": "1.0.1",
+          "date": "2026-12-27",
+          "kind": "maintenance",
+          "summary": "The text explains how the settling coefficient acts.",
+          "reason": "It read as if that share left the water.",
+          "effect_on_results": "No number changes.",
+          "reported_by": "AI agent auditing the hosted service",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 749,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/749"
+            }
+          ]
+        },
         {
           "version": "1.0.0",
           "date": "2026-12-26",

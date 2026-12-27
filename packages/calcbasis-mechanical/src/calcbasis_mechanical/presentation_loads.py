@@ -4984,7 +4984,7 @@ LOADS = {
             r"T_A = C_t h_n^{3/4} \ (h_n \text{ in ft}), \quad T_B \le 1.3 T_A \text{ (zone 4)}, \ 1.4 T_A",
             r"F_t = 0.07 T V \le 0.25 V, \quad F_t = 0 \ (T \le 0.7 \text{ s})",
             r"F_x = \dfrac{(V - F_t) w_x h_x}{\sum w_i h_i}",
-            r"\rho = 2 - \dfrac{20}{r_{max} \sqrt{A_B}} \ (A_B \text{ in ft}^2), \quad 1.0 \le \rho \le 1.5",
+            r"\rho = 2 - \dfrac{20}{r_{max} \sqrt{A_B}} \ (A_B \text{ in ft}^2), \quad 1.0 \le \rho \le 1.5; \quad \rho = 1 \ (Z \le 0.2)",
             r"\delta_M = 0.7 R \delta_S, \quad \delta_M \le 0.025 \ (T < 0.7 \text{ s}),\ 0.020",
         ],
     },

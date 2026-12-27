@@ -20,7 +20,7 @@ MODELS = Source(
     year=2021,
     license_status="method_cited",
     section="Section 2, equations 2, 4, 10 to 13, 19 and 20, table 2",
-    url="https://inldigitallibrary.inl.gov/sites/sti/sti/Sort_61536.pdf",
+    url="https://doi.org/10.1016/j.nucengdes.2021.111355",
     note=("Read for the bounds, the models and their constants, and for their comparison with finite element results."),
 )
 
@@ -71,7 +71,7 @@ register(
     Calculation(
         id=CALC_ID,
         name="Effective conductivity of porous and two-phase materials: bounds and models",
-        version="1.0.0",
+        version="1.0.1",
         summary=(
             "Effective thermal conductivity of a material made of a continuous phase with grains, fibres or pores "
             "in it: the bounds of Wiener and of Hashin and Shtrikman, and the models of Maxwell, Bruggeman, "
