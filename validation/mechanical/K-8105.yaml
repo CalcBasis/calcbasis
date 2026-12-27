@@ -327,3 +327,20 @@ cases:
       value: 900.0
       unit: cm**3
   expect_error: invalid_value
+- id: K-8105-V4
+  title: Two ropes whose way passes the middle
+  kind: hand_calculation
+  source: 'Both ropes meet at the middle of the drum: 80 kN on each support, 80·1.2 = 96 kN·m.'
+  inputs:
+    rope_pull: 80 kN
+    ropes: two
+    support_distance: 2.4 m
+    first_place: 0.4 m
+    last_place: 2 m
+    drum_diameter: 500 mm
+  expect:
+    results:
+      drum_moment:
+        value: 96.0
+        unit: kN*m
+        rel_tol: 1.0e-06

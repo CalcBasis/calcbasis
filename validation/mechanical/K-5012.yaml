@@ -200,7 +200,7 @@ cases:
         unit: kN
         rel_tol: 1.0e-06
       worst_corner:
-        value: 479.880668
+        value: 538.144975
         unit: kN
         rel_tol: 1.0e-06
       worst_angle:
@@ -277,3 +277,28 @@ cases:
       unit: deg
     wheels: 2
   expect_error: out_of_scope
+- id: K-5012-V4
+  title: The corner behind the jib lifts in the worst direction
+  kind: hand_calculation
+  source: 'Three corners carry Q = 598.0665 kN. At tan θ = 8/5 the front corner gets M·√(1/8² + 1/5²) = 377.359 kN. At 90° the crane falls over: 598.0665·5/3200 = 0.934.'
+  inputs:
+    wheel_base: 8 m
+    gauge: 5 m
+    vertical_load: 500 kN
+    ballast_mass: 10 t
+    moment: 1600 kN*m
+    jib_angle: 45 deg
+    wheels: 4
+  expect:
+    warnings:
+    - corner_lifts
+    - falls_when_turned
+    results:
+      worst_corner:
+        value: 377.359244
+        unit: kN
+        rel_tol: 1.0e-06
+      safety:
+        value: 0.934478906
+        unit: '1'
+        rel_tol: 1.0e-06

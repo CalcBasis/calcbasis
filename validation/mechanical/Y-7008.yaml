@@ -117,7 +117,7 @@ cases:
 - id: Y-7008-V6
   title: Intricate casting above 450 kg
   kind: hand_calculation
-  source: '512 kg and 30 mm: 8 times 1.4.'
+  source: '512 kg and 30 mm: 1.5 times the cube root of 15 360, 24.8578.'
   inputs:
     rule: thin_intricate
     mass: 512 kg
@@ -126,9 +126,9 @@ cases:
     no_warnings: true
     results:
       pouring_time:
-        value: 11.2
+        value: 37.2867
         unit: s
-        rel_tol: 1.0e-06
+        rel_tol: 1.0e-05
 - id: Y-7008-B1
   title: Intricate casting, wall on the limit
   kind: boundary
@@ -185,3 +185,17 @@ cases:
     rule: steel
     mass: 200000 kg
   expect_error: out_of_scope
+- id: Y-7008-V7
+  title: Intricate casting of 600 kg
+  kind: hand_calculation
+  source: '600 kg and 15 mm: 1.35 times the cube root of 9000, 20.8008.'
+  inputs:
+    rule: thin_intricate
+    mass: 600 kg
+    thickness: 15 mm
+  expect:
+    results:
+      pouring_time:
+        value: 28.0811
+        unit: s
+        rel_tol: 1.0e-05

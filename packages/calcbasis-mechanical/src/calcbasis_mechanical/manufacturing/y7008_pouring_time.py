@@ -6,21 +6,21 @@ import math
 
 from calcbasis import CalcError, Calculation, Output, Param, register
 
-from ._common import GRAVITY, POURING_TIME, scope_error
+from ._common import GATING_DESIGN, GRAVITY, POURING_TIME, scope_error
 
 CALC_ID = "mechanical/Y-7008"
 
 
 COPPER = {"copper_top_gating": 1.30, "copper_bottom_gating": 1.80, "brass": 1.90, "tin_bronze": 2.80}
 THIN = ((2.5, 1.62), (3.5, 1.68), (8.0, 1.85), (15.0, 2.2))
-THICK = ((10.0, 1.0), (20.0, 1.35), (40.0, 1.4), (math.inf, 1.7))
+THICK = ((10.0, 1.0), (20.0, 1.35), (40.0, 1.5), (math.inf, 1.7))
 
 
 def _formula(v, ctx):
     rule, mass, wall = v["rule"], v["mass"], v["thickness"]
     if wall is None and rule in ("grey_iron", "shell_ductile_iron", "thin_intricate"):
         raise CalcError("missing_input", f"{CALC_ID}: this rule needs the wall thickness.", "Give thickness.")
-    power = 1.0 / 3.0
+    power, root = 1.0 / 3.0, mass
     if rule == "grey_iron":
         light = mass <= 450.0
         factor = v["fluidity"] / 40.0 * (1.41 + wall / 14.59 if light else 1.236 + wall / 16.65)
@@ -47,9 +47,11 @@ def _formula(v, ctx):
                 CALC_ID, "up to 450 kg the rule covers walls of 1.5 to 15 mm.", "Take the rule of the metal."
             )
         factor = next(k for limit, k in (THIN if mass <= 450.0 else THICK) if wall <= limit)
+        if mass > 450.0:
+            root = mass * wall
     else:
         factor = COPPER[rule]
-    time = factor * mass**power
+    time = factor * root**power
     out = {"pouring_time": time, "pour_rate": mass / time, "coefficient": factor}
     if v["head"] is not None:
         speed = math.sqrt(2.0 * GRAVITY * v["head"] / 1000.0)
@@ -61,7 +63,7 @@ register(
     Calculation(
         id=CALC_ID,
         name="Pouring time of a sand casting",
-        version="1.0.0",
+        version="1.0.1",
         summary="Pouring time of a casting from its mass and wall thickness with rules for grey iron, steel, ductile iron in shell moulds, copper alloys and intricate thin castings, and the choke area that gives this time.",
         keywords=(
             "pouring time",
@@ -163,6 +165,7 @@ register(
             "Grey iron above 450 kg: t = (L_f/40)·(1.236 + T/16.65)·∛W",
             "Steel: t = (2.4335 − 0.3953·log₁₀W)·√W",
             "Shell moulded ductile iron: t = k·√W; other rules: t = k·∛W",
+            "Intricate castings above 450 kg: t = k·∛(W·T)",
             "A_c = W/(ρ·t·C·√(2·g·H))",
         ),
         assumptions=(
@@ -174,7 +177,7 @@ register(
             "The source gives no thickness limit for a thin wall in a shell mould; below 10 mm is assumed here.",
             "The density has to be changed for copper alloys.",
         ),
-        sources=(POURING_TIME,),
+        sources=(POURING_TIME, GATING_DESIGN),
         related=(
             "mechanical/Y-7006",
             "mechanical/Y-7007",

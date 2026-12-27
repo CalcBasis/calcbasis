@@ -2389,9 +2389,9 @@ CONVEYING = {
             "load."
         ),
         "formulas_latex": [
-            r"N_{1,2} = \frac{V + g\, m_S / 1000}{2} \pm \frac{W h_W}{b}",
+            r"N_{1,2} = \frac{V + g\, m_S / 1000}{2} \pm \frac{W h_W}{b}\ \text{(braced)}, \quad \pm \frac{W (h_W - h)}{b}\ \text{(swaying)}",
             r"L_k = h\ \text{or}\ 2 h, \quad N_E = \frac{\pi^2 E I}{100\, L_k^2}",
-            r"M = \frac{W h_W}{2}\, k_s, \quad k_s = \frac{1}{1 - \dfrac{N_1 + N_2}{2 N_E}}",
+            r"M = \frac{W h}{2}\, k_s, \quad k_s = \frac{1}{1 - \dfrac{N_1 + N_2}{2 N_E}}",
             r"\sigma = \frac{10\, N_1}{A} + \frac{1000\, M}{W_y}, \quad D = \frac{W \sqrt{b^2 + h^2}}{b}",
         ],
     },

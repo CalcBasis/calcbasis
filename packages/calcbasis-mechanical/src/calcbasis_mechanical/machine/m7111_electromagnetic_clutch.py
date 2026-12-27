@@ -114,7 +114,7 @@ register(
     Calculation(
         id=CALC_ID,
         name="Electromagnetic clutch: pull, torque and response time",
-        version="1.0.0",
+        version="1.0.1",
         summary="Magnetic pull of an electromagnetic clutch or brake from ampere turns, gap and pole rings, its torque, the reserve against the return spring and the response time.",
         keywords=(
             "electromagnetic clutch",
@@ -223,8 +223,8 @@ register(
             Output("start_flux_density", "Flux density at the smaller pole, open.", "T", "B_o"),
             Output("coil_power", "Heat of the coil.", "W", "P"),
             Output("resistance", "Resistance of the coil.", "ohm", "R"),
-            Output("inductance", "Inductance at the open gap.", "mH", "L"),
-            Output("time_constant", "Time constant of the current.", "ms", "τ"),
+            Output("inductance", "Inductance at the open gap, before the iron saturates.", "mH", "L"),
+            Output("time_constant", "Time constant of the current, before the iron saturates.", "ms", "τ"),
             Output("response_time", "Time until the armature starts to move.", "ms", "t_1"),
         ),
         formulas=(
@@ -232,7 +232,7 @@ register(
             "Φ(g) = min{μ_0·Θ/[(g + g_i)·(1/A_i + 1/A_a)], B_s·min(A_i, A_a)}",
             "F(g) = Φ²/(2·μ_0)·(1/A_i + 1/A_a), F_c = F(g_c), F_o = F(g_0)",
             "T = μ·z·(F_c − F_sc)·r_m, r_m = (d_a³ − d_i³)/[3·(d_a² − d_i²)] for each ring",
-            "R = U/I, L = N·Φ(g_0)/I, τ = L/R, P = U·I",
+            "R = U/I, L = N·Φ_0/I with Φ_0 = Φ(g_0) without saturation, τ = L/R, P = U·I",
             "t_1 = −τ·ln[1 − √(F_s/F_o')] with F_o' = F(g_0) without saturation",
         ),
         assumptions=(

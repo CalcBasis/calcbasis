@@ -206,6 +206,17 @@ CATALOG_CHANGES = {
     ],
     "mechanical/Y-7008": [
         {"version": "1.0.0", "date": "2026-12-26", "kind": "added", "summary": "First release.", "pr": 666},
+        {
+            "version": "1.0.1",
+            "date": "2026-12-27",
+            "kind": "correction",
+            "summary": "Intricate castings above 450 kg use the cube root of mass times wall thickness.",
+            "reason": "The lecture notes used as the source leave the thickness out of this rule and print 1.4 instead of 1.5 for walls of 20 to 40 mm. Other sources have both, and only with the thickness does the rule join the one for lighter castings at 450 kg.",
+            "effect_on_results": "Rule thin_intricate above 450 kg only: pouring_time was too short, pour_rate and choke_area too large (600 kg, 15 mm: 11.4 s instead of 28.1 s). All other rules are unchanged.",
+            "erratum": "E-0031",
+            "pr": 9999,
+            "reported_by": "AI agent via report_issue (#706)",
+        },
     ],
     "mechanical/Y-8009": [
         {"version": "1.0.0", "date": "2026-12-26", "kind": "added", "summary": "First release.", "pr": 666},
@@ -2515,6 +2526,16 @@ CATALOG_CHANGES = {
     ],
     "mechanical/K-5211": [
         {"version": "1.0.0", "date": "2026-12-25", "kind": "added", "summary": "First release."},
+        {
+            "version": "1.0.1",
+            "date": "2026-12-27",
+            "kind": "correction",
+            "summary": "leg_force counts the moment in both directions.",
+            "reason": "A moment towards the other side (M below 0) was left out of the largest force in a cage leg.",
+            "effect_on_results": "leg_force, leg_stress and use_leg, and utilization if the leg governs, only if M = G·e + M_0 + W·z_w is below 0: they were too low (450 kN, 2 m between the legs, M = -130 kN·m: 112.5 kN instead of 145 kN). With M of 0 or more nothing changes.",
+            "erratum": "E-0032",
+            "reported_by": "AI agent via report_issue (#702)",
+        },
     ],
     "mechanical/K-6005": [
         {"version": "1.0.0", "date": "2026-12-25", "kind": "added", "summary": "First release."},
@@ -5524,6 +5545,16 @@ CATALOG_CHANGES = {
     ],
     "mechanical/K-5012": [
         {"version": "1.0.0", "date": "2026-12-25", "kind": "added", "summary": "First release.", "pr": 589},
+        {
+            "version": "1.0.1",
+            "date": "2026-12-27",
+            "kind": "change",
+            "summary": "worst_corner counts a corner that lifts, and a warning falls_when_turned says when the crane falls over in another direction.",
+            "reason": "worst_corner held only while all corners stay down, as its description said. Once one lifts, the corner below the jib carries more, and the value could be lower than corner_front in the same result.",
+            "effect_on_results": "worst_corner only, when a corner lifts in the worst direction: it is higher (first case with three corners: 480 kN becomes 538 kN). If the crane falls over in that direction, the value is left out. The loads for the given jib_angle are unchanged. New warning falls_when_turned.",
+            "pr": 9999,
+            "reported_by": "AI agent via report_issue (#703)",
+        },
     ],
     "mechanical/K-5101": [
         {"version": "1.0.0", "date": "2026-12-23", "kind": "added", "summary": "First release.", "pr": 553},
@@ -8287,6 +8318,16 @@ CATALOG_CHANGES = {
     ],
     "mechanical/Z-9102": [
         {"version": "1.0.0", "date": "2026-12-26", "kind": "added", "summary": "First release.", "pr": 645},
+        {
+            "version": "1.0.1",
+            "date": "2026-12-27",
+            "kind": "maintenance",
+            "summary": "The formulas show the post loads and the foot moment of a swaying stand as they are calculated.",
+            "reason": "They showed W·h_W/b for both kinds of stand. In a swaying stand the fixed feet hold W·h, and only the part from the wind force above the posts, W·(h_W − h), loads them along their axis.",
+            "effect_on_results": "None.",
+            "pr": 9999,
+            "reported_by": "AI agent via report_issue (#701)",
+        },
     ],
     "mechanical/Z-9103": [
         {"version": "1.0.0", "date": "2026-12-26", "kind": "added", "summary": "First release.", "pr": 645},
@@ -17924,6 +17965,17 @@ CATALOG_CHANGES = {
     ],
     "mechanical/K-8105": [
         {"version": "1.0.0", "date": "2026-12-24", "kind": "added", "summary": "First release.", "pr": 569},
+        {
+            "version": "1.0.1",
+            "date": "2026-12-27",
+            "kind": "correction",
+            "summary": "With two ropes the drum moment counts every place between first_place and last_place.",
+            "reason": "For two ropes only the ends of the way were compared, not the middle of the drum between them.",
+            "effect_on_results": "drum_moment only, for two ropes whose way passes the middle of the drum: it was too low (80 kN, 0.4 m to 2 m on 2.4 m: 32 kN·m instead of 96 kN·m). One rope, two ropes that stay on their halves, and the support forces are unchanged.",
+            "erratum": "E-0030",
+            "pr": 9999,
+            "reported_by": "AI agent via report_issue (#700)",
+        },
     ],
     "mechanical/K-8106": [
         {"version": "1.0.0", "date": "2026-12-24", "kind": "added", "summary": "First release.", "pr": 556},
@@ -20034,6 +20086,16 @@ CATALOG_CHANGES = {
     ],
     "mechanical/M-7111": [
         {"version": "1.0.0", "date": "2026-12-22", "kind": "added", "summary": "First release.", "pr": 499},
+        {
+            "version": "1.0.1",
+            "date": "2026-12-27",
+            "kind": "maintenance",
+            "summary": "The formulas and outputs say that inductance and time constant hold before the iron saturates.",
+            "reason": "The formula for L used the symbol of the flux that is limited by saturation. The armature starts to move while the iron is still unsaturated, so the unlimited flux is the right one for the response time.",
+            "effect_on_results": "None.",
+            "pr": 9999,
+            "reported_by": "AI agent via report_issue (#704)",
+        },
     ],
     "mechanical/M-7112": [
         {"version": "1.0.0", "date": "2026-12-22", "kind": "added", "summary": "First release.", "pr": 499},
