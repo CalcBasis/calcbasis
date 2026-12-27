@@ -29947,7 +29947,7 @@ Related: `mechanical/B-01`, `mechanical/B-12`, `mechanical/B-18`, `mechanical/B-
 
 **History**
 
-- 2026-12-27 · 1.3.0 · change · No slip resistance or preloading force is returned for bolts below class 8.8.
+- 2026-12-27 · 1.3.0 · change · No slip resistance or preloading force is returned for bolts below class 8.8. ([#731](https://github.com/CalcBasis/calcbasis/pull/731))
 - 2026-12-16 · 1.2.0 · change · shear_planes and friction_surfaces must be whole numbers. ([#186](https://github.com/CalcBasis/calcbasis/issues/186))
 - 2026-12-15 · 1.1.0 · change · The slip resistance is now reduced for the tension in the bolt: F_s,Rd = k_s · n_f · μ · (F_p,C − 0.8 · F_t,Ed) / γ_M3. ([#101](https://github.com/CalcBasis/calcbasis/pull/101))
 - 2026-12-14 · 1.0.0 · added · First release. ([#22](https://github.com/CalcBasis/calcbasis/pull/22))
@@ -223914,7 +223914,7 @@ Related: `mechanical/L-6104`, `mechanical/L-7104`, `mechanical/L-8101`
 
 **History**
 
-- 2026-12-27 · 2.1.0 · change · New warning period_above_static_limit for a building lower than 15 m in zone II with a period of 0.4 s or more. The limitations now state where the static method is allowed.
+- 2026-12-27 · 2.1.0 · change · New warning period_above_static_limit for a building lower than 15 m in zone II with a period of 0.4 s or more. The limitations now state where the static method is allowed. ([#731](https://github.com/CalcBasis/calcbasis/pull/731))
 - 2026-12-23 · 2.0.0 · change · Moved from IS 1893 (Part 1):2002 to IS 1893 (Part 1):2016 with amendments 1 and 2. The plateau of the spectrum starts at zero period, the base shear is not less than 0.7, 1.1, 1.6 or 2.4 % of the weight, and periods up to 6 s are accepted. Approximate periods for composite frames and for concrete walls were added. The input damping_factor was removed, because the 2016 edition sets 5 % damping for every building. The vertical coefficient uses the plateau value 2.5. A warning says when the code asks for a dynamic analysis. ([#552](https://github.com/CalcBasis/calcbasis/pull/552))
 - 2026-12-22 · 1.0.0 · added · First release. ([#504](https://github.com/CalcBasis/calcbasis/pull/504))
 
@@ -380434,7 +380434,7 @@ Related: `mechanical/W-03`, `mechanical/W-04`, `mechanical/W-06`, `mechanical/W-
 
 **History**
 
-- 2026-12-27 · 1.1.0 · change · New output minimum_length, the least effective length of a fillet weld that may carry load (30 mm or 6 times the throat), and new optional input weld_length: a shorter weld gets the warning too_short_to_carry_load.
+- 2026-12-27 · 1.1.0 · change · New output minimum_length, the least effective length of a fillet weld that may carry load (30 mm or 6 times the throat), and new optional input weld_length: a shorter weld gets the warning too_short_to_carry_load. ([#731](https://github.com/CalcBasis/calcbasis/pull/731))
 - 2026-12-14 · 1.0.0 · added · First release. ([#21](https://github.com/CalcBasis/calcbasis/pull/21))
 
 ## mechanical/W-100
