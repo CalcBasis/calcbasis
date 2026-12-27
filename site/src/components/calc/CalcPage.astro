@@ -26,6 +26,12 @@ import RatioTables from '../calculators/RatioTables.astro';
 import BeamTable from '../calculators/BeamTable.astro';
 import InertiaTable from '../calculators/InertiaTable.astro';
 import BeltTable from '../calculators/BeltTable.astro';
+import SpringTable from '../calculators/SpringTable.astro';
+import DropTables from '../calculators/DropTables.astro';
+import AffinityTable from '../calculators/AffinityTable.astro';
+import ShoulderTables from '../calculators/ShoulderTables.astro';
+import ManningTables from '../calculators/ManningTables.astro';
+import ExpansionTables from '../calculators/ExpansionTables.astro';
 import pageUpdates from '../../data/page-updates.json';
 import { calculatorFor } from '../../calculators/index.ts';
 import {
@@ -67,6 +73,12 @@ const extra: { key: string; title: string; Body: typeof SteamTables }[] = calcul
   'mechanical/G-3601': [{ key: 'beam-formulas', title: 'Beam formulas', Body: BeamTable }],
   'mechanical/G-1201': [{ key: 'inertia-formulas', title: 'Moment of inertia formulas', Body: InertiaTable }],
   'mechanical/M-6001': [{ key: 'belt-length-formula', title: 'Belt length formula', Body: BeltTable }],
+  'mechanical/M-5101': [{ key: 'spring-formulas', title: 'Spring formulas', Body: SpringTable }],
+  'mechanical/P-304': [{ key: 'pressure-drop-chart', title: 'Formula and pressure drop chart', Body: DropTables }],
+  'mechanical/P-339': [{ key: 'affinity-laws', title: 'Affinity laws and speed table', Body: AffinityTable }],
+  'mechanical/M-1201': [{ key: 'stress-concentration-tables', title: 'Stress concentration factor tables', Body: ShoulderTables }],
+  'mechanical/P-308': [{ key: 'manning-tables', title: "Manning's equation and n values", Body: ManningTables }],
+  'mechanical/P-601': [{ key: 'expansion-chart', title: 'Pipe expansion formula and chart', Body: ExpansionTables }],
 } as Record<string, { key: string; title: string; Body: typeof SteamTables }[]>)[calc.id] ?? [] : [];
 // The full Moody chart takes the place of the small one.
 const fig = extra.some((x) => x.key === 'chart') ? undefined : FIGURES[calc.id];

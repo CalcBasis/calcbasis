@@ -115,6 +115,12 @@ export default {
       'mechanical/M-6001': { title: 'Belt length calculator', text: 'Belt length or centre distance of two pulleys, with the arc of contact.' },
       'mechanical/G-3601': { title: 'Beam calculator', text: 'Bending moment, shear and deflection of single-span beams.' },
       'mechanical/G-1201': { title: 'Moment of inertia calculator', text: 'Moment of inertia and section modulus of I and H sections.' },
+      'mechanical/P-304': { title: 'Pipe pressure drop calculator', text: 'Pressure drop and head loss in straight pipe, with a chart for water.' },
+      'mechanical/P-308': { title: 'Manning equation calculator', text: 'Flow and velocity in sloped pipes, full or part full, with n values.' },
+      'mechanical/P-339': { title: 'Pump affinity laws calculator', text: 'New flow, head and power after a speed change or an impeller trim.' },
+      'mechanical/P-601': { title: 'Pipe thermal expansion calculator', text: 'Change of length by temperature, with charts for four pipe metals.' },
+      'mechanical/M-5101': { title: 'Compression spring calculator', text: 'Spring rate, force, deflection and stress of round wire springs.' },
+      'mechanical/M-1201': { title: 'Stress concentration factors', text: 'Shoulder fillet of a stepped shaft in bending, torsion and tension.' },
     } as Record<string, { title: string; text: string }>,
   },
   report: {

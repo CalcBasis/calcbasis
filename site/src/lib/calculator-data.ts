@@ -16,6 +16,12 @@ export const tables = (json as unknown as {
     waters: Record<'metric' | 'us', Row[]>;
     ratios: Record<'one' | 'two', Row[]>;
     wraps: Row[];
+    drops: Record<'us' | 'metric', { sizes: string[]; rows: { flow: number; cells: (number | null)[] }[] }>;
+    sewers: { slopes: number[]; us: { size: number; flows: number[] }[]; metric: { size: number; flows: number[] }[]; depths: Row[] };
+    expansions: Record<'us' | 'metric', { t: number; cells: (Row | null)[] }[]>;
+    shoulders: { steps: number[]; rows: { r: number; cells: Row[] }[] };
+    pump_speeds: Row[];
+    spring_factors: Row[];
   };
 }).tables;
 /** Fixed count of decimals, with a real minus sign and no "-0". */
