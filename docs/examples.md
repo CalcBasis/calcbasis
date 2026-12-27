@@ -331,7 +331,7 @@ Each of the four bolts takes 240 / 4 = 60 kN. The threads are assumed to lie in 
 
 ### Step 2: bolt shear resistance
 
-`run_calculation` with `mechanical/B-19` (version 1.2.0):
+`run_calculation` with `mechanical/B-19` (version 1.3.0):
 
 ```json
 {
@@ -380,7 +380,7 @@ The welded alternative: two side fillet welds, each 150 mm long, share the force
 
 ### Step 4: required weld size, simplified method
 
-`run_calculation` with `mechanical/W-10` (version 1.0.0):
+`run_calculation` with `mechanical/W-10` (version 1.1.0):
 
 ```json
 {
@@ -400,7 +400,7 @@ The force needs a throat of 3.32 mm; a 4 mm throat is chosen.
 
 ### Step 5: check with the chosen throat
 
-`run_calculation` with `mechanical/W-10` (version 1.0.0):
+`run_calculation` with `mechanical/W-10` (version 1.1.0):
 
 ```json
 {

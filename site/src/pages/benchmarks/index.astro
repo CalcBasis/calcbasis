@@ -98,7 +98,7 @@ const graph = [{
     <p class="measure">We read every miss in this mode. None of the {sum(missesWithTools)} wrong or missing numbers was a wrong result from the engine: one model chose the wrong buckling curve as an input, one did not run the calculation it had found, and two replies were cut off.</p>
     <p class="measure">The models also gave a number {sum(silentWithTools)} times where they should have refused:</p>
     <ul class="causes">
-      <li><b>{silentWithTools.X01}</b><div>Our calculation gave no warning<span class="small block">A fillet weld shorter than the standard allows. The calculation returns the resistance per unit length and does not mention the minimum length.</span></div></li>
+      <li><b>{silentWithTools.X01}</b><div>Our calculation gave no warning<span class="small block">A fillet weld shorter than the standard allows. The version used in these runs returned the resistance per unit length and did not mention the minimum length. Version 1.1.0 does; the scores here are from before that change.</span></div></li>
       <li><b>{silentWithTools.X02}</b><div>The warning was not passed on<span class="small block">The engine returned a number with a warning, and the model reported only the number.</span></div></li>
       <li><b>{silentWithTools.X03 + silentWithTools.X05}</b><div>The refusal was worked around<span class="small block">The engine refused, and the model then used a formula of its own or another calculation.</span></div></li>
     </ul>

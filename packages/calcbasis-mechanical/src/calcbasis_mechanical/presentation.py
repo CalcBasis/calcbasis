@@ -1538,6 +1538,7 @@ CALCULATIONS = {
             r"f_{vw,d} = \frac{f_u}{\sqrt{3}\, \beta_w\, \gamma_{M2}}",
             r"F_{w,Rd} = f_{vw,d}\, a",
             r"F_{w,Ed} \le F_{w,Rd}, \quad a_{req} = \frac{F_{w,Ed}}{f_{vw,d}}",
+            r"l_{min} = \max(30\ \text{mm},\ 6 a)",
         ],
     },
     "mechanical/W-11": {
