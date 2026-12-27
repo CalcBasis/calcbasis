@@ -3063,9 +3063,10 @@ HVAC = {
         ),
         "formulas_latex": [
             r"V_m = \frac{\pi D^2}{4} d \varepsilon",
-            r"L_c = 60 V_m n \frac{180^\circ - \varphi}{360^\circ}",
-            r"L_p = 60 V_m n \frac{\varphi}{360^\circ} + \eta_p L_c",
+            r"L_c = 60 V_m n",
+            r"L_p = \eta_p L_c, \quad \eta_p = 0 \ \text{without a purge sector}",
             r"L_t = (1 - \eta_p) L_c + L_l, \quad EATR = \frac{L_t}{L_s}",
+            r"v_p = \frac{6 n d}{\varphi}",
         ],
     },
     "mechanical/N-5205": {
@@ -3360,7 +3361,7 @@ HVAC = {
             r"A_0 = \frac{L}{3600 v_0}, \quad n = \frac{A_0}{\pi d^2 / 4}",
             r"f = \frac{A_0}{A_p}, \quad s = \sqrt{\frac{A_p}{n}}",
             r"\Delta p = \frac{\rho v_0^2}{2 \mu^2}",
-            r"v_x = \frac{6.2 v_0 \sqrt{a}}{x}",
+            r"v_x = \frac{7.41 v_0 \sqrt{a}}{x} \le v_0",
         ],
     },
     "mechanical/N-6009": {
@@ -3613,7 +3614,7 @@ HVAC = {
             r"v_0 = \mu \sqrt{\frac{2 p_s}{\rho}}, \quad A_0 = \frac{L}{3600 v_0}",
             r"n = \frac{A_0}{\pi d^2 / 4}, \quad s = \frac{1000 \, m \, l}{n}",
             r"p_e = p_s + \frac{\rho v_d^2}{2}, \quad k_e = \sqrt{\frac{p_e}{p_s}}",
-            r"x = \frac{6.2 v_0 \sqrt{\pi d^2 / 4}}{0.5}",
+            r"x = \frac{7.41 v_0 \sqrt{\pi d^2 / 4}}{0.5}",
         ],
     },
     "mechanical/N-7001": {

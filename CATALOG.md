@@ -4189,7 +4189,7 @@ Every calculation is listed here, including closed-source ones: what it does, it
 | [`mechanical/N-5201`](#mechanicaln-5201) | Heat recovery of ventilation: efficiency from measured air | `open` | available | 1.0.0 | 6 |
 | [`mechanical/N-5202`](#mechanicaln-5202) | Heat recovery from exhaust air: heat saved and air states | `open` | available | 1.0.0 | 5 |
 | [`mechanical/N-5203`](#mechanicaln-5203) | Heat recovery of ventilation: net energy saved over a year | `open` | available | 1.0.0 | 6 |
-| [`mechanical/N-5204`](#mechanicaln-5204) | Air a heat recovery wheel carries over and the purge that clears it | `open` | available | 1.0.0 | 6 |
+| [`mechanical/N-5204`](#mechanicaln-5204) | Air a heat recovery wheel carries over and the purge that clears it | `open` | available | 1.0.1 | 7 |
 | [`mechanical/N-5205`](#mechanicaln-5205) | Run-around coils: heat recovery efficiency and best flow of the loop | `open` | available | 1.0.0 | 6 |
 | [`mechanical/N-5206`](#mechanicaln-5206) | Air economizer: hours and energy of cooling with outdoor air | `open` | available | 1.0.0 | 6 |
 | [`mechanical/N-5207`](#mechanicaln-5207) | Dedicated outdoor air system: dew point of the supply air | `open` | available | 1.0.0 | 6 |
@@ -4198,7 +4198,7 @@ Every calculation is listed here, including closed-source ones: what it does, it
 | [`mechanical/N-5210`](#mechanicaln-5210) | Static pressure reset of a variable air volume system and the fan power it saves | `open` | available | 1.0.0 | 6 |
 | [`mechanical/N-5211`](#mechanicaln-5211) | Specific fan power of an air system (GB 50189) | `open` | available | 1.0.0 | 5 |
 | [`mechanical/N-5212`](#mechanicaln-5212) | Internal specific fan power SFPint of a ventilation unit and its limit (EU 1253/2014) | `open` | available | 1.0.0 | 7 |
-| [`mechanical/N-5213`](#mechanicaln-5213) | Specific energy consumption of a residential ventilation unit and its class (EU 1253/2014 and 1254/2014) | `open` | available | 1.0.0 | 7 |
+| [`mechanical/N-5213`](#mechanicaln-5213) | Specific energy consumption of a residential ventilation unit and its class (EU 1253/2014 and 1254/2014) | `open` | available | 1.0.1 | 8 |
 | [`mechanical/N-5214`](#mechanicaln-5214) | Dehumidifying fresh air unit: water removed per kWh and efficiency | `open` | available | 1.0.0 | 7 |
 | [`mechanical/N-6001`](#mechanicaln-6001) | Round air jet: velocity, air flow and throw | `open` | available | 1.0.0 | 8 |
 | [`mechanical/N-6002`](#mechanicaln-6002) | Slot jet: velocity, air flow and throw | `open` | available | 1.0.0 | 7 |
@@ -4206,7 +4206,7 @@ Every calculation is listed here, including closed-source ones: what it does, it
 | [`mechanical/N-6004`](#mechanicaln-6004) | Attached length of a cold air jet along the ceiling | `open` | available | 1.0.0 | 6 |
 | [`mechanical/N-6005`](#mechanicaln-6005) | Side wall outlets along the ceiling: number, throw and velocity in the occupied zone | `open` | available | 1.0.0 | 7 |
 | [`mechanical/N-6006`](#mechanicaln-6006) | Ceiling diffusers: number, throw and velocity where the jet ends | `open` | available | 1.0.0 | 6 |
-| [`mechanical/N-6008`](#mechanicaln-6008) | Perforated plate supply: the velocity through the holes, how many there are and the pressure they take | `open` | available | 1.0.0 | 6 |
+| [`mechanical/N-6008`](#mechanicaln-6008) | Perforated plate supply: the velocity through the holes, how many there are and the pressure they take | `open` | available | 1.0.1 | 7 |
 | [`mechanical/N-6009`](#mechanicaln-6009) | Vertical jet of warm or cold air: velocity, temperature and reach | `open` | available | 1.0.0 | 8 |
 | [`mechanical/N-6101`](#mechanicaln-6101) | Effective draft temperature at a point in a room | `open` | available | 1.0.0 | 7 |
 | [`mechanical/N-6102`](#mechanicaln-6102) | Air diffusion performance index (ADPI) from measured points | `open` | available | 1.0.0 | 5 |
@@ -4222,7 +4222,7 @@ Every calculation is listed here, including closed-source ones: what it does, it
 | [`mechanical/N-6201`](#mechanicaln-6201) | Duct size from the recommended air velocity (GB 50736) | `open` | available | 1.0.0 | 7 |
 | [`mechanical/N-6202`](#mechanicaln-6202) | Allowed air leakage of ducts (GB 51251, JGJ/T 440) | `open` | available | 1.0.1 | 8 |
 | [`mechanical/N-6203`](#mechanicaln-6203) | Insulation of a cold duct: surface temperature, condensation and the thickness that is needed | `open` | available | 1.0.0 | 7 |
-| [`mechanical/N-6204`](#mechanicaln-6204) | Fabric duct supply: the holes along it, the static pressure it needs and how even the air comes out | `open` | available | 1.0.0 | 6 |
+| [`mechanical/N-6204`](#mechanicaln-6204) | Fabric duct supply: the holes along it, the static pressure it needs and how even the air comes out | `open` | available | 1.0.1 | 6 |
 | [`mechanical/N-7001`](#mechanicaln-7001) | Radiator size: area and number of sections | `open` | available | 1.0.0 | 5 |
 | [`mechanical/N-7002`](#mechanicaln-7002) | Radiator output at other water temperatures | `open` | available | 1.0.0 | 5 |
 | [`mechanical/N-7003`](#mechanicaln-7003) | Radiator: water flow and return temperature | `open` | available | 1.0.0 | 6 |
@@ -268455,7 +268455,7 @@ Related: `mechanical/N-5202`, `mechanical/N-5201`, `mechanical/N-1007`
 
 **Air a heat recovery wheel carries over and the purge that clears it**
 
-Tier `open` · version 1.0.0 · verified by test cases, open to community checking
+Tier `open` · version 1.0.1 · verified by test cases, open to community checking
 
 Air that a rotary heat recovery wheel carries from the exhaust side to the supply side: the air held in the pores of the matrix that the rotation carries round, the air that leaks across the seals under the pressure difference, and the purge sector that blows the pores clear before they reach the supply, with the share of the exhaust that still reaches the supply afterwards and the extra air the fan has to move.
 
@@ -268479,26 +268479,28 @@ When to use: Use this for the air a heat wheel carries from one side to the othe
 
 | Name | Unit | Description |
 | --- | --- | --- |
-| `carry_over` | m**3/h | Air the pores of the matrix carry from the exhaust side to the supply side. |
-| `purge_flow` | m**3/h | Air the purge sector takes to blow the pores clear. |
+| `carry_over` | m**3/h | Air the pores of the matrix carry over from the exhaust side, before the purge. |
+| `purge_flow` | m**3/h | Least air the purge sector takes to clear that share of the pores. |
 | `transfer` | m**3/h | Exhaust air that still reaches the supply after the purge. |
 | `transfer_ratio` | — | Share of the supply air that comes from the exhaust. |
 | `correction_factor` | — | Fresh air the wheel has to take in for every m³ that reaches the rooms. |
 | `fresh_supply` | m**3/h | Fresh air that really reaches the rooms. |
 | `intake_flow` | m**3/h | Air the fresh air fan has to move, with the purge added. |
+| `purge_velocity` | m/s | Velocity in the pores at which the purge air just crosses the matrix while a pore is in the sector. |
 | `matrix_volume` | m**3 | Volume of the open pores of the matrix. |
 | `face_velocity` | m/s | Velocity of the air through the face of the wheel on the supply side. |
 
 **Formulas**
 
 - `V_m = π·D²/4·d·ε`
-- `L_c = 60·V_m·n·(180° − φ)/360°`
-- `L_p = 60·V_m·n·φ/360° + η_p·L_c`
+- `L_c = 60·V_m·n`
+- `L_p = η_p·L_c, η_p = 0 without a purge sector`
 - `L_t = (1 − η_p)·L_c + L_l, EATR = L_t/L_s`
+- `v_p = d·6·n/φ, with n in 1/min and φ in degrees`
 
 **Assumptions**
 
-- The matrix carries the air in its pores round with it, and half the wheel faces each air stream.
+- The matrix carries the air in its pores round with it, so in each turn the whole pore volume passes once from the exhaust side to the supply side. Half the wheel faces each air stream.
 - The purge sector is swept by fresh air that is then thrown away with the exhaust.
 - The seal leakage is whatever has been measured; it is not worked out from the pressure difference here.
 - The supply side is at a lower pressure than the exhaust side, which is how a wheel is meant to be laid out.
@@ -268506,6 +268508,7 @@ When to use: Use this for the air a heat wheel carries from one side to the othe
 **Limitations**
 
 - The pores are what this counts. The leakage across the seals depends on how the fans are placed and on the pressure difference across the wheel, and it is often the larger of the two. Measure it, or take it from the test of the unit.
+- The purge air is the least amount: air that just pushes the old air out of the pores. A real sector takes more, as the pressure difference sets its flow.
 - The purge works only where the fresh air fan is after the wheel and the exhaust fan before it, so that the purge air goes the right way. A wheel plumbed the other way round carries more over, not less.
 - A wheel that also moves moisture carries pollutants over in the sorbent as well, which no purge clears.
 - Where the wheel is slowed down to control the heat it gives back, the air it carries over falls with the speed, which this follows.
@@ -268514,12 +268517,13 @@ When to use: Use this for the air a heat wheel carries from one side to the othe
 
 - Air a rotary heat exchanger carries over (CalcBasis). Status: own_derivation. The pores of the matrix hold a volume of air that the rotation carries from one side to the other; the purge sector sweeps part of it back before it reaches the supply.
 
-**Verification**: 6 cases (2 boundary, 1 cross_check, 2 hand_calculation, 1 reject), in [`validation/mechanical/N-5204.yaml`](validation/mechanical/N-5204.yaml).
+**Verification**: 7 cases (2 boundary, 1 cross_check, 2 hand_calculation, 1 published, 1 reject), in [`validation/mechanical/N-5204.yaml`](validation/mechanical/N-5204.yaml).
 
 Related: `mechanical/N-5201`, `mechanical/N-5202`, `mechanical/N-5203`, `mechanical/N-5213`
 
 **History**
 
+- 2026-12-27 · 1.0.1 · correction · The wheel carries its whole pore volume over in each turn, not half of it. ([#744](https://github.com/CalcBasis/calcbasis/pull/744))
 - 2026-12-26 · 1.0.0 · added · First release.
 
 ## mechanical/N-5205
@@ -269098,7 +269102,7 @@ Related: `mechanical/N-5211`, `mechanical/N-5205`, `mechanical/N-5114`
 
 **Specific energy consumption of a residential ventilation unit and its class (EU 1253/2014 and 1254/2014)**
 
-Tier `open` · version 1.0.0 · verified by test cases, open to community checking
+Tier `open` · version 1.0.1 · verified by test cases, open to community checking
 
 Specific energy consumption of a residential ventilation unit after annex VIII of regulation (EU) 1253/2014: the electricity the fans use over a year brought to primary energy, less the heating that the heat recovery and the smaller ventilation rate save, plus the electricity of defrosting, all per m² of heated floor, with the class from A+ to G of regulation 1254/2014 and the two limits a unit has to meet.
 
@@ -269110,7 +269114,7 @@ When to use: Use this for the label figure of a home ventilation unit. For the h
 | --- | --- | --- | --- | --- |
 | `specific_power` | W/(m**3/h) | yes | > 0, ≤ 2 | Power the unit takes for every m³/h it moves at the reference flow. |
 | `heat_recovery` | — | no | ≥ 0, ≤ 0.95; default 0 | Thermal efficiency of the heat recovery. 0 for a unit that has none. |
-| `climate` | — | no | one of: `average`, `cold`, `warm` | Climate the consumption is worked out for. The class on the label is for the average climate. |
+| `climate` | — | no | one of: `average`, `cold`, `warm` | Climate the consumption is worked out for. The class and the limits always use the average climate. |
 | `typology` | — | no | one of: `ducted`, `non_ducted` | Whether the unit is ducted or not, which sets the factor for leakage and for how well the air is spread. |
 | `control` | — | no | one of: `manual`, `clock`, `central_demand`, `local_demand` | How the unit is controlled, which sets the control factor: manual 1, clock 0.95, central demand 0.85, local demand 0.65. |
 | `drive` | — | no | one of: `single_speed`, `two_speed`, `three_speed`, `variable_speed` | Motor and drive, which set the exponent the control factor is raised to: on off or single speed 1, two speed 1.2, three speed 1.5, variable speed 2. |
@@ -269124,15 +269128,16 @@ When to use: Use this for the label figure of a home ventilation unit. For the h
 | Name | Unit | Description |
 | --- | --- | --- |
 | `sec` | kW*h/(m**2) | Specific energy consumption. |
-| `sec_class` | — | Class of the specific energy consumption: 1 is A+, 2 is A, and so on to 8 for G. |
+| `sec_class` | — | Class of the specific energy consumption in the average climate: 1 is A+, 2 is A, and so on to 8 for G. |
 | `electricity` | kW*h/(m**2) | Electricity the fans and the defrosting use in a year, per m². |
 | `heating_saved` | kW*h/(m**2) | Heating saved in a year, per m², as primary energy. |
 | `defrost_energy` | kW*h/(m**2) | Heating energy of the defrosting, per m². |
 | `control_factor` | — | Control factor raised to the exponent of the drive. |
 | `dwelling_electricity` | kW*h | Electricity of the fans and the defrosting in a year for the dwelling. |
 | `dwelling_saving` | kW*h | Heating saved in a year for the dwelling. |
-| `meets_2018` | — | 1 when the unit meets the limit of -20 kWh/(m²·a) that holds from 2018, 0 when it does not. |
-| `margin` | kW*h/(m**2) | How far the unit is below the limit of -20 kWh/(m²·a). |
+| `meets_2018` | — | 1 when the unit meets the limit of -20 kWh/(m²·a) in the average climate that holds from 2018, 0 when it does not. |
+| `margin` | kW*h/(m**2) | How far the unit is below the limit of -20 kWh/(m²·a) in the average climate. |
+| `sec_average` | kW*h/(m**2) | Specific energy consumption in the average climate, which sets the class and the limits. |
 
 **Formulas**
 
@@ -269151,20 +269156,22 @@ When to use: Use this for the label figure of a home ventilation unit. For the h
 **Limitations**
 
 - This is the figure of the regulation, not the energy a particular dwelling will use. It is made to compare units, and its ventilation rate, its climate and its heating efficiency are all fixed by the regulation.
-- The class is the one for the average climate, which is what goes on the label.
+- The class, the margin and the two limits are those of the average climate, whatever climate is chosen, as both regulations ask.
 - The yearly electricity of the label is given for 100 m² of floor; the figures here are per m² and for whatever floor area was given.
 - A unit that also heats or cools, a range hood and a unit below 30 W are outside the regulation.
 
 **Methods and sources**
 
 - Commission Regulation (EU) No 1253/2014 implementing Directive 2009/125/EC with regard to ecodesign requirements for ventilation units (European Union; text as kept by the United Kingdom on legislation.gov.uk, 2014). Status: method_cited. Read for the specific energy consumption of a residential ventilation unit, for the defaults of the three climates and of the control, the typology and the drive, and for the limits of 0 and -20 kWh/(m²·a) that a unit has to meet. <https://www.legislation.gov.uk/eur/2014/1253/data.html>
+- Commission Delegated Regulation (EU) No 1254/2014 with regard to energy labelling of residential ventilation units (European Union; text as kept by the United Kingdom on legislation.gov.uk, 2014). Status: method_cited. Read for the classes of the specific energy consumption from A+ to G and for the yearly electricity and the yearly heating saved that go on the label. <https://www.legislation.gov.uk/eur/2014/1254/data.html>
 
-**Verification**: 7 cases (2 boundary, 2 cross_check, 1 hand_calculation, 1 published, 1 reject), in [`validation/mechanical/N-5213.yaml`](validation/mechanical/N-5213.yaml).
+**Verification**: 8 cases (2 boundary, 3 cross_check, 1 hand_calculation, 1 published, 1 reject), in [`validation/mechanical/N-5213.yaml`](validation/mechanical/N-5213.yaml).
 
 Related: `mechanical/N-5201`, `mechanical/N-5204`, `mechanical/N-5202`, `mechanical/N-2307`
 
 **History**
 
+- 2026-12-27 · 1.0.1 · correction · The class and the limits always use the average climate. ([#744](https://github.com/CalcBasis/calcbasis/pull/744))
 - 2026-12-26 · 1.0.0 · added · First release.
 
 ## mechanical/N-5214
@@ -269677,7 +269684,7 @@ Related: `mechanical/N-6004`, `mechanical/N-6005`, `mechanical/N-6104`
 
 **Perforated plate supply: the velocity through the holes, how many there are and the pressure they take**
 
-Tier `open` · version 1.0.0 · verified by test cases, open to community checking
+Tier `open` · version 1.0.1 · verified by test cases, open to community checking
 
 Perforated plate or perforated ceiling supply: the free area that the air needs for the velocity the holes are to run at, the number of holes of a given size that makes it up, the share of the plate that is open, the pressure the plate takes, and the velocity that is left a short way below the plate, which is what the room feels.
 
@@ -269713,7 +269720,7 @@ When to use: Use this for a perforated plate or a perforated ceiling. For a plai
 - `A_0 = L/(3600·v_0), n = A_0/(π·d²/4)`
 - `f = A_0/A_p, s = √(A_p/n)`
 - `Δp = ρ·v_0²/(2·μ²)`
-- `v_x = 6.2·v_0·√(a)/x for a round jet far from its hole`
+- `v_x = 7.41·v_0·√(a)/x for a round jet, not above v_0`
 
 **Assumptions**
 
@@ -269723,21 +269730,23 @@ When to use: Use this for a perforated plate or a perforated ceiling. For a plai
 
 **Limitations**
 
-- The velocity below the plate is for one jet on its own. Where the holes are close together the jets join a short way down into one stream, which falls off far more slowly. Take that value as the most the room feels, not as what it really feels.
+- The velocity below the plate is for one jet on its own, with the constant 7.41 of a round jet as in mechanical/N-6001. The constant of a real hole can be lower. Where the holes are close together the jets join a short way down into one stream, which falls off far more slowly. Take that value as the most the room feels, not as what it really feels.
 - A free area below about 1 % of the plate takes a large pressure and makes noise; above about 5 % the plenum no longer spreads the air evenly.
 - The discharge coefficient depends on how thick the plate is against the size of the hole and on whether the edge is sharp. Use the value of the maker where there is one.
 - The throw and the drop of the whole plate, and the air that is drawn back up into it, are not in this. Use mechanical/N-6001 to mechanical/N-6006 for a jet from an outlet.
 
 **Methods and sources**
 
+- NPTEL course 112105129, Refrigeration and Air Conditioning, lecture 39: space air distribution (NPTEL (IIT Kharagpur)). Status: method_cited. Read for round and slot jets, throw, outlets and the air diffusion performance index. Its factor for the effective draft temperature carries a slip of units (per minute for per second) and is not used. <https://archive.nptel.ac.in/content/storage2/courses/112105129/pdf/R&AC%20Lecture%2039.pdf>
 - Perforated plate supply (CalcBasis). Status: own_derivation. The flow divided by the velocity in a hole gives the free area; the pressure follows from the velocity in a hole and the discharge coefficient.
 
-**Verification**: 6 cases (2 boundary, 1 cross_check, 2 hand_calculation, 1 reject), in [`validation/mechanical/N-6008.yaml`](validation/mechanical/N-6008.yaml).
+**Verification**: 7 cases (3 boundary, 1 cross_check, 2 hand_calculation, 1 reject), in [`validation/mechanical/N-6008.yaml`](validation/mechanical/N-6008.yaml).
 
 Related: `mechanical/N-6001`, `mechanical/N-6003`, `mechanical/N-6106`, `mechanical/N-6204`
 
 **History**
 
+- 2026-12-27 · 1.0.1 · correction · The velocity below the plate follows the round jet of mechanical/N-6001. ([#744](https://github.com/CalcBasis/calcbasis/pull/744))
 - 2026-12-26 · 1.0.0 · added · First release.
 
 ## mechanical/N-6009
@@ -270718,7 +270727,7 @@ Related: `mechanical/Q-3105`, `mechanical/H-5003`, `mechanical/N-6201`, `mechani
 
 **Fabric duct supply: the holes along it, the static pressure it needs and how even the air comes out**
 
-Tier `open` · version 1.0.0 · verified by test cases, open to community checking
+Tier `open` · version 1.0.1 · verified by test cases, open to community checking
 
 Fabric duct that gives its air out through rows of small holes: the free area the holes have to make up for the static pressure the duct is held at, the number and the spacing of the holes along its length, the throw of the row of jets, and how much more air the far end gives than the near end when the static pressure rises along the duct as the air slows down.
 
@@ -270756,7 +270765,7 @@ When to use: Use this for a fabric duct that sends air out of its holes. For a m
 - `v_0 = μ·√(2·p_s/ρ), A_0 = L/(3600·v_0)`
 - `n = A_0/(π·d²/4), s = 1000·m·l/n`
 - `p_e = p_s + ρ·v_d²/2, k_e = √(p_e/p_s)`
-- `x = 6.2·v_0·√(π·d²/4)/0.5`
+- `x = 7.41·v_0·√(π·d²/4)/0.5`
 
 **Assumptions**
 
@@ -270769,11 +270778,12 @@ When to use: Use this for a fabric duct that sends air out of its holes. For a m
 
 - The excess at the far end is the upper bound. Friction along the fabric takes part of the velocity pressure away, so a long duct evens out more than this shows. Where the excess matters, the holes are made smaller at the far end.
 - A static pressure below about 60 Pa leaves the duct limp and the air uneven; above about 250 Pa the fabric stretches and the seams are loaded.
-- The throw is for one jet on its own and uses the same 6.2 as a round jet from a nozzle. Rows of jets that lie close together join and carry further.
+- The throw is for one jet on its own, with the constant 7.41 of a round jet as in mechanical/N-6001. The constant of a real hole can be lower. Rows of jets that lie close together join and carry further.
 - This is a duct that gives its air out through holes. A duct whose fabric is porous all over, or one with a long slot, follows another rule.
 
 **Methods and sources**
 
+- NPTEL course 112105129, Refrigeration and Air Conditioning, lecture 39: space air distribution (NPTEL (IIT Kharagpur)). Status: method_cited. Read for round and slot jets, throw, outlets and the air diffusion performance index. Its factor for the effective draft temperature carries a slip of units (per minute for per second) and is not used. <https://archive.nptel.ac.in/content/storage2/courses/112105129/pdf/R&AC%20Lecture%2039.pdf>
 - Supply through the holes of a fabric duct (CalcBasis). Status: own_derivation. The static pressure of the duct drives the air out through the holes; what the holes have to add up to follows from the flow and the velocity the pressure gives, and the velocity pressure that turns back into static pressure at the closed end sets how uneven the duct is.
 
 **Verification**: 6 cases (2 boundary, 1 cross_check, 2 hand_calculation, 1 reject), in [`validation/mechanical/N-6204.yaml`](validation/mechanical/N-6204.yaml).
@@ -270782,6 +270792,7 @@ Related: `mechanical/N-6008`, `mechanical/N-6106`, `mechanical/N-6001`, `mechani
 
 **History**
 
+- 2026-12-27 · 1.0.1 · correction · The throw follows the round jet of mechanical/N-6001. ([#744](https://github.com/CalcBasis/calcbasis/pull/744))
 - 2026-12-26 · 1.0.0 · added · First release.
 
 ## mechanical/N-7001

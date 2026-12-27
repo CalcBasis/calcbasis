@@ -52,6 +52,10 @@ cases:
         value: 21.1048134
         unit: kW*h/m**2
         rel_tol: 1.0e-06
+      sec_average:
+        value: -41.1048134
+        unit: kW*h/m**2
+        rel_tol: 1.0e-06
 - id: N-5213-V2
   title: Extract fan with no heat recovery
   kind: published
@@ -103,6 +107,10 @@ cases:
         value: -13.8094402
         unit: kW*h/m**2
         rel_tol: 1.0e-06
+      sec_average:
+        value: -6.19055976
+        unit: kW*h/m**2
+        rel_tol: 1.0e-06
 - id: N-5213-V3
   title: The same unit judged in the cold climate
   kind: cross_check
@@ -121,7 +129,7 @@ cases:
         unit: kW*h/m**2
         rel_tol: 1.0e-06
       sec_class:
-        value: 1.0
+        value: 2
         unit: '1'
         rel_tol: 1.0e-06
       electricity:
@@ -151,9 +159,13 @@ cases:
       meets_2018:
         value: 1.0
         unit: '1'
-        rel_tol: 1.0e-06
+        abs_tol: 1.0e-09
       margin:
-        value: 54.7269102
+        value: 17.1297274
+        unit: kW*h/m**2
+        rel_tol: 1.0e-06
+      sec_average:
+        value: -37.1297274
         unit: kW*h/m**2
         rel_tol: 1.0e-06
 - id: N-5213-V4
@@ -174,7 +186,7 @@ cases:
         unit: kW*h/m**2
         rel_tol: 1.0e-06
       sec_class:
-        value: 6.0
+        value: 2
         unit: '1'
         rel_tol: 1.0e-06
       electricity:
@@ -202,11 +214,15 @@ cases:
         unit: kW*h
         rel_tol: 1.0e-06
       meets_2018:
-        value: 0.0
+        value: 1.0
         unit: '1'
         abs_tol: 1.0e-09
       margin:
-        value: -5.56404349
+        value: 19.0069276
+        unit: kW*h/m**2
+        rel_tol: 1.0e-06
+      sec_average:
+        value: -39.0069276
         unit: kW*h/m**2
         rel_tol: 1.0e-06
 - id: N-5213-B1
@@ -257,6 +273,10 @@ cases:
         abs_tol: 1.0e-09
       margin:
         value: -3.03136592
+        unit: kW*h/m**2
+        rel_tol: 1.0e-06
+      sec_average:
+        value: -16.9686341
         unit: kW*h/m**2
         rel_tol: 1.0e-06
 - id: N-5213-B2
@@ -311,6 +331,10 @@ cases:
         value: 11.6192224
         unit: kW*h/m**2
         rel_tol: 1.0e-06
+      sec_average:
+        value: -31.6192224
+        unit: kW*h/m**2
+        rel_tol: 1.0e-06
 - id: N-5213-R1
   title: Specific power above what the regulation covers
   kind: reject
@@ -319,3 +343,29 @@ cases:
     specific_power: 3 W/(m**3/h)
     heat_recovery: 0.8
   expect_error: out_of_scope
+- id: N-5213-V5
+  title: Class of a unit in the cold climate
+  kind: cross_check
+  source: Annex II of both regulations sets the classes and the limits for the average climate, where this unit is in class C.
+  inputs:
+    specific_power: 0.4 W/(m**3/h)
+    heat_recovery: 0.7
+    climate: cold
+    typology: non_ducted
+    drive: single_speed
+    exchanger: regenerative
+  expect:
+    no_warnings: true
+    results:
+      sec_average:
+        value: -24.7134083
+        unit: kW*h/m**2
+        rel_tol: 1.0e-06
+      sec_class:
+        value: 4.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      margin:
+        value: 4.71340833
+        unit: kW*h/m**2
+        rel_tol: 1.0e-06

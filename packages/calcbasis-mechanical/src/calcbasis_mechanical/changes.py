@@ -803,6 +803,17 @@ CATALOG_CHANGES = {
     ],
     "mechanical/N-5204": [
         {"version": "1.0.0", "date": "2026-12-26", "kind": "added", "summary": "First release."},
+        {
+            "version": "1.0.1",
+            "date": "2026-12-27",
+            "kind": "correction",
+            "summary": "The wheel carries its whole pore volume over in each turn, not half of it.",
+            "reason": "Every pore passes from the exhaust side to the supply side once in each turn. The page counted only the part of the turn that lies on one side.",
+            "effect_on_results": "carry_over, purge_flow and transfer from the pores were about half of the right value (wheel of 1.5 m at 20 rev/min: 186 m³/h carried over instead of 382 m³/h), so transfer_ratio was too low, which is not on the safe side. Without a purge sector purge_effectiveness is now ignored. New output purge_velocity.",
+            "erratum": "E-0050",
+            "pr": 744,
+            "reported_by": "AI agent via report_issue (#745)",
+        },
     ],
     "mechanical/N-5205": [
         {"version": "1.0.0", "date": "2026-12-26", "kind": "added", "summary": "First release."},
@@ -830,6 +841,17 @@ CATALOG_CHANGES = {
     ],
     "mechanical/N-5213": [
         {"version": "1.0.0", "date": "2026-12-26", "kind": "added", "summary": "First release."},
+        {
+            "version": "1.0.1",
+            "date": "2026-12-27",
+            "kind": "correction",
+            "summary": "The class and the limits always use the average climate.",
+            "reason": "Annex II of regulations 1253/2014 and 1254/2014 sets the limits and the classes for the average climate. The page used the climate that was chosen.",
+            "effect_on_results": "Only with climate = cold or warm: sec_class, margin, meets_2018 and the warning above_the_limit. A cold climate gave a class that was too good (example: A+ instead of C), a warm one a class that was too poor. sec and the other outputs are unchanged. New output sec_average.",
+            "erratum": "E-0051",
+            "pr": 744,
+            "reported_by": "AI agent via report_issue (#746)",
+        },
     ],
     "mechanical/N-5214": [
         {"version": "1.0.0", "date": "2026-12-26", "kind": "added", "summary": "First release."},
@@ -854,6 +876,17 @@ CATALOG_CHANGES = {
     ],
     "mechanical/N-6008": [
         {"version": "1.0.0", "date": "2026-12-26", "kind": "added", "summary": "First release."},
+        {
+            "version": "1.0.1",
+            "date": "2026-12-27",
+            "kind": "correction",
+            "summary": "The velocity below the plate follows the round jet of mechanical/N-6001.",
+            "reason": "The constant 6.2 belongs to the diameter of the hole, but the page used it with the root of its area. The page now uses the round jet of mechanical/N-6001, 7.41 with the root of the area.",
+            "effect_on_results": "jet_velocity only: it was 16 % too low. Close to the plate it no longer exceeds the velocity in the hole.",
+            "erratum": "E-0053",
+            "pr": 744,
+            "reported_by": "AI agent via report_issue (#748)",
+        },
     ],
     "mechanical/N-6009": [
         {"version": "1.0.0", "date": "2026-12-26", "kind": "added", "summary": "First release."},
@@ -913,6 +946,17 @@ CATALOG_CHANGES = {
     ],
     "mechanical/N-6204": [
         {"version": "1.0.0", "date": "2026-12-26", "kind": "added", "summary": "First release."},
+        {
+            "version": "1.0.1",
+            "date": "2026-12-27",
+            "kind": "correction",
+            "summary": "The throw follows the round jet of mechanical/N-6001.",
+            "reason": "The constant 6.2 belongs to the diameter of the hole, but the page used it with the root of its area. The page now uses the round jet of mechanical/N-6001, 7.41 with the root of the area.",
+            "effect_on_results": "throw only: it was 16 % too low (holes of 8 mm at 120 Pa: 0.81 m instead of 0.97 m).",
+            "erratum": "E-0052",
+            "pr": 744,
+            "reported_by": "AI agent via report_issue (#747)",
+        },
     ],
     "mechanical/N-7001": [
         {"version": "1.0.0", "date": "2026-12-26", "kind": "added", "summary": "First release."},

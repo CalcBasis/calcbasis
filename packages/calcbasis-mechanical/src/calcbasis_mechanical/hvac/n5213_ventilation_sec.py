@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from calcbasis import Calculation, Output, Param, register
 
-from ._common import EU_1253_SEC
+from ._common import EU_1253_SEC, EU_1254_LABEL
 
 CALC_ID = "mechanical/N-5213"
 
@@ -21,26 +21,30 @@ _C_AIR = 0.000344
 
 
 def _formula(v, ctx):
-    hours, difference, defrost_hours, defrost_difference = _CLIMATE[v["climate"]]
+    def consumption(climate: str) -> tuple[float, float, float, float]:
+        hours, difference, defrost_hours, defrost_difference = _CLIMATE[climate]
+        defrost = 0.0
+        if v["exchanger"] == "recuperative" and v["heat_recovery"] > 0.0:
+            defrost = defrost_hours * defrost_difference * _C_AIR * _Q_NET * primary
+        saved = (
+            hours
+            * difference
+            * _C_AIR
+            * (_Q_REF - _Q_NET * _CTRL[v["control"]] * misc * (1.0 - v["heat_recovery"]))
+            / v["heating_efficiency"]
+        )
+        fans = _HOURS * _Q_NET * misc * control * power
+        return primary * fans - saved + defrost, fans + defrost, saved, defrost
+
     misc = _MISC[v["typology"]]
     control = _CTRL[v["control"]] ** _DRIVE[v["drive"]]
     power = v["specific_power"] / 1000.0
     primary = v["primary_factor"]
-    defrost = 0.0
-    if v["exchanger"] == "recuperative" and v["heat_recovery"] > 0.0:
-        defrost = defrost_hours * defrost_difference * _C_AIR * _Q_NET * primary
-    electricity = _HOURS * _Q_NET * misc * control * power + defrost
-    saved = (
-        hours
-        * difference
-        * _C_AIR
-        * (_Q_REF - _Q_NET * _CTRL[v["control"]] * misc * (1.0 - v["heat_recovery"]))
-        / v["heating_efficiency"]
-    )
-    sec = _HOURS * primary * _Q_NET * misc * control * power - saved + defrost
+    sec, electricity, saved, defrost = consumption(v["climate"])
+    average = consumption("average")[0]  # the class and the limits are set for this climate
     grade = 8
     for limit, number in _CLASSES:
-        if sec < limit:
+        if average < limit:
             grade = number
             break
     area = v["floor_area"]
@@ -49,10 +53,10 @@ def _formula(v, ctx):
             "recovery_without_exchanger",
             "A thermal efficiency was given although the unit is said to have no heat exchanger.",
         )
-    if sec >= 0.0:
+    if average >= 0.0:
         ctx.warn(
             "above_the_limit",
-            "The specific energy consumption is at or above zero, which is the limit that held from 2016, so "
+            "The specific energy consumption in the average climate is at or above zero, which is the limit that held from 2016, so "
             "the unit may not be placed on the market.",
         )
     return {
@@ -64,8 +68,9 @@ def _formula(v, ctx):
         "control_factor": control,
         "dwelling_electricity": electricity * area,
         "dwelling_saving": saved * area,
-        "meets_2018": 1.0 if sec <= -20.0 else 0.0,
-        "margin": -20.0 - sec,
+        "meets_2018": 1.0 if average <= -20.0 else 0.0,
+        "margin": -20.0 - average,
+        "sec_average": average,
     }
 
 
@@ -75,7 +80,7 @@ register(
         name=(
             "Specific energy consumption of a residential ventilation unit and its class (EU 1253/2014 and 1254/2014)"
         ),
-        version="1.0.0",
+        version="1.0.1",
         summary=(
             "Specific energy consumption of a residential ventilation unit after annex VIII of regulation (EU) "
             "1253/2014: the electricity the fans use over a year brought to primary energy, less the heating that "
@@ -117,7 +122,7 @@ register(
             ),
             Param(
                 "climate",
-                "Climate the consumption is worked out for. The class on the label is for the average climate.",
+                "Climate the consumption is worked out for. The class and the limits always use the average climate.",
                 kind="choice",
                 choices=["average", "cold", "warm"],
                 default="average",
@@ -191,7 +196,7 @@ register(
             Output("sec", "Specific energy consumption.", "kW*h/(m**2)", "SEC"),
             Output(
                 "sec_class",
-                "Class of the specific energy consumption: 1 is A+, 2 is A, and so on to 8 for G.",
+                "Class of the specific energy consumption in the average climate: 1 is A+, 2 is A, and so on to 8 for G.",
                 "1",
                 "c",
             ),
@@ -210,11 +215,22 @@ register(
             Output("dwelling_saving", "Heating saved in a year for the dwelling.", "kW*h", "E_h"),
             Output(
                 "meets_2018",
-                "1 when the unit meets the limit of -20 kWh/(m²·a) that holds from 2018, 0 when it does not.",
+                "1 when the unit meets the limit of -20 kWh/(m²·a) in the average climate that holds from 2018, 0 when it does not.",
                 "1",
                 "m_2",
             ),
-            Output("margin", "How far the unit is below the limit of -20 kWh/(m²·a).", "kW*h/(m**2)", "Δ"),
+            Output(
+                "margin",
+                "How far the unit is below the limit of -20 kWh/(m²·a) in the average climate.",
+                "kW*h/(m**2)",
+                "Δ",
+            ),
+            Output(
+                "sec_average",
+                "Specific energy consumption in the average climate, which sets the class and the limits.",
+                "kW*h/(m**2)",
+                "SEC_a",
+            ),
         ),
         formulas=(
             "SEC = t_a·pef·q_net·MISC·CTRL^x·SPI − AHS + Q_defr",
@@ -238,14 +254,14 @@ register(
                 "compare units, and its ventilation rate, its climate and its heating efficiency are all fixed by the "
                 "regulation."
             ),
-            "The class is the one for the average climate, which is what goes on the label.",
+            "The class, the margin and the two limits are those of the average climate, whatever climate is chosen, as both regulations ask.",
             (
                 "The yearly electricity of the label is given for 100 m² of floor; the figures here are per m² and "
                 "for whatever floor area was given."
             ),
             "A unit that also heats or cools, a range hood and a unit below 30 W are outside the regulation.",
         ),
-        sources=(EU_1253_SEC,),
+        sources=(EU_1253_SEC, EU_1254_LABEL),
         related=(
             "mechanical/N-5201",
             "mechanical/N-5204",

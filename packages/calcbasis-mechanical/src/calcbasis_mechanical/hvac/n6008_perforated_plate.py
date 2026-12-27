@@ -6,7 +6,7 @@ import math
 
 from calcbasis import Calculation, Output, Param, register
 
-from ._common import own
+from ._common import NPTEL_JETS, own
 
 CALC_ID = "mechanical/N-6008"
 
@@ -29,7 +29,7 @@ def _formula(v, ctx):
     }
     distance = v["distance"]
     if distance is not None and distance > 0.0:
-        out["jet_velocity"] = 6.2 * velocity * math.sqrt(hole) / distance
+        out["jet_velocity"] = velocity * min(1.0, 7.41 * math.sqrt(hole) / distance)
     if ratio > 0.05:
         ctx.warn(
             "very_open",
@@ -44,7 +44,7 @@ register(
     Calculation(
         id=CALC_ID,
         name=("Perforated plate supply: the velocity through the holes, how many there are and the pressure they take"),
-        version="1.0.0",
+        version="1.0.1",
         summary=(
             "Perforated plate or perforated ceiling supply: the free area that the air needs for the velocity the "
             "holes are to run at, the number of holes of a given size that makes it up, the share of the plate "
@@ -148,7 +148,7 @@ register(
             "A_0 = L/(3600·v_0), n = A_0/(π·d²/4)",
             "f = A_0/A_p, s = √(A_p/n)",
             "Δp = ρ·v_0²/(2·μ²)",
-            "v_x = 6.2·v_0·√(a)/x for a round jet far from its hole",
+            "v_x = 7.41·v_0·√(a)/x for a round jet, not above v_0",
         ),
         assumptions=(
             (
@@ -163,7 +163,8 @@ register(
         ),
         limitations=(
             (
-                "The velocity below the plate is for one jet on its own. Where the holes are close together the jets "
+                "The velocity below the plate is for one jet on its own, with the constant 7.41 of a round jet as in "
+                "mechanical/N-6001. The constant of a real hole can be lower. Where the holes are close together the jets "
                 "join a short way down into one stream, which falls off far more slowly. Take that value as the most "
                 "the room feels, not as what it really feels."
             ),
@@ -181,6 +182,7 @@ register(
             ),
         ),
         sources=(
+            NPTEL_JETS,
             own(
                 "Perforated plate supply",
                 "The flow divided by the velocity in a hole gives the free area; the pressure follows from the velocity in a hole and the discharge coefficient.",
