@@ -32,6 +32,9 @@ for (const { date } of [...changes, ...(catalog.engine_changes ?? [])]) {
   for (const page of ['/changelog/', `/changelog/${date.slice(0, 7)}/`, `/changelog/${date}/`]) latest(page, date);
 }
 for (const c of changes) if (c.kind === 'correction') latest('/errata/', c.date);
+// lastmod for the benchmark: its newest run.
+const benchmark = JSON.parse(readFileSync(new URL('../benchmarks/llm-engineering-calculations/results.json', import.meta.url), 'utf8'));
+for (const date of benchmark.entries.flatMap((e) => e.dates)) latest('/benchmarks/', date);
 const newestIn = (section) => [...updated].filter(([k]) => k.startsWith(section)).map(([, v]) => v).sort().at(-1);
 const newest = { '/notes/': newestIn('/notes/'), '/compare/': newestIn('/compare/') };
 

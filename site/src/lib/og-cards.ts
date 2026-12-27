@@ -8,6 +8,7 @@ import {
 import { months, monthUrl, monthName, monthCount, changeDates, dayUrl, day } from './changelog';
 import { notes, noteUrl, noteRuns, longDate } from './notes';
 import { comparisons, compareUrl, shareBars } from './compare';
+import { all as benchmark, models as benchmarkModels, numericTasks, percent } from './benchmark';
 import { cardVersion, PAIR_GAP, type Card, type CardRow } from './og';
 import { t, defaultLocale } from '../i18n';
 import { figureSvg } from './og-figure';
@@ -210,6 +211,13 @@ async function build(): Promise<Map<string, Card>> {
   cards.set('/compare/', {
     kicker: 'CODE COMPARISONS', title: 'Design codes compared', strap: 'The same task worked to several codes, side by side',
     footer: fit([...new Set(compared.map((c) => c.data.area))]), alt: 'CalcBasis: design codes compared side by side.',
+  });
+  const { alone, tools } = benchmark.correct;
+  const right = [{ label: 'Alone', value: percent(alone), text: `${percent(alone).toFixed(1)} %` }, { label: 'With CalcBasis', value: percent(tools), text: `${percent(tools).toFixed(1)} %` }];
+  cards.set('/benchmarks/', {
+    kicker: 'BENCHMARK', title: 'Can language models do engineering calculations?', bars: right,
+    footer: `Correct numbers, ${benchmarkModels.length} small models, ${numericTasks.length} questions. Written by CalcBasis.`,
+    alt: `CalcBasis benchmark, correct numbers over ${benchmarkModels.length} small models: ${right.map((b) => `${b.label.toLowerCase().replace('calcbasis', 'CalcBasis')} ${b.text}`).join(', ')}.`,
   });
   cards.set('/about/', { kicker: 'ABOUT', title: 'About CalcBasis', rows: [
     { label: 'SOURCES', parts: ['Every calculation names its standard or method'] },
