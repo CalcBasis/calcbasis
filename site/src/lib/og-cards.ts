@@ -3,7 +3,7 @@
 // so a new calculation or note gets its image without touching this file.
 import {
   calculations, date, groups, DOMAINS, domainOf, shortId, isOpen, hasPage, calcUrl, generatedFor, groupUrl, groupsOf, inGroup, domains,
-  errata, byId, plainSymbol, quantity, num, unit, type Calculation, type Param, type Value,
+  errata, byId, oldEdition, plainSymbol, quantity, num, unit, type Calculation, type Param, type Value,
 } from './catalog';
 import { months, monthUrl, monthName, monthCount, changeDates, dayUrl, day } from './changelog';
 import { notes, noteUrl, noteRuns, longDate } from './notes';
@@ -29,7 +29,12 @@ const isQuantity = (v: unknown): v is Value => !!v && typeof v === 'object' && !
 const NARROW_CHARS = 36;
 /** What the page is headed with: the hand-written heading where there is one. */
 const headingOf = (c: Calculation) => SEO[c.id]?.heading ?? c.name;
-const kickerOf = (c: Calculation) => `${isOpen(c) && calculatorFor(c.id) ? 'CALCULATOR' : 'CALCULATION'} · ${shortId(c)}`;
+/** A calculation to a replaced edition of a standard says so on its card too, as it does wherever it is listed. */
+const kickerOf = (c: Calculation) => {
+  const old = oldEdition(c);
+  const kind = old ? `${old.toUpperCase()}${old === 'Old edition' ? ', REFERENCE ONLY' : ''}` : isOpen(c) && calculatorFor(c.id) ? 'CALCULATOR' : 'CALCULATION';
+  return `${kind} · ${shortId(c)}`;
+};
 
 /** "a = 5 mm", for as many inputs as fit on one line, in catalog order. Tables and rows of members are left out. */
 function given(c: Calculation, inputs: Record<string, unknown>): string[] {
@@ -46,6 +51,11 @@ function given(c: Calculation, inputs: Record<string, unknown>): string[] {
   }
   return parts;
 }
+
+/** Characters the footer has room for beside "calcbasis.com". */
+const FOOTER_CHARS = 72;
+/** The parts of a footer in order of importance; the last ones are left out when the line is full. */
+const footerLine = (...parts: string[]) => fit(parts.filter(Boolean), FOOTER_CHARS);
 
 /** The inputs of a card with a drawing: pairs that fit one line, at most two lines. */
 function givenLines(parts: string[]): string[] {
@@ -75,7 +85,7 @@ function openCalc(c: Calculation, figure?: string): Card {
   const cases = c.verification?.cases;
   return {
     kicker: kickerOf(c), title: headingOf(c), rows, figures: figure ? [figure] : undefined,
-    footer: [groups[c.group].name, 'Open source', cases ? `${cases} verification cases` : ''].filter(Boolean).join(' · '),
+    footer: footerLine(groups[c.group].name, 'Open source', cases ? `${cases} verification cases` : ''),
     alt: `${headingOf(c)}. Verification case ${f.id}: ${result}.`,
   };
 }
@@ -97,7 +107,7 @@ function closedCalc(c: Calculation, figure?: string): Card {
   }
   return {
     kicker: kickerOf(c), title: headingOf(c), rows, figures: figure ? [figure] : undefined,
-    footer: `${groups[c.group].name} · Hosted calculation`,
+    footer: footerLine(groups[c.group].name, 'Hosted calculation'),
     alt: `${headingOf(c)}. Hosted calculation${reference ? `; published reference case: ${reference}` : ''}.`,
   };
 }
@@ -109,7 +119,7 @@ const count = (items: Calculation[]) => {
   return `${n(open)} open-source${hosted ? ` and ${n(hosted)} hosted` : ''} calculations`;
 };
 /** As many names as fit on the footer line. */
-const fit = (names: string[], max = 76, more = '') => {
+const fit = (names: string[], max = FOOTER_CHARS, more = '') => {
   const out: string[] = [];
   for (const n of names) { if ([...out, n].join(' · ').length > max) break; out.push(n); }
   return out.join(' · ') + (out.length < names.length ? more : '');
