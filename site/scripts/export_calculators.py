@@ -73,8 +73,8 @@ def _humid_air() -> list[dict]:
 CASES = {
     STEAM: _steam(),
     FRICTION: _grid(
-        reynolds_number=[0, 1, 500, 1999, 2000, 3000, 4000, 4001, 5000, 1e5, 1e6, 1e8, 2e8],
-        relative_roughness=[-0.001, 0, 1e-7, 1e-5, 1e-3, 0.02, 0.06, 0.1, 0.11],
+        reynolds_number=[0, 1, 500, 1999, 2000, 3000, 4000, 4001, 5000, 1e5, 1e6, 1e8, 1.0005e8, 2e8],
+        relative_roughness=[-0.001, 0, 1e-7, 1e-6, 1.0005e-6, 1e-5, 1e-3, 0.01, 0.010005, 0.02, 0.06, 0.1, 0.11],
         method=[None, "colebrook", "churchill", "swamee_jain", "haaland", "serghides"],
     ),
     REYNOLDS: _grid(
@@ -119,6 +119,7 @@ CASES = {
             density=[None, 1.0],
             viscosity=[None, 0.02],
         ),
+        *_grid(flow=[3000], friction_rate=[1], height=[160, 170, 180, 190, 200], roughness=[0.09]),
         {"flow": 1000, "friction_rate": 1},
     ],
     PIPE: [
@@ -171,6 +172,7 @@ CASES = {
             elastic_modulus=[None, 205000],
             inertia=[None, 8.356e7],
         ),
+        {"case": "simple_point_anywhere", "span": 6, "point_load": 40, "load_position": 6},
         {"case": "simple_uniform"},
     ],
     I_SECTION: [
@@ -180,6 +182,7 @@ CASES = {
             flange_thickness=[1, 10.7, 40],
             web_thickness=[0.5, 7.1, 30],
         ),
+        *_grid(depth=[50, 60, 300], flange_width=[100], flange_thickness=[25, 25.02], web_thickness=[5]),
         {"depth": 300},
     ],
     BELT: [
@@ -202,6 +205,7 @@ CASES = {
             roughness=[-0.1, 0, 0.046, 1.5],
             method=[None, "churchill", "swamee_jain", "haaland", "serghides"],
         ),
+        *_grid(inside_diameter=[100], length=[10], volumetric_flow=[5], roughness=[5, 5.004]),
         {"inside_diameter": 100, "length": 10, "volumetric_flow": 5},
     ],
     MANNING: _grid(
@@ -210,16 +214,20 @@ CASES = {
         manning_n=[0, 0.007, 0.013, 0.04],
         depth_ratio=[None, 0, 0.05, 0.5, 0.9, 0.95, 1, 1.01],
     ),
-    AFFINITY: _grid(
-        volumetric_flow_1=[0, 100],
-        head_1=[30],
-        speed_1=[None, 1750],
-        speed_2=[None, 700, 1450, 2200],
-        impeller_diameter_1=[None, 250],
-        impeller_diameter_2=[None, 190, 230, 250, 260],
-        power_1=[None, 11],
-        npsh_required_1=[None, 3],
-    ),
+    AFFINITY: [
+        *_grid(volumetric_flow_1=[100], head_1=[30], speed_1=[1000], speed_2=[500, 500.4, 1200, 1201]),
+        *_grid(volumetric_flow_1=[100], head_1=[30], impeller_diameter_1=[250], impeller_diameter_2=[200, 200.1]),
+        *_grid(
+            volumetric_flow_1=[0, 100],
+            head_1=[30],
+            speed_1=[None, 1750],
+            speed_2=[None, 700, 1450, 2200],
+            impeller_diameter_1=[None, 250],
+            impeller_diameter_2=[None, 190, 230, 250, 260],
+            power_1=[None, 11],
+            npsh_required_1=[None, 3],
+        ),
+    ],
     EXPANSION: _grid(
         length=[None, 0, 30],
         mean_expansion_coefficient=[0, 1.2e-5, 4e-4],
@@ -236,6 +244,7 @@ CASES = {
             preload_force=[None, 20, 100],
             shear_modulus=[None, 70000],
         ),
+        *_grid(wire_diameter=[5], coil_diameter=[20, 100, 102], active_coils=[8], force=[60]),
         *_grid(
             wire_diameter=[2],
             coil_diameter=[16],

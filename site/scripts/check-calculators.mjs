@@ -11,7 +11,8 @@ const { checks, units } = read('../src/data/calculators.json');
 const catalog = read('../../catalog.json');
 const problems = [];
 // Entropy is zero at the triple point by definition; there only the absolute difference means anything.
-const close = (a, b) => Math.abs(a - b) <= Math.max(1e-9 * Math.max(Math.abs(a), Math.abs(b)), 1e-13);
+// Infinity is not close to anything: without the first test it would be within a billionth of itself.
+const close = (a, b) => Number.isFinite(a) && Number.isFinite(b) && Math.abs(a - b) <= Math.max(1e-9 * Math.max(Math.abs(a), Math.abs(b)), 1e-13);
 
 for (const { quantity, unit, value, engine } of units) {
   if (!close(toEngine(value, quantity, unit), engine)) problems.push(`units: ${value} ${unit} is ${toEngine(value, quantity, unit)}, the engine says ${engine}`);

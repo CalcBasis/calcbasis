@@ -1,0 +1,124 @@
+---
+title: How far off are the friction factor formulas?
+description: Swamee-Jain, Haaland, Churchill and Serghides compared with the Colebrook equation at 41 769 points of the Moody chart, and when the difference matters.
+pubDate: 2026-12-27T12:00:00Z
+calcs: [mechanical/P-303, mechanical/P-304, mechanical/P-301, mechanical/P-106]
+---
+import Tex from '../../components/notes/Tex.astro';
+import Bars from '../../components/notes/Bars.astro';
+import { noteRuns } from '../../lib/notes';
+
+export const r = noteRuns('how-far-off-are-the-friction-factor-formulas');
+export const f = (key) => r.n(`${key}.darcy_friction_factor`, '1');
+export const signed = (x, d = 2) => { const size = Math.abs(x).toFixed(d); return `${Number(size) === 0 ? '' : x < 0 ? '−' : '+'}${size} %`; };
+// Explicit formula against the Colebrook value of the same run.
+export const err = (key) => signed(100 * (f(key) / r.n(`${key}.colebrook_friction_factor`, '1') - 1), key.startsWith('se') ? 3 : 2);
+// Another roughness against 0.00045.
+export const rough = (key) => 100 * (f(key) / r.n(`ha-${key.split('-')[1]}.colebrook_friction_factor`, '1') - 1);
+
+The Colebrook equation gives the friction factor of turbulent pipe flow, but the friction factor stands on both sides of it. Most spreadsheets therefore use a shortcut formula that needs no iteration. We compared four common ones with the solved Colebrook equation at 41 769 points, spread over the whole turbulent part of the Moody chart.
+
+In short: **Haaland stays within 1.5 %. Swamee-Jain and Churchill are within about 0.7 % on the low side, but up to 3.4 % too high near the start of turbulent flow. Serghides is within 0.004 % everywhere.** Not knowing the roughness of the pipe costs far more than any of them.
+
+## The formulas
+
+All of them give the Darcy friction factor <Tex f="f" /> from the Reynolds number <Tex f="Re" /> and the relative roughness <Tex f="\varepsilon/d" />. The Colebrook equation is
+
+<Tex block f="\frac{1}{\sqrt{f}} = -2\log_{10}\left(\frac{\varepsilon}{3.7\,d} + \frac{2.51}{Re\sqrt{f}}\right)" />
+
+Swamee-Jain and Haaland replace the term with the unknown by a power of the Reynolds number:
+
+<Tex block f="f = \frac{0.25}{\left[\log_{10}\left(\frac{\varepsilon}{3.7\,d} + \frac{5.74}{Re^{0.9}}\right)\right]^2} \qquad \frac{1}{\sqrt{f}} = -1.8\log_{10}\left[\left(\frac{\varepsilon}{3.7\,d}\right)^{1.11} + \frac{6.9}{Re}\right]" />
+
+Churchill's formula is longer and covers laminar flow as well. Serghides takes three steps towards the Colebrook solution and extrapolates from them. Both are written out on the page of the [friction factor calculator](/calculations/mechanical/p-303-friction-factor/).
+
+## The largest errors
+
+The points run from <Tex f="Re" /> = 4000 to 10<sup>8</sup> and from <Tex f="\varepsilon/d" /> = 10<sup>−6</sup> to 0.05, where the Moody chart ends, evenly spaced on logarithmic scales.
+
+| Formula | Furthest below Colebrook | Furthest above | Typical size (median) | More than 1 % off |
+| --- | --- | --- | --- | --- |
+| Swamee-Jain | −0.70 % | +3.36 % | 0.41 % | 11 % of the points |
+| Churchill | −0.64 % | +3.15 % | 0.38 % | 12 % of the points |
+| Haaland | −1.42 % | +1.29 % | 0.24 % | 13 % of the points |
+| Serghides | −0.003 % | less than 0.001 % | less than 0.01 % | none |
+
+The authors of Swamee-Jain stated it for <Tex f="Re" /> from 5000 and <Tex f="\varepsilon/d" /> up to 0.01. Inside those limits its largest error is still +2.8 %, at the corner where the two limits meet.
+
+The large errors of Swamee-Jain and Churchill sit in one place: rough pipe at a low Reynolds number. The two formulas behave alike because they handle the Reynolds number in almost the same way. Haaland is different. Its largest error is on the low side, near <Tex f="Re" /> = 90 000 and <Tex f="\varepsilon/d" /> = 0.00025, which is an ordinary water pipe.
+
+## An ordinary steel pipe
+
+A steel pipe with a 100 mm bore and a roughness of 0.045 mm has <Tex f="\varepsilon/d" /> = 0.00045. These are the differences from Colebrook:
+
+| Re | Colebrook f | Swamee-Jain | Haaland | Churchill | Serghides |
+| --- | --- | --- | --- | --- | --- |
+| 5 000 | {r.n('ha-5e3.colebrook_friction_factor').toFixed(5)} | {err('sj-5e3')} | {err('ha-5e3')} | {err('ch-5e3')} | {err('se-5e3')} |
+| 10 000 | {r.n('ha-1e4.colebrook_friction_factor').toFixed(5)} | {err('sj-1e4')} | {err('ha-1e4')} | {err('ch-1e4')} | {err('se-1e4')} |
+| 100 000 | {r.n('ha-1e5.colebrook_friction_factor').toFixed(5)} | {err('sj-1e5')} | {err('ha-1e5')} | {err('ch-1e5')} | {err('se-1e5')} |
+| 1 000 000 | {r.n('ha-1e6.colebrook_friction_factor').toFixed(5)} | {err('sj-1e6')} | {err('ha-1e6')} | {err('ch-1e6')} | {err('se-1e6')} |
+| 10 000 000 | {r.n('ha-1e7.colebrook_friction_factor').toFixed(5)} | {err('sj-1e7')} | {err('ha-1e7')} | {err('ch-1e7')} | {err('se-1e7')} |
+
+Haaland changes from too high to too low and back along the way. In a smooth pipe the other two do the same. So a formula that is "conservative" in one pipe is not in the next, and one fixed correction factor cannot repair it.
+
+## What the roughness does
+
+Now leave the equation alone and suppose that the same pipe is twice as rough as assumed: 0.09 mm instead of 0.045 mm.
+
+- At <Tex f="Re" /> = 100 000 the friction factor rises by {rough('double-1e5').toFixed(1)} %. With half the roughness it falls by {(-rough('half-1e5')).toFixed(1)} %.
+- At <Tex f="Re" /> = 1 000 000 it rises by {rough('double-1e6').toFixed(1)} %, or falls by {(-rough('half-1e6')).toFixed(1)} %.
+
+<Bars title="Largest error of each formula anywhere on the turbulent part of the chart, and the effect of doubling the roughness of the example pipe at Re = 1 000 000 (orange), in percent." unit="%" items={[
+  { label: 'Serghides', value: 0.003 },
+  { label: 'Haaland', value: 1.42 },
+  { label: 'Churchill', value: 3.15 },
+  { label: 'Swamee-Jain', value: 3.36 },
+  { label: 'Roughness doubled', value: rough('double-1e6'), group: 'b' },
+]} />
+
+If you have an hour to spend on a pressure drop, spend it on the [roughness](/calculations/mechanical/p-106-pipe-roughness/) and not on the formula.
+
+## What an error in f does to the answer
+
+It depends on what you are solving for:
+
+- **Pressure drop** for a given flow and pipe is proportional to <Tex f="f" />. An error of 3 % stays 3 %.
+- **Flow** for a given pressure drop goes with <Tex f="1/\sqrt{f}" />. An error of 3 % becomes about 1.5 %.
+- **Diameter** for a given flow and pressure drop goes with <Tex f="f^{1/5}" />. An error of 3 % becomes about 0.6 %, much less than the step to the next pipe size.
+
+A formula error matters most when two results are compared with each other: a hand calculation against a program, or a test against a prediction. If two tools differ by 1 or 2 %, look at which formula each one uses before you look for a mistake.
+
+## Two larger traps
+
+**The factor of four.** Some books give the Fanning friction factor, a quarter of the Darcy factor. Laminar flow tells you which one you have: Darcy is <Tex f="64/Re" />, Fanning is <Tex f="16/Re" />. Churchill's paper gives the Fanning factor, so his formula appears with a 2 in front in some places and with an 8 in others.
+
+**Between 2000 and 4000.** In this range the flow may be laminar or turbulent, and no formula settles it. Our scan starts at 4000 for that reason. [Check the Reynolds number](/calculations/mechanical/p-301-reynolds-number/) first.
+
+## You can have Colebrook itself
+
+In a spreadsheet, start with Haaland and put the result back into Colebrook. With <Tex f="x = 1/\sqrt{f}" />:
+
+`x0 = -1.8*LOG10((k/3.7)^1.11 + 6.9/Re)`
+
+`x1 = -2*LOG10(k/3.7 + 2.51*x0/Re)`
+
+and so on, each cell using the one before it. Over the same 41 769 points, the largest error falls like this:
+
+| Cells after Haaland | Largest error in f |
+| --- | --- |
+| none | 1.4 % |
+| 1 | 0.22 % |
+| 2 | 0.039 % |
+| 3 | 0.0067 % |
+
+Two extra cells are enough for any pipe. They need no macro and no goal seek.
+
+## What this does not show
+
+We measured the distance to the Colebrook equation, not to real pipes. The equation is itself a fit to measurements, and a formula that lies 1 % away from it is not proven to be 1 % wrong. The comparison also says nothing about bends, valves, entrance lengths or fluids that are not Newtonian.
+
+If you use another shortcut formula and want to see it in this table, or if your numbers differ from ours, [open an issue on GitHub](https://github.com/CalcBasis/calcbasis/issues/new/choose).
+
+## Reproduce it
+
+The results for the steel pipe are computed by the open-source engine when this site is built, from the inputs in [how-far-off-are-the-friction-factor-formulas.runs.json](https://github.com/CalcBasis/calcbasis/blob/main/site/src/content/notes/how-far-off-are-the-friction-factor-formulas.runs.json). The scan over the chart is [note_friction_formulas.py](https://github.com/CalcBasis/calcbasis/blob/main/site/scripts/note_friction_formulas.py), which uses the same code as the calculator. To try single values, use the [friction factor calculator](/calculations/mechanical/p-303-friction-factor/), or the [pressure drop calculator](/calculations/mechanical/p-304-darcy-weisbach-pressure-drop/) for a whole pipe. Both let you choose the formula.

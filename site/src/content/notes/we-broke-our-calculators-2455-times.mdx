@@ -1,0 +1,101 @@
+---
+title: We broke our calculators 2 455 times to test the test
+description: Twenty browser calculators are compared with our engine on every build. We put 2 455 mistakes into them to see what the comparison misses, and found a hole.
+pubDate: 2026-12-27T13:00:00Z
+calcs: [mechanical/P-122, mechanical/P-123, mechanical/P-303, mechanical/G-1201]
+---
+import Bars from '../../components/notes/Bars.astro';
+import { noteRuns } from '../../lib/notes';
+
+export const r = noteRuns('we-broke-our-calculators-2455-times');
+
+Twenty pages of this site now have a calculator that runs in your browser. Each one is a second copy of a calculation that our engine already does. Two copies of a formula tend to drift apart, so every build of the site compares them, and a single difference stops the build.
+
+That check passed. But a check that passes proves little until you know what it would have caught. So we put mistakes into the calculators on purpose, 2 455 of them, one at a time. The check noticed 2 270. Among the 185 it missed was a real hole: **a result of infinity counted as correct.**
+
+## Why there are two copies
+
+The engine is written in Python and runs on a server. A calculator on a page should answer while you type, without sending your numbers anywhere, so it has to be JavaScript. We wrote each calculator as a small TypeScript copy of the engine's code, about 1 800 lines for all twenty.
+
+The comparison works like this:
+
+1. When the site is built, the engine runs a list of cases for each calculator: ordinary inputs, the ends of the allowed ranges, impossible inputs, and the published examples that the calculation is verified with. That was 16 074 cases.
+2. The browser copy runs the same cases.
+3. Results have to agree to one part in a billion. Warnings have to be the same. If the engine refuses an input, the copy has to refuse it for the same reason.
+4. The version numbers have to match. If someone changes a formula in the engine, the site does not build until the copy has been updated.
+
+## Breaking them on purpose
+
+Programmers call this mutation testing. A script takes the code of a calculator, makes one small change, and runs the check. If the check still passes, the change "survived", and either the change does not matter or the check has a gap.
+
+Our script made three kinds of change:
+
+| Change | Example | Made | Not noticed |
+| --- | --- | --- | --- |
+| A number: whole numbers up by 1, others by 0.1 % | 2.51 becomes 2.51251 | 1 533 | 84 |
+| An operator swapped | × becomes ÷ | 816 | 29 |
+| The edge of a limit | "more than" becomes "at least" | 106 | 72 |
+| All | | 2 455 | 185 |
+
+A change of 0.1 % in one coefficient is about the smallest slip a person could make when copying a table. The pipe table and the bolt calculator let none through. The steam tables have 497 places to go wrong, and 21 changes went unnoticed there.
+
+## The hole
+
+Four of the survivors looked impossible. In the [steam table](/calculations/mechanical/p-123-steam-properties-if97/), a multiplication had become a division in the sum that gives the heat capacity, and the check was content. The same happened in the viscosity of [water](/calculations/mechanical/p-122-water-properties/).
+
+The changed code returned infinity. For water at 60 °C the engine says {r.q('example.dynamic_viscosity')}, the broken copy said infinity, and the check compared them like this:
+
+`|a − b| ≤ 0.000000001 × max(|a|, |b|)`
+
+This is the usual way to compare two numbers that may be large or small. If one of them is infinite, the left side is infinite and so is the right side. Infinity is less than or equal to infinity, so the two numbers "agree".
+
+No calculator on the site had this problem: with the hole closed, all twenty still agree with the engine on every case. But a division by zero in the next copy could have gone out unnoticed.
+
+**If you compare numbers with a relative tolerance, look at yours.** The formula above is in many test suites. The repair is one extra condition, that both numbers are finite. Library functions such as Python's `math.isclose` already treat infinity separately. Hand-written versions often do not.
+
+## The edges nobody tested
+
+Other survivors showed limits that no case came near. Two examples:
+
+- The [I-section calculator](/calculations/mechanical/g-1201-welded-i-section-properties/) refuses a section whose two flanges fill the whole depth. The check could not tell a limit of two flange thicknesses from a limit of three, because no case lay between them.
+- The [friction factor calculator](/calculations/mechanical/p-303-friction-factor/) warns when the Swamee-Jain formula is used beyond a relative roughness of 0.01. No case sat at 0.01.
+
+We closed the hole and added 413 cases, most of them at the edges of limits. The same 2 455 changes now leave 162 unnoticed.
+
+<Bars title="Changes that the check did not notice, before (dark) and after (orange) the repair, out of 2 455." unit="" items={[
+  { label: 'Numbers, before', value: 84 },
+  { label: 'Numbers, after', value: 74, group: 'b' },
+  { label: 'Operators, before', value: 29 },
+  { label: 'Operators, after', value: 23, group: 'b' },
+  { label: 'Edges of limits, before', value: 72 },
+  { label: 'Edges of limits, after', value: 65, group: 'b' },
+]} />
+
+## The 162 that are left
+
+We read through all of them. Most cannot change an answer that anyone would see:
+
+- **Edges of limits, 65.** The copy says "more than" where it should say "at least". You would have to hit the limit exactly, to the last digit.
+- **Solvers.** Some calculators search for an answer step by step. A different starting value, or a different number of allowed steps, ends at the same answer. The solver of the friction factor even forgives a wrong slope: it takes a few more steps and arrives at the same place.
+- **Tolerances and rounding**, such as 1.001 billionths instead of 1 billionth.
+- **Limits moved by a hair**, such as a warning at 0.6006 m/s instead of 0.6 m/s.
+
+A few are real gaps that we have not closed. The check compares the number behind "Laminar" and "Turbulent", not the word on the screen. And a shift of 0.1 % in the line that separates two regions of the steam formulas would go unnoticed, because no case lies close enough to that line.
+
+## What we take from this
+
+- **Test the test.** 16 074 matching cases sounded thorough. A short script showed what the number did not say.
+- **More cases are not the point.** The 413 new ones help because of where they are.
+- **A survivor is a question.** Most have a harmless answer. You find the others only by reading them.
+
+## What this does not show
+
+The comparison shows that the copy equals the engine. If the engine is wrong, both are wrong together. That is a different kind of mistake, and we look for it in other ways: against [published sources](/notes/seven-errors-in-our-own-calculations/), and with [scripts that sweep the inputs](/notes/how-a-negative-strength-passed-the-check/). What we find is on the [errata page](/errata/).
+
+The script also makes only simple changes, one at a time. It does not leave out a line or confuse two variables, which people do.
+
+If a calculator gives you a number you do not believe, [tell us on GitHub](https://github.com/CalcBasis/calcbasis/issues/new/choose). You do not have to be sure.
+
+## Reproduce it
+
+The check is [check-calculators.mjs](https://github.com/CalcBasis/calcbasis/blob/main/site/scripts/check-calculators.mjs) and the script that breaks the calculators is [mutate-calculators.mjs](https://github.com/CalcBasis/calcbasis/blob/main/site/scripts/mutate-calculators.mjs). It takes about 15 seconds, and `--list` prints every change that went unnoticed. The numbers "before" come from the code as it was on 27 December 2026, in commit [a2311fa](https://github.com/CalcBasis/calcbasis/commit/a2311faa6afff6045ad58897ecb14b84b59eaa96).
