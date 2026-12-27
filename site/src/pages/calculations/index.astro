@@ -3,6 +3,7 @@ import Base from '../../layouts/Base.astro';
 import Crumbs from '../../components/calc/Crumbs.astro';
 import { GITHUB_REPO, defaultLocale } from '../../i18n';
 import { calculations, isOpen } from '../../lib/catalog';
+import CalculatorList from '../../components/calculators/CalculatorList.astro';
 import { areaSections } from '../../lib/areas';
 
 const open = calculations.filter(isOpen);
@@ -44,6 +45,10 @@ const description = 'Every calculation CalcBasis offers, with its formulas, limi
     <ol class="search-results" data-results hidden></ol>
   </section>
   <div data-catalog>
+  <section class="list-section" id="calculators">
+    <h2 class="h-small">Calculate in the browser</h2>
+    <CalculatorList locale={defaultLocale} />
+  </section>
   <section class="list-section">
     <h2 class="h-small">Browse by area</h2>
     <p class="measure soft">{areas.length} areas. Open a group for its calculations, or see <a href="/calculations/mechanical/">what each group covers</a>.</p>

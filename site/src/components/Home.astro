@@ -2,6 +2,7 @@
 import { t, GITHUB_REPO, type Locale } from '../i18n';
 import ScopeIcon from './ScopeIcon.astro';
 import HeroSheet from './HeroSheet.astro';
+import CalculatorList from './calculators/CalculatorList.astro';
 import { MCP_LIVE } from '../site.config';
 import { calculations, errata, generatedFor } from '../lib/catalog';
 import { areaSections } from '../lib/areas';
@@ -82,8 +83,14 @@ const reported = confirmed.filter((e) => /^AI agent/.test(e.reported_by)).length
   <p class="after-cards"><a class="btn" href="/calculations/">{s.scope.all(calculations.length)}</a></p>
 </section>
 
+<section class="section" id="calculators">
+  <div class="section-head"><span class="num">03</span><h2>{s.calculators.title}</h2></div>
+  <p class="scope-lead">{s.calculators.lead}</p>
+  <CalculatorList locale={Astro.props.locale} />
+</section>
+
 <section class="section" id="report">
-  <div class="section-head"><span class="num">03</span><h2>{s.report.title}</h2></div>
+  <div class="section-head"><span class="num">04</span><h2>{s.report.title}</h2></div>
   <p class="scope-lead">{s.report.lead}</p>
   <ul class="report-kinds">
     {s.report.kinds.map((k) => (
@@ -106,13 +113,13 @@ const reported = confirmed.filter((e) => /^AI agent/.test(e.reported_by)).length
 
 <section class="section split">
   <div class="prose" id="use">
-    <span class="num">04</span>
+    <span class="num">05</span>
     <h2>{s.use.title}</h2>
     {(MCP_LIVE ? s.use.bodyLive : s.use.body).map((p) => <p>{p}</p>)}
     <p><a href="/agents/">{s.use.connect}</a></p>
   </div>
   <div id="open">
-    <span class="num">05</span>
+    <span class="num">06</span>
     <h2>{s.open.title}</h2>
     <dl class="rows">
       {s.open.rows.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}

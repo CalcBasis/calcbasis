@@ -1,0 +1,16 @@
+---
+// Links to the pages with a calculator.
+import { CALCULATORS } from '../../calculators/index.ts';
+import { byId, calcUrl } from '../../lib/catalog';
+import { t, type Locale } from '../../i18n';
+interface Props { locale: Locale; heading?: 'h3' | 'h4' }
+const { locale, heading: H = 'h3' } = Astro.props;
+const { items } = t(locale).calculators;
+const list = CALCULATORS.map(({ id }) => {
+  if (!items[id]) throw new Error(`${id} has a calculator but no text in src/i18n`);
+  return { ...items[id], href: calcUrl(byId(id)!) };
+});
+---
+<ul class="tools">
+  {list.map((x) => <li><H><a href={x.href}>{x.title}</a></H><p>{x.text}</p></li>)}
+</ul>

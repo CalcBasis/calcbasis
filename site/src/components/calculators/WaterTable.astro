@@ -1,0 +1,20 @@
+---
+// Water properties for the Reynolds number, from the engine (mechanical/P-122).
+import { tables, digits, fixed } from '../../lib/calculator-data';
+import { byId, calcUrl } from '../../lib/catalog';
+const re = (nu: number) => Math.round(Number(((1 * 0.1) / (nu * 1e-6)).toPrecision(3))).toLocaleString('en-US');
+---
+<p class="measure">Liquid water at atmospheric pressure, computed by the engine with <a href={calcUrl(byId('mechanical/P-122')!)}>water properties by temperature</a>. The last column is the Reynolds number at 1 m/s in a pipe of 100 mm inside diameter; it grows in proportion to velocity and diameter.</p>
+<div class="scroll after">
+  <table class="t num">
+    <thead><tr><th scope="col">T<span>°C</span></th><th scope="col">Density ρ<span>kg/m³</span></th><th scope="col">Dynamic viscosity μ<span>mPa·s</span></th><th scope="col">Kinematic viscosity ν<span>mm²/s</span></th><th scope="col">Re<span>1 m/s, 100 mm</span></th></tr></thead>
+    <tbody>{tables.water.map((w) => { const nu = (w.dynamic_viscosity / w.density) * 1000; return <tr><th scope="row">{w.t}</th><td>{fixed(w.density, 1)}</td><td>{digits(w.dynamic_viscosity, 4)}</td><td>{digits(nu, 4)}</td><td>{re(nu)}</td></tr>; })}</tbody>
+  </table>
+</div>
+<h3 class="h-mini">Common mistakes</h3>
+<ul class="list">
+  <li>Mixing up the two viscosities. Dynamic viscosity μ is in mPa·s (cP), kinematic viscosity ν = μ/ρ is in mm²/s (cSt). For water near 20 °C the numbers are almost the same, for oils and gases they are not.</li>
+  <li>Using the nominal pipe size or the outside diameter. The Reynolds number is formed with the inside diameter.</li>
+  <li>Taking the limits as exact. This calculation uses 2000 and 4000; some texts quote 2100 or 2300 for the lower limit.</li>
+</ul>
+<p class="measure">With the Reynolds number and the wall roughness, the <a href="/calculations/mechanical/p-303-friction-factor/">Moody chart and friction factor calculator</a> gives the friction factor.</p>

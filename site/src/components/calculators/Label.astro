@@ -1,0 +1,6 @@
+---
+/** Text with symbols such as h_f or d_a, the part after the underscore as a subscript. */
+interface Props { text: string }
+const parts = Astro.props.text.split(/(?<=\p{L})_(\p{L}+)/u);
+---
+{parts.map((p, i) => (i % 2 ? <sub>{p}</sub> : p))}

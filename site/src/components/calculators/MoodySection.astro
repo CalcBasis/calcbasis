@@ -1,0 +1,37 @@
+---
+import { SIZE, place } from '../../lib/moody';
+import { colebrook } from '../../calculators/friction.ts';
+import { friction } from '../../calculators/friction.ts';
+import { format } from '../../calculators/units.ts';
+const start = (name: string) => Number(friction.fields.find((f) => f.name === name)!.start);
+const [re, rr] = [start('reynolds_number'), start('relative_roughness')];
+const f = colebrook(re, rr);
+const at = place(re, f)!;
+---
+<figure class="figcard">
+  <div class="figcard-head"><strong>Moody chart</strong><span><a href="/figures/moody-chart.svg">Open the image</a></span></div>
+  <div class="scroll chart-scroll" tabindex="0" role="region" aria-label="Moody chart">
+    <div class="chart">
+      <img src="/figures/moody-chart.svg" width={SIZE.width} height={SIZE.height} alt="Moody chart: Darcy friction factor from 0.006 to 0.1 against Reynolds number from 600 to 100 million, with one curve for each relative roughness from smooth to 0.05, the laminar line 64/Re and the critical zone between Re 2000 and 4000." />
+      <i class="chart-point" data-moody-point style={`left:${at.left.toFixed(2)}%;top:${at.top.toFixed(2)}%`}></i>
+    </div>
+  </div>
+  <figcaption><span data-moody-caption>The calculator's values: Re = {format(re, 4)}, ε/d = {format(rr, 3)}, f = {format(f, 4)}.</span> The curves are drawn from the Colebrook equation.</figcaption>
+</figure>
+<h3 class="h-mini">How to read the Moody chart</h3>
+<ol class="list">
+  <li>Work out the Reynolds number, Re = v·d/ν. The <a href="/calculations/mechanical/p-301-reynolds-number/">Reynolds number calculator</a> does it from velocity, diameter and viscosity.</li>
+  <li>Divide the wall roughness ε by the inside diameter d, both in the same unit.</li>
+  <li>Go up from Re to the curve for that ε/d, then across to the left scale for the Darcy friction factor f. Between two curves, judge the distance on the logarithmic scale, or use the calculator.</li>
+  <li>Below Re 2000 use the straight line, f = 64/Re. Roughness does not matter there.</li>
+  <li>Between Re 2000 and 4000 the flow may be laminar or turbulent, so no value is reliable.</li>
+</ol>
+<h3 class="h-mini">Common mistakes</h3>
+<ul class="list">
+  <li>Mixing up the Darcy and the Fanning factor. The Darcy factor, on this chart, is four times the Fanning factor. A laminar line of 64/Re means Darcy, 16/Re means Fanning.</li>
+  <li>Dividing the roughness in mm by a diameter in m or inches.</li>
+  <li>Using the nominal pipe size as the inside diameter.</li>
+</ul>
+<script>
+  import '../../scripts/moody';
+</script>
