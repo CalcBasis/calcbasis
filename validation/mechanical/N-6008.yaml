@@ -40,7 +40,7 @@ cases:
         unit: m/s
         rel_tol: 1.0e-06
       jet_velocity:
-        value: 0.0494514624
+        value: 0.0591024737
         unit: m/s
         rel_tol: 1.0e-06
 - id: N-6008-V2
@@ -125,7 +125,7 @@ cases:
         unit: m/s
         rel_tol: 1.0e-06
       jet_velocity:
-        value: 0.0329676416
+        value: 0.0394016491
         unit: m/s
         rel_tol: 1.0e-06
 - id: N-6008-B1
@@ -216,3 +216,17 @@ cases:
     flow: 2000 m**3/h
     plate_area: 0 m**2
   expect_error: out_of_scope
+- id: N-6008-B3
+  title: Point inside the core of a jet
+  kind: boundary
+  source: Up to 7.41·√a = 39 mm the axis still has the velocity of the hole.
+  inputs:
+    flow: 2000 m**3/h
+    plate_area: 20 m**2
+    distance: 0.02 m
+  expect:
+    results:
+      jet_velocity:
+        value: 3.0
+        unit: m/s
+        rel_tol: 1.0e-06

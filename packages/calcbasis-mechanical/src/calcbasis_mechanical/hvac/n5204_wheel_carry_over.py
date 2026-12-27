@@ -16,9 +16,10 @@ def _formula(v, ctx):
     matrix = area * v["depth"] * v["porosity"]
     angle = v["purge_angle"]
     per_hour = 60.0 * matrix * v["speed"]
-    carried = per_hour * (180.0 - angle) / 360.0
-    purge = per_hour * angle / 360.0 + v["purge_effectiveness"] * carried
-    transfer = (1.0 - v["purge_effectiveness"]) * carried + v["seal_leakage"]
+    carried = per_hour  # every pore passes from the exhaust to the supply once in each turn
+    swept = v["purge_effectiveness"] if angle > 0.0 else 0.0
+    purge = swept * carried
+    transfer = (1.0 - swept) * carried + v["seal_leakage"]
     supply = v["supply_flow"]
     if transfer >= supply:
         raise CalcError(
@@ -38,6 +39,8 @@ def _formula(v, ctx):
         "matrix_volume": matrix,
         "face_velocity": supply / (3600.0 * area / 2.0),
     }
+    if angle > 0.0:
+        out["purge_velocity"] = 6.0 * v["speed"] * v["depth"] / angle
     if out["transfer_ratio"] > 0.05:
         ctx.warn(
             "large_transfer",
@@ -55,7 +58,7 @@ register(
     Calculation(
         id=CALC_ID,
         name="Air a heat recovery wheel carries over and the purge that clears it",
-        version="1.0.0",
+        version="1.0.1",
         summary=(
             "Air that a rotary heat recovery wheel carries from the exhaust side to the supply side: the air held "
             "in the pores of the matrix that the rotation carries round, the air that leaks across the seals "
@@ -169,11 +172,11 @@ register(
         outputs=(
             Output(
                 "carry_over",
-                "Air the pores of the matrix carry from the exhaust side to the supply side.",
+                "Air the pores of the matrix carry over from the exhaust side, before the purge.",
                 "m**3/h",
                 "L_c",
             ),
-            Output("purge_flow", "Air the purge sector takes to blow the pores clear.", "m**3/h", "L_p"),
+            Output("purge_flow", "Least air the purge sector takes to clear that share of the pores.", "m**3/h", "L_p"),
             Output("transfer", "Exhaust air that still reaches the supply after the purge.", "m**3/h", "L_t"),
             Output("transfer_ratio", "Share of the supply air that comes from the exhaust.", "1", "EATR"),
             Output(
@@ -184,6 +187,12 @@ register(
             ),
             Output("fresh_supply", "Fresh air that really reaches the rooms.", "m**3/h", "L_f"),
             Output("intake_flow", "Air the fresh air fan has to move, with the purge added.", "m**3/h", "L_i"),
+            Output(
+                "purge_velocity",
+                "Velocity in the pores at which the purge air just crosses the matrix while a pore is in the sector.",
+                "m/s",
+                "v_p",
+            ),
             Output("matrix_volume", "Volume of the open pores of the matrix.", "m**3", "V_m"),
             Output(
                 "face_velocity", "Velocity of the air through the face of the wheel on the supply side.", "m/s", "v"
@@ -191,12 +200,13 @@ register(
         ),
         formulas=(
             "V_m = π·D²/4·d·ε",
-            "L_c = 60·V_m·n·(180° − φ)/360°",
-            "L_p = 60·V_m·n·φ/360° + η_p·L_c",
+            "L_c = 60·V_m·n",
+            "L_p = η_p·L_c, η_p = 0 without a purge sector",
             "L_t = (1 − η_p)·L_c + L_l, EATR = L_t/L_s",
+            "v_p = d·6·n/φ, with n in 1/min and φ in degrees",
         ),
         assumptions=(
-            "The matrix carries the air in its pores round with it, and half the wheel faces each air stream.",
+            "The matrix carries the air in its pores round with it, so in each turn the whole pore volume passes once from the exhaust side to the supply side. Half the wheel faces each air stream.",
             "The purge sector is swept by fresh air that is then thrown away with the exhaust.",
             ("The seal leakage is whatever has been measured; it is not worked out from the pressure difference here."),
             (
@@ -209,6 +219,10 @@ register(
                 "The pores are what this counts. The leakage across the seals depends on how the fans are placed and "
                 "on the pressure difference across the wheel, and it is often the larger of the two. Measure it, or "
                 "take it from the test of the unit."
+            ),
+            (
+                "The purge air is the least amount: air that just pushes the old air out of the pores. A real sector "
+                "takes more, as the pressure difference sets its flow."
             ),
             (
                 "The purge works only where the fresh air fan is after the wheel and the exhaust fan before it, so "

@@ -6,7 +6,7 @@ import math
 
 from calcbasis import Calculation, Output, Param, register
 
-from ._common import own
+from ._common import NPTEL_JETS, own
 
 CALC_ID = "mechanical/N-6204"
 
@@ -27,7 +27,7 @@ def _formula(v, ctx):
         "holes": holes,
         "pitch": 1000.0 * v["rows"] * v["length"] / holes,
         "duct_velocity": duct_velocity,
-        "throw": 6.2 * velocity * math.sqrt(hole) / 0.5,
+        "throw": 7.41 * velocity * math.sqrt(hole) / 0.5,
         "end_excess": math.sqrt(end / pressure),
         "end_pressure": end,
         "flow_per_length": flow / v["length"],
@@ -51,7 +51,7 @@ register(
     Calculation(
         id=CALC_ID,
         name="Fabric duct supply: the holes along it, the static pressure it needs and how even the air comes out",
-        version="1.0.0",
+        version="1.0.1",
         summary=(
             "Fabric duct that gives its air out through rows of small holes: the free area the holes have to make "
             "up for the static pressure the duct is held at, the number and the spacing of the holes along its "
@@ -170,7 +170,7 @@ register(
             "v_0 = μ·√(2·p_s/ρ), A_0 = L/(3600·v_0)",
             "n = A_0/(π·d²/4), s = 1000·m·l/n",
             "p_e = p_s + ρ·v_d²/2, k_e = √(p_e/p_s)",
-            "x = 6.2·v_0·√(π·d²/4)/0.5",
+            "x = 7.41·v_0·√(π·d²/4)/0.5",
         ),
         assumptions=(
             (
@@ -196,7 +196,8 @@ register(
                 "fabric stretches and the seams are loaded."
             ),
             (
-                "The throw is for one jet on its own and uses the same 6.2 as a round jet from a nozzle. Rows of jets "
+                "The throw is for one jet on its own, with the constant 7.41 of a round jet as in mechanical/N-6001. The "
+                "constant of a real hole can be lower. Rows of jets "
                 "that lie close together join and carry further."
             ),
             (
@@ -205,6 +206,7 @@ register(
             ),
         ),
         sources=(
+            NPTEL_JETS,
             own(
                 "Supply through the holes of a fabric duct",
                 "The static pressure of the duct drives the air out through the holes; what the holes have to add up to follows from the flow and the velocity the pressure gives, and the velocity pressure that turns back into static pressure at the closed end sets how uneven the duct is.",

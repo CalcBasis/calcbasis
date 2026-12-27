@@ -3,8 +3,8 @@ cases:
 - id: N-5204-V1
   title: Wheel of 1.5 m with its purge sector
   kind: hand_calculation
-  source: The matrix holds 0.318 m³, which at 20 rev/min is 382 m³/h; 175° of it goes to the supply and the purge takes
-    90 % of that back.
+  source: The matrix holds 0.318 m³, which at 20 rev/min is 382 m³/h, and the purge takes 90 % of
+    it back. A pore needs 1/24 s through 5°, so the purge air crosses 0.2 m at 4.8 m/s.
   inputs:
     diameter: 1.5 m
     supply_flow: 6000 m**3/h
@@ -13,31 +13,31 @@ cases:
     no_warnings: true
     results:
       carry_over:
-        value: 185.550316
+        value: 381.703507
         unit: m**3/h
         rel_tol: 1.0e-06
       purge_flow:
-        value: 172.296722
+        value: 343.533157
         unit: m**3/h
         rel_tol: 1.0e-06
       transfer:
-        value: 18.5550316
+        value: 38.1703507
         unit: m**3/h
         rel_tol: 1.0e-06
       transfer_ratio:
-        value: 0.00309250527
+        value: 0.00636172512
         unit: '1'
         rel_tol: 1.0e-06
       correction_factor:
-        value: 1.0319073
+        value: 1.06402456
         unit: '1'
         rel_tol: 1.0e-06
       fresh_supply:
-        value: 5981.44497
+        value: 5961.82965
         unit: m**3/h
         rel_tol: 1.0e-06
       intake_flow:
-        value: 6172.29672
+        value: 6343.53316
         unit: m**3/h
         rel_tol: 1.0e-06
       matrix_volume:
@@ -48,10 +48,14 @@ cases:
         value: 1.88628081
         unit: m/s
         rel_tol: 1.0e-06
+      purge_velocity:
+        value: 4.8
+        unit: m/s
+        rel_tol: 1.0e-06
 - id: N-5204-V2
   title: Larger wheel turning more slowly
   kind: hand_calculation
-  source: A deeper matrix but 15 rev/min, so the carry over is 834 m³/h.
+  source: A deeper matrix but 15 rev/min, so the carry over is 0.707·15·60 = 636 m³/h.
   inputs:
     diameter: 2 m
     supply_flow: 12000 m**3/h
@@ -62,31 +66,31 @@ cases:
     no_warnings: true
     results:
       carry_over:
-        value: 309.250527
+        value: 636.172512
         unit: m**3/h
         rel_tol: 1.0e-06
       purge_flow:
-        value: 287.161203
+        value: 572.555261
         unit: m**3/h
         rel_tol: 1.0e-06
       transfer:
-        value: 30.9250527
+        value: 63.6172512
         unit: m**3/h
         rel_tol: 1.0e-06
       transfer_ratio:
-        value: 0.00257708772
+        value: 0.0053014376
         unit: '1'
         rel_tol: 1.0e-06
       correction_factor:
-        value: 1.02657568
+        value: 1.05329693
         unit: '1'
         rel_tol: 1.0e-06
       fresh_supply:
-        value: 11969.0749
+        value: 11936.3827
         unit: m**3/h
         rel_tol: 1.0e-06
       intake_flow:
-        value: 12287.1612
+        value: 12572.5553
         unit: m**3/h
         rel_tol: 1.0e-06
       matrix_volume:
@@ -95,6 +99,10 @@ cases:
         rel_tol: 1.0e-06
       face_velocity:
         value: 2.12206591
+        unit: m/s
+        rel_tol: 1.0e-06
+      purge_velocity:
+        value: 4.5
         unit: m/s
         rel_tol: 1.0e-06
 - id: N-5204-B1
@@ -109,10 +117,11 @@ cases:
     purge_effectiveness: 0.0
   expect:
     warnings:
+    - large_transfer
     - no_purge
     results:
       carry_over:
-        value: 122.145122
+        value: 244.290245
         unit: m**3/h
         rel_tol: 1.0e-06
       purge_flow:
@@ -120,23 +129,23 @@ cases:
         unit: m**3/h
         abs_tol: 1.0e-09
       transfer:
-        value: 122.145122
+        value: 244.290245
         unit: m**3/h
         rel_tol: 1.0e-06
       transfer_ratio:
-        value: 0.0305362806
+        value: 0.0610725612
         unit: '1'
         rel_tol: 1.0e-06
       correction_factor:
-        value: 1.03149812
+        value: 1.06504503
         unit: '1'
         rel_tol: 1.0e-06
       fresh_supply:
-        value: 3877.85488
+        value: 3755.70976
         unit: m**3/h
         rel_tol: 1.0e-06
       intake_flow:
-        value: 4000.0
+        value: 4000
         unit: m**3/h
         rel_tol: 1.0e-06
       matrix_volume:
@@ -161,31 +170,31 @@ cases:
     - large_transfer
     results:
       carry_over:
-        value: 185.550316
+        value: 381.703507
         unit: m**3/h
         rel_tol: 1.0e-06
       purge_flow:
-        value: 172.296722
+        value: 343.533157
         unit: m**3/h
         rel_tol: 1.0e-06
       transfer:
-        value: 318.555032
+        value: 338.170351
         unit: m**3/h
         rel_tol: 1.0e-06
       transfer_ratio:
-        value: 0.0530925053
+        value: 0.0563617251
         unit: '1'
         rel_tol: 1.0e-06
       correction_factor:
-        value: 1.08639558
+        value: 1.12040339
         unit: '1'
         rel_tol: 1.0e-06
       fresh_supply:
-        value: 5681.44497
+        value: 5661.82965
         unit: m**3/h
         rel_tol: 1.0e-06
       intake_flow:
-        value: 6172.29672
+        value: 6343.53316
         unit: m**3/h
         rel_tol: 1.0e-06
       matrix_volume:
@@ -194,6 +203,10 @@ cases:
         rel_tol: 1.0e-06
       face_velocity:
         value: 1.88628081
+        unit: m/s
+        rel_tol: 1.0e-06
+      purge_velocity:
+        value: 4.8
         unit: m/s
         rel_tol: 1.0e-06
 - id: N-5204-B2
@@ -209,31 +222,31 @@ cases:
     - fast_face
     results:
       carry_over:
-        value: 82.4668072
+        value: 169.646003
         unit: m**3/h
         rel_tol: 1.0e-06
       purge_flow:
-        value: 76.5763209
+        value: 152.681403
         unit: m**3/h
         rel_tol: 1.0e-06
       transfer:
-        value: 8.24668072
+        value: 16.9646003
         unit: m**3/h
         rel_tol: 1.0e-06
       transfer_ratio:
-        value: 0.000916297857
+        value: 0.00188495559
         unit: '1'
         rel_tol: 1.0e-06
       correction_factor:
-        value: 1.00943342
+        value: 1.01888515
         unit: '1'
         rel_tol: 1.0e-06
       fresh_supply:
-        value: 8991.75332
+        value: 8983.0354
         unit: m**3/h
         rel_tol: 1.0e-06
       intake_flow:
-        value: 9076.57632
+        value: 9152.6814
         unit: m**3/h
         rel_tol: 1.0e-06
       matrix_volume:
@@ -242,6 +255,10 @@ cases:
         rel_tol: 1.0e-06
       face_velocity:
         value: 6.36619772
+        unit: m/s
+        rel_tol: 1.0e-06
+      purge_velocity:
+        value: 4.8
         unit: m/s
         rel_tol: 1.0e-06
 - id: N-5204-R1
@@ -255,3 +272,22 @@ cases:
     speed: 60 1/min
     purge_effectiveness: 0.0
   expect_error: out_of_scope
+- id: N-5204-V4
+  title: Worked example of a maker
+  kind: published
+  source: 'Wolf, Leaks in rotary heat exchangers: 0.2 m³ of air in the wheel at 12 rev/min and 10 000 m³/h give 12·60·0.2/10 000 = 1.44 %.'
+  inputs:
+    diameter: 1.189416077 m
+    supply_flow: 10000 m**3/h
+    exhaust_flow: 10000 m**3/h
+    speed: 12 1/min
+    purge_angle: 0 deg
+  expect:
+    warnings:
+    - no_purge
+    - fast_face
+    results:
+      transfer_ratio:
+        value: 0.0144
+        unit: '1'
+        rel_tol: 1.0e-06

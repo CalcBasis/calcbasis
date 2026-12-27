@@ -223401,7 +223401,7 @@
     {
       "id": "mechanical/C-7210",
       "name": "Rock anchors of a machine foundation (GB 50040)",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "tier": "open",
       "availability": "available",
       "summary": "Number, layout and least lengths of the anchors that tie a block foundation of a machine to rock, to GB 50040-2020, Appendix A.",
@@ -223709,14 +223709,14 @@
         "mechanical/C-8701"
       ],
       "available_versions": [
-        "1.0.0"
+        "1.0.1"
       ],
       "verification": {
-        "cases": 5,
+        "cases": 6,
         "by_kind": {
           "boundary": 1,
           "cross_check": 2,
-          "reject": 2
+          "reject": 3
         },
         "file": "validation/mechanical/C-7210.yaml"
       },
@@ -223743,8 +223743,24 @@
       "group": "foundation-machines",
       "slug": "c-7210-machine-rock-anchors",
       "guidance": "Use this when a machine block stands on good rock and is tied to it with steel bars. The result gives how many anchors you need and a layout that fits the block. It also gives how deep to drill.",
-      "updated": "2026-12-23",
+      "updated": "2026-12-27",
       "changes": [
+        {
+          "version": "1.0.1",
+          "date": "2026-12-27",
+          "kind": "change",
+          "summary": "A base on which no even grid of anchors fits is refused with a reason.",
+          "reason": "With a large hole the least spacing comes close to the largest one, and the calculation stopped with an internal error.",
+          "effect_on_results": "None for bases that gave a result. The internal error is now out_of_scope with a hint.",
+          "reported_by": "AI agent auditing the hosted service",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 744,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/744"
+            }
+          ]
+        },
         {
           "version": "1.0.0",
           "date": "2026-12-23",
@@ -1142712,7 +1142728,7 @@
     {
       "id": "mechanical/N-2111",
       "name": "Cooling load that the fan, the pump and a leaking duct add to the cold source",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "tier": "open",
       "availability": "available",
       "summary": "Additions that clause 5.2 of the technical measures puts on the load of the cold source: the temperature a fan adds to the air it moves and the load that follows, the temperature a pump adds to the water it moves, and the loss of a supply duct that leaks, with the share each of them is of the load.",
@@ -1143074,7 +1143090,7 @@
         "mechanical/H-3108"
       ],
       "available_versions": [
-        "1.0.0"
+        "1.0.1"
       ],
       "verification": {
         "cases": 6,
@@ -1143104,8 +1143120,25 @@
       "group": "building-loads",
       "slug": "n-2111-temperature-rise-load",
       "guidance": "Use this for what the transport adds to the load of the chiller. For the gain of a duct through a warm space use mechanical/H-3108.",
-      "updated": "2026-12-26",
+      "updated": "2026-12-27",
       "changes": [
+        {
+          "version": "1.0.1",
+          "date": "2026-12-27",
+          "kind": "correction",
+          "summary": "The heat of the pump is no longer a thousand times too large.",
+          "reason": "The rise of the water was multiplied by 1000 although the specific heat was already in J/(kg·K).",
+          "effect_on_results": "With water_flow and pump_head given: pump_temperature_rise and pump_load were 1000 times too large, and total_addition, total_load and addition_share far too large with them (40 m³/h at 30 m: 100.4 K and 4670 kW instead of 0.1004 K and 4.67 kW). Results without a pump are unchanged.",
+          "erratum": "E-0049",
+          "reported_by": "AI agent auditing the hosted service",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 744,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/744"
+            }
+          ]
+        },
         {
           "version": "1.0.0",
           "date": "2026-12-26",
@@ -1179470,7 +1179503,7 @@
     {
       "id": "mechanical/N-5204",
       "name": "Air a heat recovery wheel carries over and the purge that clears it",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "tier": "open",
       "availability": "available",
       "summary": "Air that a rotary heat recovery wheel carries from the exhaust side to the supply side: the air held in the pores of the matrix that the rotation carries round, the air that leaks across the seals under the pressure difference, and the purge sector that blows the pores clear before they reach the supply, with the share of the exhaust that still reaches the supply afterwards and the extra air the fan has to move.",
@@ -1179645,14 +1179678,14 @@
       "outputs": [
         {
           "name": "carry_over",
-          "description": "Air the pores of the matrix carry from the exhaust side to the supply side.",
+          "description": "Air the pores of the matrix carry over from the exhaust side, before the purge.",
           "unit": "m**3/h",
           "symbol": "L_c",
           "symbol_latex": "L_c"
         },
         {
           "name": "purge_flow",
-          "description": "Air the purge sector takes to blow the pores clear.",
+          "description": "Least air the purge sector takes to clear that share of the pores.",
           "unit": "m**3/h",
           "symbol": "L_p",
           "symbol_latex": "L_p"
@@ -1179693,6 +1179726,13 @@
           "symbol_latex": "L_{i}"
         },
         {
+          "name": "purge_velocity",
+          "description": "Velocity in the pores at which the purge air just crosses the matrix while a pore is in the sector.",
+          "unit": "m/s",
+          "symbol": "v_p",
+          "symbol_latex": "v_{p}"
+        },
+        {
           "name": "matrix_volume",
           "description": "Volume of the open pores of the matrix.",
           "unit": "m**3",
@@ -1179714,26 +1179754,31 @@
           "latex": "V_m = \\frac{\\pi D^2}{4} d \\varepsilon"
         },
         {
-          "text": "L_c = 60·V_m·n·(180° − φ)/360°",
-          "latex": "L_c = 60 V_m n \\frac{180^\\circ - \\varphi}{360^\\circ}"
+          "text": "L_c = 60·V_m·n",
+          "latex": "L_c = 60 V_m n"
         },
         {
-          "text": "L_p = 60·V_m·n·φ/360° + η_p·L_c",
-          "latex": "L_p = 60 V_m n \\frac{\\varphi}{360^\\circ} + \\eta_p L_c"
+          "text": "L_p = η_p·L_c, η_p = 0 without a purge sector",
+          "latex": "L_p = \\eta_p L_c, \\quad \\eta_p = 0 \\ \\text{without a purge sector}"
         },
         {
           "text": "L_t = (1 − η_p)·L_c + L_l, EATR = L_t/L_s",
           "latex": "L_t = (1 - \\eta_p) L_c + L_l, \\quad EATR = \\frac{L_t}{L_s}"
+        },
+        {
+          "text": "v_p = d·6·n/φ, with n in 1/min and φ in degrees",
+          "latex": "v_p = \\frac{6 n d}{\\varphi}"
         }
       ],
       "assumptions": [
-        "The matrix carries the air in its pores round with it, and half the wheel faces each air stream.",
+        "The matrix carries the air in its pores round with it, so in each turn the whole pore volume passes once from the exhaust side to the supply side. Half the wheel faces each air stream.",
         "The purge sector is swept by fresh air that is then thrown away with the exhaust.",
         "The seal leakage is whatever has been measured; it is not worked out from the pressure difference here.",
         "The supply side is at a lower pressure than the exhaust side, which is how a wheel is meant to be laid out."
       ],
       "limitations": [
         "The pores are what this counts. The leakage across the seals depends on how the fans are placed and on the pressure difference across the wheel, and it is often the larger of the two. Measure it, or take it from the test of the unit.",
+        "The purge air is the least amount: air that just pushes the old air out of the pores. A real sector takes more, as the pressure difference sets its flow.",
         "The purge works only where the fresh air fan is after the wheel and the exhaust fan before it, so that the purge air goes the right way. A wheel plumbed the other way round carries more over, not less.",
         "A wheel that also moves moisture carries pollutants over in the sorbent as well, which no purge clears.",
         "Where the wheel is slowed down to control the heat it gives back, the air it carries over falls with the speed, which this follows."
@@ -1179754,14 +1179799,15 @@
         "mechanical/N-5213"
       ],
       "available_versions": [
-        "1.0.0"
+        "1.0.1"
       ],
       "verification": {
-        "cases": 6,
+        "cases": 7,
         "by_kind": {
           "boundary": 2,
           "cross_check": 1,
           "hand_calculation": 2,
+          "published": 1,
           "reject": 1
         },
         "file": "validation/mechanical/N-5204.yaml"
@@ -1179785,8 +1179831,25 @@
       "group": "air-conditioning-processes",
       "slug": "n-5204-wheel-carry-over",
       "guidance": "Use this for the air a heat wheel carries from one side to the other. For the heat it recovers use mechanical/N-5201.",
-      "updated": "2026-12-26",
+      "updated": "2026-12-27",
       "changes": [
+        {
+          "version": "1.0.1",
+          "date": "2026-12-27",
+          "kind": "correction",
+          "summary": "The wheel carries its whole pore volume over in each turn, not half of it.",
+          "reason": "Every pore passes from the exhaust side to the supply side once in each turn. The page counted only the part of the turn that lies on one side.",
+          "effect_on_results": "carry_over, purge_flow and transfer from the pores were about half of the right value (wheel of 1.5 m at 20 rev/min: 186 m³/h carried over instead of 382 m³/h), so transfer_ratio was too low, which is not on the safe side. Without a purge sector purge_effectiveness is now ignored. New output purge_velocity.",
+          "erratum": "E-0050",
+          "reported_by": "AI agent via report_issue (#745)",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 744,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/744"
+            }
+          ]
+        },
         {
           "version": "1.0.0",
           "date": "2026-12-26",
@@ -1182459,7 +1182522,7 @@
     {
       "id": "mechanical/N-5213",
       "name": "Specific energy consumption of a residential ventilation unit and its class (EU 1253/2014 and 1254/2014)",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "tier": "open",
       "availability": "available",
       "summary": "Specific energy consumption of a residential ventilation unit after annex VIII of regulation (EU) 1253/2014: the electricity the fans use over a year brought to primary energy, less the heating that the heat recovery and the smaller ventilation rate save, plus the electricity of defrosting, all per m² of heated floor, with the class from A+ to G of regulation 1254/2014 and the two limits a unit has to meet.",
@@ -1182502,7 +1182565,7 @@
         },
         {
           "name": "climate",
-          "description": "Climate the consumption is worked out for. The class on the label is for the average climate.",
+          "description": "Climate the consumption is worked out for. The class and the limits always use the average climate.",
           "kind": "choice",
           "required": false,
           "choices": [
@@ -1182647,7 +1182710,7 @@
         },
         {
           "name": "sec_class",
-          "description": "Class of the specific energy consumption: 1 is A+, 2 is A, and so on to 8 for G.",
+          "description": "Class of the specific energy consumption in the average climate: 1 is A+, 2 is A, and so on to 8 for G.",
           "unit": "1",
           "symbol": "c",
           "symbol_latex": "c"
@@ -1182696,17 +1182759,24 @@
         },
         {
           "name": "meets_2018",
-          "description": "1 when the unit meets the limit of -20 kWh/(m²·a) that holds from 2018, 0 when it does not.",
+          "description": "1 when the unit meets the limit of -20 kWh/(m²·a) in the average climate that holds from 2018, 0 when it does not.",
           "unit": "1",
           "symbol": "m_2",
           "symbol_latex": "m_{2}"
         },
         {
           "name": "margin",
-          "description": "How far the unit is below the limit of -20 kWh/(m²·a).",
+          "description": "How far the unit is below the limit of -20 kWh/(m²·a) in the average climate.",
           "unit": "kW*h/(m**2)",
           "symbol": "Δ",
           "symbol_latex": "\\Delta"
+        },
+        {
+          "name": "sec_average",
+          "description": "Specific energy consumption in the average climate, which sets the class and the limits.",
+          "unit": "kW*h/(m**2)",
+          "symbol": "SEC_a",
+          "symbol_latex": "\\mathrm{SEC}_{a}"
         }
       ],
       "intermediates": [],
@@ -1182739,7 +1182809,7 @@
       ],
       "limitations": [
         "This is the figure of the regulation, not the energy a particular dwelling will use. It is made to compare units, and its ventilation rate, its climate and its heating efficiency are all fixed by the regulation.",
-        "The class is the one for the average climate, which is what goes on the label.",
+        "The class, the margin and the two limits are those of the average climate, whatever climate is chosen, as both regulations ask.",
         "The yearly electricity of the label is given for 100 m² of floor; the figures here are per m² and for whatever floor area was given.",
         "A unit that also heats or cools, a range hood and a unit below 30 W are outside the regulation."
       ],
@@ -1182753,6 +1182823,15 @@
           "section": "Annex II and annex VIII with table 1",
           "url": "https://www.legislation.gov.uk/eur/2014/1253/data.html",
           "note": "Read for the specific energy consumption of a residential ventilation unit, for the defaults of the three climates and of the control, the typology and the drive, and for the limits of 0 and -20 kWh/(m²·a) that a unit has to meet."
+        },
+        {
+          "title": "Commission Delegated Regulation (EU) No 1254/2014 with regard to energy labelling of residential ventilation units",
+          "license_status": "method_cited",
+          "publisher": "European Union; text as kept by the United Kingdom on legislation.gov.uk",
+          "year": 2014,
+          "section": "Annex II table 1 and annex VIII",
+          "url": "https://www.legislation.gov.uk/eur/2014/1254/data.html",
+          "note": "Read for the classes of the specific energy consumption from A+ to G and for the yearly electricity and the yearly heating saved that go on the label."
         }
       ],
       "related": [
@@ -1182762,13 +1182841,13 @@
         "mechanical/N-2307"
       ],
       "available_versions": [
-        "1.0.0"
+        "1.0.1"
       ],
       "verification": {
-        "cases": 7,
+        "cases": 8,
         "by_kind": {
           "boundary": 2,
-          "cross_check": 2,
+          "cross_check": 3,
           "hand_calculation": 1,
           "published": 1,
           "reject": 1
@@ -1182795,8 +1182874,25 @@
       "group": "air-conditioning-processes",
       "slug": "n-5213-ventilation-sec",
       "guidance": "Use this for the label figure of a home ventilation unit. For the heat its exchanger recovers use mechanical/N-5201.",
-      "updated": "2026-12-26",
+      "updated": "2026-12-27",
       "changes": [
+        {
+          "version": "1.0.1",
+          "date": "2026-12-27",
+          "kind": "correction",
+          "summary": "The class and the limits always use the average climate.",
+          "reason": "Annex II of regulations 1253/2014 and 1254/2014 sets the limits and the classes for the average climate. The page used the climate that was chosen.",
+          "effect_on_results": "Only with climate = cold or warm: sec_class, margin, meets_2018 and the warning above_the_limit. A cold climate gave a class that was too good (example: A+ instead of C), a warm one a class that was too poor. sec and the other outputs are unchanged. New output sec_average.",
+          "erratum": "E-0051",
+          "reported_by": "AI agent via report_issue (#746)",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 744,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/744"
+            }
+          ]
+        },
         {
           "version": "1.0.0",
           "date": "2026-12-26",
@@ -1185151,7 +1185247,7 @@
     {
       "id": "mechanical/N-6008",
       "name": "Perforated plate supply: the velocity through the holes, how many there are and the pressure they take",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "tier": "open",
       "availability": "available",
       "summary": "Perforated plate or perforated ceiling supply: the free area that the air needs for the velocity the holes are to run at, the number of holes of a given size that makes it up, the share of the plate that is open, the pressure the plate takes, and the velocity that is left a short way below the plate, which is what the room feels.",
@@ -1185355,8 +1185451,8 @@
           "latex": "\\Delta p = \\frac{\\rho v_0^2}{2 \\mu^2}"
         },
         {
-          "text": "v_x = 6.2·v_0·√(a)/x for a round jet far from its hole",
-          "latex": "v_x = \\frac{6.2 v_0 \\sqrt{a}}{x}"
+          "text": "v_x = 7.41·v_0·√(a)/x for a round jet, not above v_0",
+          "latex": "v_x = \\frac{7.41 v_0 \\sqrt{a}}{x} \\le v_0"
         }
       ],
       "assumptions": [
@@ -1185365,13 +1185461,21 @@
         "The air is at the same density on both sides of the plate."
       ],
       "limitations": [
-        "The velocity below the plate is for one jet on its own. Where the holes are close together the jets join a short way down into one stream, which falls off far more slowly. Take that value as the most the room feels, not as what it really feels.",
+        "The velocity below the plate is for one jet on its own, with the constant 7.41 of a round jet as in mechanical/N-6001. The constant of a real hole can be lower. Where the holes are close together the jets join a short way down into one stream, which falls off far more slowly. Take that value as the most the room feels, not as what it really feels.",
         "A free area below about 1 % of the plate takes a large pressure and makes noise; above about 5 % the plenum no longer spreads the air evenly.",
         "The discharge coefficient depends on how thick the plate is against the size of the hole and on whether the edge is sharp. Use the value of the maker where there is one.",
         "The throw and the drop of the whole plate, and the air that is drawn back up into it, are not in this. Use mechanical/N-6001 to mechanical/N-6006 for a jet from an outlet."
       ],
       "applicability_checks": [],
       "sources": [
+        {
+          "title": "NPTEL course 112105129, Refrigeration and Air Conditioning, lecture 39: space air distribution",
+          "license_status": "method_cited",
+          "publisher": "NPTEL (IIT Kharagpur)",
+          "section": "Equations 39.1 to 39.13, table 39.3, questions 10 to 12",
+          "url": "https://archive.nptel.ac.in/content/storage2/courses/112105129/pdf/R&AC%20Lecture%2039.pdf",
+          "note": "Read for round and slot jets, throw, outlets and the air diffusion performance index. Its factor for the effective draft temperature carries a slip of units (per minute for per second) and is not used."
+        },
         {
           "title": "Perforated plate supply",
           "license_status": "own_derivation",
@@ -1185386,12 +1185490,12 @@
         "mechanical/N-6204"
       ],
       "available_versions": [
-        "1.0.0"
+        "1.0.1"
       ],
       "verification": {
-        "cases": 6,
+        "cases": 7,
         "by_kind": {
-          "boundary": 2,
+          "boundary": 3,
           "cross_check": 1,
           "hand_calculation": 2,
           "reject": 1
@@ -1185418,8 +1185522,25 @@
       "group": "room-air-distribution",
       "slug": "n-6008-perforated-plate",
       "guidance": "Use this for a perforated plate or a perforated ceiling. For a plain grille use mechanical/N-6001.",
-      "updated": "2026-12-26",
+      "updated": "2026-12-27",
       "changes": [
+        {
+          "version": "1.0.1",
+          "date": "2026-12-27",
+          "kind": "correction",
+          "summary": "The velocity below the plate follows the round jet of mechanical/N-6001.",
+          "reason": "The constant 6.2 belongs to the diameter of the hole, but the page used it with the root of its area. The page now uses the round jet of mechanical/N-6001, 7.41 with the root of the area.",
+          "effect_on_results": "jet_velocity only: it was 16 % too low. Close to the plate it no longer exceeds the velocity in the hole.",
+          "erratum": "E-0053",
+          "reported_by": "AI agent via report_issue (#748)",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 744,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/744"
+            }
+          ]
+        },
         {
           "version": "1.0.0",
           "date": "2026-12-26",
@@ -1189378,7 +1189499,7 @@
     {
       "id": "mechanical/N-6204",
       "name": "Fabric duct supply: the holes along it, the static pressure it needs and how even the air comes out",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "tier": "open",
       "availability": "available",
       "summary": "Fabric duct that gives its air out through rows of small holes: the free area the holes have to make up for the static pressure the duct is held at, the number and the spacing of the holes along its length, the throw of the row of jets, and how much more air the far end gives than the near end when the static pressure rises along the duct as the air slows down.",
@@ -1189611,8 +1189732,8 @@
           "latex": "p_e = p_s + \\frac{\\rho v_d^2}{2}, \\quad k_e = \\sqrt{\\frac{p_e}{p_s}}"
         },
         {
-          "text": "x = 6.2·v_0·√(π·d²/4)/0.5",
-          "latex": "x = \\frac{6.2 v_0 \\sqrt{\\pi d^2 / 4}}{0.5}"
+          "text": "x = 7.41·v_0·√(π·d²/4)/0.5",
+          "latex": "x = \\frac{7.41 v_0 \\sqrt{\\pi d^2 / 4}}{0.5}"
         }
       ],
       "assumptions": [
@@ -1189624,11 +1189745,19 @@
       "limitations": [
         "The excess at the far end is the upper bound. Friction along the fabric takes part of the velocity pressure away, so a long duct evens out more than this shows. Where the excess matters, the holes are made smaller at the far end.",
         "A static pressure below about 60 Pa leaves the duct limp and the air uneven; above about 250 Pa the fabric stretches and the seams are loaded.",
-        "The throw is for one jet on its own and uses the same 6.2 as a round jet from a nozzle. Rows of jets that lie close together join and carry further.",
+        "The throw is for one jet on its own, with the constant 7.41 of a round jet as in mechanical/N-6001. The constant of a real hole can be lower. Rows of jets that lie close together join and carry further.",
         "This is a duct that gives its air out through holes. A duct whose fabric is porous all over, or one with a long slot, follows another rule."
       ],
       "applicability_checks": [],
       "sources": [
+        {
+          "title": "NPTEL course 112105129, Refrigeration and Air Conditioning, lecture 39: space air distribution",
+          "license_status": "method_cited",
+          "publisher": "NPTEL (IIT Kharagpur)",
+          "section": "Equations 39.1 to 39.13, table 39.3, questions 10 to 12",
+          "url": "https://archive.nptel.ac.in/content/storage2/courses/112105129/pdf/R&AC%20Lecture%2039.pdf",
+          "note": "Read for round and slot jets, throw, outlets and the air diffusion performance index. Its factor for the effective draft temperature carries a slip of units (per minute for per second) and is not used."
+        },
         {
           "title": "Supply through the holes of a fabric duct",
           "license_status": "own_derivation",
@@ -1189643,7 +1189772,7 @@
         "mechanical/N-6003"
       ],
       "available_versions": [
-        "1.0.0"
+        "1.0.1"
       ],
       "verification": {
         "cases": 6,
@@ -1189675,8 +1189804,25 @@
       "group": "room-air-distribution",
       "slug": "n-6204-fabric-duct",
       "guidance": "Use this for a fabric duct that sends air out of its holes. For a metal duct with diffusers use mechanical/N-6201.",
-      "updated": "2026-12-26",
+      "updated": "2026-12-27",
       "changes": [
+        {
+          "version": "1.0.1",
+          "date": "2026-12-27",
+          "kind": "correction",
+          "summary": "The throw follows the round jet of mechanical/N-6001.",
+          "reason": "The constant 6.2 belongs to the diameter of the hole, but the page used it with the root of its area. The page now uses the round jet of mechanical/N-6001, 7.41 with the root of the area.",
+          "effect_on_results": "throw only: it was 16 % too low (holes of 8 mm at 120 Pa: 0.81 m instead of 0.97 m).",
+          "erratum": "E-0052",
+          "reported_by": "AI agent via report_issue (#747)",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 744,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/744"
+            }
+          ]
+        },
         {
           "version": "1.0.0",
           "date": "2026-12-26",
