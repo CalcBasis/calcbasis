@@ -99589,7 +99589,7 @@
     {
       "id": "mechanical/B-19",
       "name": "Bolt design resistances in shear and tension (EN 1993-1-8)",
-      "version": "1.2.0",
+      "version": "1.3.0",
       "tier": "open",
       "availability": "available",
       "summary": "Design resistances of one bolt to Eurocode 3: shear resistance per bolt (threads or shank in the shear plane, one or more shear planes), tension resistance, and, when a slip factor is given, the preloading force and the slip resistance of a preloaded joint. With the design forces it also returns the utilizations and the combined shear-and-tension check. The bolt strength comes from the property class. Bearing on the plate and the hole spacing rules are in mechanical/B-21.",
@@ -99709,7 +99709,7 @@
         },
         {
           "name": "slip_factor",
-          "description": "Slip factor μ of the faying surfaces, from tests or from the surface class (preloaded joints only).",
+          "description": "Slip factor μ of the faying surfaces, from tests or from the surface class (preloaded joints with bolts of class 8.8 or 10.9 only).",
           "kind": "quantity",
           "required": false,
           "symbol": "μ",
@@ -99832,14 +99832,14 @@
         },
         {
           "name": "slip_resistance",
-          "description": "Design slip resistance (when slip_factor is given).",
+          "description": "Design slip resistance (when slip_factor is given, classes 8.8 and 10.9 only).",
           "unit": "N",
           "symbol": "F_s,Rd",
           "symbol_latex": "F_{s,Rd}"
         },
         {
           "name": "preload_force",
-          "description": "Design preloading force 0.7 · f_ub · A_s (when slip_factor is given).",
+          "description": "Design preloading force 0.7 · f_ub · A_s (when slip_factor is given, classes 8.8 and 10.9 only).",
           "unit": "N",
           "symbol": "F_p,C",
           "symbol_latex": "F_{p,C}"
@@ -99905,6 +99905,7 @@
       ],
       "limitations": [
         "Bearing resistance, punching shear of the plate and block tearing are not included (bearing: mechanical/B-21).",
+        "Only bolts of class 8.8 and 10.9 may be preloaded (3.1.2(1)). For the other classes no slip resistance is returned, also when a slip factor is given.",
         "Long joints, packing plates and injection bolts are not covered.",
         "The slip resistance is reduced for tension_force when it is given; that force is taken as the design tension at the limit state being checked (ultimate for category C, serviceability for category B with its own partial factor).",
         "Prying forces must already be in tension_force."
@@ -99925,7 +99926,7 @@
         "mechanical/B-21"
       ],
       "available_versions": [
-        "1.2.0"
+        "1.3.0"
       ],
       "verification": {
         "cases": 10,
@@ -99960,8 +99961,18 @@
       "group": "bolted-joints",
       "slug": "b-19-eurocode-bolt-resistance",
       "guidance": "Use this for a bolt in a steel structure designed to Eurocode 3: design resistance in shear and in tension, slip resistance of a preloaded joint, and the combined check. It does not check the plate; bearing and hole spacing are in mechanical/B-21. For machine design with allowable stresses use mechanical/B-12 and B-18.",
-      "updated": "2026-12-16",
+      "updated": "2026-12-27",
       "changes": [
+        {
+          "version": "1.3.0",
+          "date": "2026-12-27",
+          "kind": "change",
+          "summary": "No slip resistance or preloading force is returned for bolts below class 8.8.",
+          "reason": "EN 1993-1-8, 3.1.2(1) and 3.9.1, allows only classes 8.8 and 10.9 to be preloaded. The values came with a warning, but could be read as valid.",
+          "effect_on_results": "With slip_factor and class 4.6 to 6.8, slip_resistance and preload_force are left out; the warning class_not_for_preloading stays and says why. All other results are unchanged.",
+          "reported_by": "Our own benchmark",
+          "references": []
+        },
         {
           "version": "1.2.0",
           "date": "2026-12-16",
@@ -977762,7 +977773,7 @@
     {
       "id": "mechanical/L-8305",
       "name": "Base shear and storey forces (IS 1893 Part 1:2016)",
-      "version": "2.0.0",
+      "version": "2.1.0",
       "tier": "open",
       "availability": "available",
       "summary": "Design horizontal seismic coefficient, base shear and lateral floor forces of a building in India by the equivalent static method of IS 1893 (Part 1):2016, with the approximate period and the least design force.",
@@ -978063,7 +978074,8 @@
       ],
       "limitations": [
         "A 2025 edition was published and withdrawn again; the 2016 edition is the one in force.",
-        "Torsion, drift, soft storeys and the limits of the static method are not checked.",
+        "The code allows the static method alone only for regular buildings lower than 15 m in zone II (7.6, 7.7.1) with an approximate period below 0.4 s (6.4.3). Outside zone II, or from 15 m, a dynamic analysis is required: a warning says so, and the base shear from here is then only the lower bound for scaling its forces (7.7.3).",
+        "Whether the building is regular is not checked, nor are torsion, drift and soft storeys.",
         "Table 9 with the factors R is not included."
       ],
       "applicability_checks": [],
@@ -978073,7 +978085,7 @@
           "license_status": "method_cited",
           "publisher": "Bureau of Indian Standards",
           "year": 2016,
-          "section": "6.4.2, 6.4.6, 7.2.1 to 7.2.6, 7.6, 7.7.1, Tables 3, 7 and 8",
+          "section": "6.4.2, 6.4.3, 6.4.6, 7.2.1 to 7.2.6, 7.6, 7.7.1, 7.7.3, Tables 3, 7 and 8",
           "url": "https://archive.org/details/gov.in.is.1893.1.2016",
           "note": "Seismic coefficients, design spectrum, least design force, importance factor, approximate periods, base shear and distribution over the height. Read from the full text published by Public Resource (public.resource.org)."
         }
@@ -978084,12 +978096,12 @@
         "mechanical/L-8101"
       ],
       "available_versions": [
-        "2.0.0"
+        "2.1.0"
       ],
       "verification": {
-        "cases": 14,
+        "cases": 15,
         "by_kind": {
-          "boundary": 3,
+          "boundary": 4,
           "hand_calculation": 8,
           "reject": 3
         },
@@ -978111,8 +978123,18 @@
       "group": "load-india",
       "slug": "l-8305-is-1893-base-shear",
       "guidance": "Use this for the static earthquake design of regular buildings in India, once for each direction. Outside zone II, or from 15 m height, the code asks for a dynamic analysis; the base shear from here is then its lower bound.",
-      "updated": "2026-12-23",
+      "updated": "2026-12-27",
       "changes": [
+        {
+          "version": "2.1.0",
+          "date": "2026-12-27",
+          "kind": "change",
+          "summary": "New warning period_above_static_limit for a building lower than 15 m in zone II with a period of 0.4 s or more. The limitations now state where the static method is allowed.",
+          "reason": "Clause 6.4.3 names this limit of the period, and the page did not. The limitations said only that the limits of the method are not checked, although the warning dynamic_analysis covers zone and height.",
+          "effect_on_results": "No value changes. The new warning comes only in zone II, below 15 m, from 0.4 s.",
+          "reported_by": "Our own benchmark",
+          "references": []
+        },
         {
           "version": "2.0.0",
           "date": "2026-12-23",
@@ -1680000,7 +1680022,7 @@
     {
       "id": "mechanical/W-10",
       "name": "Fillet weld resistance, simplified method (EN 1993-1-8)",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "tier": "open",
       "availability": "available",
       "summary": "Checks or sizes a fillet weld with the simplified method of EN 1993-1-8: the resultant design force per unit length of weld, whatever its direction, must not exceed the design shear strength f_u / (√3 · β_w · γ_M2) times the throat thickness. Takes the largest force per unit length of a weld group from mechanical/W-03 or W-06 directly. Always safe compared with the directional method (mechanical/W-04), which gives up to 22 % more resistance for transverse loading.",
@@ -1680035,6 +1680057,20 @@
             "reason": "EN 1993-1-8 asks for a throat of at least 3 mm."
           },
           "symbol_latex": "a"
+        },
+        {
+          "name": "weld_length",
+          "description": "Effective length of the weld (full size, without the ends). Give it when you know it: a fillet weld shorter than 30 mm or 6 times its throat must not carry load. It does not change the resistance per unit length.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "l_eff",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "l_{eff}"
         },
         {
           "name": "ultimate_strength",
@@ -1680116,6 +1680152,13 @@
           "unit": "mm"
         },
         {
+          "name": "minimum_length",
+          "description": "Least effective length of a fillet weld that may carry load, for the throat given, or for the throat needed if none is given.",
+          "unit": "mm",
+          "symbol": "l_min",
+          "symbol_latex": "l_{min}"
+        },
+        {
           "name": "design_shear_strength",
           "description": "f_u / (√3 · β_w · γ_M2).",
           "unit": "MPa",
@@ -1680136,6 +1680179,10 @@
         {
           "text": "F_w,Ed ≤ F_w,Rd,   a_req = F_w,Ed / f_vw,d",
           "latex": "F_{w,Ed} \\le F_{w,Rd}, \\quad a_{req} = \\frac{F_{w,Ed}}{f_{vw,d}}"
+        },
+        {
+          "text": "l_min = max(30 mm, 6 · a)",
+          "latex": "l_{min} = \\max(30\\ \\text{mm},\\ 6 a)"
         }
       ],
       "assumptions": [
@@ -1680145,7 +1680192,8 @@
       "limitations": [
         "Static resistance only: no fatigue, and no check of the parent metal.",
         "Edition: the conditions and the range of correlation factors are those of EN 1993-1-8:2005 (clause 4.5.3). EN 1993-1-8:2024 (clause 6.5.3) keeps the same conditions but changes the correlation factor of S420 and S460, covers steels up to S700 and adds an alternative resistance for S460 and above that counts the strength of the filler metal. For the 2024 edition use mechanical/W-27.",
-        "The minimum length and size rules and the reduction for long joints are in mechanical/W-12."
+        "A fillet weld with an effective length below 30 mm or 6 times its throat, whichever is larger, must not be designed to carry load (clause 4.5.1(2)). The resistance per unit length does not apply to it. Without weld_length this is not checked; compare your length with minimum_length.",
+        "The minimum throat of 3 mm and the reduction for long joints are in mechanical/W-12."
       ],
       "applicability_checks": [],
       "sources": [
@@ -1680164,13 +1680212,13 @@
         "mechanical/W-27"
       ],
       "available_versions": [
-        "1.0.0"
+        "1.1.0"
       ],
       "verification": {
-        "cases": 6,
+        "cases": 9,
         "by_kind": {
-          "boundary": 2,
-          "hand_calculation": 2,
+          "boundary": 4,
+          "hand_calculation": 3,
           "reject": 2
         },
         "file": "validation/mechanical/W-10.yaml"
@@ -1680191,8 +1680239,18 @@
       "group": "welds",
       "slug": "w-10-simplified-method",
       "guidance": "Use this for a quick fillet weld check or sizing to Eurocode 3 from the force per unit length, whatever its direction. It is the easiest of the two Eurocode methods and slightly conservative for welds loaded across their axis. When you have the stress components, mechanical/W-04 gives more resistance. For AISC use mechanical/W-11.",
-      "updated": "2026-12-14",
+      "updated": "2026-12-27",
       "changes": [
+        {
+          "version": "1.1.0",
+          "date": "2026-12-27",
+          "kind": "change",
+          "summary": "New output minimum_length, the least effective length of a fillet weld that may carry load (30 mm or 6 times the throat), and new optional input weld_length: a shorter weld gets the warning too_short_to_carry_load.",
+          "reason": "The page left the rule of clause 4.5.1(2) to mechanical/W-12, so a resistance for a weld that is too short came without a hint.",
+          "effect_on_results": "No existing value changes. The new output is always there; the warning comes only with weld_length.",
+          "reported_by": "Our own benchmark",
+          "references": []
+        },
         {
           "version": "1.0.0",
           "date": "2026-12-14",

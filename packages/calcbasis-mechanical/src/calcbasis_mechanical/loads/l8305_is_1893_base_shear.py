@@ -59,6 +59,8 @@ def _formula(v, ctx):
         ctx.warn("minimum_force", f"The base shear is raised to the least value of {100.0 * coefficient:.2g} % of the seismic weight (7.2.2, Table 7).")  # fmt: skip
     if v["zone"] != "II" or h >= 15.0:
         ctx.warn("dynamic_analysis", "The code allows the static method alone only for regular buildings lower than 15 m in zone II (7.6, 7.7.1). Here a dynamic analysis is needed; this base shear is then the lower bound for scaling its forces (7.7.3).")  # fmt: skip
+    elif period >= 0.4:
+        ctx.warn("period_above_static_limit", f"The period is {period:.3g} s. The code allows the equivalent static method for regular buildings with an approximate period below 0.4 s (6.4.3). Here a dynamic analysis is the way to go.")  # fmt: skip
     weight = sum(r["weight"] for r in rows)
     shear = coefficient * weight
     moment = sum(r["weight"] * r["height"] ** 2 for r in rows)
@@ -83,7 +85,7 @@ register(
     Calculation(
         id=CALC_ID,
         name="Base shear and storey forces (IS 1893 Part 1:2016)",
-        version="2.0.0",
+        version="2.1.0",
         summary="Design horizontal seismic coefficient, base shear and lateral floor forces of a building in India by the equivalent static method of IS 1893 (Part 1):2016, with the approximate period and the least design force.",
         keywords=(
             "IS 1893",
@@ -246,13 +248,14 @@ register(
         ),
         limitations=(
             "A 2025 edition was published and withdrawn again; the 2016 edition is the one in force.",
-            "Torsion, drift, soft storeys and the limits of the static method are not checked.",
+            "The code allows the static method alone only for regular buildings lower than 15 m in zone II (7.6, 7.7.1) with an approximate period below 0.4 s (6.4.3). Outside zone II, or from 15 m, a dynamic analysis is required: a warning says so, and the base shear from here is then only the lower bound for scaling its forces (7.7.3).",
+            "Whether the building is regular is not checked, nor are torsion, drift and soft storeys.",
             "Table 9 with the factors R is not included.",
         ),
         sources=(
             indian(
                 "IS 1893 (Part 1):2016, Criteria for earthquake resistant design of structures, Part 1 General provisions and buildings, with amendments 1 (2017) and 2 (2020)",
-                "6.4.2, 6.4.6, 7.2.1 to 7.2.6, 7.6, 7.7.1, Tables 3, 7 and 8",
+                "6.4.2, 6.4.3, 6.4.6, 7.2.1 to 7.2.6, 7.6, 7.7.1, 7.7.3, Tables 3, 7 and 8",
                 "Seismic coefficients, design spectrum, least design force, importance factor, approximate periods, base shear and distribution over the height.",
                 year=2016,
                 url="https://archive.org/details/gov.in.is.1893.1.2016",
