@@ -1,0 +1,53 @@
+---
+import { SIZE, place } from '../../lib/psychro';
+import { calculate } from '../../calculators/types.ts';
+import { humidAir } from '../../calculators/humid-air.ts';
+import { limitsOf } from '../../calculators/limits.ts';
+import { byId } from '../../lib/catalog';
+// The start values of the calculator: 25 °C and 50 %.
+const start = (name: string) => Number(humidAir.fields.find((f) => f.name === name)!.start);
+const t = start('temperature');
+const { results } = calculate(humidAir, limitsOf(humidAir, byId(humidAir.id)!.inputs ?? []), { temperature: t, relative_humidity: start('relative_humidity') / 100 });
+const charts = [
+  { system: 'metric', name: 'Psychrometric chart, °C', file: '/figures/psychrometric-chart.svg', range: 'dry bulb temperature from −10 to 50 °C and humidity ratio from 0 to 30 g/kg' },
+  { system: 'us', name: 'Psychrometric chart, °F', file: '/figures/psychrometric-chart-us.svg', range: 'dry bulb temperature from 20 to 120 °F and humidity ratio from 0 to 210 grains per pound' },
+] as const;
+---
+<p class="measure">Both charts are drawn for sea level from the same relations as the calculator. The point follows the calculator as long as it works at sea level.</p>
+{charts.map(({ system, name, file, range }) => {
+  const at = place(t, results.humidity, system)!;
+  return (
+    <figure class="figcard after">
+      <div class="figcard-head"><strong>{name}</strong><span><a href={file}>Open the image</a></span></div>
+      <div class="scroll chart-scroll" tabindex="0" role="region" aria-label={name}>
+        <div class="chart">
+          <img src={file} width={SIZE.width} height={SIZE.height} loading="lazy" alt={`Psychrometric chart at sea level: ${range}, with the saturation line and lines of relative humidity, wet bulb temperature and specific volume.`} />
+          <i class="chart-point" data-psychro-point={system} style={`left:${at.left.toFixed(2)}%;top:${at.top.toFixed(2)}%`}></i>
+        </div>
+      </div>
+    </figure>
+  );
+})}
+<h3 class="h-mini">How to read the psychrometric chart</h3>
+<ol class="list">
+  <li>Find the air temperature (dry bulb) on the bottom scale and go straight up.</li>
+  <li>Stop at the second property you know: a black curve for the relative humidity, or a sloping blue line for the wet bulb temperature.</li>
+  <li>Go straight across to the right for the humidity ratio, the mass of water per mass of dry air.</li>
+  <li>From the same point go straight across to the left. The temperature where you meet the red saturation line is the dew point.</li>
+  <li>Follow the blue lines up and to the left to the red line for the wet bulb temperature, and use the dashed lines for the specific volume.</li>
+</ol>
+<h3 class="h-mini">What the processes look like</h3>
+<ul class="list">
+  <li>Heating without adding water moves the point to the right on a level line. The relative humidity falls, the humidity ratio stays.</li>
+  <li>Cooling moves it to the left on the same level line until the dew point. Below that, water condenses and the point follows the red line down.</li>
+  <li>Evaporating water into the air, as in an evaporative cooler, moves the point up along a wet bulb line.</li>
+</ul>
+<h3 class="h-mini">Common mistakes</h3>
+<ul class="list">
+  <li>Using a sea level chart at altitude. The lower pressure changes the humidity ratio for the same relative humidity. Enter the altitude in the calculator, under More inputs.</li>
+  <li>Comparing enthalpies from metric and US tables. The enthalpy here is 0 for dry air at 0 °C. US tables usually count dry air from 0 °F, so a plain unit conversion does not match them. This is why the calculator gives the enthalpy in kJ/kg only.</li>
+  <li>Reading the specific volume as volume per mass of the mixture. It is per mass of dry air, like the humidity ratio.</li>
+</ul>
+<script>
+  import '../../scripts/psychro';
+</script>

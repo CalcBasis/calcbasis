@@ -15,7 +15,7 @@ const limits = limitsOf(calculator, calc.inputs ?? []);
 const optional = new Set((calculator.modes ?? []).flatMap((m) => m.fields));
 const first = calculator.modes?.[0];
 const off = (f: Field) => optional.has(f.name) && !first?.fields.includes(f.name);
-const start: Values = Object.fromEntries(calculator.fields.filter((f) => !off(f)).map((f) => [f.name, f.choices ? f.choices[0][0] : f.quantity ? toEngine(Number(f.start), f.quantity, f.units![0]) : Number(f.start)]));
+const start: Values = Object.fromEntries(calculator.fields.filter((f) => !off(f) && !(f.optional && !f.start)).map((f) => [f.name, f.choices ? f.start ?? f.choices[0][0] : f.quantity ? toEngine(Number(f.start), f.quantity, f.units![0]) : Number(f.start)]));
 const outcome = calculate(calculator, limits, start);
 const both = calculator.results.some((r) => r.us !== r.metric);
 const compared = (data as unknown as { checks: Record<string, { cases: unknown[] }> }).checks[calc.id].cases.length;
@@ -27,17 +27,17 @@ const groups = [calculator.fields.filter((f) => !f.more), calculator.fields.filt
     <div class="tool-body">
       <div class="tool-in">
         {calculator.modes && (
-          <label class="tool-field"><span>What you know</span>
+          <label class="tool-field"><span>{calculator.modesLabel ?? 'What you know'}</span>
             <select name="mode">{calculator.modes.map((m) => <option value={m.key} data-fields={m.fields.join(' ')}>{m.label}</option>)}</select>
           </label>
         )}
         {groups.map((fields, i) => {
           const list = fields.map((f) => (
             <div class="tool-field" data-field={f.name} data-optional={optional.has(f.name) ? '' : undefined} hidden={off(f)}>
-              <label for={`c-${f.name}`}>{f.label}</label>
+              <label for={`c-${f.name}`}>{f.label}{f.optional && ' (optional)'}</label>
               <div class="tool-entry">
                 {f.choices
-                  ? <select id={`c-${f.name}`} name={f.name}>{f.choices.map(([v, text]) => <option value={v}>{text}</option>)}</select>
+                  ? <select id={`c-${f.name}`} name={f.name}>{f.choices.map(([v, text]) => <option value={v} selected={v === f.start}>{text}</option>)}</select>
                   : <input id={`c-${f.name}`} name={f.name} type="text" inputmode={f.sign ? 'text' : 'decimal'} autocomplete="off" spellcheck="false" value={f.start} aria-describedby={f.help ? `c-${f.name}-help` : undefined} />}
                 {f.units && (f.units.length > 1
                   ? <select name={`${f.name}_unit`} aria-label={`Unit of ${f.label}`}>{f.units.map((u) => <option value={u}>{unitLabel(f.quantity!, u)}</option>)}</select>

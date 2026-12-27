@@ -36,7 +36,7 @@ After a deploy, `scripts/indexnow.mjs` sends the added, updated and removed page
 
 `src/calculators/` holds small TypeScript copies of a few open calculations. They run in the browser, so they need no server and no exception in the Content-Security-Policy. `scripts/export_calculators.py` runs the engine on a grid of inputs and on the verification cases, and `scripts/check-calculators.mjs` compares the copy with it: results, warnings, refusals, limits and unit conversions. A difference, or a new version of the calculation, fails the build.
 
-To add one: write `src/calculators/<name>.ts` and list it in `index.ts`, add its cases to `CASES` in `export_calculators.py`, its text to `calculators` in `src/i18n/en.ts`, and its page to `src/data/page-updates.json`. That file holds the dates of changes to a page that are no change to the calculation; they count for `lastmod`.
+To add one: write `src/calculators/<name>.ts` and list it in `index.ts`, add its cases to `CASES` in `export_calculators.py`, its text to `calculators` in `src/i18n/en.ts`, its page to `src/data/page-updates.json`, its title and description to `src/lib/seo.ts`, and its tables or charts, if any, to `extra` in `src/components/calc/CalcPage.astro`. `page-updates.json` holds the dates of changes to a page that are no change to the calculation; they count for `lastmod`.
 
 ## Page size and dates
 

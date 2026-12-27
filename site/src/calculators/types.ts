@@ -16,11 +16,13 @@ export interface Field {
   name: string; label: string; help?: string;
   /** What is entered, for the unit list; the first unit is selected at the start. Left out: a plain number. */
   quantity?: Quantity; units?: string[];
-  /** Value at the start, in the first unit. */
+  /** Value at the start, in the first unit. For choices, the one selected; without it the first. */
   start?: string;
   choices?: [value: string, label: string][];
   /** May be negative or need an exponent, so phones show the full keyboard. */
   sign?: boolean;
+  /** May be left empty. */
+  optional?: boolean;
   /** Shown under "More inputs". */
   more?: boolean;
 }
@@ -39,6 +41,8 @@ export interface Calculator {
   title: string;
   /** Ways to describe the case; each asks for some of the fields. Fields that no mode names are always shown. */
   modes?: { key: string; label: string; fields: string[] }[];
+  /** Label of the choice between the modes; "What you know" when left out. */
+  modesLabel?: string;
   fields: Field[];
   results: Result[];
   digits: number;
@@ -75,4 +79,11 @@ export function calculate(calculator: Calculator, limits: Limits[], given: Value
   const { values, warnings } = prepare(limits, given);
   const out = calculator.run(values);
   return { results: out.results, warnings: [...warnings, ...out.warnings] };
+}
+
+/** The one name of these inputs that was given; each of them fixes the others. */
+export function oneOf(v: Values, names: string[], message: string): string {
+  const given = names.filter((x) => v[x] !== null);
+  if (given.length !== 1) throw new InputError(given.length ? 'invalid_value' : 'missing_input', message);
+  return given[0];
 }

@@ -6,6 +6,8 @@ const LB = 0.45359237; // kg
 const INCH = 25.4; // mm
 const PSI = (LB * 9.80665) / 0.0254 ** 2 / 1000; // kPa
 const BTU = 1.055056; // kJ
+const LBF = LB * 9.80665; // N
+const INH2O = 249.08891; // Pa
 
 /** value in the engine's unit = value · factor + offset */
 export const UNITS = {
@@ -16,10 +18,23 @@ export const UNITS = {
   density: { 'kg/m**3': { label: 'kg/m³', factor: 1 }, 'lb/ft**3': { label: 'lb/ft³', factor: LB / 0.3048 ** 3 } },
   enthalpy: { 'kJ/kg': { label: 'kJ/kg', factor: 1 }, 'Btu/lb': { label: 'Btu/lb', factor: BTU / LB } },
   entropy: { 'kJ/(kg*K)': { label: 'kJ/(kg·K)', factor: 1 }, 'Btu/(lb*delta_degF)': { label: 'Btu/(lb·°F)', factor: (BTU / LB) * 1.8 } },
-  velocity: { 'm/s': { label: 'm/s', factor: 1 }, 'ft/s': { label: 'ft/s', factor: 0.3048 } },
+  velocity: { 'm/s': { label: 'm/s', factor: 1 }, 'ft/s': { label: 'ft/s', factor: 0.3048 }, 'ft/min': { label: 'ft/min', factor: 0.3048 / 60 } },
   length: { mm: { label: 'mm', factor: 1 }, inch: { label: 'in', factor: INCH }, m: { label: 'm', factor: 1000 }, ft: { label: 'ft', factor: 304.8 } },
   dynamic_viscosity: { 'mPa*s': { label: 'mPa·s (cP)', factor: 1 }, 'Pa*s': { label: 'Pa·s', factor: 1000 }, 'lb/(ft*s)': { label: 'lb/(ft·s)', factor: (LB / 0.3048) * 1000 } },
   kinematic_viscosity: { 'mm**2/s': { label: 'mm²/s (cSt)', factor: 1 }, 'm**2/s': { label: 'm²/s', factor: 1e6 }, 'ft**2/s': { label: 'ft²/s', factor: 304.8 ** 2 } },
+  distance: { m: { label: 'm', factor: 1 }, ft: { label: 'ft', factor: 0.3048 } },
+  area: { 'mm**2': { label: 'mm²', factor: 1 }, 'inch**2': { label: 'in²', factor: INCH ** 2 } },
+  mass_per_length: { 'kg/m': { label: 'kg/m', factor: 1 }, 'lb/ft': { label: 'lb/ft', factor: LB / 0.3048 } },
+  volume_flow: { 'm**3/h': { label: 'm³/h', factor: 1 }, 'ft**3/min': { label: 'cfm', factor: 0.3048 ** 3 * 60 }, 'L/s': { label: 'L/s', factor: 3.6 }, 'm**3/s': { label: 'm³/s', factor: 3600 } },
+  pressure_loss: { Pa: { label: 'Pa', factor: 1 }, inH2O: { label: 'in. w.g.', factor: INH2O } },
+  pressure_gradient: { 'Pa/m': { label: 'Pa/m', factor: 1 }, 'inH2O/hft': { label: 'in. w.g./100 ft', factor: INH2O / 30.48 } },
+  cutting_speed: { 'm/min': { label: 'm/min', factor: 1 }, 'ft/min': { label: 'ft/min (SFM)', factor: 0.3048 } },
+  rotation: { rpm: { label: 'rpm', factor: 1 } },
+  time: { s: { label: 's', factor: 1 } },
+  torque: { 'N*m': { label: 'N·m', factor: 1 }, 'lbf*ft': { label: 'lbf·ft', factor: LBF * 0.3048 }, 'lbf*inch': { label: 'lbf·in', factor: LBF * 0.0254 } },
+  force: { N: { label: 'N', factor: 1 }, kN: { label: 'kN', factor: 1000 }, lbf: { label: 'lbf', factor: LBF } },
+  fraction: { '1': { label: '(as a fraction)', factor: 1 }, percent: { label: '%', factor: 0.01 } },
+  humidity_ratio: { '1': { label: 'kg/kg', factor: 1 }, 'g/kg': { label: 'g/kg', factor: 0.001 }, 'grain/lb': { label: 'gr/lb', factor: 1 / 7000 } },
   angle: { deg: { label: '°', factor: 1 } },
 } satisfies Record<string, Record<string, Scale>>;
 
