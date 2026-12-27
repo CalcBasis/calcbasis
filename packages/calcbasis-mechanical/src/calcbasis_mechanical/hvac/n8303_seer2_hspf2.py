@@ -65,19 +65,24 @@ def _formula(v, ctx):
     demand = 0.0
     compressor = 0.0
     resistance = 0.0
-    balance = None
+
+    def heat(temperature: float) -> tuple[float, float]:
+        """Load of the building and capacity of the heat pump at an outdoor temperature."""
+        need = (zero_load - temperature) / (zero_load - design) * slope * v["cooling_capacity"]
+        if temperature >= 45.0 or temperature <= 17.0:
+            return need, _between(17.0, capacity_17, 47.0, capacity_47, temperature)
+        return need, _between(17.0, capacity_17, 35.0, capacity_35, temperature)
+
     for temperature, fractions in _BINS:
         fraction = fractions[column]
         if fraction == 0.0:
             continue
-        load = (zero_load - temperature) / (zero_load - design) * slope * v["cooling_capacity"]
+        load, capacity = heat(temperature)
         if load <= 0.0:
             continue
         if temperature >= 45.0 or temperature <= 17.0:
-            capacity = _between(17.0, capacity_17, 47.0, capacity_47, temperature)
             power = _between(17.0, power_17, 47.0, power_47, temperature)
         else:
-            capacity = _between(17.0, capacity_17, 35.0, capacity_35, temperature)
             power = _between(17.0, power_17, 35.0, power_35, temperature)
         capacity = max(capacity, 0.0)
         power = max(power, 1e-9)
@@ -92,14 +97,28 @@ def _formula(v, ctx):
         demand += fraction * load
         compressor += fraction * running * share * power / part_load
         resistance += fraction * (load - capacity * running * share)
-        if balance is None and capacity <= load:
-            balance = temperature
     if demand <= 0.0:
         raise CalcError(
             "out_of_scope",
             "The region asks for no heat at all, so the seasonal performance cannot be worked out.",
             hint="Check the cooling capacity, which the heating load line is worked out from.",
         )
+    balance = None
+    warmer = zero_load
+    while warmer > _BINS[-1][0]:
+        colder = warmer - 1.0
+        need, capacity = heat(colder)
+        if capacity <= need:
+            for _ in range(60):
+                middle = 0.5 * (warmer + colder)
+                need, capacity = heat(middle)
+                if capacity <= need:
+                    colder = middle
+                else:
+                    warmer = middle
+            balance = colder
+            break
+        warmer = colder
     factor = 1.0
     if v["defrost"] == "demand":
         test = max(v["defrost_interval"], 90.0)
@@ -135,7 +154,7 @@ register(
     Calculation(
         id=CALC_ID,
         name="SEER2 and HSPF2 of a single stage air conditioner or heat pump (AHRI 210/240)",
-        version="1.0.0",
+        version="1.0.1",
         summary=(
             "Seasonal efficiency of a single stage air conditioner or heat pump after AHRI 210/240: SEER2 from "
             "the efficiency ratio of the part load test with the part load factor of clause 11.2.1.1, and HSPF2 "
@@ -321,7 +340,7 @@ register(
             Output("resistance_share", "Share of the heat over the season that the resistance heat gives.", "1", "x_r"),
             Output(
                 "balance_point",
-                "Temperature at which the capacity of the heat pump just meets the load.",
+                "Outdoor temperature at which the capacity of the heat pump just meets the load; left out if it does so at every temperature.",
                 "degF",
                 "t_b",
             ),

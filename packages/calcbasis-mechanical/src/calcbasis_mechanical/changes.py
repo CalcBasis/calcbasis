@@ -917,6 +917,16 @@ CATALOG_CHANGES = {
     ],
     "mechanical/N-6109": [
         {"version": "1.0.0", "date": "2026-12-26", "kind": "added", "summary": "First release."},
+        {
+            "version": "1.0.1",
+            "date": "2026-12-27",
+            "kind": "maintenance",
+            "summary": "The texts say which neutral height is used without a value, and that stack_difference contains the wind.",
+            "reason": "The description of the input and its default did not fit together.",
+            "effect_on_results": "No number changes.",
+            "pr": 749,
+            "reported_by": "AI agent auditing the hosted service",
+        },
     ],
     "mechanical/N-6110": [
         {"version": "1.0.0", "date": "2026-12-26", "kind": "added", "summary": "First release."},
@@ -1098,6 +1108,17 @@ CATALOG_CHANGES = {
     ],
     "mechanical/N-8004": [
         {"version": "1.0.0", "date": "2026-12-26", "kind": "added", "summary": "First release."},
+        {
+            "version": "1.0.1",
+            "date": "2026-12-27",
+            "kind": "correction",
+            "summary": "The middle temperature is described as a rule of thumb, not as the one with the least work.",
+            "reason": "With a fixed share of the reversible cycle for each circuit, the work has no minimum between the two ends, so the claim was wrong.",
+            "effect_on_results": "No number changes. best_intermediate keeps its name and its value, the temperature at which both circuits have the same reversible coefficient of performance.",
+            "erratum": "E-0056",
+            "pr": 749,
+            "reported_by": "AI agent auditing the hosted service",
+        },
     ],
     "mechanical/N-8005": [
         {"version": "1.0.0", "date": "2026-12-26", "kind": "added", "summary": "First release."},
@@ -1223,6 +1244,17 @@ CATALOG_CHANGES = {
     ],
     "mechanical/N-8303": [
         {"version": "1.0.0", "date": "2026-12-26", "kind": "added", "summary": "First release."},
+        {
+            "version": "1.0.1",
+            "date": "2026-12-27",
+            "kind": "correction",
+            "summary": "The balance point is the temperature itself, not the next colder bin.",
+            "reason": "The page looked only at the middle of the 5 °F bins, and gave the first one where the load is above the capacity.",
+            "effect_on_results": "balance_point only, which was up to 5 °F too low (example of the report: 22 °F instead of 24.6 °F). HSPF2, SEER2 and the energies are unchanged.",
+            "erratum": "E-0055",
+            "pr": 749,
+            "reported_by": "AI agent auditing the hosted service",
+        },
     ],
     "mechanical/N-8304": [
         {"version": "1.0.0", "date": "2026-12-26", "kind": "added", "summary": "First release."},
@@ -1271,6 +1303,16 @@ CATALOG_CHANGES = {
     ],
     "mechanical/N-8411": [
         {"version": "1.0.0", "date": "2026-12-26", "kind": "added", "summary": "First release."},
+        {
+            "version": "1.0.1",
+            "date": "2026-12-27",
+            "kind": "maintenance",
+            "summary": "The texts say that annual_money and payback leave the upkeep out.",
+            "reason": "lifetime_money takes the upkeep off, the other two do not.",
+            "effect_on_results": "No number changes.",
+            "pr": 749,
+            "reported_by": "AI agent auditing the hosted service",
+        },
     ],
     "mechanical/N-8413": [
         {"version": "1.0.0", "date": "2026-12-26", "kind": "added", "summary": "First release."},
@@ -1290,6 +1332,16 @@ CATALOG_CHANGES = {
     ],
     "mechanical/N-8502": [
         {"version": "1.0.0", "date": "2026-12-26", "kind": "added", "summary": "First release."},
+        {
+            "version": "1.0.1",
+            "date": "2026-12-27",
+            "kind": "maintenance",
+            "summary": "The limitation says what the page does for a room below 500 m³.",
+            "reason": "It said that such a room is not covered, while the page uses the first line of the table with a warning.",
+            "effect_on_results": "No number changes.",
+            "pr": 749,
+            "reported_by": "AI agent auditing the hosted service",
+        },
     ],
     "mechanical/N-8503": [
         {"version": "1.0.0", "date": "2026-12-26", "kind": "added", "summary": "First release."},
@@ -1338,6 +1390,17 @@ CATALOG_CHANGES = {
     ],
     "mechanical/N-9012": [
         {"version": "1.0.0", "date": "2026-12-26", "kind": "added", "summary": "First release."},
+        {
+            "version": "1.0.1",
+            "date": "2026-12-27",
+            "kind": "correction",
+            "summary": "Each step works with the mean temperatures of its two ends.",
+            "reason": "The steps used the temperature at the end where the fluid enters. The result then depended on the number of steps, although the page promised a hundredth of a degree with 40 steps.",
+            "effect_on_results": "heat_duty, cooling_range and evaporation were too large by up to about 1 to 2 % at 40 steps and more with fewer steps (example of the report: 290.3 kW instead of 287.1 kW), the outlet temperature too low by up to about 0.1 K.",
+            "erratum": "E-0054",
+            "pr": 749,
+            "reported_by": "AI agent auditing the hosted service",
+        },
     ],
     "mechanical/N-9013": [
         {"version": "1.0.0", "date": "2026-12-26", "kind": "added", "summary": "First release."},
@@ -1350,6 +1413,16 @@ CATALOG_CHANGES = {
     ],
     "mechanical/N-9103": [
         {"version": "1.0.0", "date": "2026-12-26", "kind": "added", "summary": "First release."},
+        {
+            "version": "1.0.1",
+            "date": "2026-12-27",
+            "kind": "maintenance",
+            "summary": "The text explains how the settling coefficient acts.",
+            "reason": "It read as if that share left the water.",
+            "effect_on_results": "No number changes.",
+            "pr": 749,
+            "reported_by": "AI agent auditing the hosted service",
+        },
     ],
     "mechanical/N-9104": [
         {"version": "1.0.0", "date": "2026-12-26", "kind": "added", "summary": "First release."},
@@ -3625,6 +3698,16 @@ CATALOG_CHANGES = {
     ],
     "mechanical/H-3007": [
         {"version": "1.0.0", "date": "2026-12-25", "kind": "added", "summary": "First release."},
+        {
+            "version": "1.0.1",
+            "date": "2026-12-27",
+            "kind": "change",
+            "summary": "A warning says when the diameter is above the 0.6 m of the Indian equation.",
+            "reason": "The page used 0.6 m there and said so only in the formula.",
+            "effect_on_results": "No number changes.",
+            "pr": 749,
+            "reported_by": "AI agent auditing the hosted service",
+        },
     ],
     "mechanical/H-5001": [
         {"version": "1.0.0", "date": "2026-12-25", "kind": "added", "summary": "First release."},
@@ -3676,6 +3759,16 @@ CATALOG_CHANGES = {
     ],
     "mechanical/H-1009": [
         {"version": "1.0.0", "date": "2026-12-26", "kind": "added", "summary": "First release."},
+        {
+            "version": "1.0.1",
+            "date": "2026-12-27",
+            "kind": "maintenance",
+            "summary": "The link of the source goes to the right paper.",
+            "reason": "The old address now opens another report of the same laboratory.",
+            "effect_on_results": "No number changes.",
+            "pr": 749,
+            "reported_by": "AI agent auditing the hosted service",
+        },
     ],
     "mechanical/H-3303": [
         {"version": "1.0.0", "date": "2026-12-26", "kind": "added", "summary": "First release."},
@@ -19035,6 +19128,16 @@ CATALOG_CHANGES = {
     ],
     "mechanical/L-4302": [
         {"version": "1.0.0", "date": "2026-12-26", "kind": "added", "summary": "First release.", "pr": 673},
+        {
+            "version": "1.0.1",
+            "date": "2026-12-27",
+            "kind": "change",
+            "summary": "A warning says that the 2021 edition gives no shielding above 25 m.",
+            "reason": "A reader could take the lower wind speed for a tall building without knowing the limit of the current edition.",
+            "effect_on_results": "No number changes.",
+            "pr": 749,
+            "reported_by": "AI agent auditing the hosted service",
+        },
     ],
     "mechanical/L-4303": [
         {"version": "1.0.0", "date": "2026-12-22", "kind": "added", "summary": "First release.", "pr": 504},
@@ -19464,6 +19567,17 @@ CATALOG_CHANGES = {
     ],
     "mechanical/L-8301": [
         {"version": "1.0.0", "date": "2026-12-26", "kind": "added", "summary": "First release.", "pr": 673},
+        {
+            "version": "1.0.1",
+            "date": "2026-12-27",
+            "kind": "correction",
+            "summary": "The redundancy factor is 1 in seismic zones 0, 1 and 2.",
+            "reason": "Clause 1630.1.1 takes the factor as 1 there. The page used the formula in every zone.",
+            "effect_on_results": "redundancy_factor and design_shear for a zone factor of 0.2 or less, which were up to 50 % too high (on the safe side). The code also takes the factor as 1 for the drift; the page now says so.",
+            "erratum": "E-0057",
+            "pr": 749,
+            "reported_by": "AI agent auditing the hosted service",
+        },
     ],
     "mechanical/L-8302": [
         {"version": "1.0.0", "date": "2026-12-26", "kind": "added", "summary": "First release.", "pr": 673},

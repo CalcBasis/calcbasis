@@ -145,7 +145,7 @@ cases:
 - id: L-8301-V3
   title: Short period in zone 2B, essential building, with redundancy and drift
   kind: hand_calculation
-  source: 'UBC 1997 V = 2.5·0.28·1.25·11000/4.5; r_max = 0.4, A_B = 600 m² = 6458.3 ft²: ρ = 2 - 20/(0.4·80.36); Δ_M = 0.7·4.5·0.004.'
+  source: 'UBC 1997 V = 2.5·0.28·1.25·11000/4.5; r_max = 0.4, A_B = 600 m² = 6458.3 ft²: zone 2, so ρ = 1 (1630.1.1); Δ_M = 0.7·4.5·0.004.'
   inputs:
     ca: 0.28
     cv: 0.4
@@ -168,11 +168,11 @@ cases:
         unit: kN
         rel_tol: 2.0e-06
       redundancy_factor:
-        value: 1.37782961
+        value: 1
         unit: '1'
         rel_tol: 2.0e-06
       design_shear:
-        value: 2947.02443
+        value: 2138.88888
         unit: kN
         rel_tol: 2.0e-06
       inelastic_drift:
@@ -340,3 +340,44 @@ cases:
     - *id004
     ct: 0.03
   expect_error: invalid_value
+- id: L-8301-V6
+  title: Short period in zone 3, essential building, with redundancy and drift
+  kind: hand_calculation
+  source: 'UBC 1997 V = 2.5·0.28·1.25·11000/4.5; r_max = 0.4, A_B = 600 m² = 6458.3 ft²: ρ = 2 - 20/(0.4·80.36); Δ_M = 0.7·4.5·0.004.'
+  inputs:
+    ca: 0.28
+    cv: 0.4
+    zone_factor: 0.3
+    importance: 1.25
+    r: 4.5
+    floors: *id001
+    period: 0.2 s
+    largest_shear_ratio: 0.4
+    ground_floor_area: 600 m^2
+    elastic_drift: 0.004
+  expect:
+    warnings:
+    - edition
+    - period_not_checked
+    - storey_values
+    results:
+      base_shear:
+        value: 2138.88889
+        unit: kN
+        rel_tol: 2.0e-06
+      redundancy_factor:
+        value: 1.37782961
+        unit: '1'
+        rel_tol: 2.0e-06
+      design_shear:
+        value: 2947.02443
+        unit: kN
+        rel_tol: 2.0e-06
+      inelastic_drift:
+        value: 0.0126
+        unit: '1'
+        rel_tol: 2.0e-06
+      drift_ratio_limit:
+        value: 0.025
+        unit: '1'
+        rel_tol: 2.0e-06

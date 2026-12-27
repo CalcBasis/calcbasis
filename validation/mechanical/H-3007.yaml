@@ -208,3 +208,20 @@ cases:
     surface_temperature: 800 degC
     ambient_temperature: 20 degC
   expect_error: out_of_scope
+- id: H-3007-B2
+  title: Pipe larger than the Indian equation covers
+  kind: boundary
+  source: W·D = 3 m²/s is above 0.8, so h_GB = 4.53·3^0.805/1^0.195.
+  inputs:
+    diameter: 1000 mm
+    wind_speed: 3 m/s
+    surface_temperature: 40 degC
+    ambient_temperature: 20 degC
+  expect:
+    warnings:
+    - beyond_indian_equation
+    results:
+      coefficient_gb:
+        value: 10.9693479
+        unit: W/(m**2*K)
+        rel_tol: 1.0e-06

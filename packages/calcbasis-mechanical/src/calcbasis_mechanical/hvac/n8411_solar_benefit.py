@@ -56,7 +56,7 @@ register(
         name=(
             "Energy, money and carbon dioxide a solar heating system saves over its life (GB 50495, superseded edition)"
         ),
-        version="1.0.0",
+        version="1.0.1",
         summary=(
             "What a solar heating system saves after annex F of GB 50495: the energy it saves in a year from the "
             "area of its collectors, the sun that falls on them and its efficiency less the losses; the money "
@@ -222,11 +222,16 @@ register(
             Output("annual_saving_kwh", "Energy the system saves in a year, in kWh.", "kW*h", "ΔQ_k"),
             Output(
                 "payback",
-                "Years the saving takes to pay back what the solar part cost, without discounting.",
+                "Years the saving takes to pay back what the solar part cost, without discounting and without the upkeep, which lifetime_money does take off.",
                 "a",
                 "t_p",
             ),
-            Output("annual_money", "Money the system saves in the first year.", "1", "S_1"),
+            Output(
+                "annual_money",
+                "Money the saved fuel would have cost in the first year, before the upkeep of the system.",
+                "1",
+                "S_1",
+            ),
         ),
         formulas=(
             "ΔQ_save = A_c·J_T·(1 − η_c)·η_cd",

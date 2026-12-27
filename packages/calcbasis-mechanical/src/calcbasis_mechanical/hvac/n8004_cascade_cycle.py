@@ -52,7 +52,8 @@ def _formula(v, ctx):
     if abs(middle - best) > 10.0:
         ctx.warn(
             "far_from_best",
-            "The middle temperature is more than 10 K from the one that makes the work least.",
+            "The middle temperature is more than 10 K from the usual one, which gives both circuits the same reversible "
+            "coefficient of performance.",
         )
     if v["evaporating_temperature"] > -30.0:
         ctx.warn(
@@ -67,14 +68,13 @@ register(
     Calculation(
         id=CALC_ID,
         name="Cascade refrigeration cycle: two circuits joined by one heat exchanger",
-        version="1.0.0",
+        version="1.0.1",
         summary=(
             "Cascade refrigeration cycle, where a low stage circuit with its own refrigerant takes the cooling "
             "load and throws its heat into the evaporator of a high stage circuit that throws it to the air or "
             "the water: the heat that crosses the cascade heat exchanger, the work of each circuit, the "
-            "refrigerant each one carries and the coefficient of performance of the two together, with the middle "
-            "temperature that makes the work least when both circuits are taken as a fixed share of the "
-            "reversible cycle."
+            "refrigerant each one carries and the coefficient of performance of the two together, with the usual "
+            "middle temperature, which gives both circuits the same reversible coefficient of performance."
         ),
         keywords=(
             "cascade refrigeration",
@@ -120,7 +120,7 @@ register(
             ),
             Param(
                 "intermediate_temperature",
-                "Temperature the low stage condenses at in the cascade heat exchanger. Leave it out to use the temperature that makes the work least.",
+                "Temperature the low stage condenses at in the cascade heat exchanger. Leave it out to use the usual one, from the geometric mean.",
                 unit="degC",
                 symbol="t_m",
                 hard_min=-60.0,
@@ -189,7 +189,7 @@ register(
             Output("high_cop", "Coefficient of performance of the high stage.", "1", "COP_h"),
             Output(
                 "best_intermediate",
-                "Temperature the low stage should condense at to make the work least.",
+                "Usual temperature for the low stage to condense at: both circuits then have the same reversible coefficient of performance.",
                 "degC",
                 "t_b",
             ),
@@ -202,7 +202,7 @@ register(
             "COP_l = η_l·T_e/(T_m − T_e), COP_h = η_h·(T_m − Δt_c)/(T_c − T_m + Δt_c)",
             "P_l = Q_e/COP_l, Q_m = Q_e + P_l",
             "P_h = Q_m/COP_h, Q_c = Q_m + P_h",
-            "COP = Q_e/(P_l + P_h), least work at T_m = √(T_e·T_c) with the cascade difference added",
+            "COP = Q_e/(P_l + P_h), usual T_m = √(T_e·T_c) + Δt_c/2",
         ),
         assumptions=(
             (
@@ -229,8 +229,10 @@ register(
                 "falls below 0.4."
             ),
             (
-                "The best middle temperature of the geometric mean holds where both circuits reach the same share. "
-                "Where one circuit is much better than the other, the best temperature moves towards the worse one."
+                "The usual middle temperature is a rule of thumb that splits the lift evenly. It does not make the work of "
+                "this model least: with a fixed share for each circuit the work has no lowest point between the ends. "
+                "In a real plant the share falls as the lift grows, and that is what makes an even split good. Find "
+                "the best temperature with the data of the compressors at several lifts."
             ),
             (
                 "Which refrigerants may be paired is set by their triple point, their critical point and by what the "

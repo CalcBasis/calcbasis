@@ -4202,7 +4202,7 @@ HVAC = {
             r"COP_l = \eta_l \frac{T_e}{T_m - T_e}, \quad COP_h = \eta_h \frac{T_m - \Delta t_c}{T_c - T_m + \Delta t_c}",
             r"P_l = \frac{Q_e}{COP_l}, \quad Q_m = Q_e + P_l",
             r"P_h = \frac{Q_m}{COP_h}, \quad Q_c = Q_m + P_h",
-            r"COP = \frac{Q_e}{P_l + P_h}, \quad T_m \approx \sqrt{T_e T_c}",
+            r"COP = \frac{Q_e}{P_l + P_h}, \quad T_m = \sqrt{T_e T_c} + \frac{\Delta t_c}{2}",
         ],
     },
     "mechanical/N-8005": {

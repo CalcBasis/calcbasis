@@ -29,6 +29,11 @@ def _shielding(v, ctx):
     return 1.0, s
 
 
+def _tall(v, ctx, ms):
+    if ms < 1.0 and v["height"] > 25.0:
+        ctx.warn("shielding_of_a_tall_building", "The 2021 edition gives no shielding (M_s = 1) to a structure above 25 m. Leave the buildings upwind out to follow it.")  # fmt: skip
+
+
 def _hill(v, ctx):
     if v["hill_type"] == "none":
         return 1.0
@@ -54,6 +59,7 @@ def _hill(v, ctx):
 
 def _formula(v, ctx):
     ms, parameter = _shielding(v, ctx)
+    _tall(v, ctx, ms)
     mh = _hill(v, ctx)
     lee = v["lee_multiplier"]
     if v["high_site"] == "yes" and v["site_elevation"] > 500.0:
@@ -91,7 +97,7 @@ register(
     Calculation(
         id=CALC_ID,
         name="Site wind speed and wind pressure (AS/NZS 1170.2:2011)",
-        version="1.0.0",
+        version="1.0.1",
         summary="Site wind speed from the regional speed with the direction, terrain, shielding and topographic multipliers, and the design wind pressure, to the Australian and New Zealand standard AS/NZS 1170.2:2011.",
         keywords=(
             "AS/NZS 1170.2",
@@ -272,6 +278,7 @@ register(
             "The tables of regional speeds, direction multipliers, terrain multipliers and shape factors are not included.",
             "Find the largest speed within 45° of each face of the building.",
             "No shielding applies where the ground upwind rises or falls by more than 0.2.",
+            "The 2021 edition takes the shielding multiplier as 1 for structures above 25 m; the page warns there.",
         ),
         sources=(
             Source(
