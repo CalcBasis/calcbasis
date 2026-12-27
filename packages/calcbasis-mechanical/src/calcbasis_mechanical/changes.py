@@ -173,6 +173,15 @@ CATALOG_CHANGES = {
     ],
     "mechanical/Y-2105": [
         {"version": "1.0.0", "date": "2026-12-26", "kind": "added", "summary": "First release."},
+        {
+            "version": "1.0.1",
+            "date": "2026-12-27",
+            "kind": "maintenance",
+            "summary": "The text points to mechanical/Y-2110 for the bending of the tool.",
+            "reason": "It pointed to the milling time.",
+            "effect_on_results": "None.",
+            "reported_by": "AI agent auditing the hosted service",
+        },
     ],
     "mechanical/Y-2203": [
         {"version": "1.0.0", "date": "2026-12-26", "kind": "added", "summary": "First release.", "pr": 666},
@@ -203,6 +212,15 @@ CATALOG_CHANGES = {
     ],
     "mechanical/Y-6107": [
         {"version": "1.0.0", "date": "2026-12-26", "kind": "added", "summary": "First release."},
+        {
+            "version": "1.0.1",
+            "date": "2026-12-27",
+            "kind": "maintenance",
+            "summary": "The output energy says that it is the work of deformation.",
+            "reason": "It could be read as the energy of the drive, which is higher.",
+            "effect_on_results": "None.",
+            "reported_by": "AI agent auditing the hosted service",
+        },
     ],
     "mechanical/Y-7008": [
         {"version": "1.0.0", "date": "2026-12-26", "kind": "added", "summary": "First release.", "pr": 666},
@@ -220,6 +238,17 @@ CATALOG_CHANGES = {
     ],
     "mechanical/Y-8009": [
         {"version": "1.0.0", "date": "2026-12-26", "kind": "added", "summary": "First release.", "pr": 666},
+        {
+            "version": "1.0.1",
+            "date": "2026-12-27",
+            "kind": "correction",
+            "summary": "Steels 1095, 6150 and 52100 are tempered once.",
+            "reason": "A note below the table of the specification exempts them from the double temper that it asks for from 1517 MPa.",
+            "effect_on_results": "tempers only, for these three steels with a target_strength of 1517 MPa or more: 1 instead of 2. The time of each temper is unchanged.",
+            "erratum": "E-0034",
+            "pr": 714,
+            "reported_by": "AI agent auditing the hosted service",
+        },
     ],
     "mechanical/Y-8011": [
         {"version": "1.0.0", "date": "2026-12-26", "kind": "added", "summary": "First release.", "pr": 666},
@@ -2475,6 +2504,15 @@ CATALOG_CHANGES = {
     ],
     "mechanical/K-8212": [
         {"version": "1.0.0", "date": "2026-12-25", "kind": "added", "summary": "First release."},
+        {
+            "version": "1.0.1",
+            "date": "2026-12-27",
+            "kind": "maintenance",
+            "summary": "The formula for the bearing pressure of the foot pin shows the weaker of pin and chord steel.",
+            "reason": "The calculation always took the lower allowable stress, but the text showed the chord only.",
+            "effect_on_results": "None.",
+            "reported_by": "AI agent auditing the hosted service",
+        },
     ],
     "mechanical/K-3010": [
         {"version": "1.0.0", "date": "2026-12-25", "kind": "added", "summary": "First release."},
@@ -2499,6 +2537,15 @@ CATALOG_CHANGES = {
     ],
     "mechanical/K-6107": [
         {"version": "1.0.0", "date": "2026-12-25", "kind": "added", "summary": "First release."},
+        {
+            "version": "1.0.1",
+            "date": "2026-12-27",
+            "kind": "maintenance",
+            "summary": "An assumption says where the horizontal forces act.",
+            "reason": "The place of the force changes the axial force in the beam, and so its stress.",
+            "effect_on_results": "None.",
+            "reported_by": "AI agent auditing the hosted service",
+        },
     ],
     "mechanical/K-6113": [
         {"version": "1.0.0", "date": "2026-12-25", "kind": "added", "summary": "First release."},
@@ -2511,9 +2558,27 @@ CATALOG_CHANGES = {
     ],
     "mechanical/K-2314": [
         {"version": "1.0.0", "date": "2026-12-25", "kind": "added", "summary": "First release."},
+        {
+            "version": "1.0.1",
+            "date": "2026-12-27",
+            "kind": "maintenance",
+            "summary": "The formulas also show the stresses in the top flange between the webs.",
+            "reason": "Only the web was shown, so flange_utilization could not be followed.",
+            "effect_on_results": "None.",
+            "reported_by": "AI agent auditing the hosted service",
+        },
     ],
     "mechanical/K-3012": [
         {"version": "1.0.0", "date": "2026-12-25", "kind": "added", "summary": "First release."},
+        {
+            "version": "1.0.1",
+            "date": "2026-12-27",
+            "kind": "maintenance",
+            "summary": "The outputs say that the stresses belong to the governing section and the uses to all sections.",
+            "reason": "A local stress of 0 next to a use above 0 looked wrong.",
+            "effect_on_results": "None.",
+            "reported_by": "AI agent auditing the hosted service",
+        },
     ],
     "mechanical/K-3015": [
         {"version": "1.0.0", "date": "2026-12-25", "kind": "added", "summary": "First release."},
@@ -2523,6 +2588,15 @@ CATALOG_CHANGES = {
     ],
     "mechanical/K-4013": [
         {"version": "1.0.0", "date": "2026-12-25", "kind": "added", "summary": "First release."},
+        {
+            "version": "1.0.1",
+            "date": "2026-12-27",
+            "kind": "change",
+            "summary": "A warning says when buckling of the boom limits the load, not the strength of the chords.",
+            "reason": "Without side load, wind and lean the boom stays straight up to its buckling load. The page then returned that load, and only the chord force below its limit showed it.",
+            "effect_on_results": "None. New warning buckling_governs.",
+            "reported_by": "AI agent auditing the hosted service",
+        },
     ],
     "mechanical/K-5211": [
         {"version": "1.0.0", "date": "2026-12-25", "kind": "added", "summary": "First release."},
@@ -5712,6 +5786,16 @@ CATALOG_CHANGES = {
     ],
     "mechanical/K-6317": [
         {"version": "1.0.0", "date": "2026-12-25", "kind": "added", "summary": "First release.", "pr": 589},
+        {
+            "version": "1.0.1",
+            "date": "2026-12-27",
+            "kind": "maintenance",
+            "summary": "An assumption says that the chord force combines the largest axial force and the largest moment.",
+            "reason": "They act at different heights, so the value is a few percent above that of a single section.",
+            "effect_on_results": "None.",
+            "pr": 714,
+            "reported_by": "AI agent auditing the hosted service",
+        },
     ],
     "mechanical/K-7001": [
         {"version": "1.0.0", "date": "2026-12-23", "kind": "added", "summary": "First release.", "pr": 556},
@@ -6219,6 +6303,16 @@ CATALOG_CHANGES = {
     ],
     "mechanical/Q-6109": [
         {"version": "1.0.0", "date": "2026-12-24", "kind": "added", "summary": "First release.", "pr": 590},
+        {
+            "version": "1.0.1",
+            "date": "2026-12-27",
+            "kind": "maintenance",
+            "summary": "A limitation says what the flow leaves out.",
+            "reason": "The source also has an equation that takes off the area of a large duct.",
+            "effect_on_results": "None.",
+            "pr": 714,
+            "reported_by": "AI agent auditing the hosted service",
+        },
     ],
     "mechanical/Q-6110": [
         {"version": "1.0.0", "date": "2026-12-24", "kind": "added", "summary": "First release.", "pr": 590},
@@ -8123,6 +8217,16 @@ CATALOG_CHANGES = {
     ],
     "mechanical/Z-5312": [
         {"version": "1.0.0", "date": "2026-12-26", "kind": "added", "summary": "First release.", "pr": 645},
+        {
+            "version": "1.0.1",
+            "date": "2026-12-27",
+            "kind": "maintenance",
+            "summary": "The formulas show the greatest acceleration.",
+            "reason": "It was missing. The friction of the bearings is not in it, because the chain overcomes it and not the pallet.",
+            "effect_on_results": "None.",
+            "pr": 714,
+            "reported_by": "AI agent auditing the hosted service",
+        },
     ],
     "mechanical/Z-5401": [
         {"version": "1.0.0", "date": "2026-12-26", "kind": "added", "summary": "First release.", "pr": 637},
@@ -8255,6 +8359,16 @@ CATALOG_CHANGES = {
     ],
     "mechanical/Z-7103": [
         {"version": "1.0.0", "date": "2026-12-26", "kind": "added", "summary": "First release.", "pr": 645},
+        {
+            "version": "1.0.1",
+            "date": "2026-12-27",
+            "kind": "maintenance",
+            "summary": "The output cutting_depth says how the depth is measured.",
+            "reason": "It could be read as an upright depth.",
+            "effect_on_results": "None.",
+            "pr": 714,
+            "reported_by": "AI agent auditing the hosted service",
+        },
     ],
     "mechanical/Z-7105": [
         {"version": "1.0.0", "date": "2026-12-26", "kind": "added", "summary": "First release.", "pr": 637},
@@ -8276,6 +8390,16 @@ CATALOG_CHANGES = {
     ],
     "mechanical/Z-8004": [
         {"version": "1.0.0", "date": "2026-12-26", "kind": "added", "summary": "First release.", "pr": 637},
+        {
+            "version": "1.0.1",
+            "date": "2026-12-27",
+            "kind": "change",
+            "summary": "The mass flow of air is also given when the loading is the input.",
+            "reason": "It was left out although the density of the air was given.",
+            "effect_on_results": "air_mass_flow and loading_ratio appear for a given loading with air_density. No value changes.",
+            "pr": 714,
+            "reported_by": "AI agent auditing the hosted service",
+        },
     ],
     "mechanical/Z-8102": [
         {"version": "1.0.0", "date": "2026-12-26", "kind": "added", "summary": "First release.", "pr": 637},
@@ -9000,6 +9124,15 @@ CATALOG_CHANGES = {
     ],
     "mechanical/M-8201": [
         {"version": "1.0.0", "date": "2026-12-23", "kind": "added", "summary": "First release."},
+        {
+            "version": "1.0.1",
+            "date": "2026-12-27",
+            "kind": "maintenance",
+            "summary": "The links to IS 9975 work.",
+            "reason": "They led to a folder that does not hold the standard.",
+            "effect_on_results": "None.",
+            "reported_by": "AI agent auditing the hosted service",
+        },
     ],
     "mechanical/S-2003": [
         {"version": "1.0.0", "date": "2026-12-22", "kind": "added", "summary": "First release."},
@@ -19133,6 +19266,15 @@ CATALOG_CHANGES = {
     ],
     "mechanical/M-2013": [
         {"version": "1.0.0", "date": "2026-12-23", "kind": "added", "summary": "First release."},
+        {
+            "version": "1.0.1",
+            "date": "2026-12-27",
+            "kind": "maintenance",
+            "summary": "layer_strength says for which notches the hard layer can be checked.",
+            "reason": "Other notches were refused, but the input did not say so.",
+            "effect_on_results": "None.",
+            "reported_by": "AI agent auditing the hosted service",
+        },
     ],
     "mechanical/M-2017": [
         {"version": "1.0.0", "date": "2026-12-23", "kind": "added", "summary": "First release."},
@@ -19211,6 +19353,16 @@ CATALOG_CHANGES = {
     ],
     "mechanical/M-2306": [
         {"version": "1.0.0", "date": "2026-12-22", "kind": "added", "summary": "First release.", "pr": 499},
+        {
+            "version": "1.0.1",
+            "date": "2026-12-27",
+            "kind": "change",
+            "summary": "A warning says when the pin touches far from the pitch circle.",
+            "reason": "Without end_diameter the page cannot see where the flank ends, and a pin that is much too large gave a result without a word.",
+            "effect_on_results": "None. New warning far_from_pitch_circle if the pin touches more than one module above or below the pitch circle and end_diameter is not given.",
+            "pr": 714,
+            "reported_by": "AI agent auditing the hosted service",
+        },
     ],
     "mechanical/M-2307": [
         {"version": "1.0.0", "date": "2026-12-22", "kind": "added", "summary": "First release.", "pr": 488},
@@ -19520,6 +19672,17 @@ CATALOG_CHANGES = {
     ],
     "mechanical/M-4017": [
         {"version": "1.0.0", "date": "2026-12-22", "kind": "added", "summary": "First release.", "pr": 505},
+        {
+            "version": "1.0.1",
+            "date": "2026-12-27",
+            "kind": "correction",
+            "summary": "The crowning of high-speed precision gears is never less than 10 µm.",
+            "reason": "The annex reduces the values for these gears subject to the range of 10 to 25 or 40 µm. The page applied the lower limit before the reduction.",
+            "effect_on_results": "crowning, and end_relief of stiff or corrected gears, only for precision = high_speed_precision and a rule value below 15.4 µm: they were as low as 6.5 µm and are now 10 µm. The warning crowning_limited follows the final value.",
+            "erratum": "E-0035",
+            "pr": 714,
+            "reported_by": "AI agent auditing the hosted service",
+        },
     ],
     "mechanical/M-4018": [
         {"version": "1.0.0", "date": "2026-12-22", "kind": "added", "summary": "First release.", "pr": 471},
@@ -19739,6 +19902,16 @@ CATALOG_CHANGES = {
     ],
     "mechanical/M-5001": [
         {"version": "1.0.0", "date": "2026-12-22", "kind": "added", "summary": "First release.", "pr": 505},
+        {
+            "version": "1.0.1",
+            "date": "2026-12-27",
+            "kind": "maintenance",
+            "summary": "The link to IS 4454-1 works.",
+            "reason": "It led to a folder that does not hold the standard.",
+            "effect_on_results": "None.",
+            "pr": 714,
+            "reported_by": "AI agent auditing the hosted service",
+        },
     ],
     "mechanical/M-5004": [
         {"version": "1.0.0", "date": "2026-12-22", "kind": "added", "summary": "First release.", "pr": 505},
@@ -21711,6 +21884,16 @@ CATALOG_CHANGES = {
     ],
     "mechanical/Y-1103": [
         {"version": "1.0.0", "date": "2026-12-26", "kind": "added", "summary": "First release.", "pr": 631},
+        {
+            "version": "1.0.1",
+            "date": "2026-12-27",
+            "kind": "maintenance",
+            "summary": "A limitation says that the shear strength from the hardness is for ductile material.",
+            "reason": "The source has a smaller factor for brittle material.",
+            "effect_on_results": "None.",
+            "pr": 714,
+            "reported_by": "AI agent auditing the hosted service",
+        },
     ],
     "mechanical/Y-1105": [
         {"version": "1.0.0", "date": "2026-12-26", "kind": "added", "summary": "First release.", "pr": 650},
@@ -21735,6 +21918,16 @@ CATALOG_CHANGES = {
     ],
     "mechanical/Y-1207": [
         {"version": "1.0.0", "date": "2026-12-26", "kind": "added", "summary": "First release.", "pr": 644},
+        {
+            "version": "1.0.1",
+            "date": "2026-12-27",
+            "kind": "maintenance",
+            "summary": "The outputs say that the cutting energy is the energy at the cutting edge.",
+            "reason": "Base and cutting energy do not add up to the whole because of the losses of the drive.",
+            "effect_on_results": "None.",
+            "pr": 714,
+            "reported_by": "AI agent auditing the hosted service",
+        },
     ],
     "mechanical/Y-1301": [
         {"version": "1.0.0", "date": "2026-12-26", "kind": "added", "summary": "First release.", "pr": 650},
@@ -21753,6 +21946,16 @@ CATALOG_CHANGES = {
     ],
     "mechanical/Y-1307": [
         {"version": "1.0.0", "date": "2026-12-26", "kind": "added", "summary": "First release.", "pr": 650},
+        {
+            "version": "1.0.1",
+            "date": "2026-12-27",
+            "kind": "maintenance",
+            "summary": "The output remaining_life says that it is 0 once the limit was reached.",
+            "reason": "The 0 was not explained.",
+            "effect_on_results": "None.",
+            "pr": 714,
+            "reported_by": "AI agent auditing the hosted service",
+        },
     ],
     "mechanical/Y-1308": [
         {"version": "1.0.0", "date": "2026-12-26", "kind": "added", "summary": "First release.", "pr": 644},
@@ -21777,6 +21980,16 @@ CATALOG_CHANGES = {
     ],
     "mechanical/Y-2002": [
         {"version": "1.0.0", "date": "2026-12-26", "kind": "added", "summary": "First release.", "pr": 631},
+        {
+            "version": "1.0.1",
+            "date": "2026-12-27",
+            "kind": "maintenance",
+            "summary": "The input control says which diameter sets the constant spindle speed.",
+            "reason": "In a bore it is the last pass, not the first.",
+            "effect_on_results": "None.",
+            "pr": 714,
+            "reported_by": "AI agent auditing the hosted service",
+        },
     ],
     "mechanical/Y-2003": [
         {"version": "1.0.0", "date": "2026-12-26", "kind": "added", "summary": "First release.", "pr": 631},
@@ -21891,6 +22104,16 @@ CATALOG_CHANGES = {
     ],
     "mechanical/Y-2403": [
         {"version": "1.0.0", "date": "2026-12-26", "kind": "added", "summary": "First release.", "pr": 650},
+        {
+            "version": "1.0.1",
+            "date": "2026-12-27",
+            "kind": "maintenance",
+            "summary": "The text points to mechanical/Y-2402 for the gullet.",
+            "reason": "It pointed to the time for shaping.",
+            "effect_on_results": "None.",
+            "pr": 714,
+            "reported_by": "AI agent auditing the hosted service",
+        },
     ],
     "mechanical/Y-2404": [
         {"version": "1.0.0", "date": "2026-12-26", "kind": "added", "summary": "First release.", "pr": 650},
@@ -22032,6 +22255,16 @@ CATALOG_CHANGES = {
     ],
     "mechanical/Y-4005": [
         {"version": "1.0.0", "date": "2026-12-26", "kind": "added", "summary": "First release.", "pr": 644},
+        {
+            "version": "1.0.1",
+            "date": "2026-12-27",
+            "kind": "change",
+            "summary": "A warning says when faster_speed lies above the highest speed of the machine.",
+            "reason": "The value could be taken for a speed that the machine reaches.",
+            "effect_on_results": "None. New warning above_highest_speed.",
+            "pr": 714,
+            "reported_by": "AI agent auditing the hosted service",
+        },
     ],
     "mechanical/Y-4007": [
         {"version": "1.0.0", "date": "2026-12-26", "kind": "added", "summary": "First release.", "pr": 650},
@@ -22476,6 +22709,17 @@ CATALOG_CHANGES = {
     ],
     "mechanical/Y-8007": [
         {"version": "1.0.0", "date": "2026-12-26", "kind": "added", "summary": "First release.", "pr": 650},
+        {
+            "version": "1.0.1",
+            "date": "2026-12-27",
+            "kind": "correction",
+            "summary": "The hardness of the martensite follows the root of the carbon content.",
+            "reason": "The equation of the paper has the square root of the carbon content. The page left the root out.",
+            "effect_on_results": "quenched_hardness and hardness were too low: by 37 % at 0.2 %, 27 % at 0.4 % and 18 % at 0.6 % carbon. A temperature for a wanted hardness was too low as well, or the hardness was refused as too high. The share of the hardness that is kept is unchanged.",
+            "erratum": "E-0033",
+            "pr": 714,
+            "reported_by": "AI agent auditing the hosted service",
+        },
     ],
     "mechanical/Y-8008": [
         {"version": "1.0.0", "date": "2026-12-26", "kind": "added", "summary": "First release.", "pr": 644},

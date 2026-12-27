@@ -29,16 +29,17 @@ def _formula(v, ctx):
     factor = 0.65 if v["precision"] == "high_speed_precision" else 1.0
     raw = 0.5 * (bend + slope)
     top = 25.0 if stiff else 40.0
-    crown = min(max(raw, 10.0), top)
-    if crown != raw:
-        ctx.warn("crowning_limited", f"The rule gives {raw:.3g} µm. It was set to the limit of 10 or {top:g} µm.")
+    rule = factor * min(raw, top)
+    crown = max(rule, 10.0)
+    if raw > top or rule < 10.0:
+        ctx.warn("crowning_limited", f"The rule gives {factor * raw:.3g} µm. It was limited to {crown:.3g} µm.")
     if stiff:
         relief = crown
     else:
-        relief = bend + 1.5 * slope
+        relief = factor * (bend + 1.5 * slope)
         if v["hardening"] == "surface_hardened":
             relief *= 0.5
-    out = {"crowning": factor * crown, "end_relief": factor * relief, "crowning_rule": raw}
+    out = {"crowning": crown, "end_relief": relief, "crowning_rule": raw}
     if v["duty"] == "constant_load_fast":
         out["relief_width"] = min(0.1 * width, v["normal_module"])
     else:
@@ -58,7 +59,7 @@ register(
     Calculation(
         id=CALC_ID,
         name="Gear crowning and end relief (ISO 9083 guide values)",
-        version="1.0.0",
+        version="1.0.1",
         summary="How much to crown the teeth of a gear, or how much to relieve their ends and over which width, so that bending and helix "
         "errors do not load one end of the tooth, by the guide values of ISO 9083.",
         keywords=(
@@ -121,11 +122,11 @@ register(
             Output("crowning_rule", "Crowning before the limits.", "um", "C_0", intermediate=True),
         ),
         formulas=(
-            "C_0 = 0.5·(f_sh + f_Hβ), 10 ≤ C_β ≤ 40 µm",
-            "stiff: C_0 = 0.5·f_Hβ, 10 ≤ C_β ≤ 25 µm",
-            "C_I = f_sh + 1.5·f_Hβ through hardened, half of it surface hardened",
+            "C_0 = 0.5·(f_sh + f_Hβ), C_β = max(k·min(C_0, 40 µm), 10 µm)",
+            "stiff: C_0 = 0.5·f_Hβ, C_β = max(k·min(C_0, 25 µm), 10 µm)",
+            "C_I = k·(f_sh + 1.5·f_Hβ) through hardened, half of it surface hardened",
             "stiff: C_I = C_β",
-            "high-speed precision gears: C_β and C_I times 0.65",
+            "k = 0.65 for high-speed precision gears, otherwise 1",
             "constant load and fast: b_I = min(0.1·b, m_n); else b_I = 0.2·b; b_red = b − 2·b_I",
             "δ = F_m/(b·c_γ), usual: C = 3·δ to 4·δ, b_red2 = 0.75·b",
             "precise: C = 2·δ to 3·δ, b_red2 = 0.85·b",

@@ -57,7 +57,7 @@ register(
     Calculation(
         id=CALC_ID,
         name="Driven roller conveyor for pallets: force, chain pull and power",
-        version="1.0.0",
+        version="1.0.1",
         summary="Force to move and to start pallets on driven rollers, load of one roller, pull of the first chain with loops from roller to roller or with one long chain, and the motor power.",
         keywords=(
             "pallet conveyor",
@@ -192,6 +192,7 @@ register(
             "F_a = F_r + (n_L·m + n_R·m_R)·a, T_R = F_a·D/(2000·n_R)",
             "F_K = 2000·T_R/d_K·Σ_(i=1..n_R) η_K^(−i)",
             "P = F_r·v/(1000·η·η_m), η_m = n_R/Σ η_K^(−i)",
+            "a_max = g·(μ_s − 2·f/D)",
         ),
         assumptions=(
             "The torque is spread evenly over all driven rollers, and the motor drives the first of them.",

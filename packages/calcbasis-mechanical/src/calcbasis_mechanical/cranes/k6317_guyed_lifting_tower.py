@@ -78,7 +78,7 @@ register(
     Calculation(
         id=CALC_ID,
         name="Guyed tower for heavy lifting with jacks",
-        version="1.0.0",
+        version="1.0.1",
         summary="Guy forces, movement at the top, base force and buckling of a lifting tower that is hinged at its foot and held by guys, with lean, wind and the push of the load.",
         keywords=(
             "strand jack lifting tower guy force",
@@ -192,6 +192,7 @@ register(
             "The guys act as straight springs. Their sag is left out.",
             "The load follows the movement of the top and stays vertical. The change of the guy angle by this movement is left out.",
             "Wind and push act in the plane of the guys.",
+            "The chord force takes the axial force at the foot together with the largest moment further up, which is a little on the safe side.",
         ),
         limitations=(
             "A slack or long guy sags and is softer at first. Give it enough pretension.",

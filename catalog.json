@@ -857266,8 +857266,18 @@
       "group": "crane-girders",
       "slug": "k-2314-web-panels-span",
       "guidance": "Use this to place cross stiffeners and long stiffeners on the webs of a crane box girder. If the panels at midspan fail, a long stiffener near the top helps more than closer diaphragms. If the end panels fail, use closer stiffeners or a thicker web there. It is part of the hosted service.",
-      "updated": "2026-12-25",
+      "updated": "2026-12-27",
       "changes": [
+        {
+          "version": "1.0.1",
+          "date": "2026-12-27",
+          "kind": "maintenance",
+          "summary": "The formulas also show the stresses in the top flange between the webs.",
+          "reason": "Only the web was shown, so flange_utilization could not be followed.",
+          "effect_on_results": "None.",
+          "reported_by": "AI agent auditing the hosted service",
+          "references": []
+        },
         {
           "version": "1.0.0",
           "date": "2026-12-25",
@@ -861654,8 +861664,18 @@
       "group": "crane-girders",
       "slug": "k-3012-box-girder-sections",
       "guidance": "Use this for the strength check of a welded box girder. Enter one row for midspan, one for each place where a plate gets thinner and one near the support, where shear is largest. Rows with a large reserve show where thinner plates are enough. It is part of the hosted service.",
-      "updated": "2026-12-25",
+      "updated": "2026-12-27",
       "changes": [
+        {
+          "version": "1.0.1",
+          "date": "2026-12-27",
+          "kind": "maintenance",
+          "summary": "The outputs say that the stresses belong to the governing section and the uses to all sections.",
+          "reason": "A local stress of 0 next to a use above 0 looked wrong.",
+          "effect_on_results": "None.",
+          "reported_by": "AI agent auditing the hosted service",
+          "references": []
+        },
         {
           "version": "1.0.0",
           "date": "2026-12-25",
@@ -872647,8 +872667,18 @@
       "group": "crane-booms",
       "slug": "k-4013-boom-strength-load",
       "guidance": "Use this to see which part of a load chart comes from the strength of the boom, and how much side load, wind and lean take away. If the axial part is small, bending to the side governs, and a wider boom helps more than stronger chords. It is part of the hosted service.",
-      "updated": "2026-12-25",
+      "updated": "2026-12-27",
       "changes": [
+        {
+          "version": "1.0.1",
+          "date": "2026-12-27",
+          "kind": "change",
+          "summary": "A warning says when buckling of the boom limits the load, not the strength of the chords.",
+          "reason": "Without side load, wind and lean the boom stays straight up to its buckling load. The page then returned that load, and only the chord force below its limit showed it.",
+          "effect_on_results": "None. New warning buckling_governs.",
+          "reported_by": "AI agent auditing the hosted service",
+          "references": []
+        },
         {
           "version": "1.0.0",
           "date": "2026-12-25",
@@ -893839,8 +893869,18 @@
       "group": "crane-stability",
       "slug": "k-6107-quay-portal-sway",
       "guidance": "Use this for the frame of a quay crane along the rail, for wind along the quay, for braking of the travel drive or to compare the sway stiffness of two designs. A higher portal beam lets taller trucks pass but makes the crane softer. The upper legs often govern. It is part of the hosted service.",
-      "updated": "2026-12-25",
+      "updated": "2026-12-27",
       "changes": [
+        {
+          "version": "1.0.1",
+          "date": "2026-12-27",
+          "kind": "maintenance",
+          "summary": "An assumption says where the horizontal forces act.",
+          "reason": "The place of the force changes the axial force in the beam, and so its stress.",
+          "effect_on_results": "None.",
+          "reported_by": "AI agent auditing the hosted service",
+          "references": []
+        },
         {
           "version": "1.0.0",
           "date": "2026-12-25",
@@ -900253,7 +900293,7 @@
     {
       "id": "mechanical/K-6317",
       "name": "Guyed tower for heavy lifting with jacks",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "tier": "open",
       "availability": "available",
       "summary": "Guy forces, movement at the top, base force and buckling of a lifting tower that is hinged at its foot and held by guys, with lean, wind and the push of the load.",
@@ -900722,7 +900762,8 @@
         "The tower turns freely at its foot, so the guys alone hold it upright.",
         "The guys act as straight springs. Their sag is left out.",
         "The load follows the movement of the top and stays vertical. The change of the guy angle by this movement is left out.",
-        "Wind and push act in the plane of the guys."
+        "Wind and push act in the plane of the guys.",
+        "The chord force takes the axial force at the foot together with the largest moment further up, which is a little on the safe side."
       ],
       "limitations": [
         "A slack or long guy sags and is softer at first. Give it enough pretension.",
@@ -900746,7 +900787,7 @@
         "mechanical/K-6307"
       ],
       "available_versions": [
-        "1.0.0"
+        "1.0.1"
       ],
       "verification": {
         "cases": 5,
@@ -900773,8 +900814,24 @@
       "group": "crane-booms",
       "slug": "k-6317-guyed-lifting-tower",
       "guidance": "Use this for a tower that carries jacks for a heavy lift and stands on a hinged foot. Only the guys hold it upright, so their stiffness matters as much as their strength. Raise the pretension until the guys on the lee side stay tight in the worst wind. Remember that the guys also press the tower down. Give the pull and the uplift of the anchors to the engineer of the foundation.",
-      "updated": "2026-12-25",
+      "updated": "2026-12-27",
       "changes": [
+        {
+          "version": "1.0.1",
+          "date": "2026-12-27",
+          "kind": "maintenance",
+          "summary": "An assumption says that the chord force combines the largest axial force and the largest moment.",
+          "reason": "They act at different heights, so the value is a few percent above that of a single section.",
+          "effect_on_results": "None.",
+          "reported_by": "AI agent auditing the hosted service",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 714,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/714"
+            }
+          ]
+        },
         {
           "version": "1.0.0",
           "date": "2026-12-25",
@@ -913419,8 +913476,18 @@
       "group": "crane-booms",
       "slug": "k-8212-luffing-boom-report",
       "guidance": "Use this as the last step of a boom design or for a quick review of a boom that exists. It runs all checks with one set of inputs and names those that fail. Run it for the longest radius, for the steepest boom and with wind. It is part of the hosted service.",
-      "updated": "2026-12-25",
+      "updated": "2026-12-27",
       "changes": [
+        {
+          "version": "1.0.1",
+          "date": "2026-12-27",
+          "kind": "maintenance",
+          "summary": "The formula for the bearing pressure of the foot pin shows the weaker of pin and chord steel.",
+          "reason": "The calculation always took the lower allowable stress, but the text showed the chord only.",
+          "effect_on_results": "None.",
+          "reported_by": "AI agent auditing the hosted service",
+          "references": []
+        },
         {
           "version": "1.0.0",
           "date": "2026-12-25",
@@ -1006466,8 +1006533,18 @@
       "group": "shafts",
       "slug": "m-2013-din-743-yield",
       "guidance": "Use this for the highest load of a shaft, starts and shocks included. Check fatigue with mechanical/M-2012. It is part of the hosted service.",
-      "updated": "2026-12-23",
+      "updated": "2026-12-27",
       "changes": [
+        {
+          "version": "1.0.1",
+          "date": "2026-12-27",
+          "kind": "maintenance",
+          "summary": "layer_strength says for which notches the hard layer can be checked.",
+          "reason": "Other notches were refused, but the input did not say so.",
+          "effect_on_results": "None.",
+          "reported_by": "AI agent auditing the hosted service",
+          "references": []
+        },
         {
           "version": "1.0.0",
           "date": "2026-12-23",
@@ -1014127,7 +1014204,7 @@
     {
       "id": "mechanical/M-2306",
       "name": "Involute spline measurement over pins",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "tier": "open",
       "availability": "available",
       "summary": "Size over two pins of a splined shaft or between two pins of a splined hub, from the tooth thickness or space width and back.",
@@ -1014359,12 +1014436,12 @@
         "mechanical/M-4101"
       ],
       "available_versions": [
-        "1.0.0"
+        "1.0.1"
       ],
       "verification": {
-        "cases": 8,
+        "cases": 9,
         "by_kind": {
-          "boundary": 1,
+          "boundary": 2,
           "hand_calculation": 5,
           "reject": 2
         },
@@ -1014389,8 +1014466,24 @@
       "group": "shafts",
       "slug": "m-2306-spline-over-pins",
       "guidance": "Use this to check the teeth of a splined shaft or hub in the workshop with two pins and a micrometer. Put the pins in opposite spaces; with an odd number of teeth they stand a little aside, which the formula covers. The pin should touch near the middle of the flank and stand out beyond the teeth. One hundredth in thickness changes the reading by more than that.",
-      "updated": "2026-12-22",
+      "updated": "2026-12-27",
       "changes": [
+        {
+          "version": "1.0.1",
+          "date": "2026-12-27",
+          "kind": "change",
+          "summary": "A warning says when the pin touches far from the pitch circle.",
+          "reason": "Without end_diameter the page cannot see where the flank ends, and a pin that is much too large gave a result without a word.",
+          "effect_on_results": "None. New warning far_from_pitch_circle if the pin touches more than one module above or below the pitch circle and end_diameter is not given.",
+          "reported_by": "AI agent auditing the hosted service",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 714,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/714"
+            }
+          ]
+        },
         {
           "version": "1.0.0",
           "date": "2026-12-22",
@@ -1047729,7 +1047822,7 @@
     {
       "id": "mechanical/M-4017",
       "name": "Gear crowning and end relief (ISO 9083 guide values)",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "tier": "open",
       "availability": "available",
       "summary": "How much to crown the teeth of a gear, or how much to relieve their ends and over which width, so that bending and helix errors do not load one end of the tooth, by the guide values of ISO 9083.",
@@ -1047941,24 +1048034,24 @@
       ],
       "formulas": [
         {
-          "text": "C_0 = 0.5·(f_sh + f_Hβ), 10 ≤ C_β ≤ 40 µm",
-          "latex": "C_0 = 0.5 (f_{sh} + f_{H\\beta}), \\; 10 \\le C_{\\beta} \\le 40 \\; \\mu \\text{m}"
+          "text": "C_0 = 0.5·(f_sh + f_Hβ), C_β = max(k·min(C_0, 40 µm), 10 µm)",
+          "latex": "C_0 = 0.5 (f_{sh} + f_{H\\beta}), \\; C_{\\beta} = \\max(k \\min(C_0, 40 \\; \\mu \\text{m}), 10 \\; \\mu \\text{m})"
         },
         {
-          "text": "stiff: C_0 = 0.5·f_Hβ, 10 ≤ C_β ≤ 25 µm",
-          "latex": "\\text{stiff: } C_0 = 0.5 f_{H\\beta}, \\; 10 \\le C_{\\beta} \\le 25 \\; \\mu \\text{m}"
+          "text": "stiff: C_0 = 0.5·f_Hβ, C_β = max(k·min(C_0, 25 µm), 10 µm)",
+          "latex": "\\text{stiff: } C_0 = 0.5 f_{H\\beta}, \\; C_{\\beta} = \\max(k \\min(C_0, 25 \\; \\mu \\text{m}), 10 \\; \\mu \\text{m})"
         },
         {
-          "text": "C_I = f_sh + 1.5·f_Hβ through hardened, half of it surface hardened",
-          "latex": "C_I = f_{sh} + 1.5 f_{H\\beta} \\text{ through hardened, half of it surface hardened}"
+          "text": "C_I = k·(f_sh + 1.5·f_Hβ) through hardened, half of it surface hardened",
+          "latex": "C_I = k (f_{sh} + 1.5 f_{H\\beta}) \\text{ through hardened, half of it surface hardened}"
         },
         {
           "text": "stiff: C_I = C_β",
           "latex": "\\text{stiff: } C_I = C_{\\beta}"
         },
         {
-          "text": "high-speed precision gears: C_β and C_I times 0.65",
-          "latex": "\\text{high-speed precision gears: } C_{\\beta} \\text{ and } C_I \\text{ times } 0.65"
+          "text": "k = 0.65 for high-speed precision gears, otherwise 1",
+          "latex": "k = 0.65 \\text{ for high-speed precision gears, otherwise } 1"
         },
         {
           "text": "constant load and fast: b_I = min(0.1·b, m_n); else b_I = 0.2·b; b_red = b − 2·b_I",
@@ -1048001,7 +1048094,7 @@
         "mechanical/M-4306"
       ],
       "available_versions": [
-        "1.0.0"
+        "1.0.1"
       ],
       "verification": {
         "cases": 8,
@@ -1048033,8 +1048126,25 @@
       "group": "cylindrical-gears",
       "slug": "m-4017-gear-crowning",
       "guidance": "Use this to choose how much to take off the teeth so that they do not carry on their ends. Shafts bend and teeth are never quite straight, so the load wanders to one end. A slightly barrel-shaped tooth, or thinner ends, keeps it in the middle. These are guide values for gears of ordinary size. Too much relief makes the remaining width carry too much.",
-      "updated": "2026-12-22",
+      "updated": "2026-12-27",
       "changes": [
+        {
+          "version": "1.0.1",
+          "date": "2026-12-27",
+          "kind": "correction",
+          "summary": "The crowning of high-speed precision gears is never less than 10 µm.",
+          "reason": "The annex reduces the values for these gears subject to the range of 10 to 25 or 40 µm. The page applied the lower limit before the reduction.",
+          "effect_on_results": "crowning, and end_relief of stiff or corrected gears, only for precision = high_speed_precision and a rule value below 15.4 µm: they were as low as 6.5 µm and are now 10 µm. The warning crowning_limited follows the final value.",
+          "erratum": "E-0035",
+          "reported_by": "AI agent auditing the hosted service",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 714,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/714"
+            }
+          ]
+        },
         {
           "version": "1.0.0",
           "date": "2026-12-22",
@@ -1070385,7 +1070495,7 @@
     {
       "id": "mechanical/M-5001",
       "name": "Strength of cold drawn spring steel wire",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "tier": "open",
       "availability": "available",
       "summary": "Lowest and highest tensile strength of patented cold drawn spring wire of the grades SL, SM, DM, SH and DH (IS 4454-1, EN 10270-1) from the wire diameter.",
@@ -1070493,7 +1070603,7 @@
           "license_status": "cite_only",
           "publisher": "Bureau of Indian Standards, 2001 (based on prEN 10270-1)",
           "section": "notes to the table of mechanical properties",
-          "url": "https://law.resource.org/pub/in/bis/S13/is.4454.1.2001.pdf",
+          "url": "https://law.resource.org/pub/in/bis/S10/is.4454.1.2001.pdf",
           "note": "Read for the equations of the lowest and highest strength of each grade. They were compared with the printed table, which is not reproduced: the differences stay below 12 MPa, and near 20 MPa for grade DM below 0.2 mm."
         }
       ],
@@ -1070502,7 +1070612,7 @@
         "mechanical/M-5101"
       ],
       "available_versions": [
-        "1.0.0"
+        "1.0.1"
       ],
       "verification": {
         "cases": 10,
@@ -1070533,8 +1070643,24 @@
       "group": "springs",
       "slug": "m-5001-spring-wire-strength",
       "guidance": "Use this to look up the strength of ordinary spring wire without the table. Thin wire is stronger than thick wire of the same grade, because it was drawn further. Take S grades for springs that rest most of the time and D grades for springs that work all day. The lowest strength is the one to design with.",
-      "updated": "2026-12-22",
+      "updated": "2026-12-27",
       "changes": [
+        {
+          "version": "1.0.1",
+          "date": "2026-12-27",
+          "kind": "maintenance",
+          "summary": "The link to IS 4454-1 works.",
+          "reason": "It led to a folder that does not hold the standard.",
+          "effect_on_results": "None.",
+          "reported_by": "AI agent auditing the hosted service",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 714,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/714"
+            }
+          ]
+        },
         {
           "version": "1.0.0",
           "date": "2026-12-22",
@@ -1123480,8 +1123606,18 @@
       "group": "seals",
       "slug": "m-8201-o-ring-size-groove",
       "guidance": "Use this to find an O-ring for a bore or a rod and to draw its groove. Take the thickest ring that fits, unless the space is short. If no ring fits, change the diameter by a millimetre or two, that is cheaper than a special ring. Check hot or swelling media with mechanical/M-8204. It is part of the hosted service.",
-      "updated": "2026-12-23",
+      "updated": "2026-12-27",
       "changes": [
+        {
+          "version": "1.0.1",
+          "date": "2026-12-27",
+          "kind": "maintenance",
+          "summary": "The links to IS 9975 work.",
+          "reason": "They led to a folder that does not hold the standard.",
+          "effect_on_results": "None.",
+          "reported_by": "AI agent auditing the hosted service",
+          "references": []
+        },
         {
           "version": "1.0.0",
           "date": "2026-12-23",
@@ -1305919,7 +1306055,7 @@
     {
       "id": "mechanical/Q-6109",
       "name": "Air flow and entry loss of an exhaust hood",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "tier": "open",
       "availability": "available",
       "summary": "Air flow that a hood needs to capture dust or fumes at a distance from its opening, for plain and flanged openings, slots, canopies and booths, with the static pressure in the duct behind it.",
@@ -1306133,6 +1306269,7 @@
         "Loss factors hold for round ducts and a taper of 45 degrees."
       ],
       "limitations": [
+        "The surface around the source counts in full. A large duct takes a part of it away, so the flow is then a little too high, which is safe.",
         "Hot sources drive their own plume, which can carry more air than the hood takes here.",
         "Cross drafts, moving parts and toxic substances need more flow; follow the rules for the workplace."
       ],
@@ -1306154,7 +1306291,7 @@
         "mechanical/Q-6105"
       ],
       "available_versions": [
-        "1.0.0"
+        "1.0.1"
       ],
       "verification": {
         "cases": 9,
@@ -1306185,8 +1306322,24 @@
       "group": "fans-ducts",
       "slug": "q-6109-exhaust-hood-air-flow",
       "guidance": "The source manual lists as design velocities 0.25 to 0.5 m/s for degreasing tanks, 0.5 to 1 m/s for spray booths, 1 to 2.5 m/s for canopies and 2.5 to 10 m/s for grinding. The flow grows with the square of the distance, so move the opening closer before you pick a larger fan. Then size the duct with mechanical/Q-6110.",
-      "updated": "2026-12-24",
+      "updated": "2026-12-27",
       "changes": [
+        {
+          "version": "1.0.1",
+          "date": "2026-12-27",
+          "kind": "maintenance",
+          "summary": "A limitation says what the flow leaves out.",
+          "reason": "The source also has an equation that takes off the area of a large duct.",
+          "effect_on_results": "None.",
+          "reported_by": "AI agent auditing the hosted service",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 714,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/714"
+            }
+          ]
+        },
         {
           "version": "1.0.0",
           "date": "2026-12-24",
@@ -1752487,7 +1752640,7 @@
     {
       "id": "mechanical/Y-1103",
       "name": "Cutting force estimated from the shear strength of the material",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "tier": "open",
       "availability": "available",
       "summary": "Cutting, feed and passive force of a cut from the shear strength or Brinell hardness of the material, with the shear angle after Merchant or Lee and Shaffer from the friction coefficient or from the chip thickness.",
@@ -1752719,7 +1752872,8 @@
       ],
       "limitations": [
         "This is an estimate: both relations miss measured shear angles by several degrees. Use tabled specific cutting forces when there are any.",
-        "The source links the relation of Merchant to brittle or half ductile material and that of Lee and Shaffer to ductile material."
+        "The source links the relation of Merchant to brittle or half ductile material and that of Lee and Shaffer to ductile material.",
+        "The shear strength from the Brinell hardness is for ductile material. For brittle material such as grey cast iron give shear_strength."
       ],
       "applicability_checks": [],
       "sources": [
@@ -1752746,7 +1752900,7 @@
         "mechanical/Y-2001"
       ],
       "available_versions": [
-        "1.0.0"
+        "1.0.1"
       ],
       "verification": {
         "cases": 6,
@@ -1752779,8 +1752933,24 @@
       "group": "cutting-basics",
       "slug": "y-1103-cutting-force-shear-strength",
       "guidance": "Use this for a material without tabled cutting forces, or to see how rake angle and friction act on the force. With tabled values use mechanical/Y-1201, which is more reliable.",
-      "updated": "2026-12-26",
+      "updated": "2026-12-27",
       "changes": [
+        {
+          "version": "1.0.1",
+          "date": "2026-12-27",
+          "kind": "maintenance",
+          "summary": "A limitation says that the shear strength from the hardness is for ductile material.",
+          "reason": "The source has a smaller factor for brittle material.",
+          "effect_on_results": "None.",
+          "reported_by": "AI agent auditing the hosted service",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 714,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/714"
+            }
+          ]
+        },
         {
           "version": "1.0.0",
           "date": "2026-12-26",
@@ -1754537,7 +1754707,7 @@
     {
       "id": "mechanical/Y-1207",
       "name": "Electricity use of machining per part",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "tier": "open",
       "availability": "available",
       "summary": "Energy per part from base power, cutting power, drive efficiency and the times of a cycle, with the energy per volume removed, the share that really cuts, and the cost.",
@@ -1754673,7 +1754843,7 @@
         },
         {
           "name": "cutting_energy",
-          "description": "Energy of the cut itself per part.",
+          "description": "Energy of the cut itself per part, at the cutting edge.",
           "unit": "kW*hour",
           "symbol": "E_c",
           "symbol_latex": "E_c"
@@ -1754687,7 +1754857,7 @@
         },
         {
           "name": "cutting_share",
-          "description": "Cutting energy over all.",
+          "description": "Energy at the cutting edge over all. The losses of the drive are not part of it.",
           "unit": "percent",
           "symbol": "q",
           "symbol_latex": "q"
@@ -1754760,7 +1754930,7 @@
         "mechanical/Y-9103"
       ],
       "available_versions": [
-        "1.0.0"
+        "1.0.1"
       ],
       "verification": {
         "cases": 4,
@@ -1754790,8 +1754960,24 @@
       "group": "cutting-basics",
       "slug": "y-1207-machining-energy-per-part",
       "guidance": "Use this to see where the electricity goes. On many machines the base load needs more than the cut, so a shorter cycle saves more than a lower cutting force.",
-      "updated": "2026-12-26",
+      "updated": "2026-12-27",
       "changes": [
+        {
+          "version": "1.0.1",
+          "date": "2026-12-27",
+          "kind": "maintenance",
+          "summary": "The outputs say that the cutting energy is the energy at the cutting edge.",
+          "reason": "Base and cutting energy do not add up to the whole because of the losses of the drive.",
+          "effect_on_results": "None.",
+          "reported_by": "AI agent auditing the hosted service",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 714,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/714"
+            }
+          ]
+        },
         {
           "version": "1.0.0",
           "date": "2026-12-26",
@@ -1756092,7 +1756278,7 @@
     {
       "id": "mechanical/Y-1307",
       "name": "Tool life from flank wear readings",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "tier": "open",
       "availability": "available",
       "summary": "Time at which the flank wear of a tool reaches the limit, read between measured points or extended from the last two, with the wear rate and the number of parts per edge.",
@@ -1756187,7 +1756373,7 @@
         },
         {
           "name": "remaining_life",
-          "description": "Time left after the last reading.",
+          "description": "Time left after the last reading, 0 if the limit was reached before it.",
           "unit": "min",
           "symbol": "T_r",
           "symbol_latex": "T_r"
@@ -1756235,7 +1756421,7 @@
         "mechanical/Y-1404"
       ],
       "available_versions": [
-        "1.0.0"
+        "1.0.1"
       ],
       "verification": {
         "cases": 6,
@@ -1756265,8 +1756451,24 @@
       "group": "tool-life",
       "slug": "y-1307-tool-life-from-wear",
       "guidance": "Use this to turn wear measured under the microscope into a tool life. Lives at two or more speeds then give Taylor's constants in mechanical/Y-1304.",
-      "updated": "2026-12-26",
+      "updated": "2026-12-27",
       "changes": [
+        {
+          "version": "1.0.1",
+          "date": "2026-12-27",
+          "kind": "maintenance",
+          "summary": "The output remaining_life says that it is 0 once the limit was reached.",
+          "reason": "The 0 was not explained.",
+          "effect_on_results": "None.",
+          "reported_by": "AI agent auditing the hosted service",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 714,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/714"
+            }
+          ]
+        },
         {
           "version": "1.0.0",
           "date": "2026-12-26",
@@ -1758518,7 +1758720,7 @@
     {
       "id": "mechanical/Y-2002",
       "name": "Turning time with several passes",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "tier": "open",
       "availability": "available",
       "summary": "Cutting time of longitudinal turning or boring with approach and overrun, from one or several passes, at a constant spindle speed or at a constant cutting speed that follows the diameter.",
@@ -1758648,7 +1758850,7 @@
         },
         {
           "name": "control",
-          "description": "constant_rpm keeps the spindle speed of the first pass; constant_surface_speed sets a new one for each pass.",
+          "description": "constant_rpm keeps one spindle speed, set by the largest diameter that is cut (first pass outside, last pass in a bore); constant_surface_speed sets a new one for each pass.",
           "kind": "choice",
           "required": false,
           "choices": [
@@ -1758788,7 +1758990,7 @@
         "mechanical/Y-2003"
       ],
       "available_versions": [
-        "1.0.0"
+        "1.0.1"
       ],
       "verification": {
         "cases": 7,
@@ -1758819,8 +1759021,24 @@
       "group": "turning-boring",
       "slug": "y-2002-turning-time-passes",
       "guidance": "Use this for the time of a turning operation. For facing and parting, where the diameter changes during the cut, use mechanical/Y-2003.",
-      "updated": "2026-12-26",
+      "updated": "2026-12-27",
       "changes": [
+        {
+          "version": "1.0.1",
+          "date": "2026-12-27",
+          "kind": "maintenance",
+          "summary": "The input control says which diameter sets the constant spindle speed.",
+          "reason": "In a bore it is the last pass, not the first.",
+          "effect_on_results": "None.",
+          "reported_by": "AI agent auditing the hosted service",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 714,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/714"
+            }
+          ]
+        },
         {
           "version": "1.0.0",
           "date": "2026-12-26",
@@ -1761665,8 +1761883,18 @@
       "group": "milling",
       "slug": "y-2105-milling-force-variation",
       "guidance": "Take the coefficients from a cutting test or from the specific cutting force at the mean chip thickness (Y-1201). A helix that makes the axial depth a multiple of the axial pitch keeps the torque even. It is part of the hosted service.",
-      "updated": "2026-12-26",
+      "updated": "2026-12-27",
       "changes": [
+        {
+          "version": "1.0.1",
+          "date": "2026-12-27",
+          "kind": "maintenance",
+          "summary": "The text points to mechanical/Y-2110 for the bending of the tool.",
+          "reason": "It pointed to the milling time.",
+          "effect_on_results": "None.",
+          "reported_by": "AI agent auditing the hosted service",
+          "references": []
+        },
         {
           "version": "1.0.0",
           "date": "2026-12-26",
@@ -1769279,7 +1769507,7 @@
     {
       "id": "mechanical/Y-2403",
       "name": "Bending stress at the root of a broach tooth",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "tier": "open",
       "availability": "available",
       "summary": "Bending stress at the root of a broach tooth from the rise per tooth and the specific cutting force, with the largest rise that the tooth can carry.",
@@ -1769425,7 +1769653,7 @@
         "The tooth is a beam that is held at its root."
       ],
       "limitations": [
-        "A chip that packs the gullet loads the tooth many times more: check mechanical/Y-2404 first.",
+        "A chip that packs the gullet loads the tooth many times more: check mechanical/Y-2402 first.",
         "The specific cutting force grows at small chip thicknesses."
       ],
       "applicability_checks": [],
@@ -1769438,11 +1769666,11 @@
       ],
       "related": [
         "mechanical/Y-2401",
-        "mechanical/Y-2404",
+        "mechanical/Y-2402",
         "mechanical/Y-1201"
       ],
       "available_versions": [
-        "1.0.0"
+        "1.0.1"
       ],
       "verification": {
         "cases": 5,
@@ -1769470,8 +1769698,24 @@
       "group": "gear-cutting-sawing",
       "slug": "y-2403-broach-tooth-strength",
       "guidance": "Use this when a broach gets a larger rise per tooth or a slimmer tooth. The cutting force acts per length of edge, so the width of the broach drops out.",
-      "updated": "2026-12-26",
+      "updated": "2026-12-27",
       "changes": [
+        {
+          "version": "1.0.1",
+          "date": "2026-12-27",
+          "kind": "maintenance",
+          "summary": "The text points to mechanical/Y-2402 for the gullet.",
+          "reason": "It pointed to the time for shaping.",
+          "effect_on_results": "None.",
+          "reported_by": "AI agent auditing the hosted service",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 714,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/714"
+            }
+          ]
+        },
         {
           "version": "1.0.0",
           "date": "2026-12-26",
@@ -1782581,7 +1782825,7 @@
     {
       "id": "mechanical/Y-4005",
       "name": "Spindle speeds that avoid chatter",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "tier": "open",
       "availability": "available",
       "summary": "Spindle speeds at which whole numbers of vibration waves fit between two teeth, from the chatter or natural frequency: the best one below the limit of the spindle and those next to a wanted speed.",
@@ -1782743,7 +1782987,7 @@
         "mechanical/Y-2101"
       ],
       "available_versions": [
-        "1.0.0"
+        "1.0.1"
       ],
       "verification": {
         "cases": 4,
@@ -1782772,8 +1783016,24 @@
       "group": "machine-tools-fixtures",
       "slug": "y-4005-chatter-free-spindle-speeds",
       "guidance": "Use this when a cut chatters: record the sound, read its frequency and move to the next stable speed. The first few speeds from the top allow the deepest cuts.",
-      "updated": "2026-12-26",
+      "updated": "2026-12-27",
       "changes": [
+        {
+          "version": "1.0.1",
+          "date": "2026-12-27",
+          "kind": "change",
+          "summary": "A warning says when faster_speed lies above the highest speed of the machine.",
+          "reason": "The value could be taken for a speed that the machine reaches.",
+          "effect_on_results": "None. New warning above_highest_speed.",
+          "reported_by": "AI agent auditing the hosted service",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 714,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/714"
+            }
+          ]
+        },
         {
           "version": "1.0.0",
           "date": "2026-12-26",
@@ -1806192,8 +1806452,18 @@
       "group": "rolling-extrusion-drawing",
       "slug": "y-6107-hot-rolling-pass-schedule",
       "guidance": "Equal force uses the stand evenly but gives small last passes when the plate cools. If flatness decides, plan the last two passes by hand with less force. It is part of the hosted service.",
-      "updated": "2026-12-26",
+      "updated": "2026-12-27",
       "changes": [
+        {
+          "version": "1.0.1",
+          "date": "2026-12-27",
+          "kind": "maintenance",
+          "summary": "The output energy says that it is the work of deformation.",
+          "reason": "It could be read as the energy of the drive, which is higher.",
+          "effect_on_results": "None.",
+          "reported_by": "AI agent auditing the hosted service",
+          "references": []
+        },
         {
           "version": "1.0.0",
           "date": "2026-12-26",
@@ -1823064,7 +1823334,7 @@
     {
       "id": "mechanical/Y-8007",
       "name": "Hardness of martensite after low tempering",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "tier": "open",
       "availability": "available",
       "summary": "Hardness of a fully hardened carbon or low alloy steel after tempering below 400 °C from its carbon and the diffusion path of the carbon, or the temperature for a wanted hardness.",
@@ -1823189,8 +1823459,8 @@
       "intermediates": [],
       "formulas": [
         {
-          "text": "HV_q = 1.75 + 8.2·C (GPa)",
-          "latex": "HV_q = 1.75 + 8.2\\, C \\;\\text{(GPa)}"
+          "text": "HV_q = 1.75 + 8.2·√C (GPa)",
+          "latex": "HV_q = 1.75 + 8.2 \\sqrt{C} \\;\\text{(GPa)}"
         },
         {
           "text": "S_d = D_0·exp(−Q/(R·T))·t",
@@ -1823230,14 +1823500,15 @@
         "mechanical/M-1102"
       ],
       "available_versions": [
-        "1.0.0"
+        "1.0.1"
       ],
       "verification": {
-        "cases": 7,
+        "cases": 8,
         "by_kind": {
           "boundary": 2,
           "cross_check": 1,
           "hand_calculation": 1,
+          "published": 1,
           "reject": 3
         },
         "file": "validation/mechanical/Y-8007.yaml"
@@ -1823260,8 +1823531,25 @@
       "group": "heat-treatment-hardening",
       "slug": "y-8007-tempered-hardness-estimate",
       "guidance": "Use this for low tempering of carbon, chromium-molybdenum and nickel-chromium-molybdenum steels. Test one part and shift the temperature by the difference. For higher temperatures use mechanical/Y-8006 with a measured curve.",
-      "updated": "2026-12-26",
+      "updated": "2026-12-27",
       "changes": [
+        {
+          "version": "1.0.1",
+          "date": "2026-12-27",
+          "kind": "correction",
+          "summary": "The hardness of the martensite follows the root of the carbon content.",
+          "reason": "The equation of the paper has the square root of the carbon content. The page left the root out.",
+          "effect_on_results": "quenched_hardness and hardness were too low: by 37 % at 0.2 %, 27 % at 0.4 % and 18 % at 0.6 % carbon. A temperature for a wanted hardness was too low as well, or the hardness was refused as too high. The share of the hardness that is kept is unchanged.",
+          "erratum": "E-0033",
+          "reported_by": "AI agent auditing the hosted service",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 714,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/714"
+            }
+          ]
+        },
         {
           "version": "1.0.0",
           "date": "2026-12-26",
@@ -1823544,7 +1823832,7 @@
     {
       "id": "mechanical/Y-8009",
       "name": "Furnace temperature and time for heat treating steel",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "tier": "open",
       "availability": "available",
       "summary": "Temperature range, heat-up time and holding time for normalizing, annealing, hardening and stress relieving common alloy and austenitic stainless steels after a US military specification, with the time and number of tempers.",
@@ -1823735,8 +1824023,8 @@
           "latex": "t_a = 1\\,\\mathrm{h} \\cdot \\max\\left(1, \\frac{t}{25.4\\,\\mathrm{mm}}\\right)"
         },
         {
-          "text": "Temper from 1517 MPa: t_a = 2 h + 1 h·⌈t/25.4 mm − 1⌉",
-          "latex": "t_a = 2\\,\\mathrm{h} + 1\\,\\mathrm{h} \\cdot \\left\\lceil \\frac{t}{25.4\\,\\mathrm{mm}} - 1 \\right\\rceil"
+          "text": "Temper from 1517 MPa: t_a = 2 h + 1 h·⌈t/25.4 mm − 1⌉, twice (1095, 6150 and 52100 once)",
+          "latex": "t_a = 2\\,\\mathrm{h} + 1\\,\\mathrm{h} \\cdot \\left\\lceil \\frac{t}{25.4\\,\\mathrm{mm}} - 1 \\right\\rceil, \\text{ twice (1095, 6150, 52100 once)}"
         }
       ],
       "assumptions": [
@@ -1823767,13 +1824055,13 @@
         "mechanical/Y-8010"
       ],
       "available_versions": [
-        "1.0.0"
+        "1.0.1"
       ],
       "verification": {
-        "cases": 10,
+        "cases": 11,
         "by_kind": {
           "boundary": 3,
-          "published": 4,
+          "published": 5,
           "reject": 3
         },
         "file": "validation/mechanical/Y-8009.yaml"
@@ -1823801,8 +1824089,25 @@
       "group": "heat-treatment-hardening",
       "slug": "y-8009-steel-soaking-time",
       "guidance": "An annealed alloy steel is cooled at no more than 28 K (50 °F) per hour down to the temperature shown. Steels 4037, 4130, 8630 and 8735 need no such limit. For the temperature inside a thick part use the heat transfer calculation H-8201.",
-      "updated": "2026-12-26",
+      "updated": "2026-12-27",
       "changes": [
+        {
+          "version": "1.0.1",
+          "date": "2026-12-27",
+          "kind": "correction",
+          "summary": "Steels 1095, 6150 and 52100 are tempered once.",
+          "reason": "A note below the table of the specification exempts them from the double temper that it asks for from 1517 MPa.",
+          "effect_on_results": "tempers only, for these three steels with a target_strength of 1517 MPa or more: 1 instead of 2. The time of each temper is unchanged.",
+          "erratum": "E-0034",
+          "reported_by": "AI agent auditing the hosted service",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 714,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/714"
+            }
+          ]
+        },
         {
           "version": "1.0.0",
           "date": "2026-12-26",
@@ -1858249,7 +1858554,7 @@
     {
       "id": "mechanical/Z-5312",
       "name": "Driven roller conveyor for pallets: force, chain pull and power",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "tier": "open",
       "availability": "available",
       "summary": "Force to move and to start pallets on driven rollers, load of one roller, pull of the first chain with loops from roller to roller or with one long chain, and the motor power.",
@@ -1858590,6 +1858895,10 @@
         {
           "text": "P = F_r·v/(1000·η·η_m), η_m = n_R/Σ η_K^(−i)",
           "latex": "P = \\frac{F_r v}{1000\\, \\eta\\, \\eta_m}, \\quad \\eta_m = \\frac{n_R}{\\sum \\eta_K^{-i}}"
+        },
+        {
+          "text": "a_max = g·(μ_s − 2·f/D)",
+          "latex": "a_{max} = g \\left( \\mu_s - \\frac{2 f}{D} \\right)"
         }
       ],
       "assumptions": [
@@ -1858617,7 +1858926,7 @@
         "mechanical/M-6301"
       ],
       "available_versions": [
-        "1.0.0"
+        "1.0.1"
       ],
       "verification": {
         "cases": 5,
@@ -1858647,8 +1858956,24 @@
       "group": "roller-conveyors",
       "slug": "z-5312-pallet-roller-conveyor-chain",
       "guidance": "With loops from roller to roller the first chain carries everything, so put the motor in the middle of a long section and halve the number of rollers here. That also halves the chain pull.",
-      "updated": "2026-12-26",
+      "updated": "2026-12-27",
       "changes": [
+        {
+          "version": "1.0.1",
+          "date": "2026-12-27",
+          "kind": "maintenance",
+          "summary": "The formulas show the greatest acceleration.",
+          "reason": "It was missing. The friction of the bearings is not in it, because the chain overcomes it and not the pallet.",
+          "effect_on_results": "None.",
+          "reported_by": "AI agent auditing the hosted service",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 714,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/714"
+            }
+          ]
+        },
         {
           "version": "1.0.0",
           "date": "2026-12-26",
@@ -1871147,7 +1871472,7 @@
     {
       "id": "mechanical/Z-7103",
       "name": "Flow of a rotary table feeder",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "tier": "open",
       "availability": "available",
       "summary": "Flow of a table feeder from the sleeve, its gap over the table, the angle of repose and the depth of the plough, the plough position for a given flow, the table size it needs and the speed at which the material flies off.",
@@ -1871325,7 +1871650,7 @@
         },
         {
           "name": "cutting_depth",
-          "description": "Depth of the plough in the cone.",
+          "description": "Depth of the plough in the cone, measured level along the radius.",
           "unit": "mm",
           "symbol": "b_p",
           "symbol_latex": "b_p"
@@ -1871396,7 +1871721,7 @@
         "mechanical/Z-7107"
       ],
       "available_versions": [
-        "1.0.0"
+        "1.0.1"
       ],
       "verification": {
         "cases": 6,
@@ -1871425,8 +1871750,24 @@
       "group": "vibrating-conveyors-feeders",
       "slug": "z-7103-rotary-table-feeder-flow",
       "guidance": "Set the flow roughly with the height of the sleeve and finely with the plough. The outer ring gives little, so the first part of the plough travel changes the flow only slowly.",
-      "updated": "2026-12-26",
+      "updated": "2026-12-27",
       "changes": [
+        {
+          "version": "1.0.1",
+          "date": "2026-12-27",
+          "kind": "maintenance",
+          "summary": "The output cutting_depth says how the depth is measured.",
+          "reason": "It could be read as an upright depth.",
+          "effect_on_results": "None.",
+          "reported_by": "AI agent auditing the hosted service",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 714,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/714"
+            }
+          ]
+        },
         {
           "version": "1.0.0",
           "date": "2026-12-26",
@@ -1873386,7 +1873727,7 @@
     {
       "id": "mechanical/Z-8004",
       "name": "Saltation velocity in horizontal pneumatic conveying (Rizk)",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "tier": "open",
       "availability": "available",
       "summary": "Air speed at which conveyed particles begin to settle in a horizontal pipe, after Rizk, from particle size, pipe bore and material flow, with the air speed and air flow for a chosen margin.",
@@ -1873584,13 +1873925,14 @@
         "mechanical/Q-6110"
       ],
       "available_versions": [
-        "1.0.0"
+        "1.0.1"
       ],
       "verification": {
-        "cases": 5,
+        "cases": 6,
         "by_kind": {
           "boundary": 2,
           "cross_check": 2,
+          "hand_calculation": 1,
           "reject": 1
         },
         "file": "validation/mechanical/Z-8004.yaml"
@@ -1873613,8 +1873955,24 @@
       "group": "pneumatic-conveying",
       "slug": "z-8004-saltation-velocity-rizk",
       "guidance": "Use this for granules in dilute phase, at the place with the highest pressure, where the air is slowest. Then choose an air speed safely above the result and check it with tests on the real material.",
-      "updated": "2026-12-26",
+      "updated": "2026-12-27",
       "changes": [
+        {
+          "version": "1.0.1",
+          "date": "2026-12-27",
+          "kind": "change",
+          "summary": "The mass flow of air is also given when the loading is the input.",
+          "reason": "It was left out although the density of the air was given.",
+          "effect_on_results": "air_mass_flow and loading_ratio appear for a given loading with air_density. No value changes.",
+          "reported_by": "AI agent auditing the hosted service",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 714,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/714"
+            }
+          ]
+        },
         {
           "version": "1.0.0",
           "date": "2026-12-26",

@@ -231,3 +231,23 @@ cases:
     treatment: austenitize
     thickness: 10 mm
   expect_error: out_of_scope
+- id: Y-8009-V6
+  title: Steel 6150 is tempered once
+  kind: published
+  source: 'MIL-H-6875H, table III, note 2: the double temper does not apply to 1095, 6150 and 52100. From 220 ksi 2 h up to 1 inch.'
+  inputs:
+    steel: '6150'
+    treatment: austenitize
+    thickness: 20 mm
+    target_strength: 1600 MPa
+  expect:
+    no_warnings: true
+    results:
+      tempers:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      temper_time:
+        value: 120.0
+        unit: min
+        rel_tol: 1.0e-06

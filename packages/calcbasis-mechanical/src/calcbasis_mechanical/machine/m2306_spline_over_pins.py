@@ -80,6 +80,12 @@ def _formula(v, ctx):
         "sensitivity": odd / math.sin(angle) * math.cos(alpha),
     }
     edge = v["end_diameter"]
+    if edge is None and abs(touch - d) > 2.0 * v["module"]:
+        ctx.warn(
+            "far_from_pitch_circle",
+            f"The pin touches at a diameter of {touch:.4g} mm, far from the pitch circle of {d:.4g} mm. Give end_diameter to "
+            "see whether the flank reaches that far.",
+        )
     if edge is not None:
         # the pin has to stand out over the teeth of a shaft, or inside the teeth of a hub
         reach = base / math.cos(angle) + sign * pin
@@ -97,7 +103,7 @@ register(
     Calculation(
         id=CALC_ID,
         name="Involute spline measurement over pins",
-        version="1.0.0",
+        version="1.0.1",
         summary="Size over two pins of a splined shaft or between two pins of a splined hub, from the tooth thickness or space width and back.",
         keywords=(
             "spline over pins",

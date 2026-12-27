@@ -33,7 +33,7 @@ register(
     Calculation(
         id=CALC_ID,
         name="Bending stress at the root of a broach tooth",
-        version="1.0.0",
+        version="1.0.1",
         summary="Bending stress at the root of a broach tooth from the rise per tooth and the specific cutting force, with the largest rise that the tooth can carry.",
         keywords=(
             "broach tooth",
@@ -107,13 +107,13 @@ register(
             "The tooth is a beam that is held at its root.",
         ),
         limitations=(
-            "A chip that packs the gullet loads the tooth many times more: check mechanical/Y-2404 first.",
+            "A chip that packs the gullet loads the tooth many times more: check mechanical/Y-2402 first.",
             "The specific cutting force grows at small chip thicknesses.",
         ),
         sources=(TOOTH_BEAM,),
         related=(
             "mechanical/Y-2401",
-            "mechanical/Y-2404",
+            "mechanical/Y-2402",
             "mechanical/Y-1201",
         ),
         formula=_formula,

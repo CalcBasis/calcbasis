@@ -42,7 +42,7 @@ register(
     Calculation(
         id=CALC_ID,
         name="Tool life from flank wear readings",
-        version="1.0.0",
+        version="1.0.1",
         summary="Time at which the flank wear of a tool reaches the limit, read between measured points or extended from the last two, with the wear rate and the number of parts per edge.",
         keywords=(
             "flank wear",
@@ -97,7 +97,12 @@ register(
         outputs=(
             Output("tool_life", "Cutting time until the wear limit.", "min", "T"),
             Output("wear_rate", "Wear per minute at the limit.", "um/min", "w"),
-            Output("remaining_life", "Time left after the last reading.", "min", "T_r"),
+            Output(
+                "remaining_life",
+                "Time left after the last reading, 0 if the limit was reached before it.",
+                "min",
+                "T_r",
+            ),
             Output("parts_per_edge", "Whole parts per edge.", "1", "N"),
         ),
         formulas=(
