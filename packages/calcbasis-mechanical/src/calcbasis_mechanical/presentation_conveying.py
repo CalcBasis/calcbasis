@@ -1405,6 +1405,7 @@ CONVEYING = {
             r"F_a = F_r + (n_L m + n_R m_R)\, a, \quad T_R = \frac{F_a D}{2000\, n_R}",
             r"F_K = \frac{2000\, T_R}{d_K} \sum_{i=1}^{n_R} \eta_K^{-i}",
             r"P = \frac{F_r v}{1000\, \eta\, \eta_m}, \quad \eta_m = \frac{n_R}{\sum \eta_K^{-i}}",
+            r"a_{max} = g \left( \mu_s - \frac{2 f}{D} \right)",
         ],
     },
     "mechanical/Z-5401": {

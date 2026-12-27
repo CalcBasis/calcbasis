@@ -15,7 +15,7 @@ IS_4454 = Source(
     publisher="Bureau of Indian Standards, 2001 (based on prEN 10270-1)",
     license_status="cite_only",
     section="notes to the table of mechanical properties",
-    url="https://law.resource.org/pub/in/bis/S13/is.4454.1.2001.pdf",
+    url="https://law.resource.org/pub/in/bis/S10/is.4454.1.2001.pdf",
     note="Read for the equations of the lowest and highest strength of each grade. They were compared with the printed table, which is not "
     "reproduced: the differences stay below 12 MPa, and near 20 MPa for grade DM below 0.2 mm.",
 )
@@ -55,7 +55,7 @@ register(
     Calculation(
         id=CALC_ID,
         name="Strength of cold drawn spring steel wire",
-        version="1.0.0",
+        version="1.0.1",
         summary="Lowest and highest tensile strength of patented cold drawn spring wire of the grades SL, SM, DM, SH and DH (IS 4454-1, EN "
         "10270-1) from the wire diameter.",
         keywords=(

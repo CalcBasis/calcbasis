@@ -459,7 +459,7 @@ MANUFACTURING = {
             r"t_f = t_h + t_s",
             r"t_m = 2 t_s",
             r"t_a = 1\,\mathrm{h} \cdot \max\left(1, \frac{t}{25.4\,\mathrm{mm}}\right)",
-            r"t_a = 2\,\mathrm{h} + 1\,\mathrm{h} \cdot \left\lceil \frac{t}{25.4\,\mathrm{mm}} - 1 \right\rceil",
+            r"t_a = 2\,\mathrm{h} + 1\,\mathrm{h} \cdot \left\lceil \frac{t}{25.4\,\mathrm{mm}} - 1 \right\rceil, \text{ twice (1095, 6150, 52100 once)}",
         ],
     },
     "mechanical/Y-8011": {
@@ -4489,7 +4489,7 @@ MANUFACTURING = {
             "use mechanical/Y-8006 with a measured curve."
         ),
         "formulas_latex": [
-            r"HV_q = 1.75 + 8.2\, C \;\text{(GPa)}",
+            r"HV_q = 1.75 + 8.2 \sqrt{C} \;\text{(GPa)}",
             r"S_d = D_0 e^{-Q / (R T)} t",
             r"H_s = 1 - 0.0052 \left(18 + \log_{10} S_d\right)^2",
             r"HV = H_s\, HV_q",

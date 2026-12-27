@@ -19,7 +19,7 @@ LOW, HIGH = 20.0, 400.0
 
 
 def _formula(v, ctx):
-    quenched = (1.75 + 8.2 * v["carbon"]) * GPA
+    quenched = (1.75 + 8.2 * math.sqrt(v["carbon"])) * GPA
     energy, seconds = ENERGY[v["steel"]], 3600.0 * v["time"]
 
     def area(temperature):
@@ -56,7 +56,7 @@ register(
     Calculation(
         id=CALC_ID,
         name="Hardness of martensite after low tempering",
-        version="1.0.0",
+        version="1.0.1",
         summary="Hardness of a fully hardened carbon or low alloy steel after tempering below 400 °C from its carbon and the diffusion path of the carbon, or the temperature for a wanted hardness.",
         keywords=(
             "tempering",
@@ -125,7 +125,7 @@ register(
             Output("tempering_temperature", "Tempering temperature.", "degC", "T_t"),
         ),
         formulas=(
-            "HV_q = 1.75 + 8.2·C (GPa)",
+            "HV_q = 1.75 + 8.2·√C (GPa)",
             "S_d = D_0·exp(−Q/(R·T))·t",
             "H_s = 1 − 0.0052·(18 + lg S_d)²",
             "HV = H_s·HV_q",

@@ -44,6 +44,7 @@ STAINLESS = {
     "347": (1800, 2050),
     "348": (1800, 2050),
 }
+SINGLE_TEMPER = ("1095", "6150", "52100")  # the double temper does not apply to them
 COOL_END = {"4330V": 800, "4335V": 800, "4340": 800, "4640": 750}
 # thickness in inches up to: heating up in a furnace and in salt, least holding, in minutes
 TIMES = (
@@ -117,7 +118,7 @@ def _formula(v, ctx):
         out["temper_time"] = (
             120.0 + 60.0 * max(0, math.ceil(inch - 1.0)) if strong else 60.0 * max(1.0, v["thickness"] / 25.4)
         )
-        out["tempers"] = 2.0 if strong else 1.0
+        out["tempers"] = 2.0 if strong and steel not in SINGLE_TEMPER else 1.0
     return out
 
 
@@ -132,7 +133,7 @@ register(
     Calculation(
         id=CALC_ID,
         name="Furnace temperature and time for heat treating steel",
-        version="1.0.0",
+        version="1.0.1",
         summary="Temperature range, heat-up time and holding time for normalizing, annealing, hardening and stress relieving common alloy and austenitic stainless steels after a US military specification, with the time and number of tempers.",
         keywords=(
             "soaking time",
@@ -247,7 +248,7 @@ register(
             "t_f = t_h + t_s",
             "t_m = 2·t_s",
             "Temper below 1517 MPa: t_a = 1 h·max(1, t/25.4 mm)",
-            "Temper from 1517 MPa: t_a = 2 h + 1 h·⌈t/25.4 mm − 1⌉",
+            "Temper from 1517 MPa: t_a = 2 h + 1 h·⌈t/25.4 mm − 1⌉, twice (1095, 6150 and 52100 once)",
         ),
         assumptions=(
             "Simple solid shapes that are heated from all sides, with room between the parts.",

@@ -51,7 +51,7 @@ register(
     Calculation(
         id=CALC_ID,
         name="Turning time with several passes",
-        version="1.0.0",
+        version="1.0.1",
         summary="Cutting time of longitudinal turning or boring with approach and overrun, from one or several passes, at a constant spindle speed or at a constant cutting speed that follows the diameter.",
         keywords=(
             "turning time",
@@ -117,7 +117,7 @@ register(
             Param("cutting_speed", "Cutting speed.", unit="m/min", symbol="v_c", hard_min=0.0, hard_min_exclusive=True),
             Param(
                 "control",
-                "constant_rpm keeps the spindle speed of the first pass; constant_surface_speed sets a new one for each pass.",
+                "constant_rpm keeps one spindle speed, set by the largest diameter that is cut (first pass outside, last pass in a bore); constant_surface_speed sets a new one for each pass.",
                 kind="choice",
                 choices=("constant_rpm", "constant_surface_speed"),
                 required=False,

@@ -55,7 +55,7 @@ register(
     Calculation(
         id=CALC_ID,
         name="Flow of a rotary table feeder",
-        version="1.0.0",
+        version="1.0.1",
         summary="Flow of a table feeder from the sleeve, its gap over the table, the angle of repose and the depth of the plough, the plough position for a given flow, the table size it needs and the speed at which the material flies off.",
         keywords=(
             "rotary table feeder",
@@ -134,7 +134,7 @@ register(
             Output("cone_radius", "Radius of the foot of the cone.", "mm", "R_1"),
             Output("volume_per_turn", "Volume that the plough takes per turn.", "L", "V"),
             Output("greatest_flow", "Flow with the plough at the sleeve.", "t/h", "Q_max"),
-            Output("cutting_depth", "Depth of the plough in the cone.", "mm", "b_p"),
+            Output("cutting_depth", "Depth of the plough in the cone, measured level along the radius.", "mm", "b_p"),
             Output("greatest_speed", "Speed at which the material at the foot flies off.", "rpm", "n_max"),
             Output("table_margin", "Rim of the table that stays free.", "mm", "m_T"),
         ),

@@ -5686,11 +5686,11 @@ MACHINE = {
             "of ordinary size. Too much relief makes the remaining width carry too much."
         ),
         "formulas_latex": [
-            r"C_0 = 0.5 (f_{sh} + f_{H\beta}), \; 10 \le C_{\beta} \le 40 \; \mu \text{m}",
-            r"\text{stiff: } C_0 = 0.5 f_{H\beta}, \; 10 \le C_{\beta} \le 25 \; \mu \text{m}",
-            r"C_I = f_{sh} + 1.5 f_{H\beta} \text{ through hardened, half of it surface hardened}",
+            r"C_0 = 0.5 (f_{sh} + f_{H\beta}), \; C_{\beta} = \max(k \min(C_0, 40 \; \mu \text{m}), 10 \; \mu \text{m})",
+            r"\text{stiff: } C_0 = 0.5 f_{H\beta}, \; C_{\beta} = \max(k \min(C_0, 25 \; \mu \text{m}), 10 \; \mu \text{m})",
+            r"C_I = k (f_{sh} + 1.5 f_{H\beta}) \text{ through hardened, half of it surface hardened}",
             r"\text{stiff: } C_I = C_{\beta}",
-            r"\text{high-speed precision gears: } C_{\beta} \text{ and } C_I \text{ times } 0.65",
+            r"k = 0.65 \text{ for high-speed precision gears, otherwise } 1",
             r"\text{constant load and fast: } b_I = \min(0.1 b, m_n); \; \text{else } 0.2 b; \; b_{red} = b - 2 b_I",
             r"\delta = \frac{F_m}{b c_{\gamma}}, \quad \text{usual: } C = 3 \delta \text{ to } 4 \delta, \; b_{red2} = 0.75 b",
             r"\text{precise: } C = 2 \delta \text{ to } 3 \delta, \; b_{red2} = 0.85 b",

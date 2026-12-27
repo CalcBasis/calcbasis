@@ -28,6 +28,8 @@ def _formula(v, ctx):
         out["slower_speed"] = top / slower
         if slower > 1:
             out["faster_speed"] = top / (slower - 1.0)
+            if out["faster_speed"] > v["highest_speed"] * (1.0 + 1e-9):
+                ctx.warn("above_highest_speed", "The next faster stable speed lies above the highest speed.")
     return out
 
 
@@ -35,7 +37,7 @@ register(
     Calculation(
         id=CALC_ID,
         name="Spindle speeds that avoid chatter",
-        version="1.0.0",
+        version="1.0.1",
         summary="Spindle speeds at which whole numbers of vibration waves fit between two teeth, from the chatter or natural frequency: the best one below the limit of the spindle and those next to a wanted speed.",
         keywords=(
             "chatter",

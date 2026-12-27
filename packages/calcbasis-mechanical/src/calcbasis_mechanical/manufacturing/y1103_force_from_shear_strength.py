@@ -59,7 +59,7 @@ register(
     Calculation(
         id=CALC_ID,
         name="Cutting force estimated from the shear strength of the material",
-        version="1.0.0",
+        version="1.0.1",
         summary="Cutting, feed and passive force of a cut from the shear strength or Brinell hardness of the material, with the shear angle after Merchant or Lee and Shaffer from the friction coefficient or from the chip thickness.",
         keywords=(
             "cutting force estimate",
@@ -151,6 +151,7 @@ register(
         limitations=(
             "This is an estimate: both relations miss measured shear angles by several degrees. Use tabled specific cutting forces when there are any.",
             "The source links the relation of Merchant to brittle or half ductile material and that of Lee and Shaffer to ductile material.",
+            "The shear strength from the Brinell hardness is for ductile material. For brittle material such as grey cast iron give shear_strength.",
         ),
         sources=(
             NPTEL_FORCES,

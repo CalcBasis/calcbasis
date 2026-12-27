@@ -3062,7 +3062,7 @@ Every calculation is listed here, including closed-source ones: what it does, it
 | [`mechanical/K-6313`](#mechanicalk-6313) | Stacker crane mast: movement of the top and stress | `open` | available | 1.0.0 | 5 |
 | [`mechanical/K-6315`](#mechanicalk-6315) | Light crane rail: distance of the hangers | `open` | available | 1.0.0 | 5 |
 | [`mechanical/K-6316`](#mechanicalk-6316) | Hydraulic gantry: stability of a leg | `open` | available | 1.0.0 | 6 |
-| [`mechanical/K-6317`](#mechanicalk-6317) | Guyed tower for heavy lifting with jacks | `open` | available | 1.0.0 | 5 |
+| [`mechanical/K-6317`](#mechanicalk-6317) | Guyed tower for heavy lifting with jacks | `open` | available | 1.0.1 | 5 |
 | [`mechanical/K-7001`](#mechanicalk-7001) | Tipping stability of a crane about every edge | `open` | available | 1.0.0 | 6 |
 | [`mechanical/K-7002`](#mechanicalk-7002) | Stability of tower, gantry and jib cranes against tipping | `open` | available | 1.0.0 | 5 |
 | [`mechanical/K-7003`](#mechanicalk-7003) | Stability and rated load of a mobile crane | `open` | available | 1.0.0 | 7 |
@@ -3586,7 +3586,7 @@ Every calculation is listed here, including closed-source ones: what it does, it
 | [`mechanical/M-2303`](#mechanicalm-2303) | Involute spline dimensions in inches, 30°, 37.5° and 45° (ANSI B92.1) | `open` | available | 1.0.0 | 12 |
 | [`mechanical/M-2304`](#mechanicalm-2304) | Straight-sided spline: dimensions, tolerances and fit (ISO 14) | `cloud` | hosted | — | — |
 | [`mechanical/M-2305`](#mechanicalm-2305) | Straight-sided serrations: dimensions and tolerances (IS 3654, DIN 5481) | `cloud` | hosted | — | — |
-| [`mechanical/M-2306`](#mechanicalm-2306) | Involute spline measurement over pins | `open` | available | 1.0.0 | 8 |
+| [`mechanical/M-2306`](#mechanicalm-2306) | Involute spline measurement over pins | `open` | available | 1.0.1 | 9 |
 | [`mechanical/M-2307`](#mechanicalm-2307) | Splined joint: tooth pressure and shear | `open` | available | 1.0.0 | 6 |
 | [`mechanical/M-2310`](#mechanicalm-2310) | Involute spline strength: tooth sides, tooth shear, shaft and hub | `cloud` | hosted | — | — |
 | [`mechanical/M-2311`](#mechanicalm-2311) | Sliding involute spline: tooth pressure and wear limit | `open` | available | 1.0.0 | 7 |
@@ -3722,7 +3722,7 @@ Every calculation is listed here, including closed-source ones: what it does, it
 | [`mechanical/M-4014`](#mechanicalm-4014) | Gear backlash from tooth thickness and centre distance tolerances | `open` | available | 1.0.0 | 8 |
 | [`mechanical/M-4015`](#mechanicalm-4015) | Centre distance and axis parallelism tolerances of spur and helical gears (JGMA 1101, ISO/TR 10064-3) | `cloud` | hosted | — | — |
 | [`mechanical/M-4016`](#mechanicalm-4016) | Tip shortening of a gear pair to keep the tip clearance | `open` | available | 1.0.0 | 9 |
-| [`mechanical/M-4017`](#mechanicalm-4017) | Gear crowning and end relief (ISO 9083 guide values) | `open` | available | 1.0.0 | 8 |
+| [`mechanical/M-4017`](#mechanicalm-4017) | Gear crowning and end relief (ISO 9083 guide values) | `open` | available | 1.0.1 | 8 |
 | [`mechanical/M-4018`](#mechanicalm-4018) | Rack and pinion geometry, travel and force | `open` | available | 1.0.0 | 4 |
 | [`mechanical/M-4019`](#mechanicalm-4019) | Gear ratio: matching numbers of teeth | `open` | available | 1.0.0 | 8 |
 | [`mechanical/M-4020`](#mechanicalm-4020) | Mass and moment of inertia of a gear | `open` | available | 1.0.0 | 6 |
@@ -3814,7 +3814,7 @@ Every calculation is listed here, including closed-source ones: what it does, it
 | [`mechanical/M-4801`](#mechanicalm-4801) | Plastic gear tooth temperature | `cloud` | hosted | — | — |
 | [`mechanical/M-4802`](#mechanicalm-4802) | Plastic gear strength, wear and deflection | `cloud` | hosted | — | — |
 | [`mechanical/M-4804`](#mechanicalm-4804) | Rack and pinion drive selection | `open` | available | 1.0.0 | 6 |
-| [`mechanical/M-5001`](#mechanicalm-5001) | Strength of cold drawn spring steel wire | `open` | available | 1.0.0 | 10 |
+| [`mechanical/M-5001`](#mechanicalm-5001) | Strength of cold drawn spring steel wire | `open` | available | 1.0.1 | 10 |
 | [`mechanical/M-5002`](#mechanicalm-5002) | Strength of oil tempered spring wire: FDC, TDC, VDC, CrV and SiCr (EN 10270-2) | `cloud` | hosted | — | — |
 | [`mechanical/M-5003`](#mechanicalm-5003) | Strength of stainless spring wire: 302, 304 and 316 types (EN 10270-3, ISO 6931-1) | `cloud` | hosted | — | — |
 | [`mechanical/M-5004`](#mechanicalm-5004) | Strength of spring wire by the power formula | `open` | available | 1.0.0 | 11 |
@@ -4662,7 +4662,7 @@ Every calculation is listed here, including closed-source ones: what it does, it
 | [`mechanical/Q-6106`](#mechanicalq-6106) | Duct size by static regain | `open` | available | 1.0.0 | 6 |
 | [`mechanical/Q-6107`](#mechanicalq-6107) | Air leakage of ducts by class | `open` | available | 1.0.0 | 9 |
 | [`mechanical/Q-6108`](#mechanicalq-6108) | Balancing of duct branches with dampers | `cloud` | hosted | — | — |
-| [`mechanical/Q-6109`](#mechanicalq-6109) | Air flow and entry loss of an exhaust hood | `open` | available | 1.0.0 | 9 |
+| [`mechanical/Q-6109`](#mechanicalq-6109) | Air flow and entry loss of an exhaust hood | `open` | available | 1.0.1 | 9 |
 | [`mechanical/Q-6110`](#mechanicalq-6110) | Duct size for the least transport velocity of dust | `open` | available | 1.0.0 | 7 |
 | [`mechanical/Q-6111`](#mechanicalq-6111) | Stack diameter, height and draft | `open` | available | 1.0.0 | 6 |
 | [`mechanical/Q-6112`](#mechanicalq-6112) | Forces on duct supports from pressure and flow | `open` | available | 1.0.0 | 6 |
@@ -6189,7 +6189,7 @@ Every calculation is listed here, including closed-source ones: what it does, it
 | [`mechanical/Y-1007`](#mechanicaly-1007) | Mean feed on short paths with acceleration | `open` | available | 1.0.0 | 5 |
 | [`mechanical/Y-1101`](#mechanicaly-1101) | Shear angle and shear strain from the chip thickness | `open` | available | 1.0.0 | 5 |
 | [`mechanical/Y-1102`](#mechanicaly-1102) | Friction and shear forces from measured cutting forces (Merchant's circle) | `open` | available | 1.0.0 | 7 |
-| [`mechanical/Y-1103`](#mechanicaly-1103) | Cutting force estimated from the shear strength of the material | `open` | available | 1.0.0 | 6 |
+| [`mechanical/Y-1103`](#mechanicaly-1103) | Cutting force estimated from the shear strength of the material | `open` | available | 1.0.1 | 6 |
 | [`mechanical/Y-1105`](#mechanicaly-1105) | Conversion of tool angles between systems | `open` | available | 1.0.0 | 6 |
 | [`mechanical/Y-1107`](#mechanicaly-1107) | Chip thickness and force split from the entering angle | `open` | available | 1.0.0 | 4 |
 | [`mechanical/Y-1108`](#mechanicaly-1108) | Oblique cutting: forces and chip flow | `open` | available | 1.0.0 | 5 |
@@ -6198,13 +6198,13 @@ Every calculation is listed here, including closed-source ones: what it does, it
 | [`mechanical/Y-1203`](#mechanicaly-1203) | Specific cutting force of material groups (Iscar table) | `cloud` | hosted | — | — |
 | [`mechanical/Y-1204`](#mechanicaly-1204) | Specific cutting force fitted to measured forces | `open` | available | 1.0.0 | 6 |
 | [`mechanical/Y-1205`](#mechanicaly-1205) | Cutting power and motor power from the removal rate | `open` | available | 1.0.0 | 5 |
-| [`mechanical/Y-1207`](#mechanicaly-1207) | Electricity use of machining per part | `open` | available | 1.0.0 | 4 |
+| [`mechanical/Y-1207`](#mechanicaly-1207) | Electricity use of machining per part | `open` | available | 1.0.1 | 4 |
 | [`mechanical/Y-1301`](#mechanicaly-1301) | Adiabatic temperature rise of the chip | `open` | available | 1.0.0 | 4 |
 | [`mechanical/Y-1302`](#mechanicaly-1302) | Temperature at the cutting edge (Cook) | `open` | available | 1.0.0 | 5 |
 | [`mechanical/Y-1303`](#mechanicaly-1303) | Shear zone temperature from cutting forces | `open` | available | 1.0.0 | 4 |
 | [`mechanical/Y-1304`](#mechanicaly-1304) | Taylor's tool life equation from tests | `open` | available | 1.0.0 | 8 |
 | [`mechanical/Y-1305`](#mechanicaly-1305) | Tool life after a change of speed, feed and depth | `open` | available | 1.0.0 | 5 |
-| [`mechanical/Y-1307`](#mechanicaly-1307) | Tool life from flank wear readings | `open` | available | 1.0.0 | 6 |
+| [`mechanical/Y-1307`](#mechanicaly-1307) | Tool life from flank wear readings | `open` | available | 1.0.1 | 6 |
 | [`mechanical/Y-1308`](#mechanicaly-1308) | Tool wear summed over several speeds | `open` | available | 1.0.0 | 4 |
 | [`mechanical/Y-1309`](#mechanicaly-1309) | Coolant flow and temperature rise | `open` | available | 1.0.0 | 5 |
 | [`mechanical/Y-1401`](#mechanicaly-1401) | Cutting speed for the lowest cost and for the highest output | `open` | available | 1.0.0 | 6 |
@@ -6214,7 +6214,7 @@ Every calculation is listed here, including closed-source ones: what it does, it
 | [`mechanical/Y-1406`](#mechanicaly-1406) | Best cutting speed and feed in turning under limits | `cloud` | hosted | — | — |
 | [`mechanical/Y-1407`](#mechanicaly-1407) | Best split of turning stock into passes | `cloud` | hosted | — | — |
 | [`mechanical/Y-2001`](#mechanicaly-2001) | Turning: the three cutting forces, power and torque | `open` | available | 1.0.0 | 5 |
-| [`mechanical/Y-2002`](#mechanicaly-2002) | Turning time with several passes | `open` | available | 1.0.0 | 7 |
+| [`mechanical/Y-2002`](#mechanicaly-2002) | Turning time with several passes | `open` | available | 1.0.1 | 7 |
 | [`mechanical/Y-2003`](#mechanicaly-2003) | Facing and parting time | `open` | available | 1.0.0 | 4 |
 | [`mechanical/Y-2004`](#mechanicaly-2004) | Deflection of a workpiece in turning | `open` | available | 1.0.0 | 7 |
 | [`mechanical/Y-2006`](#mechanicaly-2006) | Bending of a turning tool holder | `open` | available | 1.0.0 | 5 |
@@ -6254,7 +6254,7 @@ Every calculation is listed here, including closed-source ones: what it does, it
 | [`mechanical/Y-2311`](#mechanicaly-2311) | Change gears for a thread on a lathe | `open` | available | 1.0.0 | 5 |
 | [`mechanical/Y-2401`](#mechanicaly-2401) | Broaching: force, teeth in the cut, power and strength of the broach | `open` | available | 1.0.0 | 5 |
 | [`mechanical/Y-2402`](#mechanicaly-2402) | Broach teeth: pitch, chip space and length | `open` | available | 1.0.0 | 4 |
-| [`mechanical/Y-2403`](#mechanicaly-2403) | Bending stress at the root of a broach tooth | `open` | available | 1.0.0 | 5 |
+| [`mechanical/Y-2403`](#mechanicaly-2403) | Bending stress at the root of a broach tooth | `open` | available | 1.0.1 | 5 |
 | [`mechanical/Y-2404`](#mechanicaly-2404) | Shaping and planing: strokes, speed and time | `open` | available | 1.0.0 | 4 |
 | [`mechanical/Y-2405`](#mechanicaly-2405) | Cutting-off time with band and circular saws | `open` | available | 1.0.0 | 7 |
 | [`mechanical/Y-2406`](#mechanicaly-2406) | Band sawing: chip, power and gullet | `open` | available | 1.0.0 | 4 |
@@ -6304,7 +6304,7 @@ Every calculation is listed here, including closed-source ones: what it does, it
 | [`mechanical/Y-4002`](#mechanicaly-4002) | Runout and the chip of each tooth | `open` | available | 1.0.0 | 5 |
 | [`mechanical/Y-4003`](#mechanicaly-4003) | Stability lobes of milling: depth of cut without chatter | `cloud` | hosted | — | — |
 | [`mechanical/Y-4004`](#mechanicaly-4004) | Regenerative chatter: greatest stable width of cut | `open` | available | 1.0.0 | 6 |
-| [`mechanical/Y-4005`](#mechanicaly-4005) | Spindle speeds that avoid chatter | `open` | available | 1.0.0 | 4 |
+| [`mechanical/Y-4005`](#mechanicaly-4005) | Spindle speeds that avoid chatter | `open` | available | 1.0.1 | 4 |
 | [`mechanical/Y-4006`](#mechanicaly-4006) | Error of a milled wall from the vibration of the cutter | `cloud` | hosted | — | — |
 | [`mechanical/Y-4007`](#mechanicaly-4007) | Forces on the centres and the bed of a lathe | `open` | available | 1.0.0 | 5 |
 | [`mechanical/Y-4008`](#mechanicaly-4008) | Seat of a hollow tool holder at high speed | `open` | available | 1.0.0 | 6 |
@@ -6461,9 +6461,9 @@ Every calculation is listed here, including closed-source ones: what it does, it
 | [`mechanical/Y-8004`](#mechanicaly-8004) | Jominy hardness curve from the ideal diameter | `open` | available | 1.0.0 | 5 |
 | [`mechanical/Y-8005`](#mechanicaly-8005) | Critical diameter for a real quench (Grossmann H) | `open` | available | 1.0.0 | 6 |
 | [`mechanical/Y-8006`](#mechanicaly-8006) | Tempering parameter and equivalent tempering | `open` | available | 1.0.0 | 6 |
-| [`mechanical/Y-8007`](#mechanicaly-8007) | Hardness of martensite after low tempering | `open` | available | 1.0.0 | 7 |
+| [`mechanical/Y-8007`](#mechanicaly-8007) | Hardness of martensite after low tempering | `open` | available | 1.0.1 | 8 |
 | [`mechanical/Y-8008`](#mechanicaly-8008) | Isothermal transformation by the Avrami equation | `open` | available | 1.0.0 | 5 |
-| [`mechanical/Y-8009`](#mechanicaly-8009) | Furnace temperature and time for heat treating steel | `open` | available | 1.0.0 | 10 |
+| [`mechanical/Y-8009`](#mechanicaly-8009) | Furnace temperature and time for heat treating steel | `open` | available | 1.0.1 | 11 |
 | [`mechanical/Y-8010`](#mechanicaly-8010) | Quench tank size and temperature rise | `open` | available | 1.0.0 | 5 |
 | [`mechanical/Y-8011`](#mechanicaly-8011) | Solution treatment and ageing of aluminium alloys | `open` | available | 1.0.0 | 9 |
 | [`mechanical/Y-8101`](#mechanicaly-8101) | Carbon profile of a carburised case | `open` | available | 1.0.0 | 5 |
@@ -6591,7 +6591,7 @@ Every calculation is listed here, including closed-source ones: what it does, it
 | [`mechanical/Z-5309`](#mechanicalz-5309) | Tapered rollers for a conveyor bend | `open` | available | 1.0.0 | 5 |
 | [`mechanical/Z-5310`](#mechanicalz-5310) | Width between the guard rails of a conveyor bend | `open` | available | 1.0.0 | 4 |
 | [`mechanical/Z-5311`](#mechanicalz-5311) | Torque and power of powered rollers | `open` | available | 1.0.0 | 4 |
-| [`mechanical/Z-5312`](#mechanicalz-5312) | Driven roller conveyor for pallets: force, chain pull and power | `open` | available | 1.0.0 | 5 |
+| [`mechanical/Z-5312`](#mechanicalz-5312) | Driven roller conveyor for pallets: force, chain pull and power | `open` | available | 1.0.1 | 5 |
 | [`mechanical/Z-5401`](#mechanicalz-5401) | Throughput, gap and speed of unit loads | `open` | available | 1.0.0 | 6 |
 | [`mechanical/Z-5402`](#mechanicalz-5402) | Gap between loads after a faster belt | `open` | available | 1.0.0 | 4 |
 | [`mechanical/Z-5403`](#mechanicalz-5403) | Acceleration of a load by belt friction | `open` | available | 1.0.0 | 6 |
@@ -6636,14 +6636,14 @@ Every calculation is listed here, including closed-source ones: what it does, it
 | [`mechanical/Z-7010`](#mechanicalz-7010) | Electromagnetic vibrating feeder: springs, air gap and magnet force | `open` | available | 1.0.0 | 5 |
 | [`mechanical/Z-7012`](#mechanicalz-7012) | Conveying speed uphill in a vibrating spiral elevator or sloping trough | `open` | available | 1.0.0 | 8 |
 | [`mechanical/Z-7013`](#mechanicalz-7013) | Bending of a vibrating trough between its supports | `open` | available | 1.0.0 | 4 |
-| [`mechanical/Z-7103`](#mechanicalz-7103) | Flow of a rotary table feeder | `open` | available | 1.0.0 | 6 |
+| [`mechanical/Z-7103`](#mechanicalz-7103) | Flow of a rotary table feeder | `open` | available | 1.0.1 | 6 |
 | [`mechanical/Z-7105`](#mechanicalz-7105) | Flow of a rotary feeder or rotary valve | `open` | available | 1.0.0 | 4 |
 | [`mechanical/Z-7106`](#mechanicalz-7106) | Flow and gate height of a belt feeder | `open` | available | 1.0.0 | 5 |
 | [`mechanical/Z-7107`](#mechanicalz-7107) | Weigh feeder: belt load, belt speed and range | `open` | available | 1.0.0 | 4 |
 | [`mechanical/Z-7201`](#mechanicalz-7201) | Load of a mass-flow hopper on its feeder | `open` | available | 1.0.0 | 6 |
 | [`mechanical/Z-7202`](#mechanicalz-7202) | Pull, power and slip of a belt feeder below a hopper | `open` | available | 1.0.0 | 6 |
 | [`mechanical/Z-8001`](#mechanicalz-8001) | Air flow, loading ratio and pipe size of a pneumatic conveying line | `open` | available | 1.0.0 | 5 |
-| [`mechanical/Z-8004`](#mechanicalz-8004) | Saltation velocity in horizontal pneumatic conveying (Rizk) | `open` | available | 1.0.0 | 5 |
+| [`mechanical/Z-8004`](#mechanicalz-8004) | Saltation velocity in horizontal pneumatic conveying (Rizk) | `open` | available | 1.0.1 | 6 |
 | [`mechanical/Z-8102`](#mechanicalz-8102) | Pressure drop of a dilute phase pneumatic conveying section | `open` | available | 1.0.0 | 6 |
 | [`mechanical/Z-8106`](#mechanicalz-8106) | Dilute pneumatic conveying line, section by section, under pressure or vacuum | `cloud` | hosted | — | — |
 | [`mechanical/Z-8108`](#mechanicalz-8108) | Stepped pipe of a pneumatic conveying line: where to enlarge the bore | `open` | available | 1.0.0 | 6 |
@@ -204657,7 +204657,7 @@ Related: `mechanical/K-6317`, `mechanical/K-6304`, `mechanical/K-5209`
 
 **Guyed tower for heavy lifting with jacks**
 
-Tier `open` · version 1.0.0 · verified by test cases, open to community checking
+Tier `open` · version 1.0.1 · verified by test cases, open to community checking
 
 Guy forces, movement at the top, base force and buckling of a lifting tower that is hinged at its foot and held by guys, with lean, wind and the push of the load.
 
@@ -204725,6 +204725,7 @@ When to use: Use this for a tower that carries jacks for a heavy lift and stands
 - The guys act as straight springs. Their sag is left out.
 - The load follows the movement of the top and stays vertical. The change of the guy angle by this movement is left out.
 - Wind and push act in the plane of the guys.
+- The chord force takes the axial force at the foot together with the largest moment further up, which is a little on the safe side.
 
 **Limitations**
 
@@ -204744,6 +204745,7 @@ Related: `mechanical/K-6301`, `mechanical/K-7106`, `mechanical/K-5005`, `mechani
 
 **History**
 
+- 2026-12-27 · 1.0.1 · maintenance · An assumption says that the chord force combines the largest axial force and the largest moment. ([#714](https://github.com/CalcBasis/calcbasis/pull/714))
 - 2026-12-25 · 1.0.0 · added · First release. ([#589](https://github.com/CalcBasis/calcbasis/pull/589))
 
 ## mechanical/K-7001
@@ -232598,7 +232600,7 @@ Related: `mechanical/M-2304`, `mechanical/M-2307`, `mechanical/M-2301`
 
 **Involute spline measurement over pins**
 
-Tier `open` · version 1.0.0 · verified by test cases, open to community checking
+Tier `open` · version 1.0.1 · verified by test cases, open to community checking
 
 Size over two pins of a splined shaft or between two pins of a splined hub, from the tooth thickness or space width and back.
 
@@ -232653,12 +232655,13 @@ When to use: Use this to check the teeth of a splined shaft or hub in the worksh
 
 - Geometry of involute cylindrical gears. Status: own_derivation. A point of the involute at the pressure angle α lies on the diameter d_b/cos α, and its polar angle is inv α = tan α − α. Helical gears are treated in the transverse plane with tan α_t = tan α_n/cos β and sin β_b = sin β·cos α_n.
 
-**Verification**: 8 cases (1 boundary, 5 hand_calculation, 2 reject), in [`validation/mechanical/M-2306.yaml`](validation/mechanical/M-2306.yaml).
+**Verification**: 9 cases (2 boundary, 5 hand_calculation, 2 reject), in [`validation/mechanical/M-2306.yaml`](validation/mechanical/M-2306.yaml).
 
 Related: `mechanical/M-2307`, `mechanical/M-4102`, `mechanical/M-4101`
 
 **History**
 
+- 2026-12-27 · 1.0.1 · change · A warning says when the pin touches far from the pitch circle. ([#714](https://github.com/CalcBasis/calcbasis/pull/714))
 - 2026-12-22 · 1.0.0 · added · First release. ([#499](https://github.com/CalcBasis/calcbasis/pull/499))
 
 ## mechanical/M-2307
@@ -239936,7 +239939,7 @@ Related: `mechanical/M-4005`, `mechanical/M-4003`, `mechanical/M-4007`
 
 **Gear crowning and end relief (ISO 9083 guide values)**
 
-Tier `open` · version 1.0.0 · verified by test cases, open to community checking
+Tier `open` · version 1.0.1 · verified by test cases, open to community checking
 
 How much to crown the teeth of a gear, or how much to relieve their ends and over which width, so that bending and helix errors do not load one end of the tooth, by the guide values of ISO 9083.
 
@@ -239973,11 +239976,11 @@ When to use: Use this to choose how much to take off the teeth so that they do n
 
 **Formulas**
 
-- `C_0 = 0.5·(f_sh + f_Hβ), 10 ≤ C_β ≤ 40 µm`
-- `stiff: C_0 = 0.5·f_Hβ, 10 ≤ C_β ≤ 25 µm`
-- `C_I = f_sh + 1.5·f_Hβ through hardened, half of it surface hardened`
+- `C_0 = 0.5·(f_sh + f_Hβ), C_β = max(k·min(C_0, 40 µm), 10 µm)`
+- `stiff: C_0 = 0.5·f_Hβ, C_β = max(k·min(C_0, 25 µm), 10 µm)`
+- `C_I = k·(f_sh + 1.5·f_Hβ) through hardened, half of it surface hardened`
 - `stiff: C_I = C_β`
-- `high-speed precision gears: C_β and C_I times 0.65`
+- `k = 0.65 for high-speed precision gears, otherwise 1`
 - `constant load and fast: b_I = min(0.1·b, m_n); else b_I = 0.2·b; b_red = b − 2·b_I`
 - `δ = F_m/(b·c_γ), usual: C = 3·δ to 4·δ, b_red2 = 0.75·b`
 - `precise: C = 2·δ to 3·δ, b_red2 = 0.85·b`
@@ -240004,6 +240007,7 @@ Related: `mechanical/M-4014`, `mechanical/M-4201`, `mechanical/M-4203`, `mechani
 
 **History**
 
+- 2026-12-27 · 1.0.1 · correction · The crowning of high-speed precision gears is never less than 10 µm. ([#714](https://github.com/CalcBasis/calcbasis/pull/714))
 - 2026-12-22 · 1.0.0 · added · First release. ([#505](https://github.com/CalcBasis/calcbasis/pull/505))
 
 ## mechanical/M-4018
@@ -244760,7 +244764,7 @@ Related: `mechanical/M-4018`, `mechanical/M-7302`, `mechanical/M-4202`
 
 **Strength of cold drawn spring steel wire**
 
-Tier `open` · version 1.0.0 · verified by test cases, open to community checking
+Tier `open` · version 1.0.1 · verified by test cases, open to community checking
 
 Lowest and highest tensile strength of patented cold drawn spring wire of the grades SL, SM, DM, SH and DH (IS 4454-1, EN 10270-1) from the wire diameter.
 
@@ -244801,7 +244805,7 @@ When to use: Use this to look up the strength of ordinary spring wire without th
 
 **Methods and sources**
 
-- IS 4454 (Part 1):2001, Steel wire for mechanical springs — Patented and cold drawn unalloyed steel wire (Bureau of Indian Standards, 2001 (based on prEN 10270-1)). Status: cite_only. Read for the equations of the lowest and highest strength of each grade. They were compared with the printed table, which is not reproduced: the differences stay below 12 MPa, and near 20 MPa for grade DM below 0.2 mm. <https://law.resource.org/pub/in/bis/S13/is.4454.1.2001.pdf>
+- IS 4454 (Part 1):2001, Steel wire for mechanical springs — Patented and cold drawn unalloyed steel wire (Bureau of Indian Standards, 2001 (based on prEN 10270-1)). Status: cite_only. Read for the equations of the lowest and highest strength of each grade. They were compared with the printed table, which is not reproduced: the differences stay below 12 MPa, and near 20 MPa for grade DM below 0.2 mm. <https://law.resource.org/pub/in/bis/S10/is.4454.1.2001.pdf>
 
 **Verification**: 10 cases (1 boundary, 4 hand_calculation, 4 published, 1 reject), in [`validation/mechanical/M-5001.yaml`](validation/mechanical/M-5001.yaml).
 
@@ -244809,6 +244813,7 @@ Related: `mechanical/M-5004`, `mechanical/M-5101`
 
 **History**
 
+- 2026-12-27 · 1.0.1 · maintenance · The link to IS 4454-1 works. ([#714](https://github.com/CalcBasis/calcbasis/pull/714))
 - 2026-12-22 · 1.0.0 · added · First release. ([#505](https://github.com/CalcBasis/calcbasis/pull/505))
 
 ## mechanical/M-5002
@@ -299112,7 +299117,7 @@ Related: `mechanical/Q-6104`, `mechanical/Q-6105`, `mechanical/Q-6106`, `mechani
 
 **Air flow and entry loss of an exhaust hood**
 
-Tier `open` · version 1.0.0 · verified by test cases, open to community checking
+Tier `open` · version 1.0.1 · verified by test cases, open to community checking
 
 Air flow that a hood needs to capture dust or fumes at a distance from its opening, for plain and flanged openings, slots, canopies and booths, with the static pressure in the duct behind it.
 
@@ -299158,6 +299163,7 @@ When to use: The source manual lists as design velocities 0.25 to 0.5 m/s for de
 
 **Limitations**
 
+- The surface around the source counts in full. A large duct takes a part of it away, so the flow is then a little too high, which is safe.
 - Hot sources drive their own plume, which can carry more air than the hood takes here.
 - Cross drafts, moving parts and toxic substances need more flow; follow the rules for the workplace.
 
@@ -299171,6 +299177,7 @@ Related: `mechanical/Q-6110`, `mechanical/Q-6104`, `mechanical/Q-6105`
 
 **History**
 
+- 2026-12-27 · 1.0.1 · maintenance · A limitation says what the flow leaves out. ([#714](https://github.com/CalcBasis/calcbasis/pull/714))
 - 2026-12-24 · 1.0.0 · added · First release. ([#590](https://github.com/CalcBasis/calcbasis/pull/590))
 
 ## mechanical/Q-6110
@@ -397098,7 +397105,7 @@ Related: `mechanical/Y-1101`, `mechanical/Y-1103`, `mechanical/Y-1302`
 
 **Cutting force estimated from the shear strength of the material**
 
-Tier `open` · version 1.0.0 · verified by test cases, open to community checking
+Tier `open` · version 1.0.1 · verified by test cases, open to community checking
 
 Cutting, feed and passive force of a cut from the shear strength or Brinell hardness of the material, with the shear angle after Merchant or Lee and Shaffer from the friction coefficient or from the chip thickness.
 
@@ -397150,6 +397157,7 @@ When to use: Use this for a material without tabled cutting forces, or to see ho
 
 - This is an estimate: both relations miss measured shear angles by several degrees. Use tabled specific cutting forces when there are any.
 - The source links the relation of Merchant to brittle or half ductile material and that of Lee and Shaffer to ductile material.
+- The shear strength from the Brinell hardness is for ductile material. For brittle material such as grey cast iron give shear_strength.
 
 **Methods and sources**
 
@@ -397162,6 +397170,7 @@ Related: `mechanical/Y-1102`, `mechanical/Y-1201`, `mechanical/Y-2001`
 
 **History**
 
+- 2026-12-27 · 1.0.1 · maintenance · A limitation says that the shear strength from the hardness is for ductile material. ([#714](https://github.com/CalcBasis/calcbasis/pull/714))
 - 2026-12-26 · 1.0.0 · added · First release. ([#631](https://github.com/CalcBasis/calcbasis/pull/631))
 
 ## mechanical/Y-1105
@@ -397612,7 +397621,7 @@ Related: `mechanical/Y-1003`, `mechanical/Y-1005`, `mechanical/Y-1201`
 
 **Electricity use of machining per part**
 
-Tier `open` · version 1.0.0 · verified by test cases, open to community checking
+Tier `open` · version 1.0.1 · verified by test cases, open to community checking
 
 Energy per part from base power, cutting power, drive efficiency and the times of a cycle, with the energy per volume removed, the share that really cuts, and the cost.
 
@@ -397636,9 +397645,9 @@ When to use: Use this to see where the electricity goes. On many machines the ba
 | Name | Unit | Description |
 | --- | --- | --- |
 | `part_energy` | kW*hour | Energy per part. |
-| `cutting_energy` | kW*hour | Energy of the cut itself per part. |
+| `cutting_energy` | kW*hour | Energy of the cut itself per part, at the cutting edge. |
 | `base_energy` | kW*hour | Energy of the base load per part. |
-| `cutting_share` | percent | Cutting energy over all. |
+| `cutting_share` | percent | Energy at the cutting edge over all. The losses of the drive are not part of it. |
 | `mean_power` | kW | Mean power over the cycle. |
 | `total_energy` | kW*hour | Energy of all parts. |
 | `volume_energy` | kJ/cm**3 | Energy per volume removed. |
@@ -397670,6 +397679,7 @@ Related: `mechanical/Y-1205`, `mechanical/Y-9103`
 
 **History**
 
+- 2026-12-27 · 1.0.1 · maintenance · The outputs say that the cutting energy is the energy at the cutting edge. ([#714](https://github.com/CalcBasis/calcbasis/pull/714))
 - 2026-12-26 · 1.0.0 · added · First release. ([#644](https://github.com/CalcBasis/calcbasis/pull/644))
 
 ## mechanical/Y-1301
@@ -397980,7 +397990,7 @@ Related: `mechanical/Y-1304`, `mechanical/Y-1401`, `mechanical/Y-1003`
 
 **Tool life from flank wear readings**
 
-Tier `open` · version 1.0.0 · verified by test cases, open to community checking
+Tier `open` · version 1.0.1 · verified by test cases, open to community checking
 
 Time at which the flank wear of a tool reaches the limit, read between measured points or extended from the last two, with the wear rate and the number of parts per edge.
 
@@ -398000,7 +398010,7 @@ When to use: Use this to turn wear measured under the microscope into a tool lif
 | --- | --- | --- |
 | `tool_life` | min | Cutting time until the wear limit. |
 | `wear_rate` | um/min | Wear per minute at the limit. |
-| `remaining_life` | min | Time left after the last reading. |
+| `remaining_life` | min | Time left after the last reading, 0 if the limit was reached before it. |
 | `parts_per_edge` | — | Whole parts per edge. |
 
 **Formulas**
@@ -398027,6 +398037,7 @@ Related: `mechanical/Y-1304`, `mechanical/Y-1305`, `mechanical/Y-1404`
 
 **History**
 
+- 2026-12-27 · 1.0.1 · maintenance · The output remaining_life says that it is 0 once the limit was reached. ([#714](https://github.com/CalcBasis/calcbasis/pull/714))
 - 2026-12-26 · 1.0.0 · added · First release. ([#650](https://github.com/CalcBasis/calcbasis/pull/650))
 
 ## mechanical/Y-1308
@@ -398524,7 +398535,7 @@ Related: `mechanical/Y-1201`, `mechanical/Y-1005`, `mechanical/Y-2004`, `mechani
 
 **Turning time with several passes**
 
-Tier `open` · version 1.0.0 · verified by test cases, open to community checking
+Tier `open` · version 1.0.1 · verified by test cases, open to community checking
 
 Cutting time of longitudinal turning or boring with approach and overrun, from one or several passes, at a constant spindle speed or at a constant cutting speed that follows the diameter.
 
@@ -398542,7 +398553,7 @@ When to use: Use this for the time of a turning operation. For facing and partin
 | `overrun` | mm | no | ≥ 0; default 0 | Distance after the cut that is run at feed speed. |
 | `feed_per_turn` | mm | yes | > 0 | Feed per turn. |
 | `cutting_speed` | m/min | yes | > 0 | Cutting speed. |
-| `control` | — | no | one of: `constant_rpm`, `constant_surface_speed` | constant_rpm keeps the spindle speed of the first pass; constant_surface_speed sets a new one for each pass. |
+| `control` | — | no | one of: `constant_rpm`, `constant_surface_speed` | constant_rpm keeps one spindle speed, set by the largest diameter that is cut (first pass outside, last pass in a bore); constant_surface_speed sets a new one for each pass. |
 | `highest_speed` | rpm | no | > 0 | Highest spindle speed of the machine. |
 | `return_time` | min | no | ≥ 0; default 0 | Time to go back and set the next depth, per pass. |
 
@@ -398585,6 +398596,7 @@ Related: `mechanical/Y-1001`, `mechanical/Y-1003`, `mechanical/Y-1404`, `mechani
 
 **History**
 
+- 2026-12-27 · 1.0.1 · maintenance · The input control says which diameter sets the constant spindle speed. ([#714](https://github.com/CalcBasis/calcbasis/pull/714))
 - 2026-12-26 · 1.0.0 · added · First release. ([#631](https://github.com/CalcBasis/calcbasis/pull/631))
 
 ## mechanical/Y-2003
@@ -401040,7 +401052,7 @@ Related: `mechanical/Y-2401`, `mechanical/Y-2404`
 
 **Bending stress at the root of a broach tooth**
 
-Tier `open` · version 1.0.0 · verified by test cases, open to community checking
+Tier `open` · version 1.0.1 · verified by test cases, open to community checking
 
 Bending stress at the root of a broach tooth from the rise per tooth and the specific cutting force, with the largest rise that the tooth can carry.
 
@@ -401079,7 +401091,7 @@ When to use: Use this when a broach gets a larger rise per tooth or a slimmer to
 
 **Limitations**
 
-- A chip that packs the gullet loads the tooth many times more: check mechanical/Y-2404 first.
+- A chip that packs the gullet loads the tooth many times more: check mechanical/Y-2402 first.
 - The specific cutting force grows at small chip thicknesses.
 
 **Methods and sources**
@@ -401088,10 +401100,11 @@ When to use: Use this when a broach gets a larger rise per tooth or a slimmer to
 
 **Verification**: 5 cases (2 boundary, 1 cross_check, 1 hand_calculation, 1 reject), in [`validation/mechanical/Y-2403.yaml`](validation/mechanical/Y-2403.yaml).
 
-Related: `mechanical/Y-2401`, `mechanical/Y-2404`, `mechanical/Y-1201`
+Related: `mechanical/Y-2401`, `mechanical/Y-2402`, `mechanical/Y-1201`
 
 **History**
 
+- 2026-12-27 · 1.0.1 · maintenance · The text points to mechanical/Y-2402 for the gullet. ([#714](https://github.com/CalcBasis/calcbasis/pull/714))
 - 2026-12-26 · 1.0.0 · added · First release. ([#650](https://github.com/CalcBasis/calcbasis/pull/650))
 
 ## mechanical/Y-2404
@@ -404095,7 +404108,7 @@ Related: `mechanical/Y-4001`, `mechanical/Y-2007`, `mechanical/Y-1201`
 
 **Spindle speeds that avoid chatter**
 
-Tier `open` · version 1.0.0 · verified by test cases, open to community checking
+Tier `open` · version 1.0.1 · verified by test cases, open to community checking
 
 Spindle speeds at which whole numbers of vibration waves fit between two teeth, from the chatter or natural frequency: the best one below the limit of the spindle and those next to a wanted speed.
 
@@ -404149,6 +404162,7 @@ Related: `mechanical/Y-4004`, `mechanical/Y-4001`, `mechanical/Y-2101`
 
 **History**
 
+- 2026-12-27 · 1.0.1 · change · A warning says when faster_speed lies above the highest speed of the machine. ([#714](https://github.com/CalcBasis/calcbasis/pull/714))
 - 2026-12-26 · 1.0.0 · added · First release. ([#644](https://github.com/CalcBasis/calcbasis/pull/644))
 
 ## mechanical/Y-4006
@@ -413727,7 +413741,7 @@ Related: `mechanical/Y-8001`, `mechanical/Y-7306`, `mechanical/M-1102`
 
 **Hardness of martensite after low tempering**
 
-Tier `open` · version 1.0.0 · verified by test cases, open to community checking
+Tier `open` · version 1.0.1 · verified by test cases, open to community checking
 
 Hardness of a fully hardened carbon or low alloy steel after tempering below 400 °C from its carbon and the diffusion path of the carbon, or the temperature for a wanted hardness.
 
@@ -413755,7 +413769,7 @@ When to use: Use this for low tempering of carbon, chromium-molybdenum and nicke
 
 **Formulas**
 
-- `HV_q = 1.75 + 8.2·C (GPa)`
+- `HV_q = 1.75 + 8.2·√C (GPa)`
 - `S_d = D_0·exp(−Q/(R·T))·t`
 - `H_s = 1 − 0.0052·(18 + lg S_d)²`
 - `HV = H_s·HV_q`
@@ -413773,12 +413787,13 @@ When to use: Use this for low tempering of carbon, chromium-molybdenum and nicke
 
 - Hardness of tempered martensite and the diffusion of carbon, ISIJ International 64 (10), ISIJINT-2024-140 (Iron and Steel Institute of Japan, 2024). Status: method_cited. Read for the hardness before tempering, the softening curve and the activation energies of three kinds of steel. <https://www.jstage.jst.go.jp/article/isijinternational/64/10/64_ISIJINT-2024-140/_article/-char/en>
 
-**Verification**: 7 cases (2 boundary, 1 cross_check, 1 hand_calculation, 3 reject), in [`validation/mechanical/Y-8007.yaml`](validation/mechanical/Y-8007.yaml).
+**Verification**: 8 cases (2 boundary, 1 cross_check, 1 hand_calculation, 1 published, 3 reject), in [`validation/mechanical/Y-8007.yaml`](validation/mechanical/Y-8007.yaml).
 
 Related: `mechanical/Y-8006`, `mechanical/Y-8001`, `mechanical/M-1102`
 
 **History**
 
+- 2026-12-27 · 1.0.1 · correction · The hardness of the martensite follows the root of the carbon content. ([#714](https://github.com/CalcBasis/calcbasis/pull/714))
 - 2026-12-26 · 1.0.0 · added · First release. ([#650](https://github.com/CalcBasis/calcbasis/pull/650))
 
 ## mechanical/Y-8008
@@ -413848,7 +413863,7 @@ Related: `mechanical/Y-8006`, `mechanical/Y-8001`
 
 **Furnace temperature and time for heat treating steel**
 
-Tier `open` · version 1.0.0 · verified by test cases, open to community checking
+Tier `open` · version 1.0.1 · verified by test cases, open to community checking
 
 Temperature range, heat-up time and holding time for normalizing, annealing, hardening and stress relieving common alloy and austenitic stainless steels after a US military specification, with the time and number of tempers.
 
@@ -413884,7 +413899,7 @@ When to use: An annealed alloy steel is cooled at no more than 28 K (50 °F) per
 - `t_f = t_h + t_s`
 - `t_m = 2·t_s`
 - `Temper below 1517 MPa: t_a = 1 h·max(1, t/25.4 mm)`
-- `Temper from 1517 MPa: t_a = 2 h + 1 h·⌈t/25.4 mm − 1⌉`
+- `Temper from 1517 MPa: t_a = 2 h + 1 h·⌈t/25.4 mm − 1⌉, twice (1095, 6150 and 52100 once)`
 
 **Assumptions**
 
@@ -413901,12 +413916,13 @@ When to use: An annealed alloy steel is cooled at no more than 28 K (50 °F) per
 
 - MIL-H-6875H, Heat treatment of steel, process for, 1 March 1989 (US Department of Defense, 1989). Status: public_domain. Tables read on the page images, with amendments 1 (1993) and 2 (1998), which leave them as they are. Notice 1 of 2 February 1999 cancels the specification. <https://everyspec.com/MIL-SPECS/MIL-SPECS-MIL-H/MIL-H-6875H_21377/>
 
-**Verification**: 10 cases (3 boundary, 4 published, 3 reject), in [`validation/mechanical/Y-8009.yaml`](validation/mechanical/Y-8009.yaml).
+**Verification**: 11 cases (3 boundary, 5 published, 3 reject), in [`validation/mechanical/Y-8009.yaml`](validation/mechanical/Y-8009.yaml).
 
 Related: `mechanical/Y-8001`, `mechanical/Y-8002`, `mechanical/Y-8006`, `mechanical/Y-8010`
 
 **History**
 
+- 2026-12-27 · 1.0.1 · correction · Steels 1095, 6150 and 52100 are tempered once. ([#714](https://github.com/CalcBasis/calcbasis/pull/714))
 - 2026-12-26 · 1.0.0 · added · First release. ([#666](https://github.com/CalcBasis/calcbasis/pull/666))
 
 ## mechanical/Y-8010
@@ -421783,7 +421799,7 @@ Related: `mechanical/Z-5301`, `mechanical/Z-5304`, `mechanical/Z-5408`
 
 **Driven roller conveyor for pallets: force, chain pull and power**
 
-Tier `open` · version 1.0.0 · verified by test cases, open to community checking
+Tier `open` · version 1.0.1 · verified by test cases, open to community checking
 
 Force to move and to start pallets on driven rollers, load of one roller, pull of the first chain with loops from roller to roller or with one long chain, and the motor power.
 
@@ -421831,6 +421847,7 @@ When to use: With loops from roller to roller the first chain carries everything
 - `F_a = F_r + (n_L·m + n_R·m_R)·a, T_R = F_a·D/(2000·n_R)`
 - `F_K = 2000·T_R/d_K·Σ_(i=1..n_R) η_K^(−i)`
 - `P = F_r·v/(1000·η·η_m), η_m = n_R/Σ η_K^(−i)`
+- `a_max = g·(μ_s − 2·f/D)`
 
 **Assumptions**
 
@@ -421852,6 +421869,7 @@ Related: `mechanical/Z-5303`, `mechanical/Z-5304`, `mechanical/Z-5306`, `mechani
 
 **History**
 
+- 2026-12-27 · 1.0.1 · maintenance · The formulas show the greatest acceleration. ([#714](https://github.com/CalcBasis/calcbasis/pull/714))
 - 2026-12-26 · 1.0.0 · added · First release. ([#645](https://github.com/CalcBasis/calcbasis/pull/645))
 
 ## mechanical/Z-5401
@@ -424686,7 +424704,7 @@ Related: `mechanical/Z-7001`, `mechanical/Z-7005`, `mechanical/Z-7007`
 
 **Flow of a rotary table feeder**
 
-Tier `open` · version 1.0.0 · verified by test cases, open to community checking
+Tier `open` · version 1.0.1 · verified by test cases, open to community checking
 
 Flow of a table feeder from the sleeve, its gap over the table, the angle of repose and the depth of the plough, the plough position for a given flow, the table size it needs and the speed at which the material flies off.
 
@@ -424715,7 +424733,7 @@ When to use: Set the flow roughly with the height of the sleeve and finely with 
 | `cone_radius` | mm | Radius of the foot of the cone. |
 | `volume_per_turn` | L | Volume that the plough takes per turn. |
 | `greatest_flow` | t/h | Flow with the plough at the sleeve. |
-| `cutting_depth` | mm | Depth of the plough in the cone. |
+| `cutting_depth` | mm | Depth of the plough in the cone, measured level along the radius. |
 | `greatest_speed` | rpm | Speed at which the material at the foot flies off. |
 | `table_margin` | mm | Rim of the table that stays free. |
 
@@ -424747,6 +424765,7 @@ Related: `mechanical/Z-7105`, `mechanical/Z-7106`, `mechanical/Z-7107`
 
 **History**
 
+- 2026-12-27 · 1.0.1 · maintenance · The output cutting_depth says how the depth is measured. ([#714](https://github.com/CalcBasis/calcbasis/pull/714))
 - 2026-12-26 · 1.0.0 · added · First release. ([#645](https://github.com/CalcBasis/calcbasis/pull/645))
 
 ## mechanical/Z-7105
@@ -425160,7 +425179,7 @@ Related: `mechanical/Z-8004`, `mechanical/Z-8102`, `mechanical/Z-8108`, `mechani
 
 **Saltation velocity in horizontal pneumatic conveying (Rizk)**
 
-Tier `open` · version 1.0.0 · verified by test cases, open to community checking
+Tier `open` · version 1.0.1 · verified by test cases, open to community checking
 
 Air speed at which conveyed particles begin to settle in a horizontal pipe, after Rizk, from particle size, pipe bore and material flow, with the air speed and air flow for a chosen margin.
 
@@ -425211,12 +425230,13 @@ When to use: Use this for granules in dilute phase, at the place with the highes
 
 - Jacob, K., Introduction to Pneumatic Conveying of Solids (AIChE webinar) (American Institute of Chemical Engineers). Status: method_cited. Read for the equation and its two exponents, with the particle size in mm. The lecture says that it works well for plastic pellets and that no single relation holds for all materials. <https://www.aiche.org/sites/default/files/docs/webinars/JacobK-PneumaticConveyingPDFmin.pdf>
 
-**Verification**: 5 cases (2 boundary, 2 cross_check, 1 reject), in [`validation/mechanical/Z-8004.yaml`](validation/mechanical/Z-8004.yaml).
+**Verification**: 6 cases (2 boundary, 2 cross_check, 1 hand_calculation, 1 reject), in [`validation/mechanical/Z-8004.yaml`](validation/mechanical/Z-8004.yaml).
 
 Related: `mechanical/Z-8001`, `mechanical/Z-8102`, `mechanical/Z-8108`, `mechanical/Q-6110`
 
 **History**
 
+- 2026-12-27 · 1.0.1 · change · The mass flow of air is also given when the loading is the input. ([#714](https://github.com/CalcBasis/calcbasis/pull/714))
 - 2026-12-26 · 1.0.0 · added · First release. ([#637](https://github.com/CalcBasis/calcbasis/pull/637))
 
 ## mechanical/Z-8102
