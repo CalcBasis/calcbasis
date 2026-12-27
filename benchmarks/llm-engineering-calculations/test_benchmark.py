@@ -170,6 +170,17 @@ def test_runner_against_a_fake_api_and_the_real_local_server(tmp_path, monkeypat
     assert [e["summary"]["silent_failure"]["rate"] for e in entries] == [1.0, 1.0]
 
 
+def test_comparison_is_paired_by_task():
+    def entry(mode, n01, n02):
+        replies = [{"task": "N01", "verdict": n01}, {"task": "N02", "verdict": n02}]
+        return {"access": "a", "model": "m", "mode": mode, "replies": replies}
+
+    entries = [entry("model_only", "wrong_value", "correct"), entry("model_with_calcbasis", "correct", "correct")]
+    rows = score.comparison(DATA, entries)
+    assert [r["model"] for r in rows] == ["all", "m"]
+    assert all((r["model_only"], r["model_with_calcbasis"], r["difference"]) == (0.5, 1.0, 0.5) for r in rows)
+
+
 def test_batches_cover_all_tasks_and_hide_the_kind():
     batches = [subscription.select(f"{k}/4") for k in range(1, 5)]
     assert sorted(t["id"] for b in batches for t in b.values()) == sorted(TASKS)

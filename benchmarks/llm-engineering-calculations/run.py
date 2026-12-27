@@ -25,6 +25,7 @@ from pathlib import Path
 from typing import Any
 
 from prompts import MODES, system_prompt
+from score import read_rows
 
 HERE = Path(__file__).parent
 API = "https://openrouter.ai/api/v1/chat/completions"
@@ -126,7 +127,8 @@ async def main() -> None:
 
     args.out.mkdir(exist_ok=True)
     path = args.out / f"{args.model.replace('/', '__').replace(':', '_')}.jsonl"
-    rows = [json.loads(line) for line in path.read_text().splitlines()] if path.exists() else []
+    kept = path.with_suffix(".jsonl.gz")  # finished runs are stored compressed
+    rows = [r for p in (path, kept) if p.exists() for r in read_rows(p)]
     done = {(r["task"], r["mode"], r["attempt"]) for r in rows if r["benchmark_version"] == data["version"]}
 
     from mcp import Client, StdioServerParameters

@@ -39,6 +39,9 @@ or a correlation is read, or where a printed example is rounded.
 Each rate is the mean over tasks of the mean over attempts. The 95 % interval comes from resampling tasks. With 30
 and 10 tasks these intervals are wide, and small differences between models mean nothing.
 
+`comparison` in `results.json` gives the difference between the modes, paired by task, for each model and for all models
+together. It was added after the first attempts had been graded; it changes no verdict and no other figure.
+
 ## Changing the rules
 
 Prompts, tasks, tolerances and rules change only with a new version in `tasks.json`. Replies recorded under another

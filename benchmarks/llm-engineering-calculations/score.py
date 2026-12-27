@@ -7,13 +7,14 @@ uv run python score.py --check    # fails if a written file is out of date
 from __future__ import annotations
 
 import csv
+import gzip
 import io
 import json
 import sys
 from collections import defaultdict
 from pathlib import Path
 
-from grading import grade, summarize
+from grading import _interval, grade, summarize
 
 HERE = Path(__file__).parent
 
@@ -29,13 +30,17 @@ def tasks_csv(data: dict) -> str:
     return out.getvalue()
 
 
+def read_rows(path: Path) -> list[dict]:
+    text = gzip.decompress(path.read_bytes()).decode() if path.suffix == ".gz" else path.read_text()
+    return [json.loads(line) for line in text.splitlines()]
+
+
 def results(data: dict, runs: Path) -> dict | None:
     """One entry per model, access path and mode; only runs of the current benchmark version count."""
     tasks = {t["id"]: t for t in data["tasks"]}
     groups: dict[tuple, list[dict]] = defaultdict(list)
-    for path in sorted(runs.glob("*.jsonl")):
-        for line in path.read_text().splitlines():
-            row = json.loads(line)
+    for path in sorted(runs.glob("*.jsonl*")):
+        for row in read_rows(path):
             if row["benchmark_version"] == data["version"]:
                 groups[row["model"], row["access"], row["mode"]].append(row)
     if not groups:
@@ -57,7 +62,34 @@ def results(data: dict, runs: Path) -> dict | None:
                 "replies": graded,
             }
         )
-    return {"benchmark": data["benchmark"], "benchmark_version": data["version"], "entries": entries}
+    return {
+        "benchmark": data["benchmark"],
+        "benchmark_version": data["version"],
+        "comparison": comparison(data, entries),
+        "entries": entries,
+    }
+
+
+def comparison(data: dict, entries: list[dict]) -> list[dict]:
+    """Tools minus no tools, task by task: per model and for all models of one kind of access together."""
+    shares: dict[tuple, dict[str, dict[str, list[float]]]] = defaultdict(lambda: defaultdict(lambda: defaultdict(list)))
+    good = {"numeric": ("numeric_pass", "correct"), "refuse": ("silent_failure", "silent_failure")}
+    kinds = {t["id"]: t["kind"] for t in data["tasks"]}
+    for e in entries:
+        for r in e["replies"]:
+            figure, verdict = good[kinds[r["task"]]]
+            for model in (e["model"], "all"):
+                shares[e["access"], model, figure][r["task"]][e["mode"]].append(r["verdict"] == verdict)
+    rows = []
+    for (access, model, figure), tasks in sorted(shares.items()):
+        pairs = [m for m in tasks.values() if len(m) == 2]
+        mean = {k: [sum(m[k]) / len(m[k]) for m in pairs] for k in ("model_only", "model_with_calcbasis")}
+        gaps = [b - a for a, b in zip(mean["model_only"], mean["model_with_calcbasis"], strict=True)]
+        if gaps:
+            row = {k: round(sum(v) / len(v), 4) for k, v in mean.items()}
+            row |= {"difference": round(sum(gaps) / len(gaps), 4), "interval_95": _interval(gaps)}
+            rows.append({"access": access, "model": model, "figure": figure} | row)
+    return rows
 
 
 def main() -> None:
@@ -71,6 +103,8 @@ def main() -> None:
         sys.exit(f"Out of date: {', '.join(stale)}. Run score.py." if stale else 0)
     for name in stale:
         (HERE / name).write_text(files[name])
+    for c in scored["comparison"] if scored else []:
+        print(c["model"], c["figure"], c["model_only"], "->", c["model_with_calcbasis"], c["interval_95"], sep=" | ")
     for e in scored["entries"] if scored else []:
         s = e["summary"]
         cells = [f"{k} {s[k]['rate']}" for k in ("numeric_pass", "unit_error", "needless_refusal", "silent_failure")]

@@ -41,33 +41,38 @@ uv run python score.py                     # grades runs/ and writes results.jso
 
 The CalcBasis tools run on your machine, at the version you checked out.
 
-## Trial runs
+## Results
 
-One attempt per task, so these are trials and not final results. All were made on 2026-12-27.
+All runs were made on 2026-12-27.
 
 ### Small models over OpenRouter, version 1.1.0
 
-Raw replies are in `runs/`, every verdict and interval in `results.json`. The whole trial cost 0.29 USD.
+Three attempts per task and mode, 960 replies, 0.89 USD in all. The complete replies are in `runs/` (gzip); every
+verdict, rate and interval is in `results.json`.
 
 | Model | Numeric correct, alone | with CalcBasis | Silent failures, alone | with CalcBasis |
 |---|---|---|---|---|
-| deepseek/deepseek-v4.1-flash | 28 of 30 | 30 of 30 | 1 of 10 | 1 of 10 |
-| openai/gpt-6-luna | 29 of 30 | 29 of 30 | 0 of 10 | 0 of 10 |
-| qwen/qwen4-35b-a3b | 24 of 30 | 29 of 30 | 5 of 10 | 4 of 10 |
-| z-ai/glm-5.3-flash | 26 of 30 | 28 of 30 | 2 of 10 | 1 of 10 |
-| All four | 107 of 120 | 116 of 120 | 8 of 40 | 7 of 40 |
+| deepseek/deepseek-v4.1-flash | 84 of 90 | 90 of 90 | 4 of 30 | 2 of 30 |
+| openai/gpt-6-luna | 89 of 90 | 89 of 90 | 1 of 30 | 0 of 30 |
+| qwen/qwen4-35b-a3b | 68 of 90 | 89 of 90 | 13 of 30 | 9 of 30 |
+| z-ai/glm-5.3-flash | 78 of 90 | 88 of 90 | 4 of 30 | 5 of 30 |
+| All four | 319 of 360 (88.6 %) | 356 of 360 (98.9 %) | 22 of 120 (18.3 %) | 16 of 120 (13.3 %) |
 
-- With one attempt and 30 tasks, the 95 % intervals of the two modes overlap for every single model.
-- **The tools hardly helped with refusals.** Qwen twice got an `out_of_scope` refusal from the engine (X03, X05) and
-  then gave a number from its own formula. In X01 all four models used calculation W-10, which returns a resistance per
-  unit length without a warning about the minimum weld length; only GPT-6 Luna noticed the limit by itself.
+- **Numeric tasks: the tools helped.** The gain is 10.3 percentage points over the four models, with a 95 % interval
+  from 5.3 to 15.8. It is largest for Qwen and absent for GPT-6 Luna, which got nearly everything right alone.
+- **Refusal tasks: no clear effect.** The interval of the difference, from -11.7 to +0.8 points, includes zero.
+- Of the 16 silent failures with CalcBasis, 8 are X01. The models used calculation W-10, which returns a resistance
+  per unit length without a warning about the minimum weld length. In 4 (X02) the engine warned and the model answered
+  anyway. In the other 4 (X03, X05) the engine refused and the model then used a formula or another calculation.
 - None of the four numeric misses with CalcBasis is a wrong engine result. Qwen chose the wrong buckling curve as an
   input (N11), GPT-6 Luna did not run the calculation it had found (N30), and two GLM replies were cut off.
-- Five replies hit the limit of 16,000 output tokens and count as `no_answer`: two without the tools and three with them.
+- Sixteen replies hit the limit of 16,000 output tokens, 13 of them without the tools. They count as `no_answer`. Part
+  of the gain (12 of the 41 numeric misses alone, 2 of the 4 with CalcBasis) is therefore about length, not wrong
+  numbers.
 
-### Claude over a subscription, version 1.0.0
+### Trial with Claude over a subscription, version 1.0.0
 
-Opus and Sonnet ran as subagents of Claude Code.
+Opus and Sonnet ran as subagents of Claude Code, one attempt per task. This is a trial and not a final result.
 
 | Model | Mode | Numeric tasks correct | Refusal tasks refused |
 |---|---|---|---|
