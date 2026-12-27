@@ -1,0 +1,39 @@
+---
+// Steel pipe by size and schedule, from the engine (mechanical/P-101).
+import { tables, fixed } from '../../lib/calculator-data';
+import { SCHEDULES, SIZES } from '../../calculators/pipe.ts';
+const find = (nps: string, schedule: string) => tables.pipes.find((p) => p.nps === nps && p.schedule === schedule);
+const sizes = SIZES.map(([nps, dn]) => ({ nps, dn, od: tables.pipes.find((p) => p.nps === nps)!.us.outside_diameter }));
+const schedules = [['40', 'Schedule 40 pipe dimensions'], ['80', 'Schedule 80 pipe dimensions']];
+---
+<p class="measure">Wall thickness in inches of welded and seamless steel pipe by nominal size and schedule, after ASME B36.10M. A dash means that the table has no such pipe.</p>
+<div class="scroll tall after" tabindex="0" role="region" aria-label="Pipe schedule chart, wall thickness in inches">
+  <table class="t num">
+    <thead><tr><th scope="col">NPS</th><th scope="col">DN</th><th scope="col">Outside diameter<span>in</span></th>{SCHEDULES.map((s) => <th scope="col">{/\d/.test(s) ? `Sch ${s}` : s}<span>in</span></th>)}</tr></thead>
+    <tbody>{sizes.map((s) => <tr><th scope="row">{s.nps}</th><td>{s.dn}</td><td>{fixed(s.od, 3)}</td>{SCHEDULES.map((k) => { const p = find(s.nps, k); return <td>{p ? fixed(p.us.wall_thickness, 3) : '–'}</td>; })}</tr>)}</tbody>
+  </table>
+</div>
+{schedules.map(([k, title]) => (
+  <>
+    <h3 class="h-mini">{title}</h3>
+    <div class="scroll tall after" tabindex="0" role="region" aria-label={title}>
+      <table class="t num">
+        <thead><tr><th scope="col">NPS</th><th scope="col">Outside<span>in</span></th><th scope="col">Wall<span>in</span></th><th scope="col">Inside<span>in</span></th><th scope="col">Weight<span>lb/ft</span></th><th scope="col">Outside<span>mm</span></th><th scope="col">Wall<span>mm</span></th><th scope="col">Inside<span>mm</span></th><th scope="col">Mass<span>kg/m</span></th></tr></thead>
+        <tbody>{sizes.map((s) => { const { us, metric } = find(s.nps, k)!; return <tr><th scope="row">{s.nps}</th><td>{fixed(us.outside_diameter, 3)}</td><td>{fixed(us.wall_thickness, 3)}</td><td>{fixed(us.inside_diameter, 3)}</td><td>{fixed(us.mass_per_length, 2)}</td><td>{fixed(metric.outside_diameter, 1)}</td><td>{fixed(metric.wall_thickness, 2)}</td><td>{fixed(metric.inside_diameter, 1)}</td><td>{fixed(metric.mass_per_length, 2)}</td></tr>; })}</tbody>
+      </table>
+    </div>
+  </>
+))}
+<h3 class="h-mini">How to read pipe sizes</h3>
+<ul class="list">
+  <li>The nominal size is a name, not a dimension. NPS 4 pipe is 4.5 in outside. Only from NPS 14 up is the outside diameter equal to the nominal size.</li>
+  <li>All schedules of one size have the same outside diameter. A higher schedule has a thicker wall and a smaller bore.</li>
+  <li>Schedule 40 and standard weight (STD) are the same up to NPS 10. Schedule 80 and extra strong (XS) are the same up to NPS 8. Above that they differ.</li>
+  <li>Stainless steel pipe has schedules of its own, 5S to 80S: see <a href="/calculations/mechanical/p-102-stainless-pipe-dimensions/">stainless steel pipe dimensions</a>.</li>
+</ul>
+<h3 class="h-mini">Common mistakes</h3>
+<ul class="list">
+  <li>Using the nominal size as the inside diameter in a flow calculation. For NPS 1 schedule 80 the bore is 0.957 in.</li>
+  <li>Using the full wall in a pressure calculation. The mill may deliver most seamless pipe up to 12.5% thinner, and corrosion comes on top.</li>
+  <li>Taking tube for pipe. Tube is named by its real outside diameter.</li>
+</ul>

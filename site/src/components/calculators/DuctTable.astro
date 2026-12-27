@@ -1,0 +1,37 @@
+---
+// Round and rectangular ducts at one friction rate, from the engine (mechanical/Q-6105).
+import { tables, fixed } from '../../lib/calculator-data';
+const both = [
+  { key: 'us', title: 'Duct size chart, cfm and inches', rate: '0.1 in. w.g. per 100 ft', flow: 'cfm', length: 'in', speed: 'ft/min', heights: [6, 8, 10, 12, 16], places: 1, speedPlaces: 0 },
+  { key: 'metric', title: 'Duct size chart, m³/h and millimetres', rate: '1 Pa/m', flow: 'm³/h', length: 'mm', speed: 'm/s', heights: [150, 200, 250, 300, 400], places: 0, speedPlaces: 1 },
+] as const;
+// A rectangular duct is listed with its longer side as the width and with sides of at most 1 to 4.
+const width = (w: number, h: number, places: number) => (w >= h && w <= 4 * h ? fixed(w, places) : '–');
+---
+<p class="measure">Computed by the engine for standard air (1.2 kg/m³) in galvanized steel duct with a roughness of 0.0003 ft (0.09 mm), the value of the ASHRAE friction chart. These are exact sizes: take the next standard size up. For another friction rate or duct wall, use the calculator.</p>
+{both.map((b) => (
+  <>
+    <h3 class="h-mini">{b.title}</h3>
+    <p class="measure">Friction rate {b.rate}. The velocity is for the round duct. The last columns give the width of a rectangular duct of that height with the same friction rate. A dash means that this height does not suit the flow.</p>
+    <div class="scroll tall after" tabindex="0" role="region" aria-label={b.title}>
+      <table class="t num">
+        <thead><tr><th scope="col">Air flow<span>{b.flow}</span></th><th scope="col">Round<span>{b.length}</span></th><th scope="col">Velocity<span>{b.speed}</span></th>{b.heights.map((h) => <th scope="col">{h} {b.length} high<span>width, {b.length}</span></th>)}</tr></thead>
+        <tbody>{tables.ducts[b.key].map((r) => <tr><th scope="row">{r.flow.toLocaleString('en-US')}</th><td>{fixed(r.diameter, b.places)}</td><td>{fixed(r.velocity, b.speedPlaces)}</td>{r.widths.map((w, i) => <td>{width(w, b.heights[i], b.places)}</td>)}</tr>)}</tbody>
+      </table>
+    </div>
+  </>
+))}
+<h3 class="h-mini">How to size a duct by equal friction</h3>
+<ol class="list">
+  <li>List the air flow of each section, from the fan to the last outlet.</li>
+  <li>Choose one friction rate for the whole system. It follows from the pressure the fan can spare and from the length of the longest run, fittings included. For low-pressure supply ducts the ASHRAE Handbook of Fundamentals gives 0.05 to 0.20 in. w.g. per 100 ft, about 0.4 to 1.6 Pa/m.</li>
+  <li>Find the size of each section from its own air flow at that friction rate.</li>
+  <li>Check the velocity. If it is too high for the noise you can accept, enter it as the highest velocity and the duct gets larger.</li>
+  <li>Add the losses of bends, branches, dampers and outlets. They are not part of the friction rate.</li>
+</ol>
+<h3 class="h-mini">Common mistakes</h3>
+<ul class="list">
+  <li>Replacing a round duct by a rectangular one of the same area. The rectangular duct has more wall for the same area, so it needs a larger area for the same friction.</li>
+  <li>Using the sheet metal values for flexible duct, which has several times the friction.</li>
+  <li>Taking 0.1 in. w.g. per 100 ft as a rule for every system. With a long run or a weak fan it is too much.</li>
+</ul>

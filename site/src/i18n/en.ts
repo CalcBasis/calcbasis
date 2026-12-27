@@ -105,6 +105,11 @@ export default {
       'mechanical/P-303': { title: 'Moody chart and friction factor', text: 'Darcy friction factor from Reynolds number and pipe roughness.' },
       'mechanical/M-4003': { title: 'Gear calculator', text: 'Diameters and tooth size of spur and helical gears.' },
       'mechanical/P-301': { title: 'Reynolds number calculator', text: 'Laminar or turbulent flow from velocity, diameter and viscosity.' },
+      'mechanical/D-1001': { title: 'Psychrometric chart and calculator', text: 'Relative humidity, wet bulb, dew point and enthalpy of air.' },
+      'mechanical/Q-6105': { title: 'Duct size calculator', text: 'Round and rectangular air ducts by equal friction, with a size chart.' },
+      'mechanical/P-101': { title: 'Pipe schedule chart', text: 'Diameters, wall and weight of steel pipe by NPS and schedule.' },
+      'mechanical/Y-1001': { title: 'Cutting speed and RPM calculator', text: 'Spindle speed from cutting speed and diameter, and back.' },
+      'mechanical/B-02-short': { title: 'Bolt torque calculator', text: 'Tightening torque from preload, with torque charts for inch and metric bolts.' },
     } as Record<string, { title: string; text: string }>,
   },
   report: {

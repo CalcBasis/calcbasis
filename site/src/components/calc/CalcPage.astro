@@ -15,6 +15,11 @@ import MoodySection from '../calculators/MoodySection.astro';
 import RoughnessTable from '../calculators/RoughnessTable.astro';
 import WaterTable from '../calculators/WaterTable.astro';
 import GearTable from '../calculators/GearTable.astro';
+import PsychroSection from '../calculators/PsychroSection.astro';
+import DuctTable from '../calculators/DuctTable.astro';
+import PipeTables from '../calculators/PipeTables.astro';
+import SpeedTable from '../calculators/SpeedTable.astro';
+import BoltTable from '../calculators/BoltTable.astro';
 import pageUpdates from '../../data/page-updates.json';
 import { calculatorFor } from '../../calculators/index.ts';
 import {
@@ -46,6 +51,11 @@ const extra: { key: string; title: string; Body: typeof SteamTables }[] = calcul
   'mechanical/P-303': [{ key: 'chart', title: 'Moody chart', Body: MoodySection }, { key: 'roughness', title: 'Pipe roughness', Body: RoughnessTable }],
   'mechanical/P-301': [{ key: 'water', title: 'Water by temperature', Body: WaterTable }],
   'mechanical/M-4003': [{ key: 'standard-gears', title: 'Standard spur gears', Body: GearTable }],
+  'mechanical/D-1001': [{ key: 'psychrometric-chart', title: 'Psychrometric chart', Body: PsychroSection }],
+  'mechanical/Q-6105': [{ key: 'duct-size-chart', title: 'Duct size chart', Body: DuctTable }],
+  'mechanical/P-101': [{ key: 'pipe-schedule-chart', title: 'Pipe schedule chart', Body: PipeTables }],
+  'mechanical/Y-1001': [{ key: 'rpm-chart', title: 'Formulas and RPM chart', Body: SpeedTable }],
+  'mechanical/B-02-short': [{ key: 'torque-chart', title: 'Bolt torque chart', Body: BoltTable }],
 } as Record<string, { key: string; title: string; Body: typeof SteamTables }[]>)[calc.id] ?? [] : [];
 // The full Moody chart takes the place of the small one.
 const fig = extra.some((x) => x.key === 'chart') ? undefined : FIGURES[calc.id];

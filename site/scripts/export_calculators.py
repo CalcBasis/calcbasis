@@ -2,7 +2,7 @@
 
 A calculator is a copy of an engine calculation in the browser (src/calculators). This runs the engine over a grid of
 inputs and over the calculation's own verification cases; check-calculators.mjs then compares the copy with it. The
-tables on the same pages (steam tables, pipe roughness, water, standard gears) are engine results too.
+tables on the same pages (steam, pipes, ducts, bolts and so on) are engine results too.
 """
 
 from __future__ import annotations
@@ -15,6 +15,15 @@ from pathlib import Path
 from calcbasis import api, validation
 
 STEAM, FRICTION, REYNOLDS, GEAR = "mechanical/P-123", "mechanical/P-303", "mechanical/P-301", "mechanical/M-4003"
+HUMID_AIR, DUCT, PIPE = "mechanical/D-1001", "mechanical/Q-6105", "mechanical/P-101"
+CUTTING, BOLT = "mechanical/Y-1001", "mechanical/B-02-short"
+
+
+PIPE_SCHEDULES = ("10", "20", "30", "STD", "40", "60", "XS", "80", "100", "120", "140", "160", "XXS")
+PIPE_SIZES = (
+    *("1/8", "1/4", "3/8", "1/2", "3/4", "1", "1-1/4", "1-1/2", "2", "2-1/2", "3", "3-1/2", "4", "5", "6"),
+    *("8", "10", "12", "14", "16", "18", "20", "24"),
+)
 
 
 def _grid(**axes: list) -> list[dict]:
@@ -34,6 +43,23 @@ def _steam() -> list[dict]:
         {"pressure": 0},
         {"temperature": -300},
     ]
+
+
+def _humid_air() -> list[dict]:
+    return [
+        *_grid(temperature=[-101, -40, -5, 0, 0.01, 20, 25, 60, 99, 120, 201],
+               relative_humidity=[-0.1, 0, 1e-9, 0.3, 0.8, 1, 1.1], altitude=[None, 1500, 12000]),
+        *_grid(temperature=[-20, 0, 5, 35, 110, 180], wet_bulb=[-30, -20.5, -10, -1, 0, 3, 20, 35, 60],
+               absolute_pressure=[None, 9, 60, 500]),
+        *_grid(temperature=[-20, 10, 40, 150], dew_point=[-101, -99, -25, 0, 9.5, 40, 100, 120],
+               absolute_pressure=[None, 80, 1000]),
+        *_grid(temperature=[-20, 10, 40, 150], humidity_ratio=[-0.1, 0, 1e-9, 0.001, 0.0076, 0.04, 2],
+               altitude=[None, -400, 3000]),
+        {"temperature": 25},
+        {"temperature": 25, "relative_humidity": 0.5, "wet_bulb": 18},
+        {"temperature": 25, "relative_humidity": 0.5, "altitude": 100, "absolute_pressure": 100},
+        {"relative_humidity": 0.5},
+    ]  # fmt: skip
 
 
 CASES = {
@@ -68,6 +94,45 @@ CASES = {
         ),
         {"teeth": 20},
     ],
+    HUMID_AIR: _humid_air(),
+    DUCT: [
+        *_grid(
+            flow=[0, 0.5, 50, 1000, 40000],
+            friction_rate=[1e-9, 0.6, 1, 5],
+            roughness=[0, 0.09, 3, 20],
+            height=[None, 100, 300],
+            largest_velocity=[None, 3],
+        ),
+        *_grid(
+            flow=[1500],
+            friction_rate=[0.8],
+            roughness=[-1, 0.15],
+            length=[None, 0, 25],
+            density=[None, 1.0],
+            viscosity=[None, 0.02],
+        ),
+        {"flow": 1000, "friction_rate": 1},
+    ],
+    PIPE: [
+        *_grid(nominal_size=PIPE_SIZES, schedule=PIPE_SCHEDULES),
+        {"nominal_size": "DN150", "schedule": "80"},
+        {"nominal_size": "4"},
+    ],
+    CUTTING: [
+        *_grid(
+            diameter=[0, 0.5, 12, 300],
+            cutting_speed=[None, 0, 30, 400],
+            spindle_speed=[None, 50, 12000],
+            highest_speed=[None, 0, 1000, 20000],
+        ),
+        {"cutting_speed": 100},
+    ],
+    BOLT: _grid(
+        nominal_diameter=[None, 0, 6, 12.7, 36],
+        nut_factor=[None, 0, 0.05, 0.08, 0.2, 0.35, 0.4, 1.1],
+        torque=[None, 0, 96],
+        preload=[None, 0, 40000],
+    ),
 }
 
 
@@ -78,7 +143,7 @@ def _run(calc_id: str, inputs: dict, **options) -> dict:
     return {k: v["value"] for k, v in result["results"].items()}
 
 
-def _case(calc_id: str, inputs: dict, canonical: dict[str, str]) -> dict:
+def _case(calc_id: str, inputs: dict, canonical: dict[str, str | None]) -> dict:
     """Inputs in the engine's units, with what the engine answers: results and warning codes, or an error code."""
     given = {k: v if isinstance(v, str) else {"value": v, "unit": canonical[k]} for k, v in inputs.items()}
     result = api.run_calculation(calc_id, given)
@@ -92,17 +157,26 @@ def _case(calc_id: str, inputs: dict, canonical: dict[str, str]) -> dict:
     }
 
 
-def _own_cases(cases: list[validation.Case], canonical: dict[str, str]) -> list[dict]:
-    """The inputs of the calculation's verification cases, converted to the engine's units."""
+def _own_cases(cases: list[validation.Case], canonical: dict[str, str | None]) -> list[dict]:
+    """The inputs of the calculation's verification cases, converted to the engine's units (None for a choice)."""
     out = []
     for case in cases:
+        if not set(case.data.get("inputs", {})) <= set(canonical):
+            continue  # a case about a wrong input name
         inputs = {}
         for name, given in case.data.get("inputs", {}).items():
             value, unit = (given["value"], given.get("unit", "1")) if isinstance(given, dict) else (given, "1")
-            if not isinstance(value, str) and unit != canonical[name]:
-                value = api.convert_units(value, unit, canonical[name])["result"]["value"]
+            if isinstance(value, str) and canonical[name] is not None:  # "40 degC"
+                number, _, unit = value.partition(" ")
+                value, unit = float(number), unit or "1"
+            if canonical[name] not in (None, unit):
+                converted = api.convert_units(value, unit, canonical[name])
+                if converted["status"] != "ok":
+                    break  # a case about a wrong or missing unit, which a calculator cannot be given
+                value = converted["result"]["value"]
             inputs[name] = value
-        out.append(inputs)
+        else:
+            out.append(inputs)
     return out
 
 
@@ -119,6 +193,94 @@ def _units(source: str) -> list[dict]:
     if not samples:
         raise SystemExit("export_calculators: no units found in src/calculators/units.ts")
     return samples
+
+
+def _q(value: float, unit: str) -> dict:
+    return {"value": value, "unit": unit}
+
+
+def _pipes() -> list[dict]:
+    """Every size and schedule of mechanical/P-101, in metric and US units."""
+    us = {k: "inch" for k in ("outside_diameter", "wall_thickness", "inside_diameter")} | {"mass_per_length": "lb/ft"}
+    rows = []
+    for size, schedule in itertools.product(PIPE_SIZES, PIPE_SCHEDULES):
+        inputs = {"nominal_size": size, "schedule": schedule}
+        if api.run_calculation(PIPE, inputs)["status"] == "ok":
+            rows.append({"nps": size, "schedule": schedule, "metric": _run(PIPE, inputs),
+                         "us": _run(PIPE, inputs, output_units=us)})  # fmt: skip
+    return rows
+
+
+def _ducts() -> dict:
+    """Round and rectangular sizes at one friction rate, for galvanized steel as in the ASHRAE friction chart."""
+
+    def table(flows: tuple, flow_unit: str, rate: dict, heights: tuple, length: str, velocity: str) -> list[dict]:
+        rows = []
+        for flow in flows:
+            given = {"flow": _q(flow, flow_unit), "friction_rate": rate, "roughness": _q(0.0003, "ft")}
+            round_duct = _run(DUCT, given, output_units={"diameter": length, "velocity": velocity})
+            widths = [_run(DUCT, {**given, "height": _q(h, length)}, output_units={"width": length})["width"]
+                      for h in heights]  # fmt: skip
+            rows.append({"flow": flow, "diameter": round_duct["diameter"], "velocity": round_duct["velocity"],
+                         "widths": widths})  # fmt: skip
+        return rows
+
+    cfm = (50, 75, 100, 150, 200, 250, 300, 400, 500, 600, 800, 1000, 1200, 1500, 2000, 2500, 3000, 4000, 5000)
+    m3h = (100, 150, 200, 300, 400, 500, 600, 800, 1000, 1200, 1500, 2000, 2500, 3000, 4000, 5000, 6000, 8000, 10000)
+    return {
+        "us": table(cfm, "ft**3/min", _q(0.1, "inH2O/hft"), (6, 8, 10, 12, 16), "inch", "ft/min"),
+        "metric": table(m3h, "m**3/h", _q(1, "Pa/m"), (150, 200, 250, 300, 400), "mm", "m/s"),
+    }
+
+
+def _speeds() -> dict:
+    """Spindle speeds by diameter and cutting speed."""
+
+    def table(diameters: tuple, unit: str, speeds: tuple, speed_unit: str) -> list[dict]:
+        return [{"diameter": d, "rpm": [
+            _run(CUTTING, {"diameter": _q(d, unit), "cutting_speed": _q(s, speed_unit)})["spindle_speed"]
+            for s in speeds]} for d in diameters]  # fmt: skip
+
+    sfm, metres = (50, 100, 200, 300, 500, 800, 1000), (20, 30, 60, 100, 150, 250, 300)
+    inches = (0.125, 0.1875, 0.25, 0.375, 0.5, 0.625, 0.75, 1, 1.5, 2, 3, 4)
+    return {
+        "us": {"speeds": sfm, "rows": table(inches, "inch", sfm, "ft/min")},
+        "metric": {"speeds": metres, "rows": table((3, 4, 5, 6, 8, 10, 12, 16, 20, 25, 50, 80), "mm", metres, "m/min")},
+    }
+
+
+def _bolts() -> dict:
+    """Tightening torques: inch bolts with a nut factor of 0.2, metric bolts by VDI 2230 with a friction of 0.12."""
+    inch = []
+    for size in (0.25, 0.3125, 0.375, 0.4375, 0.5, 0.5625, 0.625, 0.75, 0.875, 1, 1.125, 1.25, 1.5):
+        thread = _run("mechanical/B-15", {"nominal_diameter": _q(size, "inch"), "series": "UNC"},
+                      output_units={"stress_area": "inch**2"})  # fmt: skip
+        row = {"size": size, "threads_per_inch": thread["threads_per_inch"], "stress_area": thread["stress_area"]}
+        for grade in (2, 5, 8):
+            strength = _run("mechanical/B-104", {"grade": f"SAE_J429_grade_{grade}", "diameter": _q(size, "inch")},
+                            output_units={"proof_stress": "psi"})  # fmt: skip
+            preload = 0.75 * strength["proof_stress"] * thread["stress_area"]
+            torque = _run(BOLT, {"nominal_diameter": _q(size, "inch"), "nut_factor": 0.2,
+                                 "preload": _q(preload, "lbf")}, output_units={"torque": "lbf*ft"})  # fmt: skip
+            row[f"grade_{grade}"] = {"preload": preload, "torque": torque["torque"]}
+        inch.append(row)
+    metric = []
+    for size in (3, 4, 5, 6, 8, 10, 12, 14, 16, 18, 20, 22, 24, 27, 30, 33, 36):
+        row = {"size": size}
+        for grade in ("8.8", "10.9", "12.9"):
+            r = api.run_calculation(
+                "mechanical/B-202",
+                {"nominal_diameter": _q(size, "mm"), "property_class": grade, "friction": 0.12},
+                output_units={"permissible_preload": "kN", "tightening_torque": "N*m"},
+            )
+            if r["status"] != "ok":
+                break
+            values = {k: v["value"] for k, v in {**r["results"], **r["intermediates"]}.items()}
+            row["pitch"] = values["pitch"]
+            row[grade] = {"preload": values["permissible_preload"], "torque": values["tightening_torque"]}
+        else:
+            metric.append(row)
+    return {"inch": inch, "metric": metric}
 
 
 US = {
@@ -206,6 +368,10 @@ def _tables() -> dict:
         "roughness": roughness,
         "water": water,
         "gears": gears,
+        "pipes": _pipes(),
+        "ducts": _ducts(),
+        "speeds": _speeds(),
+        "bolts": _bolts(),
     }  # fmt: skip
 
 
@@ -214,7 +380,9 @@ def write(site: Path, catalog: dict, by_calc: dict[str, list[validation.Case]]) 
     entries = {c["id"]: c for c in catalog["calculations"]}
     checks = {}
     for calc_id, grid in CASES.items():
-        canonical = {p["name"]: p.get("unit", "1") for p in entries[calc_id]["inputs"]}
+        canonical = {
+            p["name"]: None if p["kind"] == "choice" else p.get("unit", "1") for p in entries[calc_id]["inputs"]
+        }
         cases = [*_own_cases(by_calc[calc_id], canonical), *grid]
         checks[calc_id] = {
             "version": entries[calc_id]["version"],

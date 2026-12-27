@@ -1,0 +1,39 @@
+---
+// Tightening torques from the engine: inch bolts from mechanical/B-02-short with the strengths of B-104 and the stress
+// areas of B-15, metric bolts from mechanical/B-202.
+import { tables, digits, format, inches } from '../../lib/calculator-data';
+const grades = [['grade_2', 'Grade 2'], ['grade_5', 'Grade 5'], ['grade_8', 'Grade 8']] as const;
+const classes = ['8.8', '10.9', '12.9'] as const;
+const three = (x: number) => (x < 1e4 ? digits(x, 3) : format(x, 3));
+---
+<p class="measure">Both tables are for steel bolts with coarse threads and a steel nut of matching strength. They are a starting point, not a specification: a torque given by the maker of the equipment or by the joint design comes first.</p>
+<h3 class="h-mini">Bolt torque chart, inch sizes (SAE J429)</h3>
+<p class="measure">Nut factor K = 0.2, for plain and dry bolts, and a preload of 75% of the proof load, the basis that fastener suppliers such as Fastenal use in their charts. The torque is proportional to K: for K = 0.15, a common value for lubricated bolts, multiply it by 0.75.</p>
+<div class="scroll tall after" tabindex="0" role="region" aria-label="Bolt torque chart, inch sizes">
+  <table class="t num">
+    <thead><tr><th scope="col">Size<span>in, UNC</span></th>{grades.map(([, g]) => <th scope="col">{g} torque<span>lbf·ft</span></th>)}{grades.map(([, g]) => <th scope="col">{g} preload<span>lbf</span></th>)}</tr></thead>
+    <tbody>{tables.bolts.inch.map((b) => <tr><th scope="row">{inches(b.size)}-{b.threads_per_inch}</th>{grades.map(([k]) => <td>{three(b[k].torque)}</td>)}{grades.map(([k]) => <td>{three(b[k].preload)}</td>)}</tr>)}</tbody>
+  </table>
+</div>
+<h3 class="h-mini">Bolt torque chart, metric sizes (ISO 898-1)</h3>
+<p class="measure">Highest preload and torque by VDI 2230 for hexagon bolts, with a friction coefficient of 0.12 in the thread and under the head, and 90% of the yield strength used. Other friction values are in <a href="/calculations/mechanical/b-202-assembly-preload-torque/">assembly preload and tightening torque</a>.</p>
+<div class="scroll tall after" tabindex="0" role="region" aria-label="Bolt torque chart, metric sizes">
+  <table class="t num">
+    <thead><tr><th scope="col">Size</th>{classes.map((c) => <th scope="col">{c} torque<span>N·m</span></th>)}{classes.map((c) => <th scope="col">{c} preload<span>kN</span></th>)}</tr></thead>
+    <tbody>{tables.bolts.metric.map((b) => <tr><th scope="row">M{b.size}</th>{classes.map((c) => <td>{three(b[c].torque)}</td>)}{classes.map((c) => <td>{three(b[c].preload)}</td>)}</tr>)}</tbody>
+  </table>
+</div>
+<p class="measure after">The two tables use different targets, so do not compare them row by row: 75% of the proof load is a lower preload than 90% of the yield strength.</p>
+<h3 class="h-mini">How to use a torque value</h3>
+<ol class="list">
+  <li>Find the preload that the joint needs, or take a share of the proof load of the bolt.</li>
+  <li>Find the nut factor for your finish and lubrication, from the supplier or from a test on the real parts.</li>
+  <li>Torque = K × preload × nominal diameter. With inches and pounds the result is in lbf·in: divide by 12 for lbf·ft.</li>
+  <li>Allow for scatter. The same torque can give a preload that is 25 to 35% lower or higher.</li>
+</ol>
+<h3 class="h-mini">Common mistakes</h3>
+<ul class="list">
+  <li>Using a dry torque on a lubricated bolt. Less friction means more preload for the same torque, and the bolt can yield.</li>
+  <li>Mixing lbf·ft and lbf·in, a factor of 12.</li>
+  <li>Using a torque for structural bolts (A325, A490) from this table. They are tightened to a specified preload by methods of their own.</li>
+</ul>

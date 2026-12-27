@@ -1,0 +1,37 @@
+---
+// Spindle speeds by diameter and cutting speed, from the engine (mechanical/Y-1001).
+import { tables, format, inches } from '../../lib/calculator-data';
+const both = [
+  { key: 'us', title: 'RPM chart, inches and surface feet per minute', unit: 'in', speed: 'SFM', name: (d: number) => inches(d) },
+  { key: 'metric', title: 'RPM chart, millimetres and metres per minute', unit: 'mm', speed: 'm/min', name: (d: number) => String(d) },
+] as const;
+---
+<div class="scroll after">
+  <table class="t">
+    <thead><tr><th scope="col">You want</th><th scope="col">Metric</th><th scope="col">Inch</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Spindle speed</th><td>n = 1000·v<sub>c</sub>/(π·D), with v<sub>c</sub> in m/min and D in mm</td><td>rpm = 12·SFM/(π·D) = 3.82·SFM/D, with D in inches</td></tr>
+      <tr><th scope="row">Cutting speed</th><td>v<sub>c</sub> = π·D·n/1000</td><td>SFM = π·D·rpm/12 = 0.262·D·rpm</td></tr>
+    </tbody>
+  </table>
+</div>
+{both.map((b) => (
+  <>
+    <h3 class="h-mini">{b.title}</h3>
+    <div class="scroll tall after" tabindex="0" role="region" aria-label={b.title}>
+      <table class="t num">
+        <thead><tr><th scope="col">Diameter<span>{b.unit}</span></th>{tables.speeds[b.key].speeds.map((s) => <th scope="col">{s}<span>{b.speed}</span></th>)}</tr></thead>
+        <tbody>{tables.speeds[b.key].rows.map((r) => <tr><th scope="row">{b.name(r.diameter)}</th>{r.rpm.map((n) => <td>{format(n, 3)}</td>)}</tr>)}</tbody>
+      </table>
+    </div>
+  </>
+))}
+<p class="measure after">Speeds in rpm, computed by the engine and rounded to three digits. Find the cutting speed in the tool maker's table for your material and tool. It depends on both, and on cooling and depth of cut, so this page does not guess it.</p>
+<h3 class="h-mini">From speed to feed</h3>
+<p class="measure">The spindle speed is the first half of speeds and feeds. The second is the feed rate: spindle speed × number of teeth × feed per tooth (chip load). For example, 3,000 rpm with 4 teeth and 0.05 mm per tooth gives 600 mm/min. <a href="/calculations/mechanical/y-1002-feed-per-tooth-rate/">Feed per tooth and feed rate</a> covers it, and <a href="/calculations/mechanical/y-1003-material-removal-rate/">material removal rate</a> shows what the cut removes.</p>
+<h3 class="h-mini">Common mistakes</h3>
+<ul class="list">
+  <li>Using the diameter of the workpiece in milling. What counts is the part that turns: the cutter in milling and drilling, the workpiece in turning.</li>
+  <li>Using the full diameter of a ball nose cutter at a small depth of cut. It cuts on a smaller diameter, so the real cutting speed is lower.</li>
+  <li>Mixing m/min and ft/min. 100 m/min is 328 ft/min.</li>
+</ul>

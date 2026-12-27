@@ -30,6 +30,7 @@ for (const form of document.querySelectorAll<HTMLFormElement>('form[data-calcula
         if (box.hidden) continue;
         if (f.choices) { values[f.name] = input.value; continue; }
         const number = readNumber(input.value);
+        if (number === null && f.optional) continue;
         if (number === null || Number.isNaN(number)) {
           if (!message) { wrong = f.name; message = number === null ? `Enter a value for ${f.label}.` : `${f.label} is not a number. Use a point as the decimal sign.`; }
           continue;
