@@ -1,0 +1,32 @@
+---
+// Moment of inertia of simple shapes about their centroid; the I section is the formula of mechanical/G-1201.
+const rows: [string, string, string][] = [
+  ['Rectangle, width b and depth h', 'b·h³/12', 'b·h²/6'],
+  ['Rectangular tube, outside b × h, inside b₁ × h₁', '(b·h³ − b₁·h₁³)/12', '(b·h³ − b₁·h₁³)/(6·h)'],
+  ['Solid circle, diameter d', 'π·d⁴/64', 'π·d³/32'],
+  ['Round tube, outside D, inside d', 'π·(D⁴ − d⁴)/64', 'π·(D⁴ − d⁴)/(32·D)'],
+  ['I or H section, strong axis', '(b·h³ − (b − t_w)·h_w³)/12', '2·I/h'],
+  ['I or H section, weak axis', '(2·t_f·b³ + h_w·t_w³)/12', '2·I/b'],
+];
+import Label from './Label.astro';
+---
+<p class="measure">Moment of inertia (second moment of area) about the axis through the centroid, and the elastic section modulus, for bending over the depth h unless noted. In the I section, h<sub>w</sub> = h − 2·t<sub>f</sub> is the depth of the web.</p>
+<div class="scroll after" tabindex="0" role="region" aria-label="Moment of inertia formulas">
+  <table class="t">
+    <thead><tr><th scope="col">Shape</th><th scope="col">Moment of inertia I</th><th scope="col">Section modulus I/c</th></tr></thead>
+    <tbody>{rows.map(([shape, i, w]) => <tr><th scope="row">{shape}</th><td><Label text={i} /></td><td><Label text={w} /></td></tr>)}</tbody>
+  </table>
+</div>
+<h3 class="h-mini">Parallel axis theorem</h3>
+<p class="measure">To move from the centroid to a parallel axis at distance e, add A·e²: I = I<sub>c</sub> + A·e². This is how built-up sections are added together, and why the flanges of an I beam, far from the centre, carry most of its stiffness.</p>
+<h3 class="h-mini">Other sections</h3>
+<ul class="list">
+  <li><a href="/calculations/mechanical/g-1202-box-hollow-section-properties/">Box and rectangular hollow sections</a>, <a href="/calculations/mechanical/g-1203-circular-hollow-section-properties/">round tubes</a>, <a href="/calculations/mechanical/g-1204-channel-angle-properties/">channels and angles</a></li>
+  <li>Rolled shapes from tables: <a href="/calculations/mechanical/g-1301-us-wide-flange-shapes/">American W shapes</a>, <a href="/calculations/mechanical/g-1307-ipe-ipn-beams/">IPE and IPN</a>, <a href="/calculations/mechanical/g-1308-hea-heb-hem-hd/">HEA and HEB</a>, <a href="/calculations/mechanical/g-1312-ub-uc-pfc/">British UB and UC</a></li>
+</ul>
+<h3 class="h-mini">Common mistakes</h3>
+<ul class="list">
+  <li>Mixing up area and mass moment of inertia. This page is about the area moment, in mm⁴, cm⁴ or in⁴, which is used for bending and deflection. The mass moment, in kg·m², is used for rotation: see <a href="/calculations/mechanical/m-7301-mass-moment-inertia/">mass moment of inertia</a>.</li>
+  <li>Using the wrong axis. An I beam on its side bends about the weak axis, where I is many times smaller.</li>
+  <li>Expecting the table value of a rolled beam. The root fillets are not included here, so tabulated values are a few percent higher.</li>
+</ul>

@@ -1,6 +1,6 @@
 // Runs the calculators on calculation pages (components/calculators/Calculator.astro) as their inputs change.
 import { calculatorFor } from '../calculators/index.ts';
-import { calculate, InputError, type Limits, type Outcome, type Values } from '../calculators/types.ts';
+import { asked, calculate, InputError, type Limits, type Outcome, type Values } from '../calculators/types.ts';
 import { readNumber, toEngine } from '../calculators/units.ts';
 import { show, type System } from '../calculators/view.ts';
 
@@ -16,7 +16,7 @@ for (const form of document.querySelectorAll<HTMLFormElement>('form[data-calcula
   const control = (name: string) => form.elements.namedItem(name) as HTMLInputElement | HTMLSelectElement | null;
 
   const update = () => {
-    const mode = calculator.modes?.find((m) => m.key === control('mode')!.value);
+    const mode = calculator.modes && control('mode')!.value;
     const values: Values = {};
     let outcome: Outcome | null = null;
     let message = '';
@@ -24,7 +24,7 @@ for (const form of document.querySelectorAll<HTMLFormElement>('form[data-calcula
     try {
       for (const f of calculator.fields) {
         const box = form.querySelector<HTMLElement>(`[data-field="${f.name}"]`)!;
-        box.hidden = 'optional' in box.dataset && !mode?.fields.includes(f.name);
+        box.hidden = !asked(calculator, f, mode, (name) => control(name)!.value);
         const input = control(f.name)!;
         input.removeAttribute('aria-invalid');
         if (box.hidden) continue;

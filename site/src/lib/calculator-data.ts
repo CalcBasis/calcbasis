@@ -13,6 +13,9 @@ export const tables = (json as unknown as {
     ducts: Record<'us' | 'metric', { flow: number; diameter: number; velocity: number; widths: number[] }[]>;
     speeds: Record<'us' | 'metric', { speeds: number[]; rows: { diameter: number; rpm: number[] }[] }>;
     bolts: { inch: ({ size: number; threads_per_inch: number; stress_area: number } & Record<'grade_2' | 'grade_5' | 'grade_8', Row>)[]; metric: ({ size: number; pitch: number } & Record<'8.8' | '10.9' | '12.9', Row>)[] };
+    waters: Record<'metric' | 'us', Row[]>;
+    ratios: Record<'one' | 'two', Row[]>;
+    wraps: Row[];
   };
 }).tables;
 /** Fixed count of decimals, with a real minus sign and no "-0". */

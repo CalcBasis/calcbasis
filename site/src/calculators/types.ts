@@ -23,6 +23,8 @@ export interface Field {
   sign?: boolean;
   /** May be left empty. */
   optional?: boolean;
+  /** Asked for only while the choice of this name has one of these values. */
+  when?: [name: string, ...values: string[]];
   /** Shown under "More inputs". */
   more?: boolean;
 }
@@ -47,6 +49,13 @@ export interface Calculator {
   results: Result[];
   digits: number;
   run(values: Values): Outcome;
+}
+
+/** Whether the calculator asks for this input, given the mode and the choices made so far. */
+export function asked(calculator: Calculator, f: Field, mode: string | undefined, choice: (name: string) => string): boolean {
+  const byMode = calculator.modes?.filter((m) => m.fields.includes(f.name)) ?? [];
+  if (byMode.length && !byMode.some((m) => m.key === mode)) return false;
+  return !f.when || f.when.slice(1).includes(choice(f.when[0]));
 }
 
 export interface Limits { name: string; label: string; unit: string; hard_min?: number; hard_min_exclusive?: boolean; hard_max?: number; soft_min?: number; soft_max?: number; reason?: string; required?: boolean; default?: number | string }
@@ -82,8 +91,8 @@ export function calculate(calculator: Calculator, limits: Limits[], given: Value
 }
 
 /** The one name of these inputs that was given; each of them fixes the others. */
-export function oneOf(v: Values, names: string[], message: string): string {
+export function oneOf(v: Values, names: string[], message: string, code = 'invalid_value'): string {
   const given = names.filter((x) => v[x] !== null);
-  if (given.length !== 1) throw new InputError(given.length ? 'invalid_value' : 'missing_input', message);
+  if (given.length !== 1) throw new InputError(given.length ? code : 'missing_input', message);
   return given[0];
 }
