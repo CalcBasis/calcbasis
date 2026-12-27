@@ -37,7 +37,7 @@ cases:
 - id: G-8416-V2
   title: Small room, unprotected steel, F.4, b = 1500, check against R60
   kind: hand_calculation
-  source: w_f = 0.06^½·3.5 = 0.857; k_b = 0.055; k_c = 13.7·0.06 = 0.822; t_e,d = 600·0.055·0.857·0.822 = 23.3 min
+  source: w_f = 0.06^(−½)/3.5 = 1.166; k_b = 0.055; k_c = 13.7·0.06 = 0.822; t_e,d = 600·0.055·1.166·0.822 = 31.6 min
     < 60.
   inputs:
     fire_load_density: 600 MJ/m**2
@@ -52,7 +52,7 @@ cases:
     no_warnings: true
     results:
       time_ratio:
-        value: 0.387595
+        value: 0.527340
         unit: '1'
         rel_tol: 1.0e-05
       conversion_factor:
@@ -60,7 +60,7 @@ cases:
         unit: min*m**2/MJ
         rel_tol: 1.0e-05
       ventilation_factor:
-        value: 0.857321
+        value: 1.16642
         unit: '1'
         rel_tol: 1.0e-05
       material_factor:
@@ -68,7 +68,7 @@ cases:
         unit: '1'
         rel_tol: 1.0e-05
       equivalent_time:
-        value: 23.255700566957767
+        value: 31.640408934636
         unit: min
         rel_tol: 1.0e-09
 - id: G-8416-V3
@@ -214,3 +214,26 @@ cases:
     compartment_height: 3 m
     vertical_opening_ratio: 0.3
   expect_error: out_of_scope
+- id: G-8416-V4
+  title: Small room, concrete, F.4
+  kind: hand_calculation
+  source: 'w_f = 0.04^(−½)/4 = 1.25; t_e,d = 500·0.07·1.25 = 43.75 min.'
+  inputs:
+    fire_load_density: 500 MJ/m**2
+    material: reinforced_concrete
+    ventilation_method: opening_factor
+    opening_factor: 0.04 m**0.5
+    area_ratio: 4
+    floor_area: 80 m**2
+    fire_resistance: 60 min
+  expect:
+    no_warnings: true
+    results:
+      equivalent_time:
+        value: 43.75
+        unit: min
+        rel_tol: 1.0e-09
+      ventilation_factor:
+        value: 1.25
+        unit: '1'
+        rel_tol: 1.0e-09

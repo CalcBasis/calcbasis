@@ -57,7 +57,7 @@ def _formula(v, ctx):
         fcb, zone = rb * rh * fy * delta, 1.0
     elif slenderness <= lam_r:
         ratio = (slenderness - lam_p) / (lam_r - lam_p)
-        fcb, zone = rb * rh * fy * (delta - (delta - (delta - 0.3) / rh) * ratio), 2.0
+        fcb, zone = rb * rh * fy * (delta - (delta - (delta - v["residual_ratio"]) / rh) * ratio), 2.0
     else:
         fcb, zone = 0.9 * e * rb * k / slenderness**2, 3.0
     shear_limit = 1.12 * sqrt(e * ks / fy)
@@ -97,7 +97,7 @@ register(
     Calculation(
         id=CALC_ID,
         name="Box and tub girder compression flange with torsion (AASHTO LRFD)",
-        version="1.0.0",
+        version="1.0.1",
         summary=(
             "Flexural resistance of the bottom flange of a steel box or tub girder in compression, with or without "
             "longitudinal stiffeners, reduced for the shear stress from torsion."
@@ -248,13 +248,15 @@ register(
             "λ_f = w/t_f, λ_p = 0.57·√(E·k/(F_yc·Δ)), λ_r = 0.95·√(E·k/F_yr)",
             "F_yr = (Δ − r)·F_yc ≤ F_yw",
             "λ_f ≤ λ_p: F_cb = R_b·R_h·F_yc·Δ",
-            "λ_f ≤ λ_r: F_cb = R_b·R_h·F_yc·[Δ − (Δ − (Δ − 0.3)/R_h)·(λ_f − λ_p)/(λ_r − λ_p)]",
+            "λ_f ≤ λ_r: F_cb = R_b·R_h·F_yc·[Δ − (Δ − (Δ − r)/R_h)·(λ_f − λ_p)/(λ_r − λ_p)]",
             "λ_f > λ_r: F_cb = 0.9·E·R_b·k/λ_f²",
             "F_nc = F_cb·√(1 − (f_v/(φ_v·F_cv))²), F_cv = 0.58·F_yc for λ_f ≤ 1.12·√(E·k_s/F_yc)",
         ),
         assumptions=(
             "The flange is fully effective: its width is at most one fifth of the effective span.",
             "The stiffeners have the same yield strength as the flange and divide it into equal panels.",
+            "The residual stress ratio r counts in F_yr and in the line between λ_p and λ_r. The straight girder example has 0.4 in "
+            "F_yr but 0.3 in the line, which ends above the elastic curve; the page does not follow it there.",
             "For two stiffeners k comes from the stiffness that the standard requires, I_s = 1.12·k³·w·t_f³.",
         ),
         limitations=(

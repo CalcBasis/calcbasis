@@ -63,8 +63,8 @@ def _formula(v, ctx):
     if v["load"] == "normal" and v["weld"] == "fillet":
         raise bad("A fillet weld counts as loaded in shear.", "Use shear, or transverse for a load across the weld.")
     (base_stress, base_area), (weld_stress, weld_area) = _areas(v, ctx, out)
-    more = 1.36 if transverse else 1.0
-    strengths = more * base_stress * base_area, more * weld_stress * weld_area
+    more = 1.36 if transverse else 1.0  # note 1 of the table stands at the weld metal only
+    strengths = base_stress * base_area, more * weld_stress * weld_area
     out["base_strength_nominal"], out["weld_strength_nominal"] = (value / 1.0e3 for value in strengths)
     out["nominal_strength"] = min(strengths) / 1.0e3
     out["available_strength"] = available(min(strengths), "weld", v["method"]) / 1.0e3
@@ -80,7 +80,7 @@ register(
     Calculation(
         id=CALC_ID,
         name="Strength of aluminium welds: groove, fillet, plug and stud (US manual 2020)",
-        version="1.0.0",
+        version="1.0.1",
         summary=(
             "Force that an aluminium weld may carry, as the lesser of the softened base metal and the weld metal, by the "
             "Aluminum Design Manual 2020."
@@ -152,7 +152,7 @@ register(
             "R_B = F_tuw·S_w·L_we, R_W = F_tux·S_w·L_we (complete_groove, normal)",
             "R_B = F_tuw·S_w·L_we, R_W = 0.6·F_tux·S_w·L_we (partial_groove, normal)",
             "R_B = 0.6·F_tuw·S_w·L_we, R_W = 0.6·F_tux·S_w·L_we (groove, shear)",
-            "R_B = 0.6·F_tuw·S_w·L_we, R_W = 0.6·0.85·F_tux·S_we·L_we, S_we = S_w/sqrt(2) (fillet); times 1.36 (transverse)",
+            "R_B = 0.6·F_tuw·S_w·L_we, R_W = 0.6·0.85·F_tux·S_we·L_we, S_we = S_w/sqrt(2) (fillet); R_W times 1.36 (transverse)",
             "R_B = 0.6·F_tuw·A_p, R_W = 0.6·F_tux·A_p (plug)",
             "R_B = c·F_tuw·π·D²/4, R_W = c·F_tux·π·(D − 1.191·p)²/4, c = 1 (normal), 0.6 (shear) (stud)",
             "S_w ≤ L_we/4, L_we ≤ 100·S_w (end_loaded) (fillet)",
@@ -169,7 +169,8 @@ register(
             "Welds along a member that only carry its own stress along the weld need no check for that stress.",
             "The welded base metal beside the joint must also carry the force. Use A-1206 or the net section there.",
             "Not for repeated loads. A weld that is heat treated again after welding has other strengths.",
-            "The 1.36 for a load across a fillet weld is an option of the manual. With bending of the root do not use it.",
+            "The 1.36 for a load across a fillet weld is an option of the manual, for the weld metal only. With bending of the root "
+            "do not use it.",
         ),
         sources=(
             errata_may("J.2, tables J.2.1 and J.2.2", "Areas, stresses, least sizes and factors."),

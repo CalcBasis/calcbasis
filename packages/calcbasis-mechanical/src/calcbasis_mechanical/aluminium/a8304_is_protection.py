@@ -33,7 +33,7 @@ def _formula(v, ctx):
     rating, place = v["durability"], EXPOSURES.index(v["exposure"])
     metal, bolts = v["joined_metal"], v["fastener"]
     level = GENERAL[rating][place]
-    if rating == "B" and level == 1 and v["thickness"] > 3.15 * (1.0 + EPS):
+    if rating == "B" and v["exposure"] in ("industrial_moderate", "marine") and v["thickness"] > 3.15 * (1.0 + EPS):
         level = 0
     allowed = FASTENERS[metal]
     if bolts not in allowed:
@@ -60,7 +60,7 @@ register(
     Calculation(
         id=CALC_ID,
         name="Corrosion protection of aluminium structures and joints (IS 8147)",
-        version="1.0.0",
+        version="1.0.1",
         summary=(
             "General protection of an aluminium structure and the procedure for its joints with aluminium, "
             "steel, lead or copper, by the environment, to IS 8147."
@@ -113,7 +113,7 @@ register(
             Output("insulate", "1 if the two metals must be insulated from each other.", "1", "k_i"),
         ),
         formulas=(
-            "k_P: table 18; rating B above 3.15 mm needs no protection",
+            "k_P: table 18; rating B above 3.15 mm needs no protection in moderate industrial and marine places",
             (
                 "k_J: table 19 for aluminium, 20 for galvanized steel, 21 for steel, iron and lead, 22 for "
                 "corrosion-resisting steel"

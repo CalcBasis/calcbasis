@@ -4094,7 +4094,7 @@ ALUMINIUM = {
             r"R_B = F_{tuw} S_w L_{we}, \quad R_W = F_{tux} S_w L_{we} \text{ (complete groove, normal)}",
             r"R_B = F_{tuw} S_w L_{we}, \quad R_W = 0.6 F_{tux} S_w L_{we} \text{ (partial groove, normal)}",
             r"R_B = 0.6 F_{tuw} S_w L_{we}, \quad R_W = 0.6 F_{tux} S_w L_{we} \text{ (groove, shear)}",
-            r"R_B = 0.6 F_{tuw} S_w L_{we}, \quad R_W = 0.6 \cdot 0.85 F_{tux} S_{we} L_{we}, \quad S_{we} = \frac{S_w}{\sqrt{2}} \text{ (fillet; times 1.36 if transverse)}",
+            r"R_B = 0.6 F_{tuw} S_w L_{we}, \quad R_W = 0.6 \cdot 0.85 F_{tux} S_{we} L_{we}, \quad S_{we} = \frac{S_w}{\sqrt{2}} \text{ (fillet; } R_W \text{ times 1.36 if transverse)}",
             r"R_B = 0.6 F_{tuw} A_p, \quad R_W = 0.6 F_{tux} A_p \text{ (plug)}",
             r"R_B = \frac{c \pi}{4} F_{tuw} D^2, \quad R_W = \frac{c \pi}{4} F_{tux} (D - 1.191 p)^2, \quad c = 1 \text{ or } 0.6 \text{ (stud)}",
             r"S_w \le \frac{L_{we}}{4}, \quad L_{we} \le 100 S_w \text{ (fillet)}",
@@ -4835,7 +4835,7 @@ ALUMINIUM = {
             "whole and one of five procedures for the contact faces of its joints."
         ),
         "formulas_latex": [
-            r"k_P \text{ from table 18; } k_P = 0 \text{ for rating B with } t > 3.15 \text{ mm}",
+            r"k_P \text{ from table 18; } k_P = 0 \text{ for rating B, moderate or marine, } t > 3.15 \text{ mm}",
             r"k_J \text{ from table 19 (aluminium), 20 (galvanized), 21 (steel), 22 (corrosion resisting)}",
             r"\text{aluminium, corrosion-resisting bolts: } k_J = 3 \text{ in place of } 4",
             r"\text{copper: } k_J = 3 \text{ (mild)}, \; 5 \text{ (elsewhere)}",
