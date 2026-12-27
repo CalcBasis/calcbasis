@@ -20,7 +20,8 @@ An agent connected to CalcBasis can file the report for you, without a GitHub ac
 
 Issues are public, so leave out confidential design data. Confirmed errors are fixed, covered by a new
 verification case and recorded in [ERRATA.md](ERRATA.md) and in the calculation's change history
-([CHANGELOG.md](CHANGELOG.md)), with credit to the reporter unless they prefer none.
+([CHANGELOG.md](CHANGELOG.md)), with credit to the reporter unless they prefer none. A new erratum also needs its
+root cause in `site/src/data/errata-causes.json`; the site build fails without it.
 
 ## Changing or adding a calculation
 

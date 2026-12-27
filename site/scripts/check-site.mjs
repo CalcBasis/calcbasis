@@ -171,6 +171,19 @@ for (const e of generated.errata) {
   if (!/^\d{4}-\d{2}-\d{2}$/.test(e.date)) problems.push(`errata: ${e.id} has no valid date`);
 }
 if (/YYYY-MM-DD|B-00/.test(read('dist/errata/index.html'))) problems.push('errata: the page shows the template row of ERRATA.md');
+// /errata.json and the feed hold every entry of the page; each entry has a root cause, and the counts add up.
+const errataJson = JSON.parse(read('dist/errata.json'));
+const errataFeed = read('dist/errata/rss.xml');
+const errataPage = read('dist/errata/index.html');
+for (const { id } of generated.errata) if (!errataJson.errata.some((e) => e.id === id)) problems.push(`errata: ${id} is not in errata.json`);
+for (const e of errataJson.errata) {
+  if (e.cause === 'not_recorded') problems.push(`errata: ${e.id} has no root cause. Add it to site/src/data/errata-causes.json (the causes are in site/src/lib/errata.ts)`);
+  if (!errataPage.includes(`id="${e.id}"`)) problems.push(`errata: the page has no row with the anchor ${e.id}`);
+  if (!errataFeed.includes(`/errata/#${e.id}<`)) problems.push(`errata: ${e.id} is not in the feed`);
+}
+for (const key of ['by_cause', 'by_finder']) {
+  if (errataJson[key].reduce((s, x) => s + x.count, 0) !== errataJson.errata.length) problems.push(`errata: ${key} in errata.json does not add up`);
+}
 
 // Notes: each note has a page with one h1, no broken numbers, a byline, and links to the calculations it names;
 // each of those calculation pages links back; the feed lists the note.

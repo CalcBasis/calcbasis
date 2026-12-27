@@ -1,16 +1,34 @@
 ---
-import Base from '../layouts/Base.astro';
-import Crumbs from '../components/calc/Crumbs.astro';
-import ChangeRefs from '../components/calc/ChangeRefs.astro';
-import { errata, byId, calcUrl, date } from '../lib/catalog';
-import { GITHUB_REPO } from '../i18n';
+import Base from '../../layouts/Base.astro';
+import Crumbs from '../../components/calc/Crumbs.astro';
+import ChangeRefs from '../../components/calc/ChangeRefs.astro';
+import { errata, byId, calcUrl, date } from '../../lib/catalog';
+import { CAUSES, FINDERS, byCause, byFinder, causeLabel, causeOf } from '../../lib/errata';
+import { GITHUB_REPO } from '../../i18n';
 const description = 'Confirmed errors in released CalcBasis calculations, with the affected versions, the fix and the effect on results. Entries are permanent.';
 ---
 <Base title="Errata: confirmed errors and fixes | CalcBasis" description={description} path="/errata/" graph={[]}>
   <Crumbs items={[{ name: 'Errata' }]} />
   <h1 class="calc-title">Errata</h1>
   <p class="calc-lead">Confirmed errors in released CalcBasis calculations, newest first. Every entry is permanent. A result computed with an affected version can be identified by the calculation version and result hash it carries.</p>
+  {errata.length > 0 && (
+    <>
+      <ul class="stats">
+        <li><b>{errata.length}</b><span>confirmed errata</span></li>
+        {byFinder.map((f) => <li><b>{f.count}</b><span>{FINDERS[f.key]}</span></li>)}
+        <li><b>{date(errata[0].date)}</b><span>last entry</span></li>
+      </ul>
+      <section class="list-section">
+        <h2 class="h-small">What went wrong</h2>
+        <ul class="causes">
+          {byCause.map((c) => <li><b>{c.count}</b><div>{causeLabel(c.key)}{c.key !== 'not_recorded' && <span class="small block">{CAUSES[c.key].meaning}</span>}</div></li>)}
+        </ul>
+        <p class="measure small after">Each erratum is counted once, under its main cause. For programs: <a href="/errata.json">errata.json</a> has every entry and these counts, and the <a href="/errata/rss.xml">RSS feed</a> has new entries.</p>
+      </section>
+    </>
+  )}
   <section class="list-section">
+    {errata.length > 0 && <h2 class="h-small">All entries</h2>}
     {errata.length === 0 ? (
       <p class="empty">No errata have been recorded yet: no error in a released calculation has been confirmed so far. Other changes, such as new calculations and added verification cases, are in the <a href="/changelog/">changelog</a>.</p>
     ) : (
@@ -21,7 +39,7 @@ const description = 'Confirmed errors in released CalcBasis calculations, with t
             {errata.map((e) => {
               const c = byId(e.calculation);
               const u = c && calcUrl(c);
-              return <tr><td class="mono small">{e.id}</td><td class="nowrap">{date(e.date)}</td><td>{u ? <a href={u}>{e.calculation}</a> : e.calculation}</td><td>{e.affected}</td><td>{e.fixed_in}</td><td>{e.description}</td><td>{e.effect}{e.reported_by !== '–' && <span class="small block">Reported by {e.reported_by}</span>}</td><td class="nowrap"><ChangeRefs refs={e.references} /></td></tr>;
+              return <tr id={e.id}><td class="mono small">{e.id}</td><td class="nowrap">{date(e.date)}</td><td>{u ? <a href={u}>{e.calculation}</a> : e.calculation}</td><td>{e.affected}</td><td>{e.fixed_in}</td><td>{e.fix ?? e.description}<span class="small block">Cause: {causeLabel(causeOf(e))}</span></td><td>{e.effect}{e.reported_by !== '–' && <span class="small block">Reported by {e.reported_by}</span>}</td><td class="nowrap"><ChangeRefs refs={e.references} /></td></tr>;
             })}
           </tbody>
         </table>

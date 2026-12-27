@@ -8,6 +8,8 @@ Each erratum also appears as a `correction` entry in the calculation's change hi
 A result computed with an affected version can be identified by the calculation version and
 `result_hash` it carries.
 
+The same log for programs: <https://calcbasis.com/errata.json>, and as a feed: <https://calcbasis.com/errata/rss.xml>.
+
 | Erratum | Date | Calculation | Affected versions | Fixed in | Description | Effect on results | Reported by |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | E-0032 | 2026-12-27 | mechanical/K-5211 | 1.0.0 | 1.0.1 | A moment towards the other side (M below 0) was left out of the largest force in a cage leg. | leg_force, leg_stress and use_leg, and utilization if the leg governs, only if M = G·e + M_0 + W·z_w is below 0: they were too low (450 kN, 2 m between the legs, M = -130 kN·m: 112.5 kN instead of 145 kN). With M of 0 or more nothing changes. | AI agent via report_issue (#702) |
@@ -44,7 +46,8 @@ A result computed with an affected version can be identified by the calculation 
 | E-0001 | 2026-12-15 | mechanical/W-23 | 1.0.0 | 1.1.0 | The table was entered from memory. Unwelded rolled material (IIW detail 111) was given S-N slope 3; it is 5. The class 125 for automatic longitudinal welds was described as covering fillet welds; an automatic longitudinal fillet weld (detail 322) and an as-welded longitudinal butt weld (detail 313) are FAT 112. | `base_metal_rolled`: slope 5 instead of 3, FAT unchanged. Automatic longitudinal fillet weld: FAT 112 instead of 125, about 28 % shorter calculated life. Other classes unchanged. | Found in our own review against IIW-1823-07 |
 
 <!--
-Template for a new entry (add it above the previous newest entry and remove the placeholder row):
+Template for a new entry (add it above the previous newest entry and remove the placeholder row).
+Also add its root cause to site/src/data/errata-causes.json; the site build fails without it.
 
 | E-0001 | YYYY-MM-DD | mechanical/B-00 | 1.0.0–1.0.2 | 1.0.3 | What was wrong. | Size and direction of the error, and for which inputs. | @reporter (#issue) |
 -->

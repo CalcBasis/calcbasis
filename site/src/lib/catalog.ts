@@ -85,7 +85,8 @@ export const allChanges: { calc: Calculation; change: Change }[] = calculations
  * The errata log: every correction in the change history, completed with the affected versions from ERRATA.md.
  * A row of ERRATA.md without a matching correction is still listed, so nothing confirmed can go missing.
  */
-export const errata: (Erratum & { references: NonNullable<Change['references']> })[] = (() => {
+export interface LoggedErratum extends Erratum { references: NonNullable<Change['references']>; fix?: string; reason?: string }
+export const errata: LoggedErratum[] = (() => {
   const rows = new Map(generated.errata.map((e) => [e.id, e]));
   const fromChanges = allChanges
     .filter(({ change }) => change.kind === 'correction')
@@ -94,12 +95,13 @@ export const errata: (Erratum & { references: NonNullable<Change['references']> 
       if (change.erratum) rows.delete(change.erratum);
       return {
         id: change.erratum ?? '–', date: change.date, calculation: calc.id, affected: row?.affected ?? '–',
-        fixed_in: change.version ?? row?.fixed_in ?? '–', description: change.summary,
+        fixed_in: change.version ?? row?.fixed_in ?? '–', description: row?.description ?? change.reason ?? change.summary,
         effect: change.effect_on_results ?? row?.effect ?? '–', reported_by: change.reported_by ?? row?.reported_by ?? '–',
-        references: change.references ?? [],
+        references: change.references ?? [], fix: change.summary, reason: change.reason,
       };
     });
-  return [...fromChanges, ...[...rows.values()].map((e) => ({ ...e, references: [] }))].sort((a, b) => b.date.localeCompare(a.date));
+  return [...fromChanges, ...[...rows.values()].map((e) => ({ ...e, references: [] }))]
+    .sort((a, b) => b.date.localeCompare(a.date) || b.id.localeCompare(a.id));
 })();
 export const engineVersion = catalog.engine_version;
 
