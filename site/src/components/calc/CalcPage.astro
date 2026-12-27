@@ -7,7 +7,7 @@ import { notes, noteUrl, longDate } from '../../lib/notes';
 import { comparisons, compareUrl } from '../../lib/compare';
 import Figure from '../figures/Figure.astro';
 import { FIGURES } from '../../lib/figures';
-import { GITHUB_REPO } from '../../i18n';
+import { GITHUB_REPO, defaultLocale, t } from '../../i18n';
 import { MCP_LIVE, MCP_ENDPOINT } from '../../site.config';
 import { SEO } from '../../lib/seo';
 import Calculator from '../calculators/Calculator.astro';
@@ -108,7 +108,8 @@ const edition = editionNotice(calc);
 const old = oldEdition(calc);
 const v = calc.verification!;
 const kinds = Object.entries(v.by_kind).map(([k, n]) => `${n} ${KIND[k].toLowerCase()}`).join(', ');
-const related = relatedTo(calc);
+// A related page with a calculator goes by the calculator's name, which says more than the calculation's.
+const related = relatedTo(calc).map((r) => ({ r, tool: calculatorFor(r.id) && t(defaultLocale).calculators.items[r.id] }));
 // Previous and next calculation with a page in the same group, in catalog order.
 const siblings = inGroup(domain, calc.group).filter(hasPage);
 const at = siblings.findIndex((c) => c.id === calc.id);
@@ -476,10 +477,10 @@ const graph = [
         <section id="related">
           <h2><span class="n">{n('related')}</span>Related calculations</h2>
           <ul class="related">
-            {related.map((r) => (
+            {related.map(({ r, tool }) => (
               <li>
                 <span class="mono small">{shortId(r)}</span>
-                <span>{calcUrl(r) ? <a href={calcUrl(r)}>{r.name}</a> : <>{r.name} <span class="badge">Cloud</span></>}<span class="small block">{firstSentence(r.summary)}</span></span>
+                <span>{calcUrl(r) ? <a href={calcUrl(r)}>{tool?.title ?? r.name}</a> : <>{r.name} <span class="badge">Cloud</span></>}<span class="small block">{tool?.text ?? firstSentence(r.summary)}</span></span>
               </li>
             ))}
           </ul>

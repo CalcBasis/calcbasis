@@ -1,12 +1,12 @@
 ---
-// Links to the pages with a calculator.
+// Links to the pages with a calculator: all of them, or the ones among `ids`.
 import { CALCULATORS } from '../../calculators/index.ts';
 import { byId, calcUrl } from '../../lib/catalog';
 import { t, type Locale } from '../../i18n';
-interface Props { locale: Locale; heading?: 'h3' | 'h4' }
-const { locale, heading: H = 'h3' } = Astro.props;
+interface Props { locale: Locale; heading?: 'h3' | 'h4'; ids?: string[] }
+const { locale, heading: H = 'h3', ids } = Astro.props;
 const { items } = t(locale).calculators;
-const list = CALCULATORS.map(({ id }) => {
+const list = CALCULATORS.filter(({ id }) => !ids || ids.includes(id)).map(({ id }) => {
   if (!items[id]) throw new Error(`${id} has a calculator but no text in src/i18n`);
   return { ...items[id], href: calcUrl(byId(id)!) };
 });
