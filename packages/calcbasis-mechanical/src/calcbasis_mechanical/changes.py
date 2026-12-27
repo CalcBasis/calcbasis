@@ -10085,7 +10085,7 @@ CATALOG_CHANGES = {
             "reason": "EN 1993-1-8, 3.1.2(1) and 3.9.1, allows only classes 8.8 and 10.9 to be preloaded. The values came with a warning, but could be read as valid.",
             "effect_on_results": "With slip_factor and class 4.6 to 6.8, slip_resistance and preload_force are left out; the warning class_not_for_preloading stays and says why. All other results are unchanged.",
             "pr": 731,
-            "reported_by": "Our own benchmark",
+            "reported_by": "our own benchmark",
         },
     ],
     "mechanical/B-20": [
@@ -13309,7 +13309,7 @@ CATALOG_CHANGES = {
             "reason": "The page left the rule of clause 4.5.1(2) to mechanical/W-12, so a resistance for a weld that is too short came without a hint.",
             "effect_on_results": "No existing value changes. The new output is always there; the warning comes only with weld_length.",
             "pr": 731,
-            "reported_by": "Our own benchmark",
+            "reported_by": "our own benchmark",
         },
     ],
     "mechanical/W-11": [
@@ -19126,7 +19126,7 @@ CATALOG_CHANGES = {
             "reason": "Clause 6.4.3 names this limit of the period, and the page did not. The limitations said only that the limits of the method are not checked, although the warning dynamic_analysis covers zone and height.",
             "effect_on_results": "No value changes. The new warning comes only in zone II, below 15 m, from 0.4 s.",
             "pr": 731,
-            "reported_by": "Our own benchmark",
+            "reported_by": "our own benchmark",
         },
     ],
     "mechanical/L-8306": [
