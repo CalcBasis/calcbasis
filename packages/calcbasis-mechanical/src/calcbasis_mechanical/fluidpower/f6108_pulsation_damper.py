@@ -82,7 +82,7 @@ register(
     Calculation(
         id=CALC_ID,
         name="Pulsation damper size for a reciprocating piston pump",
-        version="1.0.0",
+        version="1.0.1",
         summary=(
             "Gas volume of the damper that keeps the pressure pulsation of a crank-driven piston pump within a "
             "limit, or the pulsation left with a given damper, for one to six cylinders, single- or "
@@ -104,7 +104,13 @@ register(
         ),
         inputs=(
             positive("stroke_volume", "Volume one piston displaces on one stroke: area × stroke.", "cm**3", "q"),
-            Param("piston_count", "Cylinders of the pump.", symbol="z", hard_min=1.0, whole=True),
+            Param(
+                "piston_count",
+                "Cylinders of the pump. Factors are stored for 1 to 6; give amplitude_factor for more.",
+                symbol="z",
+                hard_min=1.0,
+                whole=True,
+            ),
             Param(
                 "pump_action",
                 "single_acting: each piston delivers on one of its two strokes. double_acting: on both.",

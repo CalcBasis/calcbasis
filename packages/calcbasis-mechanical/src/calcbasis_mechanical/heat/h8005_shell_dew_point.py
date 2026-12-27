@@ -80,7 +80,7 @@ register(
     Calculation(
         id=CALC_ID,
         name="Lined steel shell: is it kept above the acid dew point?",
-        version="1.0.0",
+        version="1.0.1",
         summary=(
             "Shell temperature of a lined duct, stack, reactor or sulfur furnace in cold, windy and in hot, still "
             "weather, the distance to the dew point of the gas and to the limit of the steel, and the outer "
@@ -138,8 +138,15 @@ register(
             ),
             Output("flux_cold", "Heat flux in cold weather.", "W/m**2", "q_1"),
             Output("flux_hot", "Heat flux in hot weather.", "W/m**2", "q_2"),
-            Output("insulation_needed", "Insulation outside the shell that keeps it above the dew point.", "mm", "s_n"),
-            Output("shell_hot_insulated", "Shell temperature in hot weather with that insulation.", "degC", "t_s3"),
+            Output(
+                "insulation_needed",
+                "Insulation outside the bare shell that keeps it above the dew point; it replaces outer_insulation.",
+                "mm",
+                "s_n",
+            ),
+            Output(
+                "shell_hot_insulated", "Shell temperature in hot weather with that insulation alone.", "degC", "t_s3"
+            ),
         ),
         formulas=(
             "k(t) = k_i + b_i·t, K(t) = k_i·t + b_i·t²/2",

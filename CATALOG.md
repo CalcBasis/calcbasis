@@ -965,7 +965,7 @@ Every calculation is listed here, including closed-source ones: what it does, it
 | [`mechanical/D-2206`](#mechanicald-2206) | Brine blowdown and concentration factor of a desalination plant | `open` | available | 1.0.0 | 6 |
 | [`mechanical/D-2301`](#mechanicald-2301) | Mechanical vapour recompression: power and discharge temperature | `open` | available | 1.0.0 | 5 |
 | [`mechanical/D-2302`](#mechanicald-2302) | Evaporator with mechanical vapour recompression: heat balance and area | `cloud` | hosted | — | — |
-| [`mechanical/D-2303`](#mechanicald-2303) | Thermal vapour recompression: motive steam of a steam ejector | `open` | available | 1.0.0 | 6 |
+| [`mechanical/D-2303`](#mechanicald-2303) | Thermal vapour recompression: motive steam of a steam ejector | `open` | available | 1.0.1 | 6 |
 | [`mechanical/D-2307`](#mechanicald-2307) | Cooling water of a barometric condenser | `open` | available | 1.0.0 | 4 |
 | [`mechanical/D-2308`](#mechanicald-2308) | Height and diameter of a barometric leg | `open` | available | 1.0.0 | 5 |
 | [`mechanical/D-2309`](#mechanicald-2309) | Vent load of a vacuum condenser | `open` | available | 1.0.0 | 4 |
@@ -996,12 +996,12 @@ Every calculation is listed here, including closed-source ones: what it does, it
 | [`mechanical/D-3208`](#mechanicald-3208) | Crystallizer with fines destruction and classified product removal | `cloud` | hosted | — | — |
 | [`mechanical/D-3209`](#mechanicald-3209) | Seed crystals for a product size | `open` | available | 1.0.0 | 5 |
 | [`mechanical/D-3211`](#mechanicald-3211) | Batch cooling crystallizer: supersaturation, size and yield over the batch | `cloud` | hosted | — | — |
-| [`mechanical/D-3301`](#mechanicald-3301) | Heat duty of a crystallizer | `open` | available | 1.0.0 | 5 |
+| [`mechanical/D-3301`](#mechanicald-3301) | Heat duty of a crystallizer | `open` | available | 1.0.1 | 5 |
 | [`mechanical/D-3302`](#mechanicald-3302) | Cooling time and surface of a batch crystallizer | `open` | available | 1.0.0 | 6 |
 | [`mechanical/D-3304`](#mechanicald-3304) | Circulation of a crystallizer for the allowed supersaturation | `open` | available | 1.0.0 | 4 |
 | [`mechanical/D-3308`](#mechanicald-3308) | Cake washing: impurity left on the solid | `open` | available | 1.0.0 | 5 |
 | [`mechanical/D-3309`](#mechanicald-3309) | Scraped surface crystallizer: area and length | `open` | available | 1.0.0 | 5 |
-| [`mechanical/D-4001`](#mechanicald-4001) | Drying rate in the constant rate period | `open` | available | 1.0.0 | 6 |
+| [`mechanical/D-4001`](#mechanicald-4001) | Drying rate in the constant rate period | `open` | available | 1.0.1 | 6 |
 | [`mechanical/D-4004`](#mechanicald-4004) | Drying time: constant and falling rate | `open` | available | 1.0.0 | 6 |
 | [`mechanical/D-4005`](#mechanicald-4005) | Drying curve and critical moisture from test weighings | `open` | available | 1.0.0 | 6 |
 | [`mechanical/D-4006`](#mechanicald-4006) | Drying time controlled by diffusion | `open` | available | 1.0.0 | 7 |
@@ -1029,7 +1029,7 @@ Every calculation is listed here, including closed-source ones: what it does, it
 | [`mechanical/D-4206`](#mechanicald-4206) | Rotary dryer: flights and speed of the shell | `open` | available | 1.0.0 | 5 |
 | [`mechanical/D-4207`](#mechanicald-4207) | Rotary dryer: power to turn the shell | `open` | available | 1.0.0 | 5 |
 | [`mechanical/D-4208`](#mechanicald-4208) | Rotary dryer: complete design in counter flow | `cloud` | hosted | — | — |
-| [`mechanical/D-4210`](#mechanicald-4210) | Steam tube rotary dryer: heating surface and tubes | `open` | available | 1.0.0 | 5 |
+| [`mechanical/D-4210`](#mechanicald-4210) | Steam tube rotary dryer: heating surface and tubes | `open` | available | 1.0.1 | 5 |
 | [`mechanical/D-4301`](#mechanicald-4301) | Tray dryer: load, trays and output | `open` | available | 1.0.0 | 4 |
 | [`mechanical/D-4302`](#mechanicald-4302) | Tunnel dryer: drying time and length | `open` | available | 1.0.0 | 5 |
 | [`mechanical/D-4303`](#mechanicald-4303) | Belt dryer: belt area, length and speed | `open` | available | 1.0.0 | 4 |
@@ -1101,7 +1101,7 @@ Every calculation is listed here, including closed-source ones: what it does, it
 | [`mechanical/F-1308`](#mechanicalf-1308) | Filter element life from its dirt holding capacity | `open` | available | 1.0.0 | 4 |
 | [`mechanical/F-1310`](#mechanicalf-1310) | Offline (kidney loop) filtration: time to clean a hydraulic tank | `open` | available | 1.0.0 | 6 |
 | [`mechanical/F-1311`](#mechanicalf-1311) | Flushing flow of hydraulic pipes (turbulent flow) | `open` | available | 1.0.0 | 5 |
-| [`mechanical/F-1312`](#mechanicalf-1312) | Tank breather: air flow, water drawn in and life of a desiccant breather | `open` | available | 1.0.0 | 4 |
+| [`mechanical/F-1312`](#mechanicalf-1312) | Tank breather: air flow, water drawn in and life of a desiccant breather | `open` | available | 1.0.1 | 4 |
 | [`mechanical/F-1401`](#mechanicalf-1401) | Orifice in a hydraulic line: flow, pressure drop or diameter | `open` | available | 1.0.0 | 6 |
 | [`mechanical/F-1402`](#mechanicalf-1402) | Orifice flow with thick oil: discharge coefficient at a low Reynolds number | `open` | available | 1.0.0 | 5 |
 | [`mechanical/F-1403`](#mechanicalf-1403) | Laminar oil flow through a long narrow bore (capillary) | `open` | available | 1.0.0 | 4 |
@@ -1152,7 +1152,7 @@ Every calculation is listed here, including closed-source ones: what it does, it
 | [`mechanical/F-2210`](#mechanicalf-2210) | Hydraulic traction drive: tractive force, wheel torque, motor pressure and flow | `open` | available | 1.0.0 | 7 |
 | [`mechanical/F-2211`](#mechanicalf-2211) | Hydraulic winch drive: drum torque, motor pressure and flow by rope layer | `open` | available | 1.0.0 | 4 |
 | [`mechanical/F-2301`](#mechanicalf-2301) | Hydrostatic drive: motor speed and torque from the pump | `open` | available | 1.0.0 | 5 |
-| [`mechanical/F-2303`](#mechanicalf-2303) | Charge pump size and loop flushing of a closed hydrostatic circuit | `open` | available | 1.0.0 | 5 |
+| [`mechanical/F-2303`](#mechanicalf-2303) | Charge pump size and loop flushing of a closed hydrostatic circuit | `open` | available | 1.0.1 | 5 |
 | [`mechanical/F-2305`](#mechanicalf-2305) | Hydrostatic drive range: base speed, constant torque and constant power | `open` | available | 1.0.1 | 6 |
 | [`mechanical/F-2307`](#mechanicalf-2307) | Closed hydrostatic loop: pressure limiter and relief valve settings | `open` | available | 1.0.0 | 6 |
 | [`mechanical/F-3001`](#mechanicalf-3001) | Hydraulic cylinder piston area, annulus area and area ratio | `open` | available | 1.0.0 | 4 |
@@ -1249,7 +1249,7 @@ Every calculation is listed here, including closed-source ones: what it does, it
 | [`mechanical/F-5108`](#mechanicalf-5108) | Hydraulic hose assembly loss with the narrow bore of the end fittings | `open` | available | 1.0.0 | 4 |
 | [`mechanical/F-5109`](#mechanicalf-5109) | Hydraulic hose volumetric expansion and effective bulk modulus | `open` | available | 1.0.0 | 4 |
 | [`mechanical/F-5112`](#mechanicalf-5112) | Burst hydraulic hose: reaction force, whip and jet speed | `open` | available | 1.0.0 | 4 |
-| [`mechanical/F-5205`](#mechanicalf-5205) | Hydraulic quick couplings: pressure and power lost | `open` | available | 1.0.0 | 4 |
+| [`mechanical/F-5205`](#mechanicalf-5205) | Hydraulic quick couplings: pressure and power lost | `open` | available | 1.0.1 | 4 |
 | [`mechanical/F-6001`](#mechanicalf-6001) | Gas change of state: pressure, volume and temperature of air or nitrogen | `open` | available | 1.0.0 | 11 |
 | [`mechanical/F-6002`](#mechanicalf-6002) | Nitrogen in accumulators: adiabatic exponent at pressure and temperature | `open` | available | 1.0.0 | 8 |
 | [`mechanical/F-6003`](#mechanicalf-6003) | Accumulator usable volume with nitrogen as a real gas | `open` | available | 1.0.0 | 7 |
@@ -1259,7 +1259,7 @@ Every calculation is listed here, including closed-source ones: what it does, it
 | [`mechanical/F-6102`](#mechanicalf-6102) | Hydraulic accumulator size for a stored oil volume | `open` | available | 1.0.0 | 5 |
 | [`mechanical/F-6103`](#mechanicalf-6103) | Accumulator for emergency supply: slow charge, fast discharge, energy | `open` | available | 1.0.0 | 5 |
 | [`mechanical/F-6107`](#mechanicalf-6107) | Accumulator size for thermal expansion of oil in a closed line | `open` | available | 1.0.0 | 6 |
-| [`mechanical/F-6108`](#mechanicalf-6108) | Pulsation damper size for a reciprocating piston pump | `open` | available | 1.0.0 | 6 |
+| [`mechanical/F-6108`](#mechanicalf-6108) | Pulsation damper size for a reciprocating piston pump | `open` | available | 1.0.1 | 6 |
 | [`mechanical/F-6109`](#mechanicalf-6109) | Accumulator size to absorb the shock of a stopped oil flow | `open` | available | 1.0.0 | 4 |
 | [`mechanical/F-6111`](#mechanicalf-6111) | Accumulator discharge time through a valve, and charging time | `open` | available | 1.0.0 | 5 |
 | [`mechanical/F-6112`](#mechanicalf-6112) | Pump cut-in and cut-out cycle with an accumulator | `open` | available | 1.0.0 | 4 |
@@ -2237,7 +2237,7 @@ Every calculation is listed here, including closed-source ones: what it does, it
 | [`mechanical/H-1305`](#mechanicalh-1305) | Best thickness and length of a fin for a given amount of material | `open` | available | 1.0.0 | 6 |
 | [`mechanical/H-1306`](#mechanicalh-1306) | Rod or support between two temperatures with heat exchange along its sides | `open` | available | 1.0.0 | 6 |
 | [`mechanical/H-1307`](#mechanicalh-1307) | Radiating fin or space radiator panel: efficiency and heat | `open` | available | 1.0.0 | 6 |
-| [`mechanical/H-1401`](#mechanicalh-1401) | Thermal contact resistance of two metal faces pressed together | `open` | available | 1.0.0 | 5 |
+| [`mechanical/H-1401`](#mechanicalh-1401) | Thermal contact resistance of two metal faces pressed together | `open` | available | 1.0.1 | 5 |
 | [`mechanical/H-1402`](#mechanicalh-1402) | Thermal grease, pad or gap filler: resistance and temperature drop | `open` | available | 1.0.0 | 5 |
 | [`mechanical/H-1405`](#mechanicalh-1405) | Spreading resistance of a small heat source on a base plate | `open` | available | 1.0.0 | 6 |
 | [`mechanical/H-1406`](#mechanicalh-1406) | Several heat sources on one plate: temperature of each | `open` | available | 1.0.0 | 5 |
@@ -2414,7 +2414,7 @@ Every calculation is listed here, including closed-source ones: what it does, it
 | [`mechanical/H-8002`](#mechanicalh-8002) | Round furnace or rotary kiln: heat loss and shell temperature through the lining | `open` | available | 1.0.0 | 4 |
 | [`mechanical/H-8003`](#mechanicalh-8003) | Lining thickness for a shell temperature or heat loss limit | `open` | available | 1.0.0 | 6 |
 | [`mechanical/H-8004`](#mechanicalh-8004) | Refractory anchors: tip temperature and added heat loss | `open` | available | 1.0.0 | 6 |
-| [`mechanical/H-8005`](#mechanicalh-8005) | Lined steel shell: is it kept above the acid dew point? | `open` | available | 1.0.0 | 5 |
+| [`mechanical/H-8005`](#mechanicalh-8005) | Lined steel shell: is it kept above the acid dew point? | `open` | available | 1.0.1 | 5 |
 | [`mechanical/H-8006`](#mechanicalh-8006) | Conductivity of refractories at high temperature, and its mean across a lining | `open` | available | 1.0.0 | 24 |
 | [`mechanical/H-8007`](#mechanicalh-8007) | Heat stored in a furnace lining and loss by starting and stopping | `open` | available | 1.0.0 | 4 |
 | [`mechanical/H-8008`](#mechanicalh-8008) | Lining of an intermittent furnace: heating, cooling and heat stored per cycle | `cloud` | hosted | — | — |
@@ -2453,7 +2453,7 @@ Every calculation is listed here, including closed-source ones: what it does, it
 | [`mechanical/H-9204`](#mechanicalh-9204) | Heat pipe: temperature drop, thermal resistance and equivalent conductivity | `open` | available | 1.0.0 | 4 |
 | [`mechanical/H-9205`](#mechanicalh-9205) | Heat pipe with control gas: vapour temperature against heat load | `cloud` | hosted | — | — |
 | [`mechanical/H-9301`](#mechanicalh-9301) | Thermowell or probe: error by conduction along the stem | `open` | available | 1.0.0 | 4 |
-| [`mechanical/H-9302`](#mechanicalh-9302) | Gas temperature sensor: radiation error, bare or with a shield | `open` | available | 1.0.0 | 7 |
+| [`mechanical/H-9302`](#mechanicalh-9302) | Gas temperature sensor: radiation error, bare or with a shield | `open` | available | 1.0.1 | 7 |
 | [`mechanical/H-9303`](#mechanicalh-9303) | Temperature probe in fast gas: recovery correction | `open` | available | 1.0.0 | 5 |
 | [`mechanical/H-9304`](#mechanicalh-9304) | Temperature sensor: time constant and lag behind a step, a ramp or a cycle | `open` | available | 1.0.0 | 6 |
 | [`mechanical/H-9305`](#mechanicalh-9305) | Sensor on a surface: error by the heat its leads draw off | `open` | available | 1.0.0 | 4 |
@@ -4044,11 +4044,11 @@ Every calculation is listed here, including closed-source ones: what it does, it
 | [`mechanical/N-1111`](#mechanicaln-1111) | Heat index: how hot humid air feels | `open` | available | 1.0.0 | 9 |
 | [`mechanical/N-1201`](#mechanicaln-1201) | Fresh air of a room: persons, air changes and make-up of exhaust (GB 50736) | `open` | available | 1.0.0 | 8 |
 | [`mechanical/N-1202`](#mechanicaln-1202) | Minimum fresh air of a room from the tables of GB 50736 | `cloud` | hosted | — | — |
-| [`mechanical/N-1203`](#mechanicaln-1203) | Carbon dioxide in a room: fresh air, steady level and rise with time | `open` | available | 1.0.0 | 7 |
+| [`mechanical/N-1203`](#mechanicaln-1203) | Carbon dioxide in a room: fresh air, steady level and rise with time | `open` | available | 1.0.1 | 7 |
 | [`mechanical/N-1204`](#mechanicaln-1204) | Pollutant in a room: fresh air, leaks, filters and air cleaner (JGJ/T 461) | `open` | available | 1.0.0 | 7 |
 | [`mechanical/N-1205`](#mechanicaln-1205) | Air change rate from the decay of a tracer gas, and time to clear a room | `open` | available | 1.0.0 | 7 |
 | [`mechanical/N-1206`](#mechanicaln-1206) | Fresh air for persons and building materials with ventilation efficiency (JGJ/T 461) | `open` | available | 1.0.0 | 7 |
-| [`mechanical/N-1207`](#mechanicaln-1207) | Source strength of fine dust in a room: people and the other sources (JGJ/T 461) | `open` | available | 1.0.0 | 7 |
+| [`mechanical/N-1207`](#mechanicaln-1207) | Source strength of fine dust in a room: people and the other sources (JGJ/T 461) | `open` | available | 1.0.1 | 7 |
 | [`mechanical/N-1208`](#mechanicaln-1208) | Release rate of chemical pollutants from building materials, with the corrections for temperature and humidity (JGJ/T 461) | `open` | available | 1.0.0 | 7 |
 | [`mechanical/N-1209`](#mechanicaln-1209) | Clean air delivery rate and filter efficiency by position: fresh, return or supply air (JGJ/T 461) | `open` | available | 1.0.0 | 7 |
 | [`mechanical/N-1210`](#mechanicaln-1210) | Fresh air system of a dwelling: air flow and fine dust filter (JGJ/T 440) | `open` | available | 1.0.0 | 8 |
@@ -4064,7 +4064,7 @@ Every calculation is listed here, including closed-source ones: what it does, it
 | [`mechanical/N-2011`](#mechanicaln-2011) | Heating load of a building: fabric, infiltration and ventilation at steady state | `open` | available | 1.0.0 | 6 |
 | [`mechanical/N-2012`](#mechanicaln-2012) | Smallest heat transfer resistance of the envelope of a heated industrial building (GB 50019 clause 5.1.6) | `open` | available | 1.0.0 | 7 |
 | [`mechanical/N-2013`](#mechanicaln-2013) | Preheating of an intermittently heated building: the time it takes and the power it needs | `open` | available | 1.0.0 | 6 |
-| [`mechanical/N-2014`](#mechanicaln-2014) | Heat balance of a ventilated workshop: air that leaves, air that is blown in and the heating that is left | `open` | available | 1.0.0 | 6 |
+| [`mechanical/N-2014`](#mechanicaln-2014) | Heat balance of a ventilated workshop: air that leaves, air that is blown in and the heating that is left | `open` | available | 1.0.1 | 6 |
 | [`mechanical/N-2101`](#mechanicaln-2101) | Cooling load of walls, roofs, windows and sun at one hour (GB 50736) | `open` | available | 1.0.0 | 6 |
 | [`mechanical/N-2104`](#mechanicaln-2104) | Cooling load and moisture of persons, light and machines | `open` | available | 1.0.0 | 5 |
 | [`mechanical/N-2105`](#mechanicaln-2105) | Hourly cooling load of a room from the tables of annex H of GB 50736 | `cloud` | hosted | — | — |
@@ -4140,7 +4140,7 @@ Every calculation is listed here, including closed-source ones: what it does, it
 | [`mechanical/N-4006`](#mechanicaln-4006) | Flame height and virtual origin of a fire (NISTIR 5516) | `open` | available | 1.0.0 | 8 |
 | [`mechanical/N-4007`](#mechanicaln-4007) | Temperature, width and flow of a smoke plume at a height (NISTIR 5516) | `open` | available | 1.0.0 | 9 |
 | [`mechanical/N-4101`](#mechanicaln-4101) | Clear height below the smoke and depth of the smoke layer (GB 51251) | `open` | available | 1.0.0 | 8 |
-| [`mechanical/N-4102`](#mechanicaln-4102) | Smoke exhaust of a smoke zone, corridor or atrium (GB 51251) | `open` | available | 1.0.0 | 12 |
+| [`mechanical/N-4102`](#mechanicaln-4102) | Smoke exhaust of a smoke zone, corridor or atrium (GB 51251) | `open` | available | 1.0.1 | 12 |
 | [`mechanical/N-4103`](#mechanicaln-4103) | Smoke exhaust a space needs, from the tables of GB 51251 | `cloud` | hosted | — | — |
 | [`mechanical/N-4104`](#mechanicaln-4104) | Largest flow of a smoke exhaust inlet and number of inlets (GB 51251) | `open` | available | 1.0.0 | 6 |
 | [`mechanical/N-4105`](#mechanicaln-4105) | Area of natural smoke vents and air inlets (GB 51251) | `open` | available | 1.0.0 | 7 |
@@ -4176,9 +4176,9 @@ Every calculation is listed here, including closed-source ones: what it does, it
 | [`mechanical/N-5101`](#mechanicaln-5101) | Chilled water cooling coil: total and sensible capacity, dry or wet | `open` | available | 1.0.0 | 6 |
 | [`mechanical/N-5102`](#mechanicaln-5102) | Heating coil: heat, hot water flow and surface | `open` | available | 1.0.0 | 7 |
 | [`mechanical/N-5103`](#mechanicaln-5103) | Finned tube coil: air side areas, heat transfer coefficient and air resistance | `open` | available | 1.0.0 | 7 |
-| [`mechanical/N-5107`](#mechanicaln-5107) | Direct evaporative cooler: supply state, saturation efficiency and the water it uses | `open` | available | 1.0.0 | 6 |
+| [`mechanical/N-5107`](#mechanicaln-5107) | Direct evaporative cooler: supply state, saturation efficiency and the water it uses | `open` | available | 1.0.1 | 6 |
 | [`mechanical/N-5108`](#mechanicaln-5108) | Indirect and two-stage evaporative cooling of air | `open` | available | 1.0.0 | 6 |
-| [`mechanical/N-5109`](#mechanicaln-5109) | Two-stage evaporative cooler: indirect stage, direct stage and the supply state | `open` | available | 1.0.0 | 6 |
+| [`mechanical/N-5109`](#mechanicaln-5109) | Two-stage evaporative cooler: indirect stage, direct stage and the supply state | `open` | available | 1.0.1 | 6 |
 | [`mechanical/N-5110`](#mechanicaln-5110) | Air filters in series: efficiency, clean air and dust load | `open` | available | 1.0.0 | 6 |
 | [`mechanical/N-5111`](#mechanicaln-5111) | Dust load of an air filter and the time between changes (JGJ/T 440) | `open` | available | 1.0.0 | 6 |
 | [`mechanical/N-5112`](#mechanicaln-5112) | Air filter: mean pressure loss, energy, cost per year and best time to change | `open` | available | 1.0.0 | 6 |
@@ -4220,7 +4220,7 @@ Every calculation is listed here, including closed-source ones: what it does, it
 | [`mechanical/N-6110`](#mechanicaln-6110) | Cold air from a high window or wall: velocity and temperature along the floor | `open` | available | 1.0.0 | 7 |
 | [`mechanical/N-6111`](#mechanicaln-6111) | Thermal plume above a warm object: air flow and height | `open` | available | 1.0.0 | 9 |
 | [`mechanical/N-6201`](#mechanicaln-6201) | Duct size from the recommended air velocity (GB 50736) | `open` | available | 1.0.0 | 7 |
-| [`mechanical/N-6202`](#mechanicaln-6202) | Allowed air leakage of ducts (GB 51251, JGJ/T 440) | `open` | available | 1.0.0 | 7 |
+| [`mechanical/N-6202`](#mechanicaln-6202) | Allowed air leakage of ducts (GB 51251, JGJ/T 440) | `open` | available | 1.0.1 | 8 |
 | [`mechanical/N-6203`](#mechanicaln-6203) | Insulation of a cold duct: surface temperature, condensation and the thickness that is needed | `open` | available | 1.0.0 | 7 |
 | [`mechanical/N-6204`](#mechanicaln-6204) | Fabric duct supply: the holes along it, the static pressure it needs and how even the air comes out | `open` | available | 1.0.0 | 6 |
 | [`mechanical/N-7001`](#mechanicaln-7001) | Radiator size: area and number of sections | `open` | available | 1.0.0 | 5 |
@@ -4239,16 +4239,16 @@ Every calculation is listed here, including closed-source ones: what it does, it
 | [`mechanical/N-7102`](#mechanicaln-7102) | Chilled water pipe: size by friction per metre and pressure loss | `open` | available | 1.0.0 | 8 |
 | [`mechanical/N-7103`](#mechanicaln-7103) | Gravity head of a hot water heating system (GB 50736) | `open` | available | 1.0.0 | 6 |
 | [`mechanical/N-7104`](#mechanicaln-7104) | Balance of parallel water loops: difference of their pressure losses | `open` | available | 1.0.0 | 6 |
-| [`mechanical/N-7105`](#mechanicaln-7105) | Radiators one after another on a single pipe riser: water temperatures and the area each one needs | `open` | available | 1.0.0 | 6 |
+| [`mechanical/N-7105`](#mechanicaln-7105) | Radiators one after another on a single pipe riser: water temperatures and the area each one needs | `open` | available | 1.0.1 | 6 |
 | [`mechanical/N-7106`](#mechanicaln-7106) | Index loop of a water system with direct or reverse return | `open` | available | 1.0.0 | 6 |
 | [`mechanical/N-7107`](#mechanicaln-7107) | Balancing valve: flow coefficient and opening for an excess pressure | `open` | available | 1.0.0 | 7 |
 | [`mechanical/N-7108`](#mechanicaln-7108) | Differential pressure bypass valve: the flow it carries, its flow capacity and its authority | `open` | available | 1.0.0 | 5 |
 | [`mechanical/N-7109`](#mechanicaln-7109) | Control valve of a coil: flow coefficient, authority and flow at part opening | `open` | available | 1.0.0 | 8 |
 | [`mechanical/N-7110`](#mechanicaln-7110) | Flow capacity of a steam control valve, with the critical flow of the technical measures | `open` | available | 1.0.0 | 5 |
-| [`mechanical/N-7111`](#mechanicaln-7111) | A coil and its control valve together: what the room really gets as the valve opens | `open` | available | 1.0.0 | 5 |
+| [`mechanical/N-7111`](#mechanicaln-7111) | A coil and its control valve together: what the room really gets as the valve opens | `open` | available | 1.0.1 | 6 |
 | [`mechanical/N-7112`](#mechanicaln-7112) | Heating pumps: electricity per heat carried (EHR, GB 50736 and GB 50189) | `open` | available | 1.0.0 | 7 |
 | [`mechanical/N-7113`](#mechanicaln-7113) | Chilled and hot water pumps: electricity per load carried (EC(H)R, GB 50736 and GB 50189) | `open` | available | 1.0.0 | 10 |
-| [`mechanical/N-7201`](#mechanicaln-7201) | Water volume of a closed heating or cooling system | `open` | available | 1.0.0 | 6 |
+| [`mechanical/N-7201`](#mechanicaln-7201) | Water volume of a closed heating or cooling system | `open` | available | 1.0.1 | 6 |
 | [`mechanical/N-7202`](#mechanicaln-7202) | Make-up water and make-up pump of a closed water system (GB 50736) | `open` | available | 1.0.0 | 6 |
 | [`mechanical/N-7203`](#mechanicaln-7203) | Glycol in a water system: the flow, the friction, the pump and the coil against the same system on water | `open` | available | 1.0.0 | 5 |
 | [`mechanical/N-7204`](#mechanicaln-7204) | Buffer tank of a chiller or heat pump: volume for the shortest running time | `open` | available | 1.0.0 | 6 |
@@ -4264,23 +4264,23 @@ Every calculation is listed here, including closed-source ones: what it does, it
 | [`mechanical/N-8006`](#mechanicaln-8006) | Reciprocating refrigeration compressor: clearance and actual volumetric efficiency, displacement | `open` | available | 1.0.0 | 9 |
 | [`mechanical/N-8007`](#mechanicaln-8007) | Compressor discharge temperature from the pressure ratio | `open` | available | 1.0.0 | 7 |
 | [`mechanical/N-8008`](#mechanicaln-8008) | Compressor performance from the ten-coefficient polynomial of ANSI/AHRI 540 | `open` | available | 1.0.0 | 8 |
-| [`mechanical/N-8009`](#mechanicaln-8009) | Balance point of a refrigeration system: compressor, condenser and evaporator together | `open` | available | 1.0.0 | 7 |
+| [`mechanical/N-8009`](#mechanicaln-8009) | Balance point of a refrigeration system: compressor, condenser and evaporator together | `open` | available | 1.0.1 | 7 |
 | [`mechanical/N-8010`](#mechanicaln-8010) | Saturation properties of a refrigerant at a temperature or a pressure | `cloud` | hosted | — | — |
 | [`mechanical/N-8101`](#mechanicaln-8101) | Condenser: heat rejection ratio, coolant and condensing temperature | `open` | available | 1.0.0 | 9 |
 | [`mechanical/N-8102`](#mechanicaln-8102) | Air cooled condenser: heat rejected, air flow and surface | `open` | available | 1.0.0 | 8 |
 | [`mechanical/N-8103`](#mechanicaln-8103) | Water cooled condenser: heat rejected, cooling water and surface | `open` | available | 1.0.0 | 7 |
 | [`mechanical/N-8104`](#mechanicaln-8104) | Wilson plot: outside and inside heat transfer coefficients from tests at several water velocities | `open` | available | 1.0.0 | 6 |
 | [`mechanical/N-8105`](#mechanicaln-8105) | Evaporator: surface, flow of the fluid that is cooled and the mean temperature difference | `open` | available | 1.0.0 | 8 |
-| [`mechanical/N-8106`](#mechanicaln-8106) | Capillary tube: length by the stepwise momentum balance, with the choked flow | `open` | available | 1.0.0 | 6 |
+| [`mechanical/N-8106`](#mechanicaln-8106) | Capillary tube: length by the stepwise momentum balance, with the choked flow | `open` | available | 1.0.1 | 7 |
 | [`mechanical/N-8107`](#mechanicaln-8107) | Expansion valve orifice: flow from the pressure difference | `open` | available | 1.0.0 | 8 |
 | [`mechanical/N-8108`](#mechanicaln-8108) | Thermostatic expansion valve: superheat from the spring force and the bellows | `open` | available | 1.0.0 | 8 |
-| [`mechanical/N-8109`](#mechanicaln-8109) | Refrigerant line: pressure loss and loss of saturation temperature | `open` | available | 1.0.0 | 8 |
+| [`mechanical/N-8109`](#mechanicaln-8109) | Refrigerant line: pressure loss and loss of saturation temperature | `open` | available | 1.0.1 | 9 |
 | [`mechanical/N-8112`](#mechanicaln-8112) | Static head of liquid refrigerant: the evaporating temperature it raises | `open` | available | 1.0.0 | 7 |
 | [`mechanical/N-8201`](#mechanicaln-8201) | Single-effect absorption chiller: solution flows, generator, absorber and condenser heat | `open` | available | 1.0.0 | 7 |
 | [`mechanical/N-8202`](#mechanicaln-8202) | Ammonia-water absorption cycle: solution flows, rectification and the loads of every part | `open` | available | 1.0.0 | 7 |
 | [`mechanical/N-8204`](#mechanicaln-8204) | Air source heat pump: heating capacity in winter (GB 50736) | `open` | available | 1.0.0 | 7 |
 | [`mechanical/N-8205`](#mechanicaln-8205) | Heat pump: balance point temperature and auxiliary heat | `open` | available | 1.0.0 | 8 |
-| [`mechanical/N-8206`](#mechanicaln-8206) | Heat pump over a season: coefficient of performance by the bin method | `open` | available | 1.0.0 | 7 |
+| [`mechanical/N-8206`](#mechanicaln-8206) | Heat pump over a season: coefficient of performance by the bin method | `open` | available | 1.0.1 | 7 |
 | [`mechanical/N-8207`](#mechanicaln-8207) | Water loop heat pump: heat that the loop needs in winter and gives off in summer | `open` | available | 1.0.0 | 9 |
 | [`mechanical/N-8208`](#mechanicaln-8208) | Water source heat pump: flow of source water | `open` | available | 1.0.0 | 5 |
 | [`mechanical/N-8209`](#mechanicaln-8209) | Ground source heat pump: yearly balance of the heat put into the ground and taken out | `open` | available | 1.0.0 | 6 |
@@ -4305,7 +4305,7 @@ Every calculation is listed here, including closed-source ones: what it does, it
 | [`mechanical/N-8409`](#mechanicaln-8409) | Solar heating: total collector area from the solar fraction (GB 50495-2009, superseded) | `open` | available | 1.0.0 | 5 |
 | [`mechanical/N-8410`](#mechanicaln-8410) | Heat loss rate of the pipes and the tank of a solar heating system (GB 50495, superseded edition) | `open` | available | 1.0.0 | 6 |
 | [`mechanical/N-8411`](#mechanicaln-8411) | Energy, money and carbon dioxide a solar heating system saves over its life (GB 50495, superseded edition) | `open` | available | 1.0.0 | 6 |
-| [`mechanical/N-8413`](#mechanicaln-8413) | Least spacing between rows of solar collectors so that they do not shade each other | `open` | available | 1.0.0 | 6 |
+| [`mechanical/N-8413`](#mechanicaln-8413) | Least spacing between rows of solar collectors so that they do not shade each other | `open` | available | 1.0.1 | 6 |
 | [`mechanical/N-8501`](#mechanicaln-8501) | Cold store: load of the cooling equipment and of the compressors (GB 50072-2010) | `open` | available | 1.0.0 | 6 |
 | [`mechanical/N-8502`](#mechanicaln-8502) | Capacity a cold store counts as, from the nominal volume of its rooms (GB 50072-2021 clause 3.0.2) | `open` | available | 1.0.0 | 8 |
 | [`mechanical/N-8503`](#mechanicaln-8503) | Goods a chilling or freezing room works through in a day, on overhead rails or on shelf freezers (GB 50072-2010 clause 6.2) | `open` | available | 1.0.0 | 7 |
@@ -5595,7 +5595,7 @@ Every calculation is listed here, including closed-source ones: what it does, it
 | [`mechanical/U-6306`](#mechanicalu-6306) | Mean conversion of solids of several sizes in a kiln, on a belt or in a fluidized bed | `open` | available | 1.0.0 | 6 |
 | [`mechanical/U-6308`](#mechanicalu-6308) | Limestone calcination: equilibrium pressure of carbon dioxide and heat | `open` | available | 1.0.0 | 4 |
 | [`mechanical/U-7001`](#mechanicalu-7001) | Gas holdup in a bubble column by seven correlations | `open` | available | 1.0.0 | 4 |
-| [`mechanical/U-7002`](#mechanicalu-7002) | Flow regime of a bubble column: transition velocity | `open` | available | 1.0.0 | 4 |
+| [`mechanical/U-7002`](#mechanicalu-7002) | Flow regime of a bubble column: transition velocity | `open` | available | 1.0.1 | 5 |
 | [`mechanical/U-7003`](#mechanicalu-7003) | Interfacial area and bubble diameter in a bubble column | `open` | available | 1.0.0 | 4 |
 | [`mechanical/U-7004`](#mechanicalu-7004) | Mass transfer coefficient of a bubble column | `open` | available | 1.0.0 | 4 |
 | [`mechanical/U-7005`](#mechanicalu-7005) | Gas holdup in a bubble column with molten wax (Fischer-Tropsch) | `open` | available | 1.0.0 | 7 |
@@ -6080,7 +6080,7 @@ Every calculation is listed here, including closed-source ones: what it does, it
 | [`mechanical/X-4002`](#mechanicalx-4002) | Loading and flooding velocity of a packed column (Billet and Schultes) | `open` | available | 1.0.0 | 5 |
 | [`mechanical/X-4003`](#mechanicalx-4003) | Pressure loss of a dry and wet packing with wall effect (Billet and Schultes) | `open` | available | 1.0.0 | 5 |
 | [`mechanical/X-4005`](#mechanicalx-4005) | Flooding of structured packings and sandwich packings from the Wallis plot: diameter or approach | `open` | available | 1.0.0 | 11 |
-| [`mechanical/X-4009`](#mechanicalx-4009) | Packed column: flooding and pressure loss by three methods side by side | `open` | available | 1.0.0 | 4 |
+| [`mechanical/X-4009`](#mechanicalx-4009) | Packed column: flooding and pressure loss by three methods side by side | `open` | available | 1.0.1 | 4 |
 | [`mechanical/X-4010`](#mechanicalx-4010) | Packed column with several beds: pressure profile | `open` | available | 1.0.0 | 4 |
 | [`mechanical/X-4011`](#mechanicalx-4011) | Operating range of a packed column: highest and lowest load | `open` | available | 1.0.0 | 4 |
 | [`mechanical/X-4101`](#mechanicalx-4101) | Wetted area and mass transfer coefficients of random packing (Onda) | `open` | available | 1.0.0 | 4 |
@@ -68138,7 +68138,7 @@ Related: `mechanical/D-2301`, `mechanical/D-2303`, `mechanical/D-2101`, `mechani
 
 **Thermal vapour recompression: motive steam of a steam ejector**
 
-Tier `open` · version 1.0.0 · verified by test cases, open to community checking
+Tier `open` · version 1.0.1 · verified by test cases, open to community checking
 
 Motive steam that a steam jet ejector needs to raise part of the vapour of an evaporator to the pressure of its heater, and the live steam this saves.
 
@@ -68185,6 +68185,7 @@ When to use: Use this when high pressure steam is at hand and part of the vapour
 
 - The equation is a fit to a chart for ejectors at their design point. An ejector gives much less at another discharge pressure; the maker must confirm it.
 - The motive steam ends up in the heater, so the plant makes more condensate than it evaporates from the liquor of this effect.
+- The equation covers compression ratios from 1.89 and up to 4 kg of motive steam per kg of vapour. Other cases are refused.
 
 **Methods and sources**
 
@@ -68197,6 +68198,7 @@ Related: `mechanical/D-2301`, `mechanical/D-2106`, `mechanical/D-2202`
 
 **History**
 
+- 2026-12-27 · 1.0.1 · maintenance · Gives the range of the equation. ([#743](https://github.com/CalcBasis/calcbasis/pull/743))
 - 2026-12-23 · 1.0.0 · added · First release. ([#537](https://github.com/CalcBasis/calcbasis/pull/537))
 
 ## mechanical/D-2307
@@ -69957,7 +69959,7 @@ Related: `mechanical/D-3209`, `mechanical/D-3302`, `mechanical/D-3104`, `mechani
 
 **Heat duty of a crystallizer**
 
-Tier `open` · version 1.0.0 · verified by test cases, open to community checking
+Tier `open` · version 1.0.1 · verified by test cases, open to community checking
 
 Heat to be taken out of a crystallizer, or put in: cooling of the solution, heat of crystallization, stirrer power and evaporation. With the water that would have to evaporate to do without a cooler.
 
@@ -69984,7 +69986,7 @@ When to use: Use this for the cooler of a cooling crystallizer, the heater of an
 | `solution_heat` | kW | Heat from cooling the feed. |
 | `crystallization_heat` | kW | Heat of crystallization. |
 | `evaporation_heat` | kW | Heat the evaporation takes. |
-| `adiabatic_evaporation` | kg/h | Water that would evaporate without any cooler or heater. |
+| `adiabatic_evaporation` | kg/h | Water that would evaporate without any cooler or heater; 0 if the feed is too cold for it. |
 
 **Formulas**
 
@@ -70014,6 +70016,7 @@ Related: `mechanical/D-3001`, `mechanical/D-3201`, `mechanical/V-9001`
 
 **History**
 
+- 2026-12-27 · 1.0.1 · maintenance · Says that adiabatic_evaporation is not negative. ([#743](https://github.com/CalcBasis/calcbasis/pull/743))
 - 2026-12-23 · 1.0.0 · added · First release. ([#532](https://github.com/CalcBasis/calcbasis/pull/532))
 
 ## mechanical/D-3302
@@ -70298,7 +70301,7 @@ Related: `mechanical/D-3301`, `mechanical/D-3302`, `mechanical/D-3001`
 
 **Drying rate in the constant rate period**
 
-Tier `open` · version 1.0.0 · verified by test cases, open to community checking
+Tier `open` · version 1.0.1 · verified by test cases, open to community checking
 
 Water that evaporates per area from a wet surface in an air stream. The surface takes the wet bulb temperature, and the heat from the air sets the rate. The coefficient follows from the velocity of air along the surface or is given.
 
@@ -70333,7 +70336,7 @@ When to use: Use this for the first part of drying, when the surface is still we
 **Formulas**
 
 - `G = 3600·u·(1 + W_a)/v_a`
-- `h_c = 0.0204·G^0.8 (W/(m²·K), kg/(m²·h)), or as given`
+- `h_c = 0.0204·G^0.8 for G = 2450 to 29300 kg/(m²·h) and 45 to 150 °C, or as given`
 - `t_s = t_w(t_a, W_a), r_s = r(t_s)`
 - `R_c = 3.6·h_c·(t_a − t_s)/r_s, q_A = h_c·(t_a − t_s)/1000`
 - `m_w = R_c·A`
@@ -70360,6 +70363,7 @@ Related: `mechanical/D-1001`, `mechanical/D-4004`, `mechanical/D-4101`
 
 **History**
 
+- 2026-12-27 · 1.0.1 · change · Warns when the mass velocity or the temperature lies outside the range of the relation for the coefficient. ([#743](https://github.com/CalcBasis/calcbasis/pull/743))
 - 2026-12-23 · 1.0.0 · added · First release. ([#532](https://github.com/CalcBasis/calcbasis/pull/532))
 
 ## mechanical/D-4004
@@ -72171,7 +72175,7 @@ Related: `mechanical/D-4201`, `mechanical/D-4202`, `mechanical/D-4203`, `mechani
 
 **Steam tube rotary dryer: heating surface and tubes**
 
-Tier `open` · version 1.0.0 · verified by test cases, open to community checking
+Tier `open` · version 1.0.1 · verified by test cases, open to community checking
 
 Heating surface and number of steam tubes of a rotary or disc dryer that heats the material by contact, with the evaporation, the heat duty and the steam it uses.
 
@@ -72191,7 +72195,7 @@ When to use: Use this for dryers where the heat comes through tubes with steam i
 | `coefficient` | W/(m**2*K) | yes | > 0 | Heat transfer coefficient from the steam to the moving material, from a test or the maker. |
 | `tube_diameter` | mm | yes | > 0 | Outer diameter of a steam tube. |
 | `tube_length` | m | yes | > 0 | Heated length of a tube. |
-| `loss_share` | — | no | ≥ 0; default 0 | Heat lost and used to warm the sweep air, over the heat the material takes up. |
+| `loss_share` | — | no | ≥ 0; default 0 | Heat lost and used to warm the sweep air, over the heat the material takes up. It passes through the tubes too, so it counts for the surface. |
 
 **Outputs**
 
@@ -72212,7 +72216,7 @@ When to use: Use this for dryers where the heat comes through tubes with steam i
 - `m_v = F_1·(x_1 − x_2)/(1 − x_2)`
 - `q_h = F_1·[(1 − x_1)·c_s/1000 + 4.186·x_1]·(t_v − t_F)/3600`
 - `q = [q_h + m_v·r(t_v)/3600]·(1 + y_q)`
-- `A = 1000·[q_h + m_v·r(t_v)/3600]/[U·(t_S − t_v)]`
+- `A = 1000·q/[U·(t_S − t_v)]`
 - `n_t = ⌈1000·A/(π·d_a·L_t)⌉, A_g = n_t·π·d_a·L_t/1000`
 - `S = 3600·q/r(t_S), R_S = S/m_v, R_A = m_v/A`
 
@@ -72236,6 +72240,7 @@ Related: `mechanical/D-4101`, `mechanical/D-4102`, `mechanical/D-4508`
 
 **History**
 
+- 2026-12-27 · 1.0.1 · correction · The heating surface now passes the losses and the heat for the sweep air too. ([#743](https://github.com/CalcBasis/calcbasis/pull/743))
 - 2026-12-23 · 1.0.0 · added · First release. ([#537](https://github.com/CalcBasis/calcbasis/pull/537))
 
 ## mechanical/D-4301
@@ -76656,7 +76661,7 @@ Related: `mechanical/F-5003`, `mechanical/F-1304`, `mechanical/F-1301`
 
 **Tank breather: air flow, water drawn in and life of a desiccant breather**
 
-Tier `open` · version 1.0.0 · verified by test cases, open to community checking
+Tier `open` · version 1.0.1 · verified by test cases, open to community checking
 
 Air flow a hydraulic tank breathes when single-rod cylinders extend and retract, the air flow the breather must be rated for, and the water the moist air would carry into the tank per day, with the days a desiccant breather lasts.
 
@@ -76708,6 +76713,7 @@ When to use: Use this to size the breather of a tank whose level moves with larg
 
 - A burst hose or a fast stop of a large machine can move the level faster than the working cycle.
 - Water also comes in along the rods and from coolers; the breather stops only the share from the air.
+- The relative humidity counts against liquid water, also below 0 °C.
 
 **Methods and sources**
 
@@ -76721,6 +76727,7 @@ Related: `mechanical/F-3001`, `mechanical/F-8003`, `mechanical/F-9004`, `mechani
 
 **History**
 
+- 2026-12-27 · 1.0.1 · maintenance · Says that the humidity counts against water below 0 °C too. ([#743](https://github.com/CalcBasis/calcbasis/pull/743))
 - 2026-12-22 · 1.0.0 · added · First release. ([#491](https://github.com/CalcBasis/calcbasis/pull/491))
 
 ## mechanical/F-1401
@@ -79890,7 +79897,7 @@ Related: `mechanical/F-2204`, `mechanical/F-2001`, `mechanical/F-2201`
 
 **Charge pump size and loop flushing of a closed hydrostatic circuit**
 
-Tier `open` · version 1.0.0 · verified by test cases, open to community checking
+Tier `open` · version 1.0.1 · verified by test cases, open to community checking
 
 Displacement of the charge pump of a hydrostatic transmission from the leakage of pump and motor, the control oil and the flushing flow that carries the heat out of the loop, compared with the rule of thumb of ten percent.
 
@@ -79926,7 +79933,7 @@ When to use: Use this when the main pump and the motor are chosen. Check the low
 | `displacement_by_flow` | cm**3/rev | Charge pump displacement for that flow. |
 | `displacement_by_rule` | cm**3/rev | Charge pump displacement by the rule of thumb. |
 | `charge_flow` | L/min | Flow of the chosen pump, or of the larger of the two sizes. |
-| `charge_power` | kW | Hydraulic power of that pump at the charge pressure. |
+| `charge_power` | kW | Hydraulic power of that pump at the charge pressure, from its displacement and without losses. |
 | `heat_with_leakage` | kW | Heat that the leakage alone carries out of the loop. |
 | `spare_flow` | L/min | Flow of the chosen pump above the need. |
 
@@ -79960,6 +79967,7 @@ Related: `mechanical/F-2301`, `mechanical/F-2305`, `mechanical/F-7101`, `mechani
 
 **History**
 
+- 2026-12-27 · 1.0.1 · maintenance · Says that charge_power leaves out the volumetric loss. ([#743](https://github.com/CalcBasis/calcbasis/pull/743))
 - 2026-12-22 · 1.0.0 · added · First release. ([#481](https://github.com/CalcBasis/calcbasis/pull/481))
 
 ## mechanical/F-2305
@@ -85974,7 +85982,7 @@ Related: `mechanical/F-5106`, `mechanical/F-5002`, `mechanical/F-5003`, `mechani
 
 **Hydraulic quick couplings: pressure and power lost**
 
-Tier `open` · version 1.0.0 · verified by test cases, open to community checking
+Tier `open` · version 1.0.1 · verified by test cases, open to community checking
 
 Pressure and power lost in one or more hydraulic quick couplings at your flow, from one point of the maker's curve, with the largest flow for an allowed drop and the size to look for.
 
@@ -86000,7 +86008,7 @@ When to use: Use this for attachments and test hoses: a coupling chosen by the t
 | `total_drop` | bar | Drop of all couplings. |
 | `drop_of_one` | bar | Drop of one coupling. |
 | `power_loss` | kW | Power turned into heat. |
-| `flow_coefficient` | L/min | Flow through one coupling at a drop of 1 bar. |
+| `flow_coefficient` | L/min | Flow through one coupling at a drop of 1 bar, with the liquid of the rated point. |
 | `largest_flow` | L/min | Flow at which the accepted drop is reached. |
 | `needed_rated_flow` | L/min | Flow a larger coupling should pass at the drop of the curve point. |
 | `velocity` | m/s | Velocity in the smallest bore. |
@@ -86033,6 +86041,7 @@ Related: `mechanical/F-4005`, `mechanical/F-5003`, `mechanical/F-7101`
 
 **History**
 
+- 2026-12-27 · 1.0.1 · maintenance · Says that flow_coefficient holds for the liquid of the rated point. ([#743](https://github.com/CalcBasis/calcbasis/pull/743))
 - 2026-12-22 · 1.0.0 · added · First release. ([#491](https://github.com/CalcBasis/calcbasis/pull/491))
 
 ## mechanical/F-6001
@@ -86614,7 +86623,7 @@ Related: `mechanical/F-6102`, `mechanical/F-6004`, `mechanical/F-1201`, `mechani
 
 **Pulsation damper size for a reciprocating piston pump**
 
-Tier `open` · version 1.0.0 · verified by test cases, open to community checking
+Tier `open` · version 1.0.1 · verified by test cases, open to community checking
 
 Gas volume of the damper that keeps the pressure pulsation of a crank-driven piston pump within a limit, or the pulsation left with a given damper, for one to six cylinders, single- or double-acting.
 
@@ -86625,7 +86634,7 @@ When to use: Use this for plunger, metering and high-pressure water pumps. Fit t
 | Name | Unit | Required | Limits | Description |
 | --- | --- | --- | --- | --- |
 | `stroke_volume` | cm**3 | yes | > 0 | Volume one piston displaces on one stroke: area × stroke. |
-| `piston_count` | — | yes | ≥ 1, whole number | Cylinders of the pump. |
+| `piston_count` | — | yes | ≥ 1, whole number | Cylinders of the pump. Factors are stored for 1 to 6; give amplitude_factor for more. |
 | `pump_action` | — | yes | one of: `single_acting`, `double_acting` | single_acting: each piston delivers on one of its two strokes. double_acting: on both. |
 | `mean_pressure` | bar | yes | ≥ 0; warns unless ≤ 700 | Mean gauge pressure in the line. |
 | `residual_pulsation` | — | no | > 0, ≤ 0.4 | Pulsation allowed, up and down, as a share of the mean absolute pressure: 0.025 for ±2.5 %. |
@@ -86675,6 +86684,7 @@ Related: `mechanical/F-2011`, `mechanical/F-6004`, `mechanical/F-1413`, `mechani
 
 **History**
 
+- 2026-12-27 · 1.0.1 · maintenance · Says for how many pistons the factors are stored. ([#743](https://github.com/CalcBasis/calcbasis/pull/743))
 - 2026-12-22 · 1.0.0 · added · First release. ([#473](https://github.com/CalcBasis/calcbasis/pull/473))
 
 ## mechanical/F-6109
@@ -150968,7 +150978,7 @@ Related: `mechanical/H-1301`, `mechanical/H-1305`, `mechanical/H-4008`, `mechani
 
 **Thermal contact resistance of two metal faces pressed together**
 
-Tier `open` · version 1.0.0 · verified by test cases, open to community checking
+Tier `open` · version 1.0.1 · verified by test cases, open to community checking
 
 Contact conductance and resistance of two metal faces from their conductivity, yield strength, roughness, the contact pressure and the gas in the gap, by three correlations side by side, with the temperature drop at the joint.
 
@@ -151025,6 +151035,7 @@ When to use: Use this for bolted plates, clamped fins and dry joints. Compare th
 - Measured values scatter widely around such correlations: use the range, and the side of it that is safe for your case.
 - Oxide, paint, bending of thin plates between bolts and wavy faces add resistance. The pressure near a bolt is far above the mean.
 - Radiation across the gap is left out.
+- For very smooth faces solid_malkov falls at z = 0.01, because the equation of Shlykov used above it has no factor for the roughness.
 
 **Methods and sources**
 
@@ -151036,6 +151047,7 @@ Related: `mechanical/H-1402`, `mechanical/H-1405`, `mechanical/H-1001`, `mechani
 
 **History**
 
+- 2026-12-27 · 1.0.1 · maintenance · Says that solid_malkov can jump where the two equations meet. ([#743](https://github.com/CalcBasis/calcbasis/pull/743))
 - 2026-12-25 · 1.0.0 · added · First release.
 
 ## mechanical/H-1402
@@ -162554,7 +162566,7 @@ Related: `mechanical/H-8001`, `mechanical/H-1007`, `mechanical/H-1306`, `mechani
 
 **Lined steel shell: is it kept above the acid dew point?**
 
-Tier `open` · version 1.0.0 · verified by test cases, open to community checking
+Tier `open` · version 1.0.1 · verified by test cases, open to community checking
 
 Shell temperature of a lined duct, stack, reactor or sulfur furnace in cold, windy and in hot, still weather, the distance to the dew point of the gas and to the limit of the steel, and the outer insulation that keeps the shell warm.
 
@@ -162587,8 +162599,8 @@ When to use: Use this for lined flues, sulfur furnaces and incinerators. The she
 | `margin_steel` | delta_degC | Limit of the steel less the shell temperature in hot weather. |
 | `flux_cold` | W/m**2 | Heat flux in cold weather. |
 | `flux_hot` | W/m**2 | Heat flux in hot weather. |
-| `insulation_needed` | mm | Insulation outside the shell that keeps it above the dew point. |
-| `shell_hot_insulated` | degC | Shell temperature in hot weather with that insulation. |
+| `insulation_needed` | mm | Insulation outside the bare shell that keeps it above the dew point; it replaces outer_insulation. |
+| `shell_hot_insulated` | degC | Shell temperature in hot weather with that insulation alone. |
 
 **Formulas**
 
@@ -162619,6 +162631,7 @@ Related: `mechanical/H-8001`, `mechanical/H-8003`, `mechanical/C-4604`
 
 **History**
 
+- 2026-12-27 · 1.0.1 · maintenance · Says that insulation_needed counts from the bare shell. ([#743](https://github.com/CalcBasis/calcbasis/pull/743))
 - 2026-12-25 · 1.0.0 · added · First release.
 
 ## mechanical/H-8006
@@ -165295,7 +165308,7 @@ Related: `mechanical/H-1301`, `mechanical/H-3003`, `mechanical/H-9302`, `mechani
 
 **Gas temperature sensor: radiation error, bare or with a shield**
 
-Tier `open` · version 1.0.0 · verified by test cases, open to community checking
+Tier `open` · version 1.0.1 · verified by test cases, open to community checking
 
 Error of a thermocouple in hot or cold gas because it radiates to walls of another temperature, bare or behind a radiation shield, from a heat balance or from the tests of NASA on wedge probes.
 
@@ -165333,7 +165346,7 @@ When to use: Use this for flue gas, furnaces and hot air ducts whose walls are c
 - `2·h_s·(T_g − T_s) = ε_s·σ·(T_s⁴ − T_w⁴)`
 - `h_r = ε·σ·(T_i² + T_o²)·(T_i + T_o)`
 - `T_g − T_i = K_r/(M·p_t/p_0)^0.5·(T_i/555 K)^3.82·[1 − (T_w/T_i)⁴], p_0 = 0.1 MPa (tests)`
-- `K_r = 2.5·d^0.45 (nasa_bare), K_r = 2.0·d^0.45 (nasa_shielded), d in mm, K_r in K`
+- `K_r = 2.5·d^0.45 (nasa_bare), K_r = 0.8 (nasa_shielded, all sizes), d in mm, K_r in K`
 
 **Assumptions**
 
@@ -165346,11 +165359,12 @@ When to use: Use this for flue gas, furnaces and hot air ducts whose walls are c
 - Flue gas with steam, carbon dioxide or soot radiates itself and makes the error smaller.
 - A shield slows the gas around the sensor: give the coefficient that remains inside.
 - The equations for the probes match their tests at 810 K to 1420 K; other shapes of probe differ.
+- The shielded probes of the tests had wires of 0.16 mm to 0.81 mm. Their single results scatter around 0.8, up to about 1.0 for one probe.
 
 **Methods and sources**
 
 - Heat balance of a sensor that sees a wall of another temperature (CalcBasis). Status: own_derivation. Derived from convection and the exchange of a small grey body with its surroundings; no empirical constant.
-- NASA TP-1099: Recovery and radiation corrections and time constants of several sizes of shielded and unshielded thermocouple probes for measuring gas temperature (G. E. Glawe, R. Holanda and L. N. Krause, NASA Lewis Research Center, 1978). Status: method_cited. Read for the radiation correction of wedge probes; the shielded ones had 0.8 of the correction of the bare ones with the same wire. <https://ntrs.nasa.gov/api/citations/19780007520/downloads/19780007520.pdf>
+- NASA TP-1099: Recovery and radiation corrections and time constants of several sizes of shielded and unshielded thermocouple probes for measuring gas temperature (G. E. Glawe, R. Holanda and L. N. Krause, NASA Lewis Research Center, 1978). Status: method_cited. Read for the radiation correction of wedge probes. The coefficient of the bare ones follows the wire diameter; the shielded ones had about 0.8 for all sizes of wire. <https://ntrs.nasa.gov/api/citations/19780007520/downloads/19780007520.pdf>
 
 **Verification**: 7 cases (1 boundary, 2 cross_check, 2 hand_calculation, 1 published, 1 reject), in [`validation/mechanical/H-9302.yaml`](validation/mechanical/H-9302.yaml).
 
@@ -165358,6 +165372,7 @@ Related: `mechanical/H-3003`, `mechanical/H-4003`, `mechanical/H-9301`, `mechani
 
 **History**
 
+- 2026-12-27 · 1.0.1 · correction · The coefficient of the shielded NASA probes is 0.8 for every wire diameter. ([#743](https://github.com/CalcBasis/calcbasis/pull/743))
 - 2026-12-25 · 1.0.0 · added · First release.
 
 ## mechanical/H-9303
@@ -258584,7 +258599,7 @@ Related: `mechanical/N-1201`, `mechanical/N-1203`, `mechanical/N-1207`, `mechani
 
 **Carbon dioxide in a room: fresh air, steady level and rise with time**
 
-Tier `open` · version 1.0.0 · verified by test cases, open to community checking
+Tier `open` · version 1.0.1 · verified by test cases, open to community checking
 
 Fresh air that keeps the carbon dioxide of the persons in a room below a limit, the steady concentration at a given flow of fresh air, and how the concentration rises during a meeting or a lesson.
 
@@ -258634,6 +258649,7 @@ When to use: Use this for classrooms, meeting rooms and offices, to choose the f
 - Carbon dioxide shows how much air a person shares with others. It says nothing of dust, fumes of materials or infection by itself.
 - Behind doors and in corners the level can be higher than the mean.
 - The breath of a person is an input: take it from the standard that sets your limit.
+- The concentrations and times need fresh_air, 0 for a closed room. With a limit alone only the needed flow is given.
 
 **Methods and sources**
 
@@ -258645,6 +258661,7 @@ Related: `mechanical/N-1201`, `mechanical/N-1204`
 
 **History**
 
+- 2026-12-27 · 1.0.1 · maintenance · Says that the concentrations need the flow of fresh air. ([#743](https://github.com/CalcBasis/calcbasis/pull/743))
 - 2026-12-26 · 1.0.0 · added · First release.
 
 ## mechanical/N-1204
@@ -258858,7 +258875,7 @@ Related: `mechanical/N-1201`, `mechanical/N-1204`, `mechanical/N-6103`
 
 **Source strength of fine dust in a room: people and the other sources (JGJ/T 461)**
 
-Tier `open` · version 1.0.0 · verified by test cases, open to community checking
+Tier `open` · version 1.0.1 · verified by test cases, open to community checking
 
 Source strength of PM2.5 inside a room after clause 3.4.1 of JGJ/T 461: the dust the people themselves raise, which counts only where they stand close enough together, plus every other source that is given, with the strength per m² of floor and per m³ of room.
 
@@ -258902,7 +258919,7 @@ When to use: Use this for the dust the people in a room give off. For the dust t
 **Limitations**
 
 - The 0.9 µg/h for each person is for the dust a person raises by moving, not for what they breathe out or bring in on their clothes.
-- Where the people stand further apart than 0.4 per m², the standard lets their dust be left out. This calculation still reports what it would be.
+- Where the people stand further apart than 0.4 per m², the standard lets their dust be left out. people_strength and people_counted are then 0.
 - A source of cooking, printing or burning is not in table 3.4.1. Its strength has to be measured or taken from the literature and given in the table.
 - The strength is the first step; the concentration in the room follows from the fresh air, the filters and the deposition. Use mechanical/N-1209 or mechanical/N-1210 for it.
 
@@ -258916,6 +258933,7 @@ Related: `mechanical/N-1209`, `mechanical/N-1210`, `mechanical/N-1204`, `mechani
 
 **History**
 
+- 2026-12-27 · 1.0.1 · maintenance · Says that people_strength is 0 when the dust of the people is left out. ([#743](https://github.com/CalcBasis/calcbasis/pull/743))
 - 2026-12-26 · 1.0.0 · added · First release.
 
 ## mechanical/N-1208
@@ -259943,7 +259961,7 @@ Related: `mechanical/N-2001`, `mechanical/N-2007`, `mechanical/N-7207`, `mechani
 
 **Heat balance of a ventilated workshop: air that leaves, air that is blown in and the heating that is left**
 
-Tier `open` · version 1.0.0 · verified by test cases, open to community checking
+Tier `open` · version 1.0.1 · verified by test cases, open to community checking
 
 Heating a workshop needs when air is drawn out of it: the balance of the air that the fans take out against the air they blow in, the outside air that leaks in to make up the rest, the heat to bring both up to the room temperature, and what the machines and the people inside already give.
 
@@ -259971,7 +259989,7 @@ When to use: Use this for a workshop where fans take air out. For the air that l
 | `infiltration` | m**3/h | Outside air that leaks in because more air leaves than is blown in. |
 | `infiltration_load` | W | Heat to bring that air up to the room temperature. |
 | `supply_load` | W | Heat to bring the supply air from outdoors to the temperature it is blown in at. |
-| `supply_credit` | W | Heat the supply air carries into the room, counted against the loss. Negative when it is blown in colder than the room. |
+| `supply_credit` | W | Heat the room has to add to the supply air to bring it to room temperature. Positive when it is blown in colder than the room, negative when it is warmer and helps to heat. |
 | `room_load` | W | Heating the room itself needs: the envelope, the air that leaks in and the air that is blown in colder, less the gains. |
 | `total_load` | W | Heating the whole of it needs: the room and the heater of the supply air together. |
 | `air_changes` | 1/h | Air changes by the air that leaves. |
@@ -260009,6 +260027,7 @@ Related: `mechanical/N-2001`, `mechanical/N-3001`, `mechanical/N-2003`, `mechani
 
 **History**
 
+- 2026-12-27 · 1.0.1 · maintenance · Corrects the description of the sign of supply_credit. ([#743](https://github.com/CalcBasis/calcbasis/pull/743))
 - 2026-12-26 · 1.0.0 · added · First release.
 
 ## mechanical/N-2101
@@ -265146,7 +265165,7 @@ Related: `mechanical/N-4002`, `mechanical/N-4102`, `mechanical/N-4105`
 
 **Smoke exhaust of a smoke zone, corridor or atrium (GB 51251)**
 
-Tier `open` · version 1.0.0 · verified by test cases, open to community checking
+Tier `open` · version 1.0.1 · verified by test cases, open to community checking
 
 Smoke to be drawn off from one smoke zone after clauses 4.6.3 to 4.6.13 of GB 51251: rooms up to 6 m by area, higher rooms by the plume of the fire, corridors, and atria by the rooms around them, with the area of vents.
 
@@ -265198,6 +265217,7 @@ When to use: Use this for the exhaust of each smoke zone. Up to 6 m the floor ar
 - The effective area of a vent is smaller than its frame and depends on the angle of opening (clause 4.3.5).
 - The fan needs at least 1.2 times this flow: see mechanical/N-4108.
 - Garages follow GB 50067, not this calculation.
+- The flow of the plume counts only for rooms above 6 m and for atria. For lower rooms and corridors it is not worked out.
 
 **Methods and sources**
 
@@ -265209,6 +265229,7 @@ Related: `mechanical/N-4001`, `mechanical/N-4002`, `mechanical/N-4101`, `mechani
 
 **History**
 
+- 2026-12-27 · 1.0.1 · maintenance · Says when the flow of the plume counts. ([#743](https://github.com/CalcBasis/calcbasis/pull/743))
 - 2026-12-26 · 1.0.0 · added · First release.
 
 ## mechanical/N-4103
@@ -267508,7 +267529,7 @@ Related: `mechanical/N-5101`, `mechanical/N-5102`, `mechanical/N-8102`, `mechani
 
 **Direct evaporative cooler: supply state, saturation efficiency and the water it uses**
 
-Tier `open` · version 1.0.0 · verified by test cases, open to community checking
+Tier `open` · version 1.0.1 · verified by test cases, open to community checking
 
 State of the air that leaves a direct evaporative cooler at a given saturation efficiency, the water it evaporates and the cooling it gives, with the air a room needs when it is cooled this way.
 
@@ -267542,7 +267563,7 @@ When to use: Use this for a direct evaporative cooler or an air washer. For two 
 | `possible_drop` | delta_degC | How far it could be cooled at full saturation. |
 | `moisture_added` | kg/kg | Water the air takes up per kg of dry air. |
 | `water` | kg/h | Water the cooler evaporates. |
-| `cooling` | kW | Sensible cooling the air carries into the room. |
+| `cooling` | kW | Sensible cooling of the outdoor air down to the supply temperature. |
 | `supply_flow` | m**3/h | Air the room needs for its load. |
 | `supply_enthalpy` | kJ/kg | Enthalpy of the air that leaves. |
 | `room_enthalpy` | kJ/kg | Enthalpy of the air in the room. |
@@ -267554,6 +267575,7 @@ When to use: Use this for a direct evaporative cooler or an air washer. For two 
 - `The enthalpy does not change, so W_s follows from h_o at t_s`
 - `m_s = Q_t/(h_i − h_s)`
 - `m_w = m_s·(W_s − W_o)`
+- `Q_s = 1.006·m_s·(t_o − t_s)`
 
 **Assumptions**
 
@@ -267577,6 +267599,7 @@ Related: `mechanical/N-5109`, `mechanical/N-5004`, `mechanical/N-5001`, `mechani
 
 **History**
 
+- 2026-12-27 · 1.0.1 · maintenance · Prints the formula of the output cooling. Its description no longer says that this cooling goes to the room. ([#743](https://github.com/CalcBasis/calcbasis/pull/743))
 - 2026-12-26 · 1.0.0 · added · First release.
 
 ## mechanical/N-5108
@@ -267655,7 +267678,7 @@ Related: `mechanical/D-1004`, `mechanical/N-5001`, `mechanical/N-5202`
 
 **Two-stage evaporative cooler: indirect stage, direct stage and the supply state**
 
-Tier `open` · version 1.0.0 · verified by test cases, open to community checking
+Tier `open` · version 1.0.1 · verified by test cases, open to community checking
 
 Air that leaves a two-stage evaporative cooler, where the first stage cools it sensibly against a wetted stream and the second wets it, with the temperature below the wet bulb point of the outdoor air that this reaches.
 
@@ -267704,6 +267727,7 @@ When to use: Use this for an indirect stage followed by a direct one. For the di
 - `t_2 = t_1 − ε_d·(t_1 − t_w1)`
 - `The second stage keeps the enthalpy, so W_2 follows from h_1 at t_2`
 - `Δt_w = t_wo − t_2, which is positive when the cooler beats a single stage`
+- `Q_s = 1.006·m_s·(t_i − t_2), with the temperature of the room t_i`
 
 **Assumptions**
 
@@ -267729,6 +267753,7 @@ Related: `mechanical/N-5107`, `mechanical/N-5004`, `mechanical/N-5001`, `mechani
 
 **History**
 
+- 2026-12-27 · 1.0.1 · maintenance · Prints the formula of the output cooling. ([#743](https://github.com/CalcBasis/calcbasis/pull/743))
 - 2026-12-26 · 1.0.0 · added · First release.
 
 ## mechanical/N-5110
@@ -270557,7 +270582,7 @@ Related: `mechanical/Q-6105`, `mechanical/Q-6102`, `mechanical/N-6202`
 
 **Allowed air leakage of ducts (GB 51251, JGJ/T 440)**
 
-Tier `open` · version 1.0.0 · verified by test cases, open to community checking
+Tier `open` · version 1.0.1 · verified by test cases, open to community checking
 
 Air that a duct may leak at its working pressure after clause 6.3.3 of GB 51251, for low, medium and high pressure systems, metal or not, rectangular or round, with a check of a test and the share of the air flow.
 
@@ -270586,7 +270611,7 @@ When to use: Use this for projects in China: how much may the ducts leak, and do
 
 **Formulas**
 
-- `C_L = 0.1056 up to 500 Pa, 0.0352 up to 1500 Pa and for smoke exhaust, 0.0117 above`
+- `C_L = 0.1056 up to 500 Pa, 0.0352 up to 1500 Pa and for all smoke exhaust, 0.0117 above`
 - `L_a = f·C_L·p_w^0.65, f = 1 for rectangular metal ducts, otherwise 0.5`
 - `Q_a = L_a·A_d`
 - `η_L = Q_m/Q_a`
@@ -270599,7 +270624,7 @@ When to use: Use this for projects in China: how much may the ducts leak, and do
 
 **Limitations**
 
-- A smoke exhaust duct above 1500 Pa is treated as high pressure here, the stricter side.
+- The standard counts smoke exhaust ducts as medium pressure at any pressure, also above 1500 Pa.
 - JGJ/T 440 has the same limit for the low pressure ducts of fresh air systems in dwellings.
 - Tests follow JGJ/T 141, which was not read. For European and American classes see mechanical/Q-6107.
 
@@ -270608,12 +270633,13 @@ When to use: Use this for projects in China: how much may the ducts leak, and do
 - GB 51251-2017 Technical standard for smoke management systems in buildings (建筑防烟排烟系统技术标准) (China; text on yuanlin8.com, 2017). Status: method_cited. Read in a scan of the printed standard for the leakage that ducts may have. <https://www.yuanlin8.com/guifan/jianzhu/90dda13c.html>
 - JGJ/T 440-2018 Technical standard for fresh air systems of residential buildings (住宅新风系统技术标准) (China; text on yuanlin8.com, 2018). Status: method_cited. Read for the same limit in low pressure ducts of fresh air systems. <https://www.yuanlin8.com/guifan/nuantong/4e470d18.html>
 
-**Verification**: 7 cases (2 boundary, 3 hand_calculation, 1 published, 1 reject), in [`validation/mechanical/N-6202.yaml`](validation/mechanical/N-6202.yaml).
+**Verification**: 8 cases (2 boundary, 4 hand_calculation, 1 published, 1 reject), in [`validation/mechanical/N-6202.yaml`](validation/mechanical/N-6202.yaml).
 
 Related: `mechanical/Q-6107`, `mechanical/N-6201`
 
 **History**
 
+- 2026-12-27 · 1.0.1 · correction · Smoke exhaust ducts above 1500 Pa follow the medium pressure class. ([#743](https://github.com/CalcBasis/calcbasis/pull/743))
 - 2026-12-26 · 1.0.0 · added · First release.
 
 ## mechanical/N-6203
@@ -271760,7 +271786,7 @@ Related: `mechanical/N-7103`, `mechanical/N-7106`, `mechanical/N-7107`
 
 **Radiators one after another on a single pipe riser: water temperatures and the area each one needs**
 
-Tier `open` · version 1.0.0 · verified by test cases, open to community checking
+Tier `open` · version 1.0.1 · verified by test cases, open to community checking
 
 Water temperatures down a single pipe riser where the radiators sit one after another: the flow of the riser from its load, the temperature in front of and behind each radiator, the difference each one works at, and how much larger its area has to be than that of a radiator at the rated difference.
 
@@ -271823,6 +271849,7 @@ Related: `mechanical/N-7001`, `mechanical/N-7002`, `mechanical/N-7207`, `mechani
 
 **History**
 
+- 2026-12-27 · 1.0.1 · correction · The water flow uses the 1.163 Wh/(kg·K) of the formula. ([#743](https://github.com/CalcBasis/calcbasis/pull/743))
 - 2026-12-26 · 1.0.0 · added · First release.
 
 ## mechanical/N-7106
@@ -272153,7 +272180,7 @@ Related: `mechanical/N-7108`, `mechanical/N-7109`, `mechanical/P-401`, `mechanic
 
 **A coil and its control valve together: what the room really gets as the valve opens**
 
-Tier `open` · version 1.0.0 · verified by test cases, open to community checking
+Tier `open` · version 1.0.1 · verified by test cases, open to community checking
 
 Output of a water coil as its control valve opens: the flow the valve passes at that opening with the authority it has, the coil solved by the effectiveness and the number of transfer units with the water side falling off with the flow, and the line of output against opening that the two make together.
 
@@ -272183,8 +272210,8 @@ When to use: Use this for the line of output against valve opening. For the auth
 | `valve_share` | — | Share of its own capacity the valve passes at this opening, before the authority. |
 | `flow_share` | — | Share of the design flow that really goes through. |
 | `water_flow` | m**3/h | Water that goes through. |
-| `output` | kW | Output of the coil. |
-| `output_share` | — | Output over the design output. |
+| `output` | kW | Output of the coil; negative when it cools the air. |
+| `output_share` | — | Output over the design output, heating or cooling. |
 | `leaving_water` | degC | Temperature of the water coming back. |
 | `leaving_air` | degC | Temperature of the air leaving the coil. |
 | `effectiveness` | — | Effectiveness of the coil at this flow. |
@@ -272218,12 +272245,13 @@ When to use: Use this for the line of output against valve opening. For the auth
 
 - A valve and a coil solved together (CalcBasis). Status: own_derivation. The characteristic of the valve, the authority written as the square root form, and the effectiveness of a counterflow exchanger are each their own definition. Only the exponent of the heat transfer against the flow is an input.
 
-**Verification**: 5 cases (1 boundary, 3 hand_calculation, 1 reject), in [`validation/mechanical/N-7111.yaml`](validation/mechanical/N-7111.yaml).
+**Verification**: 6 cases (1 boundary, 4 hand_calculation, 1 reject), in [`validation/mechanical/N-7111.yaml`](validation/mechanical/N-7111.yaml).
 
 Related: `mechanical/N-5101`, `mechanical/N-5102`, `mechanical/N-7109`, `mechanical/N-7108`
 
 **History**
 
+- 2026-12-27 · 1.0.1 · correction · output_share and deviation count the output of a cooling coil without its sign. ([#743](https://github.com/CalcBasis/calcbasis/pull/743))
 - 2026-12-26 · 1.0.0 · added · First release.
 
 ## mechanical/N-7112
@@ -272366,7 +272394,7 @@ Related: `mechanical/N-7112`, `mechanical/N-7101`, `mechanical/Q-5201`
 
 **Water volume of a closed heating or cooling system**
 
-Tier `open` · version 1.0.0 · verified by test cases, open to community checking
+Tier `open` · version 1.0.1 · verified by test cases, open to community checking
 
 Water that a closed system holds: the pipes from their bore and their length, the plant, the terminals and the tanks, with the volume per kW and a comparison against a figure per kW.
 
@@ -272412,7 +272440,7 @@ When to use: Use this before sizing an expansion vessel with mechanical/S-1101, 
 
 - The pipes run full of water and their bore is the one that was given.
 - The system is closed, so nothing is lost and the whole volume takes part in the expansion.
-- The density of the water comes from its mean temperature.
+- The density of the water comes from its mean temperature, as in mechanical/P-122.
 
 **Limitations**
 
@@ -272423,7 +272451,8 @@ When to use: Use this before sizing an expansion vessel with mechanical/S-1101, 
 
 **Methods and sources**
 
-- Volume of the water in a closed system (CalcBasis). Status: own_derivation. The pipes are cylinders and the rest is added as it is given. The comparison against a figure per kW is the definition of that figure. No empirical constant is used.
+- Volume of the water in a closed system (CalcBasis). Status: own_derivation. The pipes are cylinders and the rest is added as it is given. The comparison against a figure per kW is the definition of that figure. No empirical constant is used but the density of water.
+- G. S. Kell, "Density, thermal expansivity, and compressibility of liquid water from 0° to 150°C: correlations and tables for atmospheric pressure and saturation reviewed and expressed on 1968 temperature scale", Journal of Chemical and Engineering Data, vol. 20, no. 1, pp. 97–105 (1975). Status: method_cited. Density at 1 atm as a rational function of temperature. The coefficients were entered from the form in common use and checked against reference densities at 4, 20, 25 and 100 °C, not against the paper.
 
 **Verification**: 6 cases (1 boundary, 1 cross_check, 2 hand_calculation, 2 reject), in [`validation/mechanical/N-7201.yaml`](validation/mechanical/N-7201.yaml).
 
@@ -272431,6 +272460,7 @@ Related: `mechanical/S-1101`, `mechanical/N-7202`, `mechanical/N-7108`, `mechani
 
 **History**
 
+- 2026-12-27 · 1.0.1 · correction · The mass of the water uses the density of water after Kell. ([#743](https://github.com/CalcBasis/calcbasis/pull/743))
 - 2026-12-26 · 1.0.0 · added · First release.
 
 ## mechanical/N-7202
@@ -273499,7 +273529,7 @@ Related: `mechanical/N-8001`, `mechanical/N-8006`, `mechanical/N-8009`
 
 **Balance point of a refrigeration system: compressor, condenser and evaporator together**
 
-Tier `open` · version 1.0.0 · verified by test cases, open to community checking
+Tier `open` · version 1.0.1 · verified by test cases, open to community checking
 
 Evaporating and condensing temperature at which the capacity of the compressor, of the condenser and of the evaporator are the same, from the characteristic of each of the three, with the capacity of the system at that point.
 
@@ -273510,7 +273540,7 @@ When to use: Use this to find where the three characteristics meet. For one work
 | Name | Unit | Required | Limits | Description |
 | --- | --- | --- | --- | --- |
 | `compressor_coefficients` | — | yes | 9 to 9 rows of: `coefficient` (1) | The nine coefficients a1 to a9 of the compressor, in this order. They give the capacity in kW with both temperatures in °C. |
-| `condenser_slope` | kW/K | yes | ≥ 0.001, ≤ 1000 | Capacity that the condenser carries per kelvin between the condensing temperature and the water or air that cools it. |
+| `condenser_slope` | kW/K | yes | ≥ 0.001, ≤ 1000 | Refrigerating capacity that the condenser allows per kelvin between the condensing temperature and the water or air that cools it. It is not the heat that the condenser rejects, which is larger by the work of the compressor. |
 | `coolant_temperature` | degC | yes | ≥ -30, ≤ 60 | Temperature of the water or air that enters the condenser. |
 | `evaporator_slope` | kW/K | yes | ≥ 0.001, ≤ 1000 | First coefficient of the evaporator: capacity per kelvin between the fluid that is cooled and the evaporating temperature. |
 | `evaporator_curvature` | kW/K**2 | no | ≥ -10, ≤ 10; default 0 | Second coefficient of the evaporator, on the square of that difference. |
@@ -273565,6 +273595,7 @@ Related: `mechanical/N-8008`, `mechanical/N-8102`, `mechanical/N-8105`
 
 **History**
 
+- 2026-12-27 · 1.0.1 · maintenance · Says that the condenser characteristic gives refrigerating capacity, not rejected heat. ([#743](https://github.com/CalcBasis/calcbasis/pull/743))
 - 2026-12-26 · 1.0.0 · added · First release.
 
 ## mechanical/N-8010
@@ -273942,7 +273973,7 @@ Related: `mechanical/N-8009`, `mechanical/N-8103`, `mechanical/N-5101`
 
 **Capillary tube: length by the stepwise momentum balance, with the choked flow**
 
-Tier `open` · version 1.0.0 · verified by test cases, open to community checking
+Tier `open` · version 1.0.1 · verified by test cases, open to community checking
 
 Length of a capillary tube of a given bore for a given refrigerant flow, found step by step from the condenser to the evaporator with the pressure drop that accelerates the flashing refrigerant and that overcomes the friction, and the point at which the flow chokes.
 
@@ -273954,14 +273985,14 @@ When to use: Use this to size a capillary tube from a property table. For a valv
 | --- | --- | --- | --- | --- |
 | `mass_flow` | kg/h | yes | > 0 | Refrigerant through the capillary tube. |
 | `inner_diameter` | mm | yes | > 0, ≤ 5 | Inner bore of the capillary tube. |
-| `states` | — | yes | 1 to 120 rows of: `temperature` (degC), `pressure` (kPa), `liquid_volume` (m**3/kg), `vapour_volume` (m**3/kg), `liquid_enthalpy` (kJ/kg), `vapour_enthalpy` (kJ/kg), `liquid_viscosity` (uPa*s), `vapour_viscosity` (uPa*s) | Saturation states of the refrigerant, from the inlet of the tube down to the evaporator, one row per step of 1 or 2 K. |
-| `inlet_subcooling` | delta_degC | no | ≥ 0, ≤ 40; default 0 | Subcooling of the liquid at the inlet of the tube, for the length of the liquid part. |
+| `states` | — | yes | 1 to 120 rows of: `temperature` (degC), `pressure` (kPa), `liquid_volume` (m**3/kg), `vapour_volume` (m**3/kg), `liquid_enthalpy` (kJ/kg), `vapour_enthalpy` (kJ/kg), `liquid_viscosity` (uPa*s), `vapour_viscosity` (uPa*s) | Saturation states of the refrigerant, from the pressure at the inlet of the tube down to the evaporator, one row per step of 1 or 2 K. |
+| `inlet_subcooling` | delta_degC | no | ≥ 0, ≤ 40; default 0 | Subcooling of the liquid at the inlet of the tube, against the first state. The liquid flows without boiling until the pressure has fallen to its saturation pressure. |
 
 **Outputs**
 
 | Name | Unit | Description |
 | --- | --- | --- |
-| `length` | m | Length of the capillary tube down to the last state or to the choked point. |
+| `length` | m | Length of the capillary tube down to the last state or to the choked point, with the subcooled part. |
 | `steps` | — | Steps that were used. |
 | `choked` | — | 1 if the flow chokes before the last state, 0 if it does not. |
 | `choked_temperature` | degC | Saturation temperature at which the flow chokes. |
@@ -273970,6 +274001,7 @@ When to use: Use this to size a capillary tube from a property table. For a valv
 | `outlet_quality` | — | Vapour quality at the end. |
 | `outlet_velocity` | m/s | Velocity at the end. |
 | `subcooled_length` | m | Length of the subcooled part at the inlet. |
+| `two_phase_length` | m | Length of the part behind it, in which the refrigerant boils. |
 
 **Formulas**
 
@@ -273978,14 +274010,15 @@ When to use: Use this to size a capillary tube from a property table. For a valv
 - `μ_i = x_i·μ_g,i + (1 − x_i)·μ_f,i, Re_i = G·D/μ_i`
 - `f_i = 0.32·Re_i^−0.25, V_i = G·v_i`
 - `ΔL_i = [(p_i − p_i+1) − G·(V_i+1 − V_i)]/[(G/2D)·(f_i·V_i + f_i+1·V_i+1)/2]`
-- `L = Σ ΔL_i`
+- `L = L_sc + L_tp, L_tp = Σ ΔL_i`
 - `The flow is choked where (p_i − p_i+1) ≤ G·(V_i+1 − V_i)`
-- `L_sc = Δp_sc/[(G/2D)·f_0·V_0] with Δp_sc = p_0 − p(t_0 − Δt_sc)`
+- `L_sc = [p_1 − p(t_b)]/[(G/2D)·f_0·V_0], t_b = t_1 − Δt_sc; state 0 is the liquid at t_b`
 
 **Assumptions**
 
 - One-dimensional flow with the same velocity for liquid and vapour, and no heat from outside the tube.
 - The enthalpy stays the one of the inlet over the whole tube, so the flashing follows the saturation line.
+- Subcooled liquid keeps its volume and its viscosity until it boils. The state at which it boils is found between two rows of the table on a straight line.
 - The viscosity of the mixture is the share-weighted mean of the two phases.
 - The friction factor follows Blasius, f = 0.32·Re^−0.25, which holds up to a Reynolds number of about 100 000.
 
@@ -273994,19 +274027,20 @@ When to use: Use this to size a capillary tube from a property table. For a valv
 - The states have to be given by the user from a property table of the refrigerant, in steps of 1 or 2 K. Larger steps make the length too short.
 - The result is the length of a straight adiabatic tube. A coiled tube, a tube soldered to the suction line, oil in the refrigerant and the entrance all change it, and makers trim the length on the machine.
 - Where the flow chokes the calculation stops and gives the length to that point. A longer tube then lowers the flow instead of the pressure.
-- The subcooled part is found with the friction factor of the inlet only; it is short against the two-phase part.
+- The subcooled part is found in one step. It can be as long as the two-phase part or longer.
 - A capillary tube suits one working point. For a load that changes use mechanical/N-8108.
 
 **Methods and sources**
 
 - NPTEL course 112105129, Refrigeration and Air Conditioning, lecture 24: expansion devices (NPTEL (Indian Institutes of Technology)). Status: method_cited. Read for the stepwise length of a capillary tube with its choked flow, for the flow through an orifice with its coefficients and for the force balance of a thermostatic expansion valve. <https://archive.nptel.ac.in/content/storage2/courses/112105129/pdf/R&AC%20Lecture%2024.pdf>
 
-**Verification**: 6 cases (1 boundary, 4 cross_check, 1 reject), in [`validation/mechanical/N-8106.yaml`](validation/mechanical/N-8106.yaml).
+**Verification**: 7 cases (1 boundary, 4 cross_check, 2 reject), in [`validation/mechanical/N-8106.yaml`](validation/mechanical/N-8106.yaml).
 
 Related: `mechanical/N-8107`, `mechanical/N-8108`, `mechanical/N-8001`
 
 **History**
 
+- 2026-12-27 · 1.0.1 · correction · With subcooled liquid at the inlet, the length is the liquid part plus the two-phase part, which starts where the liquid begins to boil. The new output two_phase_length gives the second part. ([#743](https://github.com/CalcBasis/calcbasis/pull/743))
 - 2026-12-26 · 1.0.0 · added · First release.
 
 ## mechanical/N-8107
@@ -274153,7 +274187,7 @@ Related: `mechanical/N-8107`, `mechanical/N-8106`, `mechanical/N-8005`
 
 **Refrigerant line: pressure loss and loss of saturation temperature**
 
-Tier `open` · version 1.0.0 · verified by test cases, open to community checking
+Tier `open` · version 1.0.1 · verified by test cases, open to community checking
 
 Pressure loss of a suction, discharge or liquid line with one phase, and the change of the saturation temperature that it means for the refrigeration cycle.
 
@@ -274182,8 +274216,8 @@ When to use: Use this for suction, discharge and liquid lines with one phase. Ta
 | Name | Unit | Description |
 | --- | --- | --- |
 | `pressure_loss` | kPa | Pressure difference between the ends, with the height. |
-| `temperature_loss` | delta_degC | Loss of saturation temperature. |
-| `utilization` | — | Loss over the allowed loss. |
+| `temperature_loss` | delta_degC | Loss of saturation temperature; negative if the pressure rises. |
+| `utilization` | — | Loss over the allowed loss; 0 if the pressure rises along the line. |
 | `velocity` | m/s | Velocity. |
 | `reynolds` | — | Reynolds number. |
 | `friction_factor` | — | Friction factor. |
@@ -274216,12 +274250,13 @@ When to use: Use this for suction, discharge and liquid lines with one phase. Ta
 
 - Friction in a pipe and the slope of the saturation curve (CalcBasis). Status: own_derivation. Equations of Darcy and Weisbach and of Colebrook and White, and dp/dT = r/(T·Δv).
 
-**Verification**: 8 cases (1 boundary, 3 cross_check, 4 reject), in [`validation/mechanical/N-8109.yaml`](validation/mechanical/N-8109.yaml).
+**Verification**: 9 cases (1 boundary, 3 cross_check, 1 hand_calculation, 4 reject), in [`validation/mechanical/N-8109.yaml`](validation/mechanical/N-8109.yaml).
 
 Related: `mechanical/N-8001`, `mechanical/N-8006`
 
 **History**
 
+- 2026-12-27 · 1.0.1 · change · Falling lines in which the pressure rises are calculated. utilization is then 0. ([#743](https://github.com/CalcBasis/calcbasis/pull/743))
 - 2026-12-26 · 1.0.0 · added · First release.
 
 ## mechanical/N-8112
@@ -274590,7 +274625,7 @@ Related: `mechanical/N-8204`, `mechanical/N-8002`
 
 **Heat pump over a season: coefficient of performance by the bin method**
 
-Tier `open` · version 1.0.0 · verified by test cases, open to community checking
+Tier `open` · version 1.0.1 · verified by test cases, open to community checking
 
 Energy of a heat pump over a heating or cooling season by the bin method: for every bin of outdoor temperature the load, the capacity and the coefficient of performance, with the auxiliary heat where the capacity is short, and the seasonal coefficient of performance that comes out.
 
@@ -274619,7 +274654,7 @@ When to use: Use this for a season split into bins of outdoor temperature. For o
 | `electricity` | kW*h | Energy that the heat pump uses. |
 | `auxiliary_energy` | kW*h | Energy that the auxiliary heat uses. |
 | `total_energy` | kW*h | Energy of both together. |
-| `balance_point` | degC | Outdoor temperature at which the capacity meets the load. |
+| `balance_point` | degC | Outdoor temperature at which the capacity meets the load, going up from the cold bins; for heating. |
 | `full_load_hours` | h | Hours at full capacity that the season comes to. |
 | `cost` | — | Cost of the season. |
 
@@ -274658,6 +274693,7 @@ Related: `mechanical/N-8205`, `mechanical/N-8211`, `mechanical/N-2206`
 
 **History**
 
+- 2026-12-27 · 1.0.1 · maintenance · Says what the balance point means for cooling. ([#743](https://github.com/CalcBasis/calcbasis/pull/743))
 - 2026-12-26 · 1.0.0 · added · First release.
 
 ## mechanical/N-8207
@@ -276339,7 +276375,7 @@ Related: `mechanical/N-8410`, `mechanical/N-8405`, `mechanical/N-8404`, `mechani
 
 **Least spacing between rows of solar collectors so that they do not shade each other**
 
-Tier `open` · version 1.0.0 · verified by test cases, open to community checking
+Tier `open` · version 1.0.1 · verified by test cases, open to community checking
 
 Least distance between the rows of a field of tilted solar collectors so that the row in front does not shade the one behind at a given solar altitude, with the shadow it casts, the clear gap and the share of the ground the collectors cover.
 
@@ -276353,7 +276389,7 @@ When to use: Use this to space rows of collectors so they do not shade each othe
 | `tilt` | deg | yes | ≥ 0, ≤ 90 | Angle of the collectors to the horizontal. |
 | `solar_altitude` | deg | yes | ≥ 1, ≤ 89 | Solar altitude at the moment that has to stay clear, usually noon of the shortest day. |
 | `azimuth_difference` | deg | no | ≥ 0, ≤ 85; default 0 | Angle between the direction the sun comes from and the direction the collectors face. Zero when the sun is straight in front of them. |
-| `height` | m | no | > 0 | Height of the top of the collector over its foot, when it is known instead of the length along the slope. |
+| `height` | m | no | > 0 | Height of the top of the collector over its foot, when it is known instead of the length along the slope. If both are given, this one is used. |
 | `rows` | — | no | > 0, ≤ 200; default 2 | Number of rows in the field, to report the depth it takes. |
 
 **Outputs**
@@ -276400,6 +276436,7 @@ Related: `mechanical/N-8408`, `mechanical/N-8409`, `mechanical/H-4301`, `mechani
 
 **History**
 
+- 2026-12-27 · 1.0.1 · maintenance · Says that a given height is used as it is. ([#743](https://github.com/CalcBasis/calcbasis/pull/743))
 - 2026-12-26 · 1.0.0 · added · First release.
 
 ## mechanical/N-8501
@@ -361922,7 +361959,7 @@ Related: `mechanical/U-7002`, `mechanical/U-7003`, `mechanical/U-7004`, `mechani
 
 **Flow regime of a bubble column: transition velocity**
 
-Tier `open` · version 1.0.0 · verified by test cases, open to community checking
+Tier `open` · version 1.0.1 · verified by test cases, open to community checking
 
 Gas velocity at which even bubbling in a bubble column turns into churning flow with large bubbles, by the correlation of Besagni and Inzoli, and the holdup below it.
 
@@ -361937,6 +361974,7 @@ When to use: Use this first: in the even regime bubbles are small and gentle, ab
 | `hydraulic_diameter` | m | no | > 0 | Hydraulic diameter, if there are tubes in the column. |
 | `clear_height` | m | yes | > 0 | Height of the liquid without gas. |
 | `opening` | mm | yes | > 0 | Hole diameter of the sparger. |
+| `sparger_bubble` | mm | no | > 0 | Diameter of the bubbles that leave the sparger, if it is known. |
 | `liquid_density` | kg/m**3 | yes | > 0 | Density of the liquid. |
 | `liquid_viscosity` | mPa*s | yes | > 0 | Viscosity of the liquid. |
 | `surface_tension` | mN/m | yes | > 0 | Surface tension of the liquid. |
@@ -361953,12 +361991,15 @@ When to use: Use this first: in the even regime bubbles are small and gentle, ab
 | `holdup_transition` | — | Gas holdup at the transition. |
 | `diameter_number` | — | Hydraulic diameter without dimension: above 52 the column is wide. |
 | `aspect_ratio` | — | Height of the liquid over the diameter. |
+| `bubble_diameter` | mm | Diameter of the bubbles that leave the sparger. |
+| `opening_number` | — | That diameter over the hole of the sparger. |
 
 **Formulas**
 
 - `u_s = 1.125·(σ_L/μ_L)·[σ_L³·ρ_L/(g·μ_L⁴)]^(−0.273)·(ρ_L/ρ_G)^0.03·D_h^0.4·f_A^(−0.3)·D_o^(−0.39)`
 - `u_t = 1.55·u_s·exp(−193·ρ_G^(−0.61)·μ_L^0.5·σ_L^0.11)·D_h^0.5·f_A^(−0.31)·D_o^0.01, in SI units`
-- `D_h = d_h/l, D_o = d_o/l, l = √[σ_L/(g·(ρ_L − ρ_G))], f_A = H_0/d_c`
+- `D_h = d_h/l, l = √[σ_L/(g·(ρ_L − ρ_G))], f_A = H_0/d_c`
+- `D_o = d_b/d_o, d_b = [6·σ_L·d_o/(g·(ρ_L − ρ_G))]^(1/3) if it is not given`
 - `ε_G = u_G/u_s for u_G ≤ u_t, ε_t = u_t/u_s`
 
 **Assumptions**
@@ -361970,17 +362011,20 @@ When to use: Use this first: in the even regime bubbles are small and gentle, ab
 - The review gives 0.02 to 0.04 m/s for the transition of water and air in wide columns with a coarse sparger; the correlation is an estimate of that order.
 - Fine spargers put the transition off, viscous liquids and wide holes bring it on.
 - Outside of water-like liquids the exponential falls steeply with the viscosity: test such liquids.
+- The review takes the size of the bubbles at the sparger from another paper that was not read. Here it is that of slow bubbling from one hole; a high gas flow per hole gives larger bubbles, so give their size if it is known.
 
 **Methods and sources**
 
 - Two-phase bubble columns: a comprehensive review, ChemEngineering 2 (2018) no. 2, article 13 (G. Besagni, F. Inzoli and T. Ziegenhein, MDPI). Status: open_license. Read for the correlations as this review prints them. Each was put to numbers for air and water and left out if the print did not give a sensible value. <https://www.mdpi.com/2305-7084/2/2/13>
+- Bubble that leaves a hole at a low gas flow (CalcBasis). Status: own_derivation. Buoyancy π·d_b³·g·(ρ_L − ρ_G)/6 against the surface tension π·d_o·σ_L around the hole.
 
-**Verification**: 4 cases (1 boundary, 2 hand_calculation, 1 reject), in [`validation/mechanical/U-7002.yaml`](validation/mechanical/U-7002.yaml).
+**Verification**: 5 cases (1 boundary, 3 hand_calculation, 1 reject), in [`validation/mechanical/U-7002.yaml`](validation/mechanical/U-7002.yaml).
 
 Related: `mechanical/U-7001`, `mechanical/U-7003`, `mechanical/S-7009`
 
 **History**
 
+- 2026-12-27 · 1.0.1 · correction · The number D_o is the size of the bubbles at the sparger over the hole of the sparger. The new input sparger_bubble takes that size if it is known. ([#743](https://github.com/CalcBasis/calcbasis/pull/743))
 - 2026-12-26 · 1.0.0 · added · First release.
 
 ## mechanical/U-7003
@@ -389657,7 +389701,7 @@ Related: `mechanical/X-4002`, `mechanical/X-4009`, `mechanical/X-4011`, `mechani
 
 **Packed column: flooding and pressure loss by three methods side by side**
 
-Tier `open` · version 1.0.0 · verified by test cases, open to community checking
+Tier `open` · version 1.0.1 · verified by test cases, open to community checking
 
 Flooding velocity and pressure loss of the same packed column by the general flooding correlation, by Stichlmair and by Robbins, with the spread between them.
 
@@ -389714,6 +389758,7 @@ When to use: Use this for revamps and whenever the column runs close to flooding
 
 - Agreement of the methods does not prove that they are right: data of the maker come first.
 - The two packing factors are different numbers in most tables.
+- The density ratio in the flooding chart is that of water over the liquid, as in mechanical/S-4101. Some handbooks print it the other way round.
 
 **Methods and sources**
 
@@ -389727,6 +389772,7 @@ Related: `mechanical/S-4101`, `mechanical/S-4102`, `mechanical/S-4103`, `mechani
 
 **History**
 
+- 2026-12-27 · 1.0.1 · maintenance · Says how the density ratio of the liquid is taken. ([#743](https://github.com/CalcBasis/calcbasis/pull/743))
 - 2026-12-26 · 1.0.0 · added · First release. ([#649](https://github.com/CalcBasis/calcbasis/pull/649))
 
 ## mechanical/X-4010

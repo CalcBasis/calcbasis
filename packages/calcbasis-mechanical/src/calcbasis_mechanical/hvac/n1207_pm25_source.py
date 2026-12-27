@@ -43,7 +43,7 @@ register(
     Calculation(
         id=CALC_ID,
         name="Source strength of fine dust in a room: people and the other sources (JGJ/T 461)",
-        version="1.0.0",
+        version="1.0.1",
         summary=(
             "Source strength of PM2.5 inside a room after clause 3.4.1 of JGJ/T 461: the dust the people "
             "themselves raise, which counts only where they stand close enough together, plus every other source "
@@ -132,8 +132,8 @@ register(
                 "out or bring in on their clothes."
             ),
             (
-                "Where the people stand further apart than 0.4 per m², the standard lets their dust be left out. This "
-                "calculation still reports what it would be."
+                "Where the people stand further apart than 0.4 per m², the standard lets their dust be left out. "
+                "people_strength and people_counted are then 0."
             ),
             (
                 "A source of cooking, printing or burning is not in table 3.4.1. Its strength has to be measured or "

@@ -20,7 +20,7 @@ def _formula(v, ctx):
             hint="Give a return temperature below the supply temperature.",
         )
     capacity = total / (supply - back)
-    flow = capacity / 1000.0
+    flow = capacity / 1163.0  # 1 m³/h of water carries 1163 W per kelvin
     rated, exponent = v["rated_difference"], v["exponent"]
     temperature = supply
     factors, differences, entering = [], [], supply
@@ -60,7 +60,7 @@ register(
     Calculation(
         id=CALC_ID,
         name="Radiators one after another on a single pipe riser: water temperatures and the area each one needs",
-        version="1.0.0",
+        version="1.0.1",
         summary=(
             "Water temperatures down a single pipe riser where the radiators sit one after another: the flow of "
             "the riser from its load, the temperature in front of and behind each radiator, the difference each "

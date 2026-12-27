@@ -163,3 +163,33 @@ cases:
     saturation_slope: 11 kPa/K
     latent_heat: 200 kJ/kg
   expect_error: out_of_scope
+- id: N-8109-V4
+  title: Liquid line that falls 2 m
+  kind: hand_calculation
+  source: The column of liquid adds more pressure than the friction takes, so nothing of the allowed loss is used.
+  inputs:
+    mass_flow: 0.002 kg/s
+    inner_diameter: 10 mm
+    length: 8 m
+    fitting_length: 2 m
+    density: 1200 kg/m**3
+    viscosity: 0.001 Pa*s
+    roughness: 0.05 mm
+    saturation_temperature: 5 degC
+    latent_heat: 180 kJ/kg
+    volume_change: 0.04 m**3/kg
+    rise: -2 m
+  expect:
+    results:
+      pressure_loss:
+        value: -23.46805389
+        unit: kPa
+        rel_tol: 1.0e-06
+      temperature_loss:
+        value: -1.450586487
+        unit: delta_degC
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09

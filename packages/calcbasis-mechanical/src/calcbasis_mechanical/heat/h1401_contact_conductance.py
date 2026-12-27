@@ -54,7 +54,7 @@ register(
     Calculation(
         id=CALC_ID,
         name="Thermal contact resistance of two metal faces pressed together",
-        version="1.0.0",
+        version="1.0.1",
         summary=(
             "Contact conductance and resistance of two metal faces from their conductivity, yield strength, "
             "roughness, the contact pressure and the gas in the gap, by three correlations side by side, with the "
@@ -132,6 +132,7 @@ register(
                 "a bolt is far above the mean."
             ),
             "Radiation across the gap is left out.",
+            "For very smooth faces solid_malkov falls at z = 0.01, because the equation of Shlykov used above it has no factor for the roughness.",
         ),
         sources=(JOINT_GUIDE,),
         related=(

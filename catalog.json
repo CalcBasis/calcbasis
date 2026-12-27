@@ -278710,7 +278710,7 @@
     {
       "id": "mechanical/D-2303",
       "name": "Thermal vapour recompression: motive steam of a steam ejector",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "tier": "open",
       "availability": "available",
       "summary": "Motive steam that a steam jet ejector needs to raise part of the vapour of an evaporator to the pressure of its heater, and the live steam this saves.",
@@ -278881,7 +278881,8 @@
       ],
       "limitations": [
         "The equation is a fit to a chart for ejectors at their design point. An ejector gives much less at another discharge pressure; the maker must confirm it.",
-        "The motive steam ends up in the heater, so the plant makes more condensate than it evaporates from the liquor of this effect."
+        "The motive steam ends up in the heater, so the plant makes more condensate than it evaporates from the liquor of this effect.",
+        "The equation covers compression ratios from 1.89 and up to 4 kg of motive steam per kg of vapour. Other cases are refused."
       ],
       "applicability_checks": [],
       "sources": [
@@ -278908,7 +278909,7 @@
         "mechanical/D-2202"
       ],
       "available_versions": [
-        "1.0.0"
+        "1.0.1"
       ],
       "verification": {
         "cases": 6,
@@ -278940,8 +278941,24 @@
       "group": "evaporators",
       "slug": "d-2303-thermal-vapor-recompression",
       "guidance": "Use this when high pressure steam is at hand and part of the vapour can be raised to the pressure of the heater. The fit holds at the design point of the ejector. With electric power instead use mechanical/D-2301.",
-      "updated": "2026-12-23",
+      "updated": "2026-12-27",
       "changes": [
+        {
+          "version": "1.0.1",
+          "date": "2026-12-27",
+          "kind": "maintenance",
+          "summary": "Gives the range of the equation.",
+          "reason": "An auditor found the description unclear or incomplete.",
+          "effect_on_results": "None. Only the text changed.",
+          "reported_by": "AI agent auditing the hosted service",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 743,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/743"
+            }
+          ]
+        },
         {
           "version": "1.0.0",
           "date": "2026-12-23",
@@ -286328,7 +286345,7 @@
     {
       "id": "mechanical/D-3301",
       "name": "Heat duty of a crystallizer",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "tier": "open",
       "availability": "available",
       "summary": "Heat to be taken out of a crystallizer, or put in: cooling of the solution, heat of crystallization, stirrer power and evaporation. With the water that would have to evaporate to do without a cooler.",
@@ -286491,7 +286508,7 @@
         },
         {
           "name": "adiabatic_evaporation",
-          "description": "Water that would evaporate without any cooler or heater.",
+          "description": "Water that would evaporate without any cooler or heater; 0 if the feed is too cold for it.",
           "unit": "kg/h",
           "symbol": "W_a",
           "symbol_latex": "W_a"
@@ -286553,7 +286570,7 @@
         "mechanical/V-9001"
       ],
       "available_versions": [
-        "1.0.0"
+        "1.0.1"
       ],
       "verification": {
         "cases": 5,
@@ -286586,8 +286603,24 @@
       "group": "crystallization",
       "slug": "d-3301-crystallizer-heat-duty",
       "guidance": "Use this for the cooler of a cooling crystallizer, the heater of an evaporative one, or the vapour of a vacuum crystallizer. The crystals come from mechanical/D-3001 with the same evaporation.",
-      "updated": "2026-12-23",
+      "updated": "2026-12-27",
       "changes": [
+        {
+          "version": "1.0.1",
+          "date": "2026-12-27",
+          "kind": "maintenance",
+          "summary": "Says that adiabatic_evaporation is not negative.",
+          "reason": "An auditor found the description unclear or incomplete.",
+          "effect_on_results": "None. Only the text changed.",
+          "reported_by": "AI agent auditing the hosted service",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 743,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/743"
+            }
+          ]
+        },
         {
           "version": "1.0.0",
           "date": "2026-12-23",
@@ -287934,7 +287967,7 @@
     {
       "id": "mechanical/D-4001",
       "name": "Drying rate in the constant rate period",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "tier": "open",
       "availability": "available",
       "summary": "Water that evaporates per area from a wet surface in an air stream. The surface takes the wet bulb temperature, and the heat from the air sets the rate. The coefficient follows from the velocity of air along the surface or is given.",
@@ -288133,7 +288166,7 @@
           "latex": "G = \\frac{3600\\, u\\, (1 + W_a)}{v_a}"
         },
         {
-          "text": "h_c = 0.0204·G^0.8 (W/(m²·K), kg/(m²·h)), or as given",
+          "text": "h_c = 0.0204·G^0.8 for G = 2450 to 29300 kg/(m²·h) and 45 to 150 °C, or as given",
           "latex": "h_c = 0.0204\\, G^{0.8} \\ \\text{or as given}"
         },
         {
@@ -288197,7 +288230,7 @@
         "mechanical/D-4101"
       ],
       "available_versions": [
-        "1.0.0"
+        "1.0.1"
       ],
       "verification": {
         "cases": 6,
@@ -288229,8 +288262,24 @@
       "group": "drying",
       "slug": "d-4001-constant-rate-drying",
       "guidance": "Use this for the first part of drying, when the surface is still wet: tray dryers, sheets, films. The rate goes into mechanical/D-4004 for the time. A measured rate is better whenever there is one.",
-      "updated": "2026-12-23",
+      "updated": "2026-12-27",
       "changes": [
+        {
+          "version": "1.0.1",
+          "date": "2026-12-27",
+          "kind": "change",
+          "summary": "Warns when the mass velocity or the temperature lies outside the range of the relation for the coefficient.",
+          "reason": "mechanical/D-4011 gives this warning for the same relation; it was missing here.",
+          "effect_on_results": "None. Only a warning was added.",
+          "reported_by": "AI agent auditing the hosted service",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 743,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/743"
+            }
+          ]
+        },
         {
           "version": "1.0.0",
           "date": "2026-12-23",
@@ -296636,7 +296685,7 @@
     {
       "id": "mechanical/D-4210",
       "name": "Steam tube rotary dryer: heating surface and tubes",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "tier": "open",
       "availability": "available",
       "summary": "Heating surface and number of steam tubes of a rotary or disc dryer that heats the material by contact, with the evaporation, the heat duty and the steam it uses.",
@@ -296789,7 +296838,7 @@
         },
         {
           "name": "loss_share",
-          "description": "Heat lost and used to warm the sweep air, over the heat the material takes up.",
+          "description": "Heat lost and used to warm the sweep air, over the heat the material takes up. It passes through the tubes too, so it counts for the surface.",
           "kind": "quantity",
           "required": false,
           "symbol": "y_q",
@@ -296887,8 +296936,8 @@
           "latex": "q = \\left[ q_h + \\frac{m_v r(t_v)}{3600} \\right] (1 + y_q)"
         },
         {
-          "text": "A = 1000·[q_h + m_v·r(t_v)/3600]/[U·(t_S − t_v)]",
-          "latex": "A = \\frac{1000 \\left[ q_h + m_v r(t_v) / 3600 \\right]}{U (t_S - t_v)}"
+          "text": "A = 1000·q/[U·(t_S − t_v)]",
+          "latex": "A = \\frac{1000\\, q}{U (t_S - t_v)}"
         },
         {
           "text": "n_t = ⌈1000·A/(π·d_a·L_t)⌉, A_g = n_t·π·d_a·L_t/1000",
@@ -296928,7 +296977,7 @@
         "mechanical/D-4508"
       ],
       "available_versions": [
-        "1.0.0"
+        "1.0.1"
       ],
       "verification": {
         "cases": 5,
@@ -296959,8 +297008,25 @@
       "group": "drying",
       "slug": "d-4210-steam-tube-dryer",
       "guidance": "Use this for dryers where the heat comes through tubes with steam inside. Take the coefficient from a test with the same product. For drying with hot air use mechanical/D-4101.",
-      "updated": "2026-12-23",
+      "updated": "2026-12-27",
       "changes": [
+        {
+          "version": "1.0.1",
+          "date": "2026-12-27",
+          "kind": "correction",
+          "summary": "The heating surface now passes the losses and the heat for the sweep air too.",
+          "reason": "The surface was found from the heat of the material alone, although all the heat of the steam has to pass through the tubes.",
+          "effect_on_results": "area, tubes and chosen_area were too low by the loss_share, which is not on the safe side, and evaporation_per_area too high (1000 kg/h from 40 % to 10 % with loss_share 0.1: 66.5 m² instead of 73.2 m²). Results with loss_share = 0 are unchanged.",
+          "erratum": "E-0041",
+          "reported_by": "AI agent via report_issue (#735)",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 743,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/743"
+            }
+          ]
+        },
         {
           "version": "1.0.0",
           "date": "2026-12-23",
@@ -316617,7 +316683,7 @@
     {
       "id": "mechanical/F-1312",
       "name": "Tank breather: air flow, water drawn in and life of a desiccant breather",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "tier": "open",
       "availability": "available",
       "summary": "Air flow a hydraulic tank breathes when single-rod cylinders extend and retract, the air flow the breather must be rated for, and the water the moist air would carry into the tank per day, with the days a desiccant breather lasts.",
@@ -316871,7 +316937,8 @@
       ],
       "limitations": [
         "A burst hose or a fast stop of a large machine can move the level faster than the working cycle.",
-        "Water also comes in along the rods and from coolers; the breather stops only the share from the air."
+        "Water also comes in along the rods and from coolers; the breather stops only the share from the air.",
+        "The relative humidity counts against liquid water, also below 0 °C."
       ],
       "applicability_checks": [],
       "sources": [
@@ -316903,7 +316970,7 @@
         "mechanical/F-1308"
       ],
       "available_versions": [
-        "1.0.0"
+        "1.0.1"
       ],
       "verification": {
         "cases": 4,
@@ -316934,8 +317001,24 @@
       "group": "hydraulic-filters",
       "slug": "f-1312-tank-breather",
       "guidance": "Use this to size the breather of a tank whose level moves with large cylinders, and to see how long a desiccant cartridge lasts. In damp halls the water that comes in with the air ends up in the oil: compare it with mechanical/F-1213.",
-      "updated": "2026-12-22",
+      "updated": "2026-12-27",
       "changes": [
+        {
+          "version": "1.0.1",
+          "date": "2026-12-27",
+          "kind": "maintenance",
+          "summary": "Says that the humidity counts against water below 0 °C too.",
+          "reason": "An auditor found the description unclear or incomplete.",
+          "effect_on_results": "None. Only the text changed.",
+          "reported_by": "AI agent auditing the hosted service",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 743,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/743"
+            }
+          ]
+        },
         {
           "version": "1.0.0",
           "date": "2026-12-22",
@@ -330314,7 +330397,7 @@
     {
       "id": "mechanical/F-2303",
       "name": "Charge pump size and loop flushing of a closed hydrostatic circuit",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "tier": "open",
       "availability": "available",
       "summary": "Displacement of the charge pump of a hydrostatic transmission from the leakage of pump and motor, the control oil and the flushing flow that carries the heat out of the loop, compared with the rule of thumb of ten percent.",
@@ -330620,7 +330703,7 @@
         },
         {
           "name": "charge_power",
-          "description": "Hydraulic power of that pump at the charge pressure.",
+          "description": "Hydraulic power of that pump at the charge pressure, from its displacement and without losses.",
           "unit": "kW",
           "symbol": "P_C",
           "symbol_latex": "P_{C}"
@@ -330698,7 +330781,7 @@
         "mechanical/F-2005"
       ],
       "available_versions": [
-        "1.0.0"
+        "1.0.1"
       ],
       "verification": {
         "cases": 5,
@@ -330728,8 +330811,24 @@
       "group": "hydraulic-pumps-motors",
       "slug": "f-2303-charge-pump-flushing",
       "guidance": "Use this when the main pump and the motor are chosen. Check the lowest working speed too: the charge pump then delivers least, while the leakage hardly falls. A loop that runs hot needs more flushing, not a higher charge pressure.",
-      "updated": "2026-12-22",
+      "updated": "2026-12-27",
       "changes": [
+        {
+          "version": "1.0.1",
+          "date": "2026-12-27",
+          "kind": "maintenance",
+          "summary": "Says that charge_power leaves out the volumetric loss.",
+          "reason": "An auditor found the description unclear or incomplete.",
+          "effect_on_results": "None. Only the text changed.",
+          "reported_by": "AI agent auditing the hosted service",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 743,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/743"
+            }
+          ]
+        },
         {
           "version": "1.0.0",
           "date": "2026-12-22",
@@ -356159,7 +356258,7 @@
     {
       "id": "mechanical/F-5205",
       "name": "Hydraulic quick couplings: pressure and power lost",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "tier": "open",
       "availability": "available",
       "summary": "Pressure and power lost in one or more hydraulic quick couplings at your flow, from one point of the maker's curve, with the largest flow for an allowed drop and the size to look for.",
@@ -356318,7 +356417,7 @@
         },
         {
           "name": "flow_coefficient",
-          "description": "Flow through one coupling at a drop of 1 bar.",
+          "description": "Flow through one coupling at a drop of 1 bar, with the liquid of the rated point.",
           "unit": "L/min",
           "symbol": "Q_1",
           "symbol_latex": "Q_1"
@@ -356390,7 +356489,7 @@
         "mechanical/F-7101"
       ],
       "available_versions": [
-        "1.0.0"
+        "1.0.1"
       ],
       "verification": {
         "cases": 4,
@@ -356420,8 +356519,24 @@
       "group": "hydraulic-lines",
       "slug": "f-5205-quick-coupling-loss",
       "guidance": "Use this for attachments and test hoses: a coupling chosen by the thread of the hose is often the narrowest place of the whole circuit. Hoses and fittings are in mechanical/F-5003.",
-      "updated": "2026-12-22",
+      "updated": "2026-12-27",
       "changes": [
+        {
+          "version": "1.0.1",
+          "date": "2026-12-27",
+          "kind": "maintenance",
+          "summary": "Says that flow_coefficient holds for the liquid of the rated point.",
+          "reason": "An auditor found the description unclear or incomplete.",
+          "effect_on_results": "None. Only the text changed.",
+          "reported_by": "AI agent auditing the hosted service",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 743,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/743"
+            }
+          ]
+        },
         {
           "version": "1.0.0",
           "date": "2026-12-22",
@@ -358896,7 +359011,7 @@
     {
       "id": "mechanical/F-6108",
       "name": "Pulsation damper size for a reciprocating piston pump",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "tier": "open",
       "availability": "available",
       "summary": "Gas volume of the damper that keeps the pressure pulsation of a crank-driven piston pump within a limit, or the pulsation left with a given damper, for one to six cylinders, single- or double-acting.",
@@ -358918,7 +359033,7 @@
         },
         {
           "name": "piston_count",
-          "description": "Cylinders of the pump.",
+          "description": "Cylinders of the pump. Factors are stored for 1 to 6; give amplitude_factor for more.",
           "kind": "quantity",
           "required": true,
           "symbol": "z",
@@ -359158,7 +359273,7 @@
         "mechanical/F-6102"
       ],
       "available_versions": [
-        "1.0.0"
+        "1.0.1"
       ],
       "verification": {
         "cases": 6,
@@ -359191,8 +359306,24 @@
       "group": "hydraulic-accumulators",
       "slug": "f-6108-pulsation-damper",
       "guidance": "Use this for plunger, metering and high-pressure water pumps. Fit the damper right at the pump with a short, wide connection. A suction line needs one too, and there the pulsation must stay small enough to keep the pump filled. More cylinders make a much smaller damper: three are better than four.",
-      "updated": "2026-12-22",
+      "updated": "2026-12-27",
       "changes": [
+        {
+          "version": "1.0.1",
+          "date": "2026-12-27",
+          "kind": "maintenance",
+          "summary": "Says for how many pistons the factors are stored.",
+          "reason": "An auditor found the description unclear or incomplete.",
+          "effect_on_results": "None. Only the text changed.",
+          "reported_by": "AI agent auditing the hosted service",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 743,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/743"
+            }
+          ]
+        },
         {
           "version": "1.0.0",
           "date": "2026-12-22",
@@ -654497,7 +654628,7 @@
     {
       "id": "mechanical/H-1401",
       "name": "Thermal contact resistance of two metal faces pressed together",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "tier": "open",
       "availability": "available",
       "summary": "Contact conductance and resistance of two metal faces from their conductivity, yield strength, roughness, the contact pressure and the gas in the gap, by three correlations side by side, with the temperature drop at the joint.",
@@ -654744,7 +654875,8 @@
       "limitations": [
         "Measured values scatter widely around such correlations: use the range, and the side of it that is safe for your case.",
         "Oxide, paint, bending of thin plates between bolts and wavy faces add resistance. The pressure near a bolt is far above the mean.",
-        "Radiation across the gap is left out."
+        "Radiation across the gap is left out.",
+        "For very smooth faces solid_malkov falls at z = 0.01, because the equation of Shlykov used above it has no factor for the roughness."
       ],
       "applicability_checks": [],
       "sources": [
@@ -654765,7 +654897,7 @@
         "mechanical/H-2102"
       ],
       "available_versions": [
-        "1.0.0"
+        "1.0.1"
       ],
       "verification": {
         "cases": 5,
@@ -654797,8 +654929,24 @@
       "group": "heat-conduction",
       "slug": "h-1401-contact-conductance",
       "guidance": "Use this for bolted plates, clamped fins and dry joints. Compare the range of the correlations with the resistance of the parts: if it matters, fill the gap and go on with mechanical/H-1402.",
-      "updated": "2026-12-25",
+      "updated": "2026-12-27",
       "changes": [
+        {
+          "version": "1.0.1",
+          "date": "2026-12-27",
+          "kind": "maintenance",
+          "summary": "Says that solid_malkov can jump where the two equations meet.",
+          "reason": "An auditor found the description unclear or incomplete.",
+          "effect_on_results": "None. Only the text changed.",
+          "reported_by": "AI agent auditing the hosted service",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 743,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/743"
+            }
+          ]
+        },
         {
           "version": "1.0.0",
           "date": "2026-12-25",
@@ -707448,7 +707596,7 @@
     {
       "id": "mechanical/H-8005",
       "name": "Lined steel shell: is it kept above the acid dew point?",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "tier": "open",
       "availability": "available",
       "summary": "Shell temperature of a lined duct, stack, reactor or sulfur furnace in cold, windy and in hot, still weather, the distance to the dew point of the gas and to the limit of the steel, and the outer insulation that keeps the shell warm.",
@@ -707737,14 +707885,14 @@
         },
         {
           "name": "insulation_needed",
-          "description": "Insulation outside the shell that keeps it above the dew point.",
+          "description": "Insulation outside the bare shell that keeps it above the dew point; it replaces outer_insulation.",
           "unit": "mm",
           "symbol": "s_n",
           "symbol_latex": "s_n"
         },
         {
           "name": "shell_hot_insulated",
-          "description": "Shell temperature in hot weather with that insulation.",
+          "description": "Shell temperature in hot weather with that insulation alone.",
           "unit": "degC",
           "symbol": "t_s3",
           "symbol_latex": "t_{s3}"
@@ -707800,7 +707948,7 @@
         "mechanical/C-4604"
       ],
       "available_versions": [
-        "1.0.0"
+        "1.0.1"
       ],
       "verification": {
         "cases": 5,
@@ -707832,8 +707980,24 @@
       "group": "furnaces",
       "slug": "h-8005-shell-dew-point",
       "guidance": "Use this for lined flues, sulfur furnaces and incinerators. The shell must be warm in a winter storm and still not too hot on a calm summer day. If both cannot be met, change the lining inside.",
-      "updated": "2026-12-25",
+      "updated": "2026-12-27",
       "changes": [
+        {
+          "version": "1.0.1",
+          "date": "2026-12-27",
+          "kind": "maintenance",
+          "summary": "Says that insulation_needed counts from the bare shell.",
+          "reason": "An auditor found the description unclear or incomplete.",
+          "effect_on_results": "None. Only the text changed.",
+          "reported_by": "AI agent auditing the hosted service",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 743,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/743"
+            }
+          ]
+        },
         {
           "version": "1.0.0",
           "date": "2026-12-25",
@@ -721078,7 +721242,7 @@
     {
       "id": "mechanical/H-9302",
       "name": "Gas temperature sensor: radiation error, bare or with a shield",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "tier": "open",
       "availability": "available",
       "summary": "Error of a thermocouple in hot or cold gas because it radiates to walls of another temperature, bare or behind a radiation shield, from a heat balance or from the tests of NASA on wedge probes.",
@@ -721301,8 +721465,8 @@
           "latex": "T_g - T_i = \\frac{K_r}{\\sqrt{M p_t / p_0}} \\left( \\frac{T_i}{555 \\, \\text{K}} \\right)^{3.82} \\left[ 1 - \\left( \\frac{T_w}{T_i} \\right)^4 \\right]"
         },
         {
-          "text": "K_r = 2.5·d^0.45 (nasa_bare), K_r = 2.0·d^0.45 (nasa_shielded), d in mm, K_r in K",
-          "latex": "K_r = 2.5 \\, d^{0.45} \\ \\text{(nasa\\_bare)}, \\quad K_r = 2.0 \\, d^{0.45} \\ \\text{(nasa\\_shielded)}"
+          "text": "K_r = 2.5·d^0.45 (nasa_bare), K_r = 0.8 (nasa_shielded, all sizes), d in mm, K_r in K",
+          "latex": "K_r = 2.5 \\, d^{0.45} \\ \\text{(nasa\\_bare)}, \\quad K_r = 0.8 \\ \\text{(nasa\\_shielded)}"
         }
       ],
       "assumptions": [
@@ -721313,7 +721477,8 @@
       "limitations": [
         "Flue gas with steam, carbon dioxide or soot radiates itself and makes the error smaller.",
         "A shield slows the gas around the sensor: give the coefficient that remains inside.",
-        "The equations for the probes match their tests at 810 K to 1420 K; other shapes of probe differ."
+        "The equations for the probes match their tests at 810 K to 1420 K; other shapes of probe differ.",
+        "The shielded probes of the tests had wires of 0.16 mm to 0.81 mm. Their single results scatter around 0.8, up to about 1.0 for one probe."
       ],
       "applicability_checks": [],
       "sources": [
@@ -721330,7 +721495,7 @@
           "year": 1978,
           "section": "Equations 6 and 7, tables V and VI, conclusions",
           "url": "https://ntrs.nasa.gov/api/citations/19780007520/downloads/19780007520.pdf",
-          "note": "Read for the radiation correction of wedge probes; the shielded ones had 0.8 of the correction of the bare ones with the same wire."
+          "note": "Read for the radiation correction of wedge probes. The coefficient of the bare ones follows the wire diameter; the shielded ones had about 0.8 for all sizes of wire."
         }
       ],
       "related": [
@@ -721340,7 +721505,7 @@
         "mechanical/H-9303"
       ],
       "available_versions": [
-        "1.0.0"
+        "1.0.1"
       ],
       "verification": {
         "cases": 7,
@@ -721376,8 +721541,25 @@
       "group": "temperature-measurement",
       "slug": "h-9302-gas-temperature-radiation",
       "guidance": "Use this for flue gas, furnaces and hot air ducts whose walls are colder than the gas. A shield, a faster stream past the sensor, a smaller wire or a shiny surface lowers the error. Conduction along the stem is in mechanical/H-9301.",
-      "updated": "2026-12-25",
+      "updated": "2026-12-27",
       "changes": [
+        {
+          "version": "1.0.1",
+          "date": "2026-12-27",
+          "kind": "correction",
+          "summary": "The coefficient of the shielded NASA probes is 0.8 for every wire diameter.",
+          "reason": "The report gives the single value 0.8 for all sizes of the shielded probes. It was read as 0.8 of the coefficient of the bare probe.",
+          "effect_on_results": "Only for method = nasa_shielded: error was wrong by the factor 2.5·d^0.45, too large above a wire of 0.13 mm (wire 0.32 mm, 1200 K, walls 600 K: 21.4 K instead of 14.3 K). The other methods are unchanged.",
+          "erratum": "E-0043",
+          "reported_by": "AI agent via report_issue (#739)",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 743,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/743"
+            }
+          ]
+        },
         {
           "version": "1.0.0",
           "date": "2026-12-25",
@@ -1134280,7 +1134462,7 @@
     {
       "id": "mechanical/N-1203",
       "name": "Carbon dioxide in a room: fresh air, steady level and rise with time",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "tier": "open",
       "availability": "available",
       "summary": "Fresh air that keeps the carbon dioxide of the persons in a room below a limit, the steady concentration at a given flow of fresh air, and how the concentration rises during a meeting or a lesson.",
@@ -1134488,7 +1134670,8 @@
       "limitations": [
         "Carbon dioxide shows how much air a person shares with others. It says nothing of dust, fumes of materials or infection by itself.",
         "Behind doors and in corners the level can be higher than the mean.",
-        "The breath of a person is an input: take it from the standard that sets your limit."
+        "The breath of a person is an input: take it from the standard that sets your limit.",
+        "The concentrations and times need fresh_air, 0 for a closed room. With a limit alone only the needed flow is given."
       ],
       "applicability_checks": [],
       "sources": [
@@ -1134504,7 +1134687,7 @@
         "mechanical/N-1204"
       ],
       "available_versions": [
-        "1.0.0"
+        "1.0.1"
       ],
       "verification": {
         "cases": 7,
@@ -1134536,8 +1134719,24 @@
       "group": "ventilation",
       "slug": "n-1203-carbon-dioxide",
       "guidance": "Use this for classrooms, meeting rooms and offices, to choose the flow of fresh air or to see how soon the windows must be opened. Take the carbon dioxide per person from the standard that sets your limit.",
-      "updated": "2026-12-26",
+      "updated": "2026-12-27",
       "changes": [
+        {
+          "version": "1.0.1",
+          "date": "2026-12-27",
+          "kind": "maintenance",
+          "summary": "Says that the concentrations need the flow of fresh air.",
+          "reason": "An auditor found the description unclear or incomplete.",
+          "effect_on_results": "None. Only the text changed.",
+          "reported_by": "AI agent auditing the hosted service",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 743,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/743"
+            }
+          ]
+        },
         {
           "version": "1.0.0",
           "date": "2026-12-26",
@@ -1135474,7 +1135673,7 @@
     {
       "id": "mechanical/N-1207",
       "name": "Source strength of fine dust in a room: people and the other sources (JGJ/T 461)",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "tier": "open",
       "availability": "available",
       "summary": "Source strength of PM2.5 inside a room after clause 3.4.1 of JGJ/T 461: the dust the people themselves raise, which counts only where they stand close enough together, plus every other source that is given, with the strength per m² of floor and per m³ of room.",
@@ -1135655,7 +1135854,7 @@
       ],
       "limitations": [
         "The 0.9 µg/h for each person is for the dust a person raises by moving, not for what they breathe out or bring in on their clothes.",
-        "Where the people stand further apart than 0.4 per m², the standard lets their dust be left out. This calculation still reports what it would be.",
+        "Where the people stand further apart than 0.4 per m², the standard lets their dust be left out. people_strength and people_counted are then 0.",
         "A source of cooking, printing or burning is not in table 3.4.1. Its strength has to be measured or taken from the literature and given in the table.",
         "The strength is the first step; the concentration in the room follows from the fresh air, the filters and the deposition. Use mechanical/N-1209 or mechanical/N-1210 for it."
       ],
@@ -1135678,7 +1135877,7 @@
         "mechanical/N-1208"
       ],
       "available_versions": [
-        "1.0.0"
+        "1.0.1"
       ],
       "verification": {
         "cases": 7,
@@ -1135710,8 +1135909,24 @@
       "group": "ventilation",
       "slug": "n-1207-pm25-source",
       "guidance": "Use this for the dust the people in a room give off. For the dust that comes in with the outdoor air use mechanical/N-1205.",
-      "updated": "2026-12-26",
+      "updated": "2026-12-27",
       "changes": [
+        {
+          "version": "1.0.1",
+          "date": "2026-12-27",
+          "kind": "maintenance",
+          "summary": "Says that people_strength is 0 when the dust of the people is left out.",
+          "reason": "An auditor found the description unclear or incomplete.",
+          "effect_on_results": "None. Only the text changed.",
+          "reported_by": "AI agent auditing the hosted service",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 743,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/743"
+            }
+          ]
+        },
         {
           "version": "1.0.0",
           "date": "2026-12-26",
@@ -1140294,7 +1140509,7 @@
     {
       "id": "mechanical/N-2014",
       "name": "Heat balance of a ventilated workshop: air that leaves, air that is blown in and the heating that is left",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "tier": "open",
       "availability": "available",
       "summary": "Heating a workshop needs when air is drawn out of it: the balance of the air that the fans take out against the air they blow in, the outside air that leaks in to make up the rest, the heat to bring both up to the room temperature, and what the machines and the people inside already give.",
@@ -1140500,7 +1140715,7 @@
         },
         {
           "name": "supply_credit",
-          "description": "Heat the supply air carries into the room, counted against the loss. Negative when it is blown in colder than the room.",
+          "description": "Heat the room has to add to the supply air to bring it to room temperature. Positive when it is blown in colder than the room, negative when it is warmer and helps to heat.",
           "unit": "W",
           "symbol": "Q_c",
           "symbol_latex": "Q_{c}"
@@ -1140588,7 +1140803,7 @@
         "mechanical/N-3004"
       ],
       "available_versions": [
-        "1.0.0"
+        "1.0.1"
       ],
       "verification": {
         "cases": 6,
@@ -1140620,8 +1140835,24 @@
       "group": "building-loads",
       "slug": "n-2014-workshop-heat-balance",
       "guidance": "Use this for a workshop where fans take air out. For the air that leaks through gaps alone use mechanical/N-2003.",
-      "updated": "2026-12-26",
+      "updated": "2026-12-27",
       "changes": [
+        {
+          "version": "1.0.1",
+          "date": "2026-12-27",
+          "kind": "maintenance",
+          "summary": "Corrects the description of the sign of supply_credit.",
+          "reason": "An auditor found the description unclear or incomplete.",
+          "effect_on_results": "None. Only the text changed.",
+          "reported_by": "AI agent auditing the hosted service",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 743,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/743"
+            }
+          ]
+        },
         {
           "version": "1.0.0",
           "date": "2026-12-26",
@@ -1164494,7 +1164725,7 @@
     {
       "id": "mechanical/N-4102",
       "name": "Smoke exhaust of a smoke zone, corridor or atrium (GB 51251)",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "tier": "open",
       "availability": "available",
       "summary": "Smoke to be drawn off from one smoke zone after clauses 4.6.3 to 4.6.13 of GB 51251: rooms up to 6 m by area, higher rooms by the plume of the fire, corridors, and atria by the rooms around them, with the area of vents.",
@@ -1164748,7 +1164979,8 @@
         "Without the value of table 4.6.3 the result for a room above 6 m is not complete.",
         "The effective area of a vent is smaller than its frame and depends on the angle of opening (clause 4.3.5).",
         "The fan needs at least 1.2 times this flow: see mechanical/N-4108.",
-        "Garages follow GB 50067, not this calculation."
+        "Garages follow GB 50067, not this calculation.",
+        "The flow of the plume counts only for rooms above 6 m and for atria. For lower rooms and corridors it is not worked out."
       ],
       "applicability_checks": [],
       "sources": [
@@ -1164770,7 +1165002,7 @@
         "mechanical/N-4108"
       ],
       "available_versions": [
-        "1.0.0"
+        "1.0.1"
       ],
       "verification": {
         "cases": 12,
@@ -1164800,8 +1165032,24 @@
       "group": "smoke-control",
       "slug": "n-4102-zone-exhaust",
       "guidance": "Use this for the exhaust of each smoke zone. Up to 6 m the floor area is enough. Above 6 m give the fire, the plume height and the least value of table 4.6.3. Then combine the zones with mechanical/N-4108.",
-      "updated": "2026-12-26",
+      "updated": "2026-12-27",
       "changes": [
+        {
+          "version": "1.0.1",
+          "date": "2026-12-27",
+          "kind": "maintenance",
+          "summary": "Says when the flow of the plume counts.",
+          "reason": "An auditor found the description unclear or incomplete.",
+          "effect_on_results": "None. Only the text changed.",
+          "reported_by": "AI agent auditing the hosted service",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 743,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/743"
+            }
+          ]
+        },
         {
           "version": "1.0.0",
           "date": "2026-12-26",
@@ -1174979,7 +1175227,7 @@
     {
       "id": "mechanical/N-5107",
       "name": "Direct evaporative cooler: supply state, saturation efficiency and the water it uses",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "tier": "open",
       "availability": "available",
       "summary": "State of the air that leaves a direct evaporative cooler at a given saturation efficiency, the water it evaporates and the cooling it gives, with the air a room needs when it is cooled this way.",
@@ -1175215,7 +1175463,7 @@
         },
         {
           "name": "cooling",
-          "description": "Sensible cooling the air carries into the room.",
+          "description": "Sensible cooling of the outdoor air down to the supply temperature.",
           "unit": "kW",
           "symbol": "Q_s",
           "symbol_latex": "Q_s"
@@ -1175263,6 +1175511,10 @@
         {
           "text": "m_w = m_s·(W_s − W_o)",
           "latex": "m_w = m_s (W_s - W_o)"
+        },
+        {
+          "text": "Q_s = 1.006·m_s·(t_o − t_s)",
+          "latex": "Q_s = 1.006 \\, m_s (t_o - t_s)"
         }
       ],
       "assumptions": [
@@ -1175294,7 +1175546,7 @@
         "mechanical/N-5105"
       ],
       "available_versions": [
-        "1.0.0"
+        "1.0.1"
       ],
       "verification": {
         "cases": 6,
@@ -1175327,8 +1175579,24 @@
       "group": "air-conditioning-processes",
       "slug": "n-5107-direct-evaporative-cooler",
       "guidance": "Use this for a direct evaporative cooler or an air washer. For two stages use mechanical/N-5109.",
-      "updated": "2026-12-26",
+      "updated": "2026-12-27",
       "changes": [
+        {
+          "version": "1.0.1",
+          "date": "2026-12-27",
+          "kind": "maintenance",
+          "summary": "Prints the formula of the output cooling. Its description no longer says that this cooling goes to the room.",
+          "reason": "An auditor found the description unclear or incomplete.",
+          "effect_on_results": "None. Only the text changed.",
+          "reported_by": "AI agent auditing the hosted service",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 743,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/743"
+            }
+          ]
+        },
         {
           "version": "1.0.0",
           "date": "2026-12-26",
@@ -1175675,7 +1175943,7 @@
     {
       "id": "mechanical/N-5109",
       "name": "Two-stage evaporative cooler: indirect stage, direct stage and the supply state",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "tier": "open",
       "availability": "available",
       "summary": "Air that leaves a two-stage evaporative cooler, where the first stage cools it sensibly against a wetted stream and the second wets it, with the temperature below the wet bulb point of the outdoor air that this reaches.",
@@ -1175997,6 +1176265,10 @@
         {
           "text": "Δt_w = t_wo − t_2, which is positive when the cooler beats a single stage",
           "latex": "\\Delta t_w = t_{wo} - t_2"
+        },
+        {
+          "text": "Q_s = 1.006·m_s·(t_i − t_2), with the temperature of the room t_i",
+          "latex": "Q_s = 1.006 \\, m_s (t_i - t_2)"
         }
       ],
       "assumptions": [
@@ -1176030,7 +1176302,7 @@
         "mechanical/N-2110"
       ],
       "available_versions": [
-        "1.0.0"
+        "1.0.1"
       ],
       "verification": {
         "cases": 6,
@@ -1176062,8 +1176334,24 @@
       "group": "air-conditioning-processes",
       "slug": "n-5109-two-stage-evaporative",
       "guidance": "Use this for an indirect stage followed by a direct one. For the direct stage alone use mechanical/N-5107.",
-      "updated": "2026-12-26",
+      "updated": "2026-12-27",
       "changes": [
+        {
+          "version": "1.0.1",
+          "date": "2026-12-27",
+          "kind": "maintenance",
+          "summary": "Prints the formula of the output cooling.",
+          "reason": "An auditor found the description unclear or incomplete.",
+          "effect_on_results": "None. Only the text changed.",
+          "reported_by": "AI agent auditing the hosted service",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 743,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/743"
+            }
+          ]
+        },
         {
           "version": "1.0.0",
           "date": "2026-12-26",
@@ -1188525,7 +1188813,7 @@
     {
       "id": "mechanical/N-6202",
       "name": "Allowed air leakage of ducts (GB 51251, JGJ/T 440)",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "tier": "open",
       "availability": "available",
       "summary": "Air that a duct may leak at its working pressure after clause 6.3.3 of GB 51251, for low, medium and high pressure systems, metal or not, rectangular or round, with a check of a test and the share of the air flow.",
@@ -1188658,7 +1188946,7 @@
       "intermediates": [],
       "formulas": [
         {
-          "text": "C_L = 0.1056 up to 500 Pa, 0.0352 up to 1500 Pa and for smoke exhaust, 0.0117 above",
+          "text": "C_L = 0.1056 up to 500 Pa, 0.0352 up to 1500 Pa and for all smoke exhaust, 0.0117 above",
           "latex": "C_L = 0.1056, \\ 0.0352, \\ 0.0117"
         },
         {
@@ -1188683,7 +1188971,7 @@
         "p_w is in Pa and L_a in m³/(h·m²)."
       ],
       "limitations": [
-        "A smoke exhaust duct above 1500 Pa is treated as high pressure here, the stricter side.",
+        "The standard counts smoke exhaust ducts as medium pressure at any pressure, also above 1500 Pa.",
         "JGJ/T 440 has the same limit for the low pressure ducts of fresh air systems in dwellings.",
         "Tests follow JGJ/T 141, which was not read. For European and American classes see mechanical/Q-6107."
       ],
@@ -1188713,13 +1189001,13 @@
         "mechanical/N-6201"
       ],
       "available_versions": [
-        "1.0.0"
+        "1.0.1"
       ],
       "verification": {
-        "cases": 7,
+        "cases": 8,
         "by_kind": {
           "boundary": 2,
-          "hand_calculation": 3,
+          "hand_calculation": 4,
           "published": 1,
           "reject": 1
         },
@@ -1188747,8 +1189035,25 @@
       "group": "room-air-distribution",
       "slug": "n-6202-duct-leakage-gb",
       "guidance": "Use this for projects in China: how much may the ducts leak, and does the test pass? For European and American classes use mechanical/Q-6107.",
-      "updated": "2026-12-26",
+      "updated": "2026-12-27",
       "changes": [
+        {
+          "version": "1.0.1",
+          "date": "2026-12-27",
+          "kind": "correction",
+          "summary": "Smoke exhaust ducts above 1500 Pa follow the medium pressure class.",
+          "reason": "Clause 6.3.3 (5) of GB 51251 counts smoke exhaust ducts as medium pressure without a limit. The page used the high pressure class above 1500 Pa.",
+          "effect_on_results": "Only for smoke exhaust above 1500 Pa: the allowed leakage was a third of the value of the standard, on the strict side (round duct, 200 m², 2000 Pa: 164 m³/h instead of 492 m³/h).",
+          "erratum": "E-0047",
+          "reported_by": "AI agent auditing the hosted service",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 743,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/743"
+            }
+          ]
+        },
         {
           "version": "1.0.0",
           "date": "2026-12-26",
@@ -1193444,7 +1193749,7 @@
     {
       "id": "mechanical/N-7105",
       "name": "Radiators one after another on a single pipe riser: water temperatures and the area each one needs",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "tier": "open",
       "availability": "available",
       "summary": "Water temperatures down a single pipe riser where the radiators sit one after another: the flow of the riser from its load, the temperature in front of and behind each radiator, the difference each one works at, and how much larger its area has to be than that of a radiator at the rated difference.",
@@ -1193698,7 +1194003,7 @@
         "mechanical/N-7004"
       ],
       "available_versions": [
-        "1.0.0"
+        "1.0.1"
       ],
       "verification": {
         "cases": 6,
@@ -1193730,8 +1194035,25 @@
       "group": "hydronic-systems",
       "slug": "n-7105-single-pipe-riser",
       "guidance": "Use this for radiators one after another on a riser. For the curve of the whole system use mechanical/N-7207.",
-      "updated": "2026-12-26",
+      "updated": "2026-12-27",
       "changes": [
+        {
+          "version": "1.0.1",
+          "date": "2026-12-27",
+          "kind": "correction",
+          "summary": "The water flow uses the 1.163 Wh/(kg·K) of the formula.",
+          "reason": "The factor 1.163 was printed in the formula but missing in the program.",
+          "effect_on_results": "water_flow only: it was 16.3 % too high (4100 W at 85/60 °C: 0.164 m³/h instead of 0.141 m³/h). Temperatures, differences and area factors are unchanged.",
+          "erratum": "E-0045",
+          "reported_by": "AI agent auditing the hosted service",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 743,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/743"
+            }
+          ]
+        },
         {
           "version": "1.0.0",
           "date": "2026-12-26",
@@ -1195028,7 +1195350,7 @@
     {
       "id": "mechanical/N-7111",
       "name": "A coil and its control valve together: what the room really gets as the valve opens",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "tier": "open",
       "availability": "available",
       "summary": "Output of a water coil as its control valve opens: the flow the valve passes at that opening with the authority it has, the coil solved by the effectiveness and the number of transfer units with the water side falling off with the flow, and the line of output against opening that the two make together.",
@@ -1195266,14 +1195588,14 @@
         },
         {
           "name": "output",
-          "description": "Output of the coil.",
+          "description": "Output of the coil; negative when it cools the air.",
           "unit": "kW",
           "symbol": "Q",
           "symbol_latex": "Q"
         },
         {
           "name": "output_share",
-          "description": "Output over the design output.",
+          "description": "Output over the design output, heating or cooling.",
           "unit": "1",
           "symbol": "q",
           "symbol_latex": "q"
@@ -1195372,13 +1195694,13 @@
         "mechanical/N-7108"
       ],
       "available_versions": [
-        "1.0.0"
+        "1.0.1"
       ],
       "verification": {
-        "cases": 5,
+        "cases": 6,
         "by_kind": {
           "boundary": 1,
-          "hand_calculation": 3,
+          "hand_calculation": 4,
           "reject": 1
         },
         "file": "validation/mechanical/N-7111.yaml"
@@ -1195403,8 +1195725,25 @@
       "group": "hydronic-systems",
       "slug": "n-7111-coil-valve-match",
       "guidance": "Use this for the line of output against valve opening. For the authority of the valve alone use mechanical/N-7109.",
-      "updated": "2026-12-26",
+      "updated": "2026-12-27",
       "changes": [
+        {
+          "version": "1.0.1",
+          "date": "2026-12-27",
+          "kind": "correction",
+          "summary": "output_share and deviation count the output of a cooling coil without its sign.",
+          "reason": "The output of a cooling coil is negative, and the shares were formed with that sign.",
+          "effect_on_results": "Only for cooling coils: output_share was negative and deviation was wrong (valve 30 % open: −0.75 and −1.05 instead of 0.75 and 0.45). Heating coils and the other outputs are unchanged.",
+          "erratum": "E-0048",
+          "reported_by": "AI agent auditing the hosted service",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 743,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/743"
+            }
+          ]
+        },
         {
           "version": "1.0.0",
           "date": "2026-12-26",
@@ -1196059,7 +1196398,7 @@
     {
       "id": "mechanical/N-7201",
       "name": "Water volume of a closed heating or cooling system",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "tier": "open",
       "availability": "available",
       "summary": "Water that a closed system holds: the pipes from their bore and their length, the plant, the terminals and the tanks, with the volume per kW and a comparison against a figure per kW.",
@@ -1196339,7 +1196678,7 @@
       "assumptions": [
         "The pipes run full of water and their bore is the one that was given.",
         "The system is closed, so nothing is lost and the whole volume takes part in the expansion.",
-        "The density of the water comes from its mean temperature."
+        "The density of the water comes from its mean temperature, as in mechanical/P-122."
       ],
       "limitations": [
         "The volume is only as good as the list of pipes. Before the pipes are drawn, the figure per kW is the better guide, and it is the one that should then be used.",
@@ -1196353,7 +1196692,13 @@
           "title": "Volume of the water in a closed system",
           "license_status": "own_derivation",
           "publisher": "CalcBasis",
-          "note": "The pipes are cylinders and the rest is added as it is given. The comparison against a figure per kW is the definition of that figure. No empirical constant is used."
+          "note": "The pipes are cylinders and the rest is added as it is given. The comparison against a figure per kW is the definition of that figure. No empirical constant is used but the density of water."
+        },
+        {
+          "title": "G. S. Kell, \"Density, thermal expansivity, and compressibility of liquid water from 0° to 150°C: correlations and tables for atmospheric pressure and saturation reviewed and expressed on 1968 temperature scale\", Journal of Chemical and Engineering Data, vol. 20, no. 1, pp. 97–105",
+          "license_status": "method_cited",
+          "year": 1975,
+          "note": "Density at 1 atm as a rational function of temperature. The coefficients were entered from the form in common use and checked against reference densities at 4, 20, 25 and 100 °C, not against the paper."
         }
       ],
       "related": [
@@ -1196364,7 +1196709,7 @@
         "mechanical/N-8301"
       ],
       "available_versions": [
-        "1.0.0"
+        "1.0.1"
       ],
       "verification": {
         "cases": 6,
@@ -1196398,8 +1196743,25 @@
       "group": "hydronic-systems",
       "slug": "n-7201-system-water-volume",
       "guidance": "Use this before sizing an expansion vessel with mechanical/S-1101, or to check that a chiller has water enough not to cycle.",
-      "updated": "2026-12-26",
+      "updated": "2026-12-27",
       "changes": [
+        {
+          "version": "1.0.1",
+          "date": "2026-12-27",
+          "kind": "correction",
+          "summary": "The mass of the water uses the density of water after Kell.",
+          "reason": "The approximation for the density of water was not good enough for hot water.",
+          "effect_on_results": "mass only: it was too high by about 0.8 % at 50 °C and more in hotter water. The error in cold water is below 0.1 %. The volumes are unchanged.",
+          "erratum": "E-0046",
+          "reported_by": "AI agent auditing the hosted service",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 743,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/743"
+            }
+          ]
+        },
         {
           "version": "1.0.0",
           "date": "2026-12-26",
@@ -1200958,7 +1201320,7 @@
     {
       "id": "mechanical/N-8009",
       "name": "Balance point of a refrigeration system: compressor, condenser and evaporator together",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "tier": "open",
       "availability": "available",
       "summary": "Evaporating and condensing temperature at which the capacity of the compressor, of the condenser and of the evaporator are the same, from the characteristic of each of the three, with the capacity of the system at that point.",
@@ -1200985,7 +1201347,7 @@
         },
         {
           "name": "condenser_slope",
-          "description": "Capacity that the condenser carries per kelvin between the condensing temperature and the water or air that cools it.",
+          "description": "Refrigerating capacity that the condenser allows per kelvin between the condensing temperature and the water or air that cools it. It is not the heat that the condenser rejects, which is larger by the work of the compressor.",
           "kind": "quantity",
           "required": true,
           "symbol": "G",
@@ -1201208,7 +1201570,7 @@
         "mechanical/N-8105"
       ],
       "available_versions": [
-        "1.0.0"
+        "1.0.1"
       ],
       "verification": {
         "cases": 7,
@@ -1201241,8 +1201603,24 @@
       "group": "refrigeration-heat-pumps",
       "slug": "n-8009-system-balance-point",
       "guidance": "Use this to find where the three characteristics meet. For one working point of the compressor use mechanical/N-8008.",
-      "updated": "2026-12-26",
+      "updated": "2026-12-27",
       "changes": [
+        {
+          "version": "1.0.1",
+          "date": "2026-12-27",
+          "kind": "maintenance",
+          "summary": "Says that the condenser characteristic gives refrigerating capacity, not rejected heat.",
+          "reason": "An auditor found the description unclear or incomplete.",
+          "effect_on_results": "None. Only the text changed.",
+          "reported_by": "AI agent auditing the hosted service",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 743,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/743"
+            }
+          ]
+        },
         {
           "version": "1.0.0",
           "date": "2026-12-26",
@@ -1202819,7 +1203197,7 @@
     {
       "id": "mechanical/N-8106",
       "name": "Capillary tube: length by the stepwise momentum balance, with the choked flow",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "tier": "open",
       "availability": "available",
       "summary": "Length of a capillary tube of a given bore for a given refrigerant flow, found step by step from the condenser to the evaporator with the pressure drop that accelerates the flashing refrigerant and that overcomes the friction, and the point at which the flow chokes.",
@@ -1202856,7 +1203234,7 @@
         },
         {
           "name": "states",
-          "description": "Saturation states of the refrigerant, from the inlet of the tube down to the evaporator, one row per step of 1 or 2 K.",
+          "description": "Saturation states of the refrigerant, from the pressure at the inlet of the tube down to the evaporator, one row per step of 1 or 2 K.",
           "kind": "table",
           "required": true,
           "row_fields": [
@@ -1202972,7 +1203350,7 @@
         },
         {
           "name": "inlet_subcooling",
-          "description": "Subcooling of the liquid at the inlet of the tube, for the length of the liquid part.",
+          "description": "Subcooling of the liquid at the inlet of the tube, against the first state. The liquid flows without boiling until the pressure has fallen to its saturation pressure.",
           "kind": "quantity",
           "required": false,
           "symbol": "Δt_sc",
@@ -1202994,7 +1203372,7 @@
       "outputs": [
         {
           "name": "length",
-          "description": "Length of the capillary tube down to the last state or to the choked point.",
+          "description": "Length of the capillary tube down to the last state or to the choked point, with the subcooled part.",
           "unit": "m",
           "symbol": "L",
           "symbol_latex": "L"
@@ -1203054,6 +1203432,13 @@
           "unit": "m",
           "symbol": "L_sc",
           "symbol_latex": "L_{sc}"
+        },
+        {
+          "name": "two_phase_length",
+          "description": "Length of the part behind it, in which the refrigerant boils.",
+          "unit": "m",
+          "symbol": "L_tp",
+          "symbol_latex": "L_{tp}"
         }
       ],
       "intermediates": [],
@@ -1203079,21 +1203464,22 @@
           "latex": "\\Delta L_i = \\frac{(p_i - p_{i+1}) - G (V_{i+1} - V_i)}{\\frac{G}{2D} \\cdot \\frac{f_i V_i + f_{i+1} V_{i+1}}{2}}"
         },
         {
-          "text": "L = Σ ΔL_i",
-          "latex": "L = \\sum \\Delta L_i"
+          "text": "L = L_sc + L_tp, L_tp = Σ ΔL_i",
+          "latex": "L = L_{sc} + L_{tp}, \\quad L_{tp} = \\sum \\Delta L_i"
         },
         {
           "text": "The flow is choked where (p_i − p_i+1) ≤ G·(V_i+1 − V_i)",
           "latex": "\\text{choked:} \\ (p_i - p_{i+1}) \\le G (V_{i+1} - V_i)"
         },
         {
-          "text": "L_sc = Δp_sc/[(G/2D)·f_0·V_0] with Δp_sc = p_0 − p(t_0 − Δt_sc)",
-          "latex": "L_{sc} = \\frac{\\Delta p_{sc}}{\\frac{G}{2D} f_0 V_0}"
+          "text": "L_sc = [p_1 − p(t_b)]/[(G/2D)·f_0·V_0], t_b = t_1 − Δt_sc; state 0 is the liquid at t_b",
+          "latex": "L_{sc} = \\frac{p_1 - p(t_b)}{\\frac{G}{2D} f_0 V_0}, \\quad t_b = t_1 - \\Delta t_{sc}"
         }
       ],
       "assumptions": [
         "One-dimensional flow with the same velocity for liquid and vapour, and no heat from outside the tube.",
         "The enthalpy stays the one of the inlet over the whole tube, so the flashing follows the saturation line.",
+        "Subcooled liquid keeps its volume and its viscosity until it boils. The state at which it boils is found between two rows of the table on a straight line.",
         "The viscosity of the mixture is the share-weighted mean of the two phases.",
         "The friction factor follows Blasius, f = 0.32·Re^−0.25, which holds up to a Reynolds number of about 100 000."
       ],
@@ -1203101,7 +1203487,7 @@
         "The states have to be given by the user from a property table of the refrigerant, in steps of 1 or 2 K. Larger steps make the length too short.",
         "The result is the length of a straight adiabatic tube. A coiled tube, a tube soldered to the suction line, oil in the refrigerant and the entrance all change it, and makers trim the length on the machine.",
         "Where the flow chokes the calculation stops and gives the length to that point. A longer tube then lowers the flow instead of the pressure.",
-        "The subcooled part is found with the friction factor of the inlet only; it is short against the two-phase part.",
+        "The subcooled part is found in one step. It can be as long as the two-phase part or longer.",
         "A capillary tube suits one working point. For a load that changes use mechanical/N-8108."
       ],
       "applicability_checks": [],
@@ -1203121,14 +1203507,14 @@
         "mechanical/N-8001"
       ],
       "available_versions": [
-        "1.0.0"
+        "1.0.1"
       ],
       "verification": {
-        "cases": 6,
+        "cases": 7,
         "by_kind": {
           "boundary": 1,
           "cross_check": 4,
-          "reject": 1
+          "reject": 2
         },
         "file": "validation/mechanical/N-8106.yaml"
       },
@@ -1203153,8 +1203539,25 @@
       "group": "refrigeration-heat-pumps",
       "slug": "n-8106-capillary-tube-length",
       "guidance": "Use this to size a capillary tube from a property table. For a valve instead use mechanical/N-8108.",
-      "updated": "2026-12-26",
+      "updated": "2026-12-27",
       "changes": [
+        {
+          "version": "1.0.1",
+          "date": "2026-12-27",
+          "kind": "correction",
+          "summary": "With subcooled liquid at the inlet, the length is the liquid part plus the two-phase part, which starts where the liquid begins to boil. The new output two_phase_length gives the second part.",
+          "reason": "The two-phase part was always computed from saturated liquid at the first state, and the liquid part was given beside it. The source starts the two-phase part at the lower pressure at which the subcooled liquid boils and adds the two lengths.",
+          "effect_on_results": "Only for inlet_subcooling above 0: length left out the subcooled part and took the two-phase part from the wrong state, and outlet_quality and outlet_velocity were too high (R-134a, 2.5 kg/h, 0.8 mm, 5 K: 5.17 m instead of 7.82 m). Subcooling beyond the table is refused. Results without subcooling are unchanged.",
+          "erratum": "E-0042",
+          "reported_by": "AI agent via report_issue (#736)",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 743,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/743"
+            }
+          ]
+        },
         {
           "version": "1.0.0",
           "date": "2026-12-26",
@@ -1203739,7 +1204142,7 @@
     {
       "id": "mechanical/N-8109",
       "name": "Refrigerant line: pressure loss and loss of saturation temperature",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "tier": "open",
       "availability": "available",
       "summary": "Pressure loss of a suction, discharge or liquid line with one phase, and the change of the saturation temperature that it means for the refrigeration cycle.",
@@ -1203955,14 +1204358,14 @@
         },
         {
           "name": "temperature_loss",
-          "description": "Loss of saturation temperature.",
+          "description": "Loss of saturation temperature; negative if the pressure rises.",
           "unit": "delta_degC",
           "symbol": "Δt_s",
           "symbol_latex": "\\Delta t_s"
         },
         {
           "name": "utilization",
-          "description": "Loss over the allowed loss.",
+          "description": "Loss over the allowed loss; 0 if the pressure rises along the line.",
           "unit": "1",
           "symbol": "u",
           "symbol_latex": "u"
@@ -1204061,13 +1204464,14 @@
         "mechanical/N-8006"
       ],
       "available_versions": [
-        "1.0.0"
+        "1.0.1"
       ],
       "verification": {
-        "cases": 8,
+        "cases": 9,
         "by_kind": {
           "boundary": 1,
           "cross_check": 3,
+          "hand_calculation": 1,
           "reject": 4
         },
         "file": "validation/mechanical/N-8109.yaml"
@@ -1204094,8 +1204498,24 @@
       "group": "refrigeration-heat-pumps",
       "slug": "n-8109-refrigerant-line",
       "guidance": "Use this for suction, discharge and liquid lines with one phase. Take density, viscosity and the slope of the saturation curve from a table of the refrigerant.",
-      "updated": "2026-12-26",
+      "updated": "2026-12-27",
       "changes": [
+        {
+          "version": "1.0.1",
+          "date": "2026-12-27",
+          "kind": "change",
+          "summary": "Falling lines in which the pressure rises are calculated. utilization is then 0.",
+          "reason": "The negative loss was refused, although the input rise allows lines that fall.",
+          "effect_on_results": "None for lines that gave a result before.",
+          "reported_by": "AI agent auditing the hosted service",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 743,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/743"
+            }
+          ]
+        },
         {
           "version": "1.0.0",
           "date": "2026-12-26",
@@ -1205687,7 +1206107,7 @@
     {
       "id": "mechanical/N-8206",
       "name": "Heat pump over a season: coefficient of performance by the bin method",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "tier": "open",
       "availability": "available",
       "summary": "Energy of a heat pump over a heating or cooling season by the bin method: for every bin of outdoor temperature the load, the capacity and the coefficient of performance, with the auxiliary heat where the capacity is short, and the seasonal coefficient of performance that comes out.",
@@ -1205915,7 +1206335,7 @@
         },
         {
           "name": "balance_point",
-          "description": "Outdoor temperature at which the capacity meets the load.",
+          "description": "Outdoor temperature at which the capacity meets the load, going up from the cold bins; for heating.",
           "unit": "degC",
           "symbol": "t_bal",
           "symbol_latex": "t_{bal}"
@@ -1205997,7 +1206417,7 @@
         "mechanical/N-2206"
       ],
       "available_versions": [
-        "1.0.0"
+        "1.0.1"
       ],
       "verification": {
         "cases": 7,
@@ -1206032,8 +1206452,24 @@
       "group": "refrigeration-heat-pumps",
       "slug": "n-8206-seasonal-cop-bins",
       "guidance": "Use this for a season split into bins of outdoor temperature. For one working point use mechanical/N-8205.",
-      "updated": "2026-12-26",
+      "updated": "2026-12-27",
       "changes": [
+        {
+          "version": "1.0.1",
+          "date": "2026-12-27",
+          "kind": "maintenance",
+          "summary": "Says what the balance point means for cooling.",
+          "reason": "An auditor found the description unclear or incomplete.",
+          "effect_on_results": "None. Only the text changed.",
+          "reported_by": "AI agent auditing the hosted service",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 743,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/743"
+            }
+          ]
+        },
         {
           "version": "1.0.0",
           "date": "2026-12-26",
@@ -1213556,7 +1213992,7 @@
     {
       "id": "mechanical/N-8413",
       "name": "Least spacing between rows of solar collectors so that they do not shade each other",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "tier": "open",
       "availability": "available",
       "summary": "Least distance between the rows of a field of tilted solar collectors so that the row in front does not shade the one behind at a given solar altitude, with the shadow it casts, the clear gap and the share of the ground the collectors cover.",
@@ -1213629,7 +1214065,7 @@
         },
         {
           "name": "height",
-          "description": "Height of the top of the collector over its foot, when it is known instead of the length along the slope.",
+          "description": "Height of the top of the collector over its foot, when it is known instead of the length along the slope. If both are given, this one is used.",
           "kind": "quantity",
           "required": false,
           "symbol": "h",
@@ -1213770,7 +1214206,7 @@
         "mechanical/H-4302"
       ],
       "available_versions": [
-        "1.0.0"
+        "1.0.1"
       ],
       "verification": {
         "cases": 6,
@@ -1213802,8 +1214238,24 @@
       "group": "refrigeration-heat-pumps",
       "slug": "n-8413-collector-row-spacing",
       "guidance": "Use this to space rows of collectors so they do not shade each other. For the position of the sun use mechanical/H-4301.",
-      "updated": "2026-12-26",
+      "updated": "2026-12-27",
       "changes": [
+        {
+          "version": "1.0.1",
+          "date": "2026-12-27",
+          "kind": "maintenance",
+          "summary": "Says that a given height is used as it is.",
+          "reason": "An auditor found the description unclear or incomplete.",
+          "effect_on_results": "None. Only the text changed.",
+          "reported_by": "AI agent auditing the hosted service",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 743,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/743"
+            }
+          ]
+        },
         {
           "version": "1.0.0",
           "date": "2026-12-26",
@@ -1603727,7 +1604179,7 @@
     {
       "id": "mechanical/U-7002",
       "name": "Flow regime of a bubble column: transition velocity",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "tier": "open",
       "availability": "available",
       "summary": "Gas velocity at which even bubbling in a bubble column turns into churning flow with large bubbles, by the correlation of Besagni and Inzoli, and the holdup below it.",
@@ -1603803,6 +1604255,20 @@
             "unit": "mm"
           },
           "symbol_latex": "d_{o}"
+        },
+        {
+          "name": "sparger_bubble",
+          "description": "Diameter of the bubbles that leave the sparger, if it is known.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "d_b",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "d_b"
         },
         {
           "name": "liquid_density",
@@ -1603915,6 +1604381,20 @@
           "unit": "1",
           "symbol": "f_A",
           "symbol_latex": "f_{A}"
+        },
+        {
+          "name": "bubble_diameter",
+          "description": "Diameter of the bubbles that leave the sparger.",
+          "unit": "mm",
+          "symbol": "d_b",
+          "symbol_latex": "d_b"
+        },
+        {
+          "name": "opening_number",
+          "description": "That diameter over the hole of the sparger.",
+          "unit": "1",
+          "symbol": "D_o",
+          "symbol_latex": "D_{o}"
         }
       ],
       "intermediates": [],
@@ -1603928,8 +1604408,12 @@
           "latex": "u_t = 1.55 \\, u_s \\exp \\left( -193 \\, \\rho_G^{-0.61} \\mu_L^{0.5} \\sigma_L^{0.11} \\right) D_h^{0.5} f_A^{-0.31} D_o^{0.01} \\; \\text{(SI units)}"
         },
         {
-          "text": "D_h = d_h/l, D_o = d_o/l, l = √[σ_L/(g·(ρ_L − ρ_G))], f_A = H_0/d_c",
-          "latex": "D_h = \\frac{d_h}{l}, \\quad D_o = \\frac{d_o}{l}, \\quad l = \\sqrt{\\frac{\\sigma_L}{g (\\rho_L - \\rho_G)}}, \\quad f_A = \\frac{H_0}{d_c}"
+          "text": "D_h = d_h/l, l = √[σ_L/(g·(ρ_L − ρ_G))], f_A = H_0/d_c",
+          "latex": "D_h = \\frac{d_h}{l}, \\quad l = \\sqrt{\\frac{\\sigma_L}{g (\\rho_L - \\rho_G)}}, \\quad f_A = \\frac{H_0}{d_c}"
+        },
+        {
+          "text": "D_o = d_b/d_o, d_b = [6·σ_L·d_o/(g·(ρ_L − ρ_G))]^(1/3) if it is not given",
+          "latex": "D_o = \\frac{d_b}{d_o}, \\quad d_b = \\left[ \\frac{6 \\, \\sigma_L \\, d_o}{g (\\rho_L - \\rho_G)} \\right]^{1/3}"
         },
         {
           "text": "ε_G = u_G/u_s for u_G ≤ u_t, ε_t = u_t/u_s",
@@ -1603942,7 +1604426,8 @@
       "limitations": [
         "The review gives 0.02 to 0.04 m/s for the transition of water and air in wide columns with a coarse sparger; the correlation is an estimate of that order.",
         "Fine spargers put the transition off, viscous liquids and wide holes bring it on.",
-        "Outside of water-like liquids the exponential falls steeply with the viscosity: test such liquids."
+        "Outside of water-like liquids the exponential falls steeply with the viscosity: test such liquids.",
+        "The review takes the size of the bubbles at the sparger from another paper that was not read. Here it is that of slow bubbling from one hole; a high gas flow per hole gives larger bubbles, so give their size if it is known."
       ],
       "applicability_checks": [],
       "sources": [
@@ -1603953,6 +1604438,12 @@
           "section": "Sections 2.1, 2.2.6, 2.5 and 2.6.2",
           "url": "https://www.mdpi.com/2305-7084/2/2/13",
           "note": "Read for the correlations as this review prints them. Each was put to numbers for air and water and left out if the print did not give a sensible value."
+        },
+        {
+          "title": "Bubble that leaves a hole at a low gas flow",
+          "license_status": "own_derivation",
+          "publisher": "CalcBasis",
+          "note": "Buoyancy π·d_b³·g·(ρ_L − ρ_G)/6 against the surface tension π·d_o·σ_L around the hole."
         }
       ],
       "related": [
@@ -1603961,13 +1604452,13 @@
         "mechanical/S-7009"
       ],
       "available_versions": [
-        "1.0.0"
+        "1.0.1"
       ],
       "verification": {
-        "cases": 4,
+        "cases": 5,
         "by_kind": {
           "boundary": 1,
-          "hand_calculation": 2,
+          "hand_calculation": 3,
           "reject": 1
         },
         "file": "validation/mechanical/U-7002.yaml"
@@ -1603990,8 +1604481,25 @@
       "group": "multiphase-reactors",
       "slug": "u-7002-bubble-column-flow-regime",
       "guidance": "Use this first: in the even regime bubbles are small and gentle, above it mixing and heat transfer are strong.",
-      "updated": "2026-12-26",
+      "updated": "2026-12-27",
       "changes": [
+        {
+          "version": "1.0.1",
+          "date": "2026-12-27",
+          "kind": "correction",
+          "summary": "The number D_o is the size of the bubbles at the sparger over the hole of the sparger. The new input sparger_bubble takes that size if it is known.",
+          "reason": "The review defines this number with the bubble that the sparger makes. The page used the hole over the capillary length.",
+          "effect_on_results": "All results except diameter_number and aspect_ratio change. For water and air with holes below about 4 mm, swarm_velocity and transition_velocity were too high and holdup too low, more so for smaller holes (column 0.24 m, hole 1 mm: transition at 0.103 m/s instead of 0.044 m/s). With larger holes the velocities were a little too low.",
+          "erratum": "E-0044",
+          "reported_by": "AI agent via report_issue (#740)",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 743,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/743"
+            }
+          ]
+        },
         {
           "version": "1.0.0",
           "date": "2026-12-26",
@@ -1719885,7 +1720393,7 @@
     {
       "id": "mechanical/X-4009",
       "name": "Packed column: flooding and pressure loss by three methods side by side",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "tier": "open",
       "availability": "available",
       "summary": "Flooding velocity and pressure loss of the same packed column by the general flooding correlation, by Stichlmair and by Robbins, with the spread between them.",
@@ -1720193,7 +1720701,8 @@
       ],
       "limitations": [
         "Agreement of the methods does not prove that they are right: data of the maker come first.",
-        "The two packing factors are different numbers in most tables."
+        "The two packing factors are different numbers in most tables.",
+        "The density ratio in the flooding chart is that of water over the liquid, as in mechanical/S-4101. Some handbooks print it the other way round."
       ],
       "applicability_checks": [],
       "sources": [
@@ -1720229,7 +1720738,7 @@
         "mechanical/X-4002"
       ],
       "available_versions": [
-        "1.0.0"
+        "1.0.1"
       ],
       "verification": {
         "cases": 4,
@@ -1720262,8 +1720771,24 @@
       "group": "packed-columns",
       "slug": "x-4009-packing-methods-compared",
       "guidance": "Use this for revamps and whenever the column runs close to flooding, to see how far the methods lie apart. A wide spread mostly comes from the data of the packing.",
-      "updated": "2026-12-26",
+      "updated": "2026-12-27",
       "changes": [
+        {
+          "version": "1.0.1",
+          "date": "2026-12-27",
+          "kind": "maintenance",
+          "summary": "Says how the density ratio of the liquid is taken.",
+          "reason": "An auditor found the description unclear or incomplete.",
+          "effect_on_results": "None. Only the text changed.",
+          "reported_by": "AI agent auditing the hosted service",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 743,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/743"
+            }
+          ]
+        },
         {
           "version": "1.0.0",
           "date": "2026-12-26",

@@ -73,7 +73,7 @@ register(
     Calculation(
         id=CALC_ID,
         name="Thermal vapour recompression: motive steam of a steam ejector",
-        version="1.0.0",
+        version="1.0.1",
         summary=(
             "Motive steam that a steam jet ejector needs to raise part of the vapour of an evaporator to the "
             "pressure of its heater, and the live steam this saves."
@@ -150,6 +150,7 @@ register(
                 "The motive steam ends up in the heater, so the plant makes more condensate than it evaporates "
                 "from the liquor of this effect."
             ),
+            "The equation covers compression ratios from 1.89 and up to 4 kg of motive steam per kg of vapour. Other cases are refused.",
         ),
         sources=(
             WATERTAP_EJECTOR,

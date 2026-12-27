@@ -69,7 +69,7 @@ register(
     Calculation(
         id=CALC_ID,
         name="Charge pump size and loop flushing of a closed hydrostatic circuit",
-        version="1.0.0",
+        version="1.0.1",
         summary=(
             "Displacement of the charge pump of a hydrostatic transmission from the leakage of pump and motor, "
             "the control oil and the flushing flow that carries the heat out of the loop, compared with the rule "
@@ -180,7 +180,12 @@ register(
             Output("displacement_by_flow", "Charge pump displacement for that flow.", "cm**3/rev", "V_1"),
             Output("displacement_by_rule", "Charge pump displacement by the rule of thumb.", "cm**3/rev", "V_2"),
             Output("charge_flow", "Flow of the chosen pump, or of the larger of the two sizes.", "L/min", "Q_n"),
-            Output("charge_power", "Hydraulic power of that pump at the charge pressure.", "kW", "P_C"),
+            Output(
+                "charge_power",
+                "Hydraulic power of that pump at the charge pressure, from its displacement and without losses.",
+                "kW",
+                "P_C",
+            ),
             Output("heat_with_leakage", "Heat that the leakage alone carries out of the loop.", "kW", "P_L"),
             Output("spare_flow", "Flow of the chosen pump above the need.", "L/min", "Q_R"),
         ),

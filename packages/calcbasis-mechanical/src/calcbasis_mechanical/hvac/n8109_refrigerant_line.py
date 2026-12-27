@@ -50,7 +50,7 @@ def _formula(v, ctx):
     return {
         "pressure_loss": loss,
         "temperature_loss": change,
-        "utilization": change / v["allowed_loss"],
+        "utilization": max(0.0, change / v["allowed_loss"]),
         "velocity": velocity,
         "reynolds": re,
         "friction_factor": factor,
@@ -63,7 +63,7 @@ register(
     Calculation(
         id=CALC_ID,
         name="Refrigerant line: pressure loss and loss of saturation temperature",
-        version="1.0.0",
+        version="1.0.1",
         summary=(
             "Pressure loss of a suction, discharge or liquid line with one phase, and the change of the "
             "saturation temperature that it means for the refrigeration cycle."
@@ -192,8 +192,13 @@ register(
         ),
         outputs=(
             Output("pressure_loss", "Pressure difference between the ends, with the height.", "kPa", "Δp"),
-            Output("temperature_loss", "Loss of saturation temperature.", "delta_degC", "Δt_s"),
-            Output("utilization", "Loss over the allowed loss.", "1", "u"),
+            Output(
+                "temperature_loss",
+                "Loss of saturation temperature; negative if the pressure rises.",
+                "delta_degC",
+                "Δt_s",
+            ),
+            Output("utilization", "Loss over the allowed loss; 0 if the pressure rises along the line.", "1", "u"),
             Output("velocity", "Velocity.", "m/s", "v"),
             Output("reynolds", "Reynolds number.", "1", "Re"),
             Output("friction_factor", "Friction factor.", "1", "λ"),

@@ -2326,7 +2326,8 @@ REACTORS = {
         "formulas_latex": [
             r"u_s = 1.125 \, \frac{\sigma_L}{\mu_L} \left( \frac{\sigma_L^3 \rho_L}{g \mu_L^4} \right)^{-0.273} \left( \frac{\rho_L}{\rho_G} \right)^{0.03} D_h^{0.4} f_A^{-0.3} D_o^{-0.39}",
             r"u_t = 1.55 \, u_s \exp \left( -193 \, \rho_G^{-0.61} \mu_L^{0.5} \sigma_L^{0.11} \right) D_h^{0.5} f_A^{-0.31} D_o^{0.01} \; \text{(SI units)}",
-            r"D_h = \frac{d_h}{l}, \quad D_o = \frac{d_o}{l}, \quad l = \sqrt{\frac{\sigma_L}{g (\rho_L - \rho_G)}}, \quad f_A = \frac{H_0}{d_c}",
+            r"D_h = \frac{d_h}{l}, \quad l = \sqrt{\frac{\sigma_L}{g (\rho_L - \rho_G)}}, \quad f_A = \frac{H_0}{d_c}",
+            r"D_o = \frac{d_b}{d_o}, \quad d_b = \left[ \frac{6 \, \sigma_L \, d_o}{g (\rho_L - \rho_G)} \right]^{1/3}",
             r"\varepsilon_G = \frac{u_G}{u_s} \; \text{for} \; u_G \le u_t, \quad \varepsilon_t = \frac{u_t}{u_s}",
         ],
     },

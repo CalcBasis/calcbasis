@@ -2832,7 +2832,7 @@ HEAT = {
             r"2 h_s (T_g - T_s) = \varepsilon_s \sigma (T_s^4 - T_w^4)",
             r"h_r = \varepsilon \sigma (T_i^2 + T_o^2)(T_i + T_o)",
             r"T_g - T_i = \frac{K_r}{\sqrt{M p_t / p_0}} \left( \frac{T_i}{555 \, \text{K}} \right)^{3.82} \left[ 1 - \left( \frac{T_w}{T_i} \right)^4 \right]",
-            r"K_r = 2.5 \, d^{0.45} \ \text{(nasa\_bare)}, \quad K_r = 2.0 \, d^{0.45} \ \text{(nasa\_shielded)}",
+            r"K_r = 2.5 \, d^{0.45} \ \text{(nasa\_bare)}, \quad K_r = 0.8 \ \text{(nasa\_shielded)}",
         ],
     },
     "mechanical/H-9303": {

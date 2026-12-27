@@ -62,7 +62,7 @@ register(
     Calculation(
         id=CALC_ID,
         name="Heat pump over a season: coefficient of performance by the bin method",
-        version="1.0.0",
+        version="1.0.1",
         summary=(
             "Energy of a heat pump over a heating or cooling season by the bin method: for every bin of outdoor "
             "temperature the load, the capacity and the coefficient of performance, with the auxiliary heat where "
@@ -176,7 +176,12 @@ register(
             Output("electricity", "Energy that the heat pump uses.", "kW*h", "E_hp"),
             Output("auxiliary_energy", "Energy that the auxiliary heat uses.", "kW*h", "E_aux"),
             Output("total_energy", "Energy of both together.", "kW*h", "E_t"),
-            Output("balance_point", "Outdoor temperature at which the capacity meets the load.", "degC", "t_bal"),
+            Output(
+                "balance_point",
+                "Outdoor temperature at which the capacity meets the load, going up from the cold bins; for heating.",
+                "degC",
+                "t_bal",
+            ),
             Output("full_load_hours", "Hours at full capacity that the season comes to.", "h", "h_f"),
             Output("cost", "Cost of the season.", "1", "C_s"),
         ),

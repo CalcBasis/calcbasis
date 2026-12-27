@@ -51,7 +51,7 @@ register(
     Calculation(
         id=CALC_ID,
         name="Tank breather: air flow, water drawn in and life of a desiccant breather",
-        version="1.0.0",
+        version="1.0.1",
         summary=(
             "Air flow a hydraulic tank breathes when single-rod cylinders extend and retract, the air flow the "
             "breather must be rated for, and the water the moist air would carry into the tank per day, with the "
@@ -162,6 +162,7 @@ register(
         limitations=(
             ("A burst hose or a fast stop of a large machine can move the level faster than the working cycle."),
             ("Water also comes in along the rods and from coolers; the breather stops only the share from the air."),
+            "The relative humidity counts against liquid water, also below 0 °C.",
         ),
         sources=(
             MECHANICS,

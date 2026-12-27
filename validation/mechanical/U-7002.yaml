@@ -16,23 +16,31 @@ cases:
     no_warnings: true
     results:
       swarm_velocity:
-        value: 0.408417902
+        value: 0.41633495
         unit: m/s
         rel_tol: 1.0e-06
       transition_velocity:
-        value: 0.0608323796
+        value: 0.0619810757
         unit: m/s
         rel_tol: 1.0e-06
       holdup:
-        value: 0.024484725
+        value: 0.0240191221
         unit: '1'
         rel_tol: 1.0e-06
       holdup_transition:
-        value: 0.148946409
+        value: 0.148873103
         unit: '1'
         rel_tol: 1.0e-06
       diameter_number:
         value: 88.4319794
+        unit: '1'
+        rel_tol: 1.0e-06
+      bubble_diameter:
+        value: 5.612267262
+        unit: mm
+        rel_tol: 1.0e-06
+      opening_number:
+        value: 1.403066816
         unit: '1'
         rel_tol: 1.0e-06
       aspect_ratio:
@@ -56,7 +64,7 @@ cases:
     - churning
     results:
       velocity_ratio:
-        value: 1.64386139
+        value: 1.61339568
         unit: '1'
         rel_tol: 1.0e-06
 - id: U-7002-B1
@@ -92,3 +100,31 @@ cases:
     liquid_viscosity: 100 mPa*s
     surface_tension: 65 mN/m
   expect_error: out_of_scope
+- id: U-7002-V3
+  title: Bubbles of 8 mm from the sparger
+  kind: hand_calculation
+  source: The given bubble is twice as wide as the hole.
+  inputs:
+    gas_velocity: 0.01 m/s
+    column_diameter: 0.24 m
+    clear_height: 1.2 m
+    opening: 4 mm
+    sparger_bubble: 8 mm
+    liquid_density: 998 kg/m**3
+    liquid_viscosity: 1.0 mPa*s
+    surface_tension: 72 mN/m
+  expect:
+    no_warnings: true
+    results:
+      opening_number:
+        value: 2
+        unit: '1'
+        rel_tol: 1.0e-06
+      swarm_velocity:
+        value: 0.3625782337
+        unit: m/s
+        rel_tol: 1.0e-06
+      transition_velocity:
+        value: 0.05416983156
+        unit: m/s
+        rel_tol: 1.0e-06

@@ -39,7 +39,7 @@ register(
     Calculation(
         id=CALC_ID,
         name="Least spacing between rows of solar collectors so that they do not shade each other",
-        version="1.0.0",
+        version="1.0.1",
         summary=(
             "Least distance between the rows of a field of tilted solar collectors so that the row in front does "
             "not shade the one behind at a given solar altitude, with the shadow it casts, the clear gap and the "
@@ -95,7 +95,7 @@ register(
             ),
             Param(
                 "height",
-                "Height of the top of the collector over its foot, when it is known instead of the length along the slope.",
+                "Height of the top of the collector over its foot, when it is known instead of the length along the slope. If both are given, this one is used.",
                 unit="m",
                 symbol="h",
                 hard_min=0.0,

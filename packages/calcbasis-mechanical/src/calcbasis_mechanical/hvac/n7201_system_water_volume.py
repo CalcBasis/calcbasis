@@ -6,6 +6,8 @@ import math
 
 from calcbasis import Calculation, Output, Param, register
 
+from ..piping.p122_water_properties import KELL_1975
+from ..piping.p122_water_properties import density as water_density
 from ._common import missing, own
 
 CALC_ID = "mechanical/N-7201"
@@ -18,7 +20,7 @@ def _formula(v, ctx):
     if counted <= 0.0:
         raise missing(CALC_ID, "no water was given anywhere.", "Give the pipes or one of the volumes.")
     volume = v["allowance"] * counted
-    density = 1000.0 * (1.0 - 5.9e-6 * (v["water_temperature"] - 4.0) ** 1.7)
+    density = water_density(v["water_temperature"])
     out = {
         "pipe_volume": pipes,
         "counted": counted,
@@ -46,7 +48,7 @@ register(
     Calculation(
         id=CALC_ID,
         name="Water volume of a closed heating or cooling system",
-        version="1.0.0",
+        version="1.0.1",
         summary=(
             "Water that a closed system holds: the pipes from their bore and their length, the plant, the "
             "terminals and the tanks, with the volume per kW and a comparison against a figure per kW."
@@ -193,7 +195,7 @@ register(
         assumptions=(
             "The pipes run full of water and their bore is the one that was given.",
             "The system is closed, so nothing is lost and the whole volume takes part in the expansion.",
-            "The density of the water comes from its mean temperature.",
+            "The density of the water comes from its mean temperature, as in mechanical/P-122.",
         ),
         limitations=(
             (
@@ -216,8 +218,9 @@ register(
         sources=(
             own(
                 "Volume of the water in a closed system",
-                "The pipes are cylinders and the rest is added as it is given. The comparison against a figure per kW is the definition of that figure. No empirical constant is used.",
+                "The pipes are cylinders and the rest is added as it is given. The comparison against a figure per kW is the definition of that figure. No empirical constant is used but the density of water.",
             ),
+            KELL_1975,
         ),
         related=(
             "mechanical/S-1101",

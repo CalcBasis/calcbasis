@@ -82,7 +82,7 @@ register(
     Calculation(
         id=CALC_ID,
         name="Direct evaporative cooler: supply state, saturation efficiency and the water it uses",
-        version="1.0.0",
+        version="1.0.1",
         summary=(
             "State of the air that leaves a direct evaporative cooler at a given saturation efficiency, the water "
             "it evaporates and the cooling it gives, with the air a room needs when it is cooled this way."
@@ -162,7 +162,7 @@ register(
             Output("possible_drop", "How far it could be cooled at full saturation.", "delta_degC", "Δt_max"),
             Output("moisture_added", "Water the air takes up per kg of dry air.", "kg/kg", "ΔW"),
             Output("water", "Water the cooler evaporates.", "kg/h", "m_w"),
-            Output("cooling", "Sensible cooling the air carries into the room.", "kW", "Q_s"),
+            Output("cooling", "Sensible cooling of the outdoor air down to the supply temperature.", "kW", "Q_s"),
             Output("supply_flow", "Air the room needs for its load.", "m**3/h", "V_s"),
             Output("supply_enthalpy", "Enthalpy of the air that leaves.", "kJ/kg", "h_s"),
             Output("room_enthalpy", "Enthalpy of the air in the room.", "kJ/kg", "h_i"),
@@ -173,6 +173,7 @@ register(
             "The enthalpy does not change, so W_s follows from h_o at t_s",
             "m_s = Q_t/(h_i − h_s)",
             "m_w = m_s·(W_s − W_o)",
+            "Q_s = 1.006·m_s·(t_o − t_s)",
         ),
         assumptions=(
             (

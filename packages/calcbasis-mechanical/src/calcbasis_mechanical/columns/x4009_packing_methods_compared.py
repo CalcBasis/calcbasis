@@ -48,7 +48,7 @@ register(
     Calculation(
         id=CALC_ID,
         name="Packed column: flooding and pressure loss by three methods side by side",
-        version="1.0.0",
+        version="1.0.1",
         summary=(
             "Flooding velocity and pressure loss of the same packed column by the general flooding correlation, "
             "by Stichlmair and by Robbins, with the spread between them."
@@ -104,6 +104,7 @@ register(
         limitations=(
             "Agreement of the methods does not prove that they are right: data of the maker come first.",
             "The two packing factors are different numbers in most tables.",
+            "The density ratio in the flooding chart is that of water over the liquid, as in mechanical/S-4101. Some handbooks print it the other way round.",
         ),
         sources=(*SOURCES,),
         related=(

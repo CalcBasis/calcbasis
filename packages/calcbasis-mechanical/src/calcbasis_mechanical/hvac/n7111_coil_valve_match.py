@@ -68,13 +68,13 @@ def _formula(v, ctx):
         "flow_share": flow_share,
         "water_flow": v["design_flow"] * flow_share,
         "output": output,
-        "output_share": output / v["design_output"],
+        "output_share": abs(output) / v["design_output"],
         "leaving_water": v["entering_water"] - output / water_capacity,
         "leaving_air": v["entering_air"] + output / air_capacity,
         "effectiveness": effectiveness,
         "ntu": ntu,
         "design_ua": design_ua,
-        "deviation": output / v["design_output"] - v["lift"],
+        "deviation": abs(output) / v["design_output"] - v["lift"],
     }
 
 
@@ -82,7 +82,7 @@ register(
     Calculation(
         id=CALC_ID,
         name="A coil and its control valve together: what the room really gets as the valve opens",
-        version="1.0.0",
+        version="1.0.1",
         summary=(
             "Output of a water coil as its control valve opens: the flow the valve passes at that opening with "
             "the authority it has, the coil solved by the effectiveness and the number of transfer units with the "
@@ -205,8 +205,8 @@ register(
             ),
             Output("flow_share", "Share of the design flow that really goes through.", "1", "φ"),
             Output("water_flow", "Water that goes through.", "m**3/h", "G"),
-            Output("output", "Output of the coil.", "kW", "Q"),
-            Output("output_share", "Output over the design output.", "1", "q"),
+            Output("output", "Output of the coil; negative when it cools the air.", "kW", "Q"),
+            Output("output_share", "Output over the design output, heating or cooling.", "1", "q"),
             Output("leaving_water", "Temperature of the water coming back.", "degC", "t_wo"),
             Output("leaving_air", "Temperature of the air leaving the coil.", "degC", "t_ao"),
             Output("effectiveness", "Effectiveness of the coil at this flow.", "1", "ε"),

@@ -46,7 +46,7 @@ register(
         name=(
             "Heat balance of a ventilated workshop: air that leaves, air that is blown in and the heating that is left"
         ),
-        version="1.0.0",
+        version="1.0.1",
         summary=(
             "Heating a workshop needs when air is drawn out of it: the balance of the air that the fans take out "
             "against the air they blow in, the outside air that leaks in to make up the rest, the heat to bring "
@@ -170,8 +170,8 @@ register(
             Output(
                 "supply_credit",
                 (
-                    "Heat the supply air carries into the room, counted against the loss. Negative when it is blown in "
-                    "colder than the room."
+                    "Heat the room has to add to the supply air to bring it to room temperature. Positive when it is "
+                    "blown in colder than the room, negative when it is warmer and helps to heat."
                 ),
                 "W",
                 "Q_c",
