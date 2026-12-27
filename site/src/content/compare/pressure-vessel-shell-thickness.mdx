@@ -1,0 +1,109 @@
+---
+title: "Pressure vessel shell thickness: ASME VIII-1, EN 13445 and GB/T 150"
+description: "The same 2 m cylinder at 20 bar, in the same steel, sized to ASME VIII-1, EN 13445-3 and GB/T 150.3: the required wall of each and the reasons they differ."
+area: Pressure vessels
+pubDate: 2026-12-27T04:00:00Z
+calcs: [mechanical/V-2002, mechanical/V-2006, mechanical/V-2007, mechanical/V-1102, mechanical/V-1107, mechanical/V-1111, mechanical/V-1005, mechanical/V-1103, mechanical/V-2005]
+given:
+  - { label: Design pressure, value: asme.design_pressure, note: "Internal, gauge. 20 bar." }
+  - { label: Inside diameter, value: asme.inside_diameter, note: "New condition, before corrosion." }
+  - { label: Corrosion allowance, value: asme.corrosion_allowance }
+  - { label: Tensile strength of the steel, value: asme-stress.tensile_strength, note: "Specified minimum at room temperature. A carbon-manganese steel, not a fine-grained grade." }
+  - { label: Yield strength of the steel, value: asme-stress.yield_strength, note: "Specified minimum. The design temperature is room temperature." }
+  - { label: Joint efficiency, value: asme.joint_efficiency, note: "Full radiography or ultrasonic examination of the butt welds." }
+  - { label: Plate chosen for the check, value: asme.nominal_thickness, note: "Mill under-tolerance not deducted." }
+columns: [ASME VIII-1, EN 13445-3, GB/T 150.3]
+rows:
+  - { label: Tensile strength divided by, text: ["3.5", "2.4", "2.7"] }
+  - { label: Yield strength divided by, text: ["1.5", "1.5", "1.5"] }
+  - { label: Design stress, values: [asme-stress.allowable_stress, en-stress.design_stress, gb-stress.allowable_stress] }
+  - { label: Governed by, text: [Tensile strength, Tensile strength, Tensile strength] }
+  - { label: Required thickness for pressure, values: [asme.required_thickness, en.required_thickness, gb.required_thickness] }
+  - { label: With corrosion allowance, values: [asme.thickness_with_allowance, en.thickness_with_allowance, gb.thickness_with_allowance] }
+  - { label: Thickness for pressure against the thinnest, aboveLowest: [asme.required_thickness, en.required_thickness, gb.required_thickness] }
+  - { label: Pressure an 18 mm plate allows, values: [asme.maximum_allowable_pressure, en.maximum_allowable_pressure, gb.maximum_allowable_pressure], decimals: 2 }
+  - { label: Utilization of an 18 mm plate, percent: [asme.design_pressure, en.design_pressure, gb.design_pressure], by: [asme.maximum_allowable_pressure, en.maximum_allowable_pressure, gb.maximum_allowable_pressure] }
+  - { label: Clause for the thickness, text: ["UG-27(c)(1)", "7.4.2", "5.3"] }
+  - { label: Clause for the design stress, text: ["II-D, Appendix 1", "Clause 6", "GB/T 150.1, 5.4.1"] }
+shareRow: Required thickness for pressure
+---
+import Tex from '../../components/notes/Tex.astro';
+import Bars from '../../components/notes/Bars.astro';
+import { compareRuns } from '../../lib/notes';
+
+export const r = compareRuns('pressure-vessel-shell-thickness');
+export const t = (k) => r.n(`${k}.required_thickness`, 'mm');
+export const at = (k) => Number(t(k).toFixed(1));
+export const mm = (k) => `${t(k).toFixed(1)} mm`;
+export const S = (k) => r.q(k, 4);
+export const more = (a, b) => ((a / b - 1) * 100).toFixed(0);
+
+For this steel at room temperature ASME VIII-1 asks for a wall {more(t('asme'), t('en'))} % thicker than EN 13445-3, and GB/T 150.3 lies between them at {more(t('gb'), t('en'))} % above EN. Almost all of that comes from one number, the factor on tensile strength. On a hot vessel the difference can disappear.
+
+## Why the codes differ
+
+**1. The factor on tensile strength.** Each code sets its design stress as the lower of a fraction of the yield strength and a fraction of the tensile strength. The yield fraction is the same, 1/1.5. The tensile fraction is not:
+
+<Tex block f="S_{ASME} = \min\left(\frac{R_m}{3.5},\ \frac{R_e}{1.5}\right) \qquad f_{EN} = \min\left(\frac{R_m}{2.4},\ \frac{R_e}{1.5}\right) \qquad [\sigma]_{GB} = \min\left(\frac{R_m}{2.7},\ \frac{R_e}{1.5}\right)" />
+
+This steel has a high yield strength for its tensile strength, so the tensile limit governs in all three codes and the design stresses are {S('asme-stress.allowable_stress')}, {S('en-stress.design_stress')} and {S('gb-stress.allowable_stress')}.
+
+**2. The thickness formula hardly matters.** EN 13445-3 and GB/T 150.3 use the same formula. ASME VIII-1 has 0.6 *P* where the other two have, in the same form, 0.5 *P*:
+
+<Tex block f="t_{ASME} = \frac{P\,R}{S\,E - 0.6\,P} \qquad\quad e_{EN} = \delta_{GB} = \frac{P\,D_i}{2\,f\,z - P} = \frac{P\,R}{f\,z - 0.5\,P}" />
+
+Put the same design stress of 150 MPa into all three and the walls are {r.q('asme-same.required_thickness', 4)}, {r.q('en-same.required_thickness', 4)} and {r.q('gb-same.required_thickness', 4)}: a difference of {((t('asme-same') / t('en-same') - 1) * 100).toFixed(1)} %.
+
+## When the vessel is hot, the gap closes
+
+Yield strength falls as the steel gets hotter, and the yield limit is the same in all three codes. Once it governs, the design stresses are equal. The table keeps everything else and lowers only the yield strength at the design temperature.
+
+| Yield strength at design temperature | ASME VIII-1 | EN 13445-3 | GB/T 150.3 |
+| --- | --- | --- | --- |
+| 345 MPa (room temperature) | {mm('asme')} | {mm('en')} | {mm('gb')} |
+| 280 MPa | {mm('asme-280')} | {mm('en-280')} | {mm('gb-280')} |
+| 240 MPa | {mm('asme-240')} | {mm('en-240')} | {mm('gb-240')} |
+| 200 MPa | {mm('asme-200')} | {mm('en-200')} | {mm('gb-200')} |
+
+<Bars title="Required thickness for pressure, without corrosion allowance. Dark: yield strength 345 MPa. Orange: 200 MPa at the design temperature." unit="mm" items={[
+  { label: 'ASME VIII-1, 345 MPa', value: at('asme') },
+  { label: 'EN 13445-3, 345 MPa', value: at('en') },
+  { label: 'GB/T 150.3, 345 MPa', value: at('gb') },
+  { label: 'ASME VIII-1, 200 MPa', value: at('asme-200'), group: 'b' },
+  { label: 'EN 13445-3, 200 MPa', value: at('en-200'), group: 'b' },
+  { label: 'GB/T 150.3, 200 MPa', value: at('gb-200'), group: 'b' },
+]} />
+
+At 280 MPa the yield limit already governs in EN and GB, so their walls are equal. ASME VIII-1 follows only when the yield strength drops below 1.5/3.5 of the tensile strength, about {(510 * 1.5 / 3.5).toFixed(0)} MPa here. The ASME column assumes that the tensile strength at temperature stays above about 91 % of its room temperature value; below that a further ASME limit applies.
+
+## What less weld examination costs
+
+A joint efficiency below 1 thickens the wall in the same proportion in every code. With spot or partial examination of double-sided butt welds, the ASME and GB tables and the Pressure Equipment Directive all give {r.f(r.n('asme-joint-spot.joint_efficiency'), 2)}:
+
+| Examination | ASME VIII-1 | EN 13445-3 | GB/T 150.3 |
+| --- | --- | --- | --- |
+| Full, efficiency 1.0 | {mm('asme')} | {mm('en')} | {mm('gb')} |
+| Spot or partial, efficiency {r.f(r.n('gb-joint-spot.joint_efficiency'), 2)} | {mm('asme-spot')} | {mm('en-spot')} | {mm('gb-spot')} |
+
+The number is the same, but what earns it is not: each code has its own rules for how much of a weld is examined and what is accepted.
+
+## A thinner wall is not a lower standard
+
+The lower factor in EN 13445 belongs with that standard's own rules for materials, design, fabrication and testing. A [2024 comparison written for the US Department of Energy](https://www.energy.gov/sites/default/files/2024-08/Report%20-%20EN%2013445,%20ASME%20VIII%20Div.1%20Comparison.pdf) went through EN 13445:2021 and ASME VIII-1:2023 attribute by attribute and found an equivalent level of safety, apart from a short list of points a user has to address.
+
+ASME has the factor 2.4 as well, in Section VIII Division 2, Class 2, which asks for more design work and a certified design specification. On that basis this shell needs {mm('div2')}, against {mm('en')} by EN 13445-3.
+
+A thickness from one code cannot be used in a vessel built to another. The design stress, the materials and the examination belong together.
+
+## Limits of this comparison
+
+- It covers the cylindrical shell under internal pressure only: no heads, openings, external pressure, wind, fatigue or test condition.
+- The design stresses are worked out from the strength factors so that all three codes see the same steel. For a real vessel take the stress from the code's own tables (ASME II-D, GB/T 150.2) and, for EN 13445, from the strengths in the material standard. A steel also has to be permitted by the code.
+- Creep is not covered, so the results do not apply at high temperatures.
+- Mill under-tolerance, forming allowance and the code minimum thicknesses are not included.
+
+## What the numbers were checked against
+
+- **GB/T 150-2024**, the current edition: the thickness formula, the strength factors and the joint efficiencies were read in the standard.
+- **EN 13445-3**: the standard itself was not read. The formula was checked against a public worksheet from a CERN engineering course, and the strength factors are those of the [Pressure Equipment Directive](https://www.legislation.gov.uk/eudr/2014/68/annex/I), Annex I, 7.1.2, which gives 5/12 of the tensile strength (1/2.4) and 2/3 of the yield strength for ferritic steel other than fine-grained and specially heat-treated grades. A 2026 edition has replaced EN 13445-3:2021, and we have not checked it for changes.
+- **ASME VIII-1**: the code itself was not read. The formula was checked against a university summary of the code rules. The factors 3.5 and 1.5 are stated for the 2021 edition in a [2022 Oak Ridge National Laboratory report](https://info.ornl.gov/sites/publications/Files/Pub175791.pdf), Table 4.14, and for the 2023 edition in the Department of Energy comparison above. A 2025 edition is current.

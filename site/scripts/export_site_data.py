@@ -70,16 +70,25 @@ def errata() -> list[dict]:
     return rows
 
 
-def note_runs() -> dict:
-    """Run the calculations each note quotes (src/content/notes/<slug>.runs.json), so its numbers are the engine's."""
+def article_runs(collection: str) -> dict:
+    """Run the calculations each article quotes (src/content/<collection>/<slug>.runs.json), so its numbers are the engine's.
+
+    An input {"from": "<run>.<output>"} takes a result of an earlier run of the same file."""
     out: dict[str, dict] = {}
-    for path in sorted((SITE / "src" / "content" / "notes").glob("*.runs.json")):
+    for path in sorted((SITE / "src" / "content" / collection).glob("*.runs.json")):
         slug = path.name.removesuffix(".runs.json")
         out[slug] = {}
         for name, run in json.loads(path.read_text(encoding="utf-8")).items():
-            result = api.run_calculation(run["calculation"], run["inputs"])
+            inputs = {}
+            for key, value in run["inputs"].items():
+                if isinstance(value, dict) and "from" in value:
+                    earlier, output = value["from"].split(".")
+                    taken = out[slug][earlier]["results"][output]
+                    value = {"value": taken["value"], "unit": taken["unit"]}
+                inputs[key] = value
+            result = api.run_calculation(run["calculation"], inputs)
             if result["status"] != "ok":
-                raise SystemExit(f"note {slug}: run {name!r} failed: {result.get('error')}")
+                raise SystemExit(f"{collection} {slug}: run {name!r} failed: {result.get('error')}")
             out[slug][name] = {
                 "calculation": run["calculation"],
                 "version": result.get("calculation_version"),
@@ -152,7 +161,8 @@ def main() -> int:
                 "calculations": out,
                 "editions": edition_notices(closed),
                 "errata": errata(),
-                "notes": note_runs(),
+                "notes": article_runs("notes"),
+                "comparisons": article_runs("compare"),
                 "keywords": keywords,
                 "search_terms": {"synonyms": SYNONYMS, "pinyin": PINYIN.strip()},
                 "short_id_pages": redirects,

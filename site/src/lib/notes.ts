@@ -17,30 +17,36 @@ export const longDate = (d: Date) => d.toLocaleDateString('en-GB', { day: 'numer
 
 interface Quantity { value: number | string; unit?: string }
 interface Run { calculation: string; version?: string; inputs: Record<string, Quantity>; results: Record<string, Quantity>; intermediates: Record<string, Quantity> }
-const runs = (generatedJson as unknown as { notes?: Record<string, Record<string, Run>> }).notes ?? {};
+type Runs = Record<string, Record<string, Run>>;
+const { notes: noteData = {}, comparisons: comparisonData = {} } = generatedJson as unknown as { notes?: Runs; comparisons?: Runs };
 
 /**
  * The engine results a note quotes. `n('run.output')` is the number, `q('run.output')` the number with its unit.
  * A name that does not exist stops the build, so a note cannot show a number the engine did not compute.
  */
-export function noteRuns(slug: string) {
-  const mine = runs[slug];
-  if (!mine) throw new Error(`note ${slug}: no runs (expected src/content/notes/${slug}.runs.json)`);
+export const noteRuns = (slug: string) => articleRuns(`note ${slug}`, noteData[slug]);
+/** The same for a page of /compare/ (src/content/compare/<slug>.runs.json). */
+export const compareRuns = (slug: string) => articleRuns(`comparison ${slug}`, comparisonData[slug]);
+
+function articleRuns(article: string, mine: Record<string, Run> | undefined) {
+  if (!mine) throw new Error(`${article}: no runs (expected a .runs.json file beside it)`);
   const find = (key: string): Quantity => {
     const [name, field] = key.split('.');
     const run = mine[name];
     const v = run?.results[field] ?? run?.intermediates[field] ?? run?.inputs[field];
-    if (!v || typeof v.value !== 'number') throw new Error(`note ${slug}: no numeric value ${key}`);
+    if (!v || typeof v.value !== 'number') throw new Error(`${article}: no numeric value ${key}`);
     return v;
   };
   /** The number. Give `unit` to state the unit the note assumes; the build stops if the engine returned another. */
   const n = (key: string, expect?: string) => {
     const v = find(key);
-    if (expect !== undefined && v.unit !== expect) throw new Error(`note ${slug}: ${key} is in ${v.unit}, the note assumes ${expect}`);
+    if (expect !== undefined && v.unit !== expect) throw new Error(`${article}: ${key} is in ${v.unit}, the text assumes ${expect}`);
     return v.value as number;
   };
   /** Round to `digits` significant digits and print with a thin-space thousands separator. */
   const f = (x: number, digits = 3) => num(Number(x.toPrecision(digits)));
   const q = (key: string, digits = 3) => { const v = find(key); const u = unit(v.unit); return `${f(v.value as number, digits)}${u && u !== '–' ? ' ' + u : ''}`; };
-  return { n, f, q };
+  /** The number with a fixed count of decimals and its unit, so that the cells of a table row line up. */
+  const fixed = (key: string, decimals: number) => `${n(key).toFixed(decimals)} ${unit(find(key).unit)}`;
+  return { n, f, q, fixed };
 }

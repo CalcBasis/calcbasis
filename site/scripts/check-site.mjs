@@ -203,6 +203,42 @@ for (const f of readdirSync(notesDir).filter((n) => n.endsWith('.mdx'))) {
   }
 }
 
+// Comparisons: like the notes, and the CSV file holds the numbers of the table on the page.
+{
+  const dir = new URL('src/content/compare/', root);
+  const hub = read('dist/compare/index.html');
+  if (!sitemap.includes('/compare/</loc><lastmod>')) problems.push('compare: the index is not in the sitemap with a lastmod');
+  for (const f of readdirSync(dir).filter((n) => n.endsWith('.mdx'))) {
+    const slug = f.replace(/\.mdx$/, '');
+    const fm = read(`src/content/compare/${f}`).split('---')[1] ?? '';
+    if (/^draft:\s*true/m.test(fm)) continue;
+    const file = `dist/compare/${slug}/index.html`;
+    if (!existsSync(new URL(file, root))) { problems.push(`compare ${slug}: no page at ${file}`); continue; }
+    const html = read(file);
+    const text = html.replace(/<script[\s\S]*?<\/script>|<annotation[\s\S]*?<\/annotation>/g, '').replace(/<[^>]+>/g, ' ');
+    for (const bad of ['undefined', 'NaN', '[object Object]', 'Infinity']) if (text.includes(bad)) problems.push(`compare ${slug}: page contains "${bad}"`);
+    if (html.includes('katex-error')) problems.push(`compare ${slug}: formula error`);
+    if ((html.match(/<h1[\s>]/g) ?? []).length !== 1) problems.push(`compare ${slug}: page must have exactly one h1`);
+    if (!html.includes('"TechArticle"')) problems.push(`compare ${slug}: no TechArticle data`);
+    if (!hub.includes(`href="/compare/${slug}/"`)) problems.push(`compare ${slug}: not linked from /compare/`);
+    if (!sitemap.includes(`/compare/${slug}/</loc><lastmod>`)) problems.push(`compare ${slug}: not in the sitemap with a lastmod`);
+    const csv = `dist/compare/${slug}.csv`;
+    if (!existsSync(new URL(csv, root)) || !html.includes(`href="/compare/${slug}.csv"`)) problems.push(`compare ${slug}: no CSV file, or no link to it`);
+    for (const id of (/^calcs:\s*\[(.*)\]/m.exec(fm)?.[1] ?? '').split(',').map((x) => x.trim()).filter(Boolean)) {
+      const c = catalog.calculations.find((x) => x.id === id);
+      if (!c) { problems.push(`compare ${slug}: unknown calculation ${id}`); continue; }
+      const page = `/calculations/${id.split('/')[0]}/${c.slug}/`;
+      if (!html.includes(`href="${page}"`)) problems.push(`compare ${slug}: does not link ${page}`);
+      const back = `dist${page}index.html`;
+      if (existsSync(new URL(back, root)) && !read(back).includes(`href="/compare/${slug}/"`)) problems.push(`${id}: page does not link back to comparison ${slug}`);
+    }
+  }
+  // Every internal link of these pages leads to a page or file of the site.
+  for (const page of ['dist/compare/index.html', ...readdirSync(new URL('dist/compare/', root), { withFileTypes: true }).filter((e) => e.isDirectory()).map((e) => `dist/compare/${e.name}/index.html`)]) {
+    for (const [, href] of read(page).matchAll(/href="(\/[^"#?]*)/g)) if (!existsSync(new URL(`dist${href}${href.endsWith('/') ? 'index.html' : ''}`, root))) problems.push(`${page}: broken link ${href}`);
+  }
+}
+
 // Share images: every page names its own 1200 x 630 PNG of at most 300 KB, with its own text alternative.
 // The 404 page has no card of its own and shows the home page's. A note's BlogPosting data names the same image as its og:image.
 {

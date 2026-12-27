@@ -1,0 +1,46 @@
+---
+import Base from '../../layouts/Base.astro';
+import Crumbs from '../../components/calc/Crumbs.astro';
+import { comparisons, compareUrl } from '../../lib/compare';
+import { notes, noteUrl, iso } from '../../lib/notes';
+
+const all = await comparisons();
+// Notes that compare design codes are listed here too; the articles stay where they are.
+const NOTES: Record<string, string> = {
+  'one-pipe-three-piping-codes': 'Piping',
+  'one-fillet-weld-three-design-codes': 'Structural steel',
+};
+const articles = (await notes()).filter((n) => NOTES[n.id]);
+if (articles.length !== Object.keys(NOTES).length) throw new Error('compare: a listed note does not exist');
+const items = [
+  ...all.map((c) => ({ area: c.data.area, title: c.data.title, text: c.data.description, href: compareUrl(c), kind: c.data.columns.join(' · ') })),
+  ...articles.map((n) => ({ area: NOTES[n.id], title: n.data.title, text: n.data.description, href: noteUrl(n), kind: 'Engineering note' })),
+];
+const areas = [...new Set(items.map((i) => i.area))].sort();
+const newest = all.map((c) => iso(c.data.updatedDate ?? c.data.pubDate)).sort().at(-1);
+const site = Astro.site!;
+const description = 'One design task worked to several codes, such as ASME, EN and GB, with the results side by side and the reasons they differ. Computed by an open-source engine.';
+const graph = [{
+  '@type': 'CollectionPage', name: 'Design codes compared', description, url: new URL('/compare/', site).href,
+  mainEntity: { '@type': 'ItemList', itemListElement: items.map((x, i) => ({ '@type': 'ListItem', position: i + 1, name: x.title, url: new URL(x.href, site).href })) },
+}];
+---
+<Base title="Design codes compared: ASME, AISC, EN and GB side by side | CalcBasis" description={description} path="/compare/" graph={graph} modified={newest}>
+  <Crumbs items={[{ name: 'Code comparisons' }]} />
+  <h1 class="calc-title">Design codes compared</h1>
+  <p class="calc-lead">One design task, the same inputs, several codes. Each page shows the results side by side and explains why they differ. Every result is computed by the open-source engine when this site is built.</p>
+  {areas.map((area) => (
+    <section class="list-section">
+      <h2 class="h-small">{area}</h2>
+      <ul class="note-list compare-list">
+        {items.filter((i) => i.area === area).map((i) => (
+          <li>
+            <p class="note-meta">{i.kind}</p>
+            <h3><a href={i.href}>{i.title}</a></h3>
+            <p>{i.text}</p>
+          </li>
+        ))}
+      </ul>
+    </section>
+  ))}
+</Base>
