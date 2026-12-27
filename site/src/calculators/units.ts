@@ -20,7 +20,7 @@ export const UNITS = {
   entropy: { 'kJ/(kg*K)': { label: 'kJ/(kg·K)', factor: 1 }, 'Btu/(lb*delta_degF)': { label: 'Btu/(lb·°F)', factor: (BTU / LB) * 1.8 } },
   velocity: { 'm/s': { label: 'm/s', factor: 1 }, 'ft/s': { label: 'ft/s', factor: 0.3048 }, 'ft/min': { label: 'ft/min', factor: 0.3048 / 60 } },
   length: { mm: { label: 'mm', factor: 1 }, inch: { label: 'in', factor: INCH }, m: { label: 'm', factor: 1000 }, ft: { label: 'ft', factor: 304.8 } },
-  dynamic_viscosity: { 'mPa*s': { label: 'mPa·s (cP)', factor: 1 }, 'Pa*s': { label: 'Pa·s', factor: 1000 }, 'lb/(ft*s)': { label: 'lb/(ft·s)', factor: (LB / 0.3048) * 1000 } },
+  dynamic_viscosity: { 'mPa*s': { label: 'mPa·s (cP)', factor: 1 }, 'Pa*s': { label: 'Pa·s', factor: 1000 }, 'lb/(ft*s)': { label: 'lb/(ft·s)', factor: (LB / 0.3048) * 1000 }, 'lbf*s/ft**2': { label: 'lbf·s/ft²', factor: (LBF / 0.3048 ** 2) * 1000 } },
   kinematic_viscosity: { 'mm**2/s': { label: 'mm²/s (cSt)', factor: 1 }, 'm**2/s': { label: 'm²/s', factor: 1e6 }, 'ft**2/s': { label: 'ft²/s', factor: 304.8 ** 2 } },
   distance: { m: { label: 'm', factor: 1 }, ft: { label: 'ft', factor: 0.3048 } },
   area: { 'mm**2': { label: 'mm²', factor: 1 }, 'inch**2': { label: 'in²', factor: INCH ** 2 } },
@@ -35,6 +35,15 @@ export const UNITS = {
   force: { N: { label: 'N', factor: 1 }, kN: { label: 'kN', factor: 1000 }, lbf: { label: 'lbf', factor: LBF } },
   fraction: { '1': { label: '(as a fraction)', factor: 1 }, percent: { label: '%', factor: 0.01 } },
   humidity_ratio: { '1': { label: 'kg/kg', factor: 1 }, 'g/kg': { label: 'g/kg', factor: 0.001 }, 'grain/lb': { label: 'gr/lb', factor: 1 / 7000 } },
+  percentage: { percent: { label: '%', factor: 1 } },
+  specific_weight: { 'N/m**3': { label: 'N/m³', factor: 1 }, 'lbf/ft**3': { label: 'lbf/ft³', factor: LBF / 0.3048 ** 3 } },
+  load: { kN: { label: 'kN', factor: 1 }, lbf: { label: 'lbf', factor: LBF / 1000 }, kip: { label: 'kip', factor: LBF } },
+  line_load: { 'kN/m': { label: 'kN/m', factor: 1 }, 'lbf/ft': { label: 'lbf/ft', factor: LBF / 304.8 }, 'kip/ft': { label: 'kip/ft', factor: LBF / 0.3048 } },
+  moment: { 'kN*m': { label: 'kN·m', factor: 1 }, 'kip*ft': { label: 'kip·ft', factor: LBF * 0.3048 } },
+  stress: { MPa: { label: 'MPa', factor: 1 }, GPa: { label: 'GPa', factor: 1000 }, psi: { label: 'psi', factor: PSI / 1000 }, ksi: { label: 'ksi', factor: PSI } },
+  section_modulus: { 'mm**3': { label: 'mm³', factor: 1 }, 'cm**3': { label: 'cm³', factor: 1e3 }, 'inch**3': { label: 'in³', factor: INCH ** 3 } },
+  second_moment: { 'mm**4': { label: 'mm⁴', factor: 1 }, 'cm**4': { label: 'cm⁴', factor: 1e4 }, 'inch**4': { label: 'in⁴', factor: INCH ** 4 } },
+  warping_constant: { 'mm**6': { label: 'mm⁶', factor: 1 }, 'cm**6': { label: 'cm⁶', factor: 1e6 }, 'inch**6': { label: 'in⁶', factor: INCH ** 6 } },
   angle: { deg: { label: '°', factor: 1 } },
 } satisfies Record<string, Record<string, Scale>>;
 
@@ -54,7 +63,10 @@ export function format(value: number, digits: number): string {
   if (value === 0) return '0';
   const rounded = Number(value.toPrecision(digits));
   const size = Math.abs(rounded);
-  if (size >= 1e10 || size < 1e-6) return String(rounded.toExponential()).replace('e+', 'e').replace(/e(-?\d+)/, ' × 10^$1').replace(/-/g, '−');
+  if (size >= 1e10 || size < 1e-4) {
+    const [digit, power] = rounded.toExponential().split('e');
+    return `${digit.replace('-', '−')} × 10${[...String(Number(power))].map((c) => (c === '-' ? '⁻' : '⁰¹²³⁴⁵⁶⁷⁸⁹'[Number(c)])).join('')}`;
+  }
   const decimals = Math.max(0, digits - 1 - Math.floor(Math.log10(size)));
   const text = String(Number(rounded.toFixed(Math.min(decimals, 12))));
   return (size >= 1e4 ? Number(text).toLocaleString('en-US', { maximumFractionDigits: decimals }) : text).replace('-', '−');

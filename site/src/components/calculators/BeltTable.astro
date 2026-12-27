@@ -1,0 +1,32 @@
+---
+// Belt formulas, and the arc of contact by (D − d)/C from the engine (mechanical/M-6001).
+import { tables, fixed } from '../../lib/calculator-data';
+---
+<p class="measure">For pulleys with pitch diameters d and D at a centre distance C, with the angle γ in radians:</p>
+<div class="scroll after">
+  <table class="t">
+    <thead><tr><th scope="col"></th><th scope="col">Open belt</th><th scope="col">Crossed belt</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Angle γ</th><td>sin γ = (D − d)/(2·C)</td><td>sin γ = (D + d)/(2·C)</td></tr>
+      <tr><th scope="row">Belt length L</th><td>2·C·cos γ + π·(D + d)/2 + γ·(D − d)</td><td>2·C·cos γ + (π/2 + γ)·(D + d)</td></tr>
+      <tr><th scope="row">Arc of contact, small pulley</th><td>180° − 2·γ</td><td>180° + 2·γ</td></tr>
+    </tbody>
+  </table>
+</div>
+<p class="measure after">Many catalogues use the approximation L ≈ 2·C + π·(D + d)/2 + (D − d)²/(4·C) for an open belt. It is close when the pulleys are far apart. The calculator uses the exact formula.</p>
+<h3 class="h-mini">Arc of contact on the small pulley, open belt</h3>
+<p class="measure">Computed by the engine. A smaller arc means less grip, so the belt can carry less power.</p>
+<div class="scroll after">
+  <table class="t num">
+    <thead><tr><th scope="col">(D − d)/C</th><th scope="col">Arc of contact<span>°</span></th></tr></thead>
+    <tbody>{tables.wraps.map((r) => <tr><th scope="row">{fixed(r.x, 1)}</th><td>{fixed(r.wrap_small, 1)}</td></tr>)}</tbody>
+  </table>
+</div>
+<h3 class="h-mini">From the calculated length to a real belt</h3>
+<p class="measure">Belts come in standard lengths. Calculate the length for the centre distance you have in mind, pick the nearest standard length from the maker's list, then switch the calculator to “Belt length” to get the centre distance for that belt. Leave room to fit and tighten it.</p>
+<h3 class="h-mini">Common mistakes</h3>
+<ul class="list">
+  <li>Using the outside diameter of a V-belt pulley. The belt runs on the pitch diameter, which is smaller.</li>
+  <li>Comparing different lengths. V-belts are sold by inside, outside or pitch length. This calculator gives the pitch length.</li>
+  <li>Forgetting the arc of contact. A large ratio at a short centre distance leaves little contact on the small pulley. <a href="/calculations/mechanical/m-6003-belt-tensions/">Belt tensions</a> shows what that means for the pull.</li>
+</ul>

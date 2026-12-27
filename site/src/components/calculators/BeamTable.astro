@@ -1,0 +1,32 @@
+---
+// The beam formulas of mechanical/G-3601 side by side.
+const rows: [string, string, string, string, string][] = [
+  ['Simply supported', 'uniform w', 'w·L²/8, at midspan', 'w·L/2', '5·w·L⁴/(384·E·I)'],
+  ['Simply supported', 'P at midspan', 'P·L/4, at the load', 'P/2', 'P·L³/(48·E·I)'],
+  ['Simply supported', 'P at a from one end, b from the other', 'P·a·b/L, at the load', 'P·max(a, b)/L', 'P·m·(L² − m²)^(3/2)/(9·√3·E·I·L), m = min(a, b)'],
+  ['Cantilever', 'uniform w', 'w·L²/2, at the support', 'w·L', 'w·L⁴/(8·E·I)'],
+  ['Cantilever', 'P at the free end', 'P·L, at the support', 'P', 'P·L³/(3·E·I)'],
+  ['Fixed at both ends', 'uniform w', 'w·L²/12, at the supports', 'w·L/2', 'w·L⁴/(384·E·I)'],
+  ['Fixed at both ends', 'P at midspan', 'P·L/8, at the supports and the load', 'P/2', 'P·L³/(192·E·I)'],
+  ['Fixed and supported', 'uniform w', 'w·L²/8, at the fixed end', '5·w·L/8', 'w·L⁴/(184.6·E·I)'],
+  ['Fixed and supported', 'P at midspan', '3·P·L/16, at the fixed end', '11·P/16', 'P·L³/(48·√5·E·I)'],
+];
+---
+<p class="measure">Largest moment, shear and deflection of a beam with constant section and span L. E is the modulus of elasticity and I the moment of inertia about the axis of bending.</p>
+<div class="scroll after" tabindex="0" role="region" aria-label="Beam formulas">
+  <table class="t">
+    <thead><tr><th scope="col">Supports</th><th scope="col">Load</th><th scope="col">Largest moment</th><th scope="col">Largest shear</th><th scope="col">Largest deflection</th></tr></thead>
+    <tbody>{rows.map(([supports, load, ...rest]) => <tr><th scope="row">{supports}</th><td>{load}</td>{rest.map((x) => <td>{x}</td>)}</tr>)}</tbody>
+  </table>
+</div>
+<h3 class="h-mini">What the supports change</h3>
+<p class="measure">Under the same uniform load, fixing both ends cuts the largest moment from w·L²/8 to w·L²/12 and the deflection to one fifth. A cantilever of the same length has four times the moment and 9.6 times the deflection of the simply supported beam.</p>
+<h3 class="h-mini">Where to find I</h3>
+<p class="measure">For a welded beam, use the <a href="/calculations/mechanical/g-1201-welded-i-section-properties/">moment of inertia calculator for I and H sections</a>. For rolled beams, see <a href="/calculations/mechanical/g-1301-us-wide-flange-shapes/">American W shapes</a>, <a href="/calculations/mechanical/g-1307-ipe-ipn-beams/">IPE and IPN</a> or <a href="/calculations/mechanical/g-1308-hea-heb-hem-hd/">HEA and HEB</a>.</p>
+<h3 class="h-mini">Common mistakes</h3>
+<ul class="list">
+  <li>Taking a bolted or lightly welded end as fixed. Real connections turn a little, so the span moment and the deflection are larger than the fixed formulas say.</li>
+  <li>Leaving out the weight of the beam. Add it to the uniform load.</li>
+  <li>Adding the largest moments of two loads that occur at different places. Only values at the same point can be added.</li>
+  <li>Stopping at moment and deflection. Strength and lateral-torsional buckling still have to be checked with the design standard.</li>
+</ul>

@@ -20,6 +20,11 @@ import DuctTable from '../calculators/DuctTable.astro';
 import PipeTables from '../calculators/PipeTables.astro';
 import SpeedTable from '../calculators/SpeedTable.astro';
 import BoltTable from '../calculators/BoltTable.astro';
+import WaterChart from '../calculators/WaterChart.astro';
+import RatioTables from '../calculators/RatioTables.astro';
+import BeamTable from '../calculators/BeamTable.astro';
+import InertiaTable from '../calculators/InertiaTable.astro';
+import BeltTable from '../calculators/BeltTable.astro';
 import pageUpdates from '../../data/page-updates.json';
 import { calculatorFor } from '../../calculators/index.ts';
 import {
@@ -56,6 +61,11 @@ const extra: { key: string; title: string; Body: typeof SteamTables }[] = calcul
   'mechanical/P-101': [{ key: 'pipe-schedule-chart', title: 'Pipe schedule chart', Body: PipeTables }],
   'mechanical/Y-1001': [{ key: 'rpm-chart', title: 'Formulas and RPM chart', Body: SpeedTable }],
   'mechanical/B-02-short': [{ key: 'torque-chart', title: 'Bolt torque chart', Body: BoltTable }],
+  'mechanical/P-122': [{ key: 'water-viscosity-chart', title: 'Water viscosity and density chart', Body: WaterChart }],
+  'mechanical/M-4019': [{ key: 'gear-ratio-formula', title: 'Gear ratio formula and chart', Body: RatioTables }],
+  'mechanical/G-3601': [{ key: 'beam-formulas', title: 'Beam formulas', Body: BeamTable }],
+  'mechanical/G-1201': [{ key: 'inertia-formulas', title: 'Moment of inertia formulas', Body: InertiaTable }],
+  'mechanical/M-6001': [{ key: 'belt-length-formula', title: 'Belt length formula', Body: BeltTable }],
 } as Record<string, { key: string; title: string; Body: typeof SteamTables }[]>)[calc.id] ?? [] : [];
 // The full Moody chart takes the place of the small one.
 const fig = extra.some((x) => x.key === 'chart') ? undefined : FIGURES[calc.id];

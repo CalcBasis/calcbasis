@@ -110,6 +110,11 @@ export default {
       'mechanical/P-101': { title: 'Pipe schedule chart', text: 'Diameters, wall and weight of steel pipe by NPS and schedule.' },
       'mechanical/Y-1001': { title: 'Cutting speed and RPM calculator', text: 'Spindle speed from cutting speed and diameter, and back.' },
       'mechanical/B-02-short': { title: 'Bolt torque calculator', text: 'Tightening torque from preload, with torque charts for inch and metric bolts.' },
+      'mechanical/P-122': { title: 'Water viscosity and density', text: 'Viscosity, density and vapour pressure of water by temperature, in °C and °F.' },
+      'mechanical/M-4019': { title: 'Gear ratio calculator', text: 'Numbers of teeth for a wanted gear ratio, in one or two stages.' },
+      'mechanical/M-6001': { title: 'Belt length calculator', text: 'Belt length or centre distance of two pulleys, with the arc of contact.' },
+      'mechanical/G-3601': { title: 'Beam calculator', text: 'Bending moment, shear and deflection of single-span beams.' },
+      'mechanical/G-1201': { title: 'Moment of inertia calculator', text: 'Moment of inertia and section modulus of I and H sections.' },
     } as Record<string, { title: string; text: string }>,
   },
   report: {

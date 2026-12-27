@@ -17,12 +17,18 @@ from calcbasis import api, validation
 STEAM, FRICTION, REYNOLDS, GEAR = "mechanical/P-123", "mechanical/P-303", "mechanical/P-301", "mechanical/M-4003"
 HUMID_AIR, DUCT, PIPE = "mechanical/D-1001", "mechanical/Q-6105", "mechanical/P-101"
 CUTTING, BOLT = "mechanical/Y-1001", "mechanical/B-02-short"
+WATER, GEAR_RATIO, BELT = "mechanical/P-122", "mechanical/M-4019", "mechanical/M-6001"
+BEAM, I_SECTION = "mechanical/G-3601", "mechanical/G-1201"
 
 
 PIPE_SCHEDULES = ("10", "20", "30", "STD", "40", "60", "XS", "80", "100", "120", "140", "160", "XXS")
 PIPE_SIZES = (
     *("1/8", "1/4", "3/8", "1/2", "3/4", "1", "1-1/4", "1-1/2", "2", "2-1/2", "3", "3-1/2", "4", "5", "6"),
     *("8", "10", "12", "14", "16", "18", "20", "24"),
+)
+BEAM_CASES = (
+    *("simple_uniform", "simple_point_midspan", "simple_point_anywhere", "cantilever_uniform", "cantilever_point_end"),
+    *("fixed_uniform", "fixed_point_midspan", "propped_uniform", "propped_point_midspan"),
 )
 
 
@@ -133,6 +139,57 @@ CASES = {
         torque=[None, 0, 96],
         preload=[None, 0, 40000],
     ),
+    WATER: _grid(temperature=[-1, 0, 0.01, 4, 20, 37.5, 60, 99.9, 100, 101, 130, 150, 151]),
+    GEAR_RATIO: [
+        *_grid(
+            ratio=[0.9, 1, 1.03, 3.14159, 3.7, 7.5, 40],
+            least_teeth=[None, 12, 20.5],
+            most_teeth=[None, 60, 200, 201],
+            teeth_sum=[None, 30, 90, 91.5, 150, 500],
+            hunting_tooth=[None, "yes"],
+        ),
+        *_grid(
+            ratio=[1, 3.14159, 12, 47.3, 60, 10000],
+            stages=["two"],
+            least_teeth=[None, 14],
+            most_teeth=[10, 80, None],
+            hunting_tooth=["no", "yes"],
+            tolerance=[None, 0, 0.001],
+        ),
+        {"ratio": 5, "stages": "two", "teeth_sum": 100},
+        {"stages": "one"},
+    ],
+    BEAM: [
+        *_grid(
+            case=BEAM_CASES,
+            span=[0, 0.8, 6],
+            uniform_load=[None, 0, 12.5],
+            point_load=[None, 0, 40],
+            load_position=[None, 0.5, 3.2],
+            elastic_modulus=[None, 205000],
+            inertia=[None, 8.356e7],
+        ),
+        {"case": "simple_uniform"},
+    ],
+    I_SECTION: [
+        *_grid(
+            depth=[0, 20, 300, 1200],
+            flange_width=[10, 150, 400],
+            flange_thickness=[1, 10.7, 40],
+            web_thickness=[0.5, 7.1, 30],
+        ),
+        {"depth": 300},
+    ],
+    BELT: [
+        *_grid(
+            small_diameter=[0, 63, 100, 400],
+            large_diameter=[100, 355],
+            centre_distance=[None, 100, 228, 260, 1000],
+            belt_length=[None, 300, 1000, 1600, 9000],
+            arrangement=[None, "crossed"],
+        ),
+        {"small_diameter": 100},
+    ],
 }
 
 
@@ -283,6 +340,38 @@ def _bolts() -> dict:
     return {"inch": inch, "metric": metric}
 
 
+def _waters() -> dict:
+    """Properties of water by temperature, in °C and in °F."""
+    us = {"density": "lb/ft**3", "dynamic_viscosity": "lbf*s/ft**2", "kinematic_viscosity": "ft**2/s",
+          "vapour_pressure": "psi"}  # fmt: skip
+    celsius = (0, 2, 4, 5, 10, 15, 20, 25, 30, 35, 40, 45, 50, 55, 60, 65, 70, 75, 80, 85, 90, 95, 100, 110, 120, 130)
+    fahrenheit = (32, 40, 50, 60, 68, 70, 80, 90, 100, 110, 120, 130, 140, 150, 160, 170, 180, 190, 200, 212, 250, 300)
+    return {
+        "metric": [{"t": t, **_run(WATER, {"temperature": _q(t, "degC")})} for t in (*celsius, 140, 150)],
+        "us": [{"t": t, **_run(WATER, {"temperature": _q(t, "degF")}, output_units=us)} for t in fahrenheit],
+    }
+
+
+def _ratios() -> dict:
+    """The smallest gears of 17 to 120 teeth for common ratios."""
+    one = (1, 1.25, 1.5, 1.75, 2, 2.25, 2.5, 3, 3.5, 4, 4.5, 5, 6, 7)
+    two = (8, 10, 12, 15, 16, 20, 25, 30, 40, 48)
+    return {
+        "one": [{"wanted": i, **_run(GEAR_RATIO, {"ratio": i})} for i in one],
+        "two": [{"wanted": i, **_run(GEAR_RATIO, {"ratio": i, "stages": "two"})} for i in two],
+    }
+
+
+def _wraps() -> list[dict]:
+    """Arc of contact on the small pulley by (D − d)/C, for an open belt."""
+    rows = []
+    for tenth in range(11):
+        inputs = {"small_diameter": _q(500, "mm"), "large_diameter": _q(500 + 200 * tenth, "mm"),
+                  "centre_distance": _q(2000, "mm")}  # fmt: skip
+        rows.append({"x": tenth / 10, **_run(BELT, inputs)})
+    return rows
+
+
 US = {
     "saturation_temperature": "degF", "saturation_pressure": "psi",
     "liquid_specific_volume": "ft**3/lb", "vapour_specific_volume": "ft**3/lb",
@@ -372,6 +461,9 @@ def _tables() -> dict:
         "ducts": _ducts(),
         "speeds": _speeds(),
         "bolts": _bolts(),
+        "waters": _waters(),
+        "ratios": _ratios(),
+        "wraps": _wraps(),
     }  # fmt: skip
 
 

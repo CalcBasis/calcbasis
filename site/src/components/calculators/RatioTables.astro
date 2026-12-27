@@ -1,0 +1,39 @@
+---
+// Gear ratio formulas, and gears for common ratios from the engine (mechanical/M-4019).
+import { tables, format } from '../../lib/calculator-data';
+const { one, two } = tables.ratios;
+---
+<p class="measure">If you already have the gears, the ratio follows from their numbers of teeth. With z<sub>1</sub> teeth on the driving gear and z<sub>2</sub> on the driven gear:</p>
+<div class="scroll after">
+  <table class="t">
+    <thead><tr><th scope="col">You want</th><th scope="col">Formula</th><th scope="col">Example: 20 teeth drive 50 teeth</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Gear ratio</th><td>i = z<sub>2</sub>/z<sub>1</sub></td><td>50/20 = 2.5, written 2.5:1</td></tr>
+      <tr><th scope="row">Output speed</th><td>n<sub>2</sub> = n<sub>1</sub>/i</td><td>1,500 rpm in, 600 rpm out</td></tr>
+      <tr><th scope="row">Output torque, without losses</th><td>T<sub>2</sub> = T<sub>1</sub>·i</td><td>10 N·m in, 25 N·m out</td></tr>
+      <tr><th scope="row">Two pairs in series</th><td>i = (z<sub>2</sub>/z<sub>1</sub>)·(z<sub>4</sub>/z<sub>3</sub>)</td><td>with a second pair of 20 and 60 teeth: 2.5·3 = 7.5</td></tr>
+    </tbody>
+  </table>
+</div>
+<p class="measure after">A gear between the two that meshes with both (an idler) changes the direction of rotation, not the ratio.</p>
+<h3 class="h-mini">Gears for common ratios, one pair</h3>
+<p class="measure">The smallest gears with 17 to 120 teeth, found by the engine. All of these meet the ratio exactly.</p>
+<div class="scroll tall after" tabindex="0" role="region" aria-label="Gears for common ratios, one pair">
+  <table class="t num">
+    <thead><tr><th scope="col">Ratio</th><th scope="col">Driving z<sub>1</sub></th><th scope="col">Driven z<sub>2</sub></th><th scope="col">Sum of teeth</th></tr></thead>
+    <tbody>{one.map((r) => <tr><th scope="row">{r.wanted}:1</th><td>{r.teeth_1}</td><td>{r.teeth_2}</td><td>{r.teeth_total}</td></tr>)}</tbody>
+  </table>
+</div>
+<h3 class="h-mini">Gears for common ratios, two pairs</h3>
+<div class="scroll tall after" tabindex="0" role="region" aria-label="Gears for common ratios, two pairs">
+  <table class="t num">
+    <thead><tr><th scope="col">Ratio wanted</th><th scope="col">z<sub>1</sub></th><th scope="col">z<sub>2</sub></th><th scope="col">z<sub>3</sub></th><th scope="col">z<sub>4</sub></th><th scope="col">Ratio reached</th></tr></thead>
+    <tbody>{two.map((r) => <tr><th scope="row">{r.wanted}:1</th><td>{r.teeth_1}</td><td>{r.teeth_2}</td><td>{r.teeth_3}</td><td>{r.teeth_4}</td><td>{format(r.ratio_result, 5)}</td></tr>)}</tbody>
+  </table>
+</div>
+<h3 class="h-mini">Common mistakes</h3>
+<ul class="list">
+  <li>Turning the ratio upside down. A larger driven gear turns more slowly and with more torque.</li>
+  <li>Adding the ratios of two stages. They are multiplied.</li>
+  <li>Choosing teeth that do not fit the housing. The centre distance of two standard spur gears is m·(z<sub>1</sub> + z<sub>2</sub>)/2, with module m. Enter the sum of teeth to keep it. <a href="/calculations/mechanical/m-4005-gear-centre-distance/">Gear centre distance</a> covers profile shift and helical gears.</li>
+</ul>
