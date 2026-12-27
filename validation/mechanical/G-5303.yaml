@@ -417,3 +417,19 @@ cases:
     end_bearing_strength: 400 MPa
     corner_cut: 100 mm
   expect_error: invalid_value
+- id: G-5303-R9
+  title: 'Reject: corner cut wider than the stiffener, without the end bearing check'
+  kind: reject
+  source: 'The cut of 150 mm leaves nothing of a stiffener of 100 mm.'
+  inputs:
+    reaction: 600 kN
+    stiffener_width: 100 mm
+    stiffener_thickness: 10 mm
+    web_thickness: 8 mm
+    web_depth: 2000 mm
+    position: beam_end
+    yield_strength: 235 MPa
+    design_strength: 215 MPa
+    section_class: d
+    corner_cut: 150 mm
+  expect_error: invalid_value

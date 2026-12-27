@@ -3796,9 +3796,10 @@ def test_batch81_stainless():
     assert tr["secant_modulus"] > lo["secant_modulus"]
     # χ = 1 on the plateau, and the minor-axis welded curve lies below the major-axis one
     col = dict(yield_strength="210 MPa", mode="compression", area="1000 mm**2")
-    assert _run("G-7403", column_type="hollow", critical_force="1400 kN", **col)["reduction_factor"] == 1.0
-    major = _run("G-7403", column_type="welded_open_major", critical_force="300 kN", **col)["reduction_factor"]
-    minor = _run("G-7403", column_type="welded_open_minor", critical_force="300 kN", **col)["reduction_factor"]
+    assert _run("G-7403", column_type="cold_formed_rectangular_hollow", steel_group="austenitic_duplex",
+                critical_force="2500 kN", **col)["reduction_factor"] == 1.0  # fmt: skip
+    major = _run("G-7403", column_type="rolled_or_welded_major", critical_force="300 kN", **col)["reduction_factor"]
+    minor = _run("G-7403", column_type="rolled_or_welded_minor", critical_force="300 kN", **col)["reduction_factor"]
     assert minor < major < 1.0
     # (5.1) gives ρ ≈ 1 at the class 3 limit of an internal element in compression (k_σ = 4)
     eps = (235 / 210 * 200000 / 210000) ** 0.5

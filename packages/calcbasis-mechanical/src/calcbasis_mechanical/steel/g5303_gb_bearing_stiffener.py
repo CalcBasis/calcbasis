@@ -39,6 +39,13 @@ def section(width: float, thickness: float, web: float, eps: float, at_end: bool
 def _formula(v, ctx):
     bs, ts, tw = v["stiffener_width"], v["stiffener_thickness"], v["web_thickness"]
     fy, f, e = v["yield_strength"], v["design_strength"], v["elastic_modulus"]
+    cut = v["corner_cut"]
+    if cut >= bs:
+        raise CalcError(
+            "invalid_value",
+            "The corner cut is as wide as the stiffener; no bearing area is left.",
+            hint="The corner snip must be less than the stiffener width.",
+        )
     eps = math.sqrt(235.0 / fy)
     at_end = v["position"] == "beam_end"
     area, inertia, strip = section(bs, ts, tw, eps, at_end)
@@ -64,13 +71,6 @@ def _formula(v, ctx):
     if bs / ts > 15.0 * eps:
         ctx.warn("outstand_slender", f"b_s/t_s = {bs / ts:.1f} > 15ε_k; check the stiffener outstand by 6.3.6.")
     if v["end_bearing_strength"] is not None:
-        cut = v["corner_cut"]
-        if cut >= bs:
-            raise CalcError(
-                "invalid_value",
-                "The corner cut is as wide as the stiffener; no bearing area is left.",
-                hint="The corner snip must be less than the stiffener width.",
-            )
         bearing_area = 2.0 * (bs - cut) * ts
         stress = n * 1000.0 / bearing_area
         out["bearing_area"] = bearing_area
@@ -85,7 +85,7 @@ register(
     Calculation(
         id=CALC_ID,
         name="Bearing stiffener of a beam (GB 50017)",
-        version="1.0.0",
+        version="1.0.1",
         summary=(
             "Out-of-plane stability of a pair of plate bearing stiffeners with the web strip of 15ε_k·t_w each "
             "side (one side at a beam end), effective length h_0, and the end bearing stress of a stiffener "

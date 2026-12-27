@@ -7,13 +7,16 @@ import math
 from calcbasis import CalcError, Calculation, Output, Param, Source, register
 
 CALC_ID = "mechanical/G-7403"
-# table 5.3: (α, λ̄0)
+GROUPS = ("austenitic_duplex", "ferritic")
+# table 5.3 of amendment A2: (α, λ̄0) for austenitic and duplex, then for ferritic steel
 COLUMN = {
-    "cold_formed_open": (0.49, 0.40),
-    "hollow": (0.49, 0.40),
-    "welded_open_major": (0.49, 0.20),
-    "welded_open_minor": (0.76, 0.20),
-    "torsional": (0.34, 0.20),
+    "cold_formed_angle_or_channel": ((0.76, 0.20), (0.76, 0.20)),
+    "cold_formed_lipped_channel": ((0.49, 0.20), (0.49, 0.20)),
+    "cold_formed_rectangular_hollow": ((0.49, 0.30), (0.49, 0.20)),
+    "cold_formed_circular_hollow": ((0.49, 0.20), (0.49, 0.20)),
+    "hot_finished_hollow": ((0.49, 0.20), (0.34, 0.20)),
+    "rolled_or_welded_major": ((0.49, 0.20), (0.49, 0.20)),
+    "rolled_or_welded_minor": ((0.76, 0.20), (0.76, 0.20)),
 }
 # 5.4.3.1: α_LT
 BEAM = {"cold_formed_or_hollow": 0.34, "welded_open_or_other": 0.76}
@@ -24,16 +27,24 @@ EN_1993_1_4 = Source(
     title="EN 1993-1-4, Eurocode 3: Design of steel structures — Part 1-4: Supplementary rules for stainless steels",
     publisher="CEN",
     license_status="method_cited",
-    section="5.4.2.1, 5.4.3.1 and tables 5.1 and 5.3, expressions (5.6) to (5.12) (2006 edition)",
+    section="5.4.2.1, 5.4.3.1 and table 5.1, expressions (5.6) to (5.12) (2006 edition)",
     note="χ = 1/(φ + √(φ² − λ̄²)) ≤ 1, φ = 0.5(1 + α(λ̄ − λ̄0) + λ̄²), λ̄ = √(A·f_y/N_cr) or √(A_eff·f_y/N_cr) "
-    "for class 4. Table 5.3: cold-formed open sections α = 0.49, λ̄0 = 0.40; hollow sections 0.49, 0.40; "
-    "welded open sections 0.49, 0.20 (major axis) and 0.76, 0.20 (minor axis); torsional and "
-    "torsional-flexural buckling 0.34, 0.20. Buckling may be ignored for λ̄ ≤ λ̄0 or N_Ed/N_cr ≤ λ̄0². "
+    "for class 4. Buckling may be ignored for λ̄ ≤ λ̄0 or N_Ed/N_cr ≤ λ̄0². "
     "Lateral-torsional: χ_LT = 1/(φ_LT + √(φ_LT² − λ̄_LT²)) ≤ 1, φ_LT = 0.5(1 + α_LT(λ̄_LT − 0.4) + λ̄_LT²), "
     "λ̄_LT = √(W_y·f_y/M_cr), α_LT = 0.34 for cold-formed and hollow sections, 0.76 for welded open sections "
     "and others without test data; ignored for λ̄_LT ≤ 0.4 or M_Ed/M_cr ≤ 0.16. Recommended γM1 = 1.1. "
     "The curves do not apply to hollow sections annealed after fabrication. Method cited; text not "
     "reproduced. Checked against a public copy of EN 1993-1-4:2006 (PDF pages 14, 20 and 21) on 2026-12-20.",
+)
+SCI_AD_460 = Source(
+    title="SCI Advisory Desk note AD 460: Amendment A2 to EN 1993-1-4 (New Steel Construction, April 2021)",
+    publisher="The Steel Construction Institute",
+    license_status="method_cited",
+    url="https://www.steelconstruction.info/images/1/1f/AD-460.pdf",
+    section="Table 1, which is table 5.3 of EN 1993-1-4:2006+A2:2020",
+    note="Imperfection factors and plateau slendernesses α/λ̄0 of the amendment of February 2021, which replaced the "
+    "curves of 2006 because they were too optimistic for cold-formed hollow and open sections. Torsional and "
+    "torsional-flexural buckling take the values of buckling about the minor axis. Read on 2026-12-27.",
 )
 
 
@@ -53,7 +64,11 @@ def _formula(v, ctx):
         if v["area"] is None or v["critical_force"] is None:
             raise CalcError("missing_input", "Compression needs area and critical_force.",
                             hint="A_eff for class 4 sections; N_cr from the gross section.")  # fmt: skip
-        alpha, lam0 = COLUMN[member]
+        curves = COLUMN[member]
+        if v["steel_group"] is None and curves[0] != curves[1]:
+            raise CalcError("missing_input", "This member has other curves for ferritic steel; enter steel_group.",
+                            hint=f"One of {', '.join(GROUPS)}.")  # fmt: skip
+        alpha, lam0 = curves[1 if v["steel_group"] == "ferritic" else 0]
         squash = v["area"] * fy / 1000.0
         lam = math.sqrt(squash / v["critical_force"])
         phi, chi = reduction(lam, alpha, lam0)
@@ -84,12 +99,12 @@ def _formula(v, ctx):
 register(
     Calculation(
         id=CALC_ID,
-        name="Buckling resistance of stainless steel members (EN 1993-1-4 5.4)",
-        version="1.0.0",
+        name="Buckling resistance of stainless steel members (EN 1993-1-4 with amendment A2)",
+        version="2.0.0",
         summary=(
             "Flexural, torsional and torsional-flexural buckling resistance of a stainless steel compression "
             "member, or lateral-torsional buckling resistance of a stainless beam, with the buckling curves of "
-            "EN 1993-1-4: α and λ̄0 from table 5.3 (plateau 0.4 for cold-formed and hollow sections) and α_LT = "
+            "EN 1993-1-4: α and λ̄0 from table 5.3 as replaced by amendment A2 of 2020, and α_LT = "
             "0.34 or 0.76 with plateau 0.4. Recommended γM1 = 1.1."
         ),
         keywords=(
@@ -101,6 +116,8 @@ register(
             "torsional-flexural buckling",
             "column",
             "table 5.3",
+            "EN 1993-1-4 A2:2020",
+            "ferritic",
             "duplex",
             "austenitic",
             "欧标",
@@ -118,9 +135,19 @@ register(
             ),
             Param(
                 "column_type",
-                "Member type of table 5.3; torsional for torsional and torsional-flexural buckling of any member.",
+                "Member type of table 5.3. Angles and channels without lips have their own curve. For torsional and "
+                "torsional-flexural buckling of rolled or welded sections take rolled_or_welded_minor. Welded "
+                "box sections count as rolled or welded.",
                 kind="choice",
                 choices=tuple(COLUMN),
+                required=False,
+            ),
+            Param(
+                "steel_group",
+                "austenitic_duplex or ferritic. Needed for compression of cold-formed rectangular and of hot-finished "
+                "hollow sections; the other curves are the same for both.",
+                kind="choice",
+                choices=GROUPS,
                 required=False,
             ),
             Param(
@@ -194,9 +221,11 @@ register(
         formulas=(
             "λ̄ = √(A·f_y/N_cr) (A_eff for class 4)   (5.8, 5.9)",
             "φ = 0.5(1 + α(λ̄ − λ̄0) + λ̄²); χ = 1/(φ + √(φ² − λ̄²)) ≤ 1   (5.6, 5.7)",
-            "Table 5.3: cold-formed open, hollow α = 0.49, λ̄0 = 0.40",
-            "Table 5.3: welded open 0.49/0.20 (major axis), 0.76/0.20 (minor axis)",
-            "Table 5.3: torsional and torsional-flexural 0.34/0.20",
+            "Table 5.3 (A2), α/λ̄0: cold-formed angles, channels 0.76/0.2; lipped 0.49/0.2",
+            "Cold-formed RHS 0.49/0.3 (ferritic 0.49/0.2); CHS 0.49/0.2",
+            "Hot-finished RHS and CHS 0.49/0.2 (ferritic 0.34/0.2)",
+            "Rolled and welded: 0.49/0.2 (major axis), 0.76/0.2 (minor axis)",
+            "Torsional, torsional-flexural: values of the minor axis",
             "φ_LT = 0.5(1 + α_LT(λ̄_LT − 0.4) + λ̄_LT²)   (5.11)",
             "λ̄_LT = √(W_y·f_y/M_cr)   (5.12)",
             "χ_LT = 1/(φ_LT + √(φ_LT² − λ̄_LT²)) ≤ 1   (5.10)",
@@ -207,8 +236,10 @@ register(
         limitations=(
             "Not for hollow sections annealed after fabrication (5.4.2.1(2)).",
             "EN 1993-1-1 6.3.2.3 (rolled and equivalent welded sections) does not apply to stainless steel.",
+            "The curves of the 2006 edition before amendment A2 are not offered. They gave higher resistances.",
+            "A new edition, EN 1993-1-4:2025, has been published. It is not covered here.",
         ),
-        sources=(EN_1993_1_4,),
+        sources=(EN_1993_1_4, SCI_AD_460),
         related=("mechanical/G-2204", "mechanical/G-7402", "mechanical/G-7404"),
         formula=_formula,
     )
