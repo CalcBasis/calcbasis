@@ -9,6 +9,14 @@ import { FIGURES } from '../../lib/figures';
 import { GITHUB_REPO } from '../../i18n';
 import { MCP_LIVE, MCP_ENDPOINT } from '../../site.config';
 import { SEO } from '../../lib/seo';
+import Calculator from '../calculators/Calculator.astro';
+import SteamTables from '../calculators/SteamTables.astro';
+import MoodySection from '../calculators/MoodySection.astro';
+import RoughnessTable from '../calculators/RoughnessTable.astro';
+import WaterTable from '../calculators/WaterTable.astro';
+import GearTable from '../calculators/GearTable.astro';
+import pageUpdates from '../../data/page-updates.json';
+import { calculatorFor } from '../../calculators/index.ts';
 import {
   type Calculation, type Param, DOMAINS, groups, domainOf, shortId, generatedFor, groupUrl, calcUrl, byId, editionNotice, oldEdition,
   tex, unit, num, quantity, plainSymbol, isOpen, inGroup, hasPage, metaTitle, metaDescription, rangeText, KIND, LICENSE, CHANGE_KIND, date, linkIds, firstSentence, relatedTo,
@@ -31,7 +39,16 @@ const anyValue = (x: unknown): string[] => {
 };
 const tolerance = (r: { rel_tol?: number; abs_tol?: number; unit?: string }) => (r.rel_tol !== undefined ? `within ${num(r.rel_tol * 100)} %` : r.abs_tol !== undefined ? `within ${num(r.abs_tol)}${r.unit ? ' ' + unit(r.unit) : ''}` : '');
 const outDesc = (k: string) => (calc.outputs ?? []).concat(calc.intermediates ?? []).find((p) => p.name === k)?.description ?? k;
-const fig = FIGURES[calc.id];
+// Pages with a calculator also have sections of their own, with tables or a chart to read values from.
+const calculator = open ? calculatorFor(calc.id) : undefined;
+const extra: { key: string; title: string; Body: typeof SteamTables }[] = calculator ? ({
+  'mechanical/P-123': [{ key: 'tables', title: 'Steam tables', Body: SteamTables }],
+  'mechanical/P-303': [{ key: 'chart', title: 'Moody chart', Body: MoodySection }, { key: 'roughness', title: 'Pipe roughness', Body: RoughnessTable }],
+  'mechanical/P-301': [{ key: 'water', title: 'Water by temperature', Body: WaterTable }],
+  'mechanical/M-4003': [{ key: 'standard-gears', title: 'Standard spur gears', Body: GearTable }],
+} as Record<string, { key: string; title: string; Body: typeof SteamTables }[]>)[calc.id] ?? [] : [];
+// The full Moody chart takes the place of the small one.
+const fig = extra.some((x) => x.key === 'chart') ? undefined : FIGURES[calc.id];
 const changes = calc.changes ?? [];
 const aboutThis = (await notes()).filter((n) => n.data.calcs.includes(calc.id));
 if (fig) {
@@ -90,6 +107,8 @@ const callInputs = !f ? (published[0]?.inputs ?? {}) : Object.fromEntries(
 const call = `calculate(\n  calculation = "${calc.id}",\n  inputs = ${JSON.stringify(callInputs, null, 2).replace(/\n/g, '\n  ')}\n)`;
 
 const sections = [
+  ...(calculator ? [['calculator', 'Calculator']] : []),
+  ...extra.map((x) => [x.key, x.title]),
   ['use', 'When to use it'],
   ...(fig ? [['figure', 'Geometry and symbols']] : []),
   ['formulas', 'Formulas'], ['inputs', 'Inputs'], ['outputs', 'Outputs'], ['scope', 'Scope and limits'],
@@ -98,7 +117,7 @@ const sections = [
   ...(aboutThis.length ? [['notes', 'Notes']] : []),
   ['versions', 'Change history'],
 ];
-const n = (key: string) => String(sections.findIndex((s) => s[0] === key) + 1).padStart(2, '0');
+const n = (key: string) => String(sections.filter((s) => s[0] !== 'calculator').findIndex((s) => s[0] === key) + 1).padStart(2, '0');
 
 // At a glance: a short summary under the lead, built only from what the page already states further down.
 const withUnit = (p: Param) => `${p.name.replace(/_/g, ' ')}${p.kind !== 'choice' && p.kind !== 'table' && p.unit && p.unit !== '1' ? ` (${unit(p.unit)})` : ''}`;
@@ -110,18 +129,20 @@ const exampleTitle = f?.title ?? published[0]?.title;
 const seeAlso = SEO[calc.id]?.seeAlso ?? [];
 const added = changes.filter((ch) => ch.kind === 'added').map((ch) => ch.date).sort()[0];
 
+// The page can be newer than the calculation, e.g. when it gets a calculator.
+const updated = [calc.updated, (pageUpdates as Record<string, string>)[path]].filter(Boolean).sort().at(-1)!;
 const title = metaTitle(calc);
 const description = metaDescription(calc);
 const graph = [
   {
     '@type': 'TechArticle',
     '@id': `${url}#article`,
-    headline: calc.name,
+    headline: SEO[calc.id]?.heading ?? calc.name,
     description,
     url,
     mainEntityOfPage: url,
     ...(added ? { datePublished: added } : {}),
-    dateModified: calc.updated,
+    dateModified: updated,
     inLanguage: 'en',
     author: { '@id': `${site.href}#org` },
     publisher: { '@id': `${site.href}#org` },
@@ -142,7 +163,7 @@ const graph = [
   },
 ];
 ---
-<Base title={title} description={description} path={path} graph={graph} ogType="article" modified={calc.updated}>
+<Base title={title} description={description} path={path} graph={graph} ogType="article" modified={updated}>
   <Crumbs items={[
     { name: 'Calculations', href: '/calculations/' },
     { name: DOMAINS[domain].name, href: `/calculations/${domain}/` },
@@ -155,7 +176,7 @@ const graph = [
     {old && <span class="badge old">{old} · reference only</span>}
     <a class="review" href={`${GITHUB_REPO}/issues/new/choose`}>Checked in the open · report a problem</a>
   </div>
-  <h1 class="calc-title">{calc.name}</h1>
+  <h1 class="calc-title">{SEO[calc.id]?.heading ?? calc.name}</h1>
   {edition && (
     <aside class:list={['edition', { old: !!old }]} aria-label="Edition of the standard">
       <strong>{old ? `${old} of the standard: for reference only` : 'First-generation Eurocode'}</strong>
@@ -163,8 +184,10 @@ const graph = [
       <p class="small">Edition status: {edition.editions.map((e, i) => <>{i > 0 && ', '}<a href={e.source}>{e.cited}</a></>)}. Checked on {date(edition.editions[0].checked)}.</p>
     </aside>
   )}
-  <p class="calc-lead" set:html={linkIds(calc.summary, domain)} />
+  <p class="calc-lead" set:html={linkIds(SEO[calc.id]?.lead ?? calc.summary, domain)} />
   {!open && <p class="closed-note">The method, formulas, limits and sources of this calculation are public and listed here. Its code is closed source, and it runs only on the hosted CalcBasis service.</p>}
+
+  {calculator && <Calculator calc={calc} calculator={calculator} />}
 
   <section class="glance" aria-labelledby="glance-h">
     <h2 id="glance-h" class="glance-h">At a glance</h2>
@@ -182,6 +205,13 @@ const graph = [
 
   <div class="calc-layout">
     <article class="calc-main">
+      {extra.map(({ key, title, Body }) => (
+        <section id={key}>
+          <h2><span class="n">{n(key)}</span>{title}</h2>
+          <Body />
+        </section>
+      ))}
+
       <section id="use">
         <h2><span class="n">{n('use')}</span>When to use it</h2>
         <p class="measure" set:html={linkIds(calc.guidance)} />
@@ -397,7 +427,7 @@ const graph = [
         <p class="measure">From an AI assistant connected to {open ? 'a CalcBasis MCP server' : 'the hosted CalcBasis MCP server'}, with the inputs of the {open ? 'worked example' : 'published case'}:</p>
         <pre class="code">{call}</pre>
         {open
-          ? <p class="small after">There is no interactive calculator on this page. {MCP_LIVE
+          ? <p class="small after">{calculator ? <>The <a href="#calculator">calculator on this page</a> gives the same results. </> : 'There is no interactive calculator on this page. '}{MCP_LIVE
               ? <>Run this calculation from an AI assistant connected to the CalcBasis MCP server (public beta, free, no sign-in): see <a href="/agents/">how to connect an agent</a>. It also runs from the <a href={`${GITHUB_REPO}#readme`}>open-source engine</a>.</>
               : <>The engine runs from source today; see the <a href={`${GITHUB_REPO}#readme`}>repository</a> for how to connect.</>}</p>
           : <p class="small after">{MCP_LIVE

@@ -6,7 +6,7 @@ engine's own. It also parses ERRATA.md and writes short-id redirects: rules in _
 MAX_RULES, and all of them as a list from which short-id-pages.mjs writes small redirect pages.
 
 Run from the repository root:  uv run python site/scripts/export_site_data.py
-Output (not committed):         site/src/data/generated.json, site/public/_redirects
+Output (not committed):         site/src/data/generated.json, site/src/data/calculators.json, site/public/_redirects
 """
 
 from __future__ import annotations
@@ -17,6 +17,7 @@ import sys
 from pathlib import Path
 
 import calcbasis_mechanical  # noqa: F401  (registers the pack)
+import export_calculators
 from calcbasis import api, editions, validation
 from calcbasis.model import Source
 from calcbasis.registry import default_registry
@@ -164,7 +165,11 @@ def main() -> int:
     )
     rules = [f"{source} {target} 301" for source, target in redirects[:MAX_RULES]]
     (SITE / "public" / "_redirects").write_text("\n".join(rules) + "\n", encoding="utf-8")
-    print(f"site data: {len(out)} calculations, {len(rules)} redirect rules, {len(redirects)} redirect pages")
+    compared = export_calculators.write(SITE, catalog, by_calc)
+    print(
+        f"site data: {len(out)} calculations, {len(rules)} redirect rules, {len(redirects)} redirect pages, "
+        f"{compared} cases for the page calculators"
+    )
     return 0
 
 

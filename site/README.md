@@ -2,7 +2,7 @@
 
 The CalcBasis website: a static [Astro](https://astro.build) site served from Cloudflare Workers static assets.
 
-People read this site; agents use CalcBasis through MCP. There is no calculator UI here.
+People read this site; agents use CalcBasis through MCP. A few calculation pages have a calculator (see below).
 
 ## Develop
 
@@ -32,11 +32,17 @@ Each calculation page also answers at its short id, for example `/calculations/m
 
 After a deploy, `scripts/indexnow.mjs` sends the added, updated and removed pages to [IndexNow](https://www.indexnow.org), which passes them to Bing, Yandex and other engines, but not Google. It compares the sitemap from before the deploy with the new one. `public/<key>.txt` proves that the site is ours; the key is public by design. To change it, rename the file, edit its content and `KEY` in the script. A failure shows a warning on the run and does not fail the deploy.
 
+## Calculators on calculation pages
+
+`src/calculators/` holds small TypeScript copies of a few open calculations. They run in the browser, so they need no server and no exception in the Content-Security-Policy. `scripts/export_calculators.py` runs the engine on a grid of inputs and on the verification cases, and `scripts/check-calculators.mjs` compares the copy with it: results, warnings, refusals, limits and unit conversions. A difference, or a new version of the calculation, fails the build.
+
+To add one: write `src/calculators/<name>.ts` and list it in `index.ts`, add its cases to `CASES` in `export_calculators.py`, its text to `calculators` in `src/i18n/en.ts`, and its page to `src/data/page-updates.json`. That file holds the dates of changes to a page that are no change to the calculation; they count for `lastmod`.
+
 ## Page size and dates
 
 Googlebot reads only the first 2 MB of an HTML page. `/calculations/` and `/calculations/mechanical/` therefore list areas and groups, the group pages list the calculations, and the changelog has a page per day. `scripts/check-site.mjs` fails the build when a page is over 1.5 MB.
 
-`lastmod` in the sitemap comes from the change history in `catalog.json`: a calculation page has the date of its newest entry, a group page the newest date in the group.
+`lastmod` in the sitemap comes from the change history in `catalog.json`: a calculation page has the date of its newest entry (or of `src/data/page-updates.json`), a group page the newest date in the group.
 
 ## Content rules
 

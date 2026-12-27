@@ -96,6 +96,17 @@ export default {
       ] },
     ],
   },
+  calculators: {
+    title: 'Calculate in the browser',
+    lead: 'These pages have a calculator you can use right away, with no agent and no sign-in. Each one is compared with the engine every time this site is built.',
+    /** By calculation id; the links and the order come from src/calculators. */
+    items: {
+      'mechanical/P-123': { title: 'Steam tables', text: 'Saturated, wet and superheated steam, in metric and US units.' },
+      'mechanical/P-303': { title: 'Moody chart and friction factor', text: 'Darcy friction factor from Reynolds number and pipe roughness.' },
+      'mechanical/M-4003': { title: 'Gear calculator', text: 'Diameters and tooth size of spur and helical gears.' },
+      'mechanical/P-301': { title: 'Reynolds number calculator', text: 'Laminar or turbulent flow from velocity, diameter and viscosity.' },
+    } as Record<string, { title: string; text: string }>,
+  },
   report: {
     title: 'Help us find the mistakes',
     lead: 'CalcBasis gets better every time someone tries to break it. Check a result against your textbook, your spreadsheet or a job you have already done. If something does not match, tell us. You do not have to be sure.',
@@ -116,11 +127,11 @@ export default {
   use: {
     title: 'Built for agents, read by engineers',
     body: [
-      'You use CalcBasis through MCP, from the AI agent you already work with. There is no calculator to click through here. This site is where people read what each method does, where it applies, and where it comes from.',
+      'You use CalcBasis through MCP, from the AI agent you already work with. This site is where people read what each method does, where it applies, and where it comes from. A few common calculations also have a calculator on their page.',
       'A hosted MCP endpoint is planned. It is not live yet.',
     ],
     bodyLive: [
-      'You use CalcBasis through MCP, from the AI agent you already work with. There is no calculator to click through here. This site is where people read what each method does, where it applies, and where it comes from.',
+      'You use CalcBasis through MCP, from the AI agent you already work with. This site is where people read what each method does, where it applies, and where it comes from. A few common calculations also have a calculator on their page.',
       'The hosted MCP endpoint is in public beta: free, with no sign-in and a daily allowance per network address.',
     ],
     connect: 'How to connect an agent',

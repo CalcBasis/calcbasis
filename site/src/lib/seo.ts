@@ -5,17 +5,40 @@
  *
  * title: the whole <title>, used as written (add " | CalcBasis" here when it fits).
  * description: the meta description, also used for og:description, twitter:description and the TechArticle.
+ * heading, lead: the page's h1 and first paragraph, where the catalog's name and summary do not say what the page offers.
  * seeAlso: links shown in the "At a glance" block of the page.
  */
-export interface SeoOverride { title?: string; description?: string; seeAlso?: { href: string; text: string }[] }
+export interface SeoOverride { title?: string; description?: string; heading?: string; lead?: string; seeAlso?: { href: string; text: string }[] }
 
 const FILLET_NOTE = { href: '/notes/one-fillet-weld-three-design-codes/', text: 'One fillet weld, three design codes' };
 const BARLOW = { href: '/calculations/mechanical/p-208-barlow-formula/', text: "Barlow's formula for hoop stress and burst pressure" };
 
 export const SEO: Record<string, SeoOverride> = {
   'mechanical/P-123': {
-    title: 'Steam table: water and steam properties (IAPWS-IF97)',
-    description: 'Steam table values from IAPWS-IF97: enthalpy, density, entropy and heat capacity of water and superheated steam, plus saturated and wet steam properties.',
+    title: 'Steam table and calculator: saturated and superheated steam',
+    description: 'Steam tables by temperature and pressure in metric and US units, with a calculator for saturated, wet and superheated steam (IAPWS-IF97).',
+    heading: 'Steam tables and steam property calculator (IAPWS-IF97)',
+    lead: 'Look up saturated and superheated steam in the tables below, or enter a pressure, a temperature or both to get enthalpy, specific volume, density, entropy and saturation values. All values come from the IAPWS-IF97 industrial formulation, in metric or US units.',
+  },
+  'mechanical/P-303': {
+    title: 'Moody chart and friction factor calculator | CalcBasis',
+    description: 'Read the Moody chart or calculate the Darcy friction factor from Reynolds number and relative roughness: Colebrook, Churchill, Swamee-Jain, Haaland, Serghides.',
+    heading: 'Moody chart and Darcy friction factor calculator',
+    lead: 'Enter the Reynolds number and the relative roughness of the pipe to get the Darcy friction factor, and see the point on the Moody chart below. Laminar flow uses 64/Re. Turbulent flow uses the Colebrook equation or one of four explicit formulas. The Fanning factor, a quarter of the Darcy factor, is shown as well.',
+    seeAlso: [{ href: '/calculations/mechanical/p-301-reynolds-number/', text: 'Reynolds number calculator' }],
+  },
+  'mechanical/P-301': {
+    title: 'Reynolds number calculator for pipe flow | CalcBasis',
+    description: 'Calculate the Reynolds number from velocity, pipe diameter and viscosity, in metric or US units, and see whether the flow is laminar, critical or turbulent.',
+    heading: 'Reynolds number calculator for pipe flow',
+    lead: 'Enter the velocity, the inside diameter and the viscosity to get the Reynolds number and the flow regime: laminar below 2000, turbulent above 4000, and uncertain in the critical zone between them.',
+    seeAlso: [{ href: '/calculations/mechanical/p-303-friction-factor/', text: 'Moody chart and friction factor calculator' }],
+  },
+  'mechanical/M-4003': {
+    title: 'Gear calculator: spur and helical gear dimensions | CalcBasis',
+    description: 'Calculate pitch, outside, root and base diameter, tooth depth and tooth thickness of a spur or helical gear from module and number of teeth, with undercut check.',
+    heading: 'Gear calculator: spur and helical gear dimensions',
+    lead: 'Enter the module and the number of teeth to get the pitch, outside, root and base diameter of an external gear, its tooth depth and its tooth thickness. Helix angle and profile shift are optional. The calculator warns when the teeth are undercut or too thin at the tip.',
   },
   'mechanical/W-23': {
     title: 'IIW fatigue class (FAT) of welded details | CalcBasis',

@@ -13,6 +13,9 @@ for (const c of catalog.calculations) {
   latest(`/calculations/${c.id.split('/')[0]}/${c.group}/`, c.updated);
   for (const page of ['/', '/calculations/', `/calculations/${c.id.split('/')[0]}/`]) latest(page, c.updated);
 }
+// Changes to a calculation page itself (a calculator, new tables) that are no change to the calculation.
+const pageUpdates = JSON.parse(readFileSync(new URL('./src/data/page-updates.json', import.meta.url), 'utf8'));
+for (const [path, date] of Object.entries(pageUpdates)) latest(path, date);
 
 // lastmod for notes comes from their front matter (updatedDate, else pubDate).
 const notesDir = new URL('./src/content/notes/', import.meta.url);

@@ -1,0 +1,14 @@
+---
+// Absolute roughness of new pipe, from the engine (mechanical/P-106).
+import { tables, digits } from '../../lib/calculator-data';
+import { byId, calcUrl } from '../../lib/catalog';
+const name = (m: string) => { const t = m.replace(/_/g, ' '); return t.charAt(0).toUpperCase() + t.slice(1); };
+const range = (r: { low: number; high: number }, k: number) => (r.low === r.high ? digits(r.low * k, 2) : `${digits(r.low * k, 2)} to ${digits(r.high * k, 2)}`);
+---
+<p class="measure">Values for new, clean commercial pipe, from <a href={calcUrl(byId('mechanical/P-106')!)}>pipe wall roughness by material</a>, which also gives the source. Corrosion and scale raise the roughness in service, often several-fold.</p>
+<div class="scroll after">
+  <table class="t">
+    <thead><tr><th scope="col">Material</th><th scope="col">Roughness, mm</th><th scope="col">Roughness, in</th></tr></thead>
+    <tbody>{tables.roughness.map((r) => <tr><th scope="row">{name(r.material)}</th><td>{range(r, 1)}</td><td>{range(r, 1 / 25.4)}</td></tr>)}</tbody>
+  </table>
+</div>

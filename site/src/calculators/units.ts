@@ -1,0 +1,54 @@
+// Units of the on-page calculators, by the engine's own unit names. The first unit of a quantity is the engine's unit
+// for it. check-calculators.mjs compares every conversion with the engine.
+type Scale = { label: string; factor: number; offset?: number };
+
+const LB = 0.45359237; // kg
+const INCH = 25.4; // mm
+const PSI = (LB * 9.80665) / 0.0254 ** 2 / 1000; // kPa
+const BTU = 1.055056; // kJ
+
+/** value in the engine's unit = value · factor + offset */
+export const UNITS = {
+  pressure: { kPa: { label: 'kPa', factor: 1 }, bar: { label: 'bar', factor: 100 }, MPa: { label: 'MPa', factor: 1000 }, psi: { label: 'psi', factor: PSI }, atm: { label: 'atm', factor: 101.325 } },
+  temperature: { degC: { label: '°C', factor: 1 }, degF: { label: '°F', factor: 5 / 9, offset: -160 / 9 }, K: { label: 'K', factor: 1, offset: -273.15 } },
+  temperature_difference: { K: { label: 'K', factor: 1 }, delta_degF: { label: '°F', factor: 5 / 9 } },
+  specific_volume: { 'm**3/kg': { label: 'm³/kg', factor: 1 }, 'ft**3/lb': { label: 'ft³/lb', factor: 0.3048 ** 3 / LB } },
+  density: { 'kg/m**3': { label: 'kg/m³', factor: 1 }, 'lb/ft**3': { label: 'lb/ft³', factor: LB / 0.3048 ** 3 } },
+  enthalpy: { 'kJ/kg': { label: 'kJ/kg', factor: 1 }, 'Btu/lb': { label: 'Btu/lb', factor: BTU / LB } },
+  entropy: { 'kJ/(kg*K)': { label: 'kJ/(kg·K)', factor: 1 }, 'Btu/(lb*delta_degF)': { label: 'Btu/(lb·°F)', factor: (BTU / LB) * 1.8 } },
+  velocity: { 'm/s': { label: 'm/s', factor: 1 }, 'ft/s': { label: 'ft/s', factor: 0.3048 } },
+  length: { mm: { label: 'mm', factor: 1 }, inch: { label: 'in', factor: INCH }, m: { label: 'm', factor: 1000 }, ft: { label: 'ft', factor: 304.8 } },
+  dynamic_viscosity: { 'mPa*s': { label: 'mPa·s (cP)', factor: 1 }, 'Pa*s': { label: 'Pa·s', factor: 1000 }, 'lb/(ft*s)': { label: 'lb/(ft·s)', factor: (LB / 0.3048) * 1000 } },
+  kinematic_viscosity: { 'mm**2/s': { label: 'mm²/s (cSt)', factor: 1 }, 'm**2/s': { label: 'm²/s', factor: 1e6 }, 'ft**2/s': { label: 'ft²/s', factor: 304.8 ** 2 } },
+  angle: { deg: { label: '°', factor: 1 } },
+} satisfies Record<string, Record<string, Scale>>;
+
+export type Quantity = keyof typeof UNITS;
+
+const scale = (quantity: Quantity, unit: string): Scale => {
+  const s = (UNITS[quantity] as Record<string, Scale>)[unit];
+  if (!s) throw new Error(`no unit ${unit} for ${quantity}`);
+  return s;
+};
+export const toEngine = (value: number, quantity: Quantity, unit: string): number => value * scale(quantity, unit).factor + (scale(quantity, unit).offset ?? 0);
+export const fromEngine = (value: number, quantity: Quantity, unit: string): number => (value - (scale(quantity, unit).offset ?? 0)) / scale(quantity, unit).factor;
+export const unitLabel = (quantity: Quantity, unit: string): string => scale(quantity, unit).label;
+
+/** A number rounded to a count of significant digits, without zeros at the end; thousands separators from 10,000 up. */
+export function format(value: number, digits: number): string {
+  if (value === 0) return '0';
+  const rounded = Number(value.toPrecision(digits));
+  const size = Math.abs(rounded);
+  if (size >= 1e10 || size < 1e-6) return String(rounded.toExponential()).replace('e+', 'e').replace(/e(-?\d+)/, ' × 10^$1').replace(/-/g, '−');
+  const decimals = Math.max(0, digits - 1 - Math.floor(Math.log10(size)));
+  const text = String(Number(rounded.toFixed(Math.min(decimals, 12))));
+  return (size >= 1e4 ? Number(text).toLocaleString('en-US', { maximumFractionDigits: decimals }) : text).replace('-', '−');
+}
+
+/** Reads what a person typed: 1200, 1,200, 1.2e3. Returns null for an empty field and NaN for anything else. */
+export function readNumber(text: string): number | null {
+  const t = text.trim().replace('−', '-');
+  if (!t) return null;
+  if (/^[-+]?\d{1,3}(,\d{3})+(\.\d*)?$/.test(t)) return Number(t.replace(/,/g, ''));
+  return /^[-+]?(\d+\.?\d*|\.\d+)(e[-+]?\d+)?$/i.test(t) ? Number(t) : NaN;
+}

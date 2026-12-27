@@ -1,0 +1,51 @@
+---
+// Steam tables from engine results (mechanical/P-123).
+import { tables, fixed, digits } from '../../lib/calculator-data';
+const { by_temperature, by_pressure, by_psi, superheated } = tables.steam;
+type Row = Record<string, number>;
+const cells = (r: Row) => [
+  digits(r.liquid_specific_volume, 5), digits(r.vapour_specific_volume, 5),
+  fixed(r.liquid_enthalpy, 1), fixed(r.evaporation_enthalpy, 1), fixed(r.vapour_enthalpy, 1),
+  fixed(r.liquid_entropy, 4), fixed(r.vapour_entropy, 4),
+];
+const list = [
+  { id: 'steam-by-temperature', title: 'Saturated steam table by temperature (metric)', open: true, first: ['T', '°C'], second: ['p', 'kPa abs'], units: ['m³/kg', 'kJ/kg', 'kJ/(kg·K)'], rows: by_temperature.map((r) => [String(r.t), digits(r.saturation_pressure, 5), ...cells(r)]) },
+  { id: 'steam-by-pressure', title: 'Saturated steam table by pressure (metric)', open: true, first: ['p', 'kPa abs'], second: ['T', '°C'], units: ['m³/kg', 'kJ/kg', 'kJ/(kg·K)'], rows: by_pressure.map((r) => [String(r.p), fixed(r.saturation_temperature, 2), ...cells(r)]) },
+  { id: 'steam-by-psia', title: 'Saturated steam table by pressure (US units)', open: true, first: ['p', 'psia'], second: ['T', '°F'], units: ['ft³/lb', 'Btu/lb', 'Btu/(lb·°F)'], rows: by_psi.map((r) => [String(r.p), fixed(r.saturation_temperature, 2), ...cells(r)]) },
+];
+---
+<p class="measure">Every value below is computed by the engine when this page is built. Pressures are absolute. The subscript f stands for saturated liquid, g for saturated vapour, and h<sub>fg</sub> is the latent heat of evaporation. The tables stop at 350 °C; between there and the critical point this calculation has no values.</p>
+<p class="measure after">Jump to: {list.map((t, i) => <>{i > 0 && ' · '}<a href={`#${t.id}`}>{t.title.replace('Saturated steam table ', '').replace(/^b/, 'B')}</a></>)} · <a href="#superheated-steam">Superheated steam</a></p>
+{list.map((t) => (
+  <h3 class="h-mini" id={t.id}>{t.title}</h3>
+  <div class="scroll tall" tabindex="0" role="region" aria-labelledby={t.id}>
+    <table class="t num">
+      <thead>
+        <tr><th scope="col">{t.first[0]}<span>{t.first[1]}</span></th><th scope="col">{t.second[0]}<span>{t.second[1]}</span></th><th scope="col">v<sub>f</sub><span>{t.units[0]}</span></th><th scope="col">v<sub>g</sub><span>{t.units[0]}</span></th><th scope="col">h<sub>f</sub><span>{t.units[1]}</span></th><th scope="col">h<sub>fg</sub><span>{t.units[1]}</span></th><th scope="col">h<sub>g</sub><span>{t.units[1]}</span></th><th scope="col">s<sub>f</sub><span>{t.units[2]}</span></th><th scope="col">s<sub>g</sub><span>{t.units[2]}</span></th></tr>
+      </thead>
+      <tbody>{t.rows.map((r) => <tr>{r.map((c, i) => (i ? <td>{c}</td> : <th scope="row">{c}</th>))}</tr>)}</tbody>
+    </table>
+  </div>
+))}
+<h3 class="h-mini" id="superheated-steam">Superheated steam table (metric)</h3>
+<p class="measure">Specific volume v, enthalpy h and entropy s at each absolute pressure. For other states, or US units, use the <a href="#calculator">calculator</a>.</p>
+<div class="folds">
+  {superheated.map((s) => (
+    <details>
+      <summary>{s.pressure} kPa <span class="small">saturated at {fixed(s.saturated.saturation_temperature, 2)} °C</span></summary>
+      <div class="scroll">
+        <table class="t num">
+          <thead><tr><th scope="col">T<span>°C</span></th><th scope="col">v<span>m³/kg</span></th><th scope="col">h<span>kJ/kg</span></th><th scope="col">s<span>kJ/(kg·K)</span></th></tr></thead>
+          <tbody>{s.rows.map((r) => <tr><th scope="row">{r.t}</th><td>{digits(r.specific_volume, 5)}</td><td>{fixed(r.enthalpy, 1)}</td><td>{fixed(r.entropy, 4)}</td></tr>)}</tbody>
+        </table>
+      </div>
+    </details>
+  ))}
+</div>
+<h3 class="h-mini">Common mistakes</h3>
+<ul class="list">
+  <li>Using gauge pressure. A gauge that reads 900 kPa at sea level means about 1001 kPa absolute.</li>
+  <li>Reading the latent heat h<sub>fg</sub> where the total enthalpy h<sub>g</sub> is needed. A heat balance that returns condensate at saturation uses h<sub>fg</sub>.</li>
+  <li>Treating wet steam as dry. At a dryness fraction x, the enthalpy is h<sub>f</sub> + x·h<sub>fg</sub>.</li>
+  <li>Mixing tables with different zero points. Here the internal energy and entropy of the liquid are zero at the triple point.</li>
+</ul>

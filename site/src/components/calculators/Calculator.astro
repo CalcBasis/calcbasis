@@ -1,0 +1,74 @@
+---
+// The calculator of a calculation page. It is filled with its start values and their results at build time, so the
+// page reads the same without JavaScript; src/scripts/calculator.ts computes in the browser as the inputs change.
+import Label from './Label.astro';
+import type { Calculation } from '../../lib/catalog';
+import { calculate, type Calculator, type Field, type Values } from '../../calculators/types.ts';
+import { limitsOf } from '../../calculators/limits.ts';
+import { toEngine, unitLabel } from '../../calculators/units.ts';
+import { show } from '../../calculators/view.ts';
+import data from '../../data/calculators.json';
+
+interface Props { calc: Calculation; calculator: Calculator }
+const { calc, calculator } = Astro.props;
+const limits = limitsOf(calculator, calc.inputs ?? []);
+const optional = new Set((calculator.modes ?? []).flatMap((m) => m.fields));
+const first = calculator.modes?.[0];
+const off = (f: Field) => optional.has(f.name) && !first?.fields.includes(f.name);
+const start: Values = Object.fromEntries(calculator.fields.filter((f) => !off(f)).map((f) => [f.name, f.choices ? f.choices[0][0] : f.quantity ? toEngine(Number(f.start), f.quantity, f.units![0]) : Number(f.start)]));
+const outcome = calculate(calculator, limits, start);
+const both = calculator.results.some((r) => r.us !== r.metric);
+const compared = (data as unknown as { checks: Record<string, { cases: unknown[] }> }).checks[calc.id].cases.length;
+const groups = [calculator.fields.filter((f) => !f.more), calculator.fields.filter((f) => f.more)];
+---
+<section class="tool" id="calculator" aria-labelledby="calculator-h">
+  <form data-calculator={calc.id} data-limits={JSON.stringify(limits)} novalidate>
+    <div class="tool-head"><h2 id="calculator-h">{calculator.title}</h2><span>{calc.id.split('/')[1]} v{calc.version}</span></div>
+    <div class="tool-body">
+      <div class="tool-in">
+        {calculator.modes && (
+          <label class="tool-field"><span>What you know</span>
+            <select name="mode">{calculator.modes.map((m) => <option value={m.key} data-fields={m.fields.join(' ')}>{m.label}</option>)}</select>
+          </label>
+        )}
+        {groups.map((fields, i) => {
+          const list = fields.map((f) => (
+            <div class="tool-field" data-field={f.name} data-optional={optional.has(f.name) ? '' : undefined} hidden={off(f)}>
+              <label for={`c-${f.name}`}>{f.label}</label>
+              <div class="tool-entry">
+                {f.choices
+                  ? <select id={`c-${f.name}`} name={f.name}>{f.choices.map(([v, text]) => <option value={v}>{text}</option>)}</select>
+                  : <input id={`c-${f.name}`} name={f.name} type="text" inputmode={f.sign ? 'text' : 'decimal'} autocomplete="off" spellcheck="false" value={f.start} aria-describedby={f.help ? `c-${f.name}-help` : undefined} />}
+                {f.units && (f.units.length > 1
+                  ? <select name={`${f.name}_unit`} aria-label={`Unit of ${f.label}`}>{f.units.map((u) => <option value={u}>{unitLabel(f.quantity!, u)}</option>)}</select>
+                  : <span class="tool-unit">{unitLabel(f.quantity!, f.units[0])}</span>)}
+              </div>
+              {f.help && <p class="small" id={`c-${f.name}-help`}>{f.help}</p>}
+            </div>
+          ));
+          return i === 0 ? list : fields.length > 0 && <details class="tool-more"><summary>More inputs</summary>{list}</details>;
+        })}
+      </div>
+      <div class="tool-out">
+        {both && (
+          <fieldset class="tool-system"><legend>Results in</legend>
+            <label><input type="radio" name="system" value="metric" checked /> Metric</label>
+            <label><input type="radio" name="system" value="us" /> US units</label>
+          </fieldset>
+        )}
+        <div role="status" aria-live="polite" aria-atomic="false">
+          <p class="tool-error" data-error hidden></p>
+          <dl data-results>
+            {calculator.results.map((r) => { const text = show(calculator, r, outcome, 'metric'); return <div data-result={r.name} class:list={{ main: r.main }} hidden={text === null}><dt><Label text={r.label} /></dt><dd>{text}</dd></div>; })}
+          </dl>
+          <ul class="tool-warnings" data-warnings hidden={outcome.warnings.length === 0}>{outcome.warnings.map((w) => <li>{w.message}</li>)}</ul>
+        </div>
+      </div>
+    </div>
+    <noscript><p class="tool-note">The calculator needs JavaScript. The results shown are for the values above.</p></noscript>
+    <p class="tool-note">It runs in your browser: what you enter is not sent anywhere. Each time this site is built, the calculator is compared with the engine on {compared} cases. Results are for reference only and must be reviewed by a qualified engineer.</p>
+  </form>
+</section>
+<script>
+  import '../../scripts/calculator';
+</script>
