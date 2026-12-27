@@ -1,0 +1,89 @@
+---
+import { render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import Crumbs from '../../components/calc/Crumbs.astro';
+import { comparisons, compareUrl, given, mainTable, markdown, type Comparison } from '../../lib/compare';
+import { iso, longDate, AUTHOR } from '../../lib/notes';
+import { byId, calcUrl, shortId, firstSentence, editionNotice, engineVersion } from '../../lib/catalog';
+import { GITHUB_REPO } from '../../i18n';
+import { ogFor } from '../../lib/og-cards';
+
+export async function getStaticPaths() {
+  return (await comparisons()).map((c) => ({ params: { id: c.id }, props: { c } }));
+}
+interface Props { c: Comparison }
+const { c } = Astro.props;
+const { Content } = await render(c);
+const d = c.data;
+const site = Astro.site!;
+const path = compareUrl(c);
+const url = new URL(path, site).href;
+const published = iso(d.pubDate);
+const date = d.updatedDate ?? d.pubDate;
+const modified = iso(date);
+const calcs = d.calcs.map((id) => byId(id)!);
+const notices = [...new Set(calcs.map((x) => editionNotice(x)?.message).filter(Boolean))];
+const table = mainTable(c);
+const cite = `CalcBasis, "${d.title}", ${longDate(date)}, engine ${engineVersion}. ${url}`;
+const csvPath = `/compare/${c.id}.csv`;
+const graph = [
+  {
+    '@type': 'TechArticle', '@id': `${url}#article`, headline: d.title, description: d.description, url, mainEntityOfPage: url,
+    datePublished: published, dateModified: modified, image: [new URL((await ogFor(path))!.url, site).href],
+    author: { '@type': 'Person', name: AUTHOR.name, url: new URL(AUTHOR.path, site).href },
+    publisher: { '@id': `${site.href}#org` },
+  },
+  {
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Code comparisons', item: new URL('/compare/', site).href },
+      { '@type': 'ListItem', position: 2, name: d.title, item: url },
+    ],
+  },
+];
+---
+<Base title={`${d.title} | CalcBasis`} description={d.description} path={path} graph={graph} ogType="article" published={published} modified={modified}>
+  <Crumbs items={[{ name: 'Code comparisons', href: '/compare/' }, { name: d.title }]} />
+  <article class="note">
+    <h1 class="calc-title">{d.title}</h1>
+    <p class="calc-lead">{d.description}</p>
+    <p class="note-meta">Computed with engine {engineVersion} · <time datetime={modified}>{longDate(date)}</time></p>
+    <div class="note-body">
+      <h2 id="inputs">The same inputs for every code</h2>
+      <dl class="given">
+        {given(c).map((g) => <div><dt>{g.label}{g.note && <span class="small block">{g.note}</span>}</dt><dd>{g.value}</dd></div>)}
+      </dl>
+      <h2 id="results">Results side by side</h2>
+      <table class="compare-table">
+        <thead><tr><td></td>{table.head.slice(1).map((x) => <th scope="col">{x}</th>)}</tr></thead>
+        <tbody>{table.rows.map(([label, ...cells]) => <tr class:list={{ main: label === d.shareRow }}><th scope="row">{label}</th>{cells.map((x) => <td>{x}</td>)}</tr>)}</tbody>
+      </table>
+      {notices.map((m) => <p class="closed-note">{m}</p>)}
+      <Content />
+    </div>
+
+    <section class="note-calcs" aria-labelledby="cite">
+      <h2 id="cite">Cite this page or copy the table</h2>
+      <p class="copy-row"><button type="button" class="btn" data-copy="cite-md" hidden>Copy table as Markdown</button><button type="button" class="btn" data-copy="cite-text" hidden>Copy citation</button><a class="btn" href={csvPath} download>Download CSV</a></p>
+      <p class="cite-text" id="cite-text">{cite}</p>
+      <details><summary>Table as Markdown</summary><pre id="cite-md" tabindex="0">{`${markdown(table)}\n\nSource: ${cite}`}</pre></details>
+    </section>
+
+    <section class="note-calcs" aria-labelledby="calcs">
+      <h2 id="calcs">Calculations used on this page</h2>
+      <ul class="related">
+        {calcs.map((x) => (
+          <li>
+            <span class="mono small">{shortId(x)}</span>
+            <span>{calcUrl(x) ? <a href={calcUrl(x)}>{x.name}</a> : x.name}<span class="small block">{firstSentence(x.summary)}</span></span>
+          </li>
+        ))}
+      </ul>
+      <p class="measure soft after">All inputs are in <a href={`${GITHUB_REPO}/blob/main/site/src/content/compare/${c.id}.runs.json`}>{`${c.id}.runs.json`}</a>. Results are for reference only and must be reviewed by a qualified engineer. Found an error? <a href={`${GITHUB_REPO}/issues/new/choose`}>Report it on GitHub</a>.</p>
+    </section>
+    <nav class="pager" aria-label="More comparisons"><a class="all" href="/compare/">All code comparisons</a></nav>
+  </article>
+</Base>
+<script>
+  import '../../scripts/copy';
+</script>

@@ -4,6 +4,7 @@ import Base from '../../layouts/Base.astro';
 import Crumbs from './Crumbs.astro';
 import ChangeRefs from './ChangeRefs.astro';
 import { notes, noteUrl, longDate } from '../../lib/notes';
+import { comparisons, compareUrl } from '../../lib/compare';
 import Figure from '../figures/Figure.astro';
 import { FIGURES } from '../../lib/figures';
 import { GITHUB_REPO } from '../../i18n';
@@ -70,7 +71,10 @@ const extra: { key: string; title: string; Body: typeof SteamTables }[] = calcul
 // The full Moody chart takes the place of the small one.
 const fig = extra.some((x) => x.key === 'chart') ? undefined : FIGURES[calc.id];
 const changes = calc.changes ?? [];
-const aboutThis = (await notes()).filter((n) => n.data.calcs.includes(calc.id));
+const aboutThis = [
+  ...(await comparisons()).map((n) => ({ url: compareUrl(n), data: n.data })),
+  ...(await notes()).map((n) => ({ url: noteUrl(n), data: n.data })),
+].filter((n) => n.data.calcs.includes(calc.id));
 if (fig) {
   // A figure may only carry symbols that this calculation defines. A column J_i of a table may show as J_1, J_2, ...
   const known = new Set([...(calc.inputs ?? []), ...(calc.outputs ?? [])].flatMap((p) => [p, ...(p.row_fields ?? [])]).map((p) => plainSymbol(p.symbol_latex)).filter(Boolean));
@@ -478,7 +482,7 @@ const graph = [
             {aboutThis.map((x) => (
               <li>
                 <span class="mono small nowrap">{longDate(x.data.pubDate)}</span>
-                <span><a href={noteUrl(x)}>{x.data.title}</a><span class="small block">{x.data.description}</span></span>
+                <span><a href={x.url}>{x.data.title}</a><span class="small block">{x.data.description}</span></span>
               </li>
             ))}
           </ul>

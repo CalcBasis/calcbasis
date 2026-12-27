@@ -17,12 +17,14 @@ for (const c of catalog.calculations) {
 const pageUpdates = JSON.parse(readFileSync(new URL('./src/data/page-updates.json', import.meta.url), 'utf8'));
 for (const [path, date] of Object.entries(pageUpdates)) latest(path, date);
 
-// lastmod for notes comes from their front matter (updatedDate, else pubDate).
-const notesDir = new URL('./src/content/notes/', import.meta.url);
-for (const f of readdirSync(notesDir).filter((n) => n.endsWith('.mdx'))) {
-  const fm = readFileSync(new URL(f, notesDir), 'utf8').split('---')[1] ?? '';
-  const d = /^updatedDate:\s*(\S+)/m.exec(fm)?.[1] ?? /^pubDate:\s*(\S+)/m.exec(fm)?.[1];
-  if (d) updated.set(`/notes/${f.replace(/\.mdx$/, '')}/`, new Date(d).toISOString());
+// lastmod for notes and comparisons comes from their front matter (updatedDate, else pubDate).
+for (const section of ['notes', 'compare']) {
+  const dir = new URL(`./src/content/${section}/`, import.meta.url);
+  for (const f of readdirSync(dir).filter((n) => n.endsWith('.mdx'))) {
+    const fm = readFileSync(new URL(f, dir), 'utf8').split('---')[1] ?? '';
+    const d = /^updatedDate:\s*(\S+)/m.exec(fm)?.[1] ?? /^pubDate:\s*(\S+)/m.exec(fm)?.[1];
+    if (d) updated.set(`/${section}/${f.replace(/\.mdx$/, '')}/`, new Date(d).toISOString());
+  }
 }
 // lastmod for the changelog: its newest change; for a month or a day page, the newest of that month or day.
 const changes = catalog.calculations.flatMap((c) => c.changes ?? []);
@@ -30,7 +32,8 @@ for (const { date } of [...changes, ...(catalog.engine_changes ?? [])]) {
   for (const page of ['/changelog/', `/changelog/${date.slice(0, 7)}/`, `/changelog/${date}/`]) latest(page, date);
 }
 for (const c of changes) if (c.kind === 'correction') latest('/errata/', c.date);
-const newestNote = [...updated].filter(([k]) => k.startsWith('/notes/')).map(([, v]) => v).sort().at(-1);
+const newestIn = (section) => [...updated].filter(([k]) => k.startsWith(section)).map(([, v]) => v).sort().at(-1);
+const newest = { '/notes/': newestIn('/notes/'), '/compare/': newestIn('/compare/') };
 
 // Locales live in src/i18n/. English is served at the root; add a locale
 // here and in src/i18n/index.ts to publish it under /<locale>/.
@@ -42,6 +45,8 @@ export default defineConfig({
     locales: ['en'],
     routing: { prefixDefaultLocale: false },
   },
+  // Scripts are always files: the Content-Security-Policy in public/_headers refuses inline ones.
+  vite: { build: { assetsInlineLimit: (file) => (/\.[jt]s$/.test(file) ? false : undefined) } },
   integrations: [
     mdx(),
     sitemap({
@@ -49,7 +54,7 @@ export default defineConfig({
       filter: (page) => !page.endsWith('/404/'),
       serialize(item) {
         const path = new URL(item.url).pathname;
-        const lastmod = (path === '/notes/' ? newestNote : undefined) ?? updated.get(path);
+        const lastmod = newest[path] ?? updated.get(path);
         return lastmod ? { ...item, lastmod } : item;
       },
     }),

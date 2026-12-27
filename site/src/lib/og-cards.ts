@@ -7,6 +7,7 @@ import {
 } from './catalog';
 import { months, monthUrl, monthName, monthCount, changeDates, dayUrl, day } from './changelog';
 import { notes, noteUrl, noteRuns, longDate } from './notes';
+import { comparisons, compareUrl, shareBars } from './compare';
 import { cardVersion, PAIR_GAP, type Card, type CardRow } from './og';
 import { t, defaultLocale } from '../i18n';
 import { figureSvg } from './og-figure';
@@ -197,6 +198,18 @@ async function build(): Promise<Map<string, Card>> {
   cards.set('/notes/', {
     kicker: 'NOTES', title: 'Engineering notes', strap: 'Worked comparisons and how calculations are verified',
     footer: `${all.length} ${all.length === 1 ? 'note' : 'notes'}`, alt: 'CalcBasis engineering notes.',
+  });
+  const compared = await comparisons();
+  for (const c of compared) {
+    const bars = shareBars(c);
+    cards.set(compareUrl(c), {
+      kicker: 'CODE COMPARISON', title: c.data.title, bars, footer: c.data.shareRow,
+      alt: `${c.data.title}. ${c.data.shareRow}: ${bars.map((b) => `${b.label} ${b.text}`).join(', ')}.`,
+    });
+  }
+  cards.set('/compare/', {
+    kicker: 'CODE COMPARISONS', title: 'Design codes compared', strap: 'The same task worked to several codes, side by side',
+    footer: fit([...new Set(compared.map((c) => c.data.area))]), alt: 'CalcBasis: design codes compared side by side.',
   });
   cards.set('/about/', { kicker: 'ABOUT', title: 'About CalcBasis', rows: [
     { label: 'SOURCES', parts: ['Every calculation names its standard or method'] },
