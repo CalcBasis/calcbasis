@@ -710,7 +710,7 @@ Every calculation is listed here, including closed-source ones: what it does, it
 | [`mechanical/C-6306`](#mechanicalc-6306) | Drilled displacement pile (screw pile that pushes the soil aside), FHWA GEC 8 | `open` | available | 1.0.0 | 5 |
 | [`mechanical/C-6308`](#mechanicalc-6308) | Micropile strength, cased and uncased length (FHWA) | `open` | available | 1.0.0 | 7 |
 | [`mechanical/C-6309`](#mechanicalc-6309) | Micropile bond length and group capacity (FHWA) | `open` | available | 1.0.0 | 9 |
-| [`mechanical/C-6310`](#mechanicalc-6310) | Micropile in very weak soil or through a void: buckling (FHWA) | `open` | available | 1.0.0 | 6 |
+| [`mechanical/C-6310`](#mechanicalc-6310) | Micropile in very weak soil or through a void: buckling (FHWA) | `open` | available | 1.0.1 | 7 |
 | [`mechanical/C-6311`](#mechanicalc-6311) | Small piles below buildings: root piles, small precast piles, grouted steel pipes (JGJ 79) | `open` | available | 1.0.0 | 6 |
 | [`mechanical/C-6401`](#mechanicalc-6401) | Bored piles and mini-piles in rock (Hong Kong) | `open` | available | 1.0.0 | 8 |
 | [`mechanical/C-6402`](#mechanicalc-6402) | Hiley formula and final set of a driven pile (Hong Kong) | `open` | available | 1.0.0 | 7 |
@@ -836,7 +836,7 @@ Every calculation is listed here, including closed-source ones: what it does, it
 | [`mechanical/C-8306`](#mechanicalc-8306) | Foundation of a press, jolter or crusher: vibration and dynamic force (IS 2974-5) | `open` | available | 1.0.0 | 11 |
 | [`mechanical/C-8307`](#mechanicalc-8307) | Foundation of a forging or stamping press: vibration (GB 50040) | `open` | available | 1.0.0 | 7 |
 | [`mechanical/C-8401`](#mechanicalc-8401) | Crusher foundation: ground pressure and sizes of the walls and slabs (GB 50040) | `open` | available | 1.0.0 | 5 |
-| [`mechanical/C-8402`](#mechanicalc-8402) | Mill foundation: ground pressure with the push of the grinding balls (GB 50040) | `open` | available | 1.0.0 | 5 |
+| [`mechanical/C-8402`](#mechanicalc-8402) | Mill foundation: ground pressure with the push of the grinding balls (GB 50040) | `open` | available | 1.0.1 | 5 |
 | [`mechanical/C-8403`](#mechanicalc-8403) | Foundation of a shaking table: weight and proportions (GB 50040) | `open` | available | 1.0.0 | 6 |
 | [`mechanical/C-8404`](#mechanicalc-8404) | Foundation of a machine tool: thickness of the concrete (GB 50040) | `open` | available | 1.0.0 | 7 |
 | [`mechanical/C-8405`](#mechanicalc-8405) | Foundation block of a pump, a fan or another small rotating machine (GB 50040 and IS 2974-4) | `open` | available | 1.0.0 | 6 |
@@ -2497,7 +2497,7 @@ Every calculation is listed here, including closed-source ones: what it does, it
 | [`mechanical/J-1402`](#mechanicalj-1402) | Slenderness check of walls with pilasters or tie columns (GB 50003) | `open` | available | 1.0.0 | 6 |
 | [`mechanical/J-1403`](#mechanicalj-1403) | Effective height of masonry walls and columns (GB 50003) | `open` | available | 1.0.0 | 9 |
 | [`mechanical/J-1404`](#mechanicalj-1404) | Effective thickness of a cavity wall and support of its outer leaf (GB 50003) | `open` | available | 1.0.0 | 5 |
-| [`mechanical/J-1406`](#mechanicalj-1406) | Slenderness check of walls of aerated concrete blocks (JGJ/T 17) | `open` | available | 1.0.0 | 7 |
+| [`mechanical/J-1406`](#mechanicalj-1406) | Slenderness check of walls of aerated concrete blocks (JGJ/T 17) | `open` | available | 1.0.1 | 8 |
 | [`mechanical/J-1407`](#mechanicalj-1407) | Thickness and spacing of stiffening cross walls (IS 1905) | `open` | available | 1.0.0 | 5 |
 | [`mechanical/J-1408`](#mechanicalj-1408) | Spacing of expansion joints in masonry buildings (GB 50003) | `open` | available | 1.0.0 | 6 |
 | [`mechanical/J-1409`](#mechanicalj-1409) | Movement joints in brick and block walls: spacing and width (US manual, 1992) | `open` | available | 1.0.0 | 13 |
@@ -2573,8 +2573,8 @@ Every calculation is listed here, including closed-source ones: what it does, it
 | [`mechanical/J-3206`](#mechanicalj-3206) | Shear of a confined brick wall with horizontal bars and tie columns (JGJ 13) | `open` | available | 1.0.0 | 8 |
 | [`mechanical/J-3207`](#mechanicalj-3207) | Shear of a confined concrete block wall with core columns (JGJ 13) | `open` | available | 1.0.0 | 5 |
 | [`mechanical/J-3301`](#mechanicalj-3301) | Reinforced block masonry in axial compression (GB 50003) | `open` | available | 1.0.0 | 4 |
-| [`mechanical/J-3302`](#mechanicalj-3302) | Reinforced block shear wall under axial force and moment (GB 50003) | `open` | available | 1.0.0 | 6 |
-| [`mechanical/J-3303`](#mechanicalj-3303) | T, L and I shaped shear wall of reinforced blocks under axial force and moment (GB 50003) | `open` | available | 1.0.0 | 7 |
+| [`mechanical/J-3302`](#mechanicalj-3302) | Reinforced block shear wall under axial force and moment (GB 50003) | `open` | available | 1.0.1 | 6 |
+| [`mechanical/J-3303`](#mechanicalj-3303) | T, L and I shaped shear wall of reinforced blocks under axial force and moment (GB 50003) | `open` | available | 1.0.1 | 8 |
 | [`mechanical/J-3304`](#mechanicalj-3304) | Shear of a reinforced block shear wall (GB 50003) | `open` | available | 1.0.0 | 5 |
 | [`mechanical/J-3305`](#mechanicalj-3305) | Coupling beam of reinforced blocks: bending and shear (GB 50003) | `open` | available | 1.0.0 | 4 |
 | [`mechanical/J-3306`](#mechanicalj-3306) | Reinforced block wall under a load off its middle plane (JGJ/T 14) | `open` | available | 1.0.0 | 6 |
@@ -2708,11 +2708,11 @@ Every calculation is listed here, including closed-source ones: what it does, it
 | [`mechanical/J-6404`](#mechanicalj-6404) | Timber beam in shear and torsion (Eurocode 5) | `open` | available | 1.0.0 | 9 |
 | [`mechanical/J-6405`](#mechanicalj-6405) | Timber section in bending with tension or compression (Eurocode 5) | `open` | available | 1.0.0 | 7 |
 | [`mechanical/J-6406`](#mechanicalj-6406) | Timber column with buckling and bending (Eurocode 5) | `open` | available | 1.0.0 | 7 |
-| [`mechanical/J-6407`](#mechanicalj-6407) | Lateral buckling of a timber beam (Eurocode 5) | `open` | available | 1.0.0 | 8 |
+| [`mechanical/J-6407`](#mechanicalj-6407) | Lateral buckling of a timber beam (Eurocode 5) | `open` | available | 1.0.1 | 8 |
 | [`mechanical/J-6408`](#mechanicalj-6408) | Tapered timber beam under an even load (Eurocode 5) | `open` | available | 1.0.0 | 7 |
 | [`mechanical/J-6409`](#mechanicalj-6409) | Apex of double tapered, curved and pitched cambered beams (Eurocode 5) | `open` | available | 1.0.0 | 9 |
 | [`mechanical/J-6410`](#mechanicalj-6410) | Timber beam with a notch at the support (Eurocode 5) | `open` | available | 1.0.0 | 8 |
-| [`mechanical/J-6411`](#mechanicalj-6411) | Instantaneous and final deflection of a timber beam (Eurocode 5) | `open` | available | 1.0.0 | 6 |
+| [`mechanical/J-6411`](#mechanicalj-6411) | Instantaneous and final deflection of a timber beam (Eurocode 5) | `open` | available | 1.0.1 | 6 |
 | [`mechanical/J-6412`](#mechanicalj-6412) | Timber beam: choice of the depth for strength, stability and deflection (EN 1995-1-1) | `cloud` | hosted | — | — |
 | [`mechanical/J-6501`](#mechanicalj-6501) | Glued beam with thin webs of board (Eurocode 5) | `open` | available | 1.0.0 | 6 |
 | [`mechanical/J-6502`](#mechanicalj-6502) | Glued panel with thin flanges on ribs (Eurocode 5) | `open` | available | 1.0.0 | 5 |
@@ -2805,7 +2805,7 @@ Every calculation is listed here, including closed-source ones: what it does, it
 | [`mechanical/J-8011`](#mechanicalj-8011) | Light timber frame building under wind or earthquake: floors, walls, hold-downs and drift (GB 50005) | `cloud` | hosted | — | — |
 | [`mechanical/J-8014`](#mechanicalj-8014) | Timber-framed infill wall under wind and earthquake (GB/T 50361) | `open` | available | 1.0.0 | 6 |
 | [`mechanical/J-8101`](#mechanicalj-8101) | Design forces and lengths of a light timber truss member (GB 50005) | `open` | available | 1.0.0 | 6 |
-| [`mechanical/J-8103`](#mechanicalj-8103) | Bearing of a light timber truss at its support (JGJ/T 265) | `open` | available | 1.0.0 | 10 |
+| [`mechanical/J-8103`](#mechanicalj-8103) | Bearing of a light timber truss at its support (JGJ/T 265) | `open` | available | 1.0.1 | 10 |
 | [`mechanical/J-8104`](#mechanicalj-8104) | Deflection of a light timber truss (JGJ/T 265) | `open` | available | 1.0.0 | 8 |
 | [`mechanical/J-8105`](#mechanicalj-8105) | Light timber roof truss: forces, members, bearing and deflection (JGJ/T 265) | `cloud` | hosted | — | — |
 | [`mechanical/J-8106`](#mechanicalj-8106) | Moments and buckling lengths in trusses of sawn timber or logs (GB 50005) | `open` | available | 1.0.0 | 7 |
@@ -4828,7 +4828,7 @@ Every calculation is listed here, including closed-source ones: what it does, it
 | [`mechanical/R-2303`](#mechanicalr-2303) | Deep beam without inclined cracks (GB/T 50010) | `open` | available | 1.0.0 | 8 |
 | [`mechanical/R-2304`](#mechanicalr-2304) | Smallest bars of a deep beam (GB/T 50010) | `open` | available | 1.0.0 | 8 |
 | [`mechanical/R-2305`](#mechanicalr-2305) | Hanger bars for loads at the bottom of a deep beam (GB/T 50010) | `open` | available | 1.0.0 | 9 |
-| [`mechanical/R-2401`](#mechanicalr-2401) | Crack width of a T- or I-beam with mixed bars (GB/T 50010) | `open` | available | 1.0.0 | 7 |
+| [`mechanical/R-2401`](#mechanicalr-2401) | Crack width of a T- or I-beam with mixed bars (GB/T 50010) | `open` | available | 1.0.1 | 7 |
 | [`mechanical/R-2402`](#mechanicalr-2402) | Bending stiffness of a cracked beam under short-term load (GB/T 50010) | `open` | available | 1.0.0 | 7 |
 | [`mechanical/R-2403`](#mechanicalr-2403) | Long-term deflection of a reinforced concrete beam (GB/T 50010) | `open` | available | 1.0.0 | 9 |
 | [`mechanical/R-2404`](#mechanicalr-2404) | Least height of a beam and its bars for strength, cracks and deflection (GB/T 50010) | `cloud` | hosted | — | — |
@@ -4936,7 +4936,7 @@ Every calculation is listed here, including closed-source ones: what it does, it
 | [`mechanical/R-3604`](#mechanicalr-3604) | Floor as a diaphragm in an earthquake (EN 1998-1) | `open` | available | 1.0.0 | 8 |
 | [`mechanical/R-3605`](#mechanicalr-3605) | Floor diaphragm with chords and collectors (ACI 318-95) | `open` | available | 1.0.0 | 9 |
 | [`mechanical/R-4001`](#mechanicalr-4001) | Column with ties under an axial force (GB/T 50010) | `open` | available | 1.0.0 | 10 |
-| [`mechanical/R-4002`](#mechanicalr-4002) | Round column with a spiral under an axial force (GB/T 50010) | `open` | available | 1.0.0 | 8 |
+| [`mechanical/R-4002`](#mechanicalr-4002) | Round column with a spiral under an axial force (GB/T 50010) | `open` | available | 1.0.1 | 9 |
 | [`mechanical/R-4003`](#mechanicalr-4003) | Effective length of a concrete column (GB/T 50010) | `open` | available | 1.0.0 | 13 |
 | [`mechanical/R-4004`](#mechanicalr-4004) | First size of a concrete column from its axial force ratio (GB/T 50010) | `open` | available | 1.0.0 | 9 |
 | [`mechanical/R-4005`](#mechanicalr-4005) | Bars and ties of a concrete column (GB/T 50010) | `open` | available | 1.0.0 | 9 |
@@ -50637,7 +50637,7 @@ Related: `mechanical/C-6308`, `mechanical/C-6207`, `mechanical/C-6208`, `mechani
 
 **Micropile in very weak soil or through a void: buckling (FHWA)**
 
-Tier `open` · version 1.0.0 · verified by test cases, open to community checking
+Tier `open` · version 1.0.1 · verified by test cases, open to community checking
 
 Checks if a cased micropile can buckle in very weak or liquefied soil, in a scoured length or in a void, and gives the reduced allowable load, to FHWA NHI-05-039, 5.20.
 
@@ -50702,12 +50702,13 @@ When to use: Use this for a thin steel pile that passes through very weak soil, 
 
 - FHWA NHI-05-039, Micropile Design and Construction, Reference Manual (Federal Highway Administration, 2005). Status: method_cited. Limit of the soil modulus and allowable load. Read from a public full-text copy. <https://rosap.ntl.bts.gov/view/dot/50231>
 
-**Verification**: 6 cases (2 boundary, 3 hand_calculation, 1 reject), in [`validation/mechanical/C-6310.yaml`](validation/mechanical/C-6310.yaml).
+**Verification**: 7 cases (2 boundary, 4 hand_calculation, 1 reject), in [`validation/mechanical/C-6310.yaml`](validation/mechanical/C-6310.yaml).
 
 Related: `mechanical/C-6308`, `mechanical/C-6601`
 
 **History**
 
+- 2026-12-26 · 1.0.1 · correction · critical_load adds the support of the soil in the right unit. ([#692](https://github.com/CalcBasis/calcbasis/pull/692))
 - 2026-12-23 · 1.0.0 · added · First release. ([#557](https://github.com/CalcBasis/calcbasis/pull/557))
 
 ## mechanical/C-6311
@@ -59779,7 +59780,7 @@ Related: `mechanical/C-8110`, `mechanical/C-8101`, `mechanical/C-8103`
 
 **Mill foundation: ground pressure with the push of the grinding balls (GB 50040)**
 
-Tier `open` · version 1.0.0 · verified by test cases, open to community checking
+Tier `open` · version 1.0.1 · verified by test cases, open to community checking
 
 Ground pressure below the foundation of a horizontal mill, with the overturning moment from the grinding media that are lifted on one side, to GB 50040-2020, 8.2.7.
 
@@ -59808,7 +59809,7 @@ When to use: Use this for a mill that grinds with steel balls. The balls lift to
 | `smallest_pressure` | kPa | Smallest ground pressure. |
 | `eccentricity` | m | Distance of the resultant from the centre. |
 | `overturning_safety` | — | Weight times half the width over the moment. |
-| `utilization` | percent | Pressure over bearing capacity. |
+| `utilization` | percent | Pressure over bearing capacity, the larger of the checks of the mean and of the largest pressure. |
 
 **Formulas**
 
@@ -59816,6 +59817,7 @@ When to use: Use this for a mill that grinds with steel balls. The balls lift to
 - `M_k = P_x·h_r + M_0`
 - `p_max, p_min = G_k/(b·l) ± 6·M_k/(l·b²) as long as e = M_k/G_k ≤ b/6`
 - `p_max = 2·G_k/(3·l·(b/2 − e)) if e > b/6`
+- `η = max(p_k/f, p_max/(1.2·f)), f = α_f·f_a`
 
 **Assumptions**
 
@@ -59840,6 +59842,7 @@ Related: `mechanical/C-8401`, `mechanical/C-8110`, `mechanical/C-3001`
 
 **History**
 
+- 2026-12-26 · 1.0.1 · maintenance · The formulas show how the utilization follows from both pressures. ([#692](https://github.com/CalcBasis/calcbasis/pull/692))
 - 2026-12-23 · 1.0.0 · added · First release. ([#557](https://github.com/CalcBasis/calcbasis/pull/557))
 
 ## mechanical/C-8403
@@ -168439,7 +168442,7 @@ Related: `mechanical/J-1401`, `mechanical/J-1403`, `mechanical/J-2001`
 
 **Slenderness check of walls of aerated concrete blocks (JGJ/T 17)**
 
-Tier `open` · version 1.0.0 · verified by test cases, open to community checking
+Tier `open` · version 1.0.1 · verified by test cases, open to community checking
 
 Ratio of effective height to thickness of a wall of aerated concrete blocks against the permitted value, with the factors for walls that carry only themselves and for openings.
 
@@ -168492,12 +168495,13 @@ When to use: A free top doubles the effective height, so the fittings below the 
 - JGJ/T 17-2020, Technical standard for application of autoclaved aerated concrete products (Ministry of Housing and Urban-Rural Development of the PRC, 2020). Status: method_cited. Equations 5.5.1 and 5.5.2, Table 5.5.1; the notes give 2·H for a free top. Read from a public full-text copy. <https://www.yuanlin8.com/guifan/jiegou/9644b003a7.html>
 - GB 50003-2011, Code for design of masonry structures (Ministry of Housing and Urban-Rural Development of the PRC, 2011). Status: method_cited. Effective height for the rigid scheme. Read from a public full-text copy. <https://www.yuanlin8.com/guifan/jiegou/0348447a.html>
 
-**Verification**: 7 cases (2 boundary, 3 hand_calculation, 2 reject), in [`validation/mechanical/J-1406.yaml`](validation/mechanical/J-1406.yaml).
+**Verification**: 8 cases (2 boundary, 4 hand_calculation, 2 reject), in [`validation/mechanical/J-1406.yaml`](validation/mechanical/J-1406.yaml).
 
 Related: `mechanical/J-1401`, `mechanical/J-1403`, `mechanical/J-2303`, `mechanical/J-1009`
 
 **History**
 
+- 2026-12-26 · 1.0.1 · change · A warning when a wall with a free top takes its effective height from the cross walls. ([#692](https://github.com/CalcBasis/calcbasis/pull/692))
 - 2026-12-26 · 1.0.0 · added · First release. ([#656](https://github.com/CalcBasis/calcbasis/pull/656))
 
 ## mechanical/J-1407
@@ -173293,7 +173297,7 @@ Related: `mechanical/J-1003`, `mechanical/J-2001`, `mechanical/J-3302`, `mechani
 
 **Reinforced block shear wall under axial force and moment (GB 50003)**
 
-Tier `open` · version 1.0.0 · verified by test cases, open to community checking
+Tier `open` · version 1.0.1 · verified by test cases, open to community checking
 
 Moment that a rectangular wall of reinforced grouted blocks carries in its own plane together with its axial force, with end bars and distributed vertical bars.
 
@@ -173334,7 +173338,7 @@ When to use: For walls of grouted blocks that carry wind along their length. Che
 - `N = f_g·b·x + f_y·A_s' − σ_s·A_s − f_y·ρ_w·b·(h_0 − 1.5·x)`
 - `N·e_N ≤ f_g·b·x·(h_0 − x/2) + f_y·A_s'·(h_0 − a_s') − f_y·ρ_w·b·(h_0 − 1.5·x)²/2`
 - `x ≤ ξ_b·h_0: σ_s = f_y; x > ξ_b·h_0: σ_s = f_y·(x/h_0 − 0.8)/(ξ_b − 0.8), without distributed bars`
-- `x < 2·a_s': N·e_N' ≤ f_y·A_s·(h_0 − a_s')`
+- `x < 2·a_s': N·e_N' ≤ f_y·A_s·(h_0 − a_s'), u not below N·e/M_u`
 - `e_N = e + e_a + h/2 − a_s, e_N' = e + e_a − h/2 + a_s', e = M/N ≥ 0.05·h`
 - `e_a = β²·h/2200·(1 − 0.022·β), β = H_0/h; ξ_b = 0.57 (HPB300), 0.52 (HRB400)`
 
@@ -173361,13 +173365,14 @@ Related: `mechanical/J-1003`, `mechanical/J-3301`, `mechanical/J-3304`
 
 **History**
 
+- 2026-12-26 · 1.0.1 · change · With little depth in compression (mode 2) the utilization is not below the moment over moment_capacity. ([#692](https://github.com/CalcBasis/calcbasis/pull/692))
 - 2026-12-26 · 1.0.0 · added · First release. ([#641](https://github.com/CalcBasis/calcbasis/pull/641))
 
 ## mechanical/J-3303
 
 **T, L and I shaped shear wall of reinforced blocks under axial force and moment (GB 50003)**
 
-Tier `open` · version 1.0.0 · verified by test cases, open to community checking
+Tier `open` · version 1.0.1 · verified by test cases, open to community checking
 
 Width of the flange that works with the web, and the moment that a flanged wall of reinforced grouted blocks carries together with its axial force.
 
@@ -173417,7 +173422,7 @@ When to use: A flange at the pressed end keeps the compressed depth small, so th
 - `C = b_f'·x for x ≤ h_f', else b·x + (b_f' - b)·h_f'`
 - `N·e_N ≤ f_g·S_C + f_y·A_s'·(h_0 - a_s') - f_y·ρ_w·b·(h_0 - 1.5·x)²/2`
 - `x > ξ_b·h_0: σ_s = f_y·(x/h_0 - 0.8)/(ξ_b - 0.8), without distributed bars`
-- `e_N = M/N + e_a + h - y_c - a_s, x < 2·a_s': moment about the compression bars`
+- `e_N = M/N + e_a + h - y_c - a_s, x < 2·a_s': moment about the compression bars, u not below M/M_u`
 
 **Assumptions**
 
@@ -173438,12 +173443,13 @@ When to use: A flange at the pressed end keeps the compressed depth small, so th
 - GB 50003-2011, Code for design of masonry structures (Ministry of Housing and Urban-Rural Development of the PRC, 2011). Status: method_cited. Equations 9.2.5-1 to 9.2.5-4, the limit depths of 9.2.4 and Table 9.2.5. Read from a public full-text copy. <https://www.yuanlin8.com/guifan/jiegou/0348447a.html>
 - JGJ/T 14-2011, Technical specification for concrete small-sized hollow block masonry building (Ministry of Housing and Urban-Rural Development of the PRC, 2011). Status: method_cited. The narrower flange widths of its Table 6.2.5, mentioned as a limit. Read from a public full-text copy. <https://www.yuanlin8.com/guifan/jiegou/3c8e71f9a7.html>
 
-**Verification**: 7 cases (1 boundary, 4 hand_calculation, 2 reject), in [`validation/mechanical/J-3303.yaml`](validation/mechanical/J-3303.yaml).
+**Verification**: 8 cases (1 boundary, 5 hand_calculation, 2 reject), in [`validation/mechanical/J-3303.yaml`](validation/mechanical/J-3303.yaml).
 
 Related: `mechanical/J-1003`, `mechanical/J-3301`, `mechanical/J-3302`, `mechanical/J-3304`
 
 **History**
 
+- 2026-12-26 · 1.0.1 · change · With little depth in compression (mode 2) the utilization is not below the moment over moment_capacity. ([#692](https://github.com/CalcBasis/calcbasis/pull/692))
 - 2026-12-26 · 1.0.0 · added · First release. ([#656](https://github.com/CalcBasis/calcbasis/pull/656))
 
 ## mechanical/J-3304
@@ -181752,7 +181758,7 @@ Related: `mechanical/J-6401`, `mechanical/J-6405`, `mechanical/J-6407`, `mechani
 
 **Lateral buckling of a timber beam (Eurocode 5)**
 
-Tier `open` · version 1.0.0 · verified by test cases, open to community checking
+Tier `open` · version 1.0.1 · verified by test cases, open to community checking
 
 Critical bending stress and factor k_crit of a slender rectangular timber beam, with a compressive force if there is one.
 
@@ -181792,7 +181798,7 @@ When to use: Deep and narrow glulam beams buckle during erection before the roof
 - `general: σ_m,crit = π·√(E_0,05·I_z·G_0,05·I_tor)/(l_ef·W_y)`
 - `k_crit = 1 (λ_rel,m ≤ 0.75), 1.56 - 0.75·λ_rel,m (≤ 1.4), 1/λ_rel,m² (above)`
 - `l_ef = r·l + 2·h (load on the compression edge), - 0.5·h (tension edge); r from Table 6.1`
-- `with compression: (σ_m,d/(k_crit·f_m,y,d))² + U_c ≤ 1`
+- `with compression: U = max(σ_m,d/(k_crit·f_m,y,d), (σ_m,d/(k_crit·f_m,y,d))² + U_c) ≤ 1`
 
 **Assumptions**
 
@@ -181817,6 +181823,7 @@ Related: `mechanical/J-6403`, `mechanical/J-6406`, `mechanical/J-5101`
 
 **History**
 
+- 2026-12-26 · 1.0.1 · maintenance · The formulas show that with a compressive force the larger of the bending check and Equation 6.35 counts. ([#692](https://github.com/CalcBasis/calcbasis/pull/692))
 - 2026-12-26 · 1.0.0 · added · First release. ([#641](https://github.com/CalcBasis/calcbasis/pull/641))
 
 ## mechanical/J-6408
@@ -182041,7 +182048,7 @@ Related: `mechanical/J-6404`, `mechanical/J-6403`, `mechanical/J-6401`, `mechani
 
 **Instantaneous and final deflection of a timber beam (Eurocode 5)**
 
-Tier `open` · version 1.0.0 · verified by test cases, open to community checking
+Tier `open` · version 1.0.1 · verified by test cases, open to community checking
 
 Deflection of a timber beam or cantilever under uniform load at once and after creep, with shear deflection and precamber, against the limits.
 
@@ -182108,6 +182115,7 @@ Related: `mechanical/J-5103`, `mechanical/J-6403`, `mechanical/J-6404`
 
 **History**
 
+- 2026-12-26 · 1.0.1 · change · A warning when shear deflection is left out. ([#692](https://github.com/CalcBasis/calcbasis/pull/692))
 - 2026-12-26 · 1.0.0 · added · First release. ([#641](https://github.com/CalcBasis/calcbasis/pull/641))
 
 ## mechanical/J-6412
@@ -188160,7 +188168,7 @@ Related: `mechanical/J-6202`, `mechanical/J-6201`, `mechanical/J-7101`, `mechani
 
 **Bearing of a light timber truss at its support (JGJ/T 265)**
 
-Tier `open` · version 1.0.0 · verified by test cases, open to community checking
+Tier `open` · version 1.0.1 · verified by test cases, open to community checking
 
 Compression across the grain where a light timber truss rests on a wall or takes a load from both sides, with the factors for short bearings and flat members and the effect of nail plates.
 
@@ -188194,7 +188202,7 @@ When to use: Bearing across the grain is the weakest link of many light trusses.
 **Formulas**
 
 - `N_c/(A·K_B·K_Zcp) ≤ f_c,90`
-- `A = b·L_1, or b·(L_1 + L_2)/2 ≤ 1.5·b·L_1 for loads on both sides`
+- `A = b·L_1 for one side and for both sides with nail plates; both sides without plates: b·(L_1 + L_2)/2 ≤ 1.5·b·L_1`
 - `K_B from 1.75 (12.5 mm) to 1.00 (150 mm)`
 - `K_Zcp = 1.00 for b/h ≤ 1 to 1.15 for b/h ≥ 2`
 
@@ -188220,6 +188228,7 @@ Related: `mechanical/J-6007`, `mechanical/J-8101`, `mechanical/J-7101`
 
 **History**
 
+- 2026-12-26 · 1.0.1 · maintenance · The formulas say which area counts with nail plates. ([#692](https://github.com/CalcBasis/calcbasis/pull/692))
 - 2026-12-26 · 1.0.0 · added · First release. ([#656](https://github.com/CalcBasis/calcbasis/pull/656))
 
 ## mechanical/J-8104
@@ -309901,7 +309910,7 @@ Related: `mechanical/R-2107`, `mechanical/R-2304`, `mechanical/C-1408`
 
 **Crack width of a T- or I-beam with mixed bars (GB/T 50010)**
 
-Tier `open` · version 1.0.0 · verified by test cases, open to community checking
+Tier `open` · version 1.0.1 · verified by test cases, open to community checking
 
 Largest crack width of a rectangular, T-, inverted T- or I-shaped beam in bending with bars of several diameters under the quasi-permanent load, to GB/T 50010, 7.1.2 and 7.1.4.
 
@@ -309947,6 +309956,7 @@ When to use: Use this for beams with bars of several sizes, for T- and I-section
 - `ψ = 1.1 − 0.65·f_tk/(ρ_te·σ_sq), 0.2 ≤ ψ ≤ 1, ψ = 1 for repeated load`
 - `ρ_te = A_s/A_te ≥ 0.01, A_te = 0.5·b·h + (b_f − b)·h_f`
 - `d_eq = Σ n_i·d_i²/(ν·Σ n_i·d_i), ν = 1.0 ribbed, 0.7 plain, 0.8 epoxy`
+- `E_s = 200 000 MPa, 210 000 MPa for plain bars (HPB300)`
 - `k_r = 0.85 for a crane beam, 0.7 with a mesh, the product for both, else 1; η = w_max/w_lim`
 
 **Assumptions**
@@ -309971,6 +309981,7 @@ Related: `mechanical/C-1414`, `mechanical/R-2402`, `mechanical/R-2007`
 
 **History**
 
+- 2026-12-26 · 1.0.1 · maintenance · The formulas show the modulus of the bars. ([#692](https://github.com/CalcBasis/calcbasis/pull/692))
 - 2026-12-24 · 1.0.0 · added · First release. ([#566](https://github.com/CalcBasis/calcbasis/pull/566))
 
 ## mechanical/R-2402
@@ -317869,7 +317880,7 @@ Related: `mechanical/R-4002`, `mechanical/R-4003`, `mechanical/R-4005`
 
 **Round column with a spiral under an axial force (GB/T 50010)**
 
-Tier `open` · version 1.0.0 · verified by test cases, open to community checking
+Tier `open` · version 1.0.1 · verified by test cases, open to community checking
 
 Strength of a round concrete column with a spiral or welded hoops, and the pitch that a force needs, to GB/T 50010, 6.2.16.
 
@@ -317931,12 +317942,13 @@ When to use: Use this when a round column must carry more and cannot get thicker
 - GB/T 50010-2010 (2015 edition with the partial revision of 2024), Standard for design of concrete structures (Ministry of Housing and Urban-Rural Development of the PRC, 2024). Status: method_cited. Strength with a spiral and the cases in which it does not count. Read from a public full-text copy. <https://www.yuanlin8.com/guifan/jiegou/2a78afff0b.html>
 - GB/T 50010-2010 (2015 edition with the partial revision of 2024), Standard for design of concrete structures (Ministry of Housing and Urban-Rural Development of the PRC, 2024). Status: method_cited. Strength with ties and pitch of the spiral. Read from a public full-text copy. <https://www.yuanlin8.com/guifan/jiegou/2a78afff0b.html>
 
-**Verification**: 8 cases (4 boundary, 3 hand_calculation, 1 reject), in [`validation/mechanical/R-4002.yaml`](validation/mechanical/R-4002.yaml).
+**Verification**: 9 cases (4 boundary, 4 hand_calculation, 1 reject), in [`validation/mechanical/R-4002.yaml`](validation/mechanical/R-4002.yaml).
 
 Related: `mechanical/R-4001`, `mechanical/R-4003`
 
 **History**
 
+- 2026-12-26 · 1.0.1 · change · A warning when the force is above the strength. ([#692](https://github.com/CalcBasis/calcbasis/pull/692))
 - 2026-12-24 · 1.0.0 · added · First release. ([#577](https://github.com/CalcBasis/calcbasis/pull/577))
 
 ## mechanical/R-4003

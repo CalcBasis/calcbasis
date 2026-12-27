@@ -45,8 +45,8 @@ def _formula(v, ctx):
     # a value of 1/2.12 is a little more than 0.47: the reduction never raises the load
     factor = min(allowed / (0.47 * fy), 1.0) if risk else 1.0
     critical = (
-        math.pi**2 * e * inertia / (length * 1000.0) ** 2 / 1000.0 + soil / 1000.0 * (length * 1000.0) ** 2 / math.pi**2
-    )
+        math.pi**2 * e * inertia / (length * 1000.0) ** 2 + soil / 1000.0 * (length * 1000.0) ** 2 / math.pi**2
+    ) / 1000.0  # N to kN
     result = {
         "soil_modulus_limit": 1000.0 * limit,
         "allowable_load": factor * full,
@@ -76,7 +76,7 @@ register(
     Calculation(
         id=CALC_ID,
         name="Micropile in very weak soil or through a void: buckling (FHWA)",
-        version="1.0.0",
+        version="1.0.1",
         summary="Checks if a cased micropile can buckle in very weak or liquefied soil, in a scoured length or in a void, and gives the reduced allowable load, to FHWA NHI-05-039, 5.20.",
         keywords=(
             "细钢管桩压弯",

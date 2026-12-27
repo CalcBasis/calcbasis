@@ -42,7 +42,7 @@ register(
     Calculation(
         id=CALC_ID,
         name="Bearing of a light timber truss at its support (JGJ/T 265)",
-        version="1.0.0",
+        version="1.0.1",
         summary="Compression across the grain where a light timber truss rests on a wall or takes a load from both sides, with the factors for short bearings and flat members and the effect of nail plates.",
         keywords=(
             "truss bearing",
@@ -129,7 +129,7 @@ register(
         ),
         formulas=(
             "N_c/(A·K_B·K_Zcp) ≤ f_c,90",
-            "A = b·L_1, or b·(L_1 + L_2)/2 ≤ 1.5·b·L_1 for loads on both sides",
+            "A = b·L_1 for one side and for both sides with nail plates; both sides without plates: b·(L_1 + L_2)/2 ≤ 1.5·b·L_1",
             "K_B from 1.75 (12.5 mm) to 1.00 (150 mm)",
             "K_Zcp = 1.00 for b/h ≤ 1 to 1.15 for b/h ≥ 2",
         ),

@@ -192362,7 +192362,7 @@
     {
       "id": "mechanical/C-6310",
       "name": "Micropile in very weak soil or through a void: buckling (FHWA)",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "tier": "open",
       "availability": "available",
       "summary": "Checks if a cased micropile can buckle in very weak or liquefied soil, in a scoured length or in a void, and gives the reduced allowable load, to FHWA NHI-05-039, 5.20.",
@@ -192681,13 +192681,13 @@
         "mechanical/C-6601"
       ],
       "available_versions": [
-        "1.0.0"
+        "1.0.1"
       ],
       "verification": {
-        "cases": 6,
+        "cases": 7,
         "by_kind": {
           "boundary": 2,
-          "hand_calculation": 3,
+          "hand_calculation": 4,
           "reject": 1
         },
         "file": "validation/mechanical/C-6310.yaml"
@@ -192722,8 +192722,25 @@
       "group": "foundation-piles",
       "slug": "c-6310-micropile-buckling",
       "guidance": "Use this for a thin steel pile that passes through very weak soil, water or a hole. There the pile can bend out sideways. The result shows if this can happen and how much load the pile can still carry.",
-      "updated": "2026-12-23",
+      "updated": "2026-12-26",
       "changes": [
+        {
+          "version": "1.0.1",
+          "date": "2026-12-26",
+          "kind": "correction",
+          "summary": "critical_load adds the support of the soil in the right unit.",
+          "reason": "The part from the soil, E_s·l²/π², was left in N and added to a part in kN.",
+          "effect_on_results": "critical_load only, and only with a soil modulus above 0: the part from the soil was 1000 times too high (178 mm casing, 3 m, 5000 kPa: 4,563,552 kN instead of 8,658 kN). The allowable load, the reduction and the utilization do not use it and are unchanged.",
+          "erratum": "E-0029",
+          "reported_by": "AI agent via report_issue (#684)",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 692,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/692"
+            }
+          ]
+        },
         {
           "version": "1.0.0",
           "date": "2026-12-23",
@@ -237653,7 +237670,7 @@
     {
       "id": "mechanical/C-8402",
       "name": "Mill foundation: ground pressure with the push of the grinding balls (GB 50040)",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "tier": "open",
       "availability": "available",
       "summary": "Ground pressure below the foundation of a horizontal mill, with the overturning moment from the grinding media that are lifted on one side, to GB 50040-2020, 8.2.7.",
@@ -237815,7 +237832,7 @@
         },
         {
           "name": "utilization",
-          "description": "Pressure over bearing capacity.",
+          "description": "Pressure over bearing capacity, the larger of the checks of the mean and of the largest pressure.",
           "unit": "percent",
           "symbol": "η",
           "symbol_latex": "\\eta"
@@ -237838,6 +237855,10 @@
         {
           "text": "p_max = 2·G_k/(3·l·(b/2 − e)) if e > b/6",
           "latex": "p_{max} = \\frac{2\\,G_k}{3\\,l\\left(\\frac{b}{2} - e\\right)} \\text{ if } e > \\frac{b}{6}"
+        },
+        {
+          "text": "η = max(p_k/f, p_max/(1.2·f)), f = α_f·f_a",
+          "latex": "\\eta = \\max\\left(\\frac{p_k}{f},\\ \\frac{p_{max}}{1.2\\,f}\\right),\\quad f = \\alpha_f\\,f_a"
         }
       ],
       "assumptions": [
@@ -237874,7 +237895,7 @@
         "mechanical/C-3001"
       ],
       "available_versions": [
-        "1.0.0"
+        "1.0.1"
       ],
       "verification": {
         "cases": 5,
@@ -237913,8 +237934,23 @@
       "group": "foundation-machines",
       "slug": "c-8402-mill-foundation",
       "guidance": "Use this for a mill that grinds with steel balls. The balls lift to one side and push the foundation sideways. The result gives the pressure on the soil at both edges.",
-      "updated": "2026-12-23",
+      "updated": "2026-12-26",
       "changes": [
+        {
+          "version": "1.0.1",
+          "date": "2026-12-26",
+          "kind": "maintenance",
+          "summary": "The formulas show how the utilization follows from both pressures.",
+          "reason": "A reader could take it for the mean pressure alone.",
+          "effect_on_results": "None.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 692,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/692"
+            }
+          ]
+        },
         {
           "version": "1.0.0",
           "date": "2026-12-23",
@@ -733522,7 +733558,7 @@
     {
       "id": "mechanical/J-1406",
       "name": "Slenderness check of walls of aerated concrete blocks (JGJ/T 17)",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "tier": "open",
       "availability": "available",
       "summary": "Ratio of effective height to thickness of a wall of aerated concrete blocks against the permitted value, with the factors for walls that carry only themselves and for openings.",
@@ -733742,13 +733778,13 @@
         "mechanical/J-1009"
       ],
       "available_versions": [
-        "1.0.0"
+        "1.0.1"
       ],
       "verification": {
-        "cases": 7,
+        "cases": 8,
         "by_kind": {
           "boundary": 2,
-          "hand_calculation": 3,
+          "hand_calculation": 4,
           "reject": 2
         },
         "file": "validation/mechanical/J-1406.yaml"
@@ -733777,6 +733813,21 @@
       "guidance": "A free top doubles the effective height, so the fittings below the beam decide whether an infill wall passes. Columns in the wall at most as far apart as the wall is high bring H_0 down to 0.6 of their distance.",
       "updated": "2026-12-26",
       "changes": [
+        {
+          "version": "1.0.1",
+          "date": "2026-12-26",
+          "kind": "change",
+          "summary": "A warning when a wall with a free top takes its effective height from the cross walls.",
+          "reason": "JGJ/T 17, 5.5.1 gives 0.6·S for S ≤ H without a word on the top, and its notes give 2·H for a wall that nothing holds sideways. Only the limitations said so.",
+          "effect_on_results": "A new warning for top: free with wall_spacing up to height. No value changes.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 692,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/692"
+            }
+          ]
+        },
         {
           "version": "1.0.0",
           "date": "2026-12-26",
@@ -755422,7 +755473,7 @@
     {
       "id": "mechanical/J-3302",
       "name": "Reinforced block shear wall under axial force and moment (GB 50003)",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "tier": "open",
       "availability": "available",
       "summary": "Moment that a rectangular wall of reinforced grouted blocks carries in its own plane together with its axial force, with end bars and distributed vertical bars.",
@@ -755686,8 +755737,8 @@
           "latex": "x \\le \\xi_b h_0: \\; \\sigma_s = f_y; \\quad x > \\xi_b h_0: \\; \\sigma_s = \\frac{f_y}{\\xi_b - 0.8} \\left(\\frac{x}{h_0} - 0.8\\right), \\; \\rho_w = 0"
         },
         {
-          "text": "x < 2·a_s': N·e_N' ≤ f_y·A_s·(h_0 − a_s')",
-          "latex": "x < 2 a_s': \\; N e_N' \\le f_y A_s (h_0 - a_s')"
+          "text": "x < 2·a_s': N·e_N' ≤ f_y·A_s·(h_0 − a_s'), u not below N·e/M_u",
+          "latex": "x < 2 a_s': \\; N e_N' \\le f_y A_s (h_0 - a_s'), \\; u \\ge \\frac{N e}{M_u}"
         },
         {
           "text": "e_N = e + e_a + h/2 − a_s, e_N' = e + e_a − h/2 + a_s', e = M/N ≥ 0.05·h",
@@ -755727,7 +755778,7 @@
         "mechanical/J-3304"
       ],
       "available_versions": [
-        "1.0.0"
+        "1.0.1"
       ],
       "verification": {
         "cases": 6,
@@ -755762,6 +755813,22 @@
       "updated": "2026-12-26",
       "changes": [
         {
+          "version": "1.0.1",
+          "date": "2026-12-26",
+          "kind": "change",
+          "summary": "With little depth in compression (mode 2) the utilization is not below the moment over moment_capacity.",
+          "reason": "The code takes moments about the compression bars there. With the axial force between the bars that gave a utilization of 0, or one that is too low to show the reserve.",
+          "effect_on_results": "utilization in mode 2 only, for walls that pass: it is higher (0 becomes 0.028 for the case without a moment). Whether a wall passes does not change, nor do the other values.",
+          "reported_by": "AI agent via report_issue (#687)",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 692,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/692"
+            }
+          ]
+        },
+        {
           "version": "1.0.0",
           "date": "2026-12-26",
           "kind": "added",
@@ -755780,7 +755847,7 @@
     {
       "id": "mechanical/J-3303",
       "name": "T, L and I shaped shear wall of reinforced blocks under axial force and moment (GB 50003)",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "tier": "open",
       "availability": "available",
       "summary": "Width of the flange that works with the web, and the moment that a flanged wall of reinforced grouted blocks carries together with its axial force.",
@@ -756123,8 +756190,8 @@
           "latex": "x > \\xi_b h_0: \\; \\sigma_s = f_y \\frac{x/h_0 - 0.8}{\\xi_b - 0.8} \\text{, no distributed bars}"
         },
         {
-          "text": "e_N = M/N + e_a + h - y_c - a_s, x < 2·a_s': moment about the compression bars",
-          "latex": "e_N = \\frac{M}{N} + e_a + h - y_c - a_s; \\quad x < 2 a_s': \\text{ moment about } A_s'"
+          "text": "e_N = M/N + e_a + h - y_c - a_s, x < 2·a_s': moment about the compression bars, u not below M/M_u",
+          "latex": "e_N = \\frac{M}{N} + e_a + h - y_c - a_s; \\quad x < 2 a_s': \\text{ moment about } A_s', \\; u \\ge \\frac{M}{M_u}"
         }
       ],
       "assumptions": [
@@ -756167,13 +756234,13 @@
         "mechanical/J-3304"
       ],
       "available_versions": [
-        "1.0.0"
+        "1.0.1"
       ],
       "verification": {
-        "cases": 7,
+        "cases": 8,
         "by_kind": {
           "boundary": 1,
-          "hand_calculation": 4,
+          "hand_calculation": 5,
           "reject": 2
         },
         "file": "validation/mechanical/J-3303.yaml"
@@ -756205,6 +756272,22 @@
       "guidance": "A flange at the pressed end keeps the compressed depth small, so the bars at the other end yield and the wall stays ductile. The gain in moment is modest when the bars govern; it is large when the masonry would fail first.",
       "updated": "2026-12-26",
       "changes": [
+        {
+          "version": "1.0.1",
+          "date": "2026-12-26",
+          "kind": "change",
+          "summary": "With little depth in compression (mode 2) the utilization is not below the moment over moment_capacity.",
+          "reason": "The code takes moments about the compression bars there. With the axial force between the bars that gave a utilization of 0, or one that is too low to show the reserve.",
+          "effect_on_results": "utilization in mode 2 only, for walls that pass: it is higher (0.81 becomes 0.94 for the first verification case). Whether a wall passes does not change, nor do the other values.",
+          "reported_by": "AI agent via report_issue (#687)",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 692,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/692"
+            }
+          ]
+        },
         {
           "version": "1.0.0",
           "date": "2026-12-26",
@@ -793951,7 +794034,7 @@
     {
       "id": "mechanical/J-6407",
       "name": "Lateral buckling of a timber beam (Eurocode 5)",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "tier": "open",
       "availability": "available",
       "summary": "Critical bending stress and factor k_crit of a slender rectangular timber beam, with a compressive force if there is one.",
@@ -794185,8 +794268,8 @@
           "latex": "l_{ef} = r l + 2h \\text{ (load on the compression edge)}, \\; -0.5h \\text{ (tension edge)}; \\quad r \\text{ from Table 6.1}"
         },
         {
-          "text": "with compression: (σ_m,d/(k_crit·f_m,y,d))² + U_c ≤ 1",
-          "latex": "\\text{with compression:} \\quad \\left(\\frac{\\sigma_{m,d}}{k_{crit} f_{m,y,d}}\\right)^2 + U_c \\le 1"
+          "text": "with compression: U = max(σ_m,d/(k_crit·f_m,y,d), (σ_m,d/(k_crit·f_m,y,d))² + U_c) ≤ 1",
+          "latex": "\\text{with compression:} \\quad u = \\frac{\\sigma_{m,d}}{k_{crit} f_{m,y,d}}, \\quad U = \\max(u,\\, u^2 + U_c) \\le 1"
         }
       ],
       "assumptions": [
@@ -794218,7 +794301,7 @@
         "mechanical/J-5101"
       ],
       "available_versions": [
-        "1.0.0"
+        "1.0.1"
       ],
       "verification": {
         "cases": 8,
@@ -794255,6 +794338,21 @@
       "guidance": "Deep and narrow glulam beams buckle during erection before the roof holds them, so check that stage with the full span. In service take the distance between purlins or bracing points as the span. Width helps far more than depth here: the critical stress grows with its square.",
       "updated": "2026-12-26",
       "changes": [
+        {
+          "version": "1.0.1",
+          "date": "2026-12-26",
+          "kind": "maintenance",
+          "summary": "The formulas show that with a compressive force the larger of the bending check and Equation 6.35 counts.",
+          "reason": "A reader could take the result of the bending check for a missing axial term.",
+          "effect_on_results": "None.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 692,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/692"
+            }
+          ]
+        },
         {
           "version": "1.0.0",
           "date": "2026-12-26",
@@ -795336,7 +795434,7 @@
     {
       "id": "mechanical/J-6411",
       "name": "Instantaneous and final deflection of a timber beam (Eurocode 5)",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "tier": "open",
       "availability": "available",
       "summary": "Deflection of a timber beam or cantilever under uniform load at once and after creep, with shear deflection and precamber, against the limits.",
@@ -795669,7 +795767,7 @@
         "mechanical/J-6404"
       ],
       "available_versions": [
-        "1.0.0"
+        "1.0.1"
       ],
       "verification": {
         "cases": 6,
@@ -795708,6 +795806,21 @@
       "guidance": "Deflection decides most floor joists and long roof beams, so begin with it. Under a lasting load the sag grows by 60 % in a heated room and triples in the open. A precamber hides the sag from permanent load but does not make a floor feel stiffer.",
       "updated": "2026-12-26",
       "changes": [
+        {
+          "version": "1.0.1",
+          "date": "2026-12-26",
+          "kind": "change",
+          "summary": "A warning when shear deflection is left out.",
+          "reason": "Without shear_modulus the deflections come out too small by the shear part. Only the text of the input said so.",
+          "effect_on_results": "A new warning without shear_modulus. No value changes.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 692,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/692"
+            }
+          ]
+        },
         {
           "version": "1.0.0",
           "date": "2026-12-26",
@@ -824787,7 +824900,7 @@
     {
       "id": "mechanical/J-8103",
       "name": "Bearing of a light timber truss at its support (JGJ/T 265)",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "tier": "open",
       "availability": "available",
       "summary": "Compression across the grain where a light timber truss rests on a wall or takes a load from both sides, with the factors for short bearings and flat members and the effect of nail plates.",
@@ -824977,8 +825090,8 @@
           "latex": "\\frac{N_c}{A K_B K_{Zcp}} \\le f_{c,90}"
         },
         {
-          "text": "A = b·L_1, or b·(L_1 + L_2)/2 ≤ 1.5·b·L_1 for loads on both sides",
-          "latex": "A = b L_1, \\text{ or } \\frac{b (L_1 + L_2)}{2} \\le 1.5 b L_1 \\text{ for loads on both sides}"
+          "text": "A = b·L_1 for one side and for both sides with nail plates; both sides without plates: b·(L_1 + L_2)/2 ≤ 1.5·b·L_1",
+          "latex": "A = b L_1 \\text{ (one side, or both sides with nail plates)}, \\quad \\frac{b (L_1 + L_2)}{2} \\le 1.5 b L_1 \\text{ (both sides without plates)}"
         },
         {
           "text": "K_B from 1.75 (12.5 mm) to 1.00 (150 mm)",
@@ -825017,7 +825130,7 @@
         "mechanical/J-7101"
       ],
       "available_versions": [
-        "1.0.0"
+        "1.0.1"
       ],
       "verification": {
         "cases": 10,
@@ -825054,6 +825167,21 @@
       "guidance": "Bearing across the grain is the weakest link of many light trusses. With a post above the support, nail plates on both faces of the chord bring back the full one-sided capacity.",
       "updated": "2026-12-26",
       "changes": [
+        {
+          "version": "1.0.1",
+          "date": "2026-12-26",
+          "kind": "maintenance",
+          "summary": "The formulas say which area counts with nail plates.",
+          "reason": "JGJ/T 265, 5.1.6 sends a bearing with nail plates back to Equation 5.1.4, so the area is b·L_1. The text only named loads on both sides.",
+          "effect_on_results": "None.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 692,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/692"
+            }
+          ]
+        },
         {
           "version": "1.0.0",
           "date": "2026-12-26",
@@ -1354956,7 +1355084,7 @@
     {
       "id": "mechanical/R-2401",
       "name": "Crack width of a T- or I-beam with mixed bars (GB/T 50010)",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "tier": "open",
       "availability": "available",
       "summary": "Largest crack width of a rectangular, T-, inverted T- or I-shaped beam in bending with bars of several diameters under the quasi-permanent load, to GB/T 50010, 7.1.2 and 7.1.4.",
@@ -1355285,6 +1355413,10 @@
           "latex": "d_{eq} = \\frac{\\sum n_i d_i^2}{\\nu \\sum n_i d_i}, \\quad \\nu = 1.0 \\text{ ribbed}, \\; 0.7 \\text{ plain}, \\; 0.8 \\text{ epoxy}"
         },
         {
+          "text": "E_s = 200 000 MPa, 210 000 MPa for plain bars (HPB300)",
+          "latex": "E_s = 200\\,000 \\text{ MPa}, \\; 210\\,000 \\text{ MPa for plain bars (HPB300)}"
+        },
+        {
           "text": "k_r = 0.85 for a crane beam, 0.7 with a mesh, the product for both, else 1; η = w_max/w_lim",
           "latex": "k_r = 0.85 \\text{ for a crane beam}, \\; 0.7 \\text{ with a mesh}, \\text{ the product for both, else } 1; \\quad \\eta = \\frac{w_{max}}{w_{lim}}"
         }
@@ -1355317,7 +1355449,7 @@
         "mechanical/R-2007"
       ],
       "available_versions": [
-        "1.0.0"
+        "1.0.1"
       ],
       "verification": {
         "cases": 7,
@@ -1355350,8 +1355482,23 @@
       "group": "concrete-cracks",
       "slug": "r-2401-tee-crack-width",
       "guidance": "Use this for beams with bars of several sizes, for T- and I-sections, and for crane beams. Take the moment of the quasi-permanent loads. Many thin bars give finer cracks than a few thick ones with the same area, so change the bars first when the crack is too wide.",
-      "updated": "2026-12-24",
+      "updated": "2026-12-26",
       "changes": [
+        {
+          "version": "1.0.1",
+          "date": "2026-12-26",
+          "kind": "maintenance",
+          "summary": "The formulas show the modulus of the bars.",
+          "reason": "Plain bars count with 210 000 MPa (GB/T 50010, Table 4.2.5) and the others with 200 000 MPa. The text did not say so.",
+          "effect_on_results": "None.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 692,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/692"
+            }
+          ]
+        },
         {
           "version": "1.0.0",
           "date": "2026-12-24",
@@ -1394230,7 +1394377,7 @@
     {
       "id": "mechanical/R-4002",
       "name": "Round column with a spiral under an axial force (GB/T 50010)",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "tier": "open",
       "availability": "available",
       "summary": "Strength of a round concrete column with a spiral or welded hoops, and the pitch that a force needs, to GB/T 50010, 6.2.16.",
@@ -1394526,13 +1394673,13 @@
         "mechanical/R-4003"
       ],
       "available_versions": [
-        "1.0.0"
+        "1.0.1"
       ],
       "verification": {
-        "cases": 8,
+        "cases": 9,
         "by_kind": {
           "boundary": 4,
-          "hand_calculation": 3,
+          "hand_calculation": 4,
           "reject": 1
         },
         "file": "validation/mechanical/R-4002.yaml"
@@ -1394555,8 +1394702,23 @@
       "group": "concrete-columns",
       "slug": "r-4002-spiral-column-capacity",
       "guidance": "Use this when a round column must carry more and cannot get thicker. A close spiral holds the concrete core together, so the core can take more stress. It helps only a stocky column, and only if the spiral is strong enough. The result says whether the spiral counts.",
-      "updated": "2026-12-24",
+      "updated": "2026-12-26",
       "changes": [
+        {
+          "version": "1.0.1",
+          "date": "2026-12-26",
+          "kind": "change",
+          "summary": "A warning when the force is above the strength.",
+          "reason": "Only the utilization above 100 % showed it.",
+          "effect_on_results": "A new warning. No value changes.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 692,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/692"
+            }
+          ]
+        },
         {
           "version": "1.0.0",
           "date": "2026-12-24",

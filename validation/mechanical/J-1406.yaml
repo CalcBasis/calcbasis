@@ -224,3 +224,24 @@ cases:
     opening_width: 5 m
     wall_spacing: 4 m
   expect_error: invalid_value
+- id: J-1406-free-held-ends
+  title: Free top between close cross walls
+  kind: hand_calculation
+  source: H_0 = 0.6·2 = 1.2 m, 1200/200 = 6.
+  inputs:
+    height: 3 m
+    thickness: 200 mm
+    top: free
+    wall_spacing: 2 m
+  expect:
+    warnings:
+    - free_top
+    results:
+      effective_height:
+        value: 1.2
+        unit: m
+        rel_tol: 1.0e-06
+      slenderness:
+        value: 6.0
+        unit: '1'
+        rel_tol: 1.0e-06

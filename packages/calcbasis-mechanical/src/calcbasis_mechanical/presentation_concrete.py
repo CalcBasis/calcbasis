@@ -1755,6 +1755,7 @@ CONCRETES = {
             r"\psi = 1.1 - 0.65 \frac{f_{tk}}{\rho_{te} \sigma_{sq}}, \quad 0.2 \le \psi \le 1, \quad \psi = 1 \text{ for repeated load}",
             r"\rho_{te} = \frac{A_s}{A_{te}} \ge 0.01, \quad A_{te} = 0.5 b h + (b_f - b) h_f",
             r"d_{eq} = \frac{\sum n_i d_i^2}{\nu \sum n_i d_i}, \quad \nu = 1.0 \text{ ribbed}, \; 0.7 \text{ plain}, \; 0.8 \text{ epoxy}",
+            r"E_s = 200\,000 \text{ MPa}, \; 210\,000 \text{ MPa for plain bars (HPB300)}",
             r"k_r = 0.85 \text{ for a crane beam}, \; 0.7 \text{ with a mesh}, \text{ the product for both, else } 1; \quad \eta = \frac{w_{max}}{w_{lim}}",
         ],
     },
