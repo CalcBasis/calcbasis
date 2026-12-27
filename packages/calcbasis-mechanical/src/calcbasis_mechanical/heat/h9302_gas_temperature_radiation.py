@@ -13,8 +13,8 @@ CALC_ID = "mechanical/H-9302"
 
 PROBE_TESTS = nasa_probe(
     "Equations 6 and 7, tables V and VI, conclusions",
-    "Read for the radiation correction of wedge probes; the shielded ones had 0.8 of the correction of the bare ones "
-    "with the same wire.",
+    "Read for the radiation correction of wedge probes. The coefficient of the bare ones follows the wire diameter; "
+    "the shielded ones had about 0.8 for all sizes of wire.",
 )
 
 
@@ -36,7 +36,7 @@ def _tests(v, ctx) -> tuple[float, float]:
         )
     if not 0.1 <= v["wire_diameter"] <= 1.1:
         raise scope_error(CALC_ID, "the wire lies outside 0.1 mm to 1.1 mm.", "Use the balance.")
-    factor = (2.5 if v["method"] == "nasa_bare" else 2.0) * v["wire_diameter"] ** 0.45
+    factor = 2.5 * v["wire_diameter"] ** 0.45 if v["method"] == "nasa_bare" else 0.8
     factor /= flow_factor(v["mach"], v["total_pressure"])
     given, wall = v["temperature"] + ZERO, v["wall_temperature"] + ZERO
     if wall > given:
@@ -100,7 +100,7 @@ register(
     Calculation(
         id=CALC_ID,
         name="Gas temperature sensor: radiation error, bare or with a shield",
-        version="1.0.0",
+        version="1.0.1",
         summary=(
             "Error of a thermocouple in hot or cold gas because it radiates to walls of another temperature, bare "
             "or behind a radiation shield, from a heat balance or from the tests of NASA on wedge probes."
@@ -179,7 +179,7 @@ register(
             "2·h_s·(T_g − T_s) = ε_s·σ·(T_s⁴ − T_w⁴)",
             "h_r = ε·σ·(T_i² + T_o²)·(T_i + T_o)",
             "T_g − T_i = K_r/(M·p_t/p_0)^0.5·(T_i/555 K)^3.82·[1 − (T_w/T_i)⁴], p_0 = 0.1 MPa (tests)",
-            "K_r = 2.5·d^0.45 (nasa_bare), K_r = 2.0·d^0.45 (nasa_shielded), d in mm, K_r in K",
+            "K_r = 2.5·d^0.45 (nasa_bare), K_r = 0.8 (nasa_shielded, all sizes), d in mm, K_r in K",
         ),
         assumptions=(
             "The gas lets heat rays through; walls and shield surround the sensor, which is small against them.",
@@ -193,6 +193,7 @@ register(
             "Flue gas with steam, carbon dioxide or soot radiates itself and makes the error smaller.",
             "A shield slows the gas around the sensor: give the coefficient that remains inside.",
             "The equations for the probes match their tests at 810 K to 1420 K; other shapes of probe differ.",
+            "The shielded probes of the tests had wires of 0.16 mm to 0.81 mm. Their single results scatter around 0.8, up to about 1.0 for one probe.",
         ),
         sources=(
             BALANCE,

@@ -32,7 +32,7 @@ register(
     Calculation(
         id=CALC_ID,
         name="Heat duty of a crystallizer",
-        version="1.0.0",
+        version="1.0.1",
         summary=(
             "Heat to be taken out of a crystallizer, or put in: cooling of the solution, heat of crystallization, "
             "stirrer power and evaporation. With the water that would have to evaporate to do without a cooler."
@@ -98,7 +98,12 @@ register(
             Output("solution_heat", "Heat from cooling the feed.", "kW", "q_F"),
             Output("crystallization_heat", "Heat of crystallization.", "kW", "q_c"),
             Output("evaporation_heat", "Heat the evaporation takes.", "kW", "q_v"),
-            Output("adiabatic_evaporation", "Water that would evaporate without any cooler or heater.", "kg/h", "W_a"),
+            Output(
+                "adiabatic_evaporation",
+                "Water that would evaporate without any cooler or heater; 0 if the feed is too cold for it.",
+                "kg/h",
+                "W_a",
+            ),
         ),
         formulas=(
             "q_F = F·c_F·(t_F − t_P)/(3.6·10⁶)",

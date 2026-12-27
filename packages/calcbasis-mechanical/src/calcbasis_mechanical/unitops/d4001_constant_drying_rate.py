@@ -40,6 +40,8 @@ def _formula(v, ctx):
         flux = v["air_velocity"] * 3600.0 * (1.0 + w) / volume(t, w, pressure)
         out["mass_velocity"] = flux
         out["coefficient"] = 0.0204 * flux**0.8
+        if not (2450.0 <= flux <= 29300.0 and 45.0 <= t <= 150.0):
+            ctx.warn("outside_range", "The mass velocity or the temperature lies outside the range of the relation.")
     else:
         out["coefficient"] = v["heat_transfer_coefficient"]
     heat = latent_heat(surface)
@@ -55,7 +57,7 @@ register(
     Calculation(
         id=CALC_ID,
         name="Drying rate in the constant rate period",
-        version="1.0.0",
+        version="1.0.1",
         summary=(
             "Water that evaporates per area from a wet surface in an air stream. The surface takes the wet bulb "
             "temperature, and the heat from the air sets the rate. The coefficient follows from the velocity of "
@@ -105,7 +107,7 @@ register(
         ),
         formulas=(
             "G = 3600·u·(1 + W_a)/v_a",
-            "h_c = 0.0204·G^0.8 (W/(m²·K), kg/(m²·h)), or as given",
+            "h_c = 0.0204·G^0.8 for G = 2450 to 29300 kg/(m²·h) and 45 to 150 °C, or as given",
             "t_s = t_w(t_a, W_a), r_s = r(t_s)",
             "R_c = 3.6·h_c·(t_a − t_s)/r_s, q_A = h_c·(t_a − t_s)/1000",
             "m_w = R_c·A",

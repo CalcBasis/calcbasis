@@ -89,7 +89,7 @@ register(
     Calculation(
         id=CALC_ID,
         name="Two-stage evaporative cooler: indirect stage, direct stage and the supply state",
-        version="1.0.0",
+        version="1.0.1",
         summary=(
             "Air that leaves a two-stage evaporative cooler, where the first stage cools it sensibly against a "
             "wetted stream and the second wets it, with the temperature below the wet bulb point of the outdoor "
@@ -204,6 +204,7 @@ register(
             "t_2 = t_1 − ε_d·(t_1 − t_w1)",
             "The second stage keeps the enthalpy, so W_2 follows from h_1 at t_2",
             "Δt_w = t_wo − t_2, which is positive when the cooler beats a single stage",
+            "Q_s = 1.006·m_s·(t_i − t_2), with the temperature of the room t_i",
         ),
         assumptions=(
             "The first stage adds no water to the supply air, as the lecture says of an indirect stage.",

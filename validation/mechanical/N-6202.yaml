@@ -122,3 +122,23 @@ cases:
     surface: 1000 m**2
     system_flow: 100 m**3/h
   expect_error: out_of_scope
+- id: N-6202-V5
+  title: Round smoke exhaust duct at 2000 Pa
+  kind: hand_calculation
+  source: 'GB 51251, clause 6.3.3 (5): medium pressure at any pressure, half of 0.0352·2000^0.65.'
+  inputs:
+    duct: round_metal
+    service: smoke_exhaust
+    pressure: 2000 Pa
+    surface: 200 m**2
+  expect:
+    no_warnings: true
+    results:
+      coefficient:
+        value: 0.0352
+        unit: '1'
+        rel_tol: 1.0e-06
+      allowed_leakage:
+        value: 492.2799646
+        unit: m**3/h
+        rel_tol: 1.0e-06

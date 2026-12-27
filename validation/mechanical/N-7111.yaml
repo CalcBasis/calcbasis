@@ -247,3 +247,36 @@ cases:
     air_flow: 6000 m**3/h
     lift: 0.5
   expect_error: out_of_scope
+- id: N-7111-V4
+  title: Cooling coil with a linear valve
+  kind: hand_calculation
+  source: Water of 7 °C cools air of 27 °C. The share of the design output is counted without the sign.
+  inputs:
+    design_output: 40 kW
+    design_flow: 6.88 m**3/h
+    entering_water: 7 degC
+    entering_air: 27 degC
+    air_flow: 10000 m**3/h
+    lift: 0.3
+    characteristic: linear
+    authority: 0.3
+    flow_exponent: 0.5
+  expect:
+    no_warnings: true
+    results:
+      output:
+        value: -29.80268627
+        unit: kW
+        rel_tol: 1.0e-06
+      output_share:
+        value: 0.7450671568
+        unit: '1'
+        rel_tol: 1.0e-06
+      deviation:
+        value: 0.4450671568
+        unit: '1'
+        rel_tol: 1.0e-06
+      leaving_air:
+        value: 18.10367574
+        unit: degC
+        rel_tol: 1.0e-06

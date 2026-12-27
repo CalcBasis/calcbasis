@@ -22,6 +22,19 @@ def _formula(v, ctx):
                 "the states do not fall.",
                 "Order the rows from the inlet of the tube down to the evaporator.",
             )
+    if v["inlet_subcooling"] > 0.0:
+        boiling = rows[0]["temperature"] - v["inlet_subcooling"]
+        below = next((i for i, row in enumerate(rows) if row["temperature"] < boiling), None)
+        if below is None:
+            raise scope_error(
+                CALC_ID,
+                "the liquid is colder than the last state, so it does not boil within the table.",
+                "Check inlet_subcooling, or give more states.",
+            )
+        a, b = rows[below - 1], rows[below]
+        share = (a["temperature"] - boiling) / (a["temperature"] - b["temperature"])
+        inlet = rows[0]["pressure"]
+        rows = [{k: a[k] + share * (b[k] - a[k]) for k in a}, *rows[below:]]  # boiling starts here
     flux = 4.0 * (v["mass_flow"] / 3600.0) / (math.pi * bore**2)
     start = rows[0]["liquid_enthalpy"]
 
@@ -62,13 +75,11 @@ def _formula(v, ctx):
         out["choked_temperature"] = where
         ctx.warn("choked", "The flow chokes before the evaporator. A longer tube only lowers the flow.")
     if v["inlet_subcooling"] > 0.0:
-        first, second = rows[0], rows[1]
-        slope = (first["pressure"] - second["pressure"]) / (first["temperature"] - second["temperature"])
-        _, volume, reynolds = state(first)
-        liquid = flux * first["liquid_volume"]
-        out["subcooled_length"] = (
-            1000.0 * slope * v["inlet_subcooling"] / (flux / (2.0 * bore) * 0.32 * reynolds**-0.25 * liquid)
-        )
+        _, volume, reynolds = state(rows[0])
+        drop = 1000.0 * (inlet - rows[0]["pressure"])
+        out["subcooled_length"] = drop / (flux / (2.0 * bore) * 0.32 * reynolds**-0.25 * flux * volume)
+        out["two_phase_length"] = length
+        out["length"] = length + out["subcooled_length"]
     if out["inlet_reynolds"] > 1e5:
         ctx.warn("reynolds_high", "Blasius holds up to a Reynolds number of about 100 000.")
     return out
@@ -78,7 +89,7 @@ register(
     Calculation(
         id=CALC_ID,
         name="Capillary tube: length by the stepwise momentum balance, with the choked flow",
-        version="1.0.0",
+        version="1.0.1",
         summary=(
             "Length of a capillary tube of a given bore for a given refrigerant flow, found step by step from the "
             "condenser to the evaporator with the pressure drop that accelerates the flashing refrigerant and "
@@ -117,7 +128,7 @@ register(
             ),
             Param(
                 "states",
-                "Saturation states of the refrigerant, from the inlet of the tube down to the evaporator, one row per step of 1 or 2 K.",
+                "Saturation states of the refrigerant, from the pressure at the inlet of the tube down to the evaporator, one row per step of 1 or 2 K.",
                 kind="table",
                 min_rows=1,
                 max_rows=120,
@@ -176,7 +187,7 @@ register(
             ),
             Param(
                 "inlet_subcooling",
-                "Subcooling of the liquid at the inlet of the tube, for the length of the liquid part.",
+                "Subcooling of the liquid at the inlet of the tube, against the first state. The liquid flows without boiling until the pressure has fallen to its saturation pressure.",
                 unit="delta_degC",
                 symbol="Δt_sc",
                 hard_min=0.0,
@@ -186,7 +197,12 @@ register(
             ),
         ),
         outputs=(
-            Output("length", "Length of the capillary tube down to the last state or to the choked point.", "m", "L"),
+            Output(
+                "length",
+                "Length of the capillary tube down to the last state or to the choked point, with the subcooled part.",
+                "m",
+                "L",
+            ),
             Output("steps", "Steps that were used.", "1", "n_s"),
             Output("choked", "1 if the flow chokes before the last state, 0 if it does not.", "1", "c_h"),
             Output("choked_temperature", "Saturation temperature at which the flow chokes.", "degC", "t_ch"),
@@ -195,6 +211,7 @@ register(
             Output("outlet_quality", "Vapour quality at the end.", "1", "x_n"),
             Output("outlet_velocity", "Velocity at the end.", "m/s", "V_n"),
             Output("subcooled_length", "Length of the subcooled part at the inlet.", "m", "L_sc"),
+            Output("two_phase_length", "Length of the part behind it, in which the refrigerant boils.", "m", "L_tp"),
         ),
         formulas=(
             "G = 4·m_r/(π·D²)",
@@ -202,15 +219,19 @@ register(
             "μ_i = x_i·μ_g,i + (1 − x_i)·μ_f,i, Re_i = G·D/μ_i",
             "f_i = 0.32·Re_i^−0.25, V_i = G·v_i",
             "ΔL_i = [(p_i − p_i+1) − G·(V_i+1 − V_i)]/[(G/2D)·(f_i·V_i + f_i+1·V_i+1)/2]",
-            "L = Σ ΔL_i",
+            "L = L_sc + L_tp, L_tp = Σ ΔL_i",
             "The flow is choked where (p_i − p_i+1) ≤ G·(V_i+1 − V_i)",
-            "L_sc = Δp_sc/[(G/2D)·f_0·V_0] with Δp_sc = p_0 − p(t_0 − Δt_sc)",
+            "L_sc = [p_1 − p(t_b)]/[(G/2D)·f_0·V_0], t_b = t_1 − Δt_sc; state 0 is the liquid at t_b",
         ),
         assumptions=(
             ("One-dimensional flow with the same velocity for liquid and vapour, and no heat from outside the tube."),
             (
                 "The enthalpy stays the one of the inlet over the whole tube, so the flashing follows the saturation "
                 "line."
+            ),
+            (
+                "Subcooled liquid keeps its volume and its viscosity until it boils. The state at which it boils is "
+                "found between two rows of the table on a straight line."
             ),
             "The viscosity of the mixture is the share-weighted mean of the two phases.",
             (
@@ -232,10 +253,7 @@ register(
                 "Where the flow chokes the calculation stops and gives the length to that point. A longer tube then "
                 "lowers the flow instead of the pressure."
             ),
-            (
-                "The subcooled part is found with the friction factor of the inlet only; it is short against the "
-                "two-phase part."
-            ),
+            "The subcooled part is found in one step. It can be as long as the two-phase part or longer.",
             "A capillary tube suits one working point. For a load that changes use mechanical/N-8108.",
         ),
         sources=(NPTEL_EXPANSION,),

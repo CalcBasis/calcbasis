@@ -38,7 +38,7 @@ register(
     Calculation(
         id=CALC_ID,
         name="Hydraulic quick couplings: pressure and power lost",
-        version="1.0.0",
+        version="1.0.1",
         summary=(
             "Pressure and power lost in one or more hydraulic quick couplings at your flow, from one point of the "
             "maker's curve, with the largest flow for an allowed drop and the size to look for."
@@ -94,7 +94,12 @@ register(
             Output("total_drop", "Drop of all couplings.", "bar", "Δp"),
             Output("drop_of_one", "Drop of one coupling.", "bar", "Δp_1"),
             Output("power_loss", "Power turned into heat.", "kW", "P"),
-            Output("flow_coefficient", "Flow through one coupling at a drop of 1 bar.", "L/min", "Q_1"),
+            Output(
+                "flow_coefficient",
+                "Flow through one coupling at a drop of 1 bar, with the liquid of the rated point.",
+                "L/min",
+                "Q_1",
+            ),
             Output("largest_flow", "Flow at which the accepted drop is reached.", "L/min", "Q_max"),
             Output(
                 "needed_rated_flow",

@@ -2845,6 +2845,7 @@ HVAC = {
             r"h_s = h_o, \quad W_s = \frac{h_o - 1.006 \, t_s}{2501 + 1.86 \, t_s}",
             r"m_s = \frac{Q_t}{h_i - h_s}",
             r"m_w = m_s (W_s - W_o)",
+            r"Q_s = 1.006 \, m_s (t_o - t_s)",
         ],
     },
     "mechanical/N-5108": {
@@ -2878,6 +2879,7 @@ HVAC = {
             r"t_2 = t_1 - \varepsilon_d (t_1 - t_{w1})",
             r"h_2 = h_1, \quad W_2 = \frac{h_1 - 1.006 \, t_2}{2501 + 1.86 \, t_2}",
             r"\Delta t_w = t_{wo} - t_2",
+            r"Q_s = 1.006 \, m_s (t_i - t_2)",
         ],
     },
     "mechanical/N-5110": {
@@ -4381,9 +4383,9 @@ HVAC = {
             r"\mu_i = x_i \mu_{g,i} + (1 - x_i) \mu_{f,i}, \quad Re_i = \frac{G D}{\mu_i}",
             r"f_i = 0.32 \, Re_i^{-0.25}, \quad V_i = G v_i",
             r"\Delta L_i = \frac{(p_i - p_{i+1}) - G (V_{i+1} - V_i)}{\frac{G}{2D} \cdot \frac{f_i V_i + f_{i+1} V_{i+1}}{2}}",
-            r"L = \sum \Delta L_i",
+            r"L = L_{sc} + L_{tp}, \quad L_{tp} = \sum \Delta L_i",
             r"\text{choked:} \ (p_i - p_{i+1}) \le G (V_{i+1} - V_i)",
-            r"L_{sc} = \frac{\Delta p_{sc}}{\frac{G}{2D} f_0 V_0}",
+            r"L_{sc} = \frac{p_1 - p(t_b)}{\frac{G}{2D} f_0 V_0}, \quad t_b = t_1 - \Delta t_{sc}",
         ],
     },
     "mechanical/N-8107": {

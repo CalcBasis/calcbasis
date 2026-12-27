@@ -277,7 +277,7 @@ cases:
 - id: N-8106-V2
   title: The same tube with 5 K of subcooling
   kind: cross_check
-  source: The subcooled part is found with the friction factor and the liquid velocity at the inlet.
+  source: The liquid boils at 35 °C. One step takes it there from 40 °C, and the two-phase steps start from that state.
   inputs:
     mass_flow: 2.5 kg/h
     inner_diameter: 0.8 mm
@@ -287,11 +287,11 @@ cases:
     no_warnings: true
     results:
       length:
-        value: 5.17492242
+        value: 7.81991889
         unit: m
         rel_tol: 1.0e-06
       steps:
-        value: 25.0
+        value: 23
         unit: '1'
         rel_tol: 1.0e-06
       choked:
@@ -303,19 +303,23 @@ cases:
         unit: kg/(m**2*s)
         rel_tol: 1.0e-06
       inlet_reynolds:
-        value: 6845.74787
+        value: 6425.19538
         unit: '1'
         rel_tol: 1.0e-06
       outlet_quality:
-        value: 0.338462988
+        value: 0.302534019
         unit: '1'
         rel_tol: 1.0e-06
       outlet_velocity:
-        value: 47.257487
+        value: 42.3514548
         unit: m/s
         rel_tol: 1.0e-06
       subcooled_length:
-        value: 3.65059739
+        value: 3.54191478
+        unit: m
+        rel_tol: 1.0e-06
+      two_phase_length:
+        value: 4.27800411
         unit: m
         rel_tol: 1.0e-06
 - id: N-8106-V3
@@ -675,4 +679,16 @@ cases:
     - *id027
     - *id003
     - *id002
+  expect_error: out_of_scope
+- id: N-8106-R2
+  title: Subcooling beyond the table
+  kind: reject
+  source: The liquid at 30 °C does not boil between 40 and 38 °C.
+  inputs:
+    mass_flow: 2.5 kg/h
+    inner_diameter: 0.8 mm
+    states:
+    - *id002
+    - *id003
+    inlet_subcooling: 10 delta_degC
   expect_error: out_of_scope

@@ -74,7 +74,7 @@ register(
     Calculation(
         id=CALC_ID,
         name="Smoke exhaust of a smoke zone, corridor or atrium (GB 51251)",
-        version="1.0.0",
+        version="1.0.1",
         summary=(
             "Smoke to be drawn off from one smoke zone after clauses 4.6.3 to 4.6.13 of GB 51251: rooms up to 6 m "
             "by area, higher rooms by the plume of the fire, corridors, and atria by the rooms around them, with "
@@ -205,6 +205,7 @@ register(
             ),
             "The fan needs at least 1.2 times this flow: see mechanical/N-4108.",
             "Garages follow GB 50067, not this calculation.",
+            "The flow of the plume counts only for rooms above 6 m and for atria. For lower rooms and corridors it is not worked out.",
         ),
         sources=(GB_51251,),
         related=(

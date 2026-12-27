@@ -59,7 +59,7 @@ register(
     Calculation(
         id=CALC_ID,
         name="Carbon dioxide in a room: fresh air, steady level and rise with time",
-        version="1.0.0",
+        version="1.0.1",
         summary=(
             "Fresh air that keeps the carbon dioxide of the persons in a room below a limit, the steady "
             "concentration at a given flow of fresh air, and how the concentration rises during a meeting or a "
@@ -165,6 +165,7 @@ register(
             ),
             "Behind doors and in corners the level can be higher than the mean.",
             "The breath of a person is an input: take it from the standard that sets your limit.",
+            "The concentrations and times need fresh_air, 0 for a closed room. With a limit alone only the needed flow is given.",
         ),
         sources=(own("Balance of carbon dioxide", "Conservation of volume of carbon dioxide in a mixed room."),),
         related=(

@@ -306,6 +306,16 @@ CATALOG_CHANGES = {
     ],
     "mechanical/N-1203": [
         {"version": "1.0.0", "date": "2026-12-26", "kind": "added", "summary": "First release."},
+        {
+            "version": "1.0.1",
+            "date": "2026-12-27",
+            "kind": "maintenance",
+            "summary": "Says that the concentrations need the flow of fresh air.",
+            "reason": "An auditor found the description unclear or incomplete.",
+            "effect_on_results": "None. Only the text changed.",
+            "pr": 743,
+            "reported_by": "AI agent auditing the hosted service",
+        },
     ],
     "mechanical/N-1204": [
         {"version": "1.0.0", "date": "2026-12-26", "kind": "added", "summary": "First release."},
@@ -318,6 +328,16 @@ CATALOG_CHANGES = {
     ],
     "mechanical/N-1207": [
         {"version": "1.0.0", "date": "2026-12-26", "kind": "added", "summary": "First release."},
+        {
+            "version": "1.0.1",
+            "date": "2026-12-27",
+            "kind": "maintenance",
+            "summary": "Says that people_strength is 0 when the dust of the people is left out.",
+            "reason": "An auditor found the description unclear or incomplete.",
+            "effect_on_results": "None. Only the text changed.",
+            "pr": 743,
+            "reported_by": "AI agent auditing the hosted service",
+        },
     ],
     "mechanical/N-1208": [
         {"version": "1.0.0", "date": "2026-12-26", "kind": "added", "summary": "First release."},
@@ -366,6 +386,16 @@ CATALOG_CHANGES = {
     ],
     "mechanical/N-2014": [
         {"version": "1.0.0", "date": "2026-12-26", "kind": "added", "summary": "First release."},
+        {
+            "version": "1.0.1",
+            "date": "2026-12-27",
+            "kind": "maintenance",
+            "summary": "Corrects the description of the sign of supply_credit.",
+            "reason": "An auditor found the description unclear or incomplete.",
+            "effect_on_results": "None. Only the text changed.",
+            "pr": 743,
+            "reported_by": "AI agent auditing the hosted service",
+        },
     ],
     "mechanical/N-2101": [
         {"version": "1.0.0", "date": "2026-12-26", "kind": "added", "summary": "First release."},
@@ -591,6 +621,16 @@ CATALOG_CHANGES = {
     ],
     "mechanical/N-4102": [
         {"version": "1.0.0", "date": "2026-12-26", "kind": "added", "summary": "First release."},
+        {
+            "version": "1.0.1",
+            "date": "2026-12-27",
+            "kind": "maintenance",
+            "summary": "Says when the flow of the plume counts.",
+            "reason": "An auditor found the description unclear or incomplete.",
+            "effect_on_results": "None. Only the text changed.",
+            "pr": 743,
+            "reported_by": "AI agent auditing the hosted service",
+        },
     ],
     "mechanical/N-4104": [
         {"version": "1.0.0", "date": "2026-12-26", "kind": "added", "summary": "First release."},
@@ -693,12 +733,32 @@ CATALOG_CHANGES = {
     ],
     "mechanical/N-5107": [
         {"version": "1.0.0", "date": "2026-12-26", "kind": "added", "summary": "First release."},
+        {
+            "version": "1.0.1",
+            "date": "2026-12-27",
+            "kind": "maintenance",
+            "summary": "Prints the formula of the output cooling. Its description no longer says that this cooling goes to the room.",
+            "reason": "An auditor found the description unclear or incomplete.",
+            "effect_on_results": "None. Only the text changed.",
+            "pr": 743,
+            "reported_by": "AI agent auditing the hosted service",
+        },
     ],
     "mechanical/N-5108": [
         {"version": "1.0.0", "date": "2026-12-26", "kind": "added", "summary": "First release."},
     ],
     "mechanical/N-5109": [
         {"version": "1.0.0", "date": "2026-12-26", "kind": "added", "summary": "First release."},
+        {
+            "version": "1.0.1",
+            "date": "2026-12-27",
+            "kind": "maintenance",
+            "summary": "Prints the formula of the output cooling.",
+            "reason": "An auditor found the description unclear or incomplete.",
+            "effect_on_results": "None. Only the text changed.",
+            "pr": 743,
+            "reported_by": "AI agent auditing the hosted service",
+        },
     ],
     "mechanical/N-5110": [
         {"version": "1.0.0", "date": "2026-12-26", "kind": "added", "summary": "First release."},
@@ -825,6 +885,17 @@ CATALOG_CHANGES = {
     ],
     "mechanical/N-6202": [
         {"version": "1.0.0", "date": "2026-12-26", "kind": "added", "summary": "First release."},
+        {
+            "version": "1.0.1",
+            "date": "2026-12-27",
+            "kind": "correction",
+            "summary": "Smoke exhaust ducts above 1500 Pa follow the medium pressure class.",
+            "reason": "Clause 6.3.3 (5) of GB 51251 counts smoke exhaust ducts as medium pressure without a limit. The page used the high pressure class above 1500 Pa.",
+            "effect_on_results": "Only for smoke exhaust above 1500 Pa: the allowed leakage was a third of the value of the standard, on the strict side (round duct, 200 m², 2000 Pa: 164 m³/h instead of 492 m³/h).",
+            "erratum": "E-0047",
+            "pr": 743,
+            "reported_by": "AI agent auditing the hosted service",
+        },
     ],
     "mechanical/N-6203": [
         {"version": "1.0.0", "date": "2026-12-26", "kind": "added", "summary": "First release."},
@@ -879,6 +950,17 @@ CATALOG_CHANGES = {
     ],
     "mechanical/N-7105": [
         {"version": "1.0.0", "date": "2026-12-26", "kind": "added", "summary": "First release."},
+        {
+            "version": "1.0.1",
+            "date": "2026-12-27",
+            "kind": "correction",
+            "summary": "The water flow uses the 1.163 Wh/(kg·K) of the formula.",
+            "reason": "The factor 1.163 was printed in the formula but missing in the program.",
+            "effect_on_results": "water_flow only: it was 16.3 % too high (4100 W at 85/60 °C: 0.164 m³/h instead of 0.141 m³/h). Temperatures, differences and area factors are unchanged.",
+            "erratum": "E-0045",
+            "pr": 743,
+            "reported_by": "AI agent auditing the hosted service",
+        },
     ],
     "mechanical/N-7106": [
         {"version": "1.0.0", "date": "2026-12-26", "kind": "added", "summary": "First release."},
@@ -897,6 +979,17 @@ CATALOG_CHANGES = {
     ],
     "mechanical/N-7111": [
         {"version": "1.0.0", "date": "2026-12-26", "kind": "added", "summary": "First release."},
+        {
+            "version": "1.0.1",
+            "date": "2026-12-27",
+            "kind": "correction",
+            "summary": "output_share and deviation count the output of a cooling coil without its sign.",
+            "reason": "The output of a cooling coil is negative, and the shares were formed with that sign.",
+            "effect_on_results": "Only for cooling coils: output_share was negative and deviation was wrong (valve 30 % open: −0.75 and −1.05 instead of 0.75 and 0.45). Heating coils and the other outputs are unchanged.",
+            "erratum": "E-0048",
+            "pr": 743,
+            "reported_by": "AI agent auditing the hosted service",
+        },
     ],
     "mechanical/N-7112": [
         {"version": "1.0.0", "date": "2026-12-26", "kind": "added", "summary": "First release."},
@@ -906,6 +999,17 @@ CATALOG_CHANGES = {
     ],
     "mechanical/N-7201": [
         {"version": "1.0.0", "date": "2026-12-26", "kind": "added", "summary": "First release."},
+        {
+            "version": "1.0.1",
+            "date": "2026-12-27",
+            "kind": "correction",
+            "summary": "The mass of the water uses the density of water after Kell.",
+            "reason": "The approximation for the density of water was not good enough for hot water.",
+            "effect_on_results": "mass only: it was too high by about 0.8 % at 50 °C and more in hotter water. The error in cold water is below 0.1 %. The volumes are unchanged.",
+            "erratum": "E-0046",
+            "pr": 743,
+            "reported_by": "AI agent auditing the hosted service",
+        },
     ],
     "mechanical/N-7202": [
         {"version": "1.0.0", "date": "2026-12-26", "kind": "added", "summary": "First release."},
@@ -954,6 +1058,16 @@ CATALOG_CHANGES = {
     ],
     "mechanical/N-8009": [
         {"version": "1.0.0", "date": "2026-12-26", "kind": "added", "summary": "First release."},
+        {
+            "version": "1.0.1",
+            "date": "2026-12-27",
+            "kind": "maintenance",
+            "summary": "Says that the condenser characteristic gives refrigerating capacity, not rejected heat.",
+            "reason": "An auditor found the description unclear or incomplete.",
+            "effect_on_results": "None. Only the text changed.",
+            "pr": 743,
+            "reported_by": "AI agent auditing the hosted service",
+        },
     ],
     "mechanical/N-8101": [
         {"version": "1.0.0", "date": "2026-12-26", "kind": "added", "summary": "First release."},
@@ -972,6 +1086,17 @@ CATALOG_CHANGES = {
     ],
     "mechanical/N-8106": [
         {"version": "1.0.0", "date": "2026-12-26", "kind": "added", "summary": "First release."},
+        {
+            "version": "1.0.1",
+            "date": "2026-12-27",
+            "kind": "correction",
+            "summary": "With subcooled liquid at the inlet, the length is the liquid part plus the two-phase part, which starts where the liquid begins to boil. The new output two_phase_length gives the second part.",
+            "reason": "The two-phase part was always computed from saturated liquid at the first state, and the liquid part was given beside it. The source starts the two-phase part at the lower pressure at which the subcooled liquid boils and adds the two lengths.",
+            "effect_on_results": "Only for inlet_subcooling above 0: length left out the subcooled part and took the two-phase part from the wrong state, and outlet_quality and outlet_velocity were too high (R-134a, 2.5 kg/h, 0.8 mm, 5 K: 5.17 m instead of 7.82 m). Subcooling beyond the table is refused. Results without subcooling are unchanged.",
+            "erratum": "E-0042",
+            "pr": 743,
+            "reported_by": "AI agent via report_issue (#736)",
+        },
     ],
     "mechanical/N-8107": [
         {"version": "1.0.0", "date": "2026-12-26", "kind": "added", "summary": "First release."},
@@ -981,6 +1106,16 @@ CATALOG_CHANGES = {
     ],
     "mechanical/N-8109": [
         {"version": "1.0.0", "date": "2026-12-26", "kind": "added", "summary": "First release."},
+        {
+            "version": "1.0.1",
+            "date": "2026-12-27",
+            "kind": "change",
+            "summary": "Falling lines in which the pressure rises are calculated. utilization is then 0.",
+            "reason": "The negative loss was refused, although the input rise allows lines that fall.",
+            "effect_on_results": "None for lines that gave a result before.",
+            "pr": 743,
+            "reported_by": "AI agent auditing the hosted service",
+        },
     ],
     "mechanical/N-8112": [
         {"version": "1.0.0", "date": "2026-12-26", "kind": "added", "summary": "First release."},
@@ -999,6 +1134,16 @@ CATALOG_CHANGES = {
     ],
     "mechanical/N-8206": [
         {"version": "1.0.0", "date": "2026-12-26", "kind": "added", "summary": "First release."},
+        {
+            "version": "1.0.1",
+            "date": "2026-12-27",
+            "kind": "maintenance",
+            "summary": "Says what the balance point means for cooling.",
+            "reason": "An auditor found the description unclear or incomplete.",
+            "effect_on_results": "None. Only the text changed.",
+            "pr": 743,
+            "reported_by": "AI agent auditing the hosted service",
+        },
     ],
     "mechanical/N-8207": [
         {"version": "1.0.0", "date": "2026-12-26", "kind": "added", "summary": "First release."},
@@ -1074,6 +1219,16 @@ CATALOG_CHANGES = {
     ],
     "mechanical/N-8413": [
         {"version": "1.0.0", "date": "2026-12-26", "kind": "added", "summary": "First release."},
+        {
+            "version": "1.0.1",
+            "date": "2026-12-27",
+            "kind": "maintenance",
+            "summary": "Says that a given height is used as it is.",
+            "reason": "An auditor found the description unclear or incomplete.",
+            "effect_on_results": "None. Only the text changed.",
+            "pr": 743,
+            "reported_by": "AI agent auditing the hosted service",
+        },
     ],
     "mechanical/N-8501": [
         {"version": "1.0.0", "date": "2026-12-26", "kind": "added", "summary": "First release."},
@@ -3099,6 +3254,16 @@ CATALOG_CHANGES = {
     ],
     "mechanical/H-1401": [
         {"version": "1.0.0", "date": "2026-12-25", "kind": "added", "summary": "First release."},
+        {
+            "version": "1.0.1",
+            "date": "2026-12-27",
+            "kind": "maintenance",
+            "summary": "Says that solid_malkov can jump where the two equations meet.",
+            "reason": "An auditor found the description unclear or incomplete.",
+            "effect_on_results": "None. Only the text changed.",
+            "pr": 743,
+            "reported_by": "AI agent auditing the hosted service",
+        },
     ],
     "mechanical/H-1402": [
         {"version": "1.0.0", "date": "2026-12-25", "kind": "added", "summary": "First release."},
@@ -3123,6 +3288,16 @@ CATALOG_CHANGES = {
     ],
     "mechanical/H-8005": [
         {"version": "1.0.0", "date": "2026-12-25", "kind": "added", "summary": "First release."},
+        {
+            "version": "1.0.1",
+            "date": "2026-12-27",
+            "kind": "maintenance",
+            "summary": "Says that insulation_needed counts from the bare shell.",
+            "reason": "An auditor found the description unclear or incomplete.",
+            "effect_on_results": "None. Only the text changed.",
+            "pr": 743,
+            "reported_by": "AI agent auditing the hosted service",
+        },
     ],
     "mechanical/H-8007": [
         {"version": "1.0.0", "date": "2026-12-25", "kind": "added", "summary": "First release."},
@@ -3228,6 +3403,17 @@ CATALOG_CHANGES = {
     ],
     "mechanical/H-9302": [
         {"version": "1.0.0", "date": "2026-12-25", "kind": "added", "summary": "First release."},
+        {
+            "version": "1.0.1",
+            "date": "2026-12-27",
+            "kind": "correction",
+            "summary": "The coefficient of the shielded NASA probes is 0.8 for every wire diameter.",
+            "reason": "The report gives the single value 0.8 for all sizes of the shielded probes. It was read as 0.8 of the coefficient of the bare probe.",
+            "effect_on_results": "Only for method = nasa_shielded: error was wrong by the factor 2.5·d^0.45, too large above a wire of 0.13 mm (wire 0.32 mm, 1200 K, walls 600 K: 21.4 K instead of 14.3 K). The other methods are unchanged.",
+            "erratum": "E-0043",
+            "pr": 743,
+            "reported_by": "AI agent via report_issue (#739)",
+        },
     ],
     "mechanical/H-9303": [
         {"version": "1.0.0", "date": "2026-12-25", "kind": "added", "summary": "First release."},
@@ -8734,6 +8920,16 @@ CATALOG_CHANGES = {
     ],
     "mechanical/X-4009": [
         {"version": "1.0.0", "date": "2026-12-26", "kind": "added", "summary": "First release.", "pr": 649},
+        {
+            "version": "1.0.1",
+            "date": "2026-12-27",
+            "kind": "maintenance",
+            "summary": "Says how the density ratio of the liquid is taken.",
+            "reason": "An auditor found the description unclear or incomplete.",
+            "effect_on_results": "None. Only the text changed.",
+            "pr": 743,
+            "reported_by": "AI agent auditing the hosted service",
+        },
     ],
     "mechanical/X-4101": [
         {"version": "1.0.0", "date": "2026-12-26", "kind": "added", "summary": "First release.", "pr": 649},
@@ -9627,6 +9823,16 @@ CATALOG_CHANGES = {
     ],
     "mechanical/D-2303": [
         {"version": "1.0.0", "date": "2026-12-23", "kind": "added", "summary": "First release.", "pr": 537},
+        {
+            "version": "1.0.1",
+            "date": "2026-12-27",
+            "kind": "maintenance",
+            "summary": "Gives the range of the equation.",
+            "reason": "An auditor found the description unclear or incomplete.",
+            "effect_on_results": "None. Only the text changed.",
+            "pr": 743,
+            "reported_by": "AI agent auditing the hosted service",
+        },
     ],
     "mechanical/D-2307": [
         {"version": "1.0.0", "date": "2026-12-23", "kind": "added", "summary": "First release.", "pr": 537},
@@ -9718,6 +9924,16 @@ CATALOG_CHANGES = {
     ],
     "mechanical/D-3301": [
         {"version": "1.0.0", "date": "2026-12-23", "kind": "added", "summary": "First release.", "pr": 532},
+        {
+            "version": "1.0.1",
+            "date": "2026-12-27",
+            "kind": "maintenance",
+            "summary": "Says that adiabatic_evaporation is not negative.",
+            "reason": "An auditor found the description unclear or incomplete.",
+            "effect_on_results": "None. Only the text changed.",
+            "pr": 743,
+            "reported_by": "AI agent auditing the hosted service",
+        },
     ],
     "mechanical/D-3302": [
         {"version": "1.0.0", "date": "2026-12-23", "kind": "added", "summary": "First release.", "pr": 537},
@@ -9733,6 +9949,16 @@ CATALOG_CHANGES = {
     ],
     "mechanical/D-4001": [
         {"version": "1.0.0", "date": "2026-12-23", "kind": "added", "summary": "First release.", "pr": 532},
+        {
+            "version": "1.0.1",
+            "date": "2026-12-27",
+            "kind": "change",
+            "summary": "Warns when the mass velocity or the temperature lies outside the range of the relation for the coefficient.",
+            "reason": "mechanical/D-4011 gives this warning for the same relation; it was missing here.",
+            "effect_on_results": "None. Only a warning was added.",
+            "pr": 743,
+            "reported_by": "AI agent auditing the hosted service",
+        },
     ],
     "mechanical/D-4004": [
         {"version": "1.0.0", "date": "2026-12-23", "kind": "added", "summary": "First release.", "pr": 532},
@@ -9814,6 +10040,17 @@ CATALOG_CHANGES = {
     ],
     "mechanical/D-4210": [
         {"version": "1.0.0", "date": "2026-12-23", "kind": "added", "summary": "First release.", "pr": 537},
+        {
+            "version": "1.0.1",
+            "date": "2026-12-27",
+            "kind": "correction",
+            "summary": "The heating surface now passes the losses and the heat for the sweep air too.",
+            "reason": "The surface was found from the heat of the material alone, although all the heat of the steam has to pass through the tubes.",
+            "effect_on_results": "area, tubes and chosen_area were too low by the loss_share, which is not on the safe side, and evaporation_per_area too high (1000 kg/h from 40 % to 10 % with loss_share 0.1: 66.5 m² instead of 73.2 m²). Results with loss_share = 0 are unchanged.",
+            "erratum": "E-0041",
+            "pr": 743,
+            "reported_by": "AI agent via report_issue (#735)",
+        },
     ],
     "mechanical/D-4301": [
         {"version": "1.0.0", "date": "2026-12-23", "kind": "added", "summary": "First release.", "pr": 537},
@@ -12535,6 +12772,17 @@ CATALOG_CHANGES = {
     ],
     "mechanical/U-7002": [
         {"version": "1.0.0", "date": "2026-12-26", "kind": "added", "summary": "First release."},
+        {
+            "version": "1.0.1",
+            "date": "2026-12-27",
+            "kind": "correction",
+            "summary": "The number D_o is the size of the bubbles at the sparger over the hole of the sparger. The new input sparger_bubble takes that size if it is known.",
+            "reason": "The review defines this number with the bubble that the sparger makes. The page used the hole over the capillary length.",
+            "effect_on_results": "All results except diameter_number and aspect_ratio change. For water and air with holes below about 4 mm, swarm_velocity and transition_velocity were too high and holdup too low, more so for smaller holes (column 0.24 m, hole 1 mm: transition at 0.103 m/s instead of 0.044 m/s). With larger holes the velocities were a little too low.",
+            "erratum": "E-0044",
+            "pr": 743,
+            "reported_by": "AI agent via report_issue (#740)",
+        },
     ],
     "mechanical/U-7003": [
         {"version": "1.0.0", "date": "2026-12-26", "kind": "added", "summary": "First release."},
@@ -14587,6 +14835,16 @@ CATALOG_CHANGES = {
     ],
     "mechanical/F-1312": [
         {"version": "1.0.0", "date": "2026-12-22", "kind": "added", "pr": 491, "summary": "First release."},
+        {
+            "version": "1.0.1",
+            "date": "2026-12-27",
+            "kind": "maintenance",
+            "summary": "Says that the humidity counts against water below 0 °C too.",
+            "reason": "An auditor found the description unclear or incomplete.",
+            "effect_on_results": "None. Only the text changed.",
+            "pr": 743,
+            "reported_by": "AI agent auditing the hosted service",
+        },
     ],
     "mechanical/F-1401": [
         {"version": "1.0.0", "date": "2026-12-22", "kind": "added", "summary": "First release.", "pr": 453},
@@ -14744,6 +15002,16 @@ CATALOG_CHANGES = {
     ],
     "mechanical/F-2303": [
         {"version": "1.0.0", "date": "2026-12-22", "kind": "added", "pr": 481, "summary": "First release."},
+        {
+            "version": "1.0.1",
+            "date": "2026-12-27",
+            "kind": "maintenance",
+            "summary": "Says that charge_power leaves out the volumetric loss.",
+            "reason": "An auditor found the description unclear or incomplete.",
+            "effect_on_results": "None. Only the text changed.",
+            "pr": 743,
+            "reported_by": "AI agent auditing the hosted service",
+        },
     ],
     "mechanical/F-2305": [
         {"version": "1.0.0", "date": "2026-12-22", "kind": "added", "pr": 469, "summary": "First release."},
@@ -15018,6 +15286,16 @@ CATALOG_CHANGES = {
     ],
     "mechanical/F-5205": [
         {"version": "1.0.0", "date": "2026-12-22", "kind": "added", "pr": 491, "summary": "First release."},
+        {
+            "version": "1.0.1",
+            "date": "2026-12-27",
+            "kind": "maintenance",
+            "summary": "Says that flow_coefficient holds for the liquid of the rated point.",
+            "reason": "An auditor found the description unclear or incomplete.",
+            "effect_on_results": "None. Only the text changed.",
+            "pr": 743,
+            "reported_by": "AI agent auditing the hosted service",
+        },
     ],
     "mechanical/F-6001": [
         {"version": "1.0.0", "date": "2026-12-22", "kind": "added", "pr": 466, "summary": "First release."},
@@ -15058,6 +15336,16 @@ CATALOG_CHANGES = {
     ],
     "mechanical/F-6108": [
         {"version": "1.0.0", "date": "2026-12-22", "kind": "added", "pr": 473, "summary": "First release."},
+        {
+            "version": "1.0.1",
+            "date": "2026-12-27",
+            "kind": "maintenance",
+            "summary": "Says for how many pistons the factors are stored.",
+            "reason": "An auditor found the description unclear or incomplete.",
+            "effect_on_results": "None. Only the text changed.",
+            "pr": 743,
+            "reported_by": "AI agent auditing the hosted service",
+        },
     ],
     "mechanical/F-6109": [
         {"version": "1.0.0", "date": "2026-12-22", "kind": "added", "pr": 469, "summary": "First release."},

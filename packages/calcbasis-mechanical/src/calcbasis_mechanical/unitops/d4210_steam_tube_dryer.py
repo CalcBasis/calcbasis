@@ -32,7 +32,7 @@ def _formula(v, ctx):
     boil = water * latent_heat(tv) / 3600.0
     duty = (warm + boil) * (1.0 + v["loss_share"])
     flux = v["coefficient"] * (ts - tv) / 1000.0
-    area = (warm + boil) / flux
+    area = duty / flux  # all of the steam heat passes the tubes, that for the sweep air and losses too
     tube = math.pi * v["tube_diameter"] / 1000.0 * v["tube_length"]
     count = math.ceil(area / tube - 1e-9)
     steam = 3600.0 * duty / latent_heat(ts)
@@ -53,7 +53,7 @@ register(
     Calculation(
         id=CALC_ID,
         name="Steam tube rotary dryer: heating surface and tubes",
-        version="1.0.0",
+        version="1.0.1",
         summary=(
             "Heating surface and number of steam tubes of a rotary or disc dryer that heats the material by "
             "contact, with the evaporation, the heat duty and the steam it uses."
@@ -104,7 +104,8 @@ register(
             positive("tube_length", "Heated length of a tube.", "m", "L_t"),
             Param(
                 "loss_share",
-                "Heat lost and used to warm the sweep air, over the heat the material takes up.",
+                "Heat lost and used to warm the sweep air, over the heat the material takes up. It passes through the "
+                "tubes too, so it counts for the surface.",
                 unit="1",
                 symbol="y_q",
                 required=False,
@@ -128,7 +129,7 @@ register(
             "m_v = F_1·(x_1 − x_2)/(1 − x_2)",
             "q_h = F_1·[(1 − x_1)·c_s/1000 + 4.186·x_1]·(t_v − t_F)/3600",
             "q = [q_h + m_v·r(t_v)/3600]·(1 + y_q)",
-            "A = 1000·[q_h + m_v·r(t_v)/3600]/[U·(t_S − t_v)]",
+            "A = 1000·q/[U·(t_S − t_v)]",
             "n_t = ⌈1000·A/(π·d_a·L_t)⌉, A_g = n_t·π·d_a·L_t/1000",
             "S = 3600·q/r(t_S), R_S = S/m_v, R_A = m_v/A",
         ),

@@ -11,10 +11,10 @@ CALC_ID = "mechanical/N-6202"
 
 def _formula(v, ctx):
     pressure = v["pressure"]
-    if pressure > 1500.0:
-        factor = 0.0117
-    elif pressure > 500.0 or v["service"] == "smoke_exhaust":
+    if v["service"] == "smoke_exhaust" or 500.0 < pressure <= 1500.0:
         factor = 0.0352
+    elif pressure > 1500.0:
+        factor = 0.0117
     else:
         factor = 0.1056
     specific = (1.0 if v["duct"] == "rectangular_metal" else 0.5) * factor * pressure**0.65
@@ -35,7 +35,7 @@ register(
     Calculation(
         id=CALC_ID,
         name="Allowed air leakage of ducts (GB 51251, JGJ/T 440)",
-        version="1.0.0",
+        version="1.0.1",
         summary=(
             "Air that a duct may leak at its working pressure after clause 6.3.3 of GB 51251, for low, medium and "
             "high pressure systems, metal or not, rectangular or round, with a check of a test and the share of "
@@ -108,7 +108,7 @@ register(
             Output("share", "Allowed leakage over the air flow.", "1", "s_V"),
         ),
         formulas=(
-            "C_L = 0.1056 up to 500 Pa, 0.0352 up to 1500 Pa and for smoke exhaust, 0.0117 above",
+            "C_L = 0.1056 up to 500 Pa, 0.0352 up to 1500 Pa and for all smoke exhaust, 0.0117 above",
             "L_a = f·C_L·p_w^0.65, f = 1 for rectangular metal ducts, otherwise 0.5",
             "Q_a = L_a·A_d",
             "η_L = Q_m/Q_a",
@@ -119,7 +119,7 @@ register(
             "p_w is in Pa and L_a in m³/(h·m²).",
         ),
         limitations=(
-            "A smoke exhaust duct above 1500 Pa is treated as high pressure here, the stricter side.",
+            "The standard counts smoke exhaust ducts as medium pressure at any pressure, also above 1500 Pa.",
             "JGJ/T 440 has the same limit for the low pressure ducts of fresh air systems in dwellings.",
             ("Tests follow JGJ/T 141, which was not read. For European and American classes see mechanical/Q-6107."),
         ),

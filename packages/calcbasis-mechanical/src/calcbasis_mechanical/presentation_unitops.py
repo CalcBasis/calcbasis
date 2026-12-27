@@ -2000,7 +2000,7 @@ UNITOPS = {
             r"m_v = \frac{F_1 (x_1 - x_2)}{1 - x_2}",
             r"q_h = \frac{F_1 \left[ (1 - x_1) \frac{c_s}{1000} + 4.186\, x_1 \right] (t_v - t_F)}{3600}",
             r"q = \left[ q_h + \frac{m_v r(t_v)}{3600} \right] (1 + y_q)",
-            r"A = \frac{1000 \left[ q_h + m_v r(t_v) / 3600 \right]}{U (t_S - t_v)}",
+            r"A = \frac{1000\, q}{U (t_S - t_v)}",
             r"n_t = \left\lceil \frac{1000\, A}{\pi d_a L_t} \right\rceil, \quad A_g = \frac{n_t \pi d_a L_t}{1000}",
             r"S = \frac{3600\, q}{r(t_S)}, \quad R_S = \frac{S}{m_v}, \quad R_A = \frac{m_v}{A}",
         ],

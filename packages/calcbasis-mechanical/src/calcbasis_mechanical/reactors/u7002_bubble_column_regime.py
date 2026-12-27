@@ -7,7 +7,7 @@ import math
 from calcbasis import Calculation, Output, register
 
 from ._bubbles import BUBBLE_REVIEW, GAS_VELOCITY, GRAVITY, LIQUID, WIDTH, Liquid
-from ._common import exp_or_zero, positive, scope_error
+from ._common import exp_or_zero, own, positive, scope_error
 
 CALC_ID = "mechanical/U-7002"
 
@@ -18,7 +18,12 @@ def _formula(v, ctx):
         raise scope_error(CALC_ID, "the gas is denser than the liquid.", "Check the densities.")
     scale = math.sqrt(fluid.tension / (GRAVITY * (fluid.density - gas)))
     wide = (v["hydraulic_diameter"] or d) / scale
-    hole = v["opening"] / 1000.0 / scale
+    opening = v["opening"] / 1000.0
+    if v["sparger_bubble"] is None:
+        bubble = (6.0 * fluid.tension * opening / (GRAVITY * (fluid.density - gas))) ** (1.0 / 3.0)
+    else:
+        bubble = v["sparger_bubble"] / 1000.0
+    hole = bubble / opening
     aspect = v["clear_height"] / d
     swarm = (
         1.125
@@ -50,6 +55,8 @@ def _formula(v, ctx):
         "holdup_transition": ratio,
         "diameter_number": wide,
         "aspect_ratio": aspect,
+        "bubble_diameter": 1000.0 * bubble,
+        "opening_number": hole,
     }
     if u <= ratio * swarm:
         out["holdup"] = u / swarm
@@ -64,7 +71,7 @@ register(
     Calculation(
         id=CALC_ID,
         name="Flow regime of a bubble column: transition velocity",
-        version="1.0.0",
+        version="1.0.1",
         summary=(
             "Gas velocity at which even bubbling in a bubble column turns into churning flow with large bubbles, "
             "by the correlation of Besagni and Inzoli, and the holdup below it."
@@ -94,6 +101,14 @@ register(
             ),
             positive("clear_height", "Height of the liquid without gas.", "m", "H_0"),
             positive("opening", "Hole diameter of the sparger.", "mm", "d_o"),
+            positive(
+                "sparger_bubble",
+                "Diameter of the bubbles that leave the sparger, if it is known.",
+                "mm",
+                "d_b",
+                required=False,
+                default_reason="from the balance of buoyancy and surface tension at a hole, for a low gas flow",
+            ),
             *LIQUID,
             positive(
                 "gas_density",
@@ -113,11 +128,14 @@ register(
             Output("holdup_transition", "Gas holdup at the transition.", "1", "ε_t"),
             Output("diameter_number", "Hydraulic diameter without dimension: above 52 the column is wide.", "1", "D_h"),
             Output("aspect_ratio", "Height of the liquid over the diameter.", "1", "f_A"),
+            Output("bubble_diameter", "Diameter of the bubbles that leave the sparger.", "mm", "d_b"),
+            Output("opening_number", "That diameter over the hole of the sparger.", "1", "D_o"),
         ),
         formulas=(
             "u_s = 1.125·(σ_L/μ_L)·[σ_L³·ρ_L/(g·μ_L⁴)]^(−0.273)·(ρ_L/ρ_G)^0.03·D_h^0.4·f_A^(−0.3)·D_o^(−0.39)",
             "u_t = 1.55·u_s·exp(−193·ρ_G^(−0.61)·μ_L^0.5·σ_L^0.11)·D_h^0.5·f_A^(−0.31)·D_o^0.01, in SI units",
-            "D_h = d_h/l, D_o = d_o/l, l = √[σ_L/(g·(ρ_L − ρ_G))], f_A = H_0/d_c",
+            "D_h = d_h/l, l = √[σ_L/(g·(ρ_L − ρ_G))], f_A = H_0/d_c",
+            "D_o = d_b/d_o, d_b = [6·σ_L·d_o/(g·(ρ_L − ρ_G))]^(1/3) if it is not given",
             "ε_G = u_G/u_s for u_G ≤ u_t, ε_t = u_t/u_s",
         ),
         assumptions=("Liquid at rest, no solids, bubbles spread evenly by the sparger.",),
@@ -128,8 +146,15 @@ register(
             ),
             "Fine spargers put the transition off, viscous liquids and wide holes bring it on.",
             "Outside of water-like liquids the exponential falls steeply with the viscosity: test such liquids.",
+            "The review takes the size of the bubbles at the sparger from another paper that was not read. Here it is that of slow bubbling from one hole; a high gas flow per hole gives larger bubbles, so give their size if it is known.",
         ),
-        sources=(BUBBLE_REVIEW,),
+        sources=(
+            BUBBLE_REVIEW,
+            own(
+                "Bubble that leaves a hole at a low gas flow",
+                "Buoyancy π·d_b³·g·(ρ_L − ρ_G)/6 against the surface tension π·d_o·σ_L around the hole.",
+            ),
+        ),
         related=(
             "mechanical/U-7001",
             "mechanical/U-7003",

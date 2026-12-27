@@ -81,7 +81,7 @@ register(
     Calculation(
         id=CALC_ID,
         name="Balance point of a refrigeration system: compressor, condenser and evaporator together",
-        version="1.0.0",
+        version="1.0.1",
         summary=(
             "Evaporating and condensing temperature at which the capacity of the compressor, of the condenser and "
             "of the evaporator are the same, from the characteristic of each of the three, with the capacity of "
@@ -111,7 +111,7 @@ register(
             ),
             Param(
                 "condenser_slope",
-                "Capacity that the condenser carries per kelvin between the condensing temperature and the water or air that cools it.",
+                "Refrigerating capacity that the condenser allows per kelvin between the condensing temperature and the water or air that cools it. It is not the heat that the condenser rejects, which is larger by the work of the compressor.",
                 unit="kW/K",
                 symbol="G",
                 hard_min=0.001,
