@@ -32,6 +32,20 @@ const FORMULAS: Record<string, (re: number, rr: number) => number> = {
   },
 };
 
+/** The factor by the chosen formula, 64/Re in laminar flow, with the engine's warnings. */
+export function frictionFactor(re: number, rr: number, method: string, warnings: Outcome['warnings']): number {
+  if (re >= RE_LAMINAR && re <= RE_TURBULENT) {
+    warnings.push({ code: 'critical_zone', message: `Re is in the critical zone between 2000 and 4000, where the flow may be laminar or turbulent and the friction factor is not well defined. ${method === 'churchill' ? "Churchill's formula interpolates through this zone." : 'The turbulent value is shown, which is the higher one.'}` });
+  }
+  if (method === 'swamee_jain' && re > RE_TURBULENT && !(re >= 5000 && re <= 1e8 && rr >= 1e-6 && rr <= 1e-2)) {
+    warnings.push({ code: 'outside_correlation_range', message: 'The Swamee-Jain formula was stated for Re from 5000 to 1e8 and ε/d from 1e-6 to 1e-2. Use Colebrook or Serghides here.' });
+  }
+  return re < RE_LAMINAR && method !== 'churchill' ? 64 / re : FORMULAS[method](re, rr);
+}
+
+/** Choices of the input `method`. */
+export const METHODS: [string, string][] = [['colebrook', 'Colebrook (Moody chart)'], ['churchill', 'Churchill'], ['swamee_jain', 'Swamee-Jain'], ['haaland', 'Haaland'], ['serghides', 'Serghides']];
+
 export const friction: Calculator = {
   id: 'mechanical/P-303',
   version: '1.0.0',
@@ -40,7 +54,7 @@ export const friction: Calculator = {
   fields: [
     { name: 'reynolds_number', label: 'Reynolds number Re', start: '100000', help: 'Velocity × inside diameter ÷ kinematic viscosity. 1e5 is read as 100,000.' },
     { name: 'relative_roughness', label: 'Relative roughness ε/d', start: '0.0001', help: 'Wall roughness ÷ inside diameter, in the same unit. 0 for a smooth pipe.' },
-    { name: 'method', label: 'Formula for turbulent flow', choices: [['colebrook', 'Colebrook (Moody chart)'], ['churchill', 'Churchill'], ['swamee_jain', 'Swamee-Jain'], ['haaland', 'Haaland'], ['serghides', 'Serghides']] },
+    { name: 'method', label: 'Formula for turbulent flow', choices: METHODS },
   ],
   results: [
     { name: 'darcy_friction_factor', label: 'Darcy friction factor f', main: true },
@@ -52,13 +66,7 @@ export const friction: Calculator = {
     const re = v.reynolds_number as number, rr = v.relative_roughness as number, method = v.method as string;
     const warnings: Outcome['warnings'] = [];
     const laminar = 64 / re;
-    const f = re < RE_LAMINAR && method !== 'churchill' ? laminar : FORMULAS[method](re, rr);
-    if (re >= RE_LAMINAR && re <= RE_TURBULENT) {
-      warnings.push({ code: 'critical_zone', message: `Re is in the critical zone between 2000 and 4000, where the flow may be laminar or turbulent and the friction factor is not well defined. ${method === 'churchill' ? "Churchill's formula interpolates through this zone." : 'The turbulent value is shown, which is the higher one.'}` });
-    }
-    if (method === 'swamee_jain' && re > RE_TURBULENT && !(re >= 5000 && re <= 1e8 && rr >= 1e-6 && rr <= 1e-2)) {
-      warnings.push({ code: 'outside_correlation_range', message: 'The Swamee-Jain formula was stated for Re from 5000 to 1e8 and ε/d from 1e-6 to 1e-2. Use Colebrook or Serghides here.' });
-    }
+    const f = frictionFactor(re, rr, method, warnings);
     return {
       results: { darcy_friction_factor: f, fanning_friction_factor: f / 4, laminar_friction_factor: laminar, colebrook_friction_factor: re >= RE_LAMINAR ? colebrook(re, rr) : laminar },
       warnings,

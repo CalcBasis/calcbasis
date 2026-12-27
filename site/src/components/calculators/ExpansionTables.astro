@@ -1,0 +1,32 @@
+---
+// Formula of mechanical/P-601 with the expansion data of mechanical/P-111.
+import { tables, fixed } from '../../lib/calculator-data';
+import { byId, calcUrl } from '../../lib/catalog';
+const materials = ['Carbon steel', 'Stainless steel', 'Copper', 'Aluminium'];
+const both = [
+  { key: 'metric', title: 'Pipe expansion chart, mm per metre', from: '20 °C', t: '°C', per: 'mm/m', alpha: '10⁻⁶/K' },
+  { key: 'us', title: 'Pipe expansion chart, inches per 100 ft', from: '70 °F', t: '°F', per: 'in/100 ft', alpha: '10⁻⁶/°F' },
+] as const;
+---
+<p class="measure">A pipe that is free to move changes its length by ΔL = α·L·ΔT. α is the mean coefficient of thermal expansion between the two temperatures, L the length and ΔT the operating temperature minus the installation temperature. The diameter and the wall do not matter.</p>
+{both.map((b) => (
+  <>
+    <h3 class="h-mini">{b.title}</h3>
+    <p class="measure">Change of length from {b.from} to the temperature in the first column, with the mean coefficient α for the calculator. A dash means that the data does not go that high.</p>
+    <div class="scroll after" tabindex="0" role="region" aria-label={b.title}>
+      <table class="t num">
+        <thead><tr><th scope="col">Temperature<span>{b.t}</span></th>{materials.map((m) => <><th scope="col">{m}<span>{b.per}</span></th><th scope="col">α<span>{b.alpha}</span></th></>)}</tr></thead>
+        <tbody>{tables.expansions[b.key].map((r) => <tr><th scope="row">{fixed(r.t, 0)}</th>{r.cells.map((c) => <><td>{c ? fixed(c.unit_expansion, 2) : '–'}</td><td>{c ? fixed(c.mean_expansion_coefficient, b.key === 'us' ? 2 : 1) : '–'}</td></>)}</tr>)}</tbody>
+      </table>
+    </div>
+  </>
+))}
+<p class="measure after">Computed by the engine with <a href={calcUrl(byId('mechanical/P-111')!)}>thermal expansion data for piping materials</a>, which names the sources and covers more temperatures. The stainless steel is an austenitic one, type 304 or 18Cr-8Ni. Use the table of your piping code where one applies.</p>
+<h3 class="h-mini">Common mistakes</h3>
+<ul class="list">
+  <li>Using the coefficient at the operating temperature. The formula needs the mean value from the installation temperature up.</li>
+  <li>Using the carbon steel value for stainless steel, which expands about one and a half times as much.</li>
+  <li>Forgetting the cold case. A line at −50 °C gets shorter, and an outdoor line can also cool below the installation temperature.</li>
+  <li>Fixing the pipe at both ends. The wall then takes the full <a href="/calculations/mechanical/p-602-restrained-thermal-stress/">thermal stress</a>, and the anchors take a large force, whatever the length.</li>
+</ul>
+<p class="measure">To take up the movement, size an <a href="/calculations/mechanical/p-614-expansion-loop-sizing/">expansion loop, L-bend or Z-bend</a>, or find the leg length with the <a href="/calculations/mechanical/p-613-guided-cantilever-method/">guided cantilever method</a>. The <a href="/calculations/mechanical/p-612-b313-flexibility-screening/">ASME B31.3 flexibility criterion</a> shows whether a simple line needs a full stress analysis.</p>

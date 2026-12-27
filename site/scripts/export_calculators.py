@@ -19,6 +19,8 @@ HUMID_AIR, DUCT, PIPE = "mechanical/D-1001", "mechanical/Q-6105", "mechanical/P-
 CUTTING, BOLT = "mechanical/Y-1001", "mechanical/B-02-short"
 WATER, GEAR_RATIO, BELT = "mechanical/P-122", "mechanical/M-4019", "mechanical/M-6001"
 BEAM, I_SECTION = "mechanical/G-3601", "mechanical/G-1201"
+PRESSURE_DROP, MANNING, AFFINITY = "mechanical/P-304", "mechanical/P-308", "mechanical/P-339"
+EXPANSION, SPRING, SHOULDER = "mechanical/P-601", "mechanical/M-5101", "mechanical/M-1201"
 
 
 PIPE_SCHEDULES = ("10", "20", "30", "STD", "40", "60", "XS", "80", "100", "120", "140", "160", "XXS")
@@ -189,6 +191,73 @@ CASES = {
             arrangement=[None, "crossed"],
         ),
         {"small_diameter": 100},
+    ],
+    PRESSURE_DROP: [
+        *_grid(
+            inside_diameter=[0, 15.8, 102.26, 600],
+            length=[100],
+            volumetric_flow=[0, 0.05, 0.12, 3, 50, 2000],
+            density=[1.2, 998.2],
+            dynamic_viscosity=[0.0181, 1.002, 80],
+            roughness=[-0.1, 0, 0.046, 1.5],
+            method=[None, "churchill", "swamee_jain", "haaland", "serghides"],
+        ),
+        {"inside_diameter": 100, "length": 10, "volumetric_flow": 5},
+    ],
+    MANNING: _grid(
+        inside_diameter=[None, 0, 100, 300, 1200],
+        slope=[0, 0.0005, 0.01, 0.2],
+        manning_n=[0, 0.007, 0.013, 0.04],
+        depth_ratio=[None, 0, 0.05, 0.5, 0.9, 0.95, 1, 1.01],
+    ),
+    AFFINITY: _grid(
+        volumetric_flow_1=[0, 100],
+        head_1=[30],
+        speed_1=[None, 1750],
+        speed_2=[None, 700, 1450, 2200],
+        impeller_diameter_1=[None, 250],
+        impeller_diameter_2=[None, 190, 230, 250, 260],
+        power_1=[None, 11],
+        npsh_required_1=[None, 3],
+    ),
+    EXPANSION: _grid(
+        length=[None, 0, 30],
+        mean_expansion_coefficient=[0, 1.2e-5, 4e-4],
+        operating_temperature=[-274, -160, 20, 400],
+        installation_temperature=[None, -300, 5],
+    ),
+    SPRING: [
+        *_grid(
+            wire_diameter=[0, 0.5, 2, 5],
+            coil_diameter=[4, 16, 45],
+            active_coils=[None, 7.5],
+            force=[None, 60, 400],
+            deflection=[None, 10],
+            preload_force=[None, 20, 100],
+            shear_modulus=[None, 70000],
+        ),
+        *_grid(
+            wire_diameter=[2],
+            coil_diameter=[16],
+            active_coils=[8],
+            force=[60, 150],
+            free_length=[None, 20, 50],
+            solid_length=[None, 20],
+            allowable_stress=[None, 300, 800],
+            tensile_strength=[None, 900, 1900],
+        ),
+    ],
+    SHOULDER: [
+        *_grid(
+            small_diameter=[50],
+            large_diameter=[50, 50.4, 50.5, 53, 70, 150, 200],
+            notch_radius=[0.4, 0.5, 0.9, 4, 12, 25, 26],
+            axial_force=[None, -30],
+            bending_moment=[None, 0, 400],
+            torque=[None, 600],
+            yield_strength=[None, 60, 900],
+        ),
+        {"small_diameter": 50},
     ],
 }
 
@@ -372,6 +441,112 @@ def _wraps() -> list[dict]:
     return rows
 
 
+def _drops() -> dict:
+    """Pressure drop of water in schedule 40 steel pipe, at common velocities."""
+
+    def table(
+        flows: tuple, unit: str, length: dict, pressure: str, velocity: str, slowest: float, fastest: float, water: dict
+    ) -> dict:
+        rows = []
+        for flow in flows:
+            cells = []
+            for size in sizes:
+                bore = _run(PIPE, {"nominal_size": size, "schedule": "40"})["inside_diameter"]
+                r = _run(PRESSURE_DROP, {"inside_diameter": _q(bore, "mm"), "length": length,
+                                         "volumetric_flow": _q(flow, unit), "density": _q(water["density"], "kg/m**3"),
+                                         "dynamic_viscosity": _q(water["dynamic_viscosity"], "mPa*s"),
+                                         "roughness": _q(0.046, "mm")},
+                         output_units={"pressure_drop": pressure, "velocity": velocity})  # fmt: skip
+                cells.append(r["pressure_drop"] if slowest <= r["velocity"] <= fastest else None)
+            rows.append({"flow": flow, "cells": cells})
+        return {"sizes": sizes, "rows": rows}
+
+    sizes = ("1", "1-1/2", "2", "3", "4", "6", "8", "10")
+    gpm = (5, 10, 15, 20, 30, 50, 75, 100, 150, 200, 300, 500, 750, 1000, 1500, 2000)
+    m3h = (1, 2, 3, 5, 7.5, 10, 15, 20, 30, 50, 75, 100, 150, 200, 300, 500)
+    return {
+        "us": table(gpm, "gal/min", _q(100, "ft"), "psi", "ft/s", 1, 12, _run(WATER, {"temperature": _q(60, "degF")})),
+        "metric": table(m3h, "m**3/h", _q(1, "m"), "Pa", "m/s", 0.3, 3.5, _run(WATER, {"temperature": _q(20, "degC")})),
+    }
+
+
+def _sewers() -> dict:
+    """Part-full pipes against full ones, and the flow of full pipes with n = 0.013."""
+
+    def table(sizes: tuple, unit: str, flow: str) -> list[dict]:
+        return [{"size": d, "flows": [
+            _run(MANNING, {"inside_diameter": _q(d, unit), "slope": _q(s, "percent"), "manning_n": 0.013},
+                 output_units={"volumetric_flow": flow})["volumetric_flow"]
+            for s in slopes]} for d in sizes]  # fmt: skip
+
+    slopes = (0.25, 0.5, 1, 2, 4)
+    depths = (0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1)
+    return {
+        "slopes": slopes,
+        "us": table((4, 6, 8, 10, 12, 15, 18, 24, 30, 36), "inch", "gal/min"),
+        "metric": table((100, 150, 200, 250, 300, 400, 500, 600, 800, 1000), "mm", "L/s"),
+        "depths": [{"depth": y, **_run(MANNING, {"inside_diameter": _q(300, "mm"), "slope": 0.01, "manning_n": 0.013,
+                                                 "depth_ratio": y})} for y in depths],
+    }  # fmt: skip
+
+
+def _expansions() -> dict:
+    """Expansion of pipe materials between installation and operating temperature (mechanical/P-111)."""
+    materials = ("carbon_steel", "austenitic_stainless_steel", "copper", "aluminium")
+
+    def table(start: dict, temperatures: tuple, unit: str, per_length: str, coefficient: str) -> list[dict]:
+        rows = []
+        for t in temperatures:
+            cells = []
+            for material in materials:
+                r = api.run_calculation(
+                    "mechanical/P-111",
+                    {"material": material, "installation_temperature": start, "operating_temperature": _q(t, unit)},
+                    output_units={"unit_expansion": per_length, "mean_expansion_coefficient": coefficient},
+                )
+                ok = r["status"] == "ok"
+                cells.append({k: r["results"][k]["value"] for k in ("unit_expansion", "mean_expansion_coefficient")}
+                             if ok else None)  # fmt: skip
+            rows.append({"t": t, "cells": cells})
+        return rows
+
+    return {
+        "metric": table(_q(20, "degC"), (-50, 0, 60, 80, 100, 150, 200, 250, 300, 400, 500), "degC", "mm/m", "um/(m*K)"),
+        "us": table(_q(70, "degF"), (-50, 32, 140, 180, 212, 300, 400, 500, 600, 800, 1000), "degF", "inch/hft",
+                    "uinch/(inch*delta_degF)"),
+    }  # fmt: skip
+
+
+def _shoulders() -> dict:
+    """Stress concentration factors by r/d and D/d."""
+    steps = (1.05, 1.1, 1.2, 1.5, 2, 3)
+    rows = []
+    for r in (0.01, 0.02, 0.03, 0.05, 0.075, 0.1, 0.15, 0.2, 0.3):
+        cells = [_run(SHOULDER, {"small_diameter": _q(100, "mm"), "large_diameter": _q(100 * s, "mm"),
+                                 "notch_radius": _q(100 * r, "mm")}) for s in steps]  # fmt: skip
+        rows.append({"r": r, "cells": cells})
+    return {"steps": steps, "rows": rows}
+
+
+def _pump_speeds() -> list[dict]:
+    """Flow, head and power of a pump by speed, in percent."""
+    rows = []
+    for speed in (110, 100, 95, 90, 85, 80, 75, 70, 60, 50):
+        inputs = {"volumetric_flow_1": _q(100, "m**3/h"), "head_1": _q(100, "m"), "power_1": _q(100, "kW"),
+                  "speed_1": _q(100, "rpm"), "speed_2": _q(speed, "rpm")}  # fmt: skip
+        rows.append({"speed": speed, **_run(AFFINITY, inputs)})
+    return rows
+
+
+def _spring_factors() -> list[dict]:
+    """Stress correction factor by spring index."""
+    rows = []
+    for w in (4, 5, 6, 7, 8, 10, 12, 15, 20):
+        inputs = {"wire_diameter": _q(1, "mm"), "coil_diameter": _q(w, "mm"), "active_coils": 8, "force": _q(1, "N")}
+        rows.append({"index": w, **_run(SPRING, inputs)})
+    return rows
+
+
 US = {
     "saturation_temperature": "degF", "saturation_pressure": "psi",
     "liquid_specific_volume": "ft**3/lb", "vapour_specific_volume": "ft**3/lb",
@@ -464,6 +639,12 @@ def _tables() -> dict:
         "waters": _waters(),
         "ratios": _ratios(),
         "wraps": _wraps(),
+        "drops": _drops(),
+        "sewers": _sewers(),
+        "expansions": _expansions(),
+        "shoulders": _shoulders(),
+        "pump_speeds": _pump_speeds(),
+        "spring_factors": _spring_factors(),
     }  # fmt: skip
 
 
