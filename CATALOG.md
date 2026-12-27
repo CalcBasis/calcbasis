@@ -246,7 +246,7 @@ Every calculation is listed here, including closed-source ones: what it does, it
 | [`mechanical/A-6406`](#mechanicala-6406) | Fillet welds in aluminium, directional method (EN 1999-1-1) | `open` | available | 1.0.0 | 6 |
 | [`mechanical/A-6407`](#mechanicala-6407) | Soft zone beside aluminium welds (EN 1999-1-1) | `open` | available | 1.0.0 | 5 |
 | [`mechanical/A-6408`](#mechanicala-6408) | Fillet and butt welds in aluminium (US 1967 edition) | `open` | available | 1.0.0 | 6 |
-| [`mechanical/A-6409`](#mechanicala-6409) | Strength of aluminium welds: groove, fillet, plug and stud (US manual 2020) | `open` | available | 1.0.0 | 20 |
+| [`mechanical/A-6409`](#mechanicala-6409) | Strength of aluminium welds: groove, fillet, plug and stud (US manual 2020) | `open` | available | 1.0.1 | 21 |
 | [`mechanical/A-6410`](#mechanicala-6410) | Butt and fillet welds in aluminium, permissible load (IS 8147) | `open` | available | 1.0.0 | 5 |
 | [`mechanical/A-6411`](#mechanicala-6411) | Butt and fillet joints made by welding in aluminium (Russian code SP 128) | `open` | available | 1.0.0 | 8 |
 | [`mechanical/A-6412`](#mechanicala-6412) | Size of aluminium fillet welds as strong as the plate beside them (EN 1999-1-1) | `open` | available | 1.0.0 | 7 |
@@ -301,7 +301,7 @@ Every calculation is listed here, including closed-source ones: what it does, it
 | [`mechanical/A-8301`](#mechanicala-8301) | Corrosion protection where aluminium touches other metals (EN 1999-1-1) | `open` | available | 1.0.0 | 9 |
 | [`mechanical/A-8302`](#mechanicala-8302) | Corrosion protection of aluminium by durability rating (EN 1999-1-1) | `open` | available | 1.0.0 | 9 |
 | [`mechanical/A-8303`](#mechanicala-8303) | Anodic coating thickness for aluminium structures (GB 50429) | `open` | available | 1.0.0 | 6 |
-| [`mechanical/A-8304`](#mechanicala-8304) | Corrosion protection of aluminium structures and joints (IS 8147) | `open` | available | 1.0.0 | 11 |
+| [`mechanical/A-8304`](#mechanicala-8304) | Corrosion protection of aluminium structures and joints (IS 8147) | `open` | available | 1.0.1 | 13 |
 | [`mechanical/A-8305`](#mechanicala-8305) | Growth of pits in aluminium over time (cube root law) | `open` | available | 1.0.0 | 6 |
 | [`mechanical/A-8306`](#mechanicala-8306) | Galvanic corrosion of aluminium: effect of the area ratio | `open` | available | 1.0.0 | 6 |
 | [`mechanical/A-9001`](#mechanicala-9001) | Compression flange of aluminium roof panels (GB 50429) | `open` | available | 1.0.0 | 7 |
@@ -1673,7 +1673,7 @@ Every calculation is listed here, including closed-source ones: what it does, it
 | [`mechanical/G-5402`](#mechanicalg-5402) | Welded plate girder: bending, shear, stiffeners and flange welds (AISC 360 F, G, J) | `cloud` | hosted | — | — |
 | [`mechanical/G-5403`](#mechanicalg-5403) | Cover plate cut-off point and end extension (GB 50017) | `open` | available | 1.0.0 | 10 |
 | [`mechanical/G-5404`](#mechanicalg-5404) | Hybrid girders: flange and web of different steel grades (EN 1993-1-5 4.3(6)) | `open` | available | 1.0.0 | 10 |
-| [`mechanical/G-5405`](#mechanicalg-5405) | Box and tub girder compression flange with torsion (AASHTO LRFD) | `open` | available | 1.0.0 | 11 |
+| [`mechanical/G-5405`](#mechanicalg-5405) | Box and tub girder compression flange with torsion (AASHTO LRFD) | `open` | available | 1.0.1 | 11 |
 | [`mechanical/G-5406`](#mechanicalg-5406) | Single rectangular web opening: Vierendeel stresses in the tees | `cloud` | hosted | — | — |
 | [`mechanical/G-5407`](#mechanicalg-5407) | Web opening detailing limits (GB 50017) | `open` | available | 1.0.0 | 10 |
 | [`mechanical/G-5408`](#mechanicalg-5408) | Cellular beam: Vierendeel and web-post stresses at circular openings | `cloud` | hosted | — | — |
@@ -2132,7 +2132,7 @@ Every calculation is listed here, including closed-source ones: what it does, it
 | [`mechanical/G-8413`](#mechanicalg-8413) | Fire resistance of steel members by the load-bearing capacity method (GB 51249) | `open` | available | 1.1.1 | 28 |
 | [`mechanical/G-8414`](#mechanicalg-8414) | Steel member heating in fire and fire protection thickness (GB 51249) | `open` | available | 1.0.0 | 14 |
 | [`mechanical/G-8415`](#mechanicalg-8415) | Composite beam in fire (EN 1994-1-2) | `cloud` | hosted | — | — |
-| [`mechanical/G-8416`](#mechanicalg-8416) | Equivalent time of standard fire exposure t_e,d (EN 1991-1-2 annex F) | `open` | available | 1.0.0 | 8 |
+| [`mechanical/G-8416`](#mechanicalg-8416) | Equivalent time of standard fire exposure t_e,d (EN 1991-1-2 annex F) | `open` | available | 1.0.1 | 9 |
 | [`mechanical/G-8417`](#mechanicalg-8417) | Steel strength and stiffness in a lasting high-temperature environment, 100 to 600 °C (GB 50017) | `cloud` | hosted | — | — |
 | [`mechanical/G-8501`](#mechanicalg-8501) | Expected steel strength for seismic design, Ry and Rt (AISC 341) | `cloud` | hosted | — | — |
 | [`mechanical/G-8502`](#mechanicalg-8502) | Strong column, weak beam check at a steel frame joint (GB 50011, GB 50017) | `open` | available | 1.1.0 | 19 |
@@ -21273,7 +21273,7 @@ Related: `mechanical/A-1205`, `mechanical/A-2305`, `mechanical/A-6401`, `mechani
 
 **Strength of aluminium welds: groove, fillet, plug and stud (US manual 2020)**
 
-Tier `open` · version 1.0.0 · verified by test cases, open to community checking
+Tier `open` · version 1.0.1 · verified by test cases, open to community checking
 
 Force that an aluminium weld may carry, as the lesser of the softened base metal and the weld metal, by the Aluminum Design Manual 2020.
 
@@ -21316,7 +21316,7 @@ When to use: Use this for the size of a weld. The metal beside an aluminium weld
 - `R_B = F_tuw·S_w·L_we, R_W = F_tux·S_w·L_we (complete_groove, normal)`
 - `R_B = F_tuw·S_w·L_we, R_W = 0.6·F_tux·S_w·L_we (partial_groove, normal)`
 - `R_B = 0.6·F_tuw·S_w·L_we, R_W = 0.6·F_tux·S_w·L_we (groove, shear)`
-- `R_B = 0.6·F_tuw·S_w·L_we, R_W = 0.6·0.85·F_tux·S_we·L_we, S_we = S_w/sqrt(2) (fillet); times 1.36 (transverse)`
+- `R_B = 0.6·F_tuw·S_w·L_we, R_W = 0.6·0.85·F_tux·S_we·L_we, S_we = S_w/sqrt(2) (fillet); R_W times 1.36 (transverse)`
 - `R_B = 0.6·F_tuw·A_p, R_W = 0.6·F_tux·A_p (plug)`
 - `R_B = c·F_tuw·π·D²/4, R_W = c·F_tux·π·(D − 1.191·p)²/4, c = 1 (normal), 0.6 (shear) (stud)`
 - `S_w ≤ L_we/4, L_we ≤ 100·S_w (end_loaded) (fillet)`
@@ -21335,19 +21335,20 @@ When to use: Use this for the size of a weld. The metal beside an aluminium weld
 - Welds along a member that only carry its own stress along the weld need no check for that stress.
 - The welded base metal beside the joint must also carry the force. Use A-1206 or the net section there.
 - Not for repeated loads. A weld that is heat treated again after welding has other strengths.
-- The 1.36 for a load across a fillet weld is an option of the manual. With bending of the root do not use it.
+- The 1.36 for a load across a fillet weld is an option of the manual, for the weld metal only. With bending of the root do not use it.
 
 **Methods and sources**
 
 - Aluminum Design Manual 2020, errata 1 (May 2020) (The Aluminum Association). Status: method_cited. Areas, stresses, least sizes and factors. Method cited; text not reproduced. Read online on 2026-12-24. <https://www.aluminum.org/sites/default/files/2021-11/Erratum%201_Parts%20I_II_VI_Final%20(2)_Correct%20Document.pdf>
 - Aluminum Design Manual 2015, errata 1 (March 2015) (The Aluminum Association). Status: method_cited. The same table in the edition before. Method cited; text not reproduced. Read online on 2026-12-24. <https://www.aluminum.org/sites/default/files/2021-10/ADM2015Errata%231.pdf>
 
-**Verification**: 20 cases (3 boundary, 9 hand_calculation, 4 published, 4 reject), in [`validation/mechanical/A-6409.yaml`](validation/mechanical/A-6409.yaml).
+**Verification**: 21 cases (3 boundary, 10 hand_calculation, 4 published, 4 reject), in [`validation/mechanical/A-6409.yaml`](validation/mechanical/A-6409.yaml).
 
 Related: `mechanical/A-6401`, `mechanical/A-1206`, `mechanical/A-1005`
 
 **History**
 
+- 2026-12-27 · 1.0.1 · correction · The factor 1.36 for a fillet weld loaded across its length now raises the weld metal only. ([#730](https://github.com/CalcBasis/calcbasis/pull/730))
 - 2026-12-24 · 1.0.0 · added · First release. ([#575](https://github.com/CalcBasis/calcbasis/pull/575))
 
 ## mechanical/A-6410
@@ -24385,7 +24386,7 @@ Related: `mechanical/A-1001`
 
 **Corrosion protection of aluminium structures and joints (IS 8147)**
 
-Tier `open` · version 1.0.0 · verified by test cases, open to community checking
+Tier `open` · version 1.0.1 · verified by test cases, open to community checking
 
 General protection of an aluminium structure and the procedure for its joints with aluminium, steel, lead or copper, by the environment, to IS 8147.
 
@@ -24411,7 +24412,7 @@ When to use: Use this for structures to the Indian standard. It gives the protec
 
 **Formulas**
 
-- `k_P: table 18; rating B above 3.15 mm needs no protection`
+- `k_P: table 18; rating B above 3.15 mm needs no protection in moderate industrial and marine places`
 - `k_J: table 19 for aluminium, 20 for galvanized steel, 21 for steel, iron and lead, 22 for corrosion-resisting steel`
 - `aluminium with ferrous bolts: values in brackets of table 19; 3 in place of 4 for corrosion-resisting bolts`
 - `copper: k_J = 3 in mild places, otherwise 5`
@@ -24432,12 +24433,13 @@ When to use: Use this for structures to the Indian standard. It gives the protec
 
 - IS 8147:1976, Code of practice for use of aluminium alloys in structures (Bureau of Indian Standards). Status: method_cited. Protection of structures and joints. Method cited; text not reproduced. Read from the public copy at law.resource.org on 2026-12-23.
 
-**Verification**: 11 cases (1 boundary, 7 published, 3 reject), in [`validation/mechanical/A-8304.yaml`](validation/mechanical/A-8304.yaml).
+**Verification**: 13 cases (1 boundary, 9 published, 3 reject), in [`validation/mechanical/A-8304.yaml`](validation/mechanical/A-8304.yaml).
 
 Related: `mechanical/A-8301`, `mechanical/A-8302`, `mechanical/A-6301`
 
 **History**
 
+- 2026-12-27 · 1.0.1 · correction · Alloys of rating B need protection in severe industrial air at every thickness. ([#730](https://github.com/CalcBasis/calcbasis/pull/730))
 - 2026-12-24 · 1.0.0 · added · First release. ([#554](https://github.com/CalcBasis/calcbasis/pull/554))
 
 ## mechanical/A-8305
@@ -112037,7 +112039,7 @@ Related: `mechanical/G-5004`, `mechanical/G-5101`
 
 **Box and tub girder compression flange with torsion (AASHTO LRFD)**
 
-Tier `open` · version 1.0.0 · verified by test cases, open to community checking
+Tier `open` · version 1.0.1 · verified by test cases, open to community checking
 
 Flexural resistance of the bottom flange of a steel box or tub girder in compression, with or without longitudinal stiffeners, reduced for the shear stress from torsion.
 
@@ -112089,7 +112091,7 @@ When to use: Use this for the bottom flange over the piers of a box or tub girde
 - `λ_f = w/t_f, λ_p = 0.57·√(E·k/(F_yc·Δ)), λ_r = 0.95·√(E·k/F_yr)`
 - `F_yr = (Δ − r)·F_yc ≤ F_yw`
 - `λ_f ≤ λ_p: F_cb = R_b·R_h·F_yc·Δ`
-- `λ_f ≤ λ_r: F_cb = R_b·R_h·F_yc·[Δ − (Δ − (Δ − 0.3)/R_h)·(λ_f − λ_p)/(λ_r − λ_p)]`
+- `λ_f ≤ λ_r: F_cb = R_b·R_h·F_yc·[Δ − (Δ − (Δ − r)/R_h)·(λ_f − λ_p)/(λ_r − λ_p)]`
 - `λ_f > λ_r: F_cb = 0.9·E·R_b·k/λ_f²`
 - `F_nc = F_cb·√(1 − (f_v/(φ_v·F_cv))²), F_cv = 0.58·F_yc for λ_f ≤ 1.12·√(E·k_s/F_yc)`
 
@@ -112097,6 +112099,7 @@ When to use: Use this for the bottom flange over the piers of a box or tub girde
 
 - The flange is fully effective: its width is at most one fifth of the effective span.
 - The stiffeners have the same yield strength as the flange and divide it into equal panels.
+- The residual stress ratio r counts in F_yr and in the line between λ_p and λ_r. The straight girder example has 0.4 in F_yr but 0.3 in the line, which ends above the elastic curve; the page does not follow it there.
 - For two stiffeners k comes from the stiffness that the standard requires, I_s = 1.12·k³·w·t_f³.
 
 **Limitations**
@@ -112111,12 +112114,13 @@ When to use: Use this for the bottom flange over the piers of a box or tub girde
 - FHWA-HIF-16-002 Vol. 25, Steel Bridge Design Handbook, Design Example 5: Curved Tub Girder Bridge (2015) (US Federal Highway Administration). Status: public_domain. Read on 2026-12-23 from the copy in the US national transportation library. <https://rosap.ntl.bts.gov/view/dot/42896>
 - FHWA-HIF-16-002 Vol. 24, Steel Bridge Design Handbook, Design Example 4: Straight Tub Girder Bridge (2015) (US Federal Highway Administration). Status: public_domain. Read on 2026-12-23 from the copy in the US national transportation library. <https://rosap.ntl.bts.gov/view/dot/42899>
 
-**Verification**: 11 cases (1 boundary, 3 hand_calculation, 3 published, 4 reject), in [`validation/mechanical/G-5405.yaml`](validation/mechanical/G-5405.yaml).
+**Verification**: 11 cases (1 boundary, 4 hand_calculation, 2 published, 4 reject), in [`validation/mechanical/G-5405.yaml`](validation/mechanical/G-5405.yaml).
 
 Related: `mechanical/G-7180`, `mechanical/G-3509`
 
 **History**
 
+- 2026-12-27 · 1.0.1 · correction · The line between the compact and the noncompact limit now ends at the yield strength less the residual_ratio that you enter. ([#730](https://github.com/CalcBasis/calcbasis/pull/730))
 - 2026-12-23 · 1.0.0 · added · First release. ([#519](https://github.com/CalcBasis/calcbasis/pull/519))
 
 ## mechanical/G-5406
@@ -144661,7 +144665,7 @@ Related: `mechanical/G-8403`, `mechanical/G-8404`, `mechanical/G-8405`, `mechani
 
 **Equivalent time of standard fire exposure t_e,d (EN 1991-1-2 annex F)**
 
-Tier `open` · version 1.0.0 · verified by test cases, open to community checking
+Tier `open` · version 1.0.1 · verified by test cases, open to community checking
 
 Equivalent time of standard fire exposure t_e,d = q_f,d·k_b·w_f·k_c of a compartment from the design fire load density, the thermal properties of the enclosure, the ventilation factor from the openings or the opening factor, and the material of the members, with the check t_e,d < t_fi,d, to EN 1991-1-2 annex F.
 
@@ -144673,7 +144677,7 @@ When to use: Use this to convert the design fire load of a compartment into an e
 | --- | --- | --- | --- | --- |
 | `fire_load_density` | MJ/m**2 | yes | > 0 | Design fire load density q_f,d related to the floor area A_f (EN 1991-1-2 annex E). |
 | `material` | — | yes | one of: `reinforced_concrete`, `protected_steel`, `unprotected_steel` | Member material for k_c (table F.1): reinforced_concrete, protected_steel or unprotected_steel. |
-| `ventilation_method` | — | yes | one of: `openings`, `opening_factor` | openings: w_f by (F.3) from H, α_v and α_h; opening_factor: w_f = O^½·A_t/A_f (F.4), A_f < 100 m². |
+| `ventilation_method` | — | yes | one of: `openings`, `opening_factor` | openings: w_f by (F.3) from H, α_v and α_h; opening_factor: w_f = O^(−½)·A_f/A_t (F.4), A_f < 100 m². |
 | `compartment_height` | m | no | > 0 | Height of the fire compartment H (F.3). |
 | `vertical_opening_ratio` | — | no | ≥ 0.025, ≤ 0.25 | α_v = A_v/A_f, vertical openings in the façade over the floor area (F.3). |
 | `horizontal_opening_ratio` | — | no | ≥ 0; default 0 | α_h = A_h/A_f, horizontal openings in the roof over the floor area. |
@@ -144701,7 +144705,7 @@ When to use: Use this to convert the design fire load of a compartment into an e
 - `k_b = 0.07 (no assessment, or b < 720);   0.055 (720 ≤ b ≤ 2500);   0.04 (b > 2500)`
 - `w_f = (6.0/H)^0.3·[0.62 + 90(0.4 − α_v)⁴/(1 + b_v·α_h)] ≥ 0.5,   0.025 ≤ α_v ≤ 0.25`
 - `b_v = 12.5(1 + 10α_v − α_v²) ≥ 10`
-- `A_f < 100 m², no roof openings:   w_f = O^½·A_t/A_f`
+- `A_f < 100 m², no roof openings:   w_f = O^(−½)·A_f/A_t`
 
 **Assumptions**
 
@@ -144716,12 +144720,13 @@ When to use: Use this to convert the design fire load of a compartment into an e
 
 **Methods and sources**
 
-- EN 1991-1-2:2002, Eurocode 1: Actions on structures, Part 1-2: Actions on structures exposed to fire (CEN). Status: method_cited. t_e,d = q_f,d·k_b·w_f·k_c [min]; k_c = 1.0 for reinforced concrete and protected steel, 13.7·O for unprotected steel; k_b = 0.07 min·m²/MJ without a detailed assessment, otherwise 0.04 (b > 2500), 0.055 (720 ≤ b ≤ 2500) or 0.07 (b < 720); w_f = (6.0/H)^0.3·[0.62 + 90(0.4 − α_v)⁴/(1 + b_v·α_h)] ≥ 0.5 with α_v = A_v/A_f (0.025 to 0.25), α_h = A_h/A_f, b_v = 12.5(1 + 10α_v − α_v²) ≥ 10; for A_f < 100 m² without roof openings w_f = O^½·A_f/A_t may be used; verify t_e,d < t_fi,d. Not applicable to composite steel-concrete or timber construction. Method cited; text not reproduced. Checked against the public copy (PDF pages 55 and 56) on 2026-12-19.
+- EN 1991-1-2:2002, Eurocode 1: Actions on structures, Part 1-2: Actions on structures exposed to fire (CEN). Status: method_cited. t_e,d = q_f,d·k_b·w_f·k_c [min]; k_c = 1.0 for reinforced concrete and protected steel, 13.7·O for unprotected steel; k_b = 0.07 min·m²/MJ without a detailed assessment, otherwise 0.04 (b > 2500), 0.055 (720 ≤ b ≤ 2500) or 0.07 (b < 720); w_f = (6.0/H)^0.3·[0.62 + 90(0.4 − α_v)⁴/(1 + b_v·α_h)] ≥ 0.5 with α_v = A_v/A_f (0.025 to 0.25), α_h = A_h/A_f, b_v = 12.5(1 + 10α_v − α_v²) ≥ 10; for A_f < 100 m² without roof openings w_f = O^(−½)·A_f/A_t may be used; verify t_e,d < t_fi,d. Not applicable to composite steel-concrete or timber construction. Method cited; text not reproduced. Checked against the public copy (PDF pages 55 and 56) on 2026-12-27.
 
-**Verification**: 8 cases (2 boundary, 3 hand_calculation, 3 reject), in [`validation/mechanical/G-8416.yaml`](validation/mechanical/G-8416.yaml).
+**Verification**: 9 cases (2 boundary, 4 hand_calculation, 3 reject), in [`validation/mechanical/G-8416.yaml`](validation/mechanical/G-8416.yaml).
 
 **History**
 
+- 2026-12-27 · 1.0.1 · correction · The ventilation factor of small rooms (F.4) now falls with the opening factor, as in the standard. ([#730](https://github.com/CalcBasis/calcbasis/pull/730))
 - 2026-12-19 · 1.0.0 · added · First release. ([#374](https://github.com/CalcBasis/calcbasis/pull/374))
 
 ## mechanical/G-8417

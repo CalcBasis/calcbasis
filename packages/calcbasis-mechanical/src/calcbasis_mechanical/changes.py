@@ -4555,6 +4555,17 @@ CATALOG_CHANGES = {
     ],
     "mechanical/A-6409": [
         {"version": "1.0.0", "date": "2026-12-24", "kind": "added", "summary": "First release.", "pr": 575},
+        {
+            "version": "1.0.1",
+            "date": "2026-12-27",
+            "kind": "correction",
+            "summary": "The factor 1.36 for a fillet weld loaded across its length now raises the weld metal only.",
+            "reason": "The note with the factor stands at the weld metal in the table of the manual. The page used it for the base metal as well.",
+            "effect_on_results": "Only for load = transverse: base_strength_nominal was 36 % too high, and with it available_strength where the base metal governs, which is not on the safe side (150 MPa base metal, 6 mm, 100 mm: 37.7 kN instead of 27.7 kN). Where the weld metal governs with both values, and for all other welds, nothing changes.",
+            "erratum": "E-0036",
+            "pr": 730,
+            "reported_by": "AI agent via report_issue (#722)",
+        },
     ],
     "mechanical/A-6410": [
         {"version": "1.0.0", "date": "2026-12-23", "kind": "added", "summary": "First release.", "pr": 554},
@@ -4720,6 +4731,17 @@ CATALOG_CHANGES = {
     ],
     "mechanical/A-8304": [
         {"version": "1.0.0", "date": "2026-12-24", "kind": "added", "summary": "First release.", "pr": 554},
+        {
+            "version": "1.0.1",
+            "date": "2026-12-27",
+            "kind": "correction",
+            "summary": "Alloys of rating B need protection in severe industrial air at every thickness.",
+            "reason": "The footnote that frees material over 3.15 mm stands at moderate industrial and marine places only. The page used it for severe industrial air too.",
+            "effect_on_results": "protection_level only, for durability = B, exposure = industrial_severe and more than 3.15 mm: 1 (protection) instead of 0 (none). The joint procedure is unchanged.",
+            "erratum": "E-0039",
+            "pr": 730,
+            "reported_by": "AI agent via report_issue (#728)",
+        },
     ],
     "mechanical/A-8305": [
         {"version": "1.0.0", "date": "2026-12-25", "kind": "added", "summary": "First release.", "pr": 592},
@@ -16026,6 +16048,17 @@ CATALOG_CHANGES = {
     ],
     "mechanical/G-8416": [
         {"version": "1.0.0", "date": "2026-12-19", "kind": "added", "summary": "First release.", "pr": 374},
+        {
+            "version": "1.0.1",
+            "date": "2026-12-27",
+            "kind": "correction",
+            "summary": "The ventilation factor of small rooms (F.4) now falls with the opening factor, as in the standard.",
+            "reason": "The minus sign of the exponent in equation (F.4) was lost and the ratio of the areas was turned over.",
+            "effect_on_results": "Only for ventilation_method = opening_factor: ventilation_factor and equivalent_time were the wrong way round, too low if O·(A_t/A_f)² is below 1, which is not on the safe side (O = 0.04, A_t/A_f = 4, 500 MJ/m²: 28 min instead of 43.75 min), and too high above. The method openings is unchanged.",
+            "erratum": "E-0037",
+            "pr": 730,
+            "reported_by": "AI agent via report_issue (#723)",
+        },
     ],
     "mechanical/G-8401": [
         {"version": "1.0.0", "date": "2026-12-19", "kind": "added", "summary": "First release.", "pr": 373},
@@ -17293,6 +17326,17 @@ CATALOG_CHANGES = {
     ],
     "mechanical/G-5405": [
         {"version": "1.0.0", "date": "2026-12-23", "kind": "added", "summary": "First release.", "pr": 519},
+        {
+            "version": "1.0.1",
+            "date": "2026-12-27",
+            "kind": "correction",
+            "summary": "The line between the compact and the noncompact limit now ends at the yield strength less the residual_ratio that you enter.",
+            "reason": "The line had a fixed 0.3 while the noncompact limit used the ratio entered. With 0.4 the resistance jumped down at the limit. The worked example that the page followed has the same mix of 0.3 and 0.4; the reference manual has one value in both places.",
+            "effect_on_results": "Only for residual_ratio above the default of 0.3 and a flange between the two limits (governing_range 2): the resistances were too high, which is not on the safe side, by up to 17 % without torsion, just below the noncompact limit. With the default 0.3 nothing changes.",
+            "erratum": "E-0038",
+            "pr": 730,
+            "reported_by": "AI agent via report_issue (#724)",
+        },
     ],
     "mechanical/G-7178": [
         {"version": "1.0.0", "date": "2026-12-23", "kind": "added", "summary": "First release.", "pr": 519},

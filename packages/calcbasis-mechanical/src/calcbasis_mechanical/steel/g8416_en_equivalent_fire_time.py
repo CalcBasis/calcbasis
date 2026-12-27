@@ -15,9 +15,9 @@ EN = Source(
     "unprotected steel; k_b = 0.07 min·m²/MJ without a detailed assessment, otherwise 0.04 (b > 2500), 0.055 (720 ≤ "
     "b ≤ 2500) or 0.07 (b < 720); w_f = (6.0/H)^0.3·[0.62 + 90(0.4 − α_v)⁴/(1 + b_v·α_h)] ≥ 0.5 with α_v = A_v/A_f "
     "(0.025 to 0.25), α_h = A_h/A_f, b_v = 12.5(1 + 10α_v − α_v²) ≥ 10; for A_f < 100 m² without roof openings w_f "
-    "= O^½·A_f/A_t may be used; verify t_e,d < t_fi,d. Not applicable to composite steel-concrete or timber "
+    "= O^(−½)·A_f/A_t may be used; verify t_e,d < t_fi,d. Not applicable to composite steel-concrete or timber "
     "construction. Method cited; text not reproduced. Checked against the public copy (PDF pages 55 and 56) on "
-    "2026-12-19.",
+    "2026-12-27.",
 )
 
 KC = {"reinforced_concrete": 1.0, "protected_steel": 1.0}
@@ -74,7 +74,7 @@ def _formula(v, ctx):
                 f"{CALC_ID}: (F.4) is for compartments without roof openings. No result is returned.",
                 hint="Use ventilation_method = openings (F.3).",
             )
-        w = v["opening_factor"] ** 0.5 * v["area_ratio"]
+        w = 1.0 / (v["opening_factor"] ** 0.5 * v["area_ratio"])
     material = v["material"]
     if material == "unprotected_steel":
         _need(v, ("opening_factor",), "k_c for unprotected steel (13.7·O)")
@@ -105,7 +105,7 @@ register(
     Calculation(
         id=CALC_ID,
         name="Equivalent time of standard fire exposure t_e,d (EN 1991-1-2 annex F)",
-        version="1.0.0",
+        version="1.0.1",
         summary=(
             "Equivalent time of standard fire exposure t_e,d = q_f,d·k_b·w_f·k_c of a compartment from the design "
             "fire load density, the thermal properties of the enclosure, the ventilation factor from the openings "
@@ -141,7 +141,7 @@ register(
             ),
             Param(
                 "ventilation_method",
-                "openings: w_f by (F.3) from H, α_v and α_h; opening_factor: w_f = O^½·A_t/A_f (F.4), A_f < 100 m².",
+                "openings: w_f by (F.3) from H, α_v and α_h; opening_factor: w_f = O^(−½)·A_f/A_t (F.4), A_f < 100 m².",
                 kind="choice",
                 choices=("openings", "opening_factor"),
             ),
@@ -228,7 +228,7 @@ register(
             "k_b = 0.07 (no assessment, or b < 720);   0.055 (720 ≤ b ≤ 2500);   0.04 (b > 2500)",
             "w_f = (6.0/H)^0.3·[0.62 + 90(0.4 − α_v)⁴/(1 + b_v·α_h)] ≥ 0.5,   0.025 ≤ α_v ≤ 0.25",
             "b_v = 12.5(1 + 10α_v − α_v²) ≥ 10",
-            "A_f < 100 m², no roof openings:   w_f = O^½·A_t/A_f",
+            "A_f < 100 m², no roof openings:   w_f = O^(−½)·A_f/A_t",
         ),
         assumptions=(
             "q_f,d and w_f are both related to the floor area A_f (the first form of F.1).",

@@ -241,7 +241,7 @@ cases:
         unit: kN
         rel_tol: 2.0e-06
       base_strength_nominal:
-        value: 80.784
+        value: 59.4
         unit: kN
         rel_tol: 2.0e-06
       weld_strength_nominal:
@@ -781,3 +781,38 @@ cases:
     size: *id003
     length: *id004
   expect_error: invalid_value
+- id: A-6409-W1
+  title: Fillet weld across its length, soft base metal
+  kind: hand_calculation
+  source: 'Base metal 0.6·150·6·100 = 54 kN, without the 1.36; weld metal 1.36·0.51·300·6/√2·100 = 88.28 kN. 54/1.95 = 27.69 kN.'
+  inputs:
+    weld: fillet
+    load: transverse
+    base_strength: 150 MPa
+    filler_strength: 300 MPa
+    size: 6 mm
+    length: 100 mm
+    force: 20 kN
+  expect:
+    no_warnings: true
+    results:
+      base_strength_nominal:
+        value: 54.0
+        unit: kN
+        rel_tol: 1.0e-06
+      weld_strength_nominal:
+        value: 88.2808673
+        unit: kN
+        rel_tol: 1.0e-06
+      governing:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      available_strength:
+        value: 27.6923077
+        unit: kN
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.722222222
+        unit: '1'
+        rel_tol: 1.0e-06

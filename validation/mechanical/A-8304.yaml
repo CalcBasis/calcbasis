@@ -229,3 +229,45 @@ cases:
     joined_metal: copper
     fastener: copper
   expect_error: invalid_value
+- id: A-8304-P8
+  title: Rating B in severe industrial air, thick material
+  kind: published
+  source: 'IS 8147:1976, tables 18 and 20: P without the footnote on 3.15 mm, and 4.'
+  inputs:
+    durability: B
+    thickness: 4 mm
+    exposure: industrial_severe
+    joined_metal: galvanized_steel
+    fastener: galvanized_steel
+  expect:
+    no_warnings: true
+    results:
+      protection_level:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      joint_procedure:
+        value: 4.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: A-8304-P9
+  title: Rating B in moderate industrial air, thick material
+  kind: published
+  source: 'IS 8147:1976, tables 18 and 20: the footnote frees material over 3.15 mm; 2.'
+  inputs:
+    durability: B
+    thickness: 4 mm
+    exposure: industrial_moderate
+    joined_metal: galvanized_steel
+    fastener: galvanized_steel
+  expect:
+    no_warnings: true
+    results:
+      protection_level:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      joint_procedure:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06

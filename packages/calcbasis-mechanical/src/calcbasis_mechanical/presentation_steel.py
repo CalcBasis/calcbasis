@@ -6269,7 +6269,7 @@ STEEL = {
             r"k_b = 0.07\ (b < 720\ \text{or not assessed}); \ 0.055\ (b \le 2500); \ 0.04\ (b > 2500)",
             r"w_f = (6.0/H)^{0.3}\left[0.62 + \dfrac{90(0.4 - \alpha_v)^4}{1 + b_v \alpha_h}\right] \ge 0.5",
             r"b_v = 12.5(1 + 10\alpha_v - \alpha_v^2) \ge 10, \quad 0.025 \le \alpha_v \le 0.25",
-            r"A_f < 100\ \mathrm{m^2},\ \text{no roof openings: } w_f = O^{1/2} A_t/A_f",
+            r"A_f < 100\ \mathrm{m^2},\ \text{no roof openings: } w_f = O^{-1/2} A_f/A_t",
         ],
     },
     "mechanical/G-2303": {
@@ -10177,7 +10177,7 @@ STEEL = {
             r"\lambda_f = \frac{w}{t_f}, \quad \lambda_p = 0.57 \sqrt{\frac{E k}{F_{yc} \Delta}}, \quad \lambda_r = 0.95 \sqrt{\frac{E k}{F_{yr}}}",
             r"F_{yr} = (\Delta - r) F_{yc} \le F_{yw}",
             r"\lambda_f \le \lambda_p: \quad F_{cb} = R_b R_h F_{yc} \Delta",
-            r"\lambda_f \le \lambda_r: \quad F_{cb} = R_b R_h F_{yc} \left[ \Delta - \left( \Delta - \frac{\Delta - 0.3}{R_h} \right) \frac{\lambda_f - \lambda_p}{\lambda_r - \lambda_p} \right]",
+            r"\lambda_f \le \lambda_r: \quad F_{cb} = R_b R_h F_{yc} \left[ \Delta - \left( \Delta - \frac{\Delta - r}{R_h} \right) \frac{\lambda_f - \lambda_p}{\lambda_r - \lambda_p} \right]",
             r"\lambda_f > \lambda_r: \quad F_{cb} = \frac{0.9 E R_b k}{\lambda_f^2}",
             r"\begin{aligned} &F_{nc} = F_{cb} \sqrt{1 - \left( \frac{f_v}{\phi_v F_{cv}} \right)^2}, \\ &F_{cv} = 0.58 F_{yc}\ \text{for}\ \lambda_f \le 1.12 \sqrt{\frac{E k_s}{F_{yc}}} \end{aligned}",
         ],
