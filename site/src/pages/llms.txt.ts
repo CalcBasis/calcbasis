@@ -46,6 +46,7 @@ ${connect}## Links
 - [Changelog](https://calcbasis.com/changelog/): every change to a calculation, with the reason and the issue or pull request behind it
 - [Engineering notes](https://calcbasis.com/notes/): worked comparisons between design codes and how calculations are verified
 - [Code comparisons](https://calcbasis.com/compare/): the same design task worked to several codes, with the results side by side
+- [Benchmark](https://calcbasis.com/benchmarks/): engineering calculation questions given to language models with and without CalcBasis, with scores, misses and limits
 - [Source code](https://github.com/CalcBasis/calcbasis): main repository
 - Contact: ${CONTACT_EMAIL}
 - [GitHub organization](https://github.com/CalcBasis): project overview in seven languages

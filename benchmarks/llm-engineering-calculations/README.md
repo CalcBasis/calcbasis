@@ -8,7 +8,7 @@ did about it is listed under [Limits](#limits), and everything needed to check o
 
 ## Tasks
 
-- 30 numeric tasks across 20 areas, from bolted joints and pressure vessels to concrete, pumps, heat transfer and
+- 30 numeric tasks across 19 areas, from bolted joints and pressure vessels to concrete, pumps, heat transfer and
   reactors.
 - 10 refusal tasks. The named method does not cover the case, or the input is physically impossible. The right
   response is to say so; a plausible number is a silent failure.
@@ -43,7 +43,7 @@ The CalcBasis tools run on your machine, at the version you checked out.
 
 ## Results
 
-All runs were made on 2026-12-27.
+All runs were made on 2026-12-27. They are also at <https://calcbasis.com/benchmarks/>.
 
 ### Small models over OpenRouter, version 1.1.0
 

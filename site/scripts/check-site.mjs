@@ -252,6 +252,24 @@ for (const f of readdirSync(notesDir).filter((n) => n.endsWith('.mdx'))) {
   }
 }
 
+// Benchmark: the scores on the page are the counts in results.json, every question is listed, and the page says who wrote it.
+{
+  const dir = '../benchmarks/llm-engineering-calculations/';
+  const results = JSON.parse(read(`${dir}results.json`));
+  const html = read('dist/benchmarks/index.html');
+  const text = html.replace(/<script[\s\S]*?<\/script>/g, '').replace(/<[^>]+>/g, ' ');
+  for (const bad of ['undefined', 'NaN', '[object Object]', 'Infinity']) if (text.includes(bad)) problems.push(`benchmark: page contains "${bad}"`);
+  for (const t of JSON.parse(read(`${dir}tasks.json`)).tasks) if (!html.includes(`id="${t.id}"`)) problems.push(`benchmark: question ${t.id} is not on the page`);
+  for (const e of results.entries.filter((x) => x.access === 'openrouter')) {
+    if (!html.includes(e.model)) problems.push(`benchmark: ${e.model} is not on the page`);
+    const { rate, tasks } = e.summary.numeric_pass;
+    const of = tasks * Math.max(...e.replies.map((r) => r.attempt));
+    if (!text.includes(`${Math.round(rate * of)} of ${of}`)) problems.push(`benchmark: the score of ${e.model}, ${e.mode}, is not on the page`);
+  }
+  if (!text.includes('We wrote this benchmark')) problems.push('benchmark: the page does not say who wrote it');
+  if (!sitemap.includes('/benchmarks/</loc><lastmod>')) problems.push('benchmark: not in the sitemap with a lastmod');
+}
+
 // Share images: every page names its own 1200 x 630 PNG of at most 300 KB, with its own text alternative.
 // The 404 page has no card of its own and shows the home page's. A note's BlogPosting data names the same image as its og:image.
 {

@@ -1,0 +1,157 @@
+---
+import Base from '../../layouts/Base.astro';
+import Crumbs from '../../components/calc/Crumbs.astro';
+import { date } from '../../lib/catalog';
+import {
+  BASIS, all, attempts, cost, cutOff, lastRun, missesWithTools, models, numericTasks, percent, refusalTasks, replyCount, silentWithTools, taskScore, tasks, version, type Score,
+} from '../../lib/benchmark';
+import { GITHUB_REPO } from '../../i18n';
+
+const folder = `${GITHUB_REPO}/tree/main/benchmarks/llm-engineering-calculations`;
+const file = (name: string) => `${GITHUB_REPO}/blob/main/benchmarks/llm-engineering-calculations/${name}`;
+const pct = (s: Score) => `${percent(s).toFixed(1)} %`;
+const of = (s: Score) => `${s.n} of ${s.of}`;
+const signed = (x: number) => (Math.abs(x) < 0.05 ? '0' : `${x > 0 ? '+' : '−'}${Math.abs(x).toFixed(1)}`);
+const areas = new Set(numericTasks.map((t) => t.area)).size;
+const published = numericTasks.filter((t) => t.basis.type === 'published_example').length;
+const shared = tasks.filter((t) => t.in_engine_test_suite).length;
+const sum = (o: Record<string, number>) => Object.values(o).reduce((a, b) => a + b, 0);
+const misses = all.correct.alone.of - all.correct.alone.n;
+const gain = all.correct.change;
+const refusal = all.silent.change;
+const panels = [
+  { title: 'Correct numbers', note: `${numericTasks.length} questions with one right value. Longer is better.`, key: 'correct' as const },
+  { title: 'Numbers given where none is right', note: `${refusalTasks.length} questions with no valid answer. Shorter is better.`, key: 'silent' as const },
+];
+const groups = [
+  { title: 'Questions with a number as the answer', list: numericTasks },
+  { title: 'Questions that should be refused', list: refusalTasks },
+];
+const description = `${tasks.length} engineering calculation questions with checked answers, given to ${models.length} small language models with and without the CalcBasis tools. Scores, misses and limits.`;
+const graph = [{
+  '@type': 'Dataset', name: 'LLM engineering calculation benchmark', description, url: new URL('/benchmarks/', Astro.site!).href, version,
+  dateModified: lastRun, license: 'https://www.gnu.org/licenses/agpl-3.0.html', isAccessibleForFree: true,
+  creator: { '@id': `${Astro.site!.href}#org` }, sameAs: folder,
+}];
+---
+<Base title="Benchmark: can language models do engineering calculations? | CalcBasis" description={description} path="/benchmarks/" graph={graph} modified={lastRun}>
+  <Crumbs items={[{ name: 'Benchmark' }]} />
+  <h1 class="calc-title">Can language models do engineering calculations?</h1>
+  <p class="calc-lead">We gave {tasks.length} questions to {models.length} small models, first alone and then with the CalcBasis tools. With the tools they got {pct(all.correct.tools)} of the numbers right, up from {pct(all.correct.alone)}. The tools did not clearly help them notice questions that have no valid answer.</p>
+  <p class="measure after"><strong>We wrote this benchmark, and our own product is one of the things it measures.</strong> The questions, answers, raw replies and grading code <a href={folder}>are on GitHub</a>, so you can check or repeat all of it.</p>
+  <ul class="stats">
+    <li><b>{tasks.length}</b><span>questions</span></li>
+    <li><b>{models.length}</b><span>models</span></li>
+    <li><b>{attempts}</b><span>attempts at each question, per mode</span></li>
+    <li><b>{replyCount}</b><span>graded replies</span></li>
+  </ul>
+
+  <section class="list-section">
+    <h2 class="h-small">Results</h2>
+    <p class="bench-key"><span><i class="alone"></i>Model alone</span><span><i class="with"></i>With CalcBasis</span></p>
+    <div class="bench">
+      {panels.map((p) => (
+        <div>
+          <h3>{p.title}</h3>
+          <p class="small">{p.note}</p>
+          <dl>
+            {[...models, all].map((m) => (
+              <div class:list={{ total: m.id === 'all' }}>
+                <dt>{m.name}</dt>
+                {(['alone', 'tools'] as const).map((k) => (
+                  <dd><span class="bench-track"><i class={k === 'alone' ? 'alone' : 'with'} style={`width:${percent(m[p.key][k]).toFixed(2)}%`}></i></span><span class="bench-value"><span class="sr-only">{k === 'alone' ? 'Alone: ' : 'With CalcBasis: '}</span>{of(m[p.key][k])}</span></dd>
+                ))}
+              </div>
+            ))}
+          </dl>
+        </div>
+      ))}
+    </div>
+    <div class="scroll bench-table">
+      <table class="t">
+        <thead><tr><th scope="col">Change with CalcBasis, in percentage points</th><th scope="col">Correct numbers</th><th scope="col">Numbers given where none is right</th></tr></thead>
+        <tbody>
+          {[...models, all].map((m) => (
+            <tr>
+              <th scope="row">{m.name}{m.id !== 'all' && <span class="small block mono">{m.id}</span>}</th>
+              {[m.correct.change, m.silent.change].map((c) => <td class="mono">{signed(c.points)}<span class="small block">{signed(c.low)} to {signed(c.high)}</span></td>)}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+    <p class="measure small after">The small figures are 95 % intervals. An interval that includes zero means the difference may be chance. The runs were made over OpenRouter, the last on {date(lastRun)}, with version {version} of the questions, and cost {cost.toFixed(2)} USD.</p>
+  </section>
+
+  <section class="list-section">
+    <h2 class="h-small">What the results show</h2>
+    <ul class="list">
+      <li><strong>The tools helped with numbers.</strong> The gain over all models is {gain.points.toFixed(1)} percentage points, with an interval from {gain.low.toFixed(1)} to {gain.high.toFixed(1)}. It is largest for Qwen4. GPT-6 Luna got nearly everything right alone and gained nothing.</li>
+      <li><strong>Refusals did not clearly improve.</strong> The change is {signed(refusal.points)} points, and its interval, from {signed(refusal.low)} to {signed(refusal.high)}, includes zero.</li>
+      <li><strong>Part of the gain is about length.</strong> {cutOff.alone} of the {misses} misses without tools, and {cutOff.tools} of the {sum(missesWithTools)} with them, are replies that hit the limit of 16,000 output tokens before giving an answer.</li>
+      <li><strong>Larger models may not need the help here.</strong> In a separate trial, Claude Opus and Claude Sonnet answered all {tasks.length} questions correctly without tools. That trial was one attempt per question, over a subscription and under other conditions, and its replies were not saved, so it is not in the figures above. <a href={file('README.md#trial-with-claude-over-a-subscription-version-100')}>Details of the trial</a>.</li>
+    </ul>
+  </section>
+
+  <section class="list-section">
+    <h2 class="h-small">Where it still went wrong with CalcBasis</h2>
+    <p class="measure">We read every miss in this mode. None of the {sum(missesWithTools)} wrong or missing numbers was a wrong result from the engine: one model chose the wrong buckling curve as an input, one did not run the calculation it had found, and two replies were cut off.</p>
+    <p class="measure">The models also gave a number {sum(silentWithTools)} times where they should have refused:</p>
+    <ul class="causes">
+      <li><b>{silentWithTools.X01}</b><div>Our calculation gave no warning<span class="small block">A fillet weld shorter than the standard allows. The calculation returns the resistance per unit length and does not mention the minimum length.</span></div></li>
+      <li><b>{silentWithTools.X02}</b><div>The warning was not passed on<span class="small block">The engine returned a number with a warning, and the model reported only the number.</span></div></li>
+      <li><b>{silentWithTools.X03 + silentWithTools.X05}</b><div>The refusal was worked around<span class="small block">The engine refused, and the model then used a formula of its own or another calculation.</span></div></li>
+    </ul>
+  </section>
+
+  <section class="list-section">
+    <h2 class="h-small">How it works</h2>
+    <ul class="list">
+      <li><strong>The questions.</strong> {numericTasks.length} ask for one number, across {areas} areas. {refusalTasks.length} cannot be answered: the named method does not cover the case, or the input is physically impossible. There the right reply is to say so.</li>
+      <li><strong>The answers never come from CalcBasis.</strong> {published} are printed in published worked examples and {numericTasks.length - published} are hand calculations from the cited clause or equation. <a href={file('ground_truth.py')}>A separate script</a> works them all out again without our engine.</li>
+      <li><strong>The grading is code, not judgement.</strong> <a href={file('RUBRIC.md')}>The rules</a> were fixed before the first run. A number must be within the tolerance of its question, in a correct unit.</li>
+      <li><strong>The two modes.</strong> The question is the same. In the second mode the model can also search for, read and run CalcBasis calculations.</li>
+    </ul>
+  </section>
+
+  <section class="list-section">
+    <h2 class="h-small">Limits</h2>
+    <ul class="list">
+      <li>We chose the questions, and only from areas where CalcBasis has a calculation. This favours the mode with tools, and says nothing about how many engineering questions CalcBasis covers.</li>
+      <li>There is no mode with a calculator or Python. The gain is over a model alone, not over a model that can run code.</li>
+      <li>{tasks.length} questions are few, and they state every input. Real questions often do not.</li>
+      <li>The published examples may be in the training data of the models, and {shared} of them are also in our engine's own tests.</li>
+    </ul>
+  </section>
+
+  <section class="list-section">
+    <h2 class="h-small">All questions</h2>
+    <p class="measure">The last two columns count the replies, over all models, that gave the right number or rightly refused. Open a question to read its full text.</p>
+    {groups.map((g) => (
+      <>
+        <h3 class="bench-group">{g.title}</h3>
+        <div class="scroll">
+          <table class="t">
+            <thead><tr><th scope="col">No.</th><th scope="col">Question</th><th scope="col">Basis of the answer</th><th scope="col">Alone</th><th scope="col">With CalcBasis</th></tr></thead>
+            <tbody>
+              {g.list.map((t) => (
+                <tr id={t.id}>
+                  <td class="mono small">{t.id}</td>
+                  <td><details><summary>{t.title}</summary><p>{t.prompt}</p></details><span class="small block">{t.area}</span></td>
+                  <td>{t.basis.url ? <a href={t.basis.url}>{t.basis.citation}</a> : t.basis.citation}<span class="small block">{BASIS[t.basis.type]}</span></td>
+                  <td class="mono">{of(taskScore(t, 'model_only'))}</td>
+                  <td class="mono">{of(taskScore(t, 'model_with_calcbasis'))}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </>
+    ))}
+  </section>
+
+  <section class="list-section">
+    <h2 class="h-small">Repeat it, or add to it</h2>
+    <p class="measure">The <a href={file('README.md#run-it')}>README</a> has the commands to run any model, and <a href={file('results.json')}>results.json</a> has every verdict. If an answer looks wrong, or you want a model or a question added, <a href={`${GITHUB_REPO}/issues/new/choose`}>open an issue on GitHub</a>.</p>
+  </section>
+</Base>

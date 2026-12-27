@@ -5,7 +5,7 @@ export default {
     description:
       'Open-source engineering calculation engine and MCP server for AI agents. Results carry units, validity checks and cited sources. Free public beta.',
   },
-  nav: { report: 'Report a problem', calculations: 'Calculations', search: 'Search calculations', searchShort: 'Search', checks: 'Checks', connect: 'Connect', errata: 'Errata', changelog: 'Changelog', notes: 'Notes', compare: 'Code comparisons', about: 'About', github: 'GitHub', toTop: 'Back to top' },
+  nav: { report: 'Report a problem', calculations: 'Calculations', search: 'Search calculations', searchShort: 'Search', checks: 'Checks', connect: 'Connect', errata: 'Errata', changelog: 'Changelog', notes: 'Notes', compare: 'Code comparisons', benchmark: 'Benchmark', about: 'About', github: 'GitHub', toTop: 'Back to top' },
   hero: {
     status: 'Status: early development · no release yet',
     title: 'Engineering calculations an AI agent can show its work for.',
