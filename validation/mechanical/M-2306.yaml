@@ -305,3 +305,22 @@ cases:
       value: 68.0
       unit: mm
   expect_error: conflicting_inputs
+- id: M-2306-W2
+  title: Pin far too large for the teeth
+  kind: boundary
+  source: 'Module 2 mm, 24 teeth, pin of 30 mm: the flank of a real tooth ends near 50 mm, the pin would touch at about 60 mm.'
+  inputs:
+    part: shaft
+    module: 2 mm
+    teeth: 24
+    pressure_angle: 30 deg
+    pin_diameter: 30 mm
+    width: 3.14159265 mm
+  expect:
+    warnings:
+    - far_from_pitch_circle
+    results:
+      pitch_diameter:
+        value: 48.0
+        unit: mm
+        rel_tol: 1.0e-06

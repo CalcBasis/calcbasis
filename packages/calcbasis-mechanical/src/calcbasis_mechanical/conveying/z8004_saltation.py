@@ -37,10 +37,9 @@ def _formula(v, ctx):
         "exponent": power,
         "size_factor": shift,
     }
-    if flow is not None:
-        air = density * section * v["margin"] * speed
-        out["air_mass_flow"] = 3600.0 * air
-        out["loading_ratio"] = flow / air
+    if density is not None:
+        out["air_mass_flow"] = 3600.0 * density * section * v["margin"] * speed
+        out["loading_ratio"] = loading / v["margin"]
     if v["margin"] < 1.0:
         ctx.warn("settles", "The chosen speed lies below the saltation speed: material settles in the pipe.")
     return out
@@ -50,7 +49,7 @@ register(
     Calculation(
         id=CALC_ID,
         name="Saltation velocity in horizontal pneumatic conveying (Rizk)",
-        version="1.0.0",
+        version="1.0.1",
         summary="Air speed at which conveyed particles begin to settle in a horizontal pipe, after Rizk, from particle size, pipe bore and material flow, with the air speed and air flow for a chosen margin.",
         keywords=(
             "saltation velocity",

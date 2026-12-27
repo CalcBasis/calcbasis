@@ -170228,7 +170228,7 @@
     {
       "id": "mechanical/K-2314",
       "name": "Web panels of a crane box girder: buckling along the whole span",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "tier": "cloud",
       "availability": "hosted",
       "summary": "Buckling safety of every web panel and of the top flange of a crane box girder, panel by panel along the span, with the worst place of the trolley for each panel, by IS 807.",
@@ -170738,6 +170738,10 @@
           "latex": "\\tau = \\frac{V}{2 h_w t_w} + \\frac{T}{2 A_0 t_w}, \\quad \\sigma_v = \\sqrt{\\sigma_1^2 + 3 \\tau^2}"
         },
         {
+          "text": "top flange between the webs: σ_1 = M_x·(y_1 − t_1/2)/I_x + M_y·b_0/(2·I_y), ψ = 1, τ = T/(2·A_0·t_1), b_f = b_0",
+          "latex": "\\text{top flange: } \\sigma_1 = \\frac{M_x (y_1 - t_1 / 2)}{I_x} + \\frac{M_y b_0}{2 I_y}, \\quad \\psi = 1, \\quad \\tau = \\frac{T}{2 A_0 t_1}, \\quad b_f = b_0"
+        },
+        {
           "text": "σ_1ki = K_σ(α, ψ)·σ_c, τ_ki = K_τ(α)·σ_c, σ_c = π²·E/(12·(1 − 0.3²))·(t/b_f)²",
           "latex": "\\sigma_{1ki} = K_\\sigma \\sigma_c, \\quad \\tau_{ki} = K_\\tau \\sigma_c, \\quad \\sigma_c = \\frac{\\pi^2 E}{12 (1 - 0.3^2)} \\left( \\frac{t}{b_f} \\right)^2"
         },
@@ -170800,7 +170804,7 @@
         "mechanical/K-3015"
       ],
       "available_versions": [
-        "1.0.0"
+        "1.0.1"
       ],
       "verification": {
         "cases": 7,
@@ -170824,8 +170828,18 @@
       "group": "crane-girders",
       "slug": "k-2314-web-panels-span",
       "guidance": "Use this to place cross stiffeners and long stiffeners on the webs of a crane box girder. If the panels at midspan fail, a long stiffener near the top helps more than closer diaphragms. If the end panels fail, use closer stiffeners or a thicker web there. It is part of the hosted service.",
-      "updated": "2026-12-25T04:28:31+00:00",
+      "updated": "2026-12-27T03:39:47+00:00",
       "changes": [
+        {
+          "version": "1.0.1",
+          "date": "2026-12-27",
+          "kind": "maintenance",
+          "summary": "The formulas also show the stresses in the top flange between the webs.",
+          "reason": "Only the web was shown, so flange_utilization could not be followed.",
+          "effect_on_results": "None.",
+          "reported_by": "AI agent auditing the hosted service",
+          "references": []
+        },
         {
           "version": "1.0.0",
           "date": "2026-12-25",
@@ -170834,7 +170848,7 @@
           "references": []
         }
       ],
-      "definition_fingerprint": "dfa1ae956cfa453c",
+      "definition_fingerprint": "5fd5677e19dfd20b",
       "featured_case": "K-2314-H1",
       "featured_cases": [
         {
@@ -171382,7 +171396,7 @@
     {
       "id": "mechanical/K-3012",
       "name": "Box girder of a bridge crane: strength at several sections",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "tier": "cloud",
       "availability": "hosted",
       "summary": "Bending, shear, wheel pressure and combined stress of a crane box girder at middle, quarter, support and other sections, each with the worst trolley place and the factors of IS 807.",
@@ -171840,7 +171854,7 @@
         },
         {
           "name": "compression_stress",
-          "description": "Compression at the top edge there.",
+          "description": "Compression at the top edge at the governing section. use_compression is the largest of all sections.",
           "unit": "MPa",
           "symbol": "σ_c",
           "symbol_latex": "\\sigma_c"
@@ -171861,7 +171875,7 @@
         },
         {
           "name": "local_stress",
-          "description": "Pressure in the web below the wheel there.",
+          "description": "Pressure in the web below the wheel at the governing section, 0 if no wheel stands there.",
           "unit": "MPa",
           "symbol": "σ_z",
           "symbol_latex": "\\sigma_z"
@@ -172001,7 +172015,7 @@
         "mechanical/K-2501"
       ],
       "available_versions": [
-        "1.0.0"
+        "1.0.1"
       ],
       "verification": {
         "cases": 7,
@@ -172025,8 +172039,18 @@
       "group": "crane-girders",
       "slug": "k-3012-box-girder-sections",
       "guidance": "Use this for the strength check of a welded box girder. Enter one row for midspan, one for each place where a plate gets thinner and one near the support, where shear is largest. Rows with a large reserve show where thinner plates are enough. It is part of the hosted service.",
-      "updated": "2026-12-25T04:28:31+00:00",
+      "updated": "2026-12-27T03:39:47+00:00",
       "changes": [
+        {
+          "version": "1.0.1",
+          "date": "2026-12-27",
+          "kind": "maintenance",
+          "summary": "The outputs say that the stresses belong to the governing section and the uses to all sections.",
+          "reason": "A local stress of 0 next to a use above 0 looked wrong.",
+          "effect_on_results": "None.",
+          "reported_by": "AI agent auditing the hosted service",
+          "references": []
+        },
         {
           "version": "1.0.0",
           "date": "2026-12-25",
@@ -176006,7 +176030,7 @@
     {
       "id": "mechanical/K-4013",
       "name": "Lattice boom: load by the strength of the chords",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "tier": "cloud",
       "availability": "hosted",
       "summary": "Load that a lattice boom can carry at a given angle before its most loaded chord reaches its limit, with own weight, luffing ropes, side load, wind and the bent shape in both planes, and the largest radius for a wanted load.",
@@ -176433,8 +176457,8 @@
           "latex": "S(x) = \\frac{N(x)}{4} + \\frac{|M_y(x)|}{2 b} + \\frac{|M_x(x)|}{2 h} \\le S_a"
         },
         {
-          "text": "Q: largest load with max S(x) = S_a, R_w: largest radius with S ≤ S_a for Q_w",
-          "latex": "Q: \\text{ largest load with } \\max S(x) = S_a, \\quad R_w: \\text{ largest radius for } Q_w"
+          "text": "Q: largest load with max S(x) = S_a, or the load at which the boom buckles if that is lower, R_w: largest radius with S ≤ S_a for Q_w",
+          "latex": "Q: \\text{ largest load with } \\max S(x) \\le S_a \\text{ before the boom buckles}, \\quad R_w: \\text{ largest radius for } Q_w"
         }
       ],
       "assumptions": [
@@ -176466,14 +176490,14 @@
         "mechanical/K-5004"
       ],
       "available_versions": [
-        "1.0.0"
+        "1.0.1"
       ],
       "verification": {
-        "cases": 6,
+        "cases": 7,
         "by_kind": {
           "boundary": 1,
           "cross_check": 3,
-          "hand_calculation": 1,
+          "hand_calculation": 2,
           "reject": 1
         }
       },
@@ -176490,8 +176514,18 @@
       "group": "crane-booms",
       "slug": "k-4013-boom-strength-load",
       "guidance": "Use this to see which part of a load chart comes from the strength of the boom, and how much side load, wind and lean take away. If the axial part is small, bending to the side governs, and a wider boom helps more than stronger chords. It is part of the hosted service.",
-      "updated": "2026-12-25T04:28:31+00:00",
+      "updated": "2026-12-27T03:39:47+00:00",
       "changes": [
+        {
+          "version": "1.0.1",
+          "date": "2026-12-27",
+          "kind": "change",
+          "summary": "A warning says when buckling of the boom limits the load, not the strength of the chords.",
+          "reason": "Without side load, wind and lean the boom stays straight up to its buckling load. The page then returned that load, and only the chord force below its limit showed it.",
+          "effect_on_results": "None. New warning buckling_governs.",
+          "reported_by": "AI agent auditing the hosted service",
+          "references": []
+        },
         {
           "version": "1.0.0",
           "date": "2026-12-25",
@@ -176500,7 +176534,7 @@
           "references": []
         }
       ],
-      "definition_fingerprint": "ffb32914b1d5c9db",
+      "definition_fingerprint": "bf83f839dcf018b8",
       "featured_case": "K-4013-H1",
       "featured_cases": [
         {
@@ -182791,7 +182825,7 @@
     {
       "id": "mechanical/K-6107",
       "name": "Quay crane portal: sway along the rail",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "tier": "cloud",
       "availability": "hosted",
       "summary": "Moments and stresses in the portal frame of a ship-to-shore crane along the rail, with the loads on both legs, the sway stiffness and the period of the first sway.",
@@ -183323,6 +183357,7 @@
       ],
       "assumptions": [
         "The frame of one side, water or land, works alone. Give it its share of load and mass.",
+        "Half of each horizontal force acts at each of the two corners of its beam.",
         "The bogies stand below the legs. The rail gives no turning support."
       ],
       "limitations": [
@@ -183347,7 +183382,7 @@
         "mechanical/K-2505"
       ],
       "available_versions": [
-        "1.0.0"
+        "1.0.1"
       ],
       "verification": {
         "cases": 6,
@@ -183372,8 +183407,18 @@
       "group": "crane-stability",
       "slug": "k-6107-quay-portal-sway",
       "guidance": "Use this for the frame of a quay crane along the rail, for wind along the quay, for braking of the travel drive or to compare the sway stiffness of two designs. A higher portal beam lets taller trucks pass but makes the crane softer. The upper legs often govern. It is part of the hosted service.",
-      "updated": "2026-12-25T05:15:02+00:00",
+      "updated": "2026-12-27T03:39:47+00:00",
       "changes": [
+        {
+          "version": "1.0.1",
+          "date": "2026-12-27",
+          "kind": "maintenance",
+          "summary": "An assumption says where the horizontal forces act.",
+          "reason": "The place of the force changes the axial force in the beam, and so its stress.",
+          "effect_on_results": "None.",
+          "reported_by": "AI agent auditing the hosted service",
+          "references": []
+        },
         {
           "version": "1.0.0",
           "date": "2026-12-25",
@@ -186549,7 +186594,7 @@
     {
       "id": "mechanical/K-8212",
       "name": "Lattice luffing boom: full check report",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "tier": "cloud",
       "availability": "hosted",
       "summary": "Chords, diagonals, buckling in both planes, slenderness, luffing ropes, foot pins and head shift of a lattice crane boom in one report, with the governing check.",
@@ -187304,8 +187349,8 @@
           "latex": "\\lambda \\le 150 \\text{ for chords}, \\quad \\lambda \\le 240 \\text{ for diagonals}, \\quad T \\le \\frac{F_b}{\\nu_r}, \\quad \\nu \\le \\min(\\nu_y, \\nu_x)"
         },
         {
-          "text": "F_p = √[(N_0/2 + M_0/b_f)² + (M·q·g·L·cos θ/4)²], 2·F_p/(π·d²) ≤ σ_ap/√3, F_p/(d·t_l) ≤ 1.4·σ_a",
-          "latex": "F_p = \\sqrt{\\left( \\frac{N_0}{2} + \\frac{M_0}{b_f} \\right)^2 + \\left( \\frac{M q g L \\cos\\theta}{4} \\right)^2}, \\quad \\frac{2 F_p}{\\pi d^2} \\le \\frac{\\sigma_{ap}}{\\sqrt{3}}, \\quad \\frac{F_p}{d t_l} \\le 1.4 \\sigma_a"
+          "text": "F_p = √[(N_0/2 + M_0/b_f)² + (M·q·g·L·cos θ/4)²], 2·F_p/(π·d²) ≤ σ_ap/√3, F_p/(d·t_l) ≤ 1.4·min(σ_a, σ_ap)",
+          "latex": "F_p = \\sqrt{\\left( \\frac{N_0}{2} + \\frac{M_0}{b_f} \\right)^2 + \\left( \\frac{M q g L \\cos\\theta}{4} \\right)^2}, \\quad \\frac{2 F_p}{\\pi d^2} \\le \\frac{\\sigma_{ap}}{\\sqrt{3}}, \\quad \\frac{F_p}{d t_l} \\le 1.4 \\min(\\sigma_a, \\sigma_{ap})"
         }
       ],
       "assumptions": [
@@ -187347,7 +187392,7 @@
         "mechanical/K-8211"
       ],
       "available_versions": [
-        "1.0.0"
+        "1.0.1"
       ],
       "verification": {
         "cases": 7,
@@ -187372,8 +187417,18 @@
       "group": "crane-booms",
       "slug": "k-8212-luffing-boom-report",
       "guidance": "Use this as the last step of a boom design or for a quick review of a boom that exists. It runs all checks with one set of inputs and names those that fail. Run it for the longest radius, for the steepest boom and with wind. It is part of the hosted service.",
-      "updated": "2026-12-25T05:51:11+00:00",
+      "updated": "2026-12-27T03:39:47+00:00",
       "changes": [
+        {
+          "version": "1.0.1",
+          "date": "2026-12-27",
+          "kind": "maintenance",
+          "summary": "The formula for the bearing pressure of the foot pin shows the weaker of pin and chord steel.",
+          "reason": "The calculation always took the lower allowable stress, but the text showed the chord only.",
+          "effect_on_results": "None.",
+          "reported_by": "AI agent auditing the hosted service",
+          "references": []
+        },
         {
           "version": "1.0.0",
           "date": "2026-12-25",
@@ -187382,7 +187437,7 @@
           "references": []
         }
       ],
-      "definition_fingerprint": "e9901693f6549d84",
+      "definition_fingerprint": "2e6dc421210f437d",
       "featured_case": "K-8212-5",
       "featured_cases": [
         {
@@ -230916,7 +230971,7 @@
     {
       "id": "mechanical/M-2013",
       "name": "Shaft yield safety by DIN 743",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "tier": "cloud",
       "availability": "hosted",
       "summary": "Safety factor of a steel shaft against permanent deformation under the largest axial force, bending moment and torque, and of a hardened layer against cracks.",
@@ -231270,7 +231325,7 @@
         },
         {
           "name": "layer_strength",
-          "description": "Stress at which the hard layer cracks, to check the layer as well.",
+          "description": "Stress at which the hard layer cracks, to check the layer as well. Only for a shoulder, a round groove or a cross hole.",
           "kind": "quantity",
           "required": false,
           "symbol": "σ_B,Rand",
@@ -231423,7 +231478,7 @@
         "mechanical/M-2006"
       ],
       "available_versions": [
-        "1.0.0"
+        "1.0.1"
       ],
       "verification": {
         "cases": 11,
@@ -231450,8 +231505,18 @@
       "group": "shafts",
       "slug": "m-2013-din-743-yield",
       "guidance": "Use this for the highest load of a shaft, starts and shocks included. Check fatigue with mechanical/M-2012. It is part of the hosted service.",
-      "updated": "2026-12-23T14:37:01+00:00",
+      "updated": "2026-12-27T03:39:47+00:00",
       "changes": [
+        {
+          "version": "1.0.1",
+          "date": "2026-12-27",
+          "kind": "maintenance",
+          "summary": "layer_strength says for which notches the hard layer can be checked.",
+          "reason": "Other notches were refused, but the input did not say so.",
+          "effect_on_results": "None.",
+          "reported_by": "AI agent auditing the hosted service",
+          "references": []
+        },
         {
           "version": "1.0.0",
           "date": "2026-12-23",
@@ -305218,7 +305283,7 @@
     {
       "id": "mechanical/M-8201",
       "name": "O-ring size and groove for a piston, rod or face (ISO 3601 metric sizes)",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "tier": "cloud",
       "availability": "hosted",
       "summary": "Finds the standard metric O-ring for a bore, a rod or a face groove from 8 to 670 mm and gives the groove diameter, depth, width, radii, clearance, stretch and squeeze.",
@@ -305468,7 +305533,7 @@
           "license_status": "method_cited",
           "publisher": "Bureau of Indian Standards",
           "section": "Table 1 with amendment 1",
-          "url": "https://law.resource.org/pub/in/bis/S01/is.9975.1.1981.pdf",
+          "url": "https://law.resource.org/pub/in/bis/S08/is.9975.1.1981.pdf",
           "note": "Read on 2026-12-22. The sizes are those of the metric series that later became ISO 3601-1; ISO 3601-1 itself was not read."
         },
         {
@@ -305476,7 +305541,7 @@
           "license_status": "method_cited",
           "publisher": "Bureau of Indian Standards",
           "section": "Tables 1 to 7, clauses 3 to 6, appendix A with amendment 1",
-          "url": "https://law.resource.org/pub/in/bis/S01/is.9975.3.1984.pdf",
+          "url": "https://law.resource.org/pub/in/bis/S08/is.9975.3.1984.pdf",
           "note": "Read on 2026-12-22. The 936 limits of table 1 follow one rule from the greatest stretch and compression; the rule gives about 880 of them within 0.05 mm, and the others break the order of their columns. The rule is used here."
         },
         {
@@ -305489,7 +305554,7 @@
         "mechanical/M-8207"
       ],
       "available_versions": [
-        "1.0.0"
+        "1.0.1"
       ],
       "verification": {
         "cases": 15,
@@ -305519,8 +305584,18 @@
       "group": "seals",
       "slug": "m-8201-o-ring-size-groove",
       "guidance": "Use this to find an O-ring for a bore or a rod and to draw its groove. Take the thickest ring that fits, unless the space is short. If no ring fits, change the diameter by a millimetre or two, that is cheaper than a special ring. Check hot or swelling media with mechanical/M-8204. It is part of the hosted service.",
-      "updated": "2026-12-23T00:00:31+00:00",
+      "updated": "2026-12-27T03:39:47+00:00",
       "changes": [
+        {
+          "version": "1.0.1",
+          "date": "2026-12-27",
+          "kind": "maintenance",
+          "summary": "The links to IS 9975 work.",
+          "reason": "They led to a folder that does not hold the standard.",
+          "effect_on_results": "None.",
+          "reported_by": "AI agent auditing the hosted service",
+          "references": []
+        },
         {
           "version": "1.0.0",
           "date": "2026-12-22",
@@ -422554,7 +422629,7 @@
     {
       "id": "mechanical/Y-2105",
       "name": "Milling force over one turn of the cutter",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "tier": "cloud",
       "availability": "hosted",
       "summary": "Forces in feed and cross direction, torque and power of an end mill while its teeth turn through the cut, with helix angle and edge forces; gives the peaks, the means and the values at a chosen angle.",
@@ -422908,7 +422983,7 @@
       ],
       "limitations": [
         "Forces are those on the cutter; the work feels the opposite ones.",
-        "Bend and vibration of the tool are not in here: see mechanical/Y-4003 and mechanical/Y-2108.",
+        "Bend and vibration of the tool are not in here: see mechanical/Y-4003 and mechanical/Y-2110.",
         "The axial force of the helix is not given."
       ],
       "applicability_checks": [],
@@ -422923,11 +422998,11 @@
       "related": [
         "mechanical/Y-1201",
         "mechanical/Y-2103",
-        "mechanical/Y-2108",
+        "mechanical/Y-2110",
         "mechanical/Y-4003"
       ],
       "available_versions": [
-        "1.0.0"
+        "1.0.1"
       ],
       "verification": {
         "cases": 6,
@@ -422955,8 +423030,18 @@
       "group": "milling",
       "slug": "y-2105-milling-force-variation",
       "guidance": "Take the coefficients from a cutting test or from the specific cutting force at the mean chip thickness (Y-1201). A helix that makes the axial depth a multiple of the axial pitch keeps the torque even. It is part of the hosted service.",
-      "updated": "2026-12-26T07:08:54+00:00",
+      "updated": "2026-12-27T03:39:47+00:00",
       "changes": [
+        {
+          "version": "1.0.1",
+          "date": "2026-12-27",
+          "kind": "maintenance",
+          "summary": "The text points to mechanical/Y-2110 for the bending of the tool.",
+          "reason": "It pointed to the milling time.",
+          "effect_on_results": "None.",
+          "reported_by": "AI agent auditing the hosted service",
+          "references": []
+        },
         {
           "version": "1.0.0",
           "date": "2026-12-26",
@@ -426777,7 +426862,7 @@
     {
       "id": "mechanical/Y-6107",
       "name": "Hot rolling pass schedule with loss of temperature",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "tier": "cloud",
       "availability": "hosted",
       "summary": "Splits the reduction of a hot rolled plate over the passes so that force, torque or reduction is equal in all of them, and follows the temperature through radiation, contact with the rolls and the heat of deformation.",
@@ -427135,7 +427220,7 @@
         },
         {
           "name": "energy",
-          "description": "Rolling work per mass.",
+          "description": "Work that deforms the plate, per mass, without friction in bearings and losses of the drive.",
           "unit": "kWh/t",
           "symbol": "e",
           "symbol_latex": "e"
@@ -427240,7 +427325,7 @@
         "mechanical/Y-6011"
       ],
       "available_versions": [
-        "1.0.0"
+        "1.0.1"
       ],
       "verification": {
         "cases": 7,
@@ -427268,8 +427353,18 @@
       "group": "rolling-extrusion-drawing",
       "slug": "y-6107-hot-rolling-pass-schedule",
       "guidance": "Equal force uses the stand evenly but gives small last passes when the plate cools. If flatness decides, plan the last two passes by hand with less force. It is part of the hosted service.",
-      "updated": "2026-12-26T07:09:30+00:00",
+      "updated": "2026-12-27T03:39:47+00:00",
       "changes": [
+        {
+          "version": "1.0.1",
+          "date": "2026-12-27",
+          "kind": "maintenance",
+          "summary": "The output energy says that it is the work of deformation.",
+          "reason": "It could be read as the energy of the drive, which is higher.",
+          "effect_on_results": "None.",
+          "reported_by": "AI agent auditing the hosted service",
+          "references": []
+        },
         {
           "version": "1.0.0",
           "date": "2026-12-26",

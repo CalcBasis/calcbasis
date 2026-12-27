@@ -76,7 +76,7 @@ register(
     Calculation(
         id=CALC_ID,
         name="Air flow and entry loss of an exhaust hood",
-        version="1.0.0",
+        version="1.0.1",
         summary="Air flow that a hood needs to capture dust or fumes at a distance from its opening, for plain and flanged openings, slots, canopies and booths, with the static pressure in the duct behind it.",
         keywords=(
             "exhaust hood flow",
@@ -197,6 +197,7 @@ register(
             "Loss factors hold for round ducts and a taper of 45 degrees.",
         ),
         limitations=(
+            "The surface around the source counts in full. A large duct takes a part of it away, so the flow is then a little too high, which is safe.",
             "Hot sources drive their own plume, which can carry more air than the hood takes here.",
             "Cross drafts, moving parts and toxic substances need more flow; follow the rules for the workplace.",
         ),

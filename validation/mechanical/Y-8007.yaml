@@ -3,7 +3,7 @@ cases:
 - id: Y-8007-V1
   title: 0.45 % carbon, 200 °C for 1 h
   kind: hand_calculation
-  source: 'S = 1.85e-12 m²: 18 + lg S = 6.27.'
+  source: 'HV_q = 1.75 + 8.2·√0.45 = 7.251 GPa; S = 1.85e-12 m²: 18 + lg S = 6.27.'
   inputs:
     carbon: 0.45 percent
     temperature: 200 degC
@@ -11,7 +11,7 @@ cases:
     no_warnings: true
     results:
       quenched_hardness:
-        value: 554.72562
+        value: 739.368410686
         unit: kgf/mm**2
         rel_tol: 1.0e-06
       share:
@@ -19,7 +19,7 @@ cases:
         unit: '1'
         rel_tol: 1.0e-06
       hardness:
-        value: 441.462496
+        value: 588.405172434
         unit: kgf/mm**2
         rel_tol: 1.0e-06
       diffusion_area:
@@ -34,7 +34,7 @@ cases:
     carbon: 0.4 percent
     steel: nickel_chromium_molybdenum
     time: 2 h
-    wanted_hardness: 373.636323985 kgf/mm**2
+    wanted_hardness: 515.227061545 kgf/mm**2
   expect:
     no_warnings: true
     results:
@@ -43,7 +43,7 @@ cases:
         unit: degC
         rel_tol: 1.0e-06
       hardness:
-        value: 373.636324
+        value: 515.227061545
         unit: kgf/mm**2
         rel_tol: 1.0e-06
 - id: Y-8007-B1
@@ -58,7 +58,7 @@ cases:
     no_warnings: true
     results:
       hardness:
-        value: 285.35397
+        value: 407.721746017
         unit: kgf/mm**2
         rel_tol: 1.0e-06
       share:
@@ -77,7 +77,7 @@ cases:
     - unusual_carbon
     results:
       hardness:
-        value: 215.863004
+        value: 364.788962707
         unit: kgf/mm**2
         rel_tol: 1.0e-06
 - id: Y-8007-R1
@@ -105,3 +105,17 @@ cases:
     temperature: 200 degC
     wanted_hardness: 450 kgf/mm**2
   expect_error: invalid_value
+- id: Y-8007-P1
+  title: Steel S35C as quenched
+  kind: published
+  source: 'ISIJ International 64 (2024) no. 10, table 2: 6.70 GPa = 683.2 kgf/mm² measured for S35C.'
+  inputs:
+    carbon: 0.35 percent
+    temperature: 20 degC
+  expect:
+    no_warnings: true
+    results:
+      quenched_hardness:
+        value: 683.21
+        unit: kgf/mm**2
+        rel_tol: 0.02

@@ -104,7 +104,7 @@ cases:
 - id: M-4017-V3
   title: Precise turbine gear
   kind: hand_calculation
-  source: Hand calculation with equations D.1 to D.10 of ISO 9083:2001.
+  source: 'Hand calculation with equations D.1 to D.10 of ISO 9083:2001: 0.65·12 = 7.8 µm lies below the least value of 10 µm.'
   inputs:
     face_width:
       value: 200.0
@@ -128,10 +128,11 @@ cases:
       value: 20.0
       unit: N/(mm*um)
   expect:
-    no_warnings: true
+    warnings:
+    - crowning_limited
     results:
       crowning:
-        value: 7.8
+        value: 10.0
         unit: um
         rel_tol: 1.0e-06
       end_relief:

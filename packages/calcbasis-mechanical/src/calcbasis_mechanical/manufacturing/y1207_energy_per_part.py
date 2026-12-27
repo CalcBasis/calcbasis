@@ -35,7 +35,7 @@ register(
     Calculation(
         id=CALC_ID,
         name="Electricity use of machining per part",
-        version="1.0.0",
+        version="1.0.1",
         summary="Energy per part from base power, cutting power, drive efficiency and the times of a cycle, with the energy per volume removed, the share that really cuts, and the cost.",
         keywords=(
             "energy per part",
@@ -98,9 +98,14 @@ register(
         ),
         outputs=(
             Output("part_energy", "Energy per part.", "kW*hour", "E_1"),
-            Output("cutting_energy", "Energy of the cut itself per part.", "kW*hour", "E_c"),
+            Output("cutting_energy", "Energy of the cut itself per part, at the cutting edge.", "kW*hour", "E_c"),
             Output("base_energy", "Energy of the base load per part.", "kW*hour", "E_0"),
-            Output("cutting_share", "Cutting energy over all.", "percent", "q"),
+            Output(
+                "cutting_share",
+                "Energy at the cutting edge over all. The losses of the drive are not part of it.",
+                "percent",
+                "q",
+            ),
             Output("mean_power", "Mean power over the cycle.", "kW", "P_m"),
             Output("total_energy", "Energy of all parts.", "kW*hour", "E_N"),
             Output("volume_energy", "Energy per volume removed.", "kJ/cm**3", "e_V"),
