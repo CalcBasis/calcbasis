@@ -9399,6 +9399,102 @@ _PLANNED = (
         keywords=("cold store insulation thickness", "cold storage wall thermal resistance", "freezer room insulation", "cold room floor insulation", "refrigerated warehouse insulation", "GB 50072 cold store", "冷库隔热层厚度", "冷库围护结构热阻", "冷库总热阻", "冷库地面热阻", "冷间外墙", "冷间隔墙", "冷库保温隔热", "冷库设计标准 GB 50072",),
         related=("mechanical/H-7001", "mechanical/H-5202", "mechanical/N-8506", "mechanical/H-7008",),
     ),
+    PlannedCalculation(
+        id="mechanical/N-1005",
+        name="Outdoor air design parameters of a Chinese station from annex A of GB 50736",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Reports the outdoor air design parameters that annex A of GB 50736-2012 prints for one of its 294 stations: the heating, ventilation and air-conditioning temperatures, the humidities, the wind, the atmospheric pressures, the heating period and the extremes."
+        ),
+        methods=("GB 50736-2012 Design code for heating ventilation and air conditioning of civil buildings, Annex A, outdoor air design parameters of the main cities, and table 19 of its commentary", ),
+        keywords=("outdoor design temperature", "GB 50736 annex A", "heating design temperature", "summer wet bulb temperature", "atmospheric pressure of a city", "heating period days", "室外空气计算参数", "供暖室外计算温度", "夏季空调室外计算湿球温度", "大气压力", "最多风向", "供暖期天数", ),
+        related=("mechanical/N-1001", "mechanical/N-1006", "mechanical/N-8010", ),
+    ),
+    PlannedCalculation(
+        id="mechanical/N-1006",
+        name="Solar irradiance and the part through standard glass from annexes C and D of GB 50736",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Total solar irradiance on a wall of a given orientation, from annex C of GB 50736, and the direct and diffuse parts that reach the room through standard 3 mm window glass, from annex D, read for a northern latitude, an atmospheric transparency grade, an hour of local solar time and an orientation, with the day total of the annex C column."
+        ),
+        methods=("GB 50736-2012 Design code for heating ventilation and air conditioning of civil buildings, Annex C, tables C-1 to C-7, total solar irradiance, and annex D, tables D-1 to D-7, irradiance through standard glass", ),
+        keywords=("solar irradiance table", "GB 50736 annex C", "GB 50736 annex D", "irradiance through standard glass", "transparency grade", "太阳总辐射照度", "透过标准玻璃的太阳辐射照度", "大气透明度等级", "太阳辐射照度表", "朝向辐射照度", ),
+        related=("mechanical/N-1005", "mechanical/N-2105", ),
+    ),
+    PlannedCalculation(
+        id="mechanical/N-1202",
+        name="Minimum fresh air of a room from the tables of GB 50736",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Minimum fresh air the four tables of clause 3.0.6 of GB 50736 ask for: the rate a person needs in an office, a guest room or a lobby, the air changes of a dwelling by the floor area each person has, the air changes of the rooms of a hospital, and the rate a person needs in a densely occupied building at its occupant density, with the flow the room then needs."
+        ),
+        methods=("GB 50736-2012 Design code for heating ventilation and air conditioning of civil buildings, Clause 3.0.6 with tables 3.0.6-1 to 3.0.6-4", ),
+        keywords=("minimum fresh air table", "GB 50736 clause 3.0.6", "outdoor air per person", "air changes dwelling", "hospital air changes", "densely occupied building", "最小新风量表", "人均新风量", "高密人群建筑", "换气次数", "新风量取值", ),
+        related=("mechanical/N-1201", "mechanical/N-1203", "mechanical/N-1207", "mechanical/N-3201", ),
+    ),
+    PlannedCalculation(
+        id="mechanical/N-2105",
+        name="Hourly cooling load of a room from the tables of annex H of GB 50736",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Cooling-load temperature of an outside wall, a roof and a window, the solar cooling-load coefficient of the glass and the coefficients for people, lighting and equipment, read from the tables of annex H of GB 50736 for a city and an hour of the day, and the hourly cooling load each of them gives."
+        ),
+        methods=("GB 50736-2012 Design code for heating ventilation and air conditioning of civil buildings, Annex H, tables H.0.1-1 to H.0.1-6, H.0.2, H.0.3, H.0.4 and H.0.5-1 to H.0.5-3", ),
+        keywords=("cooling load temperature table", "GB 50736 annex H", "solar cooling load coefficient", "hourly cooling load", "cooling load coefficient", "冷负荷计算温度", "冷负荷系数", "逐时冷负荷", "太阳辐射冷负荷系数", "外墙屋面冷负荷", ),
+        related=("mechanical/N-2101", "mechanical/N-2104", "mechanical/N-2106", ),
+    ),
+    PlannedCalculation(
+        id="mechanical/N-4103",
+        name="Smoke exhaust a space needs, from the tables of GB 51251",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "The two tables of GB 51251 that a smoke exhaust design is read off: annex A, which gives the temperature rise of the smoke layer and the volume flow for nine fire sizes against the mass flow of the plume, and table 4.6.3, which gives the smallest exhaust of a smoke zone higher than 6 m by what the space is used for and whether it has sprinklers, with the air speed at the natural vent and the vent area that follows."
+        ),
+        methods=("GB 51251-2017 Technical standard for smoke management systems in buildings, Table 4.6.3 and annex A, with clauses 4.6.3, 4.6.12 and 4.6.13", ),
+        keywords=("smoke exhaust table", "GB 51251 annex A", "table 4.6.3", "smoke layer temperature rise", "natural smoke vent area", "排烟量表", "机械排烟量", "烟层温升", "自然排烟窗面积", "防烟分区排烟量", ),
+        related=("mechanical/N-4101", "mechanical/N-4102", "mechanical/N-4104", "mechanical/N-4105", ),
+    ),
+    PlannedCalculation(
+        id="mechanical/N-4202",
+        name="Pressurisation air flow of a stair or a lobby, from table 3.4.2 of GB 51251",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Air flow the four tables of clause 3.4.2 of GB 51251 give a pressurised stair, lobby or fire lift lobby by the height the system carries, with the 0.75 of a single-leaf door, the 1.2 of clause 3.4.1 that turns the calculated flow into the design flow, and the larger of the table and the calculated flow that the clause asks for."
+        ),
+        methods=("GB 51251-2017 Technical standard for smoke management systems in buildings, Clauses 3.4.1 and 3.4.2 with tables 3.4.2-1 to 3.4.2-4", ),
+        keywords=("pressurisation air flow table", "GB 51251 table 3.4.2", "stair pressurisation", "fire lift lobby", "smoke-proof stair", "加压送风量表", "防烟楼梯间", "前室加压送风", "消防电梯前室", "系统负担高度", ),
+        related=("mechanical/N-4001", "mechanical/N-4002", "mechanical/N-4003", "mechanical/N-4201", ),
+    ),
+    PlannedCalculation(
+        id="mechanical/N-7007",
+        name="Floor heat output of a concrete-filled radiant floor, from annex B of JGJ 142",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Upward heat output and downward heat loss of a concrete-filled hot-water radiant floor, read from the nineteen tables of annex B of JGJ 142 by insulation layer, pipe material, surface layer, mean water temperature, room air temperature and pipe spacing, with linear interpolation between the printed values."
+        ),
+        methods=("JGJ 142-2012 Technical specification for radiant heating and cooling, Annex B, tables B.1.1-1 to B.1.3-4 and B.2.1-1 to B.2.2-4", ),
+        keywords=("radiant floor heat output table", "JGJ 142 annex B", "floor heating output", "downward heat loss", "pipe spacing", "地面散热量表", "低温热水地面辐射供暖", "向上供热量", "向下传热量", "加热管间距", ),
+        related=("mechanical/N-7004", "mechanical/N-7006", "mechanical/N-7008", ),
+    ),
+    PlannedCalculation(
+        id="mechanical/N-8010",
+        name="Saturation properties of a refrigerant at a temperature or a pressure",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Saturation pressure, densities, enthalpies, entropies and specific heats of twelve common refrigerants, read at a saturation temperature or at a saturation pressure from a table generated with the published reference equation of state of each fluid."
+        ),
+        methods=("CoolProp 8.1.0, reference equations of state of the refrigerants, Pure and pseudo-pure fluid properties, saturation states", ),
+        keywords=("refrigerant saturation table", "saturation pressure of a refrigerant", "latent heat of a refrigerant", "refrigerant property table", "temperature glide", "制冷剂饱和性质", "制冷剂物性表", "饱和压力", "汽化潜热", "温度滑移", ),
+        related=("mechanical/N-8001", "mechanical/N-8002", "mechanical/N-8006", ),
+    ),
 )  # fmt: skip
 
 for _entry in _PLANNED:

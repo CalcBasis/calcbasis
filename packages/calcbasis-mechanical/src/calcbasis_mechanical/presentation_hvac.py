@@ -5362,4 +5362,75 @@ HVAC = {
             r"V_t = V_o + V_d + V_s",
         ],
     },
+    "mechanical/N-1005": {
+        "group": "building-loads",
+        "slug": "n-1005-outdoor-design-weather",
+        "guidance": (
+            "Pick the station of annex A that stands for the site, written as its number, its province "
+            "and its name. A site away from the station, or at another altitude, needs its own data. "
+            "It is part of the hosted service."
+        ),
+    },
+    "mechanical/N-1006": {
+        "group": "building-loads",
+        "slug": "n-1006-solar-irradiance-tables",
+        "guidance": (
+            "Pick the nearest of the seven printed latitudes and the transparency grade of the place, then "
+            "the hour of local solar time and the orientation. The western orientations are read from their "
+            "eastern mirror, as the annexes print them. It is part of the hosted service."
+        ),
+    },
+    "mechanical/N-1202": {
+        "group": "ventilation",
+        "slug": "n-1202-minimum-fresh-air-tables",
+        "guidance": (
+            "Pick the room as the clause divides it: an office, a guest room or a lobby takes the rate a person, "
+            "a dwelling and a hospital room take air changes, and a densely occupied building takes the rate "
+            "that follows from its occupant density. It is part of the hosted service."
+        ),
+    },
+    "mechanical/N-2105": {
+        "group": "building-loads",
+        "slug": "n-2105-cooling-load-temperature-tables",
+        "guidance": (
+            "Pick the city and the hour, then the wall and roof types of tables H.0.1-5 and H.0.1-6. A "
+            "city outside the four tabulated ones takes its representative city plus the printed "
+            "correction. Areas left at zero simply drop that part of the load. It is part of the hosted "
+            "service."
+        ),
+    },
+    "mechanical/N-4103": {
+        "group": "smoke-control",
+        "slug": "n-4103-smoke-exhaust-tables",
+        "guidance": (
+            "Read annex A when the design fire and the plume are known, and table 4.6.3 when the space is "
+            "only described by its height and its use. It is part of the hosted service."
+        ),
+    },
+    "mechanical/N-4202": {
+        "group": "smoke-control",
+        "slug": "n-4202-pressurisation-air-flow-tables",
+        "guidance": (
+            "Pick the table by what is pressurised and read it at the height the system carries; the clause "
+            "asks for the larger of this and the calculated flow. It is part of the hosted service."
+        ),
+    },
+    "mechanical/N-7007": {
+        "group": "heating-cooling-terminals",
+        "slug": "n-7007-radiant-floor-output-tables",
+        "guidance": (
+            "Pick the table by insulation, pipe and surface layer, then read it at the mean water "
+            "temperature, the room temperature and the pipe spacing. The downward loss belongs to the "
+            "loop as much as the upward output. It is part of the hosted service."
+        ),
+    },
+    "mechanical/N-8010": {
+        "group": "refrigeration-heat-pumps",
+        "slug": "n-8010-refrigerant-saturation-properties",
+        "guidance": (
+            "Give the temperature or the pressure, not both. For a blend the table is entered at the bubble "
+            "point and the dew pressure comes with it, so the glide is visible. It is part of the hosted "
+            "service."
+        ),
+    },
 }

@@ -14,6 +14,17 @@ Every change to a calculation is recorded here and in the `changes` list of its 
 
 A calculation's version changes whenever a result or the accepted input range can change. CI compares a fingerprint of each calculation's inputs, outputs, formulas and code with `catalog.lock.json` and fails if it changed without a new version and an entry here.
 
+## 2026-12-27
+
+- `mechanical/N-1005` 1.0.0 · added · First release.
+- `mechanical/N-1006` 1.0.0 · added · First release.
+- `mechanical/N-1202` 1.0.0 · added · First release.
+- `mechanical/N-2105` 1.0.0 · added · First release.
+- `mechanical/N-4103` 1.0.0 · added · First release.
+- `mechanical/N-4202` 1.0.0 · added · First release.
+- `mechanical/N-7007` 1.0.0 · added · First release.
+- `mechanical/N-8010` 1.0.0 · added · First release.
+
 ## 2026-12-26
 
 - **Engine** · A feed can be given per revolution or per tooth (mm/rev, mm/r, in/rev, mm/tooth) and means the length itself, and convert_units does the same: 1 mm/turn is 1 mm. ipr, ipt, ipm and sfm are understood. A length per turn was refused before, except mm/turn, which came out too small by the factor 2π in any length given that way. Reason: The unit library counts a turn as 2π. ([#631](https://github.com/CalcBasis/calcbasis/pull/631))
