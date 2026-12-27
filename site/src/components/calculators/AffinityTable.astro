@@ -1,0 +1,30 @@
+---
+// The laws of mechanical/P-339 and what a speed change does.
+import { tables, fixed } from '../../lib/calculator-data';
+---
+<div class="scroll after" tabindex="0" role="region" aria-label="Pump affinity laws">
+  <table class="t">
+    <thead><tr><th scope="col">What</th><th scope="col">Speed change</th><th scope="col">Impeller trim</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Flow</th><td>Q₂ = Q₁·(N₂/N₁)</td><td>Q₂ = Q₁·(D₂/D₁)</td></tr>
+      <tr><th scope="row">Head</th><td>H₂ = H₁·(N₂/N₁)²</td><td>H₂ = H₁·(D₂/D₁)²</td></tr>
+      <tr><th scope="row">Shaft power</th><td>P₂ = P₁·(N₂/N₁)³</td><td>P₂ = P₁·(D₂/D₁)³</td></tr>
+    </tbody>
+  </table>
+</div>
+<p class="measure after">N is the speed and D the impeller diameter. The laws assume that the efficiency stays the same. The same three speed laws hold for fans, with pressure in place of head.</p>
+<h3 class="h-mini">Flow, head and power by pump speed</h3>
+<div class="scroll after">
+  <table class="t num">
+    <thead><tr><th scope="col">Speed<span>%</span></th><th scope="col">Flow<span>%</span></th><th scope="col">Head<span>%</span></th><th scope="col">Shaft power<span>%</span></th></tr></thead>
+    <tbody>{tables.pump_speeds.map((r) => <tr><th scope="row">{r.speed}</th><td>{fixed(r.volumetric_flow_2, 0)}</td><td>{fixed(r.head_2, 1)}</td><td>{fixed(r.power_2, 1)}</td></tr>)}</tbody>
+  </table>
+</div>
+<p class="measure after">At 80 % speed the pump needs about half the power. That is why a variable speed drive saves more than throttling with a valve.</p>
+<h3 class="h-mini">Common mistakes</h3>
+<ul class="list">
+  <li>Taking the new point as the new operating point. The laws move a point of the pump curve. Where the pump really runs depends on the pipes and on the height to lift: find the <a href="/calculations/mechanical/p-341-pump-operating-point/">operating point</a> with the new curve.</li>
+  <li>Using the speed table for a system with a large height to lift. Below a certain speed the pump no longer reaches the height, and the flow stops.</li>
+  <li>Trimming the impeller to the exact result. Real trims lose more head than the laws say, so leave some margin and use the curves of the pump maker.</li>
+  <li>Raising the speed without checking the motor. 10 % more speed needs 33 % more power.</li>
+</ul>

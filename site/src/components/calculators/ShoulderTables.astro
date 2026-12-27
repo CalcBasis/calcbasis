@@ -1,0 +1,40 @@
+---
+// Stress concentration factors of mechanical/M-1201 by r/d and D/d.
+import { tables, fixed } from '../../lib/calculator-data';
+const loads = [
+  { key: 'bending_factor', title: 'Bending: stress concentration factor for a stepped shaft' },
+  { key: 'torsion_factor', title: 'Torsion: stress concentration factor for a stepped shaft' },
+  { key: 'tension_factor', title: 'Tension: stress concentration factor for a stepped shaft' },
+];
+---
+<p class="measure">The factor multiplies the nominal stress in the small diameter d:</p>
+<ul class="list">
+  <li>Bending: σ<sub>max</sub> = K<sub>b</sub>·32·M/(π·d³)</li>
+  <li>Torsion: τ<sub>max</sub> = K<sub>ts</sub>·16·T/(π·d³)</li>
+  <li>Tension: σ<sub>max</sub> = K<sub>t</sub>·4·F/(π·d²)</li>
+</ul>
+<p class="measure">D is the large diameter, d the small one and r the radius of the fillet. The tables come from the same finite element results as the calculator. Printed charts can differ by a few percent.</p>
+{loads.map((l) => (
+  <>
+    <h3 class="h-mini">{l.title}</h3>
+    <div class="scroll after" tabindex="0" role="region" aria-label={l.title}>
+      <table class="t num">
+        <thead><tr><th scope="col">r/d</th>{tables.shoulders.steps.map((s) => <th scope="col">D/d = {s}</th>)}</tr></thead>
+        <tbody>{tables.shoulders.rows.map((r) => <tr><th scope="row">{r.r}</th>{r.cells.map((c) => <td>{fixed(c[l.key], 2)}</td>)}</tr>)}</tbody>
+      </table>
+    </div>
+  </>
+))}
+<h3 class="h-mini">How to lower the stress</h3>
+<ul class="list">
+  <li>Make the radius larger. From r/d = 0.02 to 0.1, the bending factor for D/d = 1.5 falls from {fixed(tables.shoulders.rows.find((r) => r.r === 0.02)!.cells[3].bending_factor, 1)} to {fixed(tables.shoulders.rows.find((r) => r.r === 0.1)!.cells[3].bending_factor, 1)}.</li>
+  <li>Make the step smaller. It helps mostly below D/d = 1.2.</li>
+  <li>If a bearing needs a small corner radius, use a spacer ring and a larger radius behind it.</li>
+</ul>
+<h3 class="h-mini">Common mistakes</h3>
+<ul class="list">
+  <li>Using the stress in the large diameter. The factor belongs to the small one.</li>
+  <li>Using the full factor for fatigue. Steel feels a sharp notch less than the factor says: see <a href="/calculations/mechanical/m-1208-fatigue-notch-factor/">fatigue notch factor</a>.</li>
+  <li>Adding the peaks of bending and torsion directly. They combine as √(σ² + 3·τ²).</li>
+</ul>
+<p class="measure">For other notches, see a <a href="/calculations/mechanical/m-1202-shaft-groove/">groove in a shaft</a>, a <a href="/calculations/mechanical/m-1203-shaft-cross-hole/">cross hole in a shaft</a> or a <a href="/calculations/mechanical/m-1204-plate-hole/">hole in a plate</a>.</p>

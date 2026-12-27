@@ -1,0 +1,43 @@
+---
+// Formula of mechanical/P-304 and its results for water in schedule 40 steel pipe.
+import { tables, digits } from '../../lib/calculator-data';
+const both = [
+  { key: 'us', title: 'Pressure drop chart for water, gpm and psi per 100 ft', flow: 'gpm', unit: 'psi/100 ft', water: '60 °F', range: '1 and 12 ft/s' },
+  { key: 'metric', title: 'Pressure drop chart for water, m³/h and Pa/m', flow: 'm³/h', unit: 'Pa/m', water: '20 °C', range: '0.3 and 3.5 m/s' },
+] as const;
+const DN: Record<string, number> = { '1': 25, '1-1/2': 40, '2': 50, '3': 80, '4': 100, '6': 150, '8': 200, '10': 250 };
+const cell = (x: number | null) => (x === null ? '–' : x >= 1000 ? Number(x.toPrecision(3)).toLocaleString('en-US') : digits(x, 3));
+---
+<p class="measure">The pressure drop of a straight pipe follows from the Darcy-Weisbach equation:</p>
+<ul class="list">
+  <li>Pressure drop: Δp = f·(L/d)·ρ·v²/2</li>
+  <li>Head loss: h<sub>f</sub> = f·(L/d)·v²/(2·g)</li>
+  <li>Velocity: v = 4·Q/(π·d²)</li>
+</ul>
+<p class="measure">f is the Darcy friction factor. It depends on the Reynolds number and the wall roughness, as the <a href="/calculations/mechanical/p-303-friction-factor/">Moody chart</a> shows.</p>
+{both.map((b) => (
+  <>
+    <h3 class="h-mini">{b.title}</h3>
+    <p class="measure">Water at {b.water} in new schedule 40 steel pipe, roughness 0.046 mm (0.0018 in), computed by the engine. Values in {b.unit}. A dash means that the velocity is not between {b.range}.</p>
+    <div class="scroll tall after" tabindex="0" role="region" aria-label={b.title}>
+      <table class="t num">
+        <thead><tr><th scope="col">Flow<span>{b.flow}</span></th>{tables.drops[b.key].sizes.map((s) => <th scope="col">NPS {s.replace('-', ' ')}<span>DN {DN[s]}</span></th>)}</tr></thead>
+        <tbody>{tables.drops[b.key].rows.map((r) => <tr><th scope="row">{r.flow.toLocaleString('en-US')}</th>{r.cells.map((x) => <td>{cell(x)}</td>)}</tr>)}</tbody>
+      </table>
+    </div>
+  </>
+))}
+<h3 class="h-mini">What changes the pressure drop</h3>
+<ul class="list">
+  <li>Flow: in turbulent flow, twice the flow gives almost four times the pressure drop.</li>
+  <li>Diameter: at the same flow, the drop falls with about the fifth power. One pipe size larger often cuts it to a third or less.</li>
+  <li>Length: twice the pipe, twice the drop.</li>
+</ul>
+<h3 class="h-mini">Common mistakes</h3>
+<ul class="list">
+  <li>Using the nominal size as the inside diameter. The wall takes part of it: see the <a href="/calculations/mechanical/p-101-steel-pipe-dimensions/">pipe schedule chart</a>.</li>
+  <li>Mixing up the Darcy and the Fanning friction factor. The Darcy factor is four times larger.</li>
+  <li>Leaving out fittings, valves and height. The <a href="/calculations/mechanical/p-320-line-pressure-drop/">total pressure drop of a line</a> adds them.</li>
+  <li>Using the formula for a gas that loses much of its pressure. The density then changes along the pipe.</li>
+</ul>
+<p class="measure">To go the other way, find the <a href="/calculations/mechanical/p-305-flow-from-pressure-drop/">flow for a given pressure drop</a> or the <a href="/calculations/mechanical/p-306-diameter-for-pressure-drop/">pipe diameter for an allowable pressure drop</a>. For old or lined pipes, look up the <a href="/calculations/mechanical/p-106-pipe-roughness/">pipe roughness</a>.</p>
