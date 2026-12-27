@@ -43,7 +43,7 @@ register(
     Calculation(
         id=CALC_ID,
         name="Local buckling of whole aluminium channels and I-sections (IS 8147)",
-        version="1.0.0",
+        version="1.0.1",
         summary=(
             "Permissible compressive stress of thin aluminium channels and I-sections when web and flanges "
             "buckle together, by appendix M of IS 8147, compared with the check part by part."
@@ -101,6 +101,7 @@ register(
         ),
         limitations=(
             IS_NOTE,
+            "The figures cover a web over flange thickness of 0.6 to 1.8 for plain and 0.8 to 1.4 for lipped sections.",
             (
                 "The code gives m only as curves, so you must read it yourself. For lipped sections the figure "
                 "also needs the radius of gyration of the lip."

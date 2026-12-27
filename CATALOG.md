@@ -55,7 +55,7 @@ Every calculation is listed here, including closed-source ones: what it does, it
 | [`mechanical/A-1308`](#mechanicala-1308) | Temperature stresses in aluminium fixed to steel | `open` | available | 1.0.0 | 5 |
 | [`mechanical/A-1309`](#mechanicala-1309) | Aluminium or steel: weight for equal stiffness and strength | `open` | available | 1.0.0 | 6 |
 | [`mechanical/A-1401`](#mechanicala-1401) | Torsion constant of aluminium extrusions with fillets and bulbs (EN 1999-1-1) | `open` | available | 1.0.0 | 8 |
-| [`mechanical/A-1402`](#mechanicala-1402) | Warping constant and shear centre of aluminium extrusions (EN 1999-1-1) | `open` | available | 1.0.0 | 12 |
+| [`mechanical/A-1402`](#mechanicala-1402) | Warping constant and shear centre of aluminium extrusions (EN 1999-1-1) | `open` | available | 1.0.1 | 12 |
 | [`mechanical/A-1403`](#mechanicala-1403) | Effective section of slender aluminium I-sections and boxes (GB 50429, EN 1999-1-1) | `cloud` | hosted | — | — |
 | [`mechanical/A-1404`](#mechanicala-1404) | Aluminium extrusion: weight per metre, circle size and shape factor | `open` | available | 1.0.0 | 6 |
 | [`mechanical/A-1405`](#mechanicala-1405) | Aluminium flanges stiffened by a lip or bulb (IS 8147) | `open` | available | 1.0.0 | 6 |
@@ -64,7 +64,7 @@ Every calculation is listed here, including closed-source ones: what it does, it
 | [`mechanical/A-1503`](#mechanicala-1503) | Cross-section class of aluminium plate parts (EN 1999-1-1) | `open` | available | 1.0.0 | 5 |
 | [`mechanical/A-1504`](#mechanicala-1504) | Slenderness parameter of aluminium plate parts (EN 1999-1-1) | `open` | available | 1.0.0 | 9 |
 | [`mechanical/A-1505`](#mechanicala-1505) | Section class and local buckling of round aluminium tubes (EN 1999-1-1) | `open` | available | 1.0.0 | 4 |
-| [`mechanical/A-1507`](#mechanicala-1507) | Slenderness limits S1 and S2 for aluminium parts (US 1967 edition) | `open` | available | 1.0.0 | 9 |
+| [`mechanical/A-1507`](#mechanicala-1507) | Slenderness limits S1 and S2 for aluminium parts (US 1967 edition) | `open` | available | 1.0.1 | 9 |
 | [`mechanical/A-1601`](#mechanicala-1601) | Effective thickness of aluminium plates in compression (GB 50429) | `open` | available | 1.0.0 | 7 |
 | [`mechanical/A-1602`](#mechanicala-1602) | Buckling factor of aluminium plates under uneven stress (GB 50429) | `open` | available | 1.0.0 | 10 |
 | [`mechanical/A-1603`](#mechanicala-1603) | Aluminium plate with a lip or ribs, elastic buckling (GB 50429) | `open` | available | 1.0.0 | 7 |
@@ -76,7 +76,7 @@ Every calculation is listed here, including closed-source ones: what it does, it
 | [`mechanical/A-1609`](#mechanicala-1609) | Local buckling strength of aluminium plate elements (US manual 2020) | `open` | available | 1.0.0 | 42 |
 | [`mechanical/A-1610`](#mechanicala-1610) | Direct strength method for local buckling of aluminium (US manual 2020) | `open` | available | 1.0.0 | 15 |
 | [`mechanical/A-1611`](#mechanicala-1611) | Local buckling of flat aluminium parts (IS 8147) | `open` | available | 1.0.0 | 12 |
-| [`mechanical/A-1612`](#mechanicala-1612) | Local buckling of whole aluminium channels and I-sections (IS 8147) | `open` | available | 1.0.0 | 5 |
+| [`mechanical/A-1612`](#mechanicala-1612) | Local buckling of whole aluminium channels and I-sections (IS 8147) | `open` | available | 1.0.1 | 5 |
 | [`mechanical/A-1613`](#mechanicala-1613) | Two-span aluminium box beam by the continuous strength method (CSM) | `cloud` | hosted | — | — |
 | [`mechanical/A-1614`](#mechanicala-1614) | Local buckling stress of round aluminium tubes (US 1967 edition) | `open` | available | 1.0.0 | 6 |
 | [`mechanical/A-2001`](#mechanicala-2001) | Aluminium member in tension (GB 50429) | `open` | available | 1.0.0 | 8 |
@@ -206,7 +206,7 @@ Every calculation is listed here, including closed-source ones: what it does, it
 | [`mechanical/A-5208`](#mechanicala-5208) | Webs of built-up aluminium girders (IS 8147) | `open` | available | 1.0.0 | 5 |
 | [`mechanical/A-5301`](#mechanicala-5301) | Stiffeners across the web of aluminium plate girders (EN 1999-1-1) | `open` | available | 1.0.0 | 5 |
 | [`mechanical/A-5302`](#mechanicala-5302) | Upright stiffeners of aluminium webs (US 1967 edition) | `open` | available | 1.0.0 | 5 |
-| [`mechanical/A-5303`](#mechanicala-5303) | Lengthwise stiffener of aluminium webs (US 1967 edition) | `open` | available | 1.0.0 | 4 |
+| [`mechanical/A-5303`](#mechanicala-5303) | Lengthwise stiffener of aluminium webs (US 1967 edition) | `open` | available | 1.0.1 | 4 |
 | [`mechanical/A-5304`](#mechanicala-5304) | Web stiffeners of built-up aluminium girders (IS 8147) | `open` | available | 1.0.0 | 5 |
 | [`mechanical/A-5305`](#mechanicala-5305) | Webs, flanges and web stiffeners of aluminium members (Russian code SP 128) | `open` | available | 1.0.0 | 14 |
 | [`mechanical/A-6001`](#mechanicala-6001) | Bolts and rivets in aluminium structures (GB 50429) | `open` | available | 1.0.0 | 7 |
@@ -328,7 +328,7 @@ Every calculation is listed here, including closed-source ones: what it does, it
 | [`mechanical/A-9202`](#mechanicala-9202) | External pressure on aluminium cylinders (EN 1999-1-5) | `open` | available | 1.0.1 | 9 |
 | [`mechanical/A-9203`](#mechanicala-9203) | Shear and combined stresses in aluminium cylinders (EN 1999-1-5) | `open` | available | 1.0.0 | 6 |
 | [`mechanical/A-9204`](#mechanicala-9204) | External pressure on aluminium tank walls with steps in thickness (EN 1999-1-5) | `open` | available | 1.0.0 | 8 |
-| [`mechanical/A-9206`](#mechanicala-9206) | Buckling of conical aluminium shells (EN 1999-1-5) | `open` | available | 1.0.0 | 7 |
+| [`mechanical/A-9206`](#mechanicala-9206) | Buckling of conical aluminium shells (EN 1999-1-5) | `open` | available | 1.0.1 | 7 |
 | [`mechanical/A-9207`](#mechanicala-9207) | Stiffened or corrugated aluminium cylinder (EN 1999-1-5 annex A.5) | `cloud` | hosted | — | — |
 | [`mechanical/A-9208`](#mechanicala-9208) | Dished and conical ends of aluminium vessels, buckling (EN 1999-1-5) | `open` | available | 1.0.0 | 14 |
 | [`mechanical/A-9209`](#mechanicala-9209) | Tolerance class of aluminium shells (EN 1999-1-5) | `open` | available | 1.0.0 | 5 |
@@ -1662,7 +1662,7 @@ Every calculation is listed here, including closed-source ones: what it does, it
 | [`mechanical/G-5211`](#mechanicalg-5211) | Effective width of an unstiffened flange loaded by a welded transverse plate (EN 1993-1-8 4.10) | `open` | available | 1.0.0 | 8 |
 | [`mechanical/G-5301`](#mechanicalg-5301) | Bearing stiffener pair at a support or concentrated load (AISC 360 J10.8, J7) | `open` | available | 1.1.0 | 8 |
 | [`mechanical/G-5302`](#mechanicalg-5302) | EN 1993-1-5 rigid end post of a plate girder | `open` | available | 1.0.0 | 8 |
-| [`mechanical/G-5303`](#mechanicalg-5303) | Bearing stiffener of a beam (GB 50017) | `open` | available | 1.0.0 | 8 |
+| [`mechanical/G-5303`](#mechanicalg-5303) | Bearing stiffener of a beam (GB 50017) | `open` | available | 1.0.1 | 9 |
 | [`mechanical/G-5304`](#mechanicalg-5304) | Intermediate transverse stiffeners, AISC 360 G2.4 | `open` | available | 2.0.0 | 9 |
 | [`mechanical/G-5305`](#mechanicalg-5305) | EN 1993-1-5 intermediate transverse stiffener: stiffness and axial force | `open` | available | 1.0.0 | 8 |
 | [`mechanical/G-5306`](#mechanicalg-5306) | Spacing and size of transverse web stiffeners (GB 50017) | `open` | available | 1.0.0 | 9 |
@@ -1786,7 +1786,7 @@ Every calculation is listed here, including closed-source ones: what it does, it
 | [`mechanical/G-7138`](#mechanicalg-7138) | Brace forces of cold-formed steel C- and Z-beams, studs and columns (AISI S100, S240) | `open` | available | 1.0.0 | 7 |
 | [`mechanical/G-7139`](#mechanicalg-7139) | Steel deck diaphragm with concrete fill: shear strength and stiffness (AISI S310) | `open` | available | 1.0.0 | 6 |
 | [`mechanical/G-7140`](#mechanicalg-7140) | Steel deck fastener under shear and wind uplift (AISI S310) | `open` | available | 1.0.0 | 7 |
-| [`mechanical/G-7141`](#mechanicalg-7141) | C- and Z-purlins under uplift with the roof panel on the tension flange (AISI S100) | `open` | available | 1.0.0 | 7 |
+| [`mechanical/G-7141`](#mechanicalg-7141) | C- and Z-purlins under uplift with the roof panel on the tension flange (AISI S100) | `open` | available | 1.0.1 | 7 |
 | [`mechanical/G-7142`](#mechanicalg-7142) | C- and Z-purlins in compression with a roof or wall panel on one flange (AISI S100) | `open` | available | 1.0.0 | 7 |
 | [`mechanical/G-7143`](#mechanicalg-7143) | Anchorage forces and stiffness of a C- or Z-purlin roof under gravity load (AISI S100) | `open` | available | 1.0.0 | 6 |
 | [`mechanical/G-7144`](#mechanicalg-7144) | Side lap welds and button punches of steel deck: nominal strength and flexibility (AISI S310) | `open` | available | 1.0.0 | 9 |
@@ -1868,7 +1868,7 @@ Every calculation is listed here, including closed-source ones: what it does, it
 | [`mechanical/G-7311`](#mechanicalg-7311) | Screws and fired pins in tension: pull-through, pull-out and shear interaction (EN 1993-1-3 8.3) | `open` | available | 1.0.0 | 7 |
 | [`mechanical/G-7401`](#mechanicalg-7401) | Stainless steel strengths and stress-strain curve (EN 1993-1-4) | `cloud` | hosted | — | — |
 | [`mechanical/G-7402`](#mechanicalg-7402) | Classification and effective width of stainless steel elements (EN 1993-1-4 5.2) | `open` | available | 1.0.0 | 12 |
-| [`mechanical/G-7403`](#mechanicalg-7403) | Buckling resistance of stainless steel members (EN 1993-1-4 5.4) | `open` | available | 1.0.0 | 9 |
+| [`mechanical/G-7403`](#mechanicalg-7403) | Buckling resistance of stainless steel members (EN 1993-1-4 with amendment A2) | `open` | available | 2.0.0 | 14 |
 | [`mechanical/G-7404`](#mechanicalg-7404) | Secant modulus of stainless steel for deflections (EN 1993-1-4 4.2) | `open` | available | 1.0.0 | 8 |
 | [`mechanical/G-7405`](#mechanicalg-7405) | Stainless steel compression member (AISC 370-25) | `open` | available | 1.1.0 | 6 |
 | [`mechanical/G-7406`](#mechanicalg-7406) | Continuous strength method (CSM): cross-section strength with strain hardening | `cloud` | hosted | — | — |
@@ -1881,7 +1881,7 @@ Every calculation is listed here, including closed-source ones: what it does, it
 | [`mechanical/G-7506`](#mechanicalg-7506) | Number of shear connectors in a shear span of a composite beam (GB 50017) | `open` | available | 1.0.0 | 11 |
 | [`mechanical/G-7507`](#mechanicalg-7507) | Shear strength of headed studs and channel connectors (GB 50017) | `open` | available | 1.0.0 | 12 |
 | [`mechanical/G-7508`](#mechanicalg-7508) | Lower bound and equivalent moment of inertia of composite beams (AISC 360) | `open` | available | 1.1.0 | 9 |
-| [`mechanical/G-7509`](#mechanicalg-7509) | Creep and shrinkage of composite beams: long-term modular ratios, section stiffness and deflection (EN 1994-1-1 5.4.2.2) | `open` | available | 1.0.0 | 9 |
+| [`mechanical/G-7509`](#mechanicalg-7509) | Creep and shrinkage of composite beams: long-term modular ratios, section stiffness and deflection (EN 1994-1-1 5.4.2.2) | `open` | available | 1.0.1 | 10 |
 | [`mechanical/G-7510`](#mechanicalg-7510) | Unshored steel beam of a composite floor at the wet concrete stage | `open` | available | 1.1.0 | 8 |
 | [`mechanical/G-7511`](#mechanicalg-7511) | Longitudinal shear of the concrete flange of a composite beam (GB 50017) | `open` | available | 1.0.0 | 11 |
 | [`mechanical/G-7512`](#mechanicalg-7512) | Reinforcement stress in the cracked hogging section of a composite beam (GB 50017) | `open` | available | 1.0.0 | 9 |
@@ -1991,7 +1991,7 @@ Every calculation is listed here, including closed-source ones: what it does, it
 | [`mechanical/G-7697`](#mechanicalg-7697) | Sidesway of a single-storey steel frame under blast | `open` | available | 1.0.0 | 6 |
 | [`mechanical/G-7698`](#mechanicalg-7698) | I-beam under an inclined blast load: biaxial bending, ductility and rotation | `open` | available | 1.0.1 | 5 |
 | [`mechanical/G-7699`](#mechanicalg-7699) | Open-web steel joist under blast: movement, chords and rebound | `open` | available | 1.0.1 | 7 |
-| [`mechanical/G-7700`](#mechanicalg-7700) | Stiffener of a built-up steel blast door, acting with the door plate | `open` | available | 1.0.1 | 6 |
+| [`mechanical/G-7700`](#mechanicalg-7700) | Stiffener of a built-up steel blast door, acting with the door plate | `open` | available | 1.0.2 | 6 |
 | [`mechanical/G-7701`](#mechanicalg-7701) | Tie forces of a steel framed building against progressive collapse, US rules | `open` | available | 1.0.0 | 5 |
 | [`mechanical/G-7702`](#mechanicalg-7702) | Steel beam connection over a lost column: linear static check with m-factors | `open` | available | 1.0.0 | 6 |
 | [`mechanical/G-7703`](#mechanicalg-7703) | Steel frame over a lost column: plastic hinges and dynamic increase factor | `open` | available | 1.0.0 | 5 |
@@ -8601,7 +8601,7 @@ Related: `mechanical/A-1402`, `mechanical/A-2204`, `mechanical/A-3103`
 
 **Warping constant and shear centre of aluminium extrusions (EN 1999-1-1)**
 
-Tier `open` · version 1.0.0 · verified by test cases, open to community checking
+Tier `open` · version 1.0.1 · verified by test cases, open to community checking
 
 Warping constant and place of the shear centre of angles, tees, channels, I-sections and Z-sections, with and without lips, by annex J of Eurocode 9.
 
@@ -8625,7 +8625,7 @@ When to use: Use this to get the values that sideways buckling of beams and twis
 | Name | Unit | Description |
 | --- | --- | --- |
 | `warping_constant` | mm**6 | Warping constant about the shear centre. |
-| `shear_centre` | mm | Distance to the shear centre: from the web of a channel, away from the flanges; otherwise from the centroid towards the first flange. |
+| `shear_centre` | mm | Distance to the shear centre: from the centre line of the web of a channel, with or without lips, away from the flanges; otherwise from the centroid towards the first flange. |
 
 **Formulas**
 
@@ -8660,6 +8660,7 @@ Related: `mechanical/A-1401`, `mechanical/A-2204`, `mechanical/A-3103`
 
 **History**
 
+- 2026-12-27 · 1.0.1 · maintenance · The shear centre of channels with lips is described: it is measured from the web, as without lips. ([#732](https://github.com/CalcBasis/calcbasis/pull/732))
 - 2026-12-23 · 1.0.0 · added · First release. ([#544](https://github.com/CalcBasis/calcbasis/pull/544))
 
 ## mechanical/A-1403
@@ -9125,7 +9126,7 @@ Related: `mechanical/A-1503`, `mechanical/A-1605`, `mechanical/A-1502`
 
 **Slenderness limits S1 and S2 for aluminium parts (US 1967 edition)**
 
-Tier `open` · version 1.0.0 · verified by test cases, open to community checking
+Tier `open` · version 1.0.1 · verified by test cases, open to community checking
 
 Limits S1 and S2 between yielding, inelastic buckling and elastic buckling for columns, beams, plates, tubes and webs of aluminium, by the 1967 US specification.
 
@@ -9167,100 +9168,7 @@ When to use: Use this to see in which range a part lies. Below the first limit i
 **Limitations**
 
 - Follows the Specifications for Aluminum Structures of 1967, an old edition: for reference only. New work in the United States follows the current Aluminum Design Manual, with other formulas and factors.
-- T
-- h
-- e
-- 
-- p
-- r
-- i
-- n
-- t
-- e
-- d
-- 
-- t
-- a
-- b
-- l
-- e
-- s
-- 
-- o
-- f
-- 
-- t
-- h
-- e
-- 
-- s
-- p
-- e
-- c
-- i
-- f
-- i
-- c
-- a
-- t
-- i
-- o
-- n
-- 
-- u
-- s
-- e
-- 
-- r
-- o
-- u
-- n
-- d
-- e
-- d
-- 
-- f
-- o
-- r
-- m
-- u
-- l
-- a
-- s
-- ,
-- 
-- s
-- o
-- 
-- t
-- h
-- e
-- i
-- r
-- 
-- l
-- i
-- m
-- i
-- t
-- s
-- 
-- d
-- i
-- f
-- f
-- e
-- r
-- 
-- a
-- 
-- l
-- i
-- t
-- t
-- l
-- e
-- .
+- The printed tables of the specification use rounded formulas, so their limits differ a little.
 
 **Methods and sources**
 
@@ -9272,6 +9180,7 @@ Related: `mechanical/A-1606`, `mechanical/A-1607`, `mechanical/A-2301`, `mechani
 
 **History**
 
+- 2026-12-27 · 1.0.1 · maintenance · A limitation that was shown as single letters is a sentence again. ([#732](https://github.com/CalcBasis/calcbasis/pull/732))
 - 2026-12-23 · 1.0.0 · added · First release. ([#554](https://github.com/CalcBasis/calcbasis/pull/554))
 
 ## mechanical/A-1601
@@ -10003,7 +9912,7 @@ Related: `mechanical/A-1405`, `mechanical/A-1612`, `mechanical/A-2401`, `mechani
 
 **Local buckling of whole aluminium channels and I-sections (IS 8147)**
 
-Tier `open` · version 1.0.0 · verified by test cases, open to community checking
+Tier `open` · version 1.0.1 · verified by test cases, open to community checking
 
 Permissible compressive stress of thin aluminium channels and I-sections when web and flanges buckle together, by appendix M of IS 8147, compared with the check part by part.
 
@@ -10053,6 +9962,7 @@ When to use: Use this when the check part by part is too hard on a thin channel 
 **Limitations**
 
 - Follows IS 8147:1976 (reaffirmed in 2021), a code with permissible stresses for working loads. Do not mix its values with the partial factors of limit state codes.
+- The figures cover a web over flange thickness of 0.6 to 1.8 for plain and 0.8 to 1.4 for lipped sections.
 - The code gives m only as curves, so you must read it yourself. For lipped sections the figure also needs the radius of gyration of the lip.
 - The strengths are guaranteed or minimum values of the alloy and temper; enter them yourself.
 
@@ -10066,6 +9976,7 @@ Related: `mechanical/A-1611`, `mechanical/A-1405`, `mechanical/A-1605`
 
 **History**
 
+- 2026-12-27 · 1.0.1 · maintenance · The limitations say which thickness ratios the figures cover. ([#732](https://github.com/CalcBasis/calcbasis/pull/732))
 - 2026-12-23 · 1.0.0 · added · First release. ([#554](https://github.com/CalcBasis/calcbasis/pull/554))
 
 ## mechanical/A-1613
@@ -18437,7 +18348,7 @@ Related: `mechanical/A-3404`, `mechanical/A-5303`, `mechanical/A-5301`
 
 **Lengthwise stiffener of aluminium webs (US 1967 edition)**
 
-Tier `open` · version 1.0.0 · verified by test cases, open to community checking
+Tier `open` · version 1.0.1 · verified by test cases, open to community checking
 
 Place and required second moment of area of a lengthwise stiffener on the compression side of an aluminium web, by the 1967 US specification.
 
@@ -18479,190 +18390,7 @@ When to use: Use this for deep webs that buckle in bending. One stiffener along 
 **Limitations**
 
 - Follows the Specifications for Aluminum Structures of 1967, an old edition: for reference only. New work in the United States follows the current Aluminum Design Manual, with other formulas and factors.
-- T
-- h
-- e
-- 
-- t
-- e
-- x
-- t
-- 
-- o
-- f
-- 
-- t
-- h
-- e
-- 
-- s
-- p
-- e
-- c
-- i
-- f
-- i
-- c
-- a
-- t
-- i
-- o
-- n
-- 
-- p
-- l
-- a
-- c
-- e
-- s
-- 
-- t
-- h
-- e
-- 
-- s
-- t
-- i
-- f
-- f
-- e
-- n
-- e
-- r
-- 
-- a
-- t
-- 
-- 0
-- .
-- 4
-- 
-- o
-- f
-- 
-- t
-- h
-- e
-- 
-- d
-- i
-- s
-- t
-- a
-- n
-- c
-- e
-- 
-- t
-- o
-- 
-- t
-- h
-- e
-- 
-- t
-- o
-- e
-- 
-- o
-- f
-- 
-- t
-- h
-- e
-- 
-- t
-- e
-- n
-- s
-- i
-- o
-- n
-- 
-- f
-- l
-- a
-- n
-- g
-- e
-- .
-- 
-- I
-- t
-- s
-- 
-- t
-- a
-- b
-- l
-- e
-- 
-- d
-- r
-- a
-- w
-- s
-- 
-- 0
-- .
-- 4
-- 
-- o
-- f
-- 
-- t
-- h
-- e
-- 
-- d
-- i
-- s
-- t
-- a
-- n
-- c
-- e
-- 
-- t
-- o
-- 
-- t
-- h
-- e
-- 
-- n
-- e
-- u
-- t
-- r
-- a
-- l
-- 
-- a
-- x
-- i
-- s
-- ,
-- 
-- w
-- h
-- i
-- c
-- h
-- 
-- i
-- s
-- 
-- u
-- s
-- e
-- d
-- 
-- h
-- e
-- r
-- e
-- .
+- The text of the specification places the stiffener at 0.4 of the distance to the toe of the tension flange. Its table draws 0.4 of the distance to the neutral axis, which is used here.
 
 **Methods and sources**
 
@@ -18674,6 +18402,7 @@ Related: `mechanical/A-3204`, `mechanical/A-5302`, `mechanical/A-5301`
 
 **History**
 
+- 2026-12-27 · 1.0.1 · maintenance · A limitation that was shown as single letters is a sentence again. ([#732](https://github.com/CalcBasis/calcbasis/pull/732))
 - 2026-12-23 · 1.0.0 · added · First release. ([#554](https://github.com/CalcBasis/calcbasis/pull/554))
 
 ## mechanical/A-5304
@@ -26239,7 +25968,7 @@ Related: `mechanical/A-9202`, `mechanical/A-9201`, `mechanical/A-9206`
 
 **Buckling of conical aluminium shells (EN 1999-1-5)**
 
-Tier `open` · version 1.0.0 · verified by test cases, open to community checking
+Tier `open` · version 1.0.1 · verified by test cases, open to community checking
 
 Resistance of a truncated aluminium cone to axial force, external pressure and torsion by the equivalent cylinders of Eurocode 9 part 1-5.
 
@@ -26298,6 +26027,7 @@ When to use: Use this for hoppers, cone roofs and transition pieces. Each load i
 **Limitations**
 
 - Based on EN 1999-1-5:2007. A second generation of the Eurocodes exists, and national annexes may change the partial factors. Check which edition applies to your project.
+- The code prints τ_cr of cylinders without the term √(1/ω). It is added here as in A-9203, because only with it does the value agree with the theory. The torsion resistance is lower with it.
 - The force from the external pressure on an end cover is not added. Include it in the axial force.
 - Shear from a sideways load needs its own check.
 - A cone with a free edge is not covered.
@@ -26312,6 +26042,7 @@ Related: `mechanical/A-9201`, `mechanical/A-9202`, `mechanical/A-9203`, `mechani
 
 **History**
 
+- 2026-12-27 · 1.0.1 · maintenance · The limitations say that the term √(1/ω) is added to the critical shear stress. ([#732](https://github.com/CalcBasis/calcbasis/pull/732))
 - 2026-12-24 · 1.0.0 · added · First release. ([#554](https://github.com/CalcBasis/calcbasis/pull/554))
 
 ## mechanical/A-9207
@@ -111358,7 +111089,7 @@ Related: `mechanical/G-5101`, `mechanical/G-5305`, `mechanical/G-5206`
 
 **Bearing stiffener of a beam (GB 50017)**
 
-Tier `open` · version 1.0.0 · verified by test cases, open to community checking
+Tier `open` · version 1.0.1 · verified by test cases, open to community checking
 
 Out-of-plane stability of a pair of plate bearing stiffeners with the web strip of 15ε_k·t_w each side (one side at a beam end), effective length h_0, and the end bearing stress of a stiffener planed to bear, per GB 50017 6.3.7.
 
@@ -111420,12 +111151,13 @@ When to use: Use this to check a pair of plate bearing stiffeners of a beam by G
 - GB 50017-2017, Standard for design of steel structures (钢结构设计标准), 6.3.7 (Ministry of Housing and Urban-Rural Development of the PRC). Status: method_cited. A bearing stiffener is checked as an axially compressed member, out of the plane of the web, under the support reaction or fixed concentrated load; its section is the stiffener plus the web within 15·ε_k times the web thickness on each side, and its effective length is h_0. When the stiffener end is planed to bear, the end bearing stress under the reaction is checked; the outstand of a projecting end stiffener shall not exceed twice its thickness; welds are designed for the force they carry. The public copy prints the web strip as 15h_wε_k; a strip fifteen web depths wide cannot be meant, and the web thickness t_w is used, as for the effective web of other GB stiffener checks. Method cited; text not reproduced. Checked against a public online copy of the text of GB 50017-2017 on 2026-12-20.
 - GB 50017-2017, Standard for design of steel structures (MOHURD). Status: method_cited. Stability check N/(φ·A·f) ≤ 1 with the stability factor φ of section classes a, b, c and d from the closed-form expressions behind the appendix D tables. Method cited; text and tables not reproduced. Formula D.0.5-3 and the coefficients of table D.0.5 checked against a public online copy of the text of GB 50017-2017 on 2026-12-18. The expression for λ_n ≤ 0.215 is not legible in that copy; 1 − α_1·λ_n² is used, which takes α_1 from the table and joins D.0.5-3 without a step at λ_n = 0.215.
 
-**Verification**: 8 cases (1 boundary, 6 hand_calculation, 1 reject), in [`validation/mechanical/G-5303.yaml`](validation/mechanical/G-5303.yaml).
+**Verification**: 9 cases (1 boundary, 6 hand_calculation, 2 reject), in [`validation/mechanical/G-5303.yaml`](validation/mechanical/G-5303.yaml).
 
 Related: `mechanical/G-5306`, `mechanical/G-5208`, `mechanical/G-2302`
 
 **History**
 
+- 2026-12-27 · 1.0.1 · change · A corner cut as wide as the stiffener is refused in every case. ([#732](https://github.com/CalcBasis/calcbasis/pull/732))
 - 2026-12-20 · 1.0.0 · added · First release. ([#385](https://github.com/CalcBasis/calcbasis/pull/385))
 
 ## mechanical/G-5304
@@ -119674,7 +119406,7 @@ Related: `mechanical/G-7131`, `mechanical/G-7120`, `mechanical/G-7121`, `mechani
 
 **C- and Z-purlins under uplift with the roof panel on the tension flange (AISI S100)**
 
-Tier `open` · version 1.0.0 · verified by test cases, open to community checking
+Tier `open` · version 1.0.1 · verified by test cases, open to community checking
 
 Bending strength of a cold-formed C- or Z-purlin or girt whose tension flange is fastened to the panel and whose compression flange is free, as under wind suction: the R factor with its limits and the effect of the insulation.
 
@@ -119706,7 +119438,7 @@ When to use: Use this for roof purlins and wall girts under wind suction, with t
 | --- | --- | --- |
 | `available_strength` | kN*m | Available bending strength. |
 | `nominal_strength` | kN*m | Nominal bending strength. |
-| `reduction` | — | Reduction with the insulation. |
+| `reduction` | — | Whole factor R·r on the strength, panel and insulation together. |
 | `utilisation` | — | Moment over available strength. |
 | `panel_factor` | — | Reduction factor of the panel. |
 | `insulation_factor` | — | Factor of the insulation. |
@@ -119743,6 +119475,7 @@ Related: `mechanical/G-7119`, `mechanical/G-7142`, `mechanical/G-7143`, `mechani
 
 **History**
 
+- 2026-12-27 · 1.0.1 · maintenance · The output reduction is described as the product of both factors. ([#732](https://github.com/CalcBasis/calcbasis/pull/732))
 - 2026-12-23 · 1.0.0 · added · First release. ([#516](https://github.com/CalcBasis/calcbasis/pull/516))
 
 ## mechanical/G-7142
@@ -125633,20 +125366,21 @@ Related: `mechanical/G-1401`, `mechanical/G-7403`, `mechanical/G-7404`
 
 ## mechanical/G-7403
 
-**Buckling resistance of stainless steel members (EN 1993-1-4 5.4)**
+**Buckling resistance of stainless steel members (EN 1993-1-4 with amendment A2)**
 
-Tier `open` · version 1.0.0 · verified by test cases, open to community checking
+Tier `open` · version 2.0.0 · verified by test cases, open to community checking
 
-Flexural, torsional and torsional-flexural buckling resistance of a stainless steel compression member, or lateral-torsional buckling resistance of a stainless beam, with the buckling curves of EN 1993-1-4: α and λ̄0 from table 5.3 (plateau 0.4 for cold-formed and hollow sections) and α_LT = 0.34 or 0.76 with plateau 0.4. Recommended γM1 = 1.1.
+Flexural, torsional and torsional-flexural buckling resistance of a stainless steel compression member, or lateral-torsional buckling resistance of a stainless beam, with the buckling curves of EN 1993-1-4: α and λ̄0 from table 5.3 as replaced by amendment A2 of 2020, and α_LT = 0.34 or 0.76 with plateau 0.4. Recommended γM1 = 1.1.
 
-When to use: Use this for the flexural, torsional or torsional-flexural buckling resistance of a stainless steel compression member, or the lateral-torsional buckling resistance of a stainless steel beam, with the imperfection factors and plateau slenderness of EN 1993-1-4 5.4.
+When to use: Use this for the flexural, torsional or torsional-flexural buckling resistance of a stainless steel compression member, or the lateral-torsional buckling resistance of a stainless steel beam, with the imperfection factors and plateau slenderness of EN 1993-1-4 5.4, amendment A2 of 2020 included.
 
 **Inputs**
 
 | Name | Unit | Required | Limits | Description |
 | --- | --- | --- | --- | --- |
 | `mode` | — | yes | one of: `compression`, `lateral_torsional` | compression (flexural, torsional, torsional-flexural) or lateral_torsional. |
-| `column_type` | — | no | one of: `cold_formed_open`, `hollow`, `welded_open_major`, `welded_open_minor`, `torsional` | Member type of table 5.3; torsional for torsional and torsional-flexural buckling of any member. |
+| `column_type` | — | no | one of: `cold_formed_angle_or_channel`, `cold_formed_lipped_channel`, `cold_formed_rectangular_hollow`, `cold_formed_circular_hollow`, `hot_finished_hollow`, `rolled_or_welded_major`, `rolled_or_welded_minor` | Member type of table 5.3. Angles and channels without lips have their own curve. For torsional and torsional-flexural buckling of rolled or welded sections take rolled_or_welded_minor. Welded box sections count as rolled or welded. |
+| `steel_group` | — | no | one of: `austenitic_duplex`, `ferritic` | austenitic_duplex or ferritic. Needed for compression of cold-formed rectangular and of hot-finished hollow sections; the other curves are the same for both. |
 | `beam_type` | — | no | one of: `cold_formed_or_hollow`, `welded_open_or_other` | cold_formed_or_hollow (α_LT = 0.34) or welded_open_or_other (0.76). |
 | `yield_strength` | MPa | yes | > 0; warns unless ≥ 170, ≤ 650 | 0.2% proof strength f_y. |
 | `area` | mm**2 | no | > 0 | A, or A_eff for class 4 sections (compression). |
@@ -125671,9 +125405,11 @@ When to use: Use this for the flexural, torsional or torsional-flexural buckling
 
 - `λ̄ = √(A·f_y/N_cr) (A_eff for class 4)   (5.8, 5.9)`
 - `φ = 0.5(1 + α(λ̄ − λ̄0) + λ̄²); χ = 1/(φ + √(φ² − λ̄²)) ≤ 1   (5.6, 5.7)`
-- `Table 5.3: cold-formed open, hollow α = 0.49, λ̄0 = 0.40`
-- `Table 5.3: welded open 0.49/0.20 (major axis), 0.76/0.20 (minor axis)`
-- `Table 5.3: torsional and torsional-flexural 0.34/0.20`
+- `Table 5.3 (A2), α/λ̄0: cold-formed angles, channels 0.76/0.2; lipped 0.49/0.2`
+- `Cold-formed RHS 0.49/0.3 (ferritic 0.49/0.2); CHS 0.49/0.2`
+- `Hot-finished RHS and CHS 0.49/0.2 (ferritic 0.34/0.2)`
+- `Rolled and welded: 0.49/0.2 (major axis), 0.76/0.2 (minor axis)`
+- `Torsional, torsional-flexural: values of the minor axis`
 - `φ_LT = 0.5(1 + α_LT(λ̄_LT − 0.4) + λ̄_LT²)   (5.11)`
 - `λ̄_LT = √(W_y·f_y/M_cr)   (5.12)`
 - `χ_LT = 1/(φ_LT + √(φ_LT² − λ̄_LT²)) ≤ 1   (5.10)`
@@ -125688,17 +125424,21 @@ When to use: Use this for the flexural, torsional or torsional-flexural buckling
 
 - Not for hollow sections annealed after fabrication (5.4.2.1(2)).
 - EN 1993-1-1 6.3.2.3 (rolled and equivalent welded sections) does not apply to stainless steel.
+- The curves of the 2006 edition before amendment A2 are not offered. They gave higher resistances.
+- A new edition, EN 1993-1-4:2025, has been published. It is not covered here.
 
 **Methods and sources**
 
-- EN 1993-1-4, Eurocode 3: Design of steel structures — Part 1-4: Supplementary rules for stainless steels (CEN). Status: method_cited. χ = 1/(φ + √(φ² − λ̄²)) ≤ 1, φ = 0.5(1 + α(λ̄ − λ̄0) + λ̄²), λ̄ = √(A·f_y/N_cr) or √(A_eff·f_y/N_cr) for class 4. Table 5.3: cold-formed open sections α = 0.49, λ̄0 = 0.40; hollow sections 0.49, 0.40; welded open sections 0.49, 0.20 (major axis) and 0.76, 0.20 (minor axis); torsional and torsional-flexural buckling 0.34, 0.20. Buckling may be ignored for λ̄ ≤ λ̄0 or N_Ed/N_cr ≤ λ̄0². Lateral-torsional: χ_LT = 1/(φ_LT + √(φ_LT² − λ̄_LT²)) ≤ 1, φ_LT = 0.5(1 + α_LT(λ̄_LT − 0.4) + λ̄_LT²), λ̄_LT = √(W_y·f_y/M_cr), α_LT = 0.34 for cold-formed and hollow sections, 0.76 for welded open sections and others without test data; ignored for λ̄_LT ≤ 0.4 or M_Ed/M_cr ≤ 0.16. Recommended γM1 = 1.1. The curves do not apply to hollow sections annealed after fabrication. Method cited; text not reproduced. Checked against a public copy of EN 1993-1-4:2006 (PDF pages 14, 20 and 21) on 2026-12-20.
+- EN 1993-1-4, Eurocode 3: Design of steel structures — Part 1-4: Supplementary rules for stainless steels (CEN). Status: method_cited. χ = 1/(φ + √(φ² − λ̄²)) ≤ 1, φ = 0.5(1 + α(λ̄ − λ̄0) + λ̄²), λ̄ = √(A·f_y/N_cr) or √(A_eff·f_y/N_cr) for class 4. Buckling may be ignored for λ̄ ≤ λ̄0 or N_Ed/N_cr ≤ λ̄0². Lateral-torsional: χ_LT = 1/(φ_LT + √(φ_LT² − λ̄_LT²)) ≤ 1, φ_LT = 0.5(1 + α_LT(λ̄_LT − 0.4) + λ̄_LT²), λ̄_LT = √(W_y·f_y/M_cr), α_LT = 0.34 for cold-formed and hollow sections, 0.76 for welded open sections and others without test data; ignored for λ̄_LT ≤ 0.4 or M_Ed/M_cr ≤ 0.16. Recommended γM1 = 1.1. The curves do not apply to hollow sections annealed after fabrication. Method cited; text not reproduced. Checked against a public copy of EN 1993-1-4:2006 (PDF pages 14, 20 and 21) on 2026-12-20.
+- SCI Advisory Desk note AD 460: Amendment A2 to EN 1993-1-4 (New Steel Construction, April 2021) (The Steel Construction Institute). Status: method_cited. Imperfection factors and plateau slendernesses α/λ̄0 of the amendment of February 2021, which replaced the curves of 2006 because they were too optimistic for cold-formed hollow and open sections. Torsional and torsional-flexural buckling take the values of buckling about the minor axis. Read on 2026-12-27. <https://www.steelconstruction.info/images/1/1f/AD-460.pdf>
 
-**Verification**: 9 cases (1 boundary, 7 hand_calculation, 1 reject), in [`validation/mechanical/G-7403.yaml`](validation/mechanical/G-7403.yaml).
+**Verification**: 14 cases (1 boundary, 11 hand_calculation, 2 reject), in [`validation/mechanical/G-7403.yaml`](validation/mechanical/G-7403.yaml).
 
 Related: `mechanical/G-2204`, `mechanical/G-7402`, `mechanical/G-7404`
 
 **History**
 
+- 2026-12-27 · 2.0.0 · change · Uses the buckling curves of amendment A2 of 2020. The input column_type has the new member types, and steel_group tells ferritic from the other stainless steels. ([#732](https://github.com/CalcBasis/calcbasis/pull/732))
 - 2026-12-20 · 1.0.0 · added · First release. ([#381](https://github.com/CalcBasis/calcbasis/pull/381))
 
 ## mechanical/G-7404
@@ -126518,7 +126258,7 @@ Related: `mechanical/G-7505`, `mechanical/G-7503`
 
 **Creep and shrinkage of composite beams: long-term modular ratios, section stiffness and deflection (EN 1994-1-1 5.4.2.2)**
 
-Tier `open` · version 1.0.0 · verified by test cases, open to community checking
+Tier `open` · version 1.0.1 · verified by test cases, open to community checking
 
 Long-term modular ratios n_L = n_0(1 + ψ_L·φ_t) of EN 1994-1-1 5.4.2.2 for permanent loads (ψ_L = 1.1), shrinkage (0.55) and imposed deformations (1.5), or the simplified ratio 2E_a/E_cm for buildings. Gives the uncracked transformed second moment of area for each, the primary shrinkage force and moment, and simply supported deflections under permanent and variable loads.
 
@@ -126548,14 +126288,14 @@ When to use: Use this for the long-term modular ratios of a composite beam by EN
 
 | Name | Unit | Description |
 | --- | --- | --- |
-| `short_term_ratio` | — | n_0 = E_a/E_cm. |
+| `short_term_ratio` | — | n_0 = E_a/E_cm, or 2n_0 with simplified_buildings. |
 | `permanent_ratio` | — | n_L for permanent loads (ψ_L = 1.1), or 2n_0. |
 | `shrinkage_ratio` | — | n_L for shrinkage (ψ_L = 0.55), or 2n_0. |
 | `imposed_deformation_ratio` | — | n_L for pre-stressing by imposed deformations (ψ_L = 1.5). |
-| `short_term_inertia` | mm**4 | Transformed second moment of area with n_0. |
+| `short_term_inertia` | mm**4 | Transformed second moment of area with the short-term ratio. |
 | `permanent_inertia` | mm**4 | Transformed second moment of area with n_L,P. |
 | `shrinkage_inertia` | mm**4 | Transformed second moment of area with n_L,S. |
-| `short_term_neutral_axis` | mm | Height of the elastic neutral axis with n_0 above the steel bottom. |
+| `short_term_neutral_axis` | mm | Height of the elastic neutral axis with the short-term ratio, above the steel bottom. |
 | `permanent_neutral_axis` | mm | Height of the elastic neutral axis with n_L,P. |
 | `shrinkage_force` | kN | Primary shrinkage force N_cs = ε_cs·(E_a/n_L,S)·A_c. |
 | `shrinkage_moment` | kN*m | Primary shrinkage moment N_cs·(z_c − z̄_S). |
@@ -126567,7 +126307,7 @@ When to use: Use this for the long-term modular ratios of a composite beam by EN
 
 - `n_0 = E_a/E_cm; n_L = n_0(1 + ψ_L·φ_t) (5.6)`
 - `ψ_L = 1.1 permanent, 0.55 shrinkage, 1.5 imposed deformation`
-- `simplified (buildings): n = 2E_a/E_cm`
+- `simplified (buildings): n = 2E_a/E_cm, short-term and long-term`
 - `A = A_a + A_c/n; z̄ = (A_a·z_a + A_c·z_c/n)/A`
 - `I = I_a + A_a(z̄ − z_a)² + (I_c + A_c(z_c − z̄)²)/n`
 - `N_cs = ε_cs·(E_a/n_L,S)·A_c; M_cs = N_cs·(z_c − z̄_S)`
@@ -126590,12 +126330,13 @@ When to use: Use this for the long-term modular ratios of a composite beam by EN
 - EN 1994-1-1:2004, Eurocode 4: Design of composite steel and concrete structures, part 1-1 (CEN). Status: method_cited. n_L = n_0(1 + ψ_L·φ_t) (5.6), n_0 = E_a/E_cm, ψ_L = 1.1 for permanent loads, 0.55 for primary and secondary effects of shrinkage, 1.5 for pre-stressing by imposed deformations; for shrinkage the age at loading is generally one day. Simplification for buildings (11): concrete areas A_c replaced by A_c/n with n for E_c,eff = E_cm/2, for short- and long-term loading. φ_t comes from EN 1992-1-1 and is an input. Method cited; text not reproduced. Checked against the text of EN 1994-1-1:2004 (BS EN copy with corrigendum) on 2026-12-20.
 - CalcBasis note: transformed section, primary shrinkage moment and deflections (CalcBasis). Status: own_derivation. Elastic transformed section with the whole slab depth h_c uncracked and concrete in the ribs neglected: A = A_a + A_c/n, I = I_a + A_a(z̄ − z_a)² + (I_c + A_c(z_c − z̄)²)/n. Primary shrinkage: N_cs = ε_cs·(E_a/n_L,S)·A_c acting at the slab centroid, M_cs = N_cs·(z_c − z̄_S), curvature M_cs/(E_a·I_S). Simply supported deflections 5wL⁴/(384E_aI) and M_cs·L²/(8E_aI_S) are elementary beam theory.
 
-**Verification**: 9 cases (2 boundary, 5 hand_calculation, 2 reject), in [`validation/mechanical/G-7509.yaml`](validation/mechanical/G-7509.yaml).
+**Verification**: 10 cases (2 boundary, 6 hand_calculation, 2 reject), in [`validation/mechanical/G-7509.yaml`](validation/mechanical/G-7509.yaml).
 
 Related: `mechanical/G-7508`, `mechanical/G-7502`
 
 **History**
 
+- 2026-12-27 · 1.0.1 · correction · The simplified method for buildings now uses 2E_a/E_cm for short-term loading too. ([#732](https://github.com/CalcBasis/calcbasis/pull/732))
 - 2026-12-20 · 1.0.0 · added · First release. ([#390](https://github.com/CalcBasis/calcbasis/pull/390))
 
 ## mechanical/G-7510
@@ -134799,7 +134540,7 @@ Related: `mechanical/G-7690`, `mechanical/G-7694`
 
 **Stiffener of a built-up steel blast door, acting with the door plate**
 
-Tier `open` · version 1.0.1 · verified by test cases, open to community checking
+Tier `open` · version 1.0.2 · verified by test cases, open to community checking
 
 Section values, peak movement, end rotation, support shear and weld shear flow of a flat bar, angle or tee that is welded to the plate of a blast door, under a triangular blast pulse.
 
@@ -134873,6 +134614,7 @@ When to use: Choose the plate thickness with G-7691 first. Then size the stiffen
 
 - The pressure jumps to its peak and falls in a straight line. A long gas pressure after it needs a step-by-step analysis.
 - An angle has no axis of symmetry, so it also wants to move sideways. The plate prevents this only at the weld.
+- The run with (S + Z)/2 comes first. The plastic moment is used only if the ductility is above 3 with both moments, so near 3 the lower moment stays.
 - In the rebound, the free edge or the outer flange is in compression. Check it for buckling sideways.
 - Check the plate between the stiffeners with G-7691.
 - The example of the manual takes the static load for the support shear. Here the load at the peak movement is used, which is higher.
@@ -134888,6 +134630,7 @@ Related: `mechanical/G-7690`, `mechanical/G-7691`
 
 **History**
 
+- 2026-12-27 · 1.0.2 · maintenance · The limitations say in which order the two plastic moments are tried. ([#732](https://github.com/CalcBasis/calcbasis/pull/732))
 - 2026-12-26 · 1.0.1 · change · The strength increase factor of 1.1 for steel up to 50 ksi also holds for 345 MPa after rounding between units. ([#680](https://github.com/CalcBasis/calcbasis/pull/680))
 - 2026-12-23 · 1.0.0 · added · First release. ([#530](https://github.com/CalcBasis/calcbasis/pull/530))
 

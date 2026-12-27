@@ -41,7 +41,7 @@ def _section(aa, ia, za, ac, ic, zc, n):
 
 def _formula(v, ctx):
     ea, ecm = v["steel_modulus"], v["concrete_modulus"]
-    n0 = ea / ecm
+    n0 = n_short = ea / ecm
     if v["method"] == "general":
         phi = v.get("creep_coefficient")
         if phi is None:
@@ -52,7 +52,7 @@ def _formula(v, ctx):
             )
         n_p, n_s, n_i = (n0 * (1.0 + psi * phi) for psi in (PSI_PERMANENT, PSI_SHRINKAGE, PSI_IMPOSED))
     else:
-        n_p = n_s = n_i = 2.0 * n0
+        n_short = n_p = n_s = n_i = 2.0 * n0  # (11): one ratio for short-term and long-term loading
         if v.get("shrinkage_strain") is not None:
             ctx.warn(
                 "simplified_shrinkage",
@@ -70,11 +70,11 @@ def _formula(v, ctx):
     b, hc = v["effective_width"], v["slab_thickness"]
     ac, ic = b * hc, b * hc**3 / 12.0
     zc = ha + v["rib_height"] + hc / 2.0
-    z0, i0 = _section(aa, ia, za, ac, ic, zc, n0)
+    z0, i0 = _section(aa, ia, za, ac, ic, zc, n_short)
     zp, ip = _section(aa, ia, za, ac, ic, zc, n_p)
     zs, i_s = _section(aa, ia, za, ac, ic, zc, n_s)
     out = {
-        "short_term_ratio": n0,
+        "short_term_ratio": n_short,
         "permanent_ratio": n_p,
         "shrinkage_ratio": n_s,
         "imposed_deformation_ratio": n_i,
@@ -111,7 +111,7 @@ register(
     Calculation(
         id=CALC_ID,
         name="Creep and shrinkage of composite beams: long-term modular ratios, section stiffness and deflection (EN 1994-1-1 5.4.2.2)",
-        version="1.0.0",
+        version="1.0.1",
         summary=(
             "Long-term modular ratios n_L = n_0(1 + ψ_L·φ_t) of EN 1994-1-1 5.4.2.2 for permanent loads (ψ_L = 1.1), "
             "shrinkage (0.55) and imposed deformations (1.5), or the simplified ratio 2E_a/E_cm for buildings. "
@@ -225,18 +225,20 @@ register(
             ),
         ),
         outputs=(
-            Output("short_term_ratio", "n_0 = E_a/E_cm.", "1", "n_0"),
+            Output("short_term_ratio", "n_0 = E_a/E_cm, or 2n_0 with simplified_buildings.", "1", "n_0"),
             Output("permanent_ratio", "n_L for permanent loads (ψ_L = 1.1), or 2n_0.", "1", "n_L,P"),
             Output("shrinkage_ratio", "n_L for shrinkage (ψ_L = 0.55), or 2n_0.", "1", "n_L,S"),
             Output(
                 "imposed_deformation_ratio", "n_L for pre-stressing by imposed deformations (ψ_L = 1.5).", "1", "n_L,I"
             ),
-            Output("short_term_inertia", "Transformed second moment of area with n_0.", "mm**4", "I_0"),
+            Output(
+                "short_term_inertia", "Transformed second moment of area with the short-term ratio.", "mm**4", "I_0"
+            ),
             Output("permanent_inertia", "Transformed second moment of area with n_L,P.", "mm**4", "I_L,P"),
             Output("shrinkage_inertia", "Transformed second moment of area with n_L,S.", "mm**4", "I_L,S"),
             Output(
                 "short_term_neutral_axis",
-                "Height of the elastic neutral axis with n_0 above the steel bottom.",
+                "Height of the elastic neutral axis with the short-term ratio, above the steel bottom.",
                 "mm",
                 "z̄_0",
             ),
@@ -250,7 +252,7 @@ register(
         formulas=(
             "n_0 = E_a/E_cm; n_L = n_0(1 + ψ_L·φ_t) (5.6)",
             "ψ_L = 1.1 permanent, 0.55 shrinkage, 1.5 imposed deformation",
-            "simplified (buildings): n = 2E_a/E_cm",
+            "simplified (buildings): n = 2E_a/E_cm, short-term and long-term",
             "A = A_a + A_c/n; z̄ = (A_a·z_a + A_c·z_c/n)/A",
             "I = I_a + A_a(z̄ − z_a)² + (I_c + A_c(z_c − z̄)²)/n",
             "N_cs = ε_cs·(E_a/n_L,S)·A_c; M_cs = N_cs·(z_c − z̄_S)",

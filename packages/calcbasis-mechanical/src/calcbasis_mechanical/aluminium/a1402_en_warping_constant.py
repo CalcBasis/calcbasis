@@ -90,7 +90,7 @@ register(
     Calculation(
         id=CALC_ID,
         name="Warping constant and shear centre of aluminium extrusions (EN 1999-1-1)",
-        version="1.0.0",
+        version="1.0.1",
         summary=(
             "Warping constant and place of the shear centre of angles, tees, channels, I-sections and "
             "Z-sections, with and without lips, by annex J of Eurocode 9."
@@ -153,7 +153,8 @@ register(
             Output(
                 "shear_centre",
                 (
-                    "Distance to the shear centre: from the web of a channel, away from the flanges; otherwise from "
+                    "Distance to the shear centre: from the centre line of the web of a channel, with or without lips, "
+                    "away from the flanges; otherwise from "
                     "the centroid towards the first flange."
                 ),
                 "mm",

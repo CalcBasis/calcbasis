@@ -1,49 +1,50 @@
 calculation: mechanical/G-7403
 cases:
 - id: G-7403-V1
-  title: Square hollow section column, 1.4301
+  title: 'Cold-formed square hollow section column, 1.4301'
   kind: hand_calculation
-  source: λ̄ = √(1000·210/300e3) = 0.8367; α = 0.49, λ̄0 = 0.40; χ = 0.7035; N_b,Rd = 0.7035·210/1.1 = 134.30 kN.
+  source: 'Amendment A2: α = 0.49, λ̄0 = 0.3; λ̄ = √(1000·210/300e3) = 0.8367; χ = 0.6691; N_b,Rd = 127.73 kN.'
   inputs:
-    yield_strength: 210 MPa
     mode: compression
-    column_type: hollow
+    column_type: cold_formed_rectangular_hollow
+    steel_group: austenitic_duplex
+    yield_strength: 210 MPa
     area: 1000 mm**2
     critical_force: 300 kN
   expect:
     no_warnings: true
     results:
       reduction_factor:
-        value: 0.703463
+        value: 0.669068377315
         unit: '1'
-        rel_tol: 1.0e-05
+        rel_tol: 1.0e-09
       slenderness:
-        value: 0.83666
+        value: 0.836660026534
         unit: '1'
-        rel_tol: 1.0e-05
+        rel_tol: 1.0e-09
       phi:
-        value: 0.956982
+        value: 0.981481706501
         unit: '1'
-        rel_tol: 1.0e-05
+        rel_tol: 1.0e-09
       imperfection_factor:
         value: 0.49
         unit: '1'
-        rel_tol: 1.0e-05
+        rel_tol: 1.0e-09
       plateau_slenderness:
-        value: 0.4
+        value: 0.3
         unit: '1'
-        rel_tol: 1.0e-05
+        rel_tol: 1.0e-09
       compression_resistance:
-        value: 134.297418174223
+        value: 127.731235669
         unit: kN
         rel_tol: 1.0e-09
 - id: G-7403-V2
-  title: Cold-formed channel column
+  title: 'Cold-formed plain channel column'
   kind: hand_calculation
-  source: α = 0.49, λ̄0 = 0.40, λ̄ = √(800·230/150e3).
+  source: 'Amendment A2: α = 0.76, λ̄0 = 0.2; λ̄ = √(800·230/150e3) = 1.1075; χ = 0.4155; N_b,Rd = 69.50 kN.'
   inputs:
     mode: compression
-    column_type: cold_formed_open
+    column_type: cold_formed_angle_or_channel
     yield_strength: 230 MPa
     area: 800 mm**2
     critical_force: 150 kN
@@ -51,36 +52,36 @@ cases:
     no_warnings: true
     results:
       reduction_factor:
-        value: 0.515045
+        value: 0.415503135871
         unit: '1'
-        rel_tol: 1.0e-05
+        rel_tol: 1.0e-09
       slenderness:
-        value: 1.10755
+        value: 1.10754984839
         unit: '1'
-        rel_tol: 1.0e-05
+        rel_tol: 1.0e-09
       phi:
-        value: 1.28668
+        value: 1.45820227572
         unit: '1'
-        rel_tol: 1.0e-05
+        rel_tol: 1.0e-09
       imperfection_factor:
-        value: 0.49
+        value: 0.76
         unit: '1'
-        rel_tol: 1.0e-05
+        rel_tol: 1.0e-09
       plateau_slenderness:
-        value: 0.4
+        value: 0.2
         unit: '1'
-        rel_tol: 1.0e-05
+        rel_tol: 1.0e-09
       compression_resistance:
-        value: 86.15300558523505
+        value: 69.5023427276
         unit: kN
         rel_tol: 1.0e-09
 - id: G-7403-V3
-  title: Welded I column about the minor axis
+  title: 'Welded I column about the minor axis'
   kind: hand_calculation
-  source: α = 0.76, λ̄0 = 0.20.
+  source: 'Amendment A2: α = 0.76, λ̄0 = 0.2; λ̄ = √(3000·460/1500e3) = 0.9592; χ = 0.4884; N_b,Rd = 612.67 kN.'
   inputs:
     mode: compression
-    column_type: welded_open_minor
+    column_type: rolled_or_welded_minor
     yield_strength: 460 MPa
     area: 3000 mm**2
     critical_force: 1500 kN
@@ -88,36 +89,36 @@ cases:
     no_warnings: true
     results:
       reduction_factor:
-        value: 0.488358
+        value: 0.488358337984
         unit: '1'
-        rel_tol: 1.0e-05
+        rel_tol: 1.0e-09
       slenderness:
-        value: 0.959166
+        value: 0.959166304663
         unit: '1'
-        rel_tol: 1.0e-05
+        rel_tol: 1.0e-09
       phi:
-        value: 1.24848
+        value: 1.24848319577
         unit: '1'
-        rel_tol: 1.0e-05
+        rel_tol: 1.0e-09
       imperfection_factor:
         value: 0.76
         unit: '1'
-        rel_tol: 1.0e-05
+        rel_tol: 1.0e-09
       plateau_slenderness:
         value: 0.2
         unit: '1'
-        rel_tol: 1.0e-05
+        rel_tol: 1.0e-09
       compression_resistance:
-        value: 612.6677331072858
+        value: 612.667733107
         unit: kN
         rel_tol: 1.0e-09
 - id: G-7403-V4
-  title: Welded I column about the major axis
+  title: 'Welded I column about the major axis'
   kind: hand_calculation
-  source: α = 0.49, λ̄0 = 0.20.
+  source: 'Amendment A2: α = 0.49, λ̄0 = 0.2; λ̄ = √(3000·460/4000e3) = 0.5874; χ = 0.7928; N_b,Rd = 994.66 kN.'
   inputs:
     mode: compression
-    column_type: welded_open_major
+    column_type: rolled_or_welded_major
     yield_strength: 460 MPa
     area: 3000 mm**2
     critical_force: 4000 kN
@@ -125,36 +126,36 @@ cases:
     no_warnings: true
     results:
       reduction_factor:
-        value: 0.792847
+        value: 0.792846822183
         unit: '1'
-        rel_tol: 1.0e-05
+        rel_tol: 1.0e-09
       slenderness:
-        value: 0.587367
+        value: 0.587367006224
         unit: '1'
-        rel_tol: 1.0e-05
+        rel_tol: 1.0e-09
       phi:
-        value: 0.767405
+        value: 0.767404916525
         unit: '1'
-        rel_tol: 1.0e-05
+        rel_tol: 1.0e-09
       imperfection_factor:
         value: 0.49
         unit: '1'
-        rel_tol: 1.0e-05
+        rel_tol: 1.0e-09
       plateau_slenderness:
         value: 0.2
         unit: '1'
-        rel_tol: 1.0e-05
+        rel_tol: 1.0e-09
       compression_resistance:
-        value: 994.6623769207669
+        value: 994.662376921
         unit: kN
         rel_tol: 1.0e-09
 - id: G-7403-V5
-  title: Torsional-flexural buckling of a channel
+  title: 'Torsional-flexural buckling of a lipped channel'
   kind: hand_calculation
-  source: α = 0.34, λ̄0 = 0.20.
+  source: 'Amendment A2: α = 0.49, λ̄0 = 0.2; λ̄ = √(800·230/120e3) = 1.2383; χ = 0.4159; N_b,Rd = 69.57 kN.'
   inputs:
     mode: compression
-    column_type: torsional
+    column_type: cold_formed_lipped_channel
     yield_strength: 230 MPa
     area: 800 mm**2
     critical_force: 120 kN
@@ -162,27 +163,27 @@ cases:
     no_warnings: true
     results:
       reduction_factor:
-        value: 0.457791
+        value: 0.415911238095
         unit: '1'
-        rel_tol: 1.0e-05
+        rel_tol: 1.0e-09
       slenderness:
-        value: 1.23828
+        value: 1.23827837473
         unit: '1'
-        rel_tol: 1.0e-05
+        rel_tol: 1.0e-09
       phi:
-        value: 1.44317
+        value: 1.52104486848
         unit: '1'
-        rel_tol: 1.0e-05
+        rel_tol: 1.0e-09
       imperfection_factor:
-        value: 0.34
+        value: 0.49
         unit: '1'
-        rel_tol: 1.0e-05
+        rel_tol: 1.0e-09
       plateau_slenderness:
         value: 0.2
         unit: '1'
-        rel_tol: 1.0e-05
+        rel_tol: 1.0e-09
       compression_resistance:
-        value: 76.57600826064558
+        value: 69.5706070996
         unit: kN
         rel_tol: 1.0e-09
 - id: G-7403-V6
@@ -259,44 +260,197 @@ cases:
         value: 6.3312273600180875
         unit: kN*m
         rel_tol: 1.0e-09
-- id: G-7403-B1
-  title: 'Boundary: λ̄ = λ̄0 gives χ = 1 and the negligible-buckling note'
-  kind: boundary
-  source: 'N_cr = A·f_y/0.16: λ̄ = 0.40.'
+- id: G-7403-V8
+  title: 'Hot-finished hollow section of ferritic steel'
+  kind: hand_calculation
+  source: 'Amendment A2: α = 0.34, λ̄0 = 0.2; λ̄ = √(2000·280/700e3) = 0.8944; χ = 0.6648; N_b,Rd = 338.43 kN.'
   inputs:
-    yield_strength: 210 MPa
     mode: compression
-    column_type: hollow
+    column_type: hot_finished_hollow
+    steel_group: ferritic
+    yield_strength: 280 MPa
+    area: 2000 mm**2
+    critical_force: 700 kN
+  expect:
+    no_warnings: true
+    results:
+      reduction_factor:
+        value: 0.664763458612
+        unit: '1'
+        rel_tol: 1.0e-09
+      slenderness:
+        value: 0.894427191
+        unit: '1'
+        rel_tol: 1.0e-09
+      phi:
+        value: 1.01805262247
+        unit: '1'
+        rel_tol: 1.0e-09
+      imperfection_factor:
+        value: 0.34
+        unit: '1'
+        rel_tol: 1.0e-09
+      plateau_slenderness:
+        value: 0.2
+        unit: '1'
+        rel_tol: 1.0e-09
+      compression_resistance:
+        value: 338.425033475
+        unit: kN
+        rel_tol: 1.0e-09
+- id: G-7403-V9
+  title: 'Hot-finished hollow section of duplex steel'
+  kind: hand_calculation
+  source: 'Amendment A2: α = 0.49, λ̄0 = 0.2; λ̄ = √(2000·450/700e3) = 1.1339; χ = 0.4665; N_b,Rd = 381.70 kN.'
+  inputs:
+    mode: compression
+    column_type: hot_finished_hollow
+    steel_group: austenitic_duplex
+    yield_strength: 450 MPa
+    area: 2000 mm**2
+    critical_force: 700 kN
+  expect:
+    no_warnings: true
+    results:
+      reduction_factor:
+        value: 0.466526102089
+        unit: '1'
+        rel_tol: 1.0e-09
+      slenderness:
+        value: 1.13389341903
+        unit: '1'
+        rel_tol: 1.0e-09
+      phi:
+        value: 1.37166103052
+        unit: '1'
+        rel_tol: 1.0e-09
+      imperfection_factor:
+        value: 0.49
+        unit: '1'
+        rel_tol: 1.0e-09
+      plateau_slenderness:
+        value: 0.2
+        unit: '1'
+        rel_tol: 1.0e-09
+      compression_resistance:
+        value: 381.703174436
+        unit: kN
+        rel_tol: 1.0e-09
+- id: G-7403-V10
+  title: 'Cold-formed square hollow section of ferritic steel'
+  kind: hand_calculation
+  source: 'Amendment A2: α = 0.49, λ̄0 = 0.2; λ̄ = √(1000·210/300e3) = 0.8367; χ = 0.6392; N_b,Rd = 122.02 kN.'
+  inputs:
+    mode: compression
+    column_type: cold_formed_rectangular_hollow
+    steel_group: ferritic
+    yield_strength: 210 MPa
     area: 1000 mm**2
-    critical_force: 1312.5 kN
+    critical_force: 300 kN
+  expect:
+    no_warnings: true
+    results:
+      reduction_factor:
+        value: 0.639161180575
+        unit: '1'
+        rel_tol: 1.0e-09
+      slenderness:
+        value: 0.836660026534
+        unit: '1'
+        rel_tol: 1.0e-09
+      phi:
+        value: 1.0059817065
+        unit: '1'
+        rel_tol: 1.0e-09
+      imperfection_factor:
+        value: 0.49
+        unit: '1'
+        rel_tol: 1.0e-09
+      plateau_slenderness:
+        value: 0.2
+        unit: '1'
+        rel_tol: 1.0e-09
+      compression_resistance:
+        value: 122.021679928
+        unit: kN
+        rel_tol: 1.0e-09
+- id: G-7403-V11
+  title: 'Cold-formed circular hollow section'
+  kind: hand_calculation
+  source: 'Amendment A2: α = 0.49, λ̄0 = 0.2; λ̄ = √(1000·210/300e3) = 0.8367; χ = 0.6392; N_b,Rd = 122.02 kN.'
+  inputs:
+    mode: compression
+    column_type: cold_formed_circular_hollow
+    steel_group: austenitic_duplex
+    yield_strength: 210 MPa
+    area: 1000 mm**2
+    critical_force: 300 kN
+  expect:
+    no_warnings: true
+    results:
+      reduction_factor:
+        value: 0.639161180575
+        unit: '1'
+        rel_tol: 1.0e-09
+      slenderness:
+        value: 0.836660026534
+        unit: '1'
+        rel_tol: 1.0e-09
+      phi:
+        value: 1.0059817065
+        unit: '1'
+        rel_tol: 1.0e-09
+      imperfection_factor:
+        value: 0.49
+        unit: '1'
+        rel_tol: 1.0e-09
+      plateau_slenderness:
+        value: 0.2
+        unit: '1'
+        rel_tol: 1.0e-09
+      compression_resistance:
+        value: 122.021679928
+        unit: kN
+        rel_tol: 1.0e-09
+- id: G-7403-B1
+  title: 'Boundary: a slenderness below the plateau gives the full resistance and the note'
+  kind: boundary
+  source: 'Amendment A2: α = 0.49, λ̄0 = 0.3; λ̄ = √(1000·210/2625e3) = 0.2828; χ = 1.0000; N_b,Rd = 190.91 kN.'
+  inputs:
+    mode: compression
+    column_type: cold_formed_rectangular_hollow
+    steel_group: austenitic_duplex
+    yield_strength: 210 MPa
+    area: 1000 mm**2
+    critical_force: 2625 kN
   expect:
     warnings:
     - buckling_negligible
     results:
-      compression_resistance:
-        value: 190.909
-        unit: kN
-        rel_tol: 1.0e-05
+      reduction_factor:
+        value: 1
+        unit: '1'
+        rel_tol: 1.0e-09
       slenderness:
-        value: 0.4
+        value: 0.282842712475
         unit: '1'
-        rel_tol: 1.0e-05
+        rel_tol: 1.0e-09
       phi:
-        value: 0.58
+        value: 0.535796464556
         unit: '1'
-        rel_tol: 1.0e-05
+        rel_tol: 1.0e-09
       imperfection_factor:
         value: 0.49
         unit: '1'
-        rel_tol: 1.0e-05
+        rel_tol: 1.0e-09
       plateau_slenderness:
-        value: 0.4
+        value: 0.3
         unit: '1'
-        rel_tol: 1.0e-05
-      reduction_factor:
-        value: 1.0
-        unit: '1'
-        rel_tol: 1.0e-12
+        rel_tol: 1.0e-09
+      compression_resistance:
+        value: 190.909090909
+        unit: kN
+        rel_tol: 1.0e-09
 - id: G-7403-R1
   title: 'Reject: compression without the critical force'
   kind: reject
@@ -304,6 +458,18 @@ cases:
   inputs:
     yield_strength: 210 MPa
     mode: compression
-    column_type: hollow
+    column_type: cold_formed_rectangular_hollow
+    steel_group: austenitic_duplex
     area: 1000 mm**2
+  expect_error: missing_input
+- id: G-7403-R2
+  title: 'Reject: a member with two sets of values without the steel group'
+  kind: reject
+  source: Table 5.3 has other values for ferritic steel here.
+  inputs:
+    yield_strength: 210 MPa
+    mode: compression
+    column_type: cold_formed_rectangular_hollow
+    area: 1000 mm**2
+    critical_force: 300 kN
   expect_error: missing_input
