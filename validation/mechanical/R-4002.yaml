@@ -30,7 +30,8 @@ cases:
     steel: HRB400
     spiral_steel: HRB400
   expect:
-    no_warnings: true
+    warnings:
+    - overloaded
     results:
       tied_capacity:
         value: 2933.62356
@@ -560,3 +561,30 @@ cases:
     concrete: C30
     steel: HRB400
   expect_error: invalid_value
+- id: R-4002-overloaded
+  title: Force above the strength
+  kind: hand_calculation
+  source: 'A_ss0 = π·650·78.54/50 = 3207.62 mm², N_s = 0.9·(19.1·331831 + 360·4000 + 2·360·3207.62) = 9078.7 kN.'
+  inputs:
+    force: 9500 kN
+    diameter: 700 mm
+    core_diameter: 650 mm
+    effective_length: 3.5 m
+    concrete: C40
+    steel: HRB400
+    steel_area: 4000 mm^2
+    spiral_steel: HRB400
+    spiral_diameter: 10 mm
+    pitch: 50 mm
+  expect:
+    warnings:
+    - overloaded
+    results:
+      capacity:
+        value: 9078.7088
+        unit: kN
+        rel_tol: 1.0e-06
+      utilization:
+        value: 104.64043
+        unit: percent
+        rel_tol: 1.0e-06

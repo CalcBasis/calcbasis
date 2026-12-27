@@ -73,7 +73,9 @@ def _formula(v, ctx):
     if depth < 2.0 * inner and not brittle:
         mode, held = 2.0, pull * arm
         lever = bars - arm
-        most, used = held / force - lever, max(offset + added + lever, 0.0) * force / held
+        most, used = held / force - lever, (offset + added + lever) * force / held
+        if most > added:  # the force can lie between the bars, where the moment about them says nothing
+            used = max(used, offset / (most - added))
     else:
         tail = 0.0 if brittle else web * max(deep - 1.5 * depth, 0.0) ** 2 / 2.0
         held = block(depth)[1] + push * arm - tail
@@ -98,7 +100,7 @@ register(
     Calculation(
         id=CALC_ID,
         name="T, L and I shaped shear wall of reinforced blocks under axial force and moment (GB 50003)",
-        version="1.0.0",
+        version="1.0.1",
         summary="Width of the flange that works with the web, and the moment that a flanged wall of reinforced grouted blocks carries together with its axial force.",
         keywords=(
             "reinforced block masonry",
@@ -271,7 +273,7 @@ register(
             "C = b_f'·x for x ≤ h_f', else b·x + (b_f' - b)·h_f'",
             "N·e_N ≤ f_g·S_C + f_y·A_s'·(h_0 - a_s') - f_y·ρ_w·b·(h_0 - 1.5·x)²/2",
             "x > ξ_b·h_0: σ_s = f_y·(x/h_0 - 0.8)/(ξ_b - 0.8), without distributed bars",
-            "e_N = M/N + e_a + h - y_c - a_s, x < 2·a_s': moment about the compression bars",
+            "e_N = M/N + e_a + h - y_c - a_s, x < 2·a_s': moment about the compression bars, u not below M/M_u",
         ),
         assumptions=(
             "The flange is bonded to the web course by course, with reinforced bond beams at most 1.2 m apart (9.2.5).",

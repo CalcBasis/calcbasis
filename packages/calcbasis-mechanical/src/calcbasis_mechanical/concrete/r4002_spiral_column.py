@@ -81,6 +81,8 @@ def _formula(v, ctx):
     needed = (force / 0.9 - fc * inside - fy * bars) / (2.0 * alpha * fyv)
     if needed > 0.0:
         result["needed_pitch"] = math.pi * core_d * wire / needed
+    if force > capacity * (1.0 + 1e-9):
+        ctx.warn("overloaded", "The force is above the strength of the column.")
     result.update({"capacity": capacity / 1000.0, "utilization": 100.0 * force / capacity, "spiral_counts": counts})
     return result
 
@@ -89,7 +91,7 @@ register(
     Calculation(
         id=CALC_ID,
         name="Round column with a spiral under an axial force (GB/T 50010)",
-        version="1.0.0",
+        version="1.0.1",
         summary="Strength of a round concrete column with a spiral or welded hoops, and the pitch that a force needs, to GB/T 50010, 6.2.16.",
         keywords=(
             "spiral column",

@@ -240,3 +240,21 @@ cases:
       value: 20000.0
       unit: mm**2
   expect_error: invalid_value
+- id: C-6310-V4
+  title: Critical load with the support of the soil
+  kind: hand_calculation
+  source: 'I = 1868.63 cm⁴. π²·E·I/l² = 4098.37 kN and E_s·l²/π² = 5000·9/π² = 4559.45 kN.'
+  inputs:
+    casing_diameter: 178 mm
+    wall_thickness: 10 mm
+    yield_strength: 350 MPa
+    weak_length: 3 m
+    soil_modulus: 5000 kPa
+    grout_strength: 30 MPa
+    bar_area: 1000 mm^2
+  expect:
+    results:
+      critical_load:
+        value: 8657.82157
+        unit: kN
+        rel_tol: 1.0e-06

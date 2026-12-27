@@ -49,7 +49,9 @@ def _formula(v, ctx):
         lever = long / 2.0 - inner - added
         most = pull * arm / force + lever
         inside = offset - lever
-        used = max(inside, 0.0) * force / (pull * arm)
+        used = inside * force / (pull * arm)
+        if most > 0.0:  # the force can lie between the bars, where the moment about them says nothing
+            used = max(used, offset / most)
     else:
         tail = web * max(deep - 1.5 * depth, 0.0) ** 2 / 2.0 if mode == 1.0 else 0.0
         held = stress * thick * depth * (deep - depth / 2.0) + push * arm - tail
@@ -74,7 +76,7 @@ register(
     Calculation(
         id=CALC_ID,
         name="Reinforced block shear wall under axial force and moment (GB 50003)",
-        version="1.0.0",
+        version="1.0.1",
         summary="Moment that a rectangular wall of reinforced grouted blocks carries in its own plane together with its axial force, with end bars and distributed vertical bars.",
         keywords=(
             "reinforced block masonry",
@@ -193,7 +195,7 @@ register(
             "N = f_g·b·x + f_y·A_s' − σ_s·A_s − f_y·ρ_w·b·(h_0 − 1.5·x)",
             "N·e_N ≤ f_g·b·x·(h_0 − x/2) + f_y·A_s'·(h_0 − a_s') − f_y·ρ_w·b·(h_0 − 1.5·x)²/2",
             "x ≤ ξ_b·h_0: σ_s = f_y; x > ξ_b·h_0: σ_s = f_y·(x/h_0 − 0.8)/(ξ_b − 0.8), without distributed bars",
-            "x < 2·a_s': N·e_N' ≤ f_y·A_s·(h_0 − a_s')",
+            "x < 2·a_s': N·e_N' ≤ f_y·A_s·(h_0 − a_s'), u not below N·e/M_u",
             "e_N = e + e_a + h/2 − a_s, e_N' = e + e_a − h/2 + a_s', e = M/N ≥ 0.05·h",
             "e_a = β²·h/2200·(1 − 0.022·β), β = H_0/h; ξ_b = 0.57 (HPB300), 0.52 (HRB400)",
         ),

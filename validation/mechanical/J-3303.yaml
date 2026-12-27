@@ -29,7 +29,7 @@ cases:
         unit: kN*m
         rel_tol: 0.0003
       utilization:
-        value: 0.806246733
+        value: 0.93694726
         unit: '1'
         rel_tol: 0.0003
       effective_width:
@@ -356,3 +356,31 @@ cases:
     tension_bars: 603 mm**2
     compression_bars: 603 mm**2
   expect_error: invalid_value
+- id: J-3303-between
+  title: Axial force between the bars
+  kind: hand_calculation
+  source: 'The eccentricity of 500 mm is less than the distance of the compression bars from the centroid, so the moment about them is negative. M/M_u = 400/1599.92.'
+  inputs:
+    force: 800 kN
+    moment: 400 kN*m
+    shape: T
+    wall_length: 3000 mm
+    wall_thickness: 190 mm
+    flange_width: 1200 mm
+    flange_thickness: 190 mm
+    strength: 4 MPa
+    height: 2.8 m
+    tension_bars: 1000 mm^2
+    compression_bars: 1000 mm^2
+    distributed_ratio: 0.001
+  expect:
+    no_warnings: true
+    results:
+      mode:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.25
+        unit: '1'
+        rel_tol: 0.001

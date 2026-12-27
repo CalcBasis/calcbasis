@@ -42,7 +42,7 @@ register(
     Calculation(
         id=CALC_ID,
         name="Mill foundation: ground pressure with the push of the grinding balls (GB 50040)",
-        version="1.0.0",
+        version="1.0.1",
         summary="Ground pressure below the foundation of a horizontal mill, with the overturning moment from the grinding media that are lifted on one side, to GB 50040-2020, 8.2.7.",
         keywords=(
             "钢球 推力 基础",
@@ -95,13 +95,19 @@ register(
             Output("smallest_pressure", "Smallest ground pressure.", "kPa", "p_min"),
             Output("eccentricity", "Distance of the resultant from the centre.", "m", "e"),
             Output("overturning_safety", "Weight times half the width over the moment.", "1", "F_o"),
-            Output("utilization", "Pressure over bearing capacity.", "percent", "η"),
+            Output(
+                "utilization",
+                "Pressure over bearing capacity, the larger of the checks of the mean and of the largest pressure.",
+                "percent",
+                "η",
+            ),
         ),
         formulas=(
             "P_x = 0.15·W_r",
             "M_k = P_x·h_r + M_0",
             "p_max, p_min = G_k/(b·l) ± 6·M_k/(l·b²) as long as e = M_k/G_k ≤ b/6",
             "p_max = 2·G_k/(3·l·(b/2 − e)) if e > b/6",
+            "η = max(p_k/f, p_max/(1.2·f)), f = α_f·f_a",
         ),
         assumptions=(
             "The push acts at the centre of the end bearings, at right angles to the axis of the mill.",

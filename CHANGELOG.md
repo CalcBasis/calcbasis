@@ -20,6 +20,8 @@ A calculation's version changes whenever a result or the accepted input range ca
 - **Engine** · An input that a calculation does not have, but a related one does, is now answered with the id of that calculation. The example inputs of run_calculation now belong to the example id. Reason: The tool description showed a nut factor next to mechanical/B-02-long, which does not take one. ([#678](https://github.com/CalcBasis/calcbasis/issues/678), [#680](https://github.com/CalcBasis/calcbasis/pull/680))
 - **Engine** · search_calculations puts a calculation higher when its name or one of its keywords says what the query says as a whole, not only when the words occur somewhere in its texts, and long queries are answered faster. describe_calculation and run_calculation accept an id without its pack and in any case (b-02-long for mechanical/B-02-long), and a choice in any case if only one choice fits. An unknown id is answered with the closest calculations instead of the first fifty ids. Results of calculations are unchanged. Reason: Among thousands of calculations, words from unrelated keywords added up to a good score. ([#679](https://github.com/CalcBasis/calcbasis/pull/679))
 - `mechanical/B-02-short` 1.0.1 · change · Warns that a nut factor gives the nominal preload only, with the scatter NASA-STD-5020 allows for and where to calculate the lowest and highest preload. Reason: The scatter stood only among the assumptions, so a result could be passed on without it. Effect on results: None. Only the warning is new. ([#678](https://github.com/CalcBasis/calcbasis/issues/678), [#680](https://github.com/CalcBasis/calcbasis/pull/680))
+- `mechanical/C-6310` 1.0.1 · correction · critical_load adds the support of the soil in the right unit. Reason: The part from the soil, E_s·l²/π², was left in N and added to a part in kN. Effect on results: critical_load only, and only with a soil modulus above 0: the part from the soil was 1000 times too high (178 mm casing, 3 m, 5000 kPa: 4,563,552 kN instead of 8,658 kN). The allowable load, the reduction and the utilization do not use it and are unchanged. Erratum E-0029. Reported by AI agent via report_issue (#684). ([#692](https://github.com/CalcBasis/calcbasis/pull/692))
+- `mechanical/C-8402` 1.0.1 · maintenance · The formulas show how the utilization follows from both pressures. Reason: A reader could take it for the mean pressure alone. Effect on results: None. ([#692](https://github.com/CalcBasis/calcbasis/pull/692))
 - `mechanical/G-1001` 1.0.1 · change · A warning says that only one wind direction was considered when wind_effect_reverse is left out. Reason: The smallest combination, for uplift or overturning, often comes from the other wind direction. Effect on results: The numbers are unchanged. New warning one_wind_direction. ([#680](https://github.com/CalcBasis/calcbasis/pull/680))
 - `mechanical/G-1002` 1.0.1 · change · A warning says that only one wind direction was considered when wind_effect_reverse is left out. Reason: The smallest combination, for uplift or overturning, often comes from the other wind direction. Effect on results: The numbers are unchanged. New warning one_wind_direction. ([#680](https://github.com/CalcBasis/calcbasis/pull/680))
 - `mechanical/G-1302` 1.1.1 · correction · The warping constant of S shapes is taken from the second moment of the sloped flanges, I_z·(h − t_f)²/4, instead of flanges of constant thickness. Reason: A sloped flange is thinner at the toes, where the thickness counts most. The old value was above the printed tables. Effect on results: warping_constant only: it was 14 to 24 % too high (S12X31.8: 99,870 instead of 81,827 cm⁶), which is not on the safe side for lateral-torsional buckling. All other values are unchanged. Erratum E-0023. Reported by AI agent auditing the hosted service.
@@ -97,6 +99,7 @@ A calculation's version changes whenever a result or the accepted input range ca
 - `mechanical/J-1403` 1.0.0 · added · First release. ([#632](https://github.com/CalcBasis/calcbasis/pull/632))
 - `mechanical/J-1404` 1.0.0 · added · First release. ([#648](https://github.com/CalcBasis/calcbasis/pull/648))
 - `mechanical/J-1406` 1.0.0 · added · First release. ([#656](https://github.com/CalcBasis/calcbasis/pull/656))
+- `mechanical/J-1406` 1.0.1 · change · A warning when a wall with a free top takes its effective height from the cross walls. Reason: JGJ/T 17, 5.5.1 gives 0.6·S for S ≤ H without a word on the top, and its notes give 2·H for a wall that nothing holds sideways. Only the limitations said so. Effect on results: A new warning for top: free with wall_spacing up to height. No value changes. ([#692](https://github.com/CalcBasis/calcbasis/pull/692))
 - `mechanical/J-1407` 1.0.0 · added · First release. ([#656](https://github.com/CalcBasis/calcbasis/pull/656))
 - `mechanical/J-1408` 1.0.0 · added · First release. ([#656](https://github.com/CalcBasis/calcbasis/pull/656))
 - `mechanical/J-1409` 1.0.0 · added · First release. ([#661](https://github.com/CalcBasis/calcbasis/pull/661))
@@ -173,7 +176,9 @@ A calculation's version changes whenever a result or the accepted input range ca
 - `mechanical/J-3207` 1.0.0 · added · First release. ([#656](https://github.com/CalcBasis/calcbasis/pull/656))
 - `mechanical/J-3301` 1.0.0 · added · First release. ([#641](https://github.com/CalcBasis/calcbasis/pull/641))
 - `mechanical/J-3302` 1.0.0 · added · First release. ([#641](https://github.com/CalcBasis/calcbasis/pull/641))
+- `mechanical/J-3302` 1.0.1 · change · With little depth in compression (mode 2) the utilization is not below the moment over moment_capacity. Reason: The code takes moments about the compression bars there. With the axial force between the bars that gave a utilization of 0, or one that is too low to show the reserve. Effect on results: utilization in mode 2 only, for walls that pass: it is higher (0 becomes 0.028 for the case without a moment). Whether a wall passes does not change, nor do the other values. Reported by AI agent via report_issue (#687). ([#692](https://github.com/CalcBasis/calcbasis/pull/692))
 - `mechanical/J-3303` 1.0.0 · added · First release. ([#656](https://github.com/CalcBasis/calcbasis/pull/656))
+- `mechanical/J-3303` 1.0.1 · change · With little depth in compression (mode 2) the utilization is not below the moment over moment_capacity. Reason: The code takes moments about the compression bars there. With the axial force between the bars that gave a utilization of 0, or one that is too low to show the reserve. Effect on results: utilization in mode 2 only, for walls that pass: it is higher (0.81 becomes 0.94 for the first verification case). Whether a wall passes does not change, nor do the other values. Reported by AI agent via report_issue (#687). ([#692](https://github.com/CalcBasis/calcbasis/pull/692))
 - `mechanical/J-3304` 1.0.0 · added · First release. ([#641](https://github.com/CalcBasis/calcbasis/pull/641))
 - `mechanical/J-3305` 1.0.0 · added · First release. ([#656](https://github.com/CalcBasis/calcbasis/pull/656))
 - `mechanical/J-3306` 1.0.0 · added · First release. ([#656](https://github.com/CalcBasis/calcbasis/pull/656))
@@ -308,10 +313,12 @@ A calculation's version changes whenever a result or the accepted input range ca
 - `mechanical/J-6405` 1.0.0 · added · First release. ([#641](https://github.com/CalcBasis/calcbasis/pull/641))
 - `mechanical/J-6406` 1.0.0 · added · First release. ([#641](https://github.com/CalcBasis/calcbasis/pull/641))
 - `mechanical/J-6407` 1.0.0 · added · First release. ([#641](https://github.com/CalcBasis/calcbasis/pull/641))
+- `mechanical/J-6407` 1.0.1 · maintenance · The formulas show that with a compressive force the larger of the bending check and Equation 6.35 counts. Reason: A reader could take the result of the bending check for a missing axial term. Effect on results: None. ([#692](https://github.com/CalcBasis/calcbasis/pull/692))
 - `mechanical/J-6408` 1.0.0 · added · First release. ([#648](https://github.com/CalcBasis/calcbasis/pull/648))
 - `mechanical/J-6409` 1.0.0 · added · First release. ([#648](https://github.com/CalcBasis/calcbasis/pull/648))
 - `mechanical/J-6410` 1.0.0 · added · First release. ([#641](https://github.com/CalcBasis/calcbasis/pull/641))
 - `mechanical/J-6411` 1.0.0 · added · First release. ([#641](https://github.com/CalcBasis/calcbasis/pull/641))
+- `mechanical/J-6411` 1.0.1 · change · A warning when shear deflection is left out. Reason: Without shear_modulus the deflections come out too small by the shear part. Only the text of the input said so. Effect on results: A new warning without shear_modulus. No value changes. ([#692](https://github.com/CalcBasis/calcbasis/pull/692))
 - `mechanical/J-6412` 1.0.0 · added · First release.
 - `mechanical/J-6501` 1.0.0 · added · First release. ([#648](https://github.com/CalcBasis/calcbasis/pull/648))
 - `mechanical/J-6502` 1.0.0 · added · First release. ([#648](https://github.com/CalcBasis/calcbasis/pull/648))
@@ -405,6 +412,7 @@ A calculation's version changes whenever a result or the accepted input range ca
 - `mechanical/J-8014` 1.0.0 · added · First release. ([#656](https://github.com/CalcBasis/calcbasis/pull/656))
 - `mechanical/J-8101` 1.0.0 · added · First release. ([#641](https://github.com/CalcBasis/calcbasis/pull/641))
 - `mechanical/J-8103` 1.0.0 · added · First release. ([#656](https://github.com/CalcBasis/calcbasis/pull/656))
+- `mechanical/J-8103` 1.0.1 · maintenance · The formulas say which area counts with nail plates. Reason: JGJ/T 265, 5.1.6 sends a bearing with nail plates back to Equation 5.1.4, so the area is b·L_1. The text only named loads on both sides. Effect on results: None. ([#692](https://github.com/CalcBasis/calcbasis/pull/692))
 - `mechanical/J-8104` 1.0.0 · added · First release. ([#656](https://github.com/CalcBasis/calcbasis/pull/656))
 - `mechanical/J-8105` 1.0.0 · added · First release.
 - `mechanical/J-8106` 1.0.0 · added · First release. ([#656](https://github.com/CalcBasis/calcbasis/pull/656))
@@ -797,6 +805,8 @@ A calculation's version changes whenever a result or the accepted input range ca
 - `mechanical/N-9105` 1.0.0 · added · First release.
 - `mechanical/N-9106` 1.0.0 · added · First release.
 - `mechanical/N-9108` 1.0.0 · added · First release.
+- `mechanical/R-2401` 1.0.1 · maintenance · The formulas show the modulus of the bars. Reason: Plain bars count with 210 000 MPa (GB/T 50010, Table 4.2.5) and the others with 200 000 MPa. The text did not say so. Effect on results: None. ([#692](https://github.com/CalcBasis/calcbasis/pull/692))
+- `mechanical/R-4002` 1.0.1 · change · A warning when the force is above the strength. Reason: Only the utilization above 100 % showed it. Effect on results: A new warning. No value changes. ([#692](https://github.com/CalcBasis/calcbasis/pull/692))
 - `mechanical/U-1001` 1.0.0 · added · First release. ([#634](https://github.com/CalcBasis/calcbasis/pull/634))
 - `mechanical/U-1002` 1.0.0 · added · First release. ([#634](https://github.com/CalcBasis/calcbasis/pull/634))
 - `mechanical/U-1003` 1.0.0 · added · First release. ([#634](https://github.com/CalcBasis/calcbasis/pull/634))

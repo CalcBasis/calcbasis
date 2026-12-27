@@ -1525,7 +1525,7 @@ MASONRY = {
             r"N = f_g b x + f_y A_s' - \sigma_s A_s - f_y \rho_w b (h_0 - 1.5 x)",
             r"N e_N \le f_g b x \left(h_0 - \frac{x}{2}\right) + f_y A_s' (h_0 - a_s') - \frac{f_y \rho_w b}{2} (h_0 - 1.5 x)^2",
             r"x \le \xi_b h_0: \; \sigma_s = f_y; \quad x > \xi_b h_0: \; \sigma_s = \frac{f_y}{\xi_b - 0.8} \left(\frac{x}{h_0} - 0.8\right), \; \rho_w = 0",
-            r"x < 2 a_s': \; N e_N' \le f_y A_s (h_0 - a_s')",
+            r"x < 2 a_s': \; N e_N' \le f_y A_s (h_0 - a_s'), \; u \ge \frac{N e}{M_u}",
             r"e_N = e + e_a + \frac{h}{2} - a_s, \quad e_N' = e + e_a - \frac{h}{2} + a_s', \quad e = \frac{M}{N} \ge 0.05 h",
             r"e_a = \frac{\beta^2 h}{2200} (1 - 0.022 \beta), \quad \beta = \frac{H_0}{h}; \quad \xi_b = 0.57 \text{ (HPB300)},\; 0.52 \text{ (HRB400)}",
         ],
@@ -2694,7 +2694,7 @@ MASONRY = {
             r"C = b_f' x \; (x \le h_f'), \quad b x + (b_f' - b) h_f' \; (x > h_f')",
             r"N e_N \le f_g S_C + f_y A_s' (h_0 - a_s') - \tfrac{1}{2} f_y \rho_w b (h_0 - 1.5 x)^2",
             r"x > \xi_b h_0: \; \sigma_s = f_y \frac{x/h_0 - 0.8}{\xi_b - 0.8} \text{, no distributed bars}",
-            r"e_N = \frac{M}{N} + e_a + h - y_c - a_s; \quad x < 2 a_s': \text{ moment about } A_s'",
+            r"e_N = \frac{M}{N} + e_a + h - y_c - a_s; \quad x < 2 a_s': \text{ moment about } A_s', \; u \ge \frac{M}{M_u}",
         ],
     },
     "mechanical/J-3305": {
