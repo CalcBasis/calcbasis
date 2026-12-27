@@ -1,0 +1,112 @@
+---
+title: "Steel column and beam: AISC 360, EN 1993-1-1 and GB 50017 compared"
+description: "One welded H section in 355 MPa steel as a column and as a beam, worked to AISC 360-22, EN 1993-1-1 and GB 50017: buckling strength and why the codes differ."
+area: Steel members
+pubDate: 2026-12-27T04:10:00Z
+calcs: [mechanical/G-2101, mechanical/G-2202, mechanical/G-2302, mechanical/G-3001, mechanical/G-3101, mechanical/G-3104, mechanical/G-3105, mechanical/G-3301, mechanical/G-3201, mechanical/G-3204, mechanical/G-3205, mechanical/G-1201, mechanical/G-1410, mechanical/G-2203, mechanical/G-2303, mechanical/B-55]
+given:
+  - { label: Section depth, value: section.depth, note: "Welded H section from flame-cut plate. The flange welds are left out of the properties." }
+  - { label: Flange width, value: section.flange_width }
+  - { label: Flange thickness, value: section.flange_thickness }
+  - { label: Web thickness, value: section.web_thickness }
+  - { label: Yield strength, value: aisc-col-4m.yield_strength, note: "S355 and Q355 at this thickness. The same value is given to AISC." }
+  - { label: Column length, value: aisc-col-4m.effective_length, note: "Pinned at both ends, buckling about the weak axis." }
+  - { label: Beam length between lateral supports, value: aisc-beam-4m.unbraced_length, note: "The same moment along the whole length, the worst case for lateral-torsional buckling." }
+  - { label: Design axial force, value: aisc-col-4m.required_strength, note: "For the column utilization." }
+  - { label: Design moment, value: aisc-beam-4m.required_strength, note: "Strong axis. For the beam utilization." }
+columns: [AISC 360-22, EN 1993-1-1, GB 50017]
+rows:
+  - { label: Safety factor, text: ["φ = 0.90", "γM0 = γM1 = 1.00", "Design strength 305 MPa"] }
+  - { label: Column curve, text: [One curve for all sections, Curve c, Class b] }
+  - { label: "Column strength, 4 m", values: [aisc-col-4m.available_strength, en-col-4m.buckling_resistance, gb-col-4m.capacity], decimals: 0 }
+  - { label: Column strength against the lowest, aboveLowest: [aisc-col-4m.available_strength, en-col-4m.buckling_resistance, gb-col-4m.capacity] }
+  - { label: Utilization under 1000 kN, percent: [aisc-col-4m.required_strength, en-col-4m.design_force, gb-col-4m.axial_force], by: [aisc-col-4m.available_strength, en-col-4m.buckling_resistance, gb-col-4m.capacity] }
+  - { label: "Beam strength, fully braced", values: [aisc-beam-braced.available_strength, en-beam-braced.bending_resistance, gb-beam-braced.moment_x/gb-beam-braced.utilization] }
+  - { label: "Beam strength, 4 m unbraced", values: [aisc-beam-4m.available_strength, en-beam-4m.buckling_resistance, gb-beam-4m.moment_x/gb-beam-4m.utilization] }
+  - { label: 4 m beam strength against the lowest, aboveLowest: [aisc-beam-4m.available_strength, en-beam-4m.buckling_resistance, gb-beam-4m.moment_x/gb-beam-4m.utilization] }
+  - { label: Utilization of the 4 m beam under 100 kN·m, percent: [aisc-beam-4m.required_strength, en-beam-4m.design_moment, gb-beam-4m.moment_x], by: [aisc-beam-4m.available_strength, en-beam-4m.buckling_resistance, gb-beam-4m.moment_x/gb-beam-4m.utilization] }
+  - { label: Clause for the column, text: ["E3", "6.3.1", "7.2.1, appendix D"] }
+  - { label: Clause for the beam, text: ["F2", "6.2.5, 6.3.2.2", "6.1.1, 6.2.2, appendix C"] }
+shareRow: "Column strength, 4 m"
+---
+import Tex from '../../components/notes/Tex.astro';
+import Bars from '../../components/notes/Bars.astro';
+import { compareRuns } from '../../lib/notes';
+
+export const r = compareRuns('steel-column-beam-buckling');
+export const N = (code, L) => r.n(`${code}-col-${L}m.${{ aisc: 'available_strength', en: 'buckling_resistance', gb: 'capacity' }[code]}`, 'kN');
+export const M = (code, at) => code === 'gb' ? r.n(`gb-beam-${at}.moment_x/gb-beam-${at}.utilization`, 'kN*m')
+  : r.n(`${code}-beam-${at}.${code === 'aisc' ? 'available_strength' : at === 'braced' ? 'bending_resistance' : 'buckling_resistance'}`, 'kN*m');
+export const kn = (x) => `${x.toFixed(0)} kN`;
+export const knm = (x) => `${x.toFixed(0)} kN·m`;
+export const more = (a, b) => ((a / b - 1) * 100).toFixed(0);
+export const shape = r.n('section.plastic_modulus_x') / r.n('section.elastic_modulus_x');
+
+As a 4 m column this section is strongest by AISC 360, {more(N('aisc', 4), N('gb', 4))} % above GB 50017, with EN 1993-1-1 {more(N('en', 4), N('gb', 4))} % above it. As a beam held along its whole length it is strongest by EN. Leave the beam 4 m without lateral support and the general method of EN gives the lowest value of the three.
+
+## Why the codes differ
+
+**1. The safety factor sits in different places.** AISC multiplies by φ = 0.90. EN divides by partial factors with the recommended value 1.00. GB uses a design strength that already contains the factor: {r.q('gb-strengths.design_strength')} for Q355 up to 16 mm. For a very short column the design stresses are therefore 0.90 · 355 = {(0.9 * 355).toFixed(0)} MPa, 355 MPa and 305 MPa. The commentary of GB 50017 derives the 305 MPa with a resistance factor of 1.125 from Q345, the grade in the 2017 edition, whose yield strength is 345 MPa.
+
+**2. One column curve, or several.** A real column is never quite straight and has residual stresses from rolling or welding, so it fails below the elastic buckling load. Each code reduces the strength with a curve:
+
+- AISC has one curve for every section. The commentary says that three were considered, and that the one for the largest group of tested columns was chosen for all.
+- EN has five curves. A welded I or H section with flanges up to 40 mm buckling about its weak axis goes on curve c, imperfection factor {r.n('en-curve.imperfection_factor')}.
+- GB has four classes. The same section is class b if the flanges are flame-cut and class c if they are rolled or sheared plate.
+
+**3. How much plastic strength a beam may use.** AISC and EN allow the full plastic moment of a compact or class 1 section. GB 50017 in its elastic design clause allows 1.05 times the elastic section modulus, while the plastic modulus of this section is {shape.toFixed(2)} times the elastic one.
+
+<Tex block f="\phi M_n = 0.90\,F_y Z_x \qquad M_{c,Rd} = \frac{W_{pl}\,f_y}{\gamma_{M0}} \qquad M = \gamma_x W_x f,\ \ \gamma_x = 1.05" />
+
+## Columns: the order changes with length
+
+| Buckling length | Slenderness | AISC 360-22 | EN 1993-1-1 | GB 50017 |
+| --- | --- | --- | --- | --- |
+| 2 m | {r.n('gb-col-2m.slenderness').toFixed(0)} | {kn(N('aisc', 2))} | {kn(N('en', 2))} | {kn(N('gb', 2))} |
+| 4 m | {r.n('gb-col-4m.slenderness').toFixed(0)} | {kn(N('aisc', 4))} | {kn(N('en', 4))} | {kn(N('gb', 4))} |
+| 6 m | {r.n('gb-col-6m.slenderness').toFixed(0)} | {kn(N('aisc', 6))} | {kn(N('en', 6))} | {kn(N('gb', 6))} |
+
+A stocky column shows mostly the safety factor, so EN is highest at 2 m. At 4 m and 6 m the curve matters more. Curve c is a severe one, and the AISC curve makes no allowance for this section being welded.
+
+## Beams: what happens without lateral support
+
+EN 1993-1-1 has two methods for lateral-torsional buckling. The general case, 6.3.2.2, works for any section. The method for rolled and equivalent welded sections, 6.3.2.3, gives more, and the National Annex may limit where it applies.
+
+| Length between lateral supports | AISC 360-22 | EN, general case | EN, 6.3.2.3 | GB 50017 |
+| --- | --- | --- | --- | --- |
+| Fully braced | {knm(M('aisc', 'braced'))} | {knm(M('en', 'braced'))} | {knm(M('en', 'braced'))} | {knm(M('gb', 'braced'))} |
+| 2 m | {knm(M('aisc', '2m'))} | {knm(M('en', '2m'))} | {knm(r.n('en-beam-special-2m.buckling_resistance'))} | {knm(M('gb', '2m'))} |
+| 4 m | {knm(M('aisc', '4m'))} | {knm(M('en', '4m'))} | {knm(r.n('en-beam-special-4m.buckling_resistance'))} | {knm(M('gb', '4m'))} |
+| 6 m | {knm(M('aisc', '6m'))} | {knm(M('en', '6m'))} | {knm(r.n('en-beam-special-6m.buckling_resistance'))} | {knm(M('gb', '6m'))} |
+
+<Bars title="Design bending strength. Dark: fully braced. Orange: 6 m between lateral supports, EN by the general case." unit="kN·m" items={[
+  { label: 'AISC 360-22, braced', value: M('aisc', 'braced') },
+  { label: 'EN 1993-1-1, braced', value: M('en', 'braced') },
+  { label: 'GB 50017, braced', value: M('gb', 'braced') },
+  { label: 'AISC 360-22, 6 m', value: M('aisc', '6m'), group: 'b' },
+  { label: 'EN 1993-1-1, 6 m', value: M('en', '6m'), group: 'b' },
+  { label: 'GB 50017, 6 m', value: M('gb', '6m'), group: 'b' },
+]} />
+
+- **AISC** has no reduction up to the length *L*<sub>p</sub>, {(r.n('aisc-beam-braced.limiting_length_lp', 'mm') / 1000).toFixed(2)} m here, and then a straight line down to *L*<sub>r</sub>, {(r.n('aisc-beam-braced.limiting_length_lr', 'mm') / 1000).toFixed(1)} m.
+- **EN** treats the beam much like a column. The elastic critical moment, {knm(r.n('mcr-4m.critical_moment', 'kN*m'))} at 4 m, gives a slenderness, and a buckling curve gives the reduction, {r.n('en-beam-4m.reduction_factor').toFixed(2)} by the general case.
+- **GB** starts from a stability factor for elastic buckling and lowers it when it is above 0.6. At 4 m it comes to {r.n('gb-factor-4m.stability_factor').toFixed(2)}, applied to the elastic modulus. The small reduction makes up for the low starting point.
+
+## Before you compare utilizations
+
+The utilizations in the main table use the same factored force for all three codes. In a project each code has its own load factors. For equal permanent and imposed load they add up to nearly the same total, as shown in the [comparison of a bolt to the same three codes](/compare/bolted-connection-shear-tension/).
+
+## Limits of this comparison
+
+- One section, one steel and simple loading. A rolled section, another axis or another steel grade can move to a different curve in EN and GB, and the order can change.
+- The section is nonslender and compact by AISC, class {r.n('class-compression.en_class')} in compression and class {r.n('class-bending.en_class')} in bending by EN, and grade S{r.n('class-bending.gb_grade')} in bending by GB, so local buckling does not reduce any of the results.
+- Combined axial force and bending, shear and deflection are not compared.
+- A uniform moment is the worst case. Each code has its own factor for other moment diagrams, and these do not match.
+- EN 1993-1-1 gives no formula for the elastic critical moment. The usual textbook expression for a uniform moment was used.
+- GB 50017 also has a chapter on plastic design, which is not used here.
+
+## What the numbers were checked against
+
+- **AISC 360-22**, as revised in January 2025: chapters E and F were read in the specification, and the choice of one column curve in the commentary to E1.
+- **EN 1993-1-1:2005**: 6.2.5, 6.3.1 and 6.3.2 were read in the standard. A 2022 edition exists, and its check for lateral-torsional buckling is different. The results here are for the 2005 edition with the recommended factors.
+- **GB 50017-2017**: 6.1, 6.2, 7.2 and appendices C and D were read in a public copy of the standard. The copy notes that GB 55006-2021 has replaced the table of design strengths as a mandatory clause; we have not compared the values with GB 55006.

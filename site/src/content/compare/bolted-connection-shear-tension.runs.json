@@ -1,0 +1,668 @@
+{
+  "thread": {
+    "calculation": "mechanical/B-01",
+    "inputs": {
+      "nominal_diameter": {
+        "value": 20,
+        "unit": "mm"
+      }
+    }
+  },
+  "aisc": {
+    "calculation": "mechanical/B-22",
+    "inputs": {
+      "bolt_diameter": {
+        "value": 20,
+        "unit": "mm"
+      },
+      "bolt_tensile_strength": {
+        "value": 830,
+        "unit": "MPa"
+      },
+      "threads": "included",
+      "design_basis": "LRFD",
+      "shear_planes": 2,
+      "shear_force": {
+        "value": 110,
+        "unit": "kN"
+      }
+    }
+  },
+  "en": {
+    "calculation": "mechanical/B-19",
+    "inputs": {
+      "property_class": "8.8",
+      "bolt_diameter": {
+        "value": 20,
+        "unit": "mm"
+      },
+      "stress_area": {
+        "from": "thread.stress_area"
+      },
+      "shear_plane": "threads",
+      "shear_planes": 2,
+      "shear_force": {
+        "value": 110,
+        "unit": "kN"
+      }
+    }
+  },
+  "gb-strengths-8-8": {
+    "calculation": "mechanical/B-55",
+    "inputs": {
+      "steel_grade": "Q355",
+      "thickness": {
+        "value": 16,
+        "unit": "mm"
+      },
+      "bolt_type": "HS-8.8",
+      "bolt_size": "M20"
+    }
+  },
+  "gb": {
+    "calculation": "mechanical/B-28",
+    "inputs": {
+      "bolt_type": "high_strength_bearing",
+      "bolt_diameter": {
+        "value": 20,
+        "unit": "mm"
+      },
+      "shear_planes": 2,
+      "bearing_thickness": {
+        "value": 16,
+        "unit": "mm"
+      },
+      "shear_strength": {
+        "from": "gb-strengths-8-8.bolt_shear_strength"
+      },
+      "bearing_strength": {
+        "from": "gb-strengths-8-8.bolt_bearing_strength"
+      },
+      "tension_strength": {
+        "from": "gb-strengths-8-8.bolt_tension_strength"
+      },
+      "effective_area": {
+        "from": "thread.stress_area"
+      },
+      "shear_plane": "threads",
+      "shear_force": {
+        "value": 110,
+        "unit": "kN"
+      }
+    }
+  },
+  "aisc-shank": {
+    "calculation": "mechanical/B-22",
+    "inputs": {
+      "bolt_diameter": {
+        "value": 20,
+        "unit": "mm"
+      },
+      "bolt_tensile_strength": {
+        "value": 830,
+        "unit": "MPa"
+      },
+      "threads": "excluded",
+      "design_basis": "LRFD",
+      "shear_planes": 2
+    }
+  },
+  "en-shank": {
+    "calculation": "mechanical/B-19",
+    "inputs": {
+      "property_class": "8.8",
+      "bolt_diameter": {
+        "value": 20,
+        "unit": "mm"
+      },
+      "stress_area": {
+        "from": "thread.stress_area"
+      },
+      "shear_plane": "shank",
+      "shear_planes": 2
+    }
+  },
+  "gb-shank": {
+    "calculation": "mechanical/B-28",
+    "inputs": {
+      "bolt_type": "high_strength_bearing",
+      "bolt_diameter": {
+        "value": 20,
+        "unit": "mm"
+      },
+      "shear_planes": 2,
+      "bearing_thickness": {
+        "value": 16,
+        "unit": "mm"
+      },
+      "shear_strength": {
+        "from": "gb-strengths-8-8.bolt_shear_strength"
+      },
+      "bearing_strength": {
+        "from": "gb-strengths-8-8.bolt_bearing_strength"
+      },
+      "tension_strength": {
+        "from": "gb-strengths-8-8.bolt_tension_strength"
+      },
+      "effective_area": {
+        "from": "thread.stress_area"
+      },
+      "shear_plane": "shank"
+    }
+  },
+  "aisc-109": {
+    "calculation": "mechanical/B-22",
+    "inputs": {
+      "bolt_diameter": {
+        "value": 20,
+        "unit": "mm"
+      },
+      "bolt_tensile_strength": {
+        "value": 1040,
+        "unit": "MPa"
+      },
+      "threads": "included",
+      "design_basis": "LRFD",
+      "shear_planes": 2
+    }
+  },
+  "en-109": {
+    "calculation": "mechanical/B-19",
+    "inputs": {
+      "property_class": "10.9",
+      "bolt_diameter": {
+        "value": 20,
+        "unit": "mm"
+      },
+      "stress_area": {
+        "from": "thread.stress_area"
+      },
+      "shear_plane": "threads",
+      "shear_planes": 2
+    }
+  },
+  "gb-strengths-10-9": {
+    "calculation": "mechanical/B-55",
+    "inputs": {
+      "steel_grade": "Q355",
+      "thickness": {
+        "value": 16,
+        "unit": "mm"
+      },
+      "bolt_type": "HS-10.9",
+      "bolt_size": "M20"
+    }
+  },
+  "gb-109": {
+    "calculation": "mechanical/B-28",
+    "inputs": {
+      "bolt_type": "high_strength_bearing",
+      "bolt_diameter": {
+        "value": 20,
+        "unit": "mm"
+      },
+      "shear_planes": 2,
+      "bearing_thickness": {
+        "value": 16,
+        "unit": "mm"
+      },
+      "shear_strength": {
+        "from": "gb-strengths-10-9.bolt_shear_strength"
+      },
+      "bearing_strength": {
+        "from": "gb-strengths-10-9.bolt_bearing_strength"
+      },
+      "tension_strength": {
+        "from": "gb-strengths-10-9.bolt_tension_strength"
+      },
+      "effective_area": {
+        "from": "thread.stress_area"
+      },
+      "shear_plane": "threads"
+    }
+  },
+  "aisc-109-shank": {
+    "calculation": "mechanical/B-22",
+    "inputs": {
+      "bolt_diameter": {
+        "value": 20,
+        "unit": "mm"
+      },
+      "bolt_tensile_strength": {
+        "value": 1040,
+        "unit": "MPa"
+      },
+      "threads": "excluded",
+      "design_basis": "LRFD",
+      "shear_planes": 2
+    }
+  },
+  "en-109-shank": {
+    "calculation": "mechanical/B-19",
+    "inputs": {
+      "property_class": "10.9",
+      "bolt_diameter": {
+        "value": 20,
+        "unit": "mm"
+      },
+      "stress_area": {
+        "from": "thread.stress_area"
+      },
+      "shear_plane": "shank",
+      "shear_planes": 2
+    }
+  },
+  "gb-109-shank": {
+    "calculation": "mechanical/B-28",
+    "inputs": {
+      "bolt_type": "high_strength_bearing",
+      "bolt_diameter": {
+        "value": 20,
+        "unit": "mm"
+      },
+      "shear_planes": 2,
+      "bearing_thickness": {
+        "value": 16,
+        "unit": "mm"
+      },
+      "shear_strength": {
+        "from": "gb-strengths-10-9.bolt_shear_strength"
+      },
+      "bearing_strength": {
+        "from": "gb-strengths-10-9.bolt_bearing_strength"
+      },
+      "tension_strength": {
+        "from": "gb-strengths-10-9.bolt_tension_strength"
+      },
+      "effective_area": {
+        "from": "thread.stress_area"
+      },
+      "shear_plane": "shank"
+    }
+  },
+  "aisc-both": {
+    "calculation": "mechanical/B-22",
+    "inputs": {
+      "bolt_diameter": {
+        "value": 20,
+        "unit": "mm"
+      },
+      "bolt_tensile_strength": {
+        "value": 830,
+        "unit": "MPa"
+      },
+      "threads": "included",
+      "design_basis": "LRFD",
+      "shear_planes": 1,
+      "shear_force": {
+        "value": 40,
+        "unit": "kN"
+      },
+      "tension_force": {
+        "value": 50,
+        "unit": "kN"
+      }
+    }
+  },
+  "en-both": {
+    "calculation": "mechanical/B-19",
+    "inputs": {
+      "property_class": "8.8",
+      "bolt_diameter": {
+        "value": 20,
+        "unit": "mm"
+      },
+      "stress_area": {
+        "from": "thread.stress_area"
+      },
+      "shear_plane": "threads",
+      "shear_planes": 1,
+      "shear_force": {
+        "value": 40,
+        "unit": "kN"
+      },
+      "tension_force": {
+        "value": 50,
+        "unit": "kN"
+      }
+    }
+  },
+  "gb-both": {
+    "calculation": "mechanical/B-28",
+    "inputs": {
+      "bolt_type": "high_strength_bearing",
+      "bolt_diameter": {
+        "value": 20,
+        "unit": "mm"
+      },
+      "shear_planes": 1,
+      "bearing_thickness": {
+        "value": 16,
+        "unit": "mm"
+      },
+      "shear_strength": {
+        "from": "gb-strengths-8-8.bolt_shear_strength"
+      },
+      "bearing_strength": {
+        "from": "gb-strengths-8-8.bolt_bearing_strength"
+      },
+      "tension_strength": {
+        "from": "gb-strengths-8-8.bolt_tension_strength"
+      },
+      "effective_area": {
+        "from": "thread.stress_area"
+      },
+      "shear_plane": "threads",
+      "shear_force": {
+        "value": 40,
+        "unit": "kN"
+      },
+      "tension_force": {
+        "value": 50,
+        "unit": "kN"
+      }
+    }
+  },
+  "aisc-plate": {
+    "calculation": "mechanical/B-23",
+    "inputs": {
+      "bolt_diameter": {
+        "value": 20,
+        "unit": "mm"
+      },
+      "plate_thickness": {
+        "value": 16,
+        "unit": "mm"
+      },
+      "plate_tensile_strength": {
+        "value": 470,
+        "unit": "MPa"
+      },
+      "clear_distance": {
+        "value": 34,
+        "unit": "mm"
+      },
+      "deformation": "limited",
+      "design_basis": "LRFD"
+    }
+  },
+  "en-plate": {
+    "calculation": "mechanical/B-21",
+    "inputs": {
+      "bolt_diameter": {
+        "value": 20,
+        "unit": "mm"
+      },
+      "hole_diameter": {
+        "value": 22,
+        "unit": "mm"
+      },
+      "plate_thickness": {
+        "value": 16,
+        "unit": "mm"
+      },
+      "end_distance": {
+        "value": 45,
+        "unit": "mm"
+      },
+      "edge_distance": {
+        "value": 40,
+        "unit": "mm"
+      },
+      "pitch": {
+        "value": 70,
+        "unit": "mm"
+      },
+      "gauge": {
+        "value": 70,
+        "unit": "mm"
+      },
+      "plate_ultimate_strength": {
+        "value": 470,
+        "unit": "MPa"
+      },
+      "bolt_ultimate_strength": {
+        "value": 800,
+        "unit": "MPa"
+      }
+    }
+  },
+  "aisc-plate-10-45": {
+    "calculation": "mechanical/B-23",
+    "inputs": {
+      "bolt_diameter": {
+        "value": 20,
+        "unit": "mm"
+      },
+      "plate_thickness": {
+        "value": 10,
+        "unit": "mm"
+      },
+      "plate_tensile_strength": {
+        "value": 470,
+        "unit": "MPa"
+      },
+      "clear_distance": {
+        "value": 34,
+        "unit": "mm"
+      },
+      "deformation": "limited",
+      "design_basis": "LRFD"
+    }
+  },
+  "en-plate-10-45": {
+    "calculation": "mechanical/B-21",
+    "inputs": {
+      "bolt_diameter": {
+        "value": 20,
+        "unit": "mm"
+      },
+      "hole_diameter": {
+        "value": 22,
+        "unit": "mm"
+      },
+      "plate_thickness": {
+        "value": 10,
+        "unit": "mm"
+      },
+      "end_distance": {
+        "value": 45,
+        "unit": "mm"
+      },
+      "edge_distance": {
+        "value": 40,
+        "unit": "mm"
+      },
+      "pitch": {
+        "value": 70,
+        "unit": "mm"
+      },
+      "gauge": {
+        "value": 70,
+        "unit": "mm"
+      },
+      "plate_ultimate_strength": {
+        "value": 470,
+        "unit": "MPa"
+      },
+      "bolt_ultimate_strength": {
+        "value": 800,
+        "unit": "MPa"
+      }
+    }
+  },
+  "aisc-plate-10-55": {
+    "calculation": "mechanical/B-23",
+    "inputs": {
+      "bolt_diameter": {
+        "value": 20,
+        "unit": "mm"
+      },
+      "plate_thickness": {
+        "value": 10,
+        "unit": "mm"
+      },
+      "plate_tensile_strength": {
+        "value": 470,
+        "unit": "MPa"
+      },
+      "clear_distance": {
+        "value": 44,
+        "unit": "mm"
+      },
+      "deformation": "limited",
+      "design_basis": "LRFD"
+    }
+  },
+  "en-plate-10-55": {
+    "calculation": "mechanical/B-21",
+    "inputs": {
+      "bolt_diameter": {
+        "value": 20,
+        "unit": "mm"
+      },
+      "hole_diameter": {
+        "value": 22,
+        "unit": "mm"
+      },
+      "plate_thickness": {
+        "value": 10,
+        "unit": "mm"
+      },
+      "end_distance": {
+        "value": 55,
+        "unit": "mm"
+      },
+      "edge_distance": {
+        "value": 40,
+        "unit": "mm"
+      },
+      "pitch": {
+        "value": 70,
+        "unit": "mm"
+      },
+      "gauge": {
+        "value": 70,
+        "unit": "mm"
+      },
+      "plate_ultimate_strength": {
+        "value": 470,
+        "unit": "MPa"
+      },
+      "bolt_ultimate_strength": {
+        "value": 800,
+        "unit": "MPa"
+      }
+    }
+  },
+  "aisc-plate-10-66": {
+    "calculation": "mechanical/B-23",
+    "inputs": {
+      "bolt_diameter": {
+        "value": 20,
+        "unit": "mm"
+      },
+      "plate_thickness": {
+        "value": 10,
+        "unit": "mm"
+      },
+      "plate_tensile_strength": {
+        "value": 470,
+        "unit": "MPa"
+      },
+      "clear_distance": {
+        "value": 55,
+        "unit": "mm"
+      },
+      "deformation": "limited",
+      "design_basis": "LRFD"
+    }
+  },
+  "en-plate-10-66": {
+    "calculation": "mechanical/B-21",
+    "inputs": {
+      "bolt_diameter": {
+        "value": 20,
+        "unit": "mm"
+      },
+      "hole_diameter": {
+        "value": 22,
+        "unit": "mm"
+      },
+      "plate_thickness": {
+        "value": 10,
+        "unit": "mm"
+      },
+      "end_distance": {
+        "value": 66,
+        "unit": "mm"
+      },
+      "edge_distance": {
+        "value": 40,
+        "unit": "mm"
+      },
+      "pitch": {
+        "value": 70,
+        "unit": "mm"
+      },
+      "gauge": {
+        "value": 70,
+        "unit": "mm"
+      },
+      "plate_ultimate_strength": {
+        "value": 470,
+        "unit": "MPa"
+      },
+      "bolt_ultimate_strength": {
+        "value": 800,
+        "unit": "MPa"
+      }
+    }
+  },
+  "gb-10": {
+    "calculation": "mechanical/B-28",
+    "inputs": {
+      "bolt_type": "high_strength_bearing",
+      "bolt_diameter": {
+        "value": 20,
+        "unit": "mm"
+      },
+      "shear_planes": 2,
+      "bearing_thickness": {
+        "value": 10,
+        "unit": "mm"
+      },
+      "shear_strength": {
+        "from": "gb-strengths-8-8.bolt_shear_strength"
+      },
+      "bearing_strength": {
+        "from": "gb-strengths-8-8.bolt_bearing_strength"
+      },
+      "tension_strength": {
+        "from": "gb-strengths-8-8.bolt_tension_strength"
+      },
+      "effective_area": {
+        "from": "thread.stress_area"
+      },
+      "shear_plane": "threads"
+    }
+  },
+  "en-loads": {
+    "calculation": "mechanical/G-1003",
+    "inputs": {
+      "permanent_effect": 1,
+      "imposed_effect": 1,
+      "imposed_category": "imposed_b_office"
+    }
+  },
+  "gb-loads": {
+    "calculation": "mechanical/G-1005",
+    "inputs": {
+      "permanent_effect": 1,
+      "live_effect": 1,
+      "live_combination_factor": 0.7,
+      "live_frequent_factor": 0.6,
+      "live_quasi_permanent_factor": 0.4
+    }
+  }
+}
