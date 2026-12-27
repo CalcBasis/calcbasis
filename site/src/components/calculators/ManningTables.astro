@@ -1,0 +1,64 @@
+---
+// Manning's equation (mechanical/P-308): roughness values, part-full pipes and the flow of full pipes.
+import { tables, digits, fixed } from '../../lib/calculator-data';
+const roughness: [string, string, string, string][] = [
+  ['Welded steel', '0.010', '0.012', '0.014'],
+  ['Riveted and spiral steel', '0.013', '0.016', '0.017'],
+  ['Cast iron, coated', '0.010', '0.013', '0.014'],
+  ['Cast iron, uncoated', '0.011', '0.014', '0.016'],
+  ['Galvanized wrought iron', '0.013', '0.016', '0.017'],
+  ['Corrugated metal storm drain', '0.021', '0.024', '0.030'],
+  ['Concrete culvert, straight and free of debris', '0.010', '0.011', '0.013'],
+  ['Concrete sewer with manholes and inlets, straight', '0.013', '0.015', '0.017'],
+  ['Vitrified clay sewer', '0.011', '0.014', '0.017'],
+  ['Clay drainage tile', '0.011', '0.013', '0.017'],
+];
+const full = tables.sewers.depths.find((r) => r.depth === 1)!;
+const three = (x: number) => (x < 1000 ? digits(x, 3) : Number(x.toPrecision(3)).toLocaleString('en-US'));
+const sizes = [
+  { key: 'us', title: 'Flow of a full pipe, inches and gpm', size: 'in', flow: 'gpm' },
+  { key: 'metric', title: 'Flow of a full pipe, millimetres and L/s', size: 'mm', flow: 'L/s' },
+] as const;
+---
+<p class="measure">Manning's equation gives the velocity of water that flows by gravity:</p>
+<ul class="list">
+  <li>Metric units: v = R<sup>2/3</sup>·S<sup>1/2</sup>/n, in m/s with R in m</li>
+  <li>US units: v = 1.486·R<sup>2/3</sup>·S<sup>1/2</sup>/n, in ft/s with R in ft</li>
+  <li>Flow: Q = v·A</li>
+</ul>
+<p class="measure">S is the slope as a plain number (1 % is 0.01), A the area of the flow and R = A/P the hydraulic radius, with P the wetted length of the wall. For a full pipe R = d/4.</p>
+<h3 class="h-mini">Manning's n for pipes</h3>
+<div class="scroll after" tabindex="0" role="region" aria-label="Manning's n for pipes">
+  <table class="t">
+    <thead><tr><th scope="col">Pipe</th><th scope="col">Lowest</th><th scope="col">Normal</th><th scope="col">Highest</th></tr></thead>
+    <tbody>{roughness.map(([pipe, ...n]) => <tr><th scope="row">{pipe}</th>{n.map((x) => <td>{x}</td>)}</tr>)}</tbody>
+  </table>
+</div>
+<p class="measure after">Values of V. T. Chow, Open-Channel Hydraulics (1959), as listed by the <a href="https://ponce.sdsu.edu/open_channel_hydraulics_05_manningsntable.html">San Diego State University table</a>. For concrete pipe the <a href="https://www.oregon.gov/odot/hydraulics/Docs_Hydraulics_Manual/Hydraulics-08-A.pdf">Oregon DOT Hydraulics Manual</a> gives 0.011 to 0.015, with 0.013 as the normal value. It gives 0.011 to 0.015 for smooth and 0.024 for corrugated plastic pipe. Local rules often fix the value to use.</p>
+<h3 class="h-mini">Part-full pipe against full pipe</h3>
+<div class="scroll after">
+  <table class="t num">
+    <thead><tr><th scope="col">Depth ÷ diameter<span>%</span></th><th scope="col">Flow<span>% of full</span></th><th scope="col">Velocity<span>% of full</span></th></tr></thead>
+    <tbody>{tables.sewers.depths.map((r) => <tr><th scope="row">{fixed(r.depth * 100, 0)}</th><td>{fixed((r.volumetric_flow / full.volumetric_flow) * 100, 1)}</td><td>{fixed((r.velocity / full.velocity) * 100, 1)}</td></tr>)}</tbody>
+  </table>
+</div>
+<p class="measure after">The table holds for any circular pipe and slope with the same n at every depth. A half-full pipe carries half the flow at the same velocity as a full one. The largest flow comes at a depth of about 94 %, but it is not stable, so pipes are sized on the full flow or less.</p>
+{sizes.map((b) => (
+  <>
+    <h3 class="h-mini">{b.title}</h3>
+    <p class="measure">For n = 0.013, in {b.flow}. For another n, multiply by 0.013/n.</p>
+    <div class="scroll after" tabindex="0" role="region" aria-label={b.title}>
+      <table class="t num">
+        <thead><tr><th scope="col">Diameter<span>{b.size}</span></th>{tables.sewers.slopes.map((s) => <th scope="col">{s} %<span>slope</span></th>)}</tr></thead>
+        <tbody>{tables.sewers[b.key].map((r) => <tr><th scope="row">{r.size}</th>{r.flows.map((q) => <td>{three(q)}</td>)}</tr>)}</tbody>
+      </table>
+    </div>
+  </>
+))}
+<h3 class="h-mini">Common mistakes</h3>
+<ul class="list">
+  <li>Using the metric formula with feet. The US form needs the factor 1.486.</li>
+  <li>Entering the slope in percent as a plain number. 1 % is 0.01, not 1.</li>
+  <li>Using it for a pipe under pressure. For that, use the <a href="/calculations/mechanical/p-304-darcy-weisbach-pressure-drop/">pipe pressure drop calculator</a>.</li>
+  <li>Making the pipe much too large. The water gets shallow and slow, and solids settle.</li>
+</ul>

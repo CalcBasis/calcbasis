@@ -7,6 +7,7 @@ const INCH = 25.4; // mm
 const PSI = (LB * 9.80665) / 0.0254 ** 2 / 1000; // kPa
 const BTU = 1.055056; // kJ
 const LBF = LB * 9.80665; // N
+const GALLON = 3.785411784; // L
 const INH2O = 249.08891; // Pa
 
 /** value in the engine's unit = value · factor + offset */
@@ -25,9 +26,9 @@ export const UNITS = {
   distance: { m: { label: 'm', factor: 1 }, ft: { label: 'ft', factor: 0.3048 } },
   area: { 'mm**2': { label: 'mm²', factor: 1 }, 'inch**2': { label: 'in²', factor: INCH ** 2 } },
   mass_per_length: { 'kg/m': { label: 'kg/m', factor: 1 }, 'lb/ft': { label: 'lb/ft', factor: LB / 0.3048 } },
-  volume_flow: { 'm**3/h': { label: 'm³/h', factor: 1 }, 'ft**3/min': { label: 'cfm', factor: 0.3048 ** 3 * 60 }, 'L/s': { label: 'L/s', factor: 3.6 }, 'm**3/s': { label: 'm³/s', factor: 3600 } },
-  pressure_loss: { Pa: { label: 'Pa', factor: 1 }, inH2O: { label: 'in. w.g.', factor: INH2O } },
-  pressure_gradient: { 'Pa/m': { label: 'Pa/m', factor: 1 }, 'inH2O/hft': { label: 'in. w.g./100 ft', factor: INH2O / 30.48 } },
+  volume_flow: { 'm**3/h': { label: 'm³/h', factor: 1 }, 'ft**3/min': { label: 'cfm', factor: 0.3048 ** 3 * 60 }, 'L/s': { label: 'L/s', factor: 3.6 }, 'm**3/s': { label: 'm³/s', factor: 3600 }, 'gal/min': { label: 'gpm', factor: GALLON * 0.06 }, 'ft**3/s': { label: 'cfs', factor: 0.3048 ** 3 * 3600 } },
+  pressure_loss: { Pa: { label: 'Pa', factor: 1 }, inH2O: { label: 'in. w.g.', factor: INH2O }, psi: { label: 'psi', factor: PSI * 1000 } },
+  pressure_gradient: { 'Pa/m': { label: 'Pa/m', factor: 1 }, 'inH2O/hft': { label: 'in. w.g./100 ft', factor: INH2O / 30.48 }, 'psi/hft': { label: 'psi/100 ft', factor: (PSI * 1000) / 30.48 } },
   cutting_speed: { 'm/min': { label: 'm/min', factor: 1 }, 'ft/min': { label: 'ft/min (SFM)', factor: 0.3048 } },
   rotation: { rpm: { label: 'rpm', factor: 1 } },
   time: { s: { label: 's', factor: 1 } },
@@ -44,6 +45,13 @@ export const UNITS = {
   section_modulus: { 'mm**3': { label: 'mm³', factor: 1 }, 'cm**3': { label: 'cm³', factor: 1e3 }, 'inch**3': { label: 'in³', factor: INCH ** 3 } },
   second_moment: { 'mm**4': { label: 'mm⁴', factor: 1 }, 'cm**4': { label: 'cm⁴', factor: 1e4 }, 'inch**4': { label: 'in⁴', factor: INCH ** 4 } },
   warping_constant: { 'mm**6': { label: 'mm⁶', factor: 1 }, 'cm**6': { label: 'cm⁶', factor: 1e6 }, 'inch**6': { label: 'in⁶', factor: INCH ** 6 } },
+  flow_area: { 'm**2': { label: 'm²', factor: 1 }, 'ft**2': { label: 'ft²', factor: 0.3048 ** 2 } },
+  power: { kW: { label: 'kW', factor: 1 }, hp: { label: 'hp', factor: (LBF * 0.3048 * 550) / 1000 } },
+  spring_rate: { 'N/mm': { label: 'N/mm', factor: 1 }, 'lbf/inch': { label: 'lbf/in', factor: LBF / INCH } },
+  energy: { J: { label: 'J', factor: 1 }, 'lbf*inch': { label: 'lbf·in', factor: LBF * 0.0254 } },
+  temperature_change: { delta_degC: { label: '°C', factor: 1 }, delta_degF: { label: '°F', factor: 5 / 9 } },
+  expansion_coefficient: { '1/K': { label: '1/K', factor: 1 }, 'um/(m*K)': { label: '10⁻⁶/K', factor: 1e-6 }, 'uinch/(inch*delta_degF)': { label: '10⁻⁶/°F', factor: 1.8e-6 } },
+  unit_expansion: { 'mm/m': { label: 'mm/m', factor: 1 }, 'inch/hft': { label: 'in/100 ft', factor: INCH / 30.48 } },
   angle: { deg: { label: '°', factor: 1 } },
 } satisfies Record<string, Record<string, Scale>>;
 

@@ -1,0 +1,47 @@
+---
+// Formulas of mechanical/M-5101, the shear modulus of spring wire and the correction factor by spring index.
+import { tables, fixed } from '../../lib/calculator-data';
+---
+<div class="scroll after" tabindex="0" role="region" aria-label="Compression spring formulas">
+  <table class="t">
+    <thead><tr><th scope="col">What</th><th scope="col">Formula</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Spring rate</th><td>R = G·d⁴/(8·D³·n)</td></tr>
+      <tr><th scope="row">Force and deflection</th><td>F = R·s</td></tr>
+      <tr><th scope="row">Shear stress in the wire</th><td>τ = 8·D·F/(π·d³)</td></tr>
+      <tr><th scope="row">Highest stress, at the inside of the coil</th><td>τ<sub>k</sub> = k·τ, with k = (4·w − 1)/(4·w − 4) + 0.615/w</td></tr>
+      <tr><th scope="row">Spring index</th><td>w = D/d</td></tr>
+      <tr><th scope="row">Stored energy</th><td>W = F·s/2</td></tr>
+    </tbody>
+  </table>
+</div>
+<p class="measure after">d is the wire diameter, D the mean coil diameter (outside diameter minus d), n the number of active coils and G the shear modulus of the wire. In US units the same formulas hold with inches, pounds and psi.</p>
+<h3 class="h-mini">What changes the spring rate most</h3>
+<ul class="list">
+  <li>Wire diameter: the rate grows with its fourth power. 10 % thicker wire gives a spring 46 % stiffer.</li>
+  <li>Coil diameter: the rate falls with its third power. A 10 % larger coil gives a spring 25 % softer.</li>
+  <li>Active coils: half the coils give twice the rate. Cutting a spring shorter makes it stiffer.</li>
+</ul>
+<h3 class="h-mini">Shear modulus of spring steel wire</h3>
+<div class="scroll after">
+  <table class="t">
+    <thead><tr><th scope="col">Wire</th><th scope="col">G, MPa</th><th scope="col">G, 10⁶ psi</th></tr></thead>
+    <tbody>{([['Cold drawn', 81500], ['Oil hardened and tempered', 79500], ['Hot rolled', 78500]] as const).map(([wire, g]) => <tr><th scope="row">{wire}</th><td>{g.toLocaleString('en-US')}</td><td>{fixed(g / 6894.757, 1)}</td></tr>)}</tbody>
+  </table>
+</div>
+<p class="measure after">Values of IS 7906-1. Stainless steel and copper alloy wire is softer: use the value of the wire maker.</p>
+<h3 class="h-mini">Stress correction factor by spring index</h3>
+<div class="scroll after" tabindex="0" role="region" aria-label="Stress correction factor by spring index">
+  <table class="t num">
+    <thead><tr><th scope="col">D/d</th>{tables.spring_factors.map((r) => <th scope="col">{r.index}</th>)}</tr></thead>
+    <tbody><tr><th scope="row">k</th>{tables.spring_factors.map((r) => <td>{fixed(r.correction_factor, 2)}</td>)}</tr></tbody>
+  </table>
+</div>
+<h3 class="h-mini">Common mistakes</h3>
+<ul class="list">
+  <li>Entering the outside diameter as the coil diameter. The formulas use the mean diameter.</li>
+  <li>Counting the coils at the ends. A coil that lies flat on its neighbour does not move and is not active.</li>
+  <li>Loading the spring until the coils touch in normal use. Leave some travel in reserve.</li>
+  <li>Forgetting that a long, slender spring can bend out sideways. See <a href="/calculations/mechanical/m-5104-compression-spring-buckling/">buckling of a compression spring</a>.</li>
+</ul>
+<p class="measure">To find the wire and the coils for a given force and travel, use <a href="/calculations/mechanical/m-5102-compression-spring-design/">compression spring design</a>. For the number of end coils and the solid length, see <a href="/calculations/mechanical/m-5103-spring-solid-length/">compression spring lengths</a>. For a load that changes many times, check the <a href="/calculations/mechanical/m-5105-spring-fatigue/">fatigue strength</a>.</p>
