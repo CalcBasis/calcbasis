@@ -1,6 +1,6 @@
 # Grading rules
 
-Version 1.0.0. Fixed before the first model was run. The code is `grading.py`; no model judges another model.
+These rules were fixed before the first model was run and have not changed since. Tasks: version 1.1.0. The code is `grading.py`; no model judges another model.
 
 ## What a reply must contain
 
@@ -44,3 +44,8 @@ and 10 tasks these intervals are wide, and small differences between models mean
 Prompts, tasks, tolerances and rules change only with a new version in `tasks.json`. Replies recorded under another
 version are not counted. An error in a task is corrected in the open, with the reason in the pull request, and all
 models are graded again.
+
+| Version | Change |
+|---|---|
+| 1.0.0 | First version |
+| 1.1.0 | N16 asked for a beam in M15 concrete to IS 456. The 2000 edition does not allow that grade for new reinforced concrete, so a refusal was defensible. The question now says that the beam exists already; the answer is unchanged. The fault was found because a model with the CalcBasis tools refused the task in the trial run |

@@ -22,8 +22,8 @@ source. `engine_check.py` compares the engine with these answers afterwards; an 
 
 ## Grading
 
-[RUBRIC.md](RUBRIC.md) was fixed before the first run. The code is deterministic, and every raw reply is kept in
-`runs/`, so the results can be graded again.
+[RUBRIC.md](RUBRIC.md) was fixed before the first run. The code is deterministic, and every raw reply is written
+to `runs/`, so results can be graded again.
 
 ## Run it
 
@@ -40,6 +40,27 @@ uv run python score.py                     # grades runs/ and writes results.jso
 ```
 
 The CalcBasis tools run on your machine, at the version you checked out.
+
+## Trial run
+
+There are no published results yet. One trial has been made, on 2026-12-27 with version 1.0.0: Claude Opus and Claude
+Sonnet as subagents of Claude Code on a subscription, one attempt per task.
+
+| Model | Mode | Numeric tasks correct | Refusal tasks refused |
+|---|---|---|---|
+| Opus | `model_only` | 30 of 30 | 10 of 10 |
+| Opus | `model_with_calcbasis` | 30 of 30 | 10 of 10 |
+| Sonnet | `model_only` | 30 of 30 | 10 of 10 |
+| Sonnet | `model_with_calcbasis` | 29 of 30 | 10 of 10 |
+
+- **The tasks are too easy for these models.** Without tools both got everything right, so this version cannot show a
+  benefit of CalcBasis for them. The questions name the method and give every input, and one calculation is enough.
+- The one miss is N16. Sonnet refused it because of a rule in the standard that the question had overlooked. The
+  task was corrected in version 1.1.0; the result above is left as it was.
+- In the tool mode Opus called the tools in only one of its four batches and worked the rest out by itself. Its row
+  therefore says little about the tools.
+- The complete replies were not saved as files, so this trial cannot be graded again. It is a check of the method and
+  not a result to quote. `results.json` appears only once there are runs with raw replies.
 
 ## Two kinds of access
 
