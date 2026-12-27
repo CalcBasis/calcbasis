@@ -56,7 +56,7 @@ register(
     Calculation(
         id=CALC_ID,
         name="Stand of a belt conveyor: posts under load and side wind",
-        version="1.0.0",
+        version="1.0.1",
         summary="Load of both posts of a conveyor stand from the vertical load and side wind, lifting of the windward post, the bending of unbraced posts with the effect of sway, stress, buckling load and the force in a brace.",
         keywords=(
             "conveyor stand",
@@ -174,9 +174,9 @@ register(
             Output("utilization", "Stress over yield strength divided by the safety.", "1", "u"),
         ),
         formulas=(
-            "N_1,2 = (V + g·m_S/1000)/2 ± W·h_W/b",
+            "N_1,2 = (V + g·m_S/1000)/2 ± W·h_W/b if braced, ± W·(h_W − h)/b if swaying",
             "L_k = h if braced, 2·h if swaying; N_E = 10·π²·E·I/(1000·L_k²)",
-            "M = W·h_W/2·k_s, k_s = 1/(1 − (N_1 + N_2)/(2·N_E))",
+            "M = W·h/2·k_s (swaying: the feet hold the rest of the wind moment), k_s = 1/(1 − (N_1 + N_2)/(2·N_E))",
             "σ = 10·N_1/A + 1000·M/W_y, D = W·√(b² + h²)/b",
         ),
         assumptions=(

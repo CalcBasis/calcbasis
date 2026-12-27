@@ -2458,7 +2458,7 @@ CRANES = {
             r"\begin{aligned} R_2 &= \frac{Q}{4} + \frac{M \cos \theta}{2 a} - \frac{M \sin \theta}{2 b} \\ R_3 &= \frac{Q}{4} - \frac{M \cos \theta}{2 a} + \frac{M \sin \theta}{2 b} \end{aligned}",
             r"R_4 = \frac{Q}{4} - \frac{M \cos \theta}{2 a} - \frac{M \sin \theta}{2 b}",
             r"\begin{aligned} R_4 < 0: \quad R_4 &= 0, \quad R_2 = \frac{Q}{2} - \frac{M \sin \theta}{b} \\ R_3 &= \frac{Q}{2} - \frac{M \cos \theta}{a}, \quad R_1 = Q - R_2 - R_3 \end{aligned}",
-            r"R_{max} = \frac{Q}{4} + \frac{M}{2} \sqrt{\frac{1}{a^2} + \frac{1}{b^2}}, \quad \tan \theta_w = \frac{a}{b}",
+            r"R_{max} = \max\left( \frac{Q}{4} + \frac{r}{2},\, r \right), \quad r = M \sqrt{\frac{1}{a^2} + \frac{1}{b^2}}, \quad \tan \theta_w = \frac{a}{b}",
             r"F = \frac{\max R_i}{n}, \quad \nu = \frac{Q \min(a, b)}{2 M}",
             r"M_c = c \max R_i, \quad \sigma = \frac{M_c}{W}",
         ],

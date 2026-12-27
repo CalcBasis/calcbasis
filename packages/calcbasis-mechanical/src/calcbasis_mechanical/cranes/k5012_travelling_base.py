@@ -25,7 +25,13 @@ def _formula(v, ctx):
             raise CalcError("out_of_scope", f"{CALC_ID}: the crane falls over.", hint="Add ballast or widen the base.")
         corners = [total - second - third, second, third, 0.0]
         ctx.warn("corner_lifts", "One corner lifts off the rail. The crane stands on three corners.")
-    most = total / 4.0 + v["moment"] / 2.0 * math.hypot(1.0 / base, 1.0 / gauge)
+    reach = v["moment"] * math.hypot(1.0 / base, 1.0 / gauge)
+    most = max(total / 4.0 + reach / 2.0, reach)  # the second value once the corner behind the jib is free
+    turned = math.atan2(base, gauge)
+    if total / 2.0 < v["moment"] * max(math.sin(turned) / gauge, math.cos(turned) / base):
+        most = None
+    if v["moment"] > 0.0 and total * min(base, gauge) < 2.0 * v["moment"] * (1.0 - 1e-9):
+        ctx.warn("falls_when_turned", "The crane falls over when the jib turns to the narrow side of the base.")
     out = {
         "total_load": total,
         "corner_front": corners[0],
@@ -33,10 +39,11 @@ def _formula(v, ctx):
         "corner_other": corners[2],
         "corner_back": corners[3],
         "wheel_load": max(corners) / v["wheels"],
-        "worst_corner": most,
-        "worst_angle": math.degrees(math.atan2(base, gauge)),
+        "worst_angle": math.degrees(turned),
         "arm_moment": max(corners) * v["arm_length"],
     }
+    if most is not None:
+        out["worst_corner"] = most
     if v["moment"] > 0.0:
         out["safety"] = total * min(base, gauge) / (2.0 * v["moment"])
     if v["arm_modulus"] is not None:
@@ -48,7 +55,7 @@ register(
     Calculation(
         id=CALC_ID,
         name="Travelling base of a tower crane",
-        version="1.0.0",
+        version="1.0.1",
         summary="Corner and wheel loads of a tower crane that travels on rails, for any direction of the jib, also when one corner lifts, with the worst direction and the bending of the arms to the bogies.",
         keywords=(
             "rail mounted tower crane wheel load",
@@ -106,7 +113,12 @@ register(
             Output("corner_other", "Load on the other corner on the side of the jib.", "kN", "R_3"),
             Output("corner_back", "Load on the corner behind the jib.", "kN", "R_4"),
             Output("wheel_load", "Largest wheel load.", "kN", "F"),
-            Output("worst_corner", "Largest corner load of all directions while all corners stay down.", "kN", "R_max"),
+            Output(
+                "worst_corner",
+                "Largest corner load of all directions. Left out if the crane falls over in the direction of worst_angle.",
+                "kN",
+                "R_max",
+            ),
             Output("worst_angle", "Direction of the jib for this load.", "deg", "θ_w"),
             Output("safety", "Weight moment over the tower moment, at the narrow side.", "1", "ν"),
             Output("arm_moment", "Bending moment of the most loaded arm.", "kN*m", "M_c"),
@@ -118,7 +130,7 @@ register(
             "R_2 = Q/4 + M·cos θ/(2·a) − M·sin θ/(2·b), R_3 = Q/4 − M·cos θ/(2·a) + M·sin θ/(2·b)",
             "R_4 = Q/4 − M·cos θ/(2·a) − M·sin θ/(2·b)",
             "R_4 < 0: R_4 = 0, R_2 = Q/2 − M·sin θ/b, R_3 = Q/2 − M·cos θ/a, R_1 = Q − R_2 − R_3",
-            "R_max = Q/4 + (M/2)·√(1/a² + 1/b²), tan θ_w = a/b",
+            "R_max = max(Q/4 + r/2, r), r = M·√(1/a² + 1/b²), tan θ_w = a/b",
             "F = max(R_i)/n, ν = Q·min(a, b)/(2·M)",
             "M_c = max(R_i)·c, σ = M_c/W",
         ),

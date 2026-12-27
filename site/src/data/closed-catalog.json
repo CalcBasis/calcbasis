@@ -179337,7 +179337,7 @@
     {
       "id": "mechanical/K-5211",
       "name": "Tower crane climbing cage: rollers, crossbeam and steps",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "tier": "cloud",
       "availability": "hosted",
       "summary": "Roller forces of the climbing cage of a tower crane, and the strength of the crossbeam below the ram, the steps on the mast with their welds, and the cage legs.",
@@ -179886,8 +179886,8 @@
           "latex": "\\sigma_v = \\sqrt{\\left( \\frac{3 R u}{n_s a_w d^2} \\right)^2 + \\left( \\frac{R}{2 n_s a_w d} \\right)^2}, \\quad p = \\frac{R}{n_s t w_c}"
         },
         {
-          "text": "N_c = F/4 + M/(2·b_c), N_0 = F/4 − |M|/(2·b_c)",
-          "latex": "N_c = \\frac{F}{4} + \\frac{M}{2 b_c}, \\quad N_0 = \\frac{F}{4} - \\frac{|M|}{2 b_c}"
+          "text": "N_c = F/4 + |M|/(2·b_c), N_0 = F/4 − |M|/(2·b_c)",
+          "latex": "N_c = \\frac{F}{4} + \\frac{|M|}{2 b_c}, \\quad N_0 = \\frac{F}{4} - \\frac{|M|}{2 b_c}"
         }
       ],
       "assumptions": [
@@ -179918,14 +179918,14 @@
         "mechanical/K-2101"
       ],
       "available_versions": [
-        "1.0.0"
+        "1.0.1"
       ],
       "verification": {
-        "cases": 7,
+        "cases": 8,
         "by_kind": {
           "boundary": 1,
           "cross_check": 3,
-          "hand_calculation": 1,
+          "hand_calculation": 2,
           "reject": 2
         }
       },
@@ -179943,8 +179943,19 @@
       "group": "crane-towers",
       "slug": "k-5211-climbing-cage-strength",
       "guidance": "Use this before a tower crane climbs, or to check a repaired crossbeam or step. First bring the offset of the lifted parts close to the balance offset with K-5210. Then look at the step and its weld, because one step carries half of the crane top. It is part of the hosted service.",
-      "updated": "2026-12-25T04:40:51+00:00",
+      "updated": "2026-12-27T02:50:37+00:00",
       "changes": [
+        {
+          "version": "1.0.1",
+          "date": "2026-12-27",
+          "kind": "correction",
+          "summary": "leg_force counts the moment in both directions.",
+          "reason": "A moment towards the other side (M below 0) was left out of the largest force in a cage leg.",
+          "effect_on_results": "leg_force, leg_stress and use_leg, and utilization if the leg governs, only if M = G·e + M_0 + W·z_w is below 0: they were too low (450 kN, 2 m between the legs, M = -130 kN·m: 112.5 kN instead of 145 kN). With M of 0 or more nothing changes.",
+          "erratum": "E-0032",
+          "reported_by": "AI agent via report_issue (#702)",
+          "references": []
+        },
         {
           "version": "1.0.0",
           "date": "2026-12-25",
@@ -179953,7 +179964,7 @@
           "references": []
         }
       ],
-      "definition_fingerprint": "27b731081b98ae18",
+      "definition_fingerprint": "aa24b5901b78787f",
       "featured_case": "K-5211-H1",
       "featured_cases": [
         {

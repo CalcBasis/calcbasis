@@ -1386,6 +1386,15 @@ FLASH_LAND = Source(
 FLASH_RING = _own(
     "Flash as a ring around the part", "Section of the land and of the gutter times the circumference at each of them."
 )
+GATING_DESIGN = Source(
+    title="Gating system design",
+    publisher="Sanfoundry",
+    license_status="cite_only",
+    section="Pouring time, castings above 450 kg and up to 1000 kg",
+    url="https://www.sanfoundry.com/gating-system-design/",
+    note="Rule for intricate castings above 450 kg with the wall thickness under the root, and its factors. The lecture notes "
+    "leave the thickness out and print 1.4 for walls of 20 to 40 mm. With the thickness the rule joins that for lighter castings.",
+)
 POURING_TIME = Source(
     title="Lecture notes on casting: gating system design",
     publisher="Veer Surendra Sai University of Technology, Burla",

@@ -8536,7 +8536,7 @@ MACHINE = {
             r"\Phi(g) = \min \left\{ \frac{\mu_0 \Theta}{(g + g_i) (1 / A_i + 1 / A_a)}, B_s \min(A_i, A_a) \right\}",
             r"F(g) = \frac{\Phi^2}{2 \mu_0} \left( \frac{1}{A_i} + \frac{1}{A_a} \right), \quad F_c = F(g_c), \quad F_o = F(g_0)",
             r"T = \mu z (F_c - F_{sc}) r_m, \quad r_m = \frac{d_a^3 - d_i^3}{3 (d_a^2 - d_i^2)} \text{ for each ring}",
-            r"R = \frac{U}{I}, \quad L = \frac{N \Phi(g_0)}{I}, \quad \tau = \frac{L}{R}, \quad P = U I",
+            r"R = \frac{U}{I}, \quad L = \frac{N \Phi_0}{I}, \quad \tau = \frac{L}{R}, \quad P = U I",
             r"t_1 = -\tau \ln \left[ 1 - \sqrt{F_s / F_o'} \right], \quad F_o' = F(g_0) \text{ without saturation}",
         ],
     },

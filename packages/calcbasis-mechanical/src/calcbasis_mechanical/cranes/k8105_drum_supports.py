@@ -32,12 +32,9 @@ def _formula(v, ctx):
     left, right = max(e[0] for e in ends) * pull, max(e[1] for e in ends) * pull
     worst = max(left, right)
     down, level = worst * math.cos(lean) + weight / 2.0, worst * math.sin(lean)
-    if twin:
-        bend = pull * max(min(first, span - first), min(last, span - last))
-    else:
-        low, high = min(first, last), max(first, last)
-        middle = min(max(span / 2.0, low), high)
-        bend = pull * middle * (span - middle) / span
+    low, high = min(first, last), max(first, last)
+    middle = min(max(span / 2.0, low), high)  # the place between both ends that bends the drum most
+    bend = pull * (min(middle, span - middle) if twin else middle * (span - middle) / span)
     result = {
         "left_rope_force": left,
         "right_rope_force": right,
@@ -62,7 +59,7 @@ register(
     Calculation(
         id=CALC_ID,
         name="Rope drum supports: loads as the rope moves along the drum",
-        version="1.0.0",
+        version="1.0.1",
         summary="Largest load on the two supports of a rope drum with one or two ropes while the rope runs from one end to the other, with drum moment, torque and the stress at the foot of the support.",
         keywords=(
             "rope drum bearing support reaction",

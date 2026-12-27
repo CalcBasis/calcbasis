@@ -442,6 +442,7 @@ MANUFACTURING = {
             r"t = \frac{L_f}{40} \left(1.236 + \frac{T}{16.65}\right) \sqrt[3]{W}",
             r"t = (2.4335 - 0.3953 \log_{10} W) \sqrt{W}",
             r"t = k \sqrt{W} \quad \text{or} \quad t = k \sqrt[3]{W}",
+            r"t = k \sqrt[3]{W T} \quad \text{(intricate, above 450 kg)}",
             r"A_c = \frac{W}{\rho t C \sqrt{2 g H}}",
         ],
     },
