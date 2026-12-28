@@ -39,10 +39,14 @@ jobs:
         run: uv run python -m calcbasis.catalog --pack calcbasis_mechanical --cases validation --check
       - name: Worked examples run and docs/examples.md is up to date
         run: uv run python examples/run_examples.py --check
-      - name: Packages build
+      - name: Packages build, contain what they should and work when installed (as in release.yml)
         run: |
-          uv build --package calcbasis
-          uv build --package calcbasis-mechanical
+          uv build --package calcbasis --out-dir dist
+          uv build --package calcbasis-mechanical --out-dir dist
+          python3 scripts/check_packages.py dist
+          uv venv /tmp/clean
+          uv pip install --python /tmp/clean "$(ls dist/calcbasis-*.whl)[mcp,validation]" dist/calcbasis_mechanical-*.whl
+          /tmp/clean/bin/python scripts/package_smoke.py
 
   open-core-guard:
     name: No closed-source code in the public repository

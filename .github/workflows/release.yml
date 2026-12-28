@@ -1,0 +1,118 @@
+name: Release
+
+# Publishes calcbasis and calcbasis-mechanical to PyPI. Only started by hand, never by a push; see docs/release.md.
+# Without "publish" it stops after building and testing the packages.
+#
+# There is no PyPI token: PyPI trusts this file in this repository, in the environment "pypi" (Trusted Publishing).
+# Renaming the file or the environment breaks that until the publisher is changed on PyPI too.
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: Version to release, as in the pyproject.toml files (for example 0.1.0)
+        type: string
+        required: true
+      publish:
+        description: Publish to PyPI. This cannot be undone.
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+jobs:
+  build:
+    name: Build and test the packages
+    runs-on: ubuntu-latest
+    env:
+      VERSION: ${{ inputs.version }}
+    steps:
+      - name: Releases come from main
+        if: inputs.publish && github.ref != 'refs/heads/main'
+        run: |
+          echo "::error::Start the workflow on main to publish."
+          exit 1
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with:
+          python-version: "3.13"
+      - name: Build
+        run: |
+          uv build --package calcbasis --out-dir dist
+          uv build --package calcbasis-mechanical --out-dir dist
+      - name: Check the contents
+        run: |
+          python3 scripts/check_packages.py dist --version "$VERSION"
+          uvx twine check --strict dist/*.whl dist/*.tar.gz
+      - name: Install the packages in a clean environment and use them
+        run: |
+          uv venv /tmp/clean
+          uv pip install --python /tmp/clean "$(ls dist/calcbasis-*.whl)[mcp,validation]" dist/calcbasis_mechanical-*.whl
+          /tmp/clean/bin/python scripts/package_smoke.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: core
+          path: dist/calcbasis-*
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        with:
+          name: mechanical
+          path: dist/calcbasis_mechanical-*
+          if-no-files-found: error
+
+  # The pack needs the engine in the same version, so the engine goes first.
+  publish-core:
+    name: Publish calcbasis
+    if: inputs.publish
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: pypi
+      url: https://pypi.org/project/calcbasis/
+    permissions:
+      id-token: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: core
+          path: dist
+      - uses: pypa/gh-action-pypi-publish@7245906fb61fa33a13554f9d5fb856fe61758086 # v1.14.3
+
+  publish-mechanical:
+    name: Publish calcbasis-mechanical
+    needs: publish-core
+    runs-on: ubuntu-latest
+    environment:
+      name: pypi
+      url: https://pypi.org/project/calcbasis-mechanical/
+    permissions:
+      id-token: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: mechanical
+          path: dist
+      - uses: pypa/gh-action-pypi-publish@7245906fb61fa33a13554f9d5fb856fe61758086 # v1.14.3
+
+  github-release:
+    name: Tag the commit and create the GitHub release
+    needs: publish-mechanical
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      VERSION: ${{ inputs.version }}
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          path: dist
+          merge-multiple: true
+      - run: |
+          gh release create "v$VERSION" dist/* --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" \
+            --title "CalcBasis $VERSION" \
+            --notes "Install with \`pip install \"calcbasis[mcp]==$VERSION\" calcbasis-mechanical==$VERSION\`. Changes to calculations: [CHANGELOG.md](https://github.com/$GITHUB_REPOSITORY/blob/v$VERSION/CHANGELOG.md), corrected errors: [ERRATA.md](https://github.com/$GITHUB_REPOSITORY/blob/v$VERSION/ERRATA.md)."

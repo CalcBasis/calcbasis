@@ -156,12 +156,24 @@ class Registry:
         if not isinstance(calc_id, str) or calc_id in self._calcs:
             return calc_id
         wanted = calc_id.strip().lower()
-        found = [known for known in self._calcs if wanted in (known.lower(), known.lower().split("/", 1)[-1])]
+        hosted = [entry.id for entry in self._planned.values() if entry.availability == "hosted"]
+        found = [
+            known for known in (*self._calcs, *hosted) if wanted in (known.lower(), known.lower().split("/", 1)[-1])
+        ]
         return found[0] if len(found) == 1 else calc_id
 
     def get(self, calc_id: str, version: str | None = None) -> Calculation:
         calc_id = self.full_id(calc_id)
         versions = self._calcs.get(calc_id)
+        entry = self._planned.get(calc_id)
+        if not versions and entry is not None and entry.availability == "hosted":
+            raise CalcError(
+                errors.HOSTED_ONLY,
+                f"{calc_id} ({entry.name}) runs on the hosted CalcBasis service only. It is closed-source and "
+                "not part of this installation.",
+                hint="Connect to the hosted MCP server at https://mcp.calcbasis.com/mcp to describe or run it, or "
+                "call search_calculations for a calculation with availability 'available'.",
+            )
         # Planned entries are catalog-only: to callers they do not exist until they can be run.
         if not versions:
             matches = self.search(calc_id, limit=3)
