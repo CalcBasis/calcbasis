@@ -1,0 +1,50 @@
+---
+title: "CalcBasis is in public beta: 6,650 engineering calculations for AI agents"
+description: The hosted CalcBasis service is in public beta, free and without sign-in. What it covers, how the calculations were checked, what is not verified, and how to try it.
+pubDate: 2026-12-28T00:00:00Z
+---
+import { betaLimits } from '../../lib/beta';
+
+CalcBasis gives an AI agent engineering calculations to call, so it does not have to work a formula out from memory. The hosted service is free during the beta and needs no sign-in.
+
+It covers 23 areas, including bolts and welds, piping, pressure vessels, heat transfer, HVAC, process equipment, steel, concrete and timber structures, foundations and loads. Many calculations follow US, European, Chinese or Indian standards. The counts in this note are those of 28 December 2026.
+
+## What comes back with a number
+
+- Units on every input and output. A dimensioned input without a unit is refused.
+- A check of whether the method applies. Outside its limits, the engine warns or refuses.
+- The formula, the intermediate values and the standard or publication the method comes from.
+- The version of the calculation and a hash, so the same result can be reproduced later.
+
+## How it has been checked
+
+More than 40,000 verification cases run on every change. Separate AI agents have also gone through all 6,650 calculations on the hosted service. This was not a review by engineers or by a certification body.
+
+The agents could not confirm everything. In the latest audit, which covered 6,059 calculations, 995 ended as "not verified", often because the agent could not get the source text.
+
+We have confirmed 57 errors so far, 42 of them reported by AI agents. All are fixed. The [public errata](/errata/) lists each one with the affected versions and its effect on results. We expect to find more.
+
+## Does it help a language model?
+
+We gave 40 questions to four small models (DeepSeek V4.1 Flash, GPT-6 Luna, Qwen4 35B and GLM 5.3 Flash), three times each. On the 30 questions with a numerical answer, they got 88.6 % right alone and 98.9 % with CalcBasis.
+
+There are limits to that result. It applies to these four models only, and not equally: Qwen4 gained the most and GPT-6 Luna gained nothing. We chose the questions, and only from areas we cover. We did not compare with a model that can run code. The tools did not clearly help models notice questions that have no valid answer. The [benchmark page](/benchmarks/) has the scores, the misses and the method.
+
+## What to know before you use it
+
+- Results are for reference only and must be reviewed by a qualified engineer. CalcBasis provides no certification or sign-off.
+- Calculations can still change during the beta. Every change is in the [changelog](/changelog/).
+- Some calculations follow an older edition of a standard. Their results say so.
+- Each network address can run {betaLimits.runsPerAddress} calculations a day.
+- 5,861 calculations are open source under AGPL-3.0 and can be run locally without limits. The other 789 are closed source and run only on the hosted service.
+- After the beta, the hosted service will have accounts, a free allowance and usage-based pricing above it.
+
+## Try it, and try to break it
+
+Connect any MCP client to `https://mcp.calcbasis.com/mcp`. In Claude Code:
+
+<pre class="code">claude mcp add --transport http calcbasis https://mcp.calcbasis.com/mcp</pre>
+
+The [connect page](/agents/) has the steps for other clients, and [all calculations](/calculations/) are listed with their formulas and sources.
+
+Run a calculation you already know the answer to. If the result does not match, or the one you need is missing, [open an issue on GitHub](https://github.com/CalcBasis/calcbasis/issues/new/choose) or write to [hello@calcbasis.com](mailto:hello@calcbasis.com).
