@@ -14,6 +14,7 @@ engineering. Every result carries units, a validity check, the formulas, the cit
 
 [![MCP Checkup](https://mcpcheckup.com/badge/calcbasis/mcp.svg)](https://mcpcheckup.com/check/calcbasis/mcp)
 [![Glama](https://glama.ai/mcp/servers/CalcBasis/calcbasis/badge)](https://glama.ai/mcp/servers/CalcBasis/calcbasis)
+[![Listed on mcpservers.org](https://mcpservers.org/badge.svg)](https://mcpservers.org/servers/calcbasis/calcbasis)
 [![License: AGPL v3](https://img.shields.io/badge/license-AGPL--3.0-blue.svg)](LICENSE)
 [![Public beta](https://img.shields.io/badge/hosted%20MCP-free%20public%20beta-2ea44f.svg)](docs/quickstart.md)
 
