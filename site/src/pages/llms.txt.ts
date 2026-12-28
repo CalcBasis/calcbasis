@@ -34,7 +34,7 @@ It covers mechanical, process, building and structural engineering: bolts, welds
 
 Results are for reference only and must be reviewed by a qualified engineer.
 
-The core engine is licensed under AGPL-3.0. Self-hosting is free. ${MCP_LIVE ? 'After the beta the hosted service will have accounts and usage-based pricing.' : 'A hosted cloud service with usage-based billing is planned.'} The \`calcbasis\` and \`calcbasis-mechanical\` packages on PyPI and npm are name placeholders for now.
+The core engine is licensed under AGPL-3.0. Self-hosting is free. ${MCP_LIVE ? 'After the beta the hosted service will have accounts and usage-based pricing.' : 'A hosted cloud service with usage-based billing is planned.'} The engine and the open calculations are on PyPI (beta): \`pip install "calcbasis[mcp]" calcbasis-mechanical\` gives the local MCP server \`calcbasis-mcp\`, without the closed-source calculations. There is no npm package; the one with this name is a placeholder.
 
 ${connect}## Links
 

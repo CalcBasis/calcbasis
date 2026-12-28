@@ -162,8 +162,8 @@ export default {
     ],
   },
   cta: {
-    title: 'No release yet.',
-    text: 'The packages on PyPI and npm are name placeholders. The engine runs from source today. Star or watch the repository to see the first release.',
+    title: 'The hosted service is not open yet.',
+    text: 'The engine and the open calculations are on PyPI, in beta. Star or watch the repository to follow the releases.',
     button: 'Watch on GitHub',
     live: {
       title: 'The public beta is open.',
