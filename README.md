@@ -82,7 +82,7 @@ Every calculation
 
 ## At a glance
 
-Numbers from the catalog on 2026-12-27. New groups are added as they pass their verification cases, so the
+Numbers from the catalog on 2026-12-28. New groups are added as they pass their verification cases, so the
 [catalog](CATALOG.md) is always the current count.
 
 | | |
@@ -1202,7 +1202,41 @@ calculation, without addresses. Details: [docs/operations.md](docs/operations.md
 
 ## Run it locally
 
-Requires Python 3.11+ and [uv](https://docs.astral.sh/uv/).
+Requires Python 3.11+. The engine and the open calculations are on PyPI, in beta:
+[`calcbasis`](https://pypi.org/project/calcbasis/) and
+[`calcbasis-mechanical`](https://pypi.org/project/calcbasis-mechanical/).
+
+```bash
+pip install "calcbasis[mcp]" calcbasis-mechanical
+```
+
+<a id="run-it-locally-stdio"></a>
+
+### Local MCP server (stdio)
+
+The same six tools are available as a local MCP server over stdio. Nothing leaves your machine: no network
+access, no account, no metering. Locally, `report_issue` only returns a link to a pre-filled issue.
+
+With [uv](https://docs.astral.sh/uv/) this configuration is enough, without installing anything first:
+
+```json
+{
+  "mcpServers": {
+    "calcbasis": {
+      "command": "uvx",
+      "args": ["--from", "calcbasis[mcp]", "--with", "calcbasis-mechanical", "calcbasis-mcp"]
+    }
+  }
+}
+```
+
+After `pip install`, the command is `calcbasis-mcp` without arguments. The first start takes longer than later ones.
+
+The local server runs the 5,861 open calculations. The closed-source ones are only in the hosted service.
+
+### From source
+
+Requires [uv](https://docs.astral.sh/uv/).
 
 ```bash
 git clone https://github.com/CalcBasis/calcbasis.git
@@ -1213,27 +1247,9 @@ uv run pytest -n auto --dist worksteal                                         #
 uv run python -m calcbasis.validation validation --pack calcbasis_mechanical   # verification report
 ```
 
-### Local MCP server (stdio)
-
-The same six tools are available as a local MCP server over stdio. Nothing leaves your machine: no network
-access, no account, no metering. Locally, `report_issue` only returns a link to a pre-filled issue.
-
-```json
-{
-  "mcpServers": {
-    "calcbasis": {
-      "command": "uv",
-      "args": ["run", "--directory", "/path/to/calcbasis", "calcbasis-mcp"]
-    }
-  }
-}
-```
-
-The local server runs the 5,861 open calculations. The closed-source ones are only in the hosted service.
-
-The packages are not on PyPI in a usable version yet (the names are reserved). Once they are,
-`pip install "calcbasis[mcp]" calcbasis-mechanical` will provide the `calcbasis-mcp` command without a
-checkout.
+To use a checkout as the MCP server, set `command` to `uv` and `args` to
+`["run", "--directory", "/path/to/calcbasis", "calcbasis-mcp"]`. How releases are made:
+[docs/release.md](docs/release.md).
 
 ### Host your own
 
