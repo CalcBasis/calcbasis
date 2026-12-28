@@ -91,8 +91,10 @@ def test_engine_errors_are_flagged_as_tool_errors():
         "run_calculation", {"calculation_id": "mechanical/B-01", "inputs": {"nominal_diameter": 12}}
     )
     assert is_error and refused["error"]["code"] == "missing_unit" and "results" not in refused
-    is_error, planned = _call("run_calculation", {"calculation_id": "mechanical/B-09", "inputs": {}})
-    assert is_error and planned["error"]["code"] == "unknown_calculation"
+    for calc_id in ("mechanical/B-09", "b-09"):
+        is_error, hosted = _call("run_calculation", {"calculation_id": calc_id, "inputs": {}})
+        assert is_error and hosted["error"]["code"] == "hosted_only"
+        assert "https://mcp.calcbasis.com/mcp" in hosted["error"]["hint"]
     is_error, converted = _call("convert_units", {"value": 1, "from_unit": "N", "to_unit": "N*m"})
     assert is_error and converted["error"]["code"] == "wrong_dimension"
 

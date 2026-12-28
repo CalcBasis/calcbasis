@@ -236,14 +236,14 @@ if (!mock) {
 	if (process.env.WITH_CLOSED_PACK) {
 		// The closed-tier pack is deployed: the calculation exists and complains about the missing inputs.
 		check(
-			planned.isError && planned.data.error?.code !== "unknown_calculation",
+			planned.isError && !["unknown_calculation", "hosted_only"].includes(planned.data.error?.code),
 			"with the closed-tier pack deployed, mechanical/B-09 exists",
 			planned.data,
 		);
 	} else {
 		check(
-			planned.isError && planned.data.error?.code === "unknown_calculation",
-			"a planned (catalog-only) calculation is unknown to callers",
+			planned.isError && planned.data.error?.code === "hosted_only",
+			"a closed-source calculation is answered with where it runs",
 			planned.data,
 		);
 	}

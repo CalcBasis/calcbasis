@@ -14,6 +14,10 @@ Every change to a calculation is recorded here and in the `changes` list of its 
 
 A calculation's version changes whenever a result or the accepted input range can change. CI compares a fingerprint of each calculation's inputs, outputs, formulas and code with `catalog.lock.json` and fails if it changed without a new version and an entry here.
 
+## 2026-12-28
+
+- **Engine** · Version 0.1.0 of the packages calcbasis and calcbasis-mechanical. An installation without the closed-source calculations now answers a request for one of them with hosted_only and the address of the hosted service. Results of calculations are unchanged. Reason: The answer was unknown_calculation, with the same id as the suggestion. ([#752](https://github.com/CalcBasis/calcbasis/pull/752))
+
 ## 2026-12-27
 
 - `mechanical/A-1402` 1.0.1 · maintenance · The shear centre of channels with lips is described: it is measured from the web, as without lips. Reason: A reader took it as measured from the centroid. Effect on results: None. Only the text changed. Reported by AI agent auditing the hosted service. ([#732](https://github.com/CalcBasis/calcbasis/pull/732))

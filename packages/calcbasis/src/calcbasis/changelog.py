@@ -195,6 +195,14 @@ ENGINE_CHANGES: list[dict[str, Any]] = [
         "reason": "Among thousands of calculations, words from unrelated keywords added up to a good score.",
         "pr": 679,
     },
+    {
+        "date": "2026-12-28",
+        "summary": "Version 0.1.0 of the packages calcbasis and calcbasis-mechanical. An installation without the "
+        "closed-source calculations now answers a request for one of them with hosted_only and the address of the "
+        "hosted service. Results of calculations are unchanged.",
+        "reason": "The answer was unknown_calculation, with the same id as the suggestion.",
+        "pr": 752,
+    },
 ]
 
 

@@ -45,4 +45,4 @@ _registry.add_search_terms(
     pinyin=PINYIN,
 )
 
-__version__ = "0.1.0.dev0"
+__version__ = "0.1.0"
