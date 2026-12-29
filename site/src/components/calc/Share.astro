@@ -1,0 +1,20 @@
+---
+// Share row of a calculation page. X and LinkedIn are plain links, so nothing of theirs loads on the page and they
+// work without JavaScript. scripts/share.ts shows the two buttons where the browser supports them.
+interface Props { url: string; title: string }
+const { url, title } = Astro.props;
+// Encoded with %20 for spaces: the X app on phones can show a + as it is.
+const x = `https://x.com/intent/tweet?text=${encodeURIComponent(title)}&url=${encodeURIComponent(url)}`;
+const linkedin = `https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(url)}`;
+---
+<div class="share" role="group" aria-label="Share this calculation" data-url={url} data-title={title}>
+  <span class="share-label" aria-hidden="true">Share</span>
+  <button type="button" data-share="copy" hidden>Copy link</button>
+  <a href={x} target="_blank" rel="noopener nofollow" aria-label="Share on X (opens in a new tab)">X</a>
+  <a href={linkedin} target="_blank" rel="noopener nofollow" aria-label="Share on LinkedIn (opens in a new tab)">LinkedIn</a>
+  <button type="button" data-share="device" hidden>More…</button>
+  <span class="share-status sr-only" role="status"></span>
+</div>
+<script>
+  import '../../scripts/share';
+</script>

@@ -322,6 +322,20 @@ for (const f of readdirSync(notesDir).filter((n) => n.endsWith('.mdx'))) {
   }
 }
 
+// Share row: every calculation page has one, and it shares the page's own canonical address.
+for (const c of [...open, ...closed]) {
+  const file = `dist/calculations/${c.id.split('/')[0]}/${c.slug}/index.html`;
+  if (!existsSync(new URL(file, root))) continue;
+  const html = read(file);
+  const canonical = /<link rel="canonical" href="([^"]+)"/.exec(html)?.[1];
+  const shared = /<div class="share"[^>]* data-url="([^"]+)"/.exec(html)?.[1];
+  if (!shared) problems.push(`${c.id}: no share row`);
+  else {
+    if (canonical && shared !== canonical) problems.push(`${c.id}: shares ${shared}, not its canonical address`);
+    for (const to of ['https://x.com/intent/tweet?', 'https://www.linkedin.com/sharing/share-offsite/?']) if (!html.split(`href="${to}`)[1]?.split('"')[0].includes(`url=${encodeURIComponent(shared)}`)) problems.push(`${c.id}: the link to ${new URL(to).host} does not carry the address of the page`);
+  }
+}
+
 // Content-Security-Policy (public/_headers): whatever the policy would block on a page fails the build instead.
 {
   const policy = /^\s+Content-Security-Policy: (.+)$/m.exec(read('dist/_headers'))?.[1] ?? '';
