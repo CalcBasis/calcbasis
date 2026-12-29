@@ -12640,6 +12640,68 @@ EXTRA_KEYWORDS: dict[str, tuple[str, ...]] = {
     "mechanical/Y-9407": ("convert Ra to Rz", "Ra Rz 关系"),
 }
 
+
+# Searches from outside users that found the right calculation but no strong match (2026-12-28: a
+# historic timber house checked with Eurocodes, flanges and shafts). Added to the keywords above.
+_OUTSIDE_SEARCHES: dict[str, tuple[str, ...]] = {
+    "mechanical/J-7601": (
+        "mortise and tenon joint",
+        "tenon in a mortise",
+        "historic timber frame joint",
+        "timber framing joint",
+        "carpentry tenon strength",
+        "榫卯节点承载力",
+    ),
+    "mechanical/J-7207": ("timber dowel connection", "dowel connection in timber", "dowelled timber joint shear"),
+    "mechanical/J-5101": (
+        "strength class C24",
+        "C24 characteristic strength",
+        "C24 design strength",
+        "solid timber C24 kmod",
+        "GL24h design strength",
+        "EN 338 strength class",
+    ),
+    "mechanical/J-6410": (
+        "birdsmouth",
+        "bird's mouth notch",
+        "rafter notch at support",
+        "notched beam shear",
+        "timber notched beam shear stress",
+    ),
+    "mechanical/J-8107": ("rafter bending deflection", "timber rafter check"),
+    "mechanical/J-6403": (
+        "simply supported timber beam",
+        "timber purlin bending",
+        "purlin bending two directions",
+        "glulam purlin bending",
+    ),
+    "mechanical/J-6411": ("timber purlin deflection", "glulam beam deflection", "timber rafter deflection"),
+    "mechanical/J-8201": (
+        "timber diaphragm",
+        "wood panel diaphragm shear flow",
+        "roof diaphragm nails shear flow",
+        "EN 1995-1-1 9.2.3",
+    ),
+    "mechanical/C-2002": (
+        "spread footing eccentric load",
+        "footing bearing pressure with uplift",
+        "footing overturning moment bearing pressure",
+        "footing partly lifted off",
+    ),
+    "mechanical/L-5105": ("roof valley snow", "snow in a valley", "valley drift"),
+    "mechanical/L-5104": ("snow load on pitched roof", "duopitch roof snow"),
+    "mechanical/C-1405": (
+        "reinforced concrete beam bending EN 1992-1-1",
+        "moment resistance rectangular section",
+        "rectangular concrete beam moment resistance",
+    ),
+    "mechanical/R-2513": ("deflection of cracked reinforced concrete beam", "EN 1992-1-1 7.4.3"),
+    "mechanical/M-2101": ("shaft deflection simply supported", "shaft deflection between bearings"),
+    "mechanical/B-33": ("flange bolt load fatigue", "pressure vessel flange bolt load"),
+}
+for _id, _words in _OUTSIDE_SEARCHES.items():
+    EXTRA_KEYWORDS[_id] = (*EXTRA_KEYWORDS.get(_id, ()), *_words)
+
 # Sizes and designations in a query that say what it is about. Each is a regular expression on the
 # lower-cased query and the word that replaces it: "M16 拧多大扭矩" is searched as "bolt 拧多大扭矩".
 # Values with units ("200 Nm") are dropped by the search itself.

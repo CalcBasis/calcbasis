@@ -10,3 +10,11 @@ const s = t('en');
     <a class="btn btn-solid" href="/">{s.notFound.home}</a>
   </section>
 </Base>
+<script>
+  // An address copied out of a sentence often keeps the punctuation after it, such as /agents/). from
+  // "(see https://calcbasis.com/agents/)." Go to the address without it. A path that still does not
+  // exist ends in no punctuation, so this cannot loop.
+  import { strayEnd } from '../scripts/stray-end';
+  const cleaned = strayEnd(location.pathname);
+  if (cleaned) location.replace(cleaned + location.search + location.hash);
+</script>
