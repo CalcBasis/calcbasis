@@ -2,6 +2,7 @@
 import 'katex/dist/katex.min.css';
 import Base from '../../layouts/Base.astro';
 import Crumbs from './Crumbs.astro';
+import Share from './Share.astro';
 import ChangeRefs from './ChangeRefs.astro';
 import { notes, noteUrl, longDate } from '../../lib/notes';
 import { comparisons, compareUrl } from '../../lib/compare';
@@ -224,6 +225,8 @@ const graph = [
   )}
   <p class="calc-lead" set:html={linkIds(SEO[calc.id]?.lead ?? calc.summary, domain)} />
   {!open && <p class="closed-note">The method, formulas, limits and sources of this calculation are public and listed here. Its code is closed source, and it runs only on the hosted CalcBasis service.</p>}
+
+  <Share url={url} title={SEO[calc.id]?.heading ?? calc.name} />
 
   {calculator && <Calculator calc={calc} calculator={calculator} />}
 
