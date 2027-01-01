@@ -16,7 +16,7 @@ A calculation's version changes whenever a result or the accepted input range ca
 
 ## 2027-01-01
 
-- **Engine** · The nominal diameter of a bolt, screw or other metric thread can be given as a thread size: "M12" means 12 mm, and "M12x1.5" also gives the pitch where the calculation takes one. Such inputs show also_accepts in describe_calculation. A pitch that the calculation would ignore or that contradicts the pitch input is refused. Results are unchanged, and so is the result_hash: M12 and 12 mm are the same input. Reason: Callers of the hosted service wrote M12 for a bolt diameter and were refused.
+- **Engine** · The nominal diameter of a bolt, screw or other metric thread can be given as a thread size: "M12" means 12 mm, and "M12x1.5" also gives the pitch where the calculation takes one. Such inputs show also_accepts in describe_calculation. A pitch that the calculation would ignore or that contradicts the pitch input is refused. Results are unchanged, and so is the result_hash: M12 and 12 mm are the same input. Reason: Callers of the hosted service wrote M12 for a bolt diameter and were refused. ([#758](https://github.com/CalcBasis/calcbasis/pull/758))
 
 ## 2026-12-28
 

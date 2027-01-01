@@ -210,6 +210,7 @@ ENGINE_CHANGES: list[dict[str, Any]] = [
         "also_accepts in describe_calculation. A pitch that the calculation would ignore or that contradicts the "
         "pitch input is refused. Results are unchanged, and so is the result_hash: M12 and 12 mm are the same input.",
         "reason": "Callers of the hosted service wrote M12 for a bolt diameter and were refused.",
+        "pr": 758,
     },
 ]
 
