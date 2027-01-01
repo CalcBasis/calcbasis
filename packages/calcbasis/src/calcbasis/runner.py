@@ -6,6 +6,8 @@ import difflib
 import hashlib
 import json
 import math
+import re
+import unicodedata
 from collections.abc import Mapping
 from typing import Any
 
@@ -153,24 +155,45 @@ def _combined(calc: Calculation, problems: list[CalcError]) -> CalcError:
     )
 
 
+_BETWEEN_DIGITS = re.compile(r"(?<=\d) (?=\d)")
+
+
+def _plain_choice(text: str) -> str:
+    """A choice without what people write differently: capitals, full-width signs, brackets, spaces and hyphens.
+
+    "20(GB/T9948)" and "20 GB/T 9948" are the choice "20 (GB/T 9948)". A separator between two digits stays, as a
+    space, and so does a leading minus sign: "1-2" is not "12" and "-5" is not "5".
+    """
+    text = unicodedata.normalize("NFKC", text).casefold().strip().replace("×", "x")
+    sign = "-" if text.startswith("-") else ""
+    text = " ".join(re.sub(r"[()\[\]_\-]", " ", text).split())
+    return sign + _BETWEEN_DIGITS.sub("\0", text).replace(" ", "").replace("\0", " ")
+
+
 def _close_choices(raw: str, choices: tuple[str, ...], limit: int = 20) -> list[str]:
-    """Choices that contain the text, or all its words, then similar ones."""
+    """Choices that contain the text or all its words, then those the text starts with, then similar ones."""
     text = raw.strip()
     if not text:
         return []
-    words = text.split()
-    inside = sorted((c for c in choices if all(w in c for w in words)), key=lambda c: (len(c), c))
-    similar = [c for c in difflib.get_close_matches(text, choices, n=8, cutoff=0.5) if c not in inside]
-    return (inside + similar)[:limit]
+    words = text.casefold().split()
+    found = sorted((c for c in choices if all(w in c.casefold() for w in words)), key=lambda c: (len(c), c))
+    plain = _plain_choice(text)  # "Q345R (normalised)" starts with the choice "Q345R"
+    longer = [c for c in choices if len(c) >= 3 and plain.startswith(_plain_choice(c))]
+    found += sorted((c for c in longer if c not in found), key=lambda c: (-len(c), c))
+    similar = difflib.get_close_matches(text, choices, n=8, cutoff=0.5)
+    return [*found, *(c for c in similar if c not in found)][:limit]
 
 
 def _same_choice(raw: Any, choices: tuple[str, ...]) -> Any:
-    """The choice that ``raw`` is but for capitals and outer spaces, if there is exactly one; else ``raw``."""
+    """The choice that ``raw`` is but for capitals, spaces, brackets and hyphens, if exactly one fits; else ``raw``."""
     if not isinstance(raw, str) or raw in choices:
         return raw
-    wanted = raw.strip().casefold()
-    same = [choice for choice in choices if choice.casefold() == wanted]
-    return same[0] if len(same) == 1 else raw
+    for form in (lambda text: text.strip().casefold(), _plain_choice):
+        wanted = form(raw)
+        same = [choice for choice in choices if form(choice) == wanted] if wanted else []
+        if same:
+            return same[0] if len(same) == 1 else raw
+    return raw
 
 
 def _parse_one(calc: Calculation, param: Param, raw: Any, values: dict[str, Any], echo: dict[str, Any]) -> None:
