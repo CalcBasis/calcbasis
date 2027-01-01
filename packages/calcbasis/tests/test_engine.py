@@ -459,6 +459,25 @@ def test_a_choice_in_another_case_is_understood_if_only_one_fits():
     assert _same_choice(3, ("3",)) == 3
 
 
+def test_a_choice_with_other_spaces_or_brackets_is_understood():
+    from calcbasis.runner import _close_choices, _same_choice
+
+    grades = ("20", "Q345R", "20 (GB/T 9948)", "20 (GB/T 6479)", "S30408 (GB/T 14976)", "GB/SA516Gr485")
+    for given in ("20(GB/T9948)", "20 GB/T 9948", "20（GB/T 9948）", "20 (gb/t 9948)"):
+        assert _same_choice(given, grades) == "20 (GB/T 9948)"
+    assert _same_choice("GB/SA-516 Gr 485", grades) == "GB/SA516Gr485"
+    # What could mean another choice is not guessed.
+    assert _same_choice("Q345R (normalised)", grades) == "Q345R (normalised)"
+    assert _same_choice("12", ("1-2", "3-4")) == "12"
+    assert _same_choice("1_2", ("1-2", "3-4")) == "1-2"
+    assert _same_choice("5", ("-5", "-10")) == "5"
+    assert _same_choice("a b", ("a-b", "a_b")) == "a b"
+    assert _same_choice("", ("()", "a")) == ""
+    # The refusal names the grade without its addition first.
+    assert _close_choices("Q345R (normalised)", grades)[0] == "Q345R"
+    assert _close_choices("q345", grades)[0] == "Q345R"
+
+
 def test_long_choice_lists_are_shortened_and_suggest_close_names():
     cities = tuple(f"Town {i:03d}" for i in range(300)) + ("North Harbour", "South Harbour")
     calc = dataclasses.replace(

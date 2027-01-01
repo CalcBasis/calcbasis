@@ -203,6 +203,16 @@ ENGINE_CHANGES: list[dict[str, Any]] = [
         "reason": "The answer was unknown_calculation, with the same id as the suggestion.",
         "pr": 752,
     },
+    {
+        "date": "2027-01-01",
+        "summary": "A choice such as a steel grade is understood with other spaces, brackets, hyphens or full-width "
+        "signs if only one choice fits: 20(GB/T9948) and 20 GB/T 9948 are 20 (GB/T 9948). A refused choice that "
+        "starts with a listed one, such as Q345R (normalised), is answered with that one first. A search for the id "
+        "of a calculation counts as a strong match, and twelve calculations have more search words. Results of "
+        "calculations are unchanged.",
+        "reason": "Outside users had grades refused, and searches for a wall U-value or the hoop stress of a thin "
+        "cylinder put the wrong calculation first.",
+    },
 ]
 
 

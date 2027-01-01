@@ -12698,6 +12698,36 @@ _OUTSIDE_SEARCHES: dict[str, tuple[str, ...]] = {
     "mechanical/R-2513": ("deflection of cracked reinforced concrete beam", "EN 1992-1-1 7.4.3"),
     "mechanical/M-2101": ("shaft deflection simply supported", "shaft deflection between bearings"),
     "mechanical/B-33": ("flange bolt load fatigue", "pressure vessel flange bolt load"),
+    # 2026-12-26 to 2026-12-31: cranes, ventilation, walls, pressure parts and steel members.
+    "mechanical/M-1406": ("crane rail wheel contact", "crane wheel diameter on a rail", "wheel rail contact pressure"),
+    "mechanical/M-6401": ("wire rope hoist minimum breaking force", "hoist rope breaking force"),
+    "mechanical/M-6402": ("wire rope hoist drum diameter",),
+    "mechanical/H-7001": (
+        "thermal transmittance of a wall with layers",
+        "U-value of a wall with layers",
+        "U-value from layers and surface resistance",
+        "layered wall U-value",
+    ),
+    "mechanical/Q-1101": (
+        "fan shaft power and electrical input",
+        "fan electrical input power",
+        "pump electrical input",
+    ),
+    "mechanical/P-208": (
+        "hoop stress in a thin-walled cylinder",
+        "thin-walled cylinder under internal pressure",
+        "thin-walled pipe hoop stress",
+    ),
+    "mechanical/V-2001": ("hoop stress thin-walled pressure vessel", "thin-walled cylinder membrane stress"),
+    "mechanical/G-8208": ("crane girder patch loading", "crane runway beam web under a wheel load"),
+    "mechanical/P-802": (
+        "heat loss insulated pipe",
+        "insulated pipe in still air",
+        "insulated pipe natural convection",
+    ),
+    "mechanical/B-26": ("tension member yielding, rupture and block shear", "single angle tension member"),
+    "mechanical/N-6107": ("displacement ventilation temperature gradient",),
+    "mechanical/X-1201": ("vapor liquid equilibrium relative volatility", "VLE of a binary mixture"),
 }
 for _id, _words in _OUTSIDE_SEARCHES.items():
     EXTRA_KEYWORDS[_id] = (*EXTRA_KEYWORDS.get(_id, ()), *_words)

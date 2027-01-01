@@ -743,7 +743,8 @@ class SearchIndex:
             if counted:
                 coverage = min(1.0, matched / counted)
                 total *= 0.4 + 0.6 * coverage**2
-            if (not counted or matched >= counted) and not any(r.startswith(_WEAK_FIELDS) for r in reasons):
+            named = doc.id == exact  # the query is its id, of which the letter alone matches nothing
+            if named or ((not counted or matched >= counted) and not any(r.startswith(_WEAK_FIELDS) for r in reasons)):
                 strong += 1
             scored.append((total, doc, reasons))
         scored.sort(key=lambda item: (-round(item[0], 9), item[1].id))

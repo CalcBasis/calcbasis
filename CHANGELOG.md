@@ -14,6 +14,10 @@ Every change to a calculation is recorded here and in the `changes` list of its 
 
 A calculation's version changes whenever a result or the accepted input range can change. CI compares a fingerprint of each calculation's inputs, outputs, formulas and code with `catalog.lock.json` and fails if it changed without a new version and an entry here.
 
+## 2027-01-01
+
+- **Engine** · A choice such as a steel grade is understood with other spaces, brackets, hyphens or full-width signs if only one choice fits: 20(GB/T9948) and 20 GB/T 9948 are 20 (GB/T 9948). A refused choice that starts with a listed one, such as Q345R (normalised), is answered with that one first. A search for the id of a calculation counts as a strong match, and twelve calculations have more search words. Results of calculations are unchanged. Reason: Outside users had grades refused, and searches for a wall U-value or the hoop stress of a thin cylinder put the wrong calculation first.
+
 ## 2026-12-28
 
 - **Engine** · Version 0.1.0 of the packages calcbasis and calcbasis-mechanical. An installation without the closed-source calculations now answers a request for one of them with hosted_only and the address of the hosted service. Results of calculations are unchanged. Reason: The answer was unknown_calculation, with the same id as the suggestion. ([#752](https://github.com/CalcBasis/calcbasis/pull/752))

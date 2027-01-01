@@ -142,6 +142,13 @@ def test_strong_matches_leave_out_group_only_hits() -> None:
     assert 0 < found["strong_matches"] < found["total_matches"]
 
 
+def test_an_id_is_a_strong_match() -> None:
+    for query in ("V-5001", "mechanical/V-5001", "b-202"):
+        found = api.search_calculations(query, limit=1)
+        assert found["strong_matches"] >= 1
+        assert found["calculations"][0]["id"].lower().endswith(query.lower())
+
+
 def _found(query: str) -> list[str]:
     return [c["id"] for c in api.search_calculations(query)["calculations"]]
 
