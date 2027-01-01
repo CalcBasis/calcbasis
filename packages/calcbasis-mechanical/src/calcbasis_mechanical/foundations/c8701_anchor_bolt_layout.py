@@ -79,7 +79,7 @@ register(
             "GB 50040",
         ),
         inputs=(
-            positive("bolt_diameter", "Diameter of the bolt.", "mm", "d"),
+            positive("bolt_diameter", "Diameter of the bolt.", "mm", "d", metric_thread=True),
             Param(
                 "bolt_type",
                 "Type of the bolt in the standard.",

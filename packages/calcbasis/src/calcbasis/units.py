@@ -11,7 +11,7 @@ import math
 import re
 from typing import Any
 
-from . import errors
+from . import errors, threads
 from .errors import CalcError
 
 DIMENSIONLESS = "1"
@@ -182,7 +182,12 @@ def split_quantity(raw: Any, *, param: str | None = None, example_unit: str = "m
             raise CalcError(
                 errors.INVALID_VALUE,
                 f'Cannot read "{raw[:60]}" as a number followed by a unit' + (f' (input "{param}").' if param else "."),
-                hint=f'Write it as "12 {example_unit}" or {{"value": 12, "unit": "{example_unit}"}}.',
+                hint=(
+                    f'"{raw.strip()[:20]}" is a metric thread size, which this input does not take. Give its own value as '
+                    f'a number with a unit, for example {{"value": ..., "unit": "{example_unit}"}}.'
+                    if threads.looks_like_size(raw)
+                    else f'Write it as "12 {example_unit}" or {{"value": 12, "unit": "{example_unit}"}}.'
+                ),
                 details={"param": param} if param else None,
             )
         number = _check_number(float(match.group(1)), param=param)

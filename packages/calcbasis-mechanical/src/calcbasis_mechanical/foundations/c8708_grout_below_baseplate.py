@@ -138,7 +138,7 @@ register(
             ),
             positive("pocket_size", "Side or diameter of a pocket.", "mm", "a_p", False),
             positive("pocket_depth", "Depth of a pocket below the grout layer.", "mm", "h_p", False),
-            positive("bolt_diameter", "Diameter of the bolts in the pockets.", "mm", "d", False),
+            positive("bolt_diameter", "Diameter of the bolts in the pockets.", "mm", "d", False, metric_thread=True),
             Param(
                 "loss",
                 "Extra grout for waste, formwork and rough concrete.",

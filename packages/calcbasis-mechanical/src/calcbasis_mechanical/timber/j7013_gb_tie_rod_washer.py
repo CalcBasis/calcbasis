@@ -66,7 +66,15 @@ register(
                 default="1",
                 default_reason="one rod",
             ),
-            Param("diameter", "Diameter of the rod.", unit="mm", symbol="d", hard_min=0.0, hard_min_exclusive=True),
+            Param(
+                "diameter",
+                "Diameter of the rod.",
+                unit="mm",
+                symbol="d",
+                hard_min=0.0,
+                hard_min_exclusive=True,
+                metric_thread=True,
+            ),
             Param(
                 "thread_area",
                 "Stress area of one rod in the thread, for example 157 mm² for M16 and 245 mm² for M20.",

@@ -104,6 +104,7 @@ register(
                 "mm",
                 "d",
                 required=False,
+                metric_thread=True,
             ),
             positive(
                 "bearing_thickness",

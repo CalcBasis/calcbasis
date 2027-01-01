@@ -92,8 +92,8 @@ def _formula(v, ctx):
     }
 
 
-def _opt(name, text, unit, symbol):
-    return Param(name, text, unit=unit, symbol=symbol, required=False, **_POS)
+def _opt(name, text, unit, symbol, **extra):
+    return Param(name, text, unit=unit, symbol=symbol, required=False, **_POS, **extra)
 
 
 register(
@@ -139,7 +139,9 @@ register(
                 hard_max=50.0,
             ),
             _opt("hole_diameter", "Diameter of the holes.", "mm", "d_h"),
-            _opt("fastener_diameter", "Diameter of the bolt or screw, for a flat sheet.", "mm", "d"),
+            _opt(
+                "fastener_diameter", "Diameter of the bolt or screw, for a flat sheet.", "mm", "d", metric_thread=True
+            ),
             _opt("sheet_width", "Width of a flat sheet.", "mm", "W"),
             _opt("stagger", "Spacing along the force between two holes of a staggered path.", "mm", "s_1"),
             _opt("gauge", "Spacing across the force between those holes.", "mm", "g"),

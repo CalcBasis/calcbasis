@@ -209,7 +209,9 @@ register(
                 hard_max=40.0,
                 **_POS,
             ),
-            Param("shear_bolt_diameter", "Diameter of these bolts.", unit="mm", symbol="d_vb", **_POS),
+            Param(
+                "shear_bolt_diameter", "Diameter of these bolts.", unit="mm", symbol="d_vb", **_POS, metric_thread=True
+            ),
             Param("shear_bolt_hole", "Diameter of their holes in the stem.", unit="mm", symbol="d_vht", **_POS),
             Param("shear_bolt_gauge", "Distance of the two bolt lines.", unit="mm", symbol="g_vb", **_POS),
             Param("bolt_spacing", "Spacing along the beam.", unit="mm", symbol="s_vb", **_POS),
@@ -229,7 +231,14 @@ register(
                 hard_min=4.0,
                 hard_max=8.0,
             ),
-            Param("tension_bolt_diameter", "Diameter of these bolts.", unit="mm", symbol="d_tb", **_POS),
+            Param(
+                "tension_bolt_diameter",
+                "Diameter of these bolts.",
+                unit="mm",
+                symbol="d_tb",
+                **_POS,
+                metric_thread=True,
+            ),
             Param(
                 "tension_bolt_hole", "Diameter or width of their holes in the tee.", unit="mm", symbol="d_tht", **_POS
             ),

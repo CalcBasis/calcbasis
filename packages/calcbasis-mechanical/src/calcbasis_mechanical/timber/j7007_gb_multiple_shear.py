@@ -95,6 +95,7 @@ register(
                 hard_min=0.0,
                 hard_min_exclusive=True,
                 hard_max=25.0,
+                metric_thread=True,
             ),
             Param(
                 "yield_strength",

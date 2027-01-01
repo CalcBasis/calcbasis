@@ -100,7 +100,7 @@ register(
                 soft_max=10.0,
                 range_reason="IS 2974-1 asks for more than the mass of the machine",
             ),
-            positive("bolt_diameter", "Diameter of the anchor bolts.", "mm", "d", False),
+            positive("bolt_diameter", "Diameter of the anchor bolts.", "mm", "d", False, metric_thread=True),
             Param(
                 "bolt_type",
                 "Type of anchor bolt in GB 50040. Type III needs 20 diameters, types I and II need 25.",

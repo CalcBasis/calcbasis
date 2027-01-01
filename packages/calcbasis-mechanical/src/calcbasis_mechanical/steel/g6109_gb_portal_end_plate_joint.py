@@ -85,7 +85,7 @@ register(
                 symbol="N_t",
                 **_POS,
             ),
-            Param("bolt_diameter", "Diameter of the bolts.", unit="mm", symbol="d", **_POS),
+            Param("bolt_diameter", "Diameter of the bolts.", unit="mm", symbol="d", **_POS, metric_thread=True),
             Param("bolt_preload", "Design preload of one bolt.", unit="kN", symbol="P", **_POS),
             Param(
                 "web_distance", "Distance from the bolt centre to the face of the web.", unit="mm", symbol="e_w", **_POS

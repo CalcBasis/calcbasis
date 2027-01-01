@@ -86,7 +86,7 @@ register(
                 hard_min=0.0,
             ),
             Param("rods", "Number of rods.", unit="1", symbol="n", whole=True, hard_max=40, **_POS),
-            Param("rod_diameter", "Nominal diameter of a rod.", unit="mm", symbol="d", **_POS),
+            Param("rod_diameter", "Nominal diameter of a rod.", unit="mm", symbol="d", **_POS, metric_thread=True),
             Param("tensile_strength", "Tensile strength of the rods.", unit="MPa", symbol="F_ub", **_POS),
             Param(
                 "threads",

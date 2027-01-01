@@ -14,6 +14,10 @@ Every change to a calculation is recorded here and in the `changes` list of its 
 
 A calculation's version changes whenever a result or the accepted input range can change. CI compares a fingerprint of each calculation's inputs, outputs, formulas and code with `catalog.lock.json` and fails if it changed without a new version and an entry here.
 
+## 2027-01-01
+
+- **Engine** · The nominal diameter of a bolt, screw or other metric thread can be given as a thread size: "M12" means 12 mm, and "M12x1.5" also gives the pitch where the calculation takes one. Such inputs show also_accepts in describe_calculation. A pitch that the calculation would ignore or that contradicts the pitch input is refused. Results are unchanged, and so is the result_hash: M12 and 12 mm are the same input. Reason: Callers of the hosted service wrote M12 for a bolt diameter and were refused.
+
 ## 2026-12-28
 
 - **Engine** · Version 0.1.0 of the packages calcbasis and calcbasis-mechanical. An installation without the closed-source calculations now answers a request for one of them with hosted_only and the address of the hosted service. Results of calculations are unchanged. Reason: The answer was unknown_calculation, with the same id as the suggestion. ([#752](https://github.com/CalcBasis/calcbasis/pull/752))

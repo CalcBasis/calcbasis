@@ -129,6 +129,8 @@ register(
                 soft_min=10.0,
                 soft_max=110.0,
                 range_reason="flange bolting usually lies between 1/2 in and 4 in; check the unit.",
+                metric_thread=True,
+                thread_pitch_input="thread_pitch",
             ),
             Param(
                 "thread_pitch",

@@ -9,7 +9,7 @@ import math
 from collections.abc import Mapping
 from typing import Any
 
-from . import editions, errors, units
+from . import editions, errors, threads, units
 from ._version import DISCLAIMER, ENGINE_VERSION
 from .errors import CalcError
 from .model import MAX_LISTED_CHOICES, Calculation, Context, Param
@@ -45,6 +45,73 @@ def _related_taking(calc: Calculation, names: list[str], registry: Registry) -> 
     known = set(registry.ids())
     related = [registry.get(calc_id) for calc_id in calc.related if calc_id in known]
     return [other for other in related if set(names) <= {p.name for p in other.inputs}]
+
+
+def _read_thread_sizes(
+    calc: Calculation, raw_inputs: Mapping[str, Any], problems: list[CalcError]
+) -> tuple[dict[str, Any], dict[str, str]]:
+    """Turn thread sizes ("M12", "M12x1.5") into a diameter and a pitch.
+
+    Returns the inputs with the quantities in their place and, per input that came from one, the size as it was
+    written. An input whose thread size cannot be used is left out of the former and kept in the latter.
+    """
+    inputs = dict(raw_inputs)
+    written: dict[str, str] = {}
+    for param in calc.inputs:
+        if not param.metric_thread:
+            continue
+        try:
+            size = threads.find_size(inputs.get(param.name), param=param.name)
+            if size is None:
+                continue
+            diameter, pitch = threads.parse_size(size, param=param.name)
+            if pitch is not None:
+                _take_thread_pitch(calc, param, size, diameter, pitch, inputs, written)
+        except CalcError as problem:
+            problems.append(problem)
+            inputs.pop(param.name)
+            written[param.name] = ""
+            continue
+        inputs[param.name] = {"value": diameter, "unit": threads.UNIT}
+        written[param.name] = size
+    return inputs, written
+
+
+def _take_thread_pitch(
+    calc: Calculation,
+    param: Param,
+    size: str,
+    diameter: float,
+    pitch: float,
+    inputs: dict[str, Any],
+    written: dict[str, str],
+) -> None:
+    """Use the pitch of a thread size, or refuse it when the calculation would ignore it or has another one."""
+    target = param.thread_pitch_input
+    if target is None:
+        if pitch != threads.coarse_pitch(diameter):
+            raise CalcError(
+                errors.INVALID_VALUE,
+                f'Input "{param.name}": {calc.id} does not take a thread pitch, so "{size}" cannot be used as written.',
+                hint=f'Write "M{diameter:g}" if the diameter is all this needs. A method for coarse threads does '
+                "not hold for a fine one.",
+                details={"param": param.name},
+            )
+    elif inputs.get(target) is None:
+        inputs[target] = {"value": pitch, "unit": threads.UNIT}
+        written[target] = size
+    else:
+        try:
+            given, _ = units.to_canonical(inputs[target], threads.UNIT, param=target)
+        except CalcError:
+            return  # reported when that input is read
+        if not math.isclose(given, pitch, rel_tol=1e-4):
+            raise CalcError(
+                errors.INVALID_VALUE,
+                f'Input "{param.name}" = "{size}" has a pitch of {pitch:g} mm, but "{target}" is {given:g} mm.',
+                hint=f'Give the pitch once: "M{diameter:g}" with "{target}", or "{size}" alone.',
+                details={"param": param.name},
+            )
 
 
 def _parse_inputs(calc: Calculation, raw_inputs: Mapping[str, Any], ctx: Context, registry: Registry):
@@ -88,13 +155,21 @@ def _parse_inputs(calc: Calculation, raw_inputs: Mapping[str, Any], ctx: Context
     values: dict[str, Any] = {}
     echo: dict[str, Any] = {}
     missing: list[Param] = []
+    raw_inputs, thread_sizes = _read_thread_sizes(calc, raw_inputs, problems)
     for param in calc.inputs:
+        if thread_sizes.get(param.name) == "":
+            continue  # its thread size is already among the problems
         if param.name in raw_inputs and raw_inputs[param.name] is not None:
             raw = raw_inputs[param.name]
             try:
                 _parse_one(calc, param, raw, values, echo)
             except CalcError as problem:
+                if param.metric_thread and problem.code in (errors.MISSING_UNIT, errors.INVALID_VALUE):
+                    problem.hint = f'{problem.hint or ""} A metric thread size such as "M12" is accepted too.'.strip()
                 problems.append(problem)
+            else:
+                if param.name in thread_sizes:
+                    echo[param.name]["given"]["thread_size"] = thread_sizes[param.name]
         elif param.default is not None:
             values[param.name] = param.default
             echo[param.name] = {"value": param.default, "default": True}

@@ -102,7 +102,7 @@ register(
             ),
             Param("load_x", "Horizontal position of the force.", unit="mm", symbol="x_F"),
             Param("load_y", "Vertical position of the force.", unit="mm", symbol="y_F"),
-            positive("diameter", "Diameter of the fastener.", "mm", "d"),
+            positive("diameter", "Diameter of the fastener.", "mm", "d", metric_thread=True),
             positive(
                 "core_diameter", "Diameter in the shear plane, if the thread is there.", "mm", "d_e", required=False
             ),

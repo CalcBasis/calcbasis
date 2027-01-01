@@ -203,6 +203,14 @@ ENGINE_CHANGES: list[dict[str, Any]] = [
         "reason": "The answer was unknown_calculation, with the same id as the suggestion.",
         "pr": 752,
     },
+    {
+        "date": "2027-01-01",
+        "summary": 'The nominal diameter of a bolt, screw or other metric thread can be given as a thread size: "M12" '
+        'means 12 mm, and "M12x1.5" also gives the pitch where the calculation takes one. Such inputs show '
+        "also_accepts in describe_calculation. A pitch that the calculation would ignore or that contradicts the "
+        "pitch input is refused. Results are unchanged, and so is the result_hash: M12 and 12 mm are the same input.",
+        "reason": "Callers of the hosted service wrote M12 for a bolt diameter and were refused.",
+    },
 ]
 
 
@@ -301,12 +309,16 @@ def fingerprint(calc: Any) -> str:
     It covers the inputs (names, units, choices, defaults, limits), the outputs (names, units), the
     formulas as text, the applicability checks, and the functions and constants of the module that defines
     the formula. Descriptions and other wording are left out, so that rewording does not need a new
-    version. Helpers shared between calculations in other modules are not covered; the verification cases
+    version. So is also_accepts, another way to write the same value. Helpers shared between calculations in other modules are not covered; the verification cases
     guard those.
     """
 
     def strip(item: dict[str, Any]) -> dict[str, Any]:
-        out = {k: v for k, v in item.items() if k not in ("description", "default_reason", "range_reason", "hint")}
+        out = {
+            k: v
+            for k, v in item.items()
+            if k not in ("description", "default_reason", "range_reason", "hint", "also_accepts")
+        }
         if "row_fields" in out:
             out["row_fields"] = [strip(row) for row in out["row_fields"]]
         return out

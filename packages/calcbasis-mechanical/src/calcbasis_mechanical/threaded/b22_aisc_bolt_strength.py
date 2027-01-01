@@ -83,7 +83,15 @@ register(
             "螺栓抗拉",
         ),  # fmt: skip
         inputs=(
-            Param("bolt_diameter", "Nominal bolt diameter.", unit="mm", symbol="d", hard_min=3.0, hard_max=100.0),
+            Param(
+                "bolt_diameter",
+                "Nominal bolt diameter.",
+                unit="mm",
+                symbol="d",
+                hard_min=3.0,
+                hard_max=100.0,
+                metric_thread=True,
+            ),
             Param(
                 "bolt_tensile_strength",
                 "Specified minimum tensile strength of the bolt material.",

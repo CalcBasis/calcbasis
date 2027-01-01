@@ -122,6 +122,7 @@ register(
                 soft_min=12.0,
                 soft_max=36.0,
                 range_reason="Structural bolting normally uses M12 to M36.",
+                metric_thread=True,
             ),
             Param(
                 "stress_area",

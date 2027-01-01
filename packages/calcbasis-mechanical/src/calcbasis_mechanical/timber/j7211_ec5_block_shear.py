@@ -104,6 +104,7 @@ register(
                 required=False,
                 hard_min=0.0,
                 hard_min_exclusive=True,
+                metric_thread=True,
             ),
             Param(
                 "embedment",

@@ -78,7 +78,7 @@ register(
                 default="thread",
                 default_reason="On the safe side.",
             ),
-            positive("bolt_diameter", "Diameter of the bolt shank.", "mm", "d", required=False),
+            positive("bolt_diameter", "Diameter of the bolt shank.", "mm", "d", required=False, metric_thread=True),
             positive("stress_diameter", "Effective diameter of the bolt in the thread.", "mm", "d_e", required=False),
             positive("hole_diameter", "Diameter of the rivet hole.", "mm", "d_0", required=False),
             positive(

@@ -237,7 +237,14 @@ register(
             SEISMIC,
             positive("bolt_yield", "Characteristic yield strength of the bolt, 640 MPa for grade 8.8.", "MPa", "f_yk"),
             positive("bolt_area", "Stressed area of one bolt.", "mm**2", "A_s"),
-            positive("bolt_diameter", "Diameter of the bolt or rod. Needed for bonded anchors.", "mm", "d", False),
+            positive(
+                "bolt_diameter",
+                "Diameter of the bolt or rod. Needed for bonded anchors.",
+                "mm",
+                "d",
+                False,
+                metric_thread=True,
+            ),
             Param(
                 "dense_bars",
                 "Closely spaced bars around the anchor: less than 150 mm apart, or less than 100 mm for bars up to 10 mm. They weaken a shallow cone.",

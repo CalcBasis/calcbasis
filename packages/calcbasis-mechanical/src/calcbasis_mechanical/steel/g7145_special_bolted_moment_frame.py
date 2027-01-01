@@ -189,6 +189,7 @@ register(
                 default=25.4,
                 default_reason="The standard asks for bolts of 1 in.",
                 **_POS,
+                metric_thread=True,
             ),
             Param(
                 "bolt_tension",

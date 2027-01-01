@@ -84,6 +84,7 @@ register(
                 symbol="d",
                 hard_min=0.0,
                 hard_min_exclusive=True,
+                metric_thread=True,
             ),
             Param("property_class", "ISO 898-1 property class.", kind="choice", choices=CLASSES),
             Param(

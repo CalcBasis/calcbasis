@@ -109,6 +109,7 @@ register(
                 symbol="d",
                 hard_min=1.0,
                 hard_max=300.0,
+                metric_thread=True,
             ),
             Param(
                 "shear_planes",

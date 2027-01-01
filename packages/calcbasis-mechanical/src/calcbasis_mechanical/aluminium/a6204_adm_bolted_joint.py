@@ -84,7 +84,7 @@ register(
         ),
         inputs=(
             METHOD,
-            positive("diameter", "Nominal diameter of the bolts.", "mm", "D"),
+            positive("diameter", "Nominal diameter of the bolts.", "mm", "D", metric_thread=True),
             positive("bolts", "Number of bolts in the joint.", "1", "n", whole=True),
             positive(
                 "shear_planes",

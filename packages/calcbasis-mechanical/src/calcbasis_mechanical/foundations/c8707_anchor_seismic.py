@@ -153,7 +153,12 @@ register(
             ),
             positive("highest_tension", "Characteristic tension of the most loaded anchor.", "kN", "N_h", False),
             positive(
-                "bolt_diameter", "Diameter of the anchor rod, for the length that must stretch.", "mm", "d", False
+                "bolt_diameter",
+                "Diameter of the anchor rod, for the length that must stretch.",
+                "mm",
+                "d",
+                False,
+                metric_thread=True,
             ),
             positive(
                 "member_resistance",

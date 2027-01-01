@@ -72,7 +72,7 @@ register(
         inputs=(
             load("force", "Design force on the joint.", "kN", "F_Ed"),
             positive("bolts", "Number of bolts that share the force.", "1", "n", whole=True),
-            positive("diameter", "Bolt diameter.", "mm", "d"),
+            positive("diameter", "Bolt diameter.", "mm", "d", metric_thread=True),
             load("joint_length", "Distance between the centres of the end bolts along the force.", "mm", "L_j"),
             load(
                 "packing",

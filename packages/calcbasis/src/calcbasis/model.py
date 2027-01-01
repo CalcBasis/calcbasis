@@ -11,7 +11,7 @@ from collections.abc import Callable, Mapping
 from dataclasses import dataclass, field
 from typing import Any, Literal, get_args
 
-from . import editions
+from . import editions, threads
 from .units import DIMENSIONLESS
 
 Tier = Literal["open", "cloud", "enterprise"]
@@ -59,6 +59,10 @@ class Param:
 
     ``whole`` marks a count (bolts, shear planes, interfaces): a value that is
     not a whole number is rejected (``out_of_scope``).
+
+    ``metric_thread`` marks the nominal diameter of a metric thread in mm: it may also be written as a thread
+    size, "M12". ``thread_pitch_input`` names the input for the pitch of the same thread, if there is one, so
+    that "M12x1.5" gives both. See :mod:`calcbasis.threads`.
     """
 
     name: str
@@ -80,6 +84,8 @@ class Param:
     soft_max: float | None = None
     range_reason: str | None = None
     whole: bool = False
+    metric_thread: bool = False
+    thread_pitch_input: str | None = None
 
     def __post_init__(self) -> None:
         if self.kind not in get_args(ParamKind):
@@ -90,6 +96,10 @@ class Param:
             )
         if self.whole and self.kind != "quantity":
             raise ValueError(f'Param "{self.name}": only a quantity can be a whole number.')
+        if self.metric_thread and (self.kind != "quantity" or self.unit != threads.UNIT):
+            raise ValueError(f'Param "{self.name}": only a quantity in {threads.UNIT} can be a metric thread size.')
+        if self.thread_pitch_input and not self.metric_thread:
+            raise ValueError(f'Param "{self.name}": thread_pitch_input needs metric_thread=True.')
         if self.default is not None and not self.default_reason:
             raise ValueError(f'Param "{self.name}": a default needs a default_reason (PRD FR-3).')
         if self.kind == "choice" and not self.choices:
@@ -99,6 +109,8 @@ class Param:
                 raise ValueError(f'Param "{self.name}": kind="table" needs fields.')
             if any(f.kind != "quantity" for f in self.fields):
                 raise ValueError(f'Param "{self.name}": table fields must be quantities.')
+            if any(f.metric_thread for f in self.fields):
+                raise ValueError(f'Param "{self.name}": a table field cannot be given as a thread size.')
             if self.default is not None:
                 raise ValueError(f'Param "{self.name}": a table cannot have a default.')
 
@@ -144,6 +156,10 @@ class Param:
                 out["range"] = limits
             if self.whole:
                 out["whole_number"] = True
+            if self.metric_thread:
+                out["also_accepts"] = 'a metric thread size, for example "M12"' + (
+                    f', or "M12x1.5", which also gives "{self.thread_pitch_input}"' if self.thread_pitch_input else ""
+                )
         if self.default is not None:
             out["default"] = {"value": self.default, "reason": self.default_reason}
             if self.kind == "quantity":
@@ -241,6 +257,9 @@ class Calculation:
         names = [p.name for p in self.inputs]
         if len(names) != len(set(names)):
             raise ValueError(f"{self.id}: duplicate input names.")
+        for param in self.inputs:
+            if param.thread_pitch_input and param.thread_pitch_input not in names:
+                raise ValueError(f'{self.id}: thread_pitch_input "{param.thread_pitch_input}" is not an input.')
         out_names = [o.name for o in self.outputs]
         if len(out_names) != len(set(out_names)):
             raise ValueError(f"{self.id}: duplicate output names.")
@@ -293,6 +312,7 @@ class Calculation:
             "input_format": (
                 'Dimensioned inputs must carry a unit: {"value": 12, "unit": "mm"} or "12 mm". '
                 "Any compatible unit is accepted. Dimensionless inputs may be plain numbers. "
+                'An input with also_accepts takes that form too, for example the thread size "M12". '
                 'Table inputs are a list of objects, one per row, for example [{"x1": "0 mm", "y1": "0 mm"}].'
             ),
         }

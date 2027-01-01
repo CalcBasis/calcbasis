@@ -378,7 +378,9 @@ FASTENER = Param(
     kind="choice",
     choices=tuple(ROPE),
 )
-FASTENER_D = positive("diameter", "Diameter of the fastener, for screws the effective one.", "mm", "d")
+FASTENER_D = positive(
+    "diameter", "Diameter of the fastener, for screws the effective one.", "mm", "d", metric_thread=True
+)
 YIELD_MOMENT = positive(
     "yield_moment",
     "Characteristic yield moment of the fastener, from mechanical/J-7203 for nails and J-7206 for bolts.",

@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+from dataclasses import replace
+
 from calcbasis import Calculation, Check, Output, Param, Source, register
 
 from ._common import (
@@ -75,6 +77,7 @@ _DIAMETER = Param(
     symbol="d",
     hard_min=0.0,
     hard_min_exclusive=True,
+    metric_thread=True,
 )
 
 
@@ -231,7 +234,7 @@ register(
             "摩擦系数",
         ),  # fmt: skip
         inputs=(
-            _DIAMETER,
+            replace(_DIAMETER, thread_pitch_input="pitch"),
             Param(
                 "pitch",
                 "Thread pitch P. Optional: defaults to the ISO coarse pitch for standard sizes.",

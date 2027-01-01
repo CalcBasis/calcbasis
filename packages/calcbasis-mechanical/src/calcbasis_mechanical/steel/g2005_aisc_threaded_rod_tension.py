@@ -74,7 +74,7 @@ register(
             "花篮螺栓",
         ),
         inputs=(
-            Param("diameter", "Nominal diameter of the rod body.", unit="mm", symbol="d", **_POS),
+            Param("diameter", "Nominal diameter of the rod body.", unit="mm", symbol="d", **_POS, metric_thread=True),
             Param(
                 "yield_strength",
                 "Specified minimum yield stress of the rod. No default: it depends on the steel.",

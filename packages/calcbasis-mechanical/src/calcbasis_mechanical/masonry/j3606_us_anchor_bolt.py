@@ -68,7 +68,15 @@ register(
         inputs=(
             Param("tension", "Tension on the bolt.", unit="kN", symbol="b_a", hard_min=0.0),
             Param("shear", "Shear on the bolt.", unit="kN", symbol="b_v", hard_min=0.0),
-            Param("diameter", "Diameter of the bolt.", unit="mm", symbol="d_b", hard_min=0.0, hard_min_exclusive=True),
+            Param(
+                "diameter",
+                "Diameter of the bolt.",
+                unit="mm",
+                symbol="d_b",
+                hard_min=0.0,
+                hard_min_exclusive=True,
+                metric_thread=True,
+            ),
             Param(
                 "embedment", "Embedment of the bolt.", unit="mm", symbol="l_b", hard_min=0.0, hard_min_exclusive=True
             ),
