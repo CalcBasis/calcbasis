@@ -213,7 +213,7 @@ register(
             Param(
                 "end_distance", "From the outermost bolt row to the end of the plate.", unit="mm", symbol="d_e", **_POS
             ),
-            Param("bolt_diameter", "Diameter of the bolts.", unit="mm", symbol="d_b", **_POS),
+            Param("bolt_diameter", "Diameter of the bolts.", unit="mm", symbol="d_b", **_POS, metric_thread=True),
             Param(
                 "bolt_tensile_stress",
                 "Nominal tensile stress of the bolts, from Table J3.2 of AISC 360. For A325 bolts 620 MPa, for A490 bolts 780 MPa.",

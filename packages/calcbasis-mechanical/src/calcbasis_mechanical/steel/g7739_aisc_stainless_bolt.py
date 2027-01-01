@@ -134,7 +134,7 @@ register(
                 default="austenitic_or_duplex",
                 default_reason="Most stainless bolts.",
             ),
-            Param("bolt_diameter", "Nominal diameter of the bolt.", unit="mm", symbol="d", **_POS),
+            Param("bolt_diameter", "Nominal diameter of the bolt.", unit="mm", symbol="d", **_POS, metric_thread=True),
             Param(
                 "tensile_strength",
                 "Specified minimum tensile strength of the bolt from its standard.",

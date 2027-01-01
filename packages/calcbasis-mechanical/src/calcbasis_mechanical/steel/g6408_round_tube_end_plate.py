@@ -119,7 +119,7 @@ register(
                 hard_max=60.0,
             ),
             _mm("plate_thickness", "Thickness of the plate you want to use.", "t_p", required=False),
-            _mm("bolt_diameter", "Bolt diameter, to check the spacing.", "d_b", required=False),
+            _mm("bolt_diameter", "Bolt diameter, to check the spacing.", "d_b", required=False, metric_thread=True),
         ),
         outputs=(
             Output("plate_thickness_needed", "Least thickness of the plate.", "mm", "t_p,min"),

@@ -73,6 +73,7 @@ register(
                 hard_min=0.0,
                 hard_min_exclusive=True,
                 hard_max=30.0,
+                metric_thread=True,
             ),
             TENSILE_K,
             RHO_K,

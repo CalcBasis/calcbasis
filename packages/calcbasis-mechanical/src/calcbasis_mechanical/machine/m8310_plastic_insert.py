@@ -134,7 +134,7 @@ register(
                 hard_min=0.0,
             ),
             optional("tightening_torque", "Tightening torque of the screw.", "N*m", "M_A"),
-            optional("thread_diameter", "Thread diameter of the screw.", "mm", "d"),
+            optional("thread_diameter", "Thread diameter of the screw.", "mm", "d", metric_thread=True),
             positive(
                 "nut_factor",
                 "Tightening torque over preload and thread diameter.",

@@ -189,7 +189,9 @@ register(
                 default="4",
                 default_reason="Two bolts on each side.",
             ),
-            Param("bolt_diameter", "Diameter of the anchor bolts.", unit="mm", symbol="d_b", **_POS),
+            Param(
+                "bolt_diameter", "Diameter of the anchor bolts.", unit="mm", symbol="d_b", **_POS, metric_thread=True
+            ),
             Param("bolt_distance", "Distance of the bolts from the column face.", unit="mm", symbol="d_c", **_POS),
             Param("nut_width", "Width of the nut across the flats.", unit="mm", symbol="s_n", **_POS),
             Param("bolt_shear_stress", "Nominal shear strength of the bolts.", unit="MPa", symbol="F_v", **_POS),

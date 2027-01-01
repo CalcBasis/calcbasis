@@ -93,7 +93,15 @@ register(
                 hard_min=0.0,
             ),
             Param("bolts", "Number of bolts.", symbol="n", hard_min=1.0, whole=True),
-            Param("diameter", "Diameter of the bolts.", unit="mm", symbol="d", hard_min=0.0, hard_min_exclusive=True),
+            Param(
+                "diameter",
+                "Diameter of the bolts.",
+                unit="mm",
+                symbol="d",
+                hard_min=0.0,
+                hard_min_exclusive=True,
+                metric_thread=True,
+            ),
             Param(
                 "embedment",
                 "Depth of the bolts in the concrete or masonry.",

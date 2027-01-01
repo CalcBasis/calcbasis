@@ -133,7 +133,16 @@ register(
             "中径公差",
         ),  # fmt: skip
         inputs=(
-            Param("nominal_diameter", "Nominal thread diameter.", unit="mm", symbol="d", hard_min=0.99, hard_max=355.0),
+            Param(
+                "nominal_diameter",
+                "Nominal thread diameter.",
+                unit="mm",
+                symbol="d",
+                hard_min=0.99,
+                hard_max=355.0,
+                metric_thread=True,
+                thread_pitch_input="pitch",
+            ),
             Param(
                 "pitch",
                 "Thread pitch. Optional for ISO coarse sizes: defaults to the ISO coarse pitch.",

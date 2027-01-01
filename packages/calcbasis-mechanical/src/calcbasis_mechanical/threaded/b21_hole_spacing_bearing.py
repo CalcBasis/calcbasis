@@ -124,7 +124,15 @@ register(
             "螺栓间距",
         ),  # fmt: skip
         inputs=(
-            Param("bolt_diameter", "Nominal bolt diameter d.", unit="mm", symbol="d", hard_min=3.0, hard_max=100.0),
+            Param(
+                "bolt_diameter",
+                "Nominal bolt diameter d.",
+                unit="mm",
+                symbol="d",
+                hard_min=3.0,
+                hard_max=100.0,
+                metric_thread=True,
+            ),
             Param(
                 "hole_diameter",
                 "Hole diameter d_0. No default: the clearance depends on the hole class.",

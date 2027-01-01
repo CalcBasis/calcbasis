@@ -54,7 +54,9 @@ register(
         ),
         inputs=(
             positive("thin_thickness", "Thickness of the thinner part.", "mm", "t_min"),
-            positive("fastener_diameter", "Diameter of the bolt or rivet.", "mm", "d", required=False),
+            positive(
+                "fastener_diameter", "Diameter of the bolt or rivet.", "mm", "d", required=False, metric_thread=True
+            ),
             positive("leg", "Leg of the fillet weld.", "mm", "h_f", required=False),
             positive("weld_length", "Length of the weld that counts, without its ends.", "mm", "l_w", required=False),
             choice(

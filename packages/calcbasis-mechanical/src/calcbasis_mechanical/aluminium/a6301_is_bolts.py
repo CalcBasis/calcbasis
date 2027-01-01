@@ -93,7 +93,13 @@ register(
             "铝合金 IS 8147 沉头 长夹持 填板",
         ),
         inputs=(
-            positive("diameter", "Shank diameter of the bolt; for a solid rivet the hole diameter.", "mm", "d"),
+            positive(
+                "diameter",
+                "Shank diameter of the bolt; for a solid rivet the hole diameter.",
+                "mm",
+                "d",
+                metric_thread=True,
+            ),
             choice("planes", "single or double shear.", "single", "double"),
             choice(
                 "hole", "close for close-fitting bolts and rivets, clearance for bolts with play.", "close", "clearance"

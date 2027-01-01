@@ -6,16 +6,7 @@ import math
 
 from calcbasis import CalcError, Source
 from calcbasis.model import Context
-
-# ISO 261 coarse-pitch series: nominal diameter (mm) -> pitch (mm).
-# Thread designations are facts; the values are restated here, not copied as a table layout.
-ISO_COARSE_PITCH_MM: dict[float, float] = {
-    1.0: 0.25, 1.2: 0.25, 1.4: 0.3, 1.6: 0.35, 1.8: 0.35, 2.0: 0.4, 2.5: 0.45,
-    3.0: 0.5, 3.5: 0.6, 4.0: 0.7, 5.0: 0.8, 6.0: 1.0, 7.0: 1.0, 8.0: 1.25,
-    10.0: 1.5, 12.0: 1.75, 14.0: 2.0, 16.0: 2.0, 18.0: 2.5, 20.0: 2.5, 22.0: 2.5,
-    24.0: 3.0, 27.0: 3.0, 30.0: 3.5, 33.0: 3.5, 36.0: 4.0, 39.0: 4.0, 42.0: 4.5,
-    45.0: 4.5, 48.0: 5.0, 52.0: 5.0, 56.0: 5.5, 60.0: 5.5, 64.0: 6.0,
-}  # fmt: skip
+from calcbasis.threads import coarse_pitch as standard_coarse_pitch
 
 # Height of the fundamental triangle of the 60° ISO profile, as a multiple of the pitch.
 H_OVER_P = math.sqrt(3.0) / 2.0
@@ -66,13 +57,6 @@ VDI_2230 = Source(
     license_status="method_cited",
     note="Method cited only; no text, tables or friction-class data are reproduced.",
 )
-
-
-def standard_coarse_pitch(d_mm: float) -> float | None:
-    for size, pitch in ISO_COARSE_PITCH_MM.items():
-        if math.isclose(d_mm, size, rel_tol=0.0, abs_tol=1e-9):
-            return pitch
-    return None
 
 
 def resolve_pitch(d_mm: float, pitch_mm: float | None, ctx: Context) -> float:

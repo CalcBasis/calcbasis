@@ -171,7 +171,15 @@ register(
         ),
         inputs=(
             basis_param(),
-            Param("bolt_diameter", "Nominal bolt diameter.", unit="mm", symbol="d", hard_min=5.0, hard_max=40.0),
+            Param(
+                "bolt_diameter",
+                "Nominal bolt diameter.",
+                unit="mm",
+                symbol="d",
+                hard_min=5.0,
+                hard_max=40.0,
+                metric_thread=True,
+            ),
             Param(
                 "thickness",
                 "Thickness of the sheet without coating.",

@@ -66,6 +66,8 @@ register(
                 soft_min=1.0,
                 soft_max=64.0,
                 range_reason="The built-in ISO coarse-pitch series covers M1 to M64.",
+                metric_thread=True,
+                thread_pitch_input="pitch",
             ),
             Param(
                 "pitch",

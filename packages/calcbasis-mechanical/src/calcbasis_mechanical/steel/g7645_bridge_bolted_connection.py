@@ -117,7 +117,7 @@ register(
             "填板 螺栓 折减系数 钢桥",
         ),
         inputs=(
-            Param("bolt_diameter", "Nominal diameter of the bolts.", unit="mm", symbol="d", **_POS),
+            Param("bolt_diameter", "Nominal diameter of the bolts.", unit="mm", symbol="d", **_POS, metric_thread=True),
             Param("bolt_strength", "Tensile strength of the bolts.", unit="MPa", symbol="F_ub", **_POS),
             Param(
                 "shear_planes",

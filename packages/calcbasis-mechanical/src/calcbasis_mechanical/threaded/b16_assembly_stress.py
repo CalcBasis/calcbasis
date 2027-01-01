@@ -85,7 +85,14 @@ register(
         ),  # fmt: skip
         inputs=(
             Param(
-                "nominal_diameter", "Nominal thread diameter d.", unit="mm", symbol="d", hard_min=1.0, hard_max=300.0
+                "nominal_diameter",
+                "Nominal thread diameter d.",
+                unit="mm",
+                symbol="d",
+                hard_min=1.0,
+                hard_max=300.0,
+                metric_thread=True,
+                thread_pitch_input="pitch",
             ),
             Param(
                 "pitch",

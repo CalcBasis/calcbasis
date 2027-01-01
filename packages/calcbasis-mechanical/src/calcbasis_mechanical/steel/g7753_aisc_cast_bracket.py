@@ -149,7 +149,14 @@ register(
                 symbol="L_bb",
                 **_POS,
             ),
-            Param("column_bolt_diameter", "Diameter of the column bolts.", unit="mm", symbol="d_b", **_POS),
+            Param(
+                "column_bolt_diameter",
+                "Diameter of the column bolts.",
+                unit="mm",
+                symbol="d_b",
+                **_POS,
+                metric_thread=True,
+            ),
             Param(
                 "bolt_tensile_stress",
                 "Nominal tensile stress of the bolts, from Table J3.2 of AISC 360. For A325 bolts 620 MPa, for A490 bolts 780 MPa.",
@@ -246,6 +253,7 @@ register(
                 default=28.0,
                 default_reason="The brackets of the standard have 28 mm bolts.",
                 **_POS,
+                metric_thread=True,
             ),
             Param(
                 "bolt_shear_stress",

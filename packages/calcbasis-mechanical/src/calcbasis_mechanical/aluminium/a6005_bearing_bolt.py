@@ -66,7 +66,7 @@ register(
                 default="thread",
                 default_reason="On the safe side.",
             ),
-            positive("bolt_diameter", "Diameter of the bolt shank.", "mm", "d"),
+            positive("bolt_diameter", "Diameter of the bolt shank.", "mm", "d", metric_thread=True),
             positive("stress_diameter", "Effective diameter of the bolt in the thread.", "mm", "d_e"),
             positive(
                 "bearing_thickness",

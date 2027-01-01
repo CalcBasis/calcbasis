@@ -64,7 +64,15 @@ register(
             "美标",
         ),  # fmt: skip
         inputs=(
-            Param("bolt_diameter", "Nominal bolt diameter.", unit="mm", symbol="d", hard_min=3.0, hard_max=100.0),
+            Param(
+                "bolt_diameter",
+                "Nominal bolt diameter.",
+                unit="mm",
+                symbol="d",
+                hard_min=3.0,
+                hard_max=100.0,
+                metric_thread=True,
+            ),
             Param(
                 "plate_thickness",
                 "Thickness of the connected material being checked.",

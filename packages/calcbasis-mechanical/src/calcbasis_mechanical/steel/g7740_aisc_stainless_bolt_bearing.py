@@ -108,7 +108,7 @@ register(
             "不锈钢 端距 撕裂",
         ),
         inputs=(
-            Param("bolt_diameter", "Nominal diameter of the bolt.", unit="mm", symbol="d", **_POS),
+            Param("bolt_diameter", "Nominal diameter of the bolt.", unit="mm", symbol="d", **_POS, metric_thread=True),
             Param("hole_diameter", "Diameter of the hole. For a slot its width.", unit="mm", symbol="d_h", **_POS),
             Param("thickness", "Design thickness of the connected part.", unit="mm", symbol="t", **_POS),
             Param(

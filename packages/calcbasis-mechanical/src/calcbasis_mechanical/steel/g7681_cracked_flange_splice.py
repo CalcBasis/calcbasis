@@ -102,7 +102,7 @@ register(
                 default_reason="No inner plates.",
                 hard_min=0.0,
             ),
-            Param("bolt_diameter", "Diameter of the bolts.", unit="mm", symbol="d_b", **_POS),
+            Param("bolt_diameter", "Diameter of the bolts.", unit="mm", symbol="d_b", **_POS, metric_thread=True),
             Param("hole_diameter", "Diameter of the bolt holes.", unit="mm", symbol="d_h", **_POS),
             Param(
                 "bolt_rows",

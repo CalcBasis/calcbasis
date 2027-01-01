@@ -132,6 +132,7 @@ register(
                 soft_max=39.0,
                 range_reason="the standard covers coarse threads M1.6 to M39; outside that range the values "
                 "need agreement with the manufacturer.",
+                metric_thread=True,
             ),
             Param(
                 "stress_area",

@@ -115,6 +115,7 @@ register(
                 symbol="d_b",
                 hard_min=0.0,
                 hard_min_exclusive=True,
+                metric_thread=True,
             ),
             Param(
                 "pipe_shear",

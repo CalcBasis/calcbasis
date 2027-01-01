@@ -75,7 +75,7 @@ register(
         ),
         inputs=(
             choice("fastener", "Bolt, or rivet driven cold or hot.", "bolt", "cold_rivet", "hot_rivet"),
-            positive("diameter", "Nominal diameter.", "mm", "D"),
+            positive("diameter", "Nominal diameter.", "mm", "D", metric_thread=True),
             positive("hole_diameter", "Rivets: diameter of the hole.", "mm", "D_h", required=False),
             positive(
                 "root_diameter", "Bolts: root diameter, if threads lie in the shear plane.", "mm", "D_r", required=False

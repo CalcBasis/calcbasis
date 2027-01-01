@@ -101,6 +101,8 @@ register(
                 "mm",
                 "d_t",
                 required=False,
+                metric_thread=True,
+                thread_pitch_input="thread_pitch",
             ),
             positive("thread_pitch", "Pitch of the thread.", "mm", "P", required=False),
             Param(

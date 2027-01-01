@@ -111,7 +111,7 @@ register(
                 default_reason="Shear only.",
             ),
             choice("fastener", "Kind of fastener and property class.", *FASTENERS),
-            positive("diameter", "Diameter of the bolt or rivet.", "mm", "d"),
+            positive("diameter", "Diameter of the bolt or rivet.", "mm", "d", metric_thread=True),
             positive("hole_diameter", "Hole diameter; for slotted holes d + 1 mm.", "mm", "d_0"),
             positive("stress_area", "Tensile stress area of the bolt.", "mm**2", "A_s", required=False),
             positive("fastener_strength", "Tensile strength of the fastener.", "MPa", "f_ub"),

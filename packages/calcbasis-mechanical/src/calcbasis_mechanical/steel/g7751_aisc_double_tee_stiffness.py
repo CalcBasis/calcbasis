@@ -131,7 +131,14 @@ register(
                 hard_min=4.0,
                 hard_max=8.0,
             ),
-            Param("tension_bolt_diameter", "Diameter of these bolts.", unit="mm", symbol="d_tb", **_POS),
+            Param(
+                "tension_bolt_diameter",
+                "Diameter of these bolts.",
+                unit="mm",
+                symbol="d_tb",
+                **_POS,
+                metric_thread=True,
+            ),
             Param(
                 "tension_bolt_gauge",
                 "Vertical distance of the two bolt rows, above and below the stem.",
@@ -148,7 +155,9 @@ register(
                 hard_max=40.0,
                 **_POS,
             ),
-            Param("shear_bolt_diameter", "Diameter of these bolts.", unit="mm", symbol="d_vb", **_POS),
+            Param(
+                "shear_bolt_diameter", "Diameter of these bolts.", unit="mm", symbol="d_vb", **_POS, metric_thread=True
+            ),
             Param(
                 "shear_bolt_grade",
                 "Grade of the shear bolts. Take A325 also for F1852 and A490 also for F2280.",

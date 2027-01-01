@@ -99,7 +99,13 @@ register(
                 hard_min_exclusive=True,
             ),
             Param(
-                "bolt_diameter", "Diameter of the bolt.", unit="mm", symbol="d", hard_min=0.0, hard_min_exclusive=True
+                "bolt_diameter",
+                "Diameter of the bolt.",
+                unit="mm",
+                symbol="d",
+                hard_min=0.0,
+                hard_min_exclusive=True,
+                metric_thread=True,
             ),
             Param(
                 "end_distance",

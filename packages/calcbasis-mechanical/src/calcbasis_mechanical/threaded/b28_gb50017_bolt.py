@@ -97,7 +97,15 @@ register(
                 kind="choice",
                 choices=("ordinary", "high_strength_bearing"),
             ),
-            Param("bolt_diameter", "Nominal bolt diameter d.", unit="mm", symbol="d", hard_min=3.0, hard_max=100.0),
+            Param(
+                "bolt_diameter",
+                "Nominal bolt diameter d.",
+                unit="mm",
+                symbol="d",
+                hard_min=3.0,
+                hard_max=100.0,
+                metric_thread=True,
+            ),
             Param(
                 "shear_planes",
                 "Number of shear planes n_v.",

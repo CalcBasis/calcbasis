@@ -30,8 +30,8 @@ MODULUS = Param(
 )
 
 
-def optional(name: str, text: str, unit: str | None, symbol: str) -> Param:
-    return positive(name, text, unit, symbol, required=False)
+def optional(name: str, text: str, unit: str | None, symbol: str, **more) -> Param:
+    return positive(name, text, unit, symbol, required=False, **more)
 
 
 def need(calc_id: str, v, case: str, *names: str) -> None:

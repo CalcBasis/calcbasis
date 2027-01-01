@@ -188,7 +188,14 @@ register(
                 symbol="A_s",
                 **_POS,
             ),
-            Param("anchor_diameter", "Nominal diameter d of the anchor bolts.", unit="mm", symbol="d", **_POS),
+            Param(
+                "anchor_diameter",
+                "Nominal diameter d of the anchor bolts.",
+                unit="mm",
+                symbol="d",
+                **_POS,
+                metric_thread=True,
+            ),
             Param(
                 "grout_thickness",
                 "Thickness of the grout layer.",

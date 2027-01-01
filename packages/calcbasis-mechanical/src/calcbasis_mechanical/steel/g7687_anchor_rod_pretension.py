@@ -90,7 +90,15 @@ register(
             "地脚螺栓 转角法 复拧",
         ),
         inputs=(
-            Param("rod_diameter", "Nominal diameter of the rod.", unit="mm", symbol="d", **_POS),
+            Param(
+                "rod_diameter",
+                "Nominal diameter of the rod.",
+                unit="mm",
+                symbol="d",
+                **_POS,
+                metric_thread=True,
+                thread_pitch_input="thread_pitch",
+            ),
             Param("tensile_area", "Tensile stress area of the thread.", unit="mm^2", symbol="A_t", **_POS),
             Param(
                 "grade",

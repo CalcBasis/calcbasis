@@ -72,7 +72,7 @@ register(
             positive("resistance", "Shear resistance of one fastener without reductions (A-6001).", "kN", "N_R"),
             load("joint_length", "Distance between the first and the last fastener along the force.", "mm", "l_1"),
             positive("hole_diameter", "Diameter of the hole.", "mm", "d_0"),
-            positive("bolt_diameter", "Diameter of the bolt.", "mm", "d", required=False),
+            positive("bolt_diameter", "Diameter of the bolt.", "mm", "d", required=False, metric_thread=True),
             load(
                 "packing_thickness",
                 "Thickness of the packing plate between the parts.",

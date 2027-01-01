@@ -76,7 +76,7 @@ register(
                 "aluminium_rivet",
                 "steel_rivet",
             ),
-            positive("diameter", "Nominal diameter of the fastener.", "mm", "d"),
+            positive("diameter", "Nominal diameter of the fastener.", "mm", "d", metric_thread=True),
             positive("outer_thickness", "Thickness of the thinnest outer plate.", "mm", "t"),
             choice(
                 "member",

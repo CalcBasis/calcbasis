@@ -61,7 +61,13 @@ register(
         ),
         inputs=(
             Param(
-                "diameter", "Diameter of the fastener.", unit="mm", symbol="d", hard_min=0.0, hard_min_exclusive=True
+                "diameter",
+                "Diameter of the fastener.",
+                unit="mm",
+                symbol="d",
+                hard_min=0.0,
+                hard_min_exclusive=True,
+                metric_thread=True,
             ),
             Param(
                 "load",

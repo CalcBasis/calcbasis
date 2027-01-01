@@ -74,6 +74,7 @@ register(
                 symbol="d",
                 hard_min=0.0,
                 hard_min_exclusive=True,
+                metric_thread=True,
             ),
             Param(
                 "density_1",

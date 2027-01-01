@@ -43,7 +43,15 @@ register(
                 symbol="L_j",
                 hard_min=0.0,
             ),
-            Param("bolt_diameter", "Nominal bolt diameter d.", unit="mm", symbol="d", hard_min=3.0, hard_max=100.0),
+            Param(
+                "bolt_diameter",
+                "Nominal bolt diameter d.",
+                unit="mm",
+                symbol="d",
+                hard_min=3.0,
+                hard_max=100.0,
+                metric_thread=True,
+            ),
             Param(
                 "shear_resistance",
                 "Shear resistance of one bolt F_v,Rd, to be reduced. Optional.",

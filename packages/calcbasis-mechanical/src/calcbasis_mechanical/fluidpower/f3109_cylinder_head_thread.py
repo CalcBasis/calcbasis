@@ -98,7 +98,14 @@ register(
                 kind="choice",
                 choices=("inside", "outside"),
             ),
-            positive("thread_diameter", "Nominal (major) diameter of the metric thread.", "mm", "D_G"),
+            positive(
+                "thread_diameter",
+                "Nominal (major) diameter of the metric thread.",
+                "mm",
+                "D_G",
+                metric_thread=True,
+                thread_pitch_input="thread_pitch",
+            ),
             positive("thread_pitch", "Pitch.", "mm", "P"),
             positive("engaged_length", "Length over which both threads carry.", "mm", "l_G"),
             positive(

@@ -66,6 +66,8 @@ register(
                 symbol="d",
                 hard_min=0.0,
                 hard_min_exclusive=True,
+                metric_thread=True,
+                thread_pitch_input="pitch",
             ),
             Param("pitch", "Pitch.", unit="mm", symbol="P", hard_min=0.0, hard_min_exclusive=True),
             Param(

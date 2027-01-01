@@ -64,7 +64,7 @@ register(
             "螺栓 拧紧力矩 预紧力",
         ),
         inputs=(
-            positive("diameter", "Nominal diameter of the bolt.", "mm", "d"),
+            positive("diameter", "Nominal diameter of the bolt.", "mm", "d", metric_thread=True),
             positive("stress_area", "Tensile stress area of the bolt.", "mm**2", "A_s"),
             positive("elastic_limit", "Elastic limit (0.2 %) of the bolt steel.", "MPa", "σ_E"),
             Param(

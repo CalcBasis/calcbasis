@@ -118,6 +118,7 @@ register(
                 hard_min=0.0,
                 hard_min_exclusive=True,
                 hard_max=25.4000001,
+                metric_thread=True,
             ),
             Param("in_row", "Fasteners in a row along the load.", symbol="n", hard_min=1.0, whole=True),
             Param(

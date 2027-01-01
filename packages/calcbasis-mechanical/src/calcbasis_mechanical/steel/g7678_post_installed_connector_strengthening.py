@@ -135,6 +135,7 @@ register(
                 default=22.225,
                 default_reason="Rod of 7/8 in, the recommended size.",
                 **_POS,
+                metric_thread=True,
             ),
             Param(
                 "rod_strength",
